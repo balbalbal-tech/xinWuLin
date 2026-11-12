@@ -144,7 +144,7 @@ public partial class NewConfiguredWorldMain:Node
         if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
         if(options?.All31CombatEnabled==true&&(all31Client.WaitingForHealth||all31Client.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW全图战斗响应超时；不自动重试，请显式重连");return;}
         if(options?.CombatEnabled==true&&(combatClient.WaitingForHealth||combatClient.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW战斗响应超时；不自动重试攻击，请显式重连核对状态");return;}
-        if(npcClient.Expire()){CloseNpc();status.Text="NEW NPC 来源菜单已过期，请重新点击NPC";}
+        if(NewConfiguredNpcReadExpiryNotice.TryExpire(npcClient,out string npcExpiryNotice)){CloseNpc();status.Text=npcExpiryNotice;}
         if(map.UsesExperimentalPointRoad)
         {
             var visual=map.AdvanceConfiguredRoadPresentation(delta);

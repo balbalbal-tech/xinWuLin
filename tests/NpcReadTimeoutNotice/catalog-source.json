@@ -1,0 +1,1886 @@
+{
+  "archive": "jianxia-b692639-known-inputs-recovery-20261031.zip",
+  "entry": "payload/config/new-configured-world/npc-readonly-source.v1.json.gz",
+  "bytes": 940912,
+  "sha256": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10",
+  "decoded_bytes": 10908164,
+  "decoded_sha256": "511d9812c6467a7487029caf199b00c59957f333afbba1762b040e942daed380",
+  "npc_count": 1152,
+  "choice_count": 1763,
+  "selected_row": {
+    "entityId": 100013154,
+    "spawnId": 13154,
+    "prototypeId": 1001,
+    "mapId": 1,
+    "name": "少林方丈玄慈",
+    "sourceRecordSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17",
+    "sourcePosition": {
+      "x": -23.374500274658203,
+      "y": 0.0,
+      "z": -28.06679916381836,
+      "heading": 180.0
+    },
+    "choices": [
+      {
+        "key": "quest:1201:publisher",
+        "kind": "Quest",
+        "sourceId": 1201,
+        "role": "publisher",
+        "label": "不平静的江湖",
+        "labelSource": {
+          "table": "string_text_list",
+          "stringId": "64424510641",
+          "languageField": "stringCN",
+          "sha256": "8ec7d9f76ae3ed154f3e57056b0b4dc6c4410a06a61aa5e26a99d0b76b7bde4e",
+          "status": "PRESENT"
+        },
+        "headless": false,
+        "executionStatus": "unsupported-read-only",
+        "eligibilityEvaluated": false,
+        "sourceFields": {
+          "questTypeID": 1201,
+          "questFlags": {
+            "isWatchStatus": true,
+            "isAutoAccept": false,
+            "isAutoSubmit": false,
+            "isStoryMode": false,
+            "isEnterSceneAeap": false,
+            "isLeaveSceneAeap": false,
+            "isCantArchive": false,
+            "isCantCancel": false,
+            "isPendReqQuest": false,
+            "isAnyReqQuest": false,
+            "isAnyCondition": false,
+            "isCancelFailed": false,
+            "isRemoveFailed": false,
+            "isDescForever": false,
+            "isShowSubmit": false,
+            "isHideTracker": false,
+            "isCantSfxHint": false,
+            "isNeedJoinGuild": false,
+            "isSkippable": false,
+            "isHeadless": false,
+            "isCheckOnlyActvtJoinable": false,
+            "isReferActvtWhenSubmit": false,
+            "isCantAcceptFullable": true,
+            "isCantSubmitFullable": true,
+            "isCantAcceptChequeFullable": false,
+            "isMapLimitHave": false,
+            "isCycleRemove": false,
+            "isPrivate": false
+          },
+          "questShow": 0,
+          "questClass": 2,
+          "questSubClass": 0,
+          "questPublisher": {
+            "objType": 2,
+            "objID": 13154
+          },
+          "questVerifier": {
+            "objType": 2,
+            "objID": 13420
+          },
+          "questGuider": {
+            "objType": 0,
+            "objID": 0
+          },
+          "questReferActvt": 0,
+          "questTimeMax": 0,
+          "questSameAsID": 0,
+          "questRepeatType": 0,
+          "questRepeatMax": 0,
+          "questLimitMapType": 0,
+          "questLimitMapID": 0,
+          "questReqMinLv": 1,
+          "questReqMaxLv": 0,
+          "questReqSect": 0,
+          "questReqCareer": 2,
+          "questReqGender": 0,
+          "questReqCamp": 0,
+          "questReqQuests": null,
+          "questReqCheques": null,
+          "questReqItems": null,
+          "questReqQuestion": {
+            "questionId": 0,
+            "optionId": 1
+          },
+          "questReqExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questInitCheques": null,
+          "questInitItems": null,
+          "questInitExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questRewardCheques": [
+            {
+              "chequeType": 1,
+              "chequeValue": 70,
+              "isExtra": false,
+              "chance": 0.0
+            }
+          ],
+          "questRewardItems": null,
+          "questRewardExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitTest": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitRevise": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questWatchPlay": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questConditions": [
+            {
+              "conditionType": 1,
+              "conditionIds": [
+                1002
+              ],
+              "conditionNum": 1,
+              "conditionArgs": [
+                4,
+                1201200
+              ],
+              "conditionFlags": [
+                false,
+                false
+              ],
+              "forNavInfo": {
+                "objType": 0,
+                "objID": 0
+              }
+            }
+          ],
+          "questScripts": [
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            }
+          ],
+          "questBeforeDialogues": [
+            1201100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questAfterDialogues": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questSkipCostID": 0,
+          "questSkipCost": 0,
+          "questCancelCostID": 0,
+          "questCancelCost": 10,
+          "questSortOrder": 0,
+          "questLeftId": 3
+        },
+        "dialogueGroups": [
+          {
+            "timing": "before",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 1201100,
+            "status": "PRESENT",
+            "lines": [
+              {
+                "dialogueId": 1201100,
+                "text": "[00fc00]NpcName[-]：又来了一位生力军，我们现在正急需你这样的帮手。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440154572",
+                  "languageField": "stringCN",
+                  "sha256": "a2290c25834d3e8790be28cb8a55b98c87fa401669c7ccbe70d5ab8129cbe427",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": "1",
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1201101,
+                "text": "[00fc00]NpcName[-]：现在[ffff00]天阴教主欧阳红印[-]正在武林盟中作孽，你也赶紧行动起来，为中原武林出一份力吧。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440154573",
+                  "languageField": "stringCN",
+                  "sha256": "42fcc5c238d258663b00b0260ecd331c2f508b9946f9b19b2854acae8ee77b45",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1201102,
+                "text": "[00fc00]PlayerName[-]：我该怎么做呢？",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440154574",
+                  "languageField": "stringCN",
+                  "sha256": "90c0a1570e58e70857fbeeab06fdfb70c08b84b03090323ed2510b7cda9cb592",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1201103,
+                "text": "[00fc00]NpcName[-]：现在形势紧急，你先全副武装，穿上背包里的武器和门派外装，做好战斗的准备吧！",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440154575",
+                  "languageField": "stringCN",
+                  "sha256": "5fa9f6f19d0b8f8e9d885d1c892892b61d713e108ee5523b16b096f2471a8a03",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              }
+            ],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          }
+        ]
+      },
+      {
+        "key": "quest:1204:publisher",
+        "kind": "Quest",
+        "sourceId": 1204,
+        "role": "publisher",
+        "label": "不平静的江湖",
+        "labelSource": {
+          "table": "string_text_list",
+          "stringId": "64424510644",
+          "languageField": "stringCN",
+          "sha256": "8ec7d9f76ae3ed154f3e57056b0b4dc6c4410a06a61aa5e26a99d0b76b7bde4e",
+          "status": "PRESENT"
+        },
+        "headless": false,
+        "executionStatus": "unsupported-read-only",
+        "eligibilityEvaluated": false,
+        "sourceFields": {
+          "questTypeID": 1204,
+          "questFlags": {
+            "isWatchStatus": true,
+            "isAutoAccept": false,
+            "isAutoSubmit": false,
+            "isStoryMode": false,
+            "isEnterSceneAeap": false,
+            "isLeaveSceneAeap": false,
+            "isCantArchive": false,
+            "isCantCancel": false,
+            "isPendReqQuest": false,
+            "isAnyReqQuest": false,
+            "isAnyCondition": false,
+            "isCancelFailed": false,
+            "isRemoveFailed": false,
+            "isDescForever": false,
+            "isShowSubmit": false,
+            "isHideTracker": false,
+            "isCantSfxHint": false,
+            "isNeedJoinGuild": false,
+            "isSkippable": false,
+            "isHeadless": false,
+            "isCheckOnlyActvtJoinable": false,
+            "isReferActvtWhenSubmit": false,
+            "isCantAcceptFullable": true,
+            "isCantSubmitFullable": true,
+            "isCantAcceptChequeFullable": false,
+            "isMapLimitHave": false,
+            "isCycleRemove": false,
+            "isPrivate": false
+          },
+          "questShow": 0,
+          "questClass": 2,
+          "questSubClass": 0,
+          "questPublisher": {
+            "objType": 2,
+            "objID": 13154
+          },
+          "questVerifier": {
+            "objType": 2,
+            "objID": 13421
+          },
+          "questGuider": {
+            "objType": 0,
+            "objID": 0
+          },
+          "questReferActvt": 0,
+          "questTimeMax": 0,
+          "questSameAsID": 0,
+          "questRepeatType": 0,
+          "questRepeatMax": 0,
+          "questLimitMapType": 0,
+          "questLimitMapID": 0,
+          "questReqMinLv": 1,
+          "questReqMaxLv": 0,
+          "questReqSect": 0,
+          "questReqCareer": 4,
+          "questReqGender": 0,
+          "questReqCamp": 0,
+          "questReqQuests": null,
+          "questReqCheques": null,
+          "questReqItems": null,
+          "questReqQuestion": {
+            "questionId": 0,
+            "optionId": 1
+          },
+          "questReqExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questInitCheques": null,
+          "questInitItems": null,
+          "questInitExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questRewardCheques": [
+            {
+              "chequeType": 1,
+              "chequeValue": 70,
+              "isExtra": false,
+              "chance": 0.0
+            }
+          ],
+          "questRewardItems": null,
+          "questRewardExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitTest": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitRevise": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questWatchPlay": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questConditions": [
+            {
+              "conditionType": 1,
+              "conditionIds": [
+                1003
+              ],
+              "conditionNum": 1,
+              "conditionArgs": [
+                4,
+                1204200
+              ],
+              "conditionFlags": [
+                false,
+                false
+              ],
+              "forNavInfo": {
+                "objType": 0,
+                "objID": 0
+              }
+            }
+          ],
+          "questScripts": [
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            }
+          ],
+          "questBeforeDialogues": [
+            1204100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questAfterDialogues": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questSkipCostID": 0,
+          "questSkipCost": 0,
+          "questCancelCostID": 0,
+          "questCancelCost": 10,
+          "questSortOrder": 0,
+          "questLeftId": 3
+        },
+        "dialogueGroups": [
+          {
+            "timing": "before",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 1204100,
+            "status": "PRESENT",
+            "lines": [
+              {
+                "dialogueId": 1204100,
+                "text": "[00fc00]NpcName[-]：又来了一位生力军，我们现在正急需你这样的帮手。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440157572",
+                  "languageField": "stringCN",
+                  "sha256": "a2290c25834d3e8790be28cb8a55b98c87fa401669c7ccbe70d5ab8129cbe427",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": "1",
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1204101,
+                "text": "[00fc00]NpcName[-]：现在[ffff00]天阴教主欧阳红印[-]正在武林盟中作孽，你也赶紧行动起来，为中原武林出一份力吧。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440157573",
+                  "languageField": "stringCN",
+                  "sha256": "42fcc5c238d258663b00b0260ecd331c2f508b9946f9b19b2854acae8ee77b45",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1204102,
+                "text": "[00fc00]PlayerName[-]：我该怎么做呢？",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440157574",
+                  "languageField": "stringCN",
+                  "sha256": "90c0a1570e58e70857fbeeab06fdfb70c08b84b03090323ed2510b7cda9cb592",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1204103,
+                "text": "[00fc00]NpcName[-]：现在形势紧急，你先全副武装，穿上背包里的武器和门派外装，做好战斗的准备吧！",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440157575",
+                  "languageField": "stringCN",
+                  "sha256": "5fa9f6f19d0b8f8e9d885d1c892892b61d713e108ee5523b16b096f2471a8a03",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              }
+            ],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          }
+        ]
+      },
+      {
+        "key": "quest:1207:publisher",
+        "kind": "Quest",
+        "sourceId": 1207,
+        "role": "publisher",
+        "label": "不平静的江湖",
+        "labelSource": {
+          "table": "string_text_list",
+          "stringId": "64424510647",
+          "languageField": "stringCN",
+          "sha256": "8ec7d9f76ae3ed154f3e57056b0b4dc6c4410a06a61aa5e26a99d0b76b7bde4e",
+          "status": "PRESENT"
+        },
+        "headless": false,
+        "executionStatus": "unsupported-read-only",
+        "eligibilityEvaluated": false,
+        "sourceFields": {
+          "questTypeID": 1207,
+          "questFlags": {
+            "isWatchStatus": true,
+            "isAutoAccept": false,
+            "isAutoSubmit": false,
+            "isStoryMode": false,
+            "isEnterSceneAeap": false,
+            "isLeaveSceneAeap": false,
+            "isCantArchive": false,
+            "isCantCancel": false,
+            "isPendReqQuest": false,
+            "isAnyReqQuest": false,
+            "isAnyCondition": false,
+            "isCancelFailed": false,
+            "isRemoveFailed": false,
+            "isDescForever": false,
+            "isShowSubmit": false,
+            "isHideTracker": false,
+            "isCantSfxHint": false,
+            "isNeedJoinGuild": false,
+            "isSkippable": false,
+            "isHeadless": false,
+            "isCheckOnlyActvtJoinable": false,
+            "isReferActvtWhenSubmit": false,
+            "isCantAcceptFullable": true,
+            "isCantSubmitFullable": true,
+            "isCantAcceptChequeFullable": false,
+            "isMapLimitHave": false,
+            "isCycleRemove": false,
+            "isPrivate": false
+          },
+          "questShow": 0,
+          "questClass": 2,
+          "questSubClass": 0,
+          "questPublisher": {
+            "objType": 2,
+            "objID": 13154
+          },
+          "questVerifier": {
+            "objType": 2,
+            "objID": 13422
+          },
+          "questGuider": {
+            "objType": 0,
+            "objID": 0
+          },
+          "questReferActvt": 0,
+          "questTimeMax": 0,
+          "questSameAsID": 0,
+          "questRepeatType": 0,
+          "questRepeatMax": 0,
+          "questLimitMapType": 0,
+          "questLimitMapID": 0,
+          "questReqMinLv": 1,
+          "questReqMaxLv": 0,
+          "questReqSect": 0,
+          "questReqCareer": 8,
+          "questReqGender": 0,
+          "questReqCamp": 0,
+          "questReqQuests": null,
+          "questReqCheques": null,
+          "questReqItems": null,
+          "questReqQuestion": {
+            "questionId": 0,
+            "optionId": 1
+          },
+          "questReqExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questInitCheques": null,
+          "questInitItems": null,
+          "questInitExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questRewardCheques": [
+            {
+              "chequeType": 1,
+              "chequeValue": 70,
+              "isExtra": false,
+              "chance": 0.0
+            }
+          ],
+          "questRewardItems": null,
+          "questRewardExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitTest": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitRevise": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questWatchPlay": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questConditions": [
+            {
+              "conditionType": 1,
+              "conditionIds": [
+                1004
+              ],
+              "conditionNum": 1,
+              "conditionArgs": [
+                4,
+                1207200
+              ],
+              "conditionFlags": [
+                false,
+                false
+              ],
+              "forNavInfo": {
+                "objType": 0,
+                "objID": 0
+              }
+            }
+          ],
+          "questScripts": [
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            }
+          ],
+          "questBeforeDialogues": [
+            1207100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questAfterDialogues": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questSkipCostID": 0,
+          "questSkipCost": 0,
+          "questCancelCostID": 0,
+          "questCancelCost": 10,
+          "questSortOrder": 0,
+          "questLeftId": 3
+        },
+        "dialogueGroups": [
+          {
+            "timing": "before",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 1207100,
+            "status": "PRESENT",
+            "lines": [
+              {
+                "dialogueId": 1207100,
+                "text": "[00fc00]NpcName[-]：又来了一位生力军，我们现在正急需你这样的帮手。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440160572",
+                  "languageField": "stringCN",
+                  "sha256": "a2290c25834d3e8790be28cb8a55b98c87fa401669c7ccbe70d5ab8129cbe427",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": "1",
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1207101,
+                "text": "[00fc00]NpcName[-]：现在[ffff00]天阴教主欧阳红印[-]正在武林盟中作孽，你也赶紧行动起来，为中原武林出一份力吧。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440160573",
+                  "languageField": "stringCN",
+                  "sha256": "42fcc5c238d258663b00b0260ecd331c2f508b9946f9b19b2854acae8ee77b45",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1207102,
+                "text": "[00fc00]PlayerName[-]：我该怎么做呢？",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440160574",
+                  "languageField": "stringCN",
+                  "sha256": "90c0a1570e58e70857fbeeab06fdfb70c08b84b03090323ed2510b7cda9cb592",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1207103,
+                "text": "[00fc00]NpcName[-]：现在形势紧急，你先全副武装，穿上背包里的武器和门派外装，做好战斗的准备吧！",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440160575",
+                  "languageField": "stringCN",
+                  "sha256": "5fa9f6f19d0b8f8e9d885d1c892892b61d713e108ee5523b16b096f2471a8a03",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              }
+            ],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          }
+        ]
+      },
+      {
+        "key": "quest:3001:publisher",
+        "kind": "Quest",
+        "sourceId": 3001,
+        "role": "publisher",
+        "label": "清风已去，唯尘飞扬4",
+        "labelSource": {
+          "table": "string_text_list",
+          "stringId": "64424512441",
+          "languageField": "stringCN",
+          "sha256": "e5d21824155b1226fa31dc9a67663e7a1e80e19a881dfbb638cd0741a26a0edd",
+          "status": "PRESENT"
+        },
+        "headless": false,
+        "executionStatus": "unsupported-read-only",
+        "eligibilityEvaluated": false,
+        "sourceFields": {
+          "questTypeID": 3001,
+          "questFlags": {
+            "isWatchStatus": true,
+            "isAutoAccept": false,
+            "isAutoSubmit": false,
+            "isStoryMode": false,
+            "isEnterSceneAeap": false,
+            "isLeaveSceneAeap": false,
+            "isCantArchive": false,
+            "isCantCancel": false,
+            "isPendReqQuest": false,
+            "isAnyReqQuest": false,
+            "isAnyCondition": false,
+            "isCancelFailed": false,
+            "isRemoveFailed": false,
+            "isDescForever": false,
+            "isShowSubmit": false,
+            "isHideTracker": false,
+            "isCantSfxHint": false,
+            "isNeedJoinGuild": false,
+            "isSkippable": false,
+            "isHeadless": false,
+            "isCheckOnlyActvtJoinable": false,
+            "isReferActvtWhenSubmit": false,
+            "isCantAcceptFullable": true,
+            "isCantSubmitFullable": true,
+            "isCantAcceptChequeFullable": false,
+            "isMapLimitHave": false,
+            "isCycleRemove": false,
+            "isPrivate": false
+          },
+          "questShow": 0,
+          "questClass": 2,
+          "questSubClass": 0,
+          "questPublisher": {
+            "objType": 2,
+            "objID": 13154
+          },
+          "questVerifier": {
+            "objType": 2,
+            "objID": 13154
+          },
+          "questGuider": {
+            "objType": 0,
+            "objID": 0
+          },
+          "questReferActvt": 0,
+          "questTimeMax": 0,
+          "questSameAsID": 0,
+          "questRepeatType": 0,
+          "questRepeatMax": 0,
+          "questLimitMapType": 0,
+          "questLimitMapID": 0,
+          "questReqMinLv": 3,
+          "questReqMaxLv": 0,
+          "questReqSect": 0,
+          "questReqCareer": 0,
+          "questReqGender": 0,
+          "questReqCamp": 0,
+          "questReqQuests": [
+            504
+          ],
+          "questReqCheques": null,
+          "questReqItems": null,
+          "questReqQuestion": {
+            "questionId": 0,
+            "optionId": 1
+          },
+          "questReqExtra": {
+            "scriptIDs": [
+              87
+            ],
+            "scriptArgs": [
+              null
+            ]
+          },
+          "questInitCheques": null,
+          "questInitItems": null,
+          "questInitExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questRewardCheques": [
+            {
+              "chequeType": 1,
+              "chequeValue": 650,
+              "isExtra": false,
+              "chance": 0.0
+            }
+          ],
+          "questRewardItems": null,
+          "questRewardExtra": {
+            "scriptIDs": [
+              280
+            ],
+            "scriptArgs": [
+              null
+            ]
+          },
+          "questSubmitTest": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitRevise": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questWatchPlay": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questConditions": [
+            {
+              "conditionType": 2,
+              "conditionIds": [
+                13154
+              ],
+              "conditionNum": 1,
+              "conditionArgs": [
+                2
+              ],
+              "conditionFlags": [
+                true,
+                false
+              ],
+              "forNavInfo": {
+                "objType": 0,
+                "objID": 0
+              }
+            }
+          ],
+          "questScripts": [
+            {
+              "scriptIDs": [
+                88
+              ],
+              "scriptArgs": [
+                null
+              ]
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": [
+                18
+              ],
+              "scriptArgs": [
+                null
+              ]
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            }
+          ],
+          "questBeforeDialogues": [
+            1270100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questAfterDialogues": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questSkipCostID": 0,
+          "questSkipCost": 0,
+          "questCancelCostID": 0,
+          "questCancelCost": 10,
+          "questSortOrder": 0,
+          "questLeftId": 0
+        },
+        "dialogueGroups": [
+          {
+            "timing": "before",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 1270100,
+            "status": "PRESENT",
+            "lines": [
+              {
+                "dialogueId": 1270100,
+                "text": "[00fc00]NpcName[-]：我恐怕是不行了。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223572",
+                  "languageField": "stringCN",
+                  "sha256": "b7e0275870d3d1cd21503fe4d9c61b855a278fd17aa1b4662eb1a6242270bcfc",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1270101,
+                "text": "[00fc00]NpcName[-]缓缓的说：我相信，红印教主一定不会善罢甘休，他一定会卷土重来，到时候，整个江山还要靠你们这些后辈……来拯救……",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223573",
+                  "languageField": "stringCN",
+                  "sha256": "426c42fc63530a66da348570282129f6585815246e6a6cf6852aded0bc2cebac",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1270102,
+                "text": "说完，[00fc00]NpcName[-]闭上了眼睛",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223574",
+                  "languageField": "stringCN",
+                  "sha256": "91857df2d7e60a45b39fda746c965a1276436663d3df02f8554818db72914034",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1270103,
+                "text": "突然，这里的场景离你，越来越远……",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223575",
+                  "languageField": "stringCN",
+                  "sha256": "f5c31a76f7ca1120203450c06528a7641d049b78b1ce405039c4b32eab7273cc",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              }
+            ],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          }
+        ]
+      },
+      {
+        "key": "quest:3001:verifier",
+        "kind": "Quest",
+        "sourceId": 3001,
+        "role": "verifier",
+        "label": "清风已去，唯尘飞扬4",
+        "labelSource": {
+          "table": "string_text_list",
+          "stringId": "64424512441",
+          "languageField": "stringCN",
+          "sha256": "e5d21824155b1226fa31dc9a67663e7a1e80e19a881dfbb638cd0741a26a0edd",
+          "status": "PRESENT"
+        },
+        "headless": false,
+        "executionStatus": "unsupported-read-only",
+        "eligibilityEvaluated": false,
+        "sourceFields": {
+          "questTypeID": 3001,
+          "questFlags": {
+            "isWatchStatus": true,
+            "isAutoAccept": false,
+            "isAutoSubmit": false,
+            "isStoryMode": false,
+            "isEnterSceneAeap": false,
+            "isLeaveSceneAeap": false,
+            "isCantArchive": false,
+            "isCantCancel": false,
+            "isPendReqQuest": false,
+            "isAnyReqQuest": false,
+            "isAnyCondition": false,
+            "isCancelFailed": false,
+            "isRemoveFailed": false,
+            "isDescForever": false,
+            "isShowSubmit": false,
+            "isHideTracker": false,
+            "isCantSfxHint": false,
+            "isNeedJoinGuild": false,
+            "isSkippable": false,
+            "isHeadless": false,
+            "isCheckOnlyActvtJoinable": false,
+            "isReferActvtWhenSubmit": false,
+            "isCantAcceptFullable": true,
+            "isCantSubmitFullable": true,
+            "isCantAcceptChequeFullable": false,
+            "isMapLimitHave": false,
+            "isCycleRemove": false,
+            "isPrivate": false
+          },
+          "questShow": 0,
+          "questClass": 2,
+          "questSubClass": 0,
+          "questPublisher": {
+            "objType": 2,
+            "objID": 13154
+          },
+          "questVerifier": {
+            "objType": 2,
+            "objID": 13154
+          },
+          "questGuider": {
+            "objType": 0,
+            "objID": 0
+          },
+          "questReferActvt": 0,
+          "questTimeMax": 0,
+          "questSameAsID": 0,
+          "questRepeatType": 0,
+          "questRepeatMax": 0,
+          "questLimitMapType": 0,
+          "questLimitMapID": 0,
+          "questReqMinLv": 3,
+          "questReqMaxLv": 0,
+          "questReqSect": 0,
+          "questReqCareer": 0,
+          "questReqGender": 0,
+          "questReqCamp": 0,
+          "questReqQuests": [
+            504
+          ],
+          "questReqCheques": null,
+          "questReqItems": null,
+          "questReqQuestion": {
+            "questionId": 0,
+            "optionId": 1
+          },
+          "questReqExtra": {
+            "scriptIDs": [
+              87
+            ],
+            "scriptArgs": [
+              null
+            ]
+          },
+          "questInitCheques": null,
+          "questInitItems": null,
+          "questInitExtra": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questRewardCheques": [
+            {
+              "chequeType": 1,
+              "chequeValue": 650,
+              "isExtra": false,
+              "chance": 0.0
+            }
+          ],
+          "questRewardItems": null,
+          "questRewardExtra": {
+            "scriptIDs": [
+              280
+            ],
+            "scriptArgs": [
+              null
+            ]
+          },
+          "questSubmitTest": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questSubmitRevise": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questWatchPlay": {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          "questConditions": [
+            {
+              "conditionType": 2,
+              "conditionIds": [
+                13154
+              ],
+              "conditionNum": 1,
+              "conditionArgs": [
+                2
+              ],
+              "conditionFlags": [
+                true,
+                false
+              ],
+              "forNavInfo": {
+                "objType": 0,
+                "objID": 0
+              }
+            }
+          ],
+          "questScripts": [
+            {
+              "scriptIDs": [
+                88
+              ],
+              "scriptArgs": [
+                null
+              ]
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            },
+            {
+              "scriptIDs": [
+                18
+              ],
+              "scriptArgs": [
+                null
+              ]
+            },
+            {
+              "scriptIDs": null,
+              "scriptArgs": null
+            }
+          ],
+          "questBeforeDialogues": [
+            1270100,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questAfterDialogues": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "questSkipCostID": 0,
+          "questSkipCost": 0,
+          "questCancelCostID": 0,
+          "questCancelCost": 10,
+          "questSortOrder": 0,
+          "questLeftId": 0
+        },
+        "dialogueGroups": [
+          {
+            "timing": "before",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 1270100,
+            "status": "PRESENT",
+            "lines": [
+              {
+                "dialogueId": 1270100,
+                "text": "[00fc00]NpcName[-]：我恐怕是不行了。",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223572",
+                  "languageField": "stringCN",
+                  "sha256": "b7e0275870d3d1cd21503fe4d9c61b855a278fd17aa1b4662eb1a6242270bcfc",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1270101,
+                "text": "[00fc00]NpcName[-]缓缓的说：我相信，红印教主一定不会善罢甘休，他一定会卷土重来，到时候，整个江山还要靠你们这些后辈……来拯救……",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223573",
+                  "languageField": "stringCN",
+                  "sha256": "426c42fc63530a66da348570282129f6585815246e6a6cf6852aded0bc2cebac",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1270102,
+                "text": "说完，[00fc00]NpcName[-]闭上了眼睛",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223574",
+                  "languageField": "stringCN",
+                  "sha256": "91857df2d7e60a45b39fda746c965a1276436663d3df02f8554818db72914034",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              },
+              {
+                "dialogueId": 1270103,
+                "text": "突然，这里的场景离你，越来越远……",
+                "textSource": {
+                  "table": "string_text_list",
+                  "stringId": "137440223575",
+                  "languageField": "stringCN",
+                  "sha256": "f5c31a76f7ca1120203450c06528a7641d049b78b1ce405039c4b32eab7273cc",
+                  "status": "PRESENT"
+                },
+                "type": 0,
+                "typeName": "Normal",
+                "who": 0,
+                "whoName": null,
+                "whoNameSource": null,
+                "keep": 0,
+                "param": 0,
+                "sourceTitle": null,
+                "sourceTitleNotUsedAsText": true,
+                "placeholdersExpanded": false,
+                "behaviorExecutionEnabled": false
+              }
+            ],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "before",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Accept",
+            "index": 0,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Finish",
+            "index": 1,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Failed",
+            "index": 2,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Cancel",
+            "index": 3,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          },
+          {
+            "timing": "after",
+            "phase": "Submit",
+            "index": 4,
+            "groupId": 0,
+            "status": "NOT_CONFIGURED",
+            "lines": [],
+            "executionStatus": "unsupported-read-only"
+          }
+        ]
+      }
+    ],
+    "suppressedQuestReferences": [],
+    "taskExecutionEnabled": false,
+    "rewardExecutionEnabled": false,
+    "readOnlySourceInspection": true
+  },
+  "repo_resource": "config/new-configured-world/npc-readonly-source.v1.json.gz",
+  "resource_included": false
+}

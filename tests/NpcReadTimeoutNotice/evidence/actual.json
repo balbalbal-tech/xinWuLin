@@ -1,0 +1,163 @@
+{
+  "actual_checks": 18,
+  "compile_exit": 0,
+  "run_exit": 0,
+  "guard_exit": 0,
+  "readonly_outer_exit": 0,
+  "compiler_warnings": [
+    "CS2023: /noconfig in response file ignored"
+  ],
+  "original_raw_identity_sha256": "cc00259e106dbede15a4927b7452c7b5f42ddcae85597e395dde5e516e9a1039",
+  "mvid": "7900c2e7-0d48-4199-a8dc-7deecbcc400b",
+  "documents": [
+    {
+      "file": "GlobalUsings.cs",
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "file": "New_ConfiguredNpcReadClientState.cs",
+      "sha256": "af829e6ee0c32bbf2e3bfe4911c689ad89959d582e19b8d4f5c798a9ada33ac7"
+    },
+    {
+      "file": "New_ConfiguredNpcReadExpiryNotice.cs",
+      "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+    },
+    {
+      "file": "Program.cs",
+      "sha256": "20a5acf69e516eae4800fe24f719713e42ac092184ef71524910047af1c4afc8"
+    }
+  ],
+  "embedded": [
+    {
+      "file": "GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "file": "New_ConfiguredNpcReadClientState.cs",
+      "bytes": 4139,
+      "sha256": "af829e6ee0c32bbf2e3bfe4911c689ad89959d582e19b8d4f5c798a9ada33ac7"
+    },
+    {
+      "file": "New_ConfiguredNpcReadExpiryNotice.cs",
+      "bytes": 811,
+      "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+    },
+    {
+      "file": "Program.cs",
+      "bytes": 5227,
+      "sha256": "20a5acf69e516eae4800fe24f719713e42ac092184ef71524910047af1c4afc8"
+    }
+  ],
+  "assembly_references": [
+    {
+      "name": "System.Runtime",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "version": "1.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "System.Console",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Security.Cryptography",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Text.Json",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "cc7b13ffcd2ddd51"
+    },
+    {
+      "name": "System.Linq",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    }
+  ],
+  "shared_raw_identity": {
+    "assembly_name": "Jianxia2.Shared",
+    "mvid": "bf5518ed-7c95-4588-87c3-a443214e9567"
+  },
+  "artifacts": {
+    "NpcTimeout18.dll": {
+      "bytes": 14848,
+      "sha256": "bb0c87cf98ac78ffacf18a20b0882275268a3899572fbbfa2d97460e99cb3add"
+    },
+    "NpcTimeout18.pdb": {
+      "bytes": 16200,
+      "sha256": "8278d4a217926798f64939832f0e6351495d17be46874999b70ff9f2e10121cc"
+    },
+    "identity.json": {
+      "bytes": 3057,
+      "sha256": "cc00259e106dbede15a4927b7452c7b5f42ddcae85597e395dde5e516e9a1039"
+    },
+    "report.json": {
+      "bytes": 64,
+      "sha256": "8016da4891ffe19e583d3f2c54c3b2ee70031770b916baf0764f8116fb98bae9"
+    },
+    "compile.log": {
+      "bytes": 215,
+      "sha256": "06382dafcbb3a45eb607878b417287d502b27f85890675b396958828517d2086"
+    },
+    "run.log": {
+      "bytes": 703,
+      "sha256": "488faede9e33049bcd55e81356c1c70492e7f8340dc0d56de976b245a7473683"
+    },
+    "Jianxia2.Shared.dll": {
+      "bytes": 3646976,
+      "sha256": "6421876ae034b0ebe4a34d9e76fb45b05fc3968c2b9e16d3314fa62b5c2aec55"
+    },
+    "MobileWorldProtocol.dll": {
+      "bytes": 254976,
+      "sha256": "4bee086e79e3e3d3658365c4c6a0ceeaaa4174e3fb000029e3ca927350f37ba9"
+    },
+    "MobileAttributeProtocol.dll": {
+      "bytes": 19456,
+      "sha256": "d00fef6761780e9f3fdf3612de924d6253c1cfd24ba8208a2432a5115463b338"
+    },
+    "NpcTimeout18.runtimeconfig.json": {
+      "bytes": 175,
+      "sha256": "4071b0eccdf679107e62ab96854cfef532318995aec667ea6ea02ab9b77ec122"
+    }
+  },
+  "log_projection": [
+    {
+      "file": "evidence/compile.log",
+      "original_sha256": "06382dafcbb3a45eb607878b417287d502b27f85890675b396958828517d2086",
+      "published_sha256": "06382dafcbb3a45eb607878b417287d502b27f85890675b396958828517d2086",
+      "transform": "none"
+    },
+    {
+      "file": "evidence/run.log",
+      "original_sha256": "488faede9e33049bcd55e81356c1c70492e7f8340dc0d56de976b245a7473683",
+      "published_sha256": "488faede9e33049bcd55e81356c1c70492e7f8340dc0d56de976b245a7473683",
+      "transform": "none"
+    }
+  ],
+  "fullClient": {
+    "status": "COMPILE_AND_RAW_VERIFIED_NOT_EXECUTED",
+    "evidence": "fullclient.json",
+    "warnings": 0,
+    "CPU_warning_still_preserved": true
+  },
+  "scope": "State/helper/catalog/JSON CPU; not Main UI, transport, Auth, Store or original-game semantics"
+}

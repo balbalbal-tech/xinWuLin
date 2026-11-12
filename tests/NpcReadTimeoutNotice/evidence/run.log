@@ -1,0 +1,19 @@
+CHECK before_deadline_no_notice
+CHECK exact30_preserves_strict_greater_deadline
+CHECK initial_no_reply_capture_before_clear
+CHECK repeat_expiry_no_notice
+CHECK cancelled_no_notice
+CHECK reopen_sequences_not_reused
+CHECK new_open_not_old_timeout
+CHECK selector_only_pending_existing_menu
+CHECK selector_only_idle_existing_menu
+CHECK fixed_catalog_input
+CHECK actual_catalog_json_state_admission_a
+CHECK idle_menu_exact30_not_expired
+CHECK real_idle_menu_expiry
+CHECK actual_catalog_json_state_admission_b
+CHECK real_read_pending_retains_accepted_menu
+CHECK pending_read_exact30_not_expired
+CHECK real_pending_read_expiry
+CHECK count
+PASS 18 (actual state/catalog/json and selector checks; not Main/Host)
