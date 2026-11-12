@@ -1,0 +1,1155 @@
+{
+  "base_commit": "708fee99f910df336de670d3f05785e980ef4661",
+  "base_tree": "5096fb76cd14d8017f0b6429770e169f6d127268",
+  "source_initial_ref": "bc30c09db1a29bbcb66313b1d39f219627296388",
+  "production_changes": [
+    {
+      "path": "client/Business/BusinessMain.MobileCombat.cs",
+      "base_commit": "708fee99f910df336de670d3f05785e980ef4661",
+      "base_git_blob": "5cb9ccd308ffce915c469697247ceb321f388b7a",
+      "base_bytes": 9604,
+      "base_sha256": "d4178e496627aaa1589be7f0c58de9dd320ecaafeb942fea709505bff0261fc4",
+      "new_bytes": 10294,
+      "new_sha256": "b236bb92783418ead0e892e5e1e0b2fcfd1f92f31d792283f3a2e14db8792561"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+      "base_commit": "708fee99f910df336de670d3f05785e980ef4661",
+      "base_git_blob": "53fd322e8726e53f2a17286c777a8204ef60d618",
+      "base_bytes": 3824,
+      "base_sha256": "d11ada2e9ca11b4e8bdd7a4e0266d31e485d9370568fd5722275284123f0eff7",
+      "new_bytes": 4048,
+      "new_sha256": "c1b7004a9f0bb7f106d125c3d4c188f75b40ed468ae8664e2a785e4cd5fd0cb8"
+    }
+  ],
+  "intermediate_compile_base_commit": "4e90df9e20d4c716190baf602b1dfd1d5681cf2e",
+  "intermediate_compile_base_tree": "c10ff3224145ab56a3dd078217753a18d853b2d9",
+  "inherited_View": {
+    "path": "client/UI/NewDefault1267View.cs",
+    "sha256": "46d0f217240ee6a4c36cf5a4c293f95c58eefbc15cdf7723a3f0e970a5d48962",
+    "git_blob": "9839c134f3f918418b7700d4c0a8793462d0bdb7"
+  },
+  "official_advance_chain": [
+    {
+      "base": "6cea450c7dac459954e981e218e77a1d3e1e83e1",
+      "head": "1ffb816dd368d9a9bc39bc7aac7fc7b5e935532e",
+      "total_commits": 1,
+      "files": [
+        {
+          "filename": "docs/qa/map25-sorter-boundaries-20261112.md",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/ACTUAL-COMPILE.log",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/ACTUAL-ENGINE.log",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/ACTUAL-RECEIPT-PROJECTIONS.json",
+          "status": "added",
+          "additions": 214,
+          "deletions": 0,
+          "changes": 214,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/ACTUAL-RUN.log",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/AssemblyInfo.cs",
+          "status": "added",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/COMPILE-IDENTITY.json",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/DEPENDENCIES.json",
+          "status": "added",
+          "additions": 672,
+          "deletions": 0,
+          "changes": 672,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/EXPECTED.json",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/GlobalUsings.cs",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/MAP25-METADATA.json",
+          "status": "added",
+          "additions": 47,
+          "deletions": 0,
+          "changes": 47,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/PACKAGE-PINS.json",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/README.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/SOURCE-IDENTITY.json",
+          "status": "added",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/SorterBoundaryProbe.cs",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/TargetFramework.cs",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Map25SorterBoundaryChecks/reproduce.py",
+          "status": "added",
+          "additions": 33,
+          "deletions": 0,
+          "changes": 33,
+          "previous_filename": null
+        }
+      ],
+      "raw_evidence_sha256": "2b4842abf44cc82fc03766842ee92738964889e4db720ac535504500ed86ccd1"
+    },
+    {
+      "base": "1ffb816dd368d9a9bc39bc7aac7fc7b5e935532e",
+      "head": "bc30c09db1a29bbcb66313b1d39f219627296388",
+      "total_commits": 1,
+      "files": [
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/BUILD-IDENTITY.json",
+          "status": "added",
+          "additions": 1858,
+          "deletions": 0,
+          "changes": 1858,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/LOADED-ASSEMBLIES.json",
+          "status": "added",
+          "additions": 209,
+          "deletions": 0,
+          "changes": 209,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/README.md",
+          "status": "added",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/RESULT.json",
+          "status": "added",
+          "additions": 347,
+          "deletions": 0,
+          "changes": 347,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/a1-compile.stdout.log",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/a1-to-a2-Program.diff",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/consumer-compile.stdout.log",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/mobile-combat-number-consumer-2026-11-12/consumer-run.stdout.log",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/CASES.json",
+          "status": "added",
+          "additions": 129,
+          "deletions": 0,
+          "changes": 129,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/COMPILED-SOURCES.json",
+          "status": "added",
+          "additions": 79,
+          "deletions": 0,
+          "changes": 79,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/Fixture.cs",
+          "status": "added",
+          "additions": 198,
+          "deletions": 0,
+          "changes": 198,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/GlobalUsings.cs",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/LoadedIdentity.cs",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/Program.cs",
+          "status": "added",
+          "additions": 149,
+          "deletions": 0,
+          "changes": 149,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/README.md",
+          "status": "added",
+          "additions": 41,
+          "deletions": 0,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/SOURCE-BINDINGS.json",
+          "status": "added",
+          "additions": 169,
+          "deletions": 0,
+          "changes": 169,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/SOURCE-PINS.json",
+          "status": "added",
+          "additions": 152,
+          "deletions": 0,
+          "changes": 152,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/check_sources.py",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/Changed.Branch.cs",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/Combat.Declarations.cs",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/Combat.Methods.cs",
+          "status": "added",
+          "additions": 114,
+          "deletions": 0,
+          "changes": 114,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/Combat.Predicates.cs",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/Health.Branch.cs",
+          "status": "added",
+          "additions": 30,
+          "deletions": 0,
+          "changes": 30,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/NumberAdmission.Source.cs",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/NumberQueue.Source.cs",
+          "status": "added",
+          "additions": 85,
+          "deletions": 0,
+          "changes": 85,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/generated/Reply.Source.cs",
+          "status": "added",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/MobileCombatNumberConsumer.Checks/run_checks.py",
+          "status": "added",
+          "additions": 152,
+          "deletions": 0,
+          "changes": 152,
+          "previous_filename": null
+        }
+      ],
+      "raw_evidence_sha256": "648a713b4a3eb239b91f8109b1b3060c5c1bf88b63136d1c5607077c1847c0f7"
+    },
+    {
+      "base": "bc30c09db1a29bbcb66313b1d39f219627296388",
+      "head": "d5d1e3efa22cc5f93290b427bc78d6fcb223d310",
+      "total_commits": 1,
+      "files": [
+        {
+          "filename": "docs/FEATURE-GAPS.md",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/map-status-evidence-20261112.json",
+          "status": "modified",
+          "additions": 52,
+          "deletions": 0,
+          "changes": 52,
+          "previous_filename": null
+        }
+      ],
+      "raw_evidence_sha256": "52a0a510272aeeb8ca5a55e894da0798f0829994a2585841dfffd7f938c6c473"
+    },
+    {
+      "base": "d5d1e3efa22cc5f93290b427bc78d6fcb223d310",
+      "head": "1939041ce62b46dfe2a12f941a429d2b1dd9691a",
+      "total_commits": 1,
+      "files": [
+        {
+          "filename": "docs/qa/configured-actor-coordinate-leaf-20261112.md",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/ACTUAL-CLEANUP.json",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/ACTUAL-COMPILE.log",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/ACTUAL-ENGINE.log",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/ACTUAL-RECEIPT-PROJECTIONS.json",
+          "status": "added",
+          "additions": 160,
+          "deletions": 0,
+          "changes": 160,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/ACTUAL-RUN.log",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/AssemblyInfo.cs",
+          "status": "added",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/COMPILE-IDENTITY.json",
+          "status": "added",
+          "additions": 39,
+          "deletions": 0,
+          "changes": 39,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/CoordinateLeafChecks.deps.json",
+          "status": "added",
+          "additions": 73,
+          "deletions": 0,
+          "changes": 73,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/CoordinateLeafChecks.runtimeconfig.json",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/CoordinateLeafProbe.cs",
+          "status": "added",
+          "additions": 52,
+          "deletions": 0,
+          "changes": 52,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/DEPENDENCIES.json",
+          "status": "added",
+          "additions": 672,
+          "deletions": 0,
+          "changes": 672,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/EXPECTED.json",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/GlobalUsings.cs",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/HISTORICAL-FAILURES.json",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/INPUT-IDENTITIES.json",
+          "status": "added",
+          "additions": 50,
+          "deletions": 0,
+          "changes": 50,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/MODULE-IDENTITIES.json",
+          "status": "added",
+          "additions": 67,
+          "deletions": 0,
+          "changes": 67,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/PACKAGE-PINS.json",
+          "status": "added",
+          "additions": 98,
+          "deletions": 0,
+          "changes": 98,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/PRIOR-NATIVE-GROUND-ORACLE.json",
+          "status": "added",
+          "additions": 89,
+          "deletions": 0,
+          "changes": 89,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/PRODUCTION-SOURCES.json",
+          "status": "added",
+          "additions": 84,
+          "deletions": 0,
+          "changes": 84,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/README.md",
+          "status": "added",
+          "additions": 14,
+          "deletions": 0,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/Supervisor.gd",
+          "status": "added",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/Supervisor.tscn",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/TargetFramework.cs",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/project.godot",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/ConfiguredActorCoordinateLeafChecks/reproduce.py",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        }
+      ],
+      "raw_evidence_sha256": "54d0f5f28fde704139882e5df15bb8512c6435bd49029d94721d465f13fd0e9a"
+    },
+    {
+      "base": "1939041ce62b46dfe2a12f941a429d2b1dd9691a",
+      "head": "c0ccbe018ffdef99ca16f74d72a07a12afdd6ba8",
+      "total_commits": 1,
+      "files": [
+        {
+          "filename": "docs/qa/road-presentation-motion-cpu-20261112.md",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/ACTUAL-COMPILE.log",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/ACTUAL-RECEIPT-PROJECTION.json",
+          "status": "added",
+          "additions": 93,
+          "deletions": 0,
+          "changes": 93,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/ACTUAL-REPORT.json",
+          "status": "added",
+          "additions": 112,
+          "deletions": 0,
+          "changes": 112,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/ACTUAL-RUN.log",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/COMPILE-IDENTITY.json",
+          "status": "added",
+          "additions": 26,
+          "deletions": 0,
+          "changes": 26,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/DEPENDENCIES.json",
+          "status": "added",
+          "additions": 663,
+          "deletions": 0,
+          "changes": 663,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/EXPECTED.json",
+          "status": "added",
+          "additions": 112,
+          "deletions": 0,
+          "changes": 112,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/INPUT-IDENTITIES.json",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/PACKAGE-PINS.json",
+          "status": "added",
+          "additions": 50,
+          "deletions": 0,
+          "changes": 50,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/Program.cs",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/README.md",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/SOURCE-IDENTITIES.json",
+          "status": "added",
+          "additions": 83,
+          "deletions": 0,
+          "changes": 83,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/RoadPresentationMotionCpuChecks/reproduce.py",
+          "status": "added",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28,
+          "previous_filename": null
+        }
+      ],
+      "raw_evidence_sha256": "7315e59a193b4158d00c1b82cb97fe564d5a1933391511815ea03a8f9a22fb4f"
+    },
+    {
+      "base": "c0ccbe018ffdef99ca16f74d72a07a12afdd6ba8",
+      "head": "4e90df9e20d4c716190baf602b1dfd1d5681cf2e",
+      "total_commits": 1,
+      "files": [
+        {
+          "filename": "client/UI/NewDefault1267View.cs",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 5,
+          "changes": 27,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/FULLCLIENT-ARTIFACTS.json",
+          "status": "added",
+          "additions": 34948,
+          "deletions": 0,
+          "changes": 34948,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/FULLCLIENT-INPUT-MANIFEST.json",
+          "status": "added",
+          "additions": 9322,
+          "deletions": 0,
+          "changes": 9322,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/FULLCLIENT-LOG-PINS.json",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/FULLCLIENT-REPRODUCTION.md",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/FULLCLIENT-RESULT.json",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/HISTORY.json",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/IDENTITY.json",
+          "status": "added",
+          "additions": 157,
+          "deletions": 0,
+          "changes": 157,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/README.md",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/RESULT.json",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/compile-v1-CS8602.log",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/compile-v2.log",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/nullable-successor.diff",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/offline-restore-client-project-graph.log",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qa/npc1267-layout-20261112/real-client-build-only.log",
+          "status": "added",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/ACTUAL-ENGINE.log",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/ACTUAL-RUN.log",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/AssemblyInfo.cs",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/Bootstrap.cs",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/Bootstrap.tscn",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/GlobalUsings.cs",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/Npc1267ReadingScene.deps.json",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/Npc1267ReadingScene.runtimeconfig.json",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/Probe.cs",
+          "status": "added",
+          "additions": 155,
+          "deletions": 0,
+          "changes": 155,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/README.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/SceneIdentity.cs",
+          "status": "added",
+          "additions": 116,
+          "deletions": 0,
+          "changes": 116,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/fixture-data/SourcePages.json",
+          "status": "added",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/prepare.py",
+          "status": "added",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/project.godot",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/source-contract.json",
+          "status": "added",
+          "additions": 273,
+          "deletions": 0,
+          "changes": 273,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/Npc1267LayoutScene/verify_terminal_log.py",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        }
+      ],
+      "raw_evidence_sha256": "4c004ae2a9caf4ebb1ab2f1e311fcc11a23eaae7c1450813445316b52503e77e"
+    }
+  ],
+  "final_4e90_to_708": {
+    "base": "4e90df9e20d4c716190baf602b1dfd1d5681cf2e",
+    "head": "708fee99f910df336de670d3f05785e980ef4661",
+    "files_added": 14,
+    "production_changes": 0,
+    "raw_evidence_sha256": "3472cfee248b3961545c67640b3dd11482eec3af9c0dcc6642d16f75aeede6d4",
+    "identity_addendum_sha256": "407615672786781ea4f2e6494585e6a2ef09c509404f487b67a9001900eb0bae"
+  },
+  "combined_inputs": {
+    "count": 1864,
+    "manifest_sha256": "db27427e6dc3288e7cda0502ae5c91316bc5883c7abdd5fcf0515914aa3828f4",
+    "unchanged_from_NPC_View_candidate": 1862,
+    "changed_Fuhu_files": 2
+  },
+  "source_identity_not_authentication": true,
+  "publication_parent_commit": "048c2bd4b2a208c2d3bcde71c71cc93e6b9fd5db",
+  "publication_parent_tree": "71245742a65b23baba4c4fb2b366ae3aadc9704b",
+  "final_708_to_048_identity_addendum": {
+    "base": "708fee99f910df336de670d3f05785e980ef4661",
+    "head": "048c2bd4b2a208c2d3bcde71c71cc93e6b9fd5db",
+    "files": [
+      {
+        "filename": "docs/qa/ordinary-revision-handoff-cpu-20261112.md",
+        "status": "added",
+        "additions": 15,
+        "deletions": 0,
+        "changes": 15,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/ACTUAL-COMPILE.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/ACTUAL-RECEIPT-PROJECTION.json",
+        "status": "added",
+        "additions": 99,
+        "deletions": 0,
+        "changes": 99,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/ACTUAL-REPORT.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/ACTUAL-RUN.log",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/COMPILE-IDENTITY.json",
+        "status": "added",
+        "additions": 30,
+        "deletions": 0,
+        "changes": 30,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/DEPENDENCIES.json",
+        "status": "added",
+        "additions": 666,
+        "deletions": 0,
+        "changes": 666,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/EXPECTED.json",
+        "status": "added",
+        "additions": 47,
+        "deletions": 0,
+        "changes": 47,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/NewOrdinaryMotionWireClient.cs",
+        "status": "added",
+        "additions": 52,
+        "deletions": 0,
+        "changes": 52,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/PACKAGE-PINS.json",
+        "status": "added",
+        "additions": 50,
+        "deletions": 0,
+        "changes": 50,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/Program.cs",
+        "status": "added",
+        "additions": 50,
+        "deletions": 0,
+        "changes": 50,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/README.md",
+        "status": "added",
+        "additions": 15,
+        "deletions": 0,
+        "changes": 15,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/SOURCE-IDENTITIES.json",
+        "status": "added",
+        "additions": 16,
+        "deletions": 0,
+        "changes": 16,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/OrdinaryRevisionHandoffCpuChecks/reproduce.py",
+        "status": "added",
+        "additions": 30,
+        "deletions": 0,
+        "changes": 30,
+        "previous_filename": null
+      }
+    ],
+    "production_changes": 0,
+    "raw_evidence_sha256": "e8679c587fd53da9f5c7ee55a9711094d637a50f68bed56bfd098407d3ef42a3"
+  }
+}

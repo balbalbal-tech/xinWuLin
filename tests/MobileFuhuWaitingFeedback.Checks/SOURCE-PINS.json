@@ -1,0 +1,131 @@
+{
+  "production_target_base": "bc30c09db1a29bbcb66313b1d39f219627296388",
+  "base_tree": "ad4e4746560952fe5e010c45aab61da130235580",
+  "sources": [
+    {
+      "path": "client/Business/BusinessMain.MobileCombat.cs",
+      "ref": "bc30c09db1a29bbcb66313b1d39f219627296388",
+      "git_blob": "5cb9ccd308ffce915c469697247ceb321f388b7a",
+      "target": true,
+      "bytes": 9604,
+      "sha256": "d4178e496627aaa1589be7f0c58de9dd320ecaafeb942fea709505bff0261fc4"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+      "ref": "bc30c09db1a29bbcb66313b1d39f219627296388",
+      "git_blob": "53fd322e8726e53f2a17286c777a8204ef60d618",
+      "target": true,
+      "bytes": 3824,
+      "sha256": "d11ada2e9ca11b4e8bdd7a4e0266d31e485d9370568fd5722275284123f0eff7"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.LuohanStop.cs",
+      "ref": "1ffb816dd368d9a9bc39bc7aac7fc7b5e935532e",
+      "git_blob": "0651590bcca331c75604459843fe7a5224e5a3c9",
+      "target": false,
+      "bytes": 7054,
+      "sha256": "a41714bfb6a5feb13d72f2cb58ec4b48cfd45b722e6ca0befa974c424845d262"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.RootChant.cs",
+      "ref": "1ffb816dd368d9a9bc39bc7aac7fc7b5e935532e",
+      "git_blob": "a9ec0d45f61ab36794018644ec3dbd5b5f6489a3",
+      "target": false,
+      "bytes": 1004,
+      "sha256": "1fc041f3fc0e8184856b81b5ac05875cef234d9f5d702379f618a7a0c9fb7969"
+    },
+    {
+      "path": "client/UI/GameUi.MobileFuhuCastbar.cs",
+      "ref": "1ffb816dd368d9a9bc39bc7aac7fc7b5e935532e",
+      "git_blob": "ce8187dc90672146c9e2bc56e7b87913207825cd",
+      "target": false,
+      "bytes": 1951,
+      "sha256": "e8a09c4a0ecabcc3714869872dad20d5918d409667cd2b7a850f8da173243b0f"
+    },
+    {
+      "path": "client/UI/GameUi.MobileCombatHud.cs",
+      "ref": "1ffb816dd368d9a9bc39bc7aac7fc7b5e935532e",
+      "git_blob": "23dd8b1437fcbf9e79910c451961ccb94730bdc1",
+      "target": false,
+      "bytes": 11186,
+      "sha256": "903d55e35606fb67f863daad70d13d3fce1b121fd261775bf387b4d1edba0d28"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "ref": "existing496 compiled-source context only; not a new current-main whole-file assertion",
+      "target": false,
+      "context": true,
+      "git_blob": "13b3ab05163911ef89758e5f9765fa4d834ff5ad",
+      "bytes": 35051,
+      "sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs",
+      "ref": "existing496 compiled-source context only; not a new current-main whole-file assertion",
+      "target": false,
+      "context": true,
+      "git_blob": "406092ca9b45b065ba4bdcf45e59414e283c732a",
+      "bytes": 2348,
+      "sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.HeroLife.cs",
+      "ref": "existing496 compiled-source context only; not a new current-main whole-file assertion",
+      "target": false,
+      "context": true,
+      "git_blob": "5d17655fb625619aa372626f9ffa7a4fb1438fc8",
+      "bytes": 8029,
+      "sha256": "e3346c3ef022c472df550dff9a228a0fd37e2d398c2582baf571e568ef88d3ff"
+    },
+    {
+      "path": "client/UI/GameUi.MobileCombatShortcutFeedback.cs",
+      "ref": "existing496 compiled-source context only; not a new current-main whole-file assertion",
+      "target": false,
+      "context": true,
+      "git_blob": "e1c25ab780ef3e119574e46dc97d44944cddb5b2",
+      "bytes": 1959,
+      "sha256": "0bd26cd988816614133aac1dc210a905a1cbe5820f111fdf39b4fb87a62e2863"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileFuhuTiming.cs",
+      "ref": "fixed recovered shared source; actual fixed496 WorldProtocol reference",
+      "context": true,
+      "target": false,
+      "git_blob": "15422da1b9dadc84f8d0e0fd74325f651d17fb9a",
+      "bytes": 1478,
+      "sha256": "9721156a0222136e7cc372d9c53f6aa74c2aac753f14b45b5c94f0cac5b547e7"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileCombatPracticeCodec.cs",
+      "ref": "fixed recovered shared source; actual fixed496 WorldProtocol reference",
+      "context": true,
+      "target": false,
+      "git_blob": "2e92d2bd217252a24265dc6c607b87ff7b3dfb28",
+      "bytes": 5430,
+      "sha256": "be4ecdd972ef5cbd82e2d1fbd8c2be14296075f587ca430e2d66a60545d4cd46"
+    }
+  ],
+  "publication_base": "708fee99f910df336de670d3f05785e980ef4661",
+  "publication_base_tree": "5096fb76cd14d8017f0b6429770e169f6d127268",
+  "production_changes": [
+    {
+      "path": "client/Business/BusinessMain.MobileCombat.cs",
+      "base_commit": "708fee99f910df336de670d3f05785e980ef4661",
+      "base_git_blob": "5cb9ccd308ffce915c469697247ceb321f388b7a",
+      "base_bytes": 9604,
+      "base_sha256": "d4178e496627aaa1589be7f0c58de9dd320ecaafeb942fea709505bff0261fc4",
+      "new_bytes": 10294,
+      "new_sha256": "b236bb92783418ead0e892e5e1e0b2fcfd1f92f31d792283f3a2e14db8792561"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+      "base_commit": "708fee99f910df336de670d3f05785e980ef4661",
+      "base_git_blob": "53fd322e8726e53f2a17286c777a8204ef60d618",
+      "base_bytes": 3824,
+      "base_sha256": "d11ada2e9ca11b4e8bdd7a4e0266d31e485d9370568fd5722275284123f0eff7",
+      "new_bytes": 4048,
+      "new_sha256": "c1b7004a9f0bb7f106d125c3d4c188f75b40ed468ae8664e2a785e4cd5fd0cb8"
+    }
+  ],
+  "source_scope": "12 source/context pins originally read at recorded refs. The two target files below use new hashes in this checkout. Unchanged-source identity advances are in QA SOURCE-IDENTITY.json."
+}

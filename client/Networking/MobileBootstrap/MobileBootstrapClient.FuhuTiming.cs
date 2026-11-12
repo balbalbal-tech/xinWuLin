@@ -4,7 +4,12 @@ using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
 public readonly record struct MobileCombatFuhuCastbarSnapshot(bool Active, uint CastSerial, ulong CastInstance,
-    uint DurationMs, long RemainingMs);
+    uint DurationMs, long RemainingMs)
+{
+    // NEW presentation state only. Local time expiry is not a server-stage acknowledgement.
+    public bool AwaitingStage => !Active && CastSerial != 0 && CastInstance != 0 &&
+        DurationMs > 0 && RemainingMs == 0;
+}
 
 public sealed partial class MobileBootstrapClient
 {

@@ -1,0 +1,288 @@
+{
+  "status": "ACTUAL_CONTROLLED20_AND_SEPARATE_FULLCLIENT_COMPILE_PASS",
+  "base_commit": "708fee99f910df336de670d3f05785e980ef4661",
+  "production_files": 2,
+  "NEW_on_demand_explanation": true,
+  "always_visible_waiting_label": false,
+  "original_11046_L1_ProgressStage_UiSpecial": "UNKNOWN_NOT_ASSUMED_ZERO",
+  "a1": {
+    "compile_exit": 1,
+    "run_started": false,
+    "business_assertions": 0,
+    "compiler_errors": [
+      "CS1537"
+    ],
+    "compiler_warnings": 0,
+    "cause": "Redundant fixture global MobilePacket alias conflicts with alias in the whole unchanged production FuhuTiming source.",
+    "a2_fix": "Remove only the redundant fixture global alias; all other seven C# sources, two production candidates and twenty inputs/expectations unchanged.",
+    "failure_freeze_sha256": "aec1ff484f31e24f8889954f461196dad1521e5c8281f5cd78a8322efd640ec6",
+    "compile_log_raw": {
+      "bytes": 420,
+      "sha256": "a9bf2058a5d36046e123be2ea204faea99ae898cee05a492df9dbbc363b09827"
+    },
+    "cleanup_raw": {
+      "bytes": 882,
+      "sha256": "b114426c3fba5ca3e9b637d808cb7aa49819649fe2cd032cdc88fc6b325a62c6"
+    }
+  },
+  "cpu20": {
+    "status": "ACTUAL_FUHU_FEEDBACK20_PASS_NOT_FULL_CLIENT",
+    "candidate_manifest_sha256": "59f1c2fec13bcc25c1341d3d6ec6d31bacb408a5adf18e0f0d4a90f9fe7a1e29",
+    "actual_exit_codes": [
+      0,
+      0
+    ],
+    "scenarios": 20,
+    "compiler_warnings": 0,
+    "compiler_errors": 0,
+    "dll": {
+      "path": "cpu-artifacts/MobileFuhuWaitingFeedback.feedback.Checks.dll",
+      "bytes": 41984,
+      "sha256": "0c31fcac0ada8f2bdfa036b061c9e7b16dd7afbd7f843566329c328ce377c648"
+    },
+    "pdb": {
+      "path": "cpu-artifacts/MobileFuhuWaitingFeedback.feedback.Checks.pdb",
+      "bytes": 25616,
+      "sha256": "bedcbe8e2fc032ce74dd02ef9aab4f942e565bdf37c5954d8c1a1a33db34c35d"
+    },
+    "mvid": "d760f744-2154-49b0-b9c9-04ec20b83e69",
+    "fresh_PDB_documents": 8,
+    "all_embedded_sources": 8,
+    "production_modules": 3,
+    "total_managed_modules": 24,
+    "actual_fullname_validation": "simple name plus exact SHA/MVID; not full version/culture/token string",
+    "total_seconds": 4.732,
+    "peak_RSS_including_supervisor": 188796928,
+    "scope": "NEW on-demand Fuhu waiting explanation: whole candidate FuhuTiming source, exact RequireCombatTarget/AddCombatEvent and pure Business feedback helper, actual ordinary82/83/scope. Controlled capability/ownership/life/clock; notReady is supplied instead of executing five-second Tick. No full197/Pump/RootChant getter/UI/Auth/Directory/Store/Host/socket/Actor/FX; no automatic always-visible label. Full Client integration requires a separate compile window.",
+    "full_Client_integration_compiled": false,
+    "actual_five_second_Tick_RootChant_getter_or_UI": false
+  },
+  "fullClient": {
+    "status": "ACTUAL_COMBINED_FUHU_NPC_FULL_CLIENT_COMPILE_PASS_NOT_RUNTIME",
+    "actual_exit_codes": [
+      0,
+      0
+    ],
+    "warnings": 0,
+    "errors": 0,
+    "total_seconds": 122.242,
+    "peak_sampled_RSS_including_supervisor": 3085520896,
+    "sampled_allocated_output_peak": 143527936,
+    "fixed_input_pins": 14817,
+    "copied_build_inputs": 1864,
+    "Client_actual_compile_sources": 1531,
+    "Client_generated_sources": 2480,
+    "all_generated_sources_embedded": true,
+    "all_analyzers_and_Godot_generators_retained": true,
+    "projects": [
+      {
+        "name": "Jianxia2.Client",
+        "mvid": "a4f4c1cf-4e79-49e8-80ee-42d74fe2333d",
+        "source_documents": 1531,
+        "generated_documents": 2480,
+        "dll": {
+          "path": "fullclient-output/project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+          "bytes": 19804160,
+          "sha256": "c655067e705147f4375ed14a4323da435059fd2f0d7d36b00e4b8386e10f1670"
+        },
+        "pdb": {
+          "path": "fullclient-output/project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+          "bytes": 5583168,
+          "sha256": "e91f82fe0d0280ce6b8e9b4f4c864e86b27b97e214cb0a5311679289cce2c1cf"
+        }
+      },
+      {
+        "name": "Jianxia2.Shared",
+        "mvid": "c5796401-a8c1-491e-855b-61511f53cb07",
+        "source_documents": 272,
+        "generated_documents": 0,
+        "dll": {
+          "path": "fullclient-output/project/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+          "bytes": 3646976,
+          "sha256": "79da8ced9b0c20784a8c45e0e580da456d861f311532cfd5b5d8e46ba2671e78"
+        },
+        "pdb": {
+          "path": "fullclient-output/project/shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+          "bytes": 662740,
+          "sha256": "4307e76e42669c3f0a56862a05b25f46f88b7e0df95b7b7a5cfb7714fe643d50"
+        }
+      },
+      {
+        "name": "MobileWorldProtocol",
+        "mvid": "d3dc2207-6f95-4108-9a06-9c66e59da7e2",
+        "source_documents": 34,
+        "generated_documents": 0,
+        "dll": {
+          "path": "fullclient-output/project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+          "bytes": 254976,
+          "sha256": "f2d2815e58c57eef73823e45787b1d3b5a25067393613bf9cb844b8de1a63d38"
+        },
+        "pdb": {
+          "path": "fullclient-output/project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.pdb",
+          "bytes": 83416,
+          "sha256": "b136536888cc5e2d5d01229fb66091453ec4c6436b5db802a0d503151d7d2af4"
+        }
+      },
+      {
+        "name": "MobileAttributeProtocol",
+        "mvid": "4225896e-6dc5-4755-a211-3f825d76627f",
+        "source_documents": 5,
+        "generated_documents": 0,
+        "dll": {
+          "path": "fullclient-output/project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+          "bytes": 19456,
+          "sha256": "7bcb9a896789efa70507b9490417cd322813d6a15b6ce84d6b9e58d868aab3b6"
+        },
+        "pdb": {
+          "path": "fullclient-output/project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.pdb",
+          "bytes": 13596,
+          "sha256": "92f1b2ba00879eaf70c1460b9ad061397ff337ae36ceb8789ad2106dc39cdbbc"
+        }
+      }
+    ],
+    "changed_production_sources": [
+      {
+        "path": "client/Business/BusinessMain.MobileCombat.cs",
+        "sha256": "b236bb92783418ead0e892e5e1e0b2fcfd1f92f31d792283f3a2e14db8792561"
+      },
+      {
+        "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+        "sha256": "c1b7004a9f0bb7f106d125c3d4c188f75b40ed468ae8664e2a785e4cd5fd0cb8"
+      }
+    ],
+    "inherited_NPC_View_actual_PDB_checksum": "46d0f217240ee6a4c36cf5a4c293f95c58eefbc15cdf7723a3f0e970a5d48962",
+    "independent_cleanup_utc": "2026-11-12T15:01:28Z",
+    "narrow20_is_separate_controlled_run": true,
+    "a1_compile_failure_preserved": true,
+    "Client_Main_Auth_Directory_Store_Host_UI_native_executed": false,
+    "original11046L1_ProgressStage_UiSpecial_remains_unknown": true
+  },
+  "identity": {
+    "narrow_raw_outer": {
+      "bytes": 3764,
+      "sha256": "651b2e36c8a10e08f6c76506b2e3f1f51b02ee3b00e4146117a2fcbcc9d24183"
+    },
+    "narrow_raw_receipt": {
+      "bytes": 12229,
+      "sha256": "f3bf4bb4fe857a3eae43f22d665c925954b28547eb50d289c20a2362a811c0f3"
+    },
+    "narrow_actual_freeze": {
+      "bytes": 1065,
+      "sha256": "51dd8cbd8540fe268d9ca32beb03c69ccf9cebbf1028a7953af808d47f09ae10"
+    },
+    "full_raw_outer": {
+      "bytes": 4637,
+      "sha256": "73d10c8d52eb3ce7070217c3b054c4ec56023804987743aff95c417f4df0e6fd"
+    },
+    "full_raw_receipt": {
+      "bytes": 13536,
+      "sha256": "012ad1e7563b0bfd09de2d619b168eae3b9e81cc87be1c0dacdb97f4c84cd50c"
+    },
+    "full_actual_freeze": {
+      "bytes": 1190,
+      "sha256": "7908ad09d72773c15dff07060564c7516b4bb70c635ace97e1987c363519da22"
+    }
+  },
+  "cleanup": {
+    "narrow": {
+      "status": "INDEPENDENT_POST_RUNTIME_CLEAR",
+      "original_pid_starts": [
+        [
+          5,
+          "2484340"
+        ],
+        [
+          29,
+          "2484438"
+        ]
+      ],
+      "three_actual_empty_scans": [
+        {
+          "ordinal": 1,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        },
+        {
+          "ordinal": 2,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        },
+        {
+          "ordinal": 3,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        }
+      ],
+      "flock_independently_reacquired": true,
+      "flock_released": true,
+      "lock_descriptor_closed": true,
+      "observed_utc": "2026-11-12T14:32:16Z",
+      "does_not_rely_only_on_guard_receipt": true
+    },
+    "fullClient": {
+      "status": "INDEPENDENT_FULL_CLIENT_RUNTIME_CLEAR",
+      "receipt_sha256": "012ad1e7563b0bfd09de2d619b168eae3b9e81cc87be1c0dacdb97f4c84cd50c",
+      "original_pid_starts": [
+        [
+          5,
+          "2648410"
+        ],
+        [
+          27,
+          "2648598"
+        ]
+      ],
+      "three_actual_empty_scans": [
+        {
+          "ordinal": 1,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        },
+        {
+          "ordinal": 2,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        },
+        {
+          "ordinal": 3,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        }
+      ],
+      "flock_independently_reacquired": true,
+      "flock_released": true,
+      "lock_descriptor_closed": true,
+      "observed_utc": "2026-11-12T15:01:28Z",
+      "does_not_rely_only_on_guard_receipt": true
+    }
+  },
+  "log_originals": {
+    "CPU-COMPILE.log": {
+      "bytes": 129,
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+    },
+    "CPU-RUN.log": {
+      "bytes": 983,
+      "sha256": "c3764b446f383c4492c862178e3f961ec3ffd61a3174e55a0fdca0524836e3aa"
+    },
+    "FULLCLIENT-RESTORE.log": {
+      "bytes": 680,
+      "sha256": "1b8aaa240c5bfb12f24a5225f8fdde719f2ec6ab349d3aae915b00edf1323138"
+    },
+    "FULLCLIENT-BUILD.log": {
+      "bytes": 786,
+      "sha256": "b65479451f5f71d4837b8453a540c31b189b2bb58776385e02e315f208fc2558"
+    }
+  },
+  "fullClient_independent_actual_review_sha256": "717d0a49ef9de209909f6e89727af2334fea5d823c24429e8e38d97b5b24050e",
+  "portable_recipe_executed": false,
+  "not_validated": [
+    "full197/2435 dispatch or Pump",
+    "actual five-second Tick or RootChant getter in CPU20",
+    "UI visibility/layout/native Actor/FX",
+    "Main/Auth/Directory/Store/Host/socket runtime",
+    "original11046L1 castrow equality"
+  ],
+  "publication_parent_commit": "048c2bd4b2a208c2d3bcde71c71cc93e6b9fd5db",
+  "publication_parent_tree": "71245742a65b23baba4c4fb2b366ae3aadc9704b"
+}

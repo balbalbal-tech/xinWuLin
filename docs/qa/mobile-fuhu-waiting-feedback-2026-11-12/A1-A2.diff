@@ -1,0 +1,10 @@
+--- a1/tests/MobileFuhuWaitingFeedback.Checks/GlobalUsings.cs
++++ a2/tests/MobileFuhuWaitingFeedback.Checks/GlobalUsings.cs
+@@ -5,7 +5,6 @@
+ global using System.Collections.Generic;
+ global using Jianxia2.Shared;
+ global using Jianxia2.MobileWorldProtocol;
+-global using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
+ global using New_OrdinaryObject = ProductionClient::Jianxia2.Client.Networking.OrdinaryObjects.New_OrdinaryObject;
+ global using New_OrdinaryRenderScope = ProductionClient::Jianxia2.Client.Networking.OrdinaryObjects.New_OrdinaryRenderScope;
+ global using OrdinaryAdmissionPolicy = ProductionClient::Jianxia2.Client.Networking.OrdinaryObjects.OrdinaryAdmissionPolicy;

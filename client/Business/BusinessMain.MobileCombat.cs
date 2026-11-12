@@ -23,6 +23,13 @@ public partial class BusinessMain
         lesson is { Enabled: true, Saved: true, PolicyId: "new-mobile-l2-practice-gs35-v1", ContactKey: "yesou" } &&
         skillId is 35 or 36 or 38 or 39 or 41 or 46 && lesson.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;
 
+    // NEW non-interrupting explanation in the existing skill status/tooltip surface.
+    // An error/loading/unknown state or active RootChant keeps its existing priority.
+    private static string MobileFuhuWaitingFeedback(MobileCombatFuhuCastbarSnapshot snapshot,
+        bool presentationReady, bool rootChantActive) =>
+        presentationReady && !rootChantActive && snapshot.AwaitingStage
+            ? "\n伏虎气功：读条计时结束，等待服务器阶段确认。" : "";
+
     private void ResetMobileCombat(bool endShortcutSession = false)
     {
         ResetMobileTargetCycle(); ClearMobileCombatTarget(); CloseMobileCombatLesson(); CloseMobileCombatRebuild();
@@ -84,11 +91,14 @@ public partial class BusinessMain
         bool canCastDaxumi = current && daxumiLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 41);
         var daxumiWindow = owner.CombatDaxumiWindow;
         var cooldown = owner.CombatPracticeCooldown;
+        var fuhuCastbar = owner.CombatFuhuCastbar;
         // Shared context is not permission for any individual skill slot.
         string commonStatus = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
             cooldown is { Known: true, RemainingMs: > 0 } ? $"服务器冷却：{Math.Ceiling(cooldown.RemainingMs / 100d) / 10:0.0}秒。" :
             !current ? "点击场景中的真实无赖选中目标，再靠近施放。" :
             "当前目标：" + target!.Scope.Project(target.Entry).Name + "。";
+        commonStatus += MobileFuhuWaitingFeedback(fuhuCastbar,
+            snapshot.State == MobileCombatPracticeLoadState.Ready, owner.RootChantProgress.Active);
         if (snapshot.Lesson?.Combat is { } resources)
             commonStatus += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
         if (owner.CanUseCombatBasicAttack)
@@ -102,7 +112,7 @@ public partial class BusinessMain
         // Preference identity survives map/death creation changes; button identity does not.
         _ui.ObserveMobileCombatShortcutSession(owner, owner.ConnectionGeneration, owner.AuthenticationGeneration, owner.HeroGuid.Uid);
         _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, commonStatus, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);
-        _ui.ObserveMobileFuhuCastbar(_mobileCombatUiIdentity, owner.CombatFuhuCastbar);
+        _ui.ObserveMobileFuhuCastbar(_mobileCombatUiIdentity, fuhuCastbar);
         ObserveOrderedMobileCombatEvents(owner);
     }
 

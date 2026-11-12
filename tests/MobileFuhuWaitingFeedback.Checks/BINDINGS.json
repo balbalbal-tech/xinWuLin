@@ -1,0 +1,32 @@
+{
+  "whole_candidate_FuhuTiming": {
+    "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+    "sha256": "c1b7004a9f0bb7f106d125c3d4c188f75b40ed468ae8664e2a785e4cd5fd0cb8"
+  },
+  "whole_business_feedback": {
+    "source": "client/Business/BusinessMain.MobileCombat.cs",
+    "text": "    private static string MobileFuhuWaitingFeedback(MobileCombatFuhuCastbarSnapshot snapshot,\n        bool presentationReady, bool rootChantActive) =>\n        presentationReady && !rootChantActive && snapshot.AwaitingStage\n            ? \"\\n伏虎气功：读条计时结束，等待服务器阶段确认。\" : \"\";\n\n",
+    "sha256": "023754679b0d8bfb4bb3895f1dbbbcef6ba9de6e5697180125db3c2a35c293f4"
+  },
+  "real_combat_helpers": {
+    "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+    "text": "    private New_OrdinaryObject RequireCombatTarget(ObjGuid target)\n    {\n        if(!CanUseCombatPractice||OrdinaryScope is not {} scope||_combatTarget is not {} current||current.Guid!=target||!scope.Current(current))throw new InvalidDataException(\"mobile_combat_target_owner\");return current;\n    }\n    private void AddCombatEvent(MobileCombatPracticeEventKind kind,New_OrdinaryObject target,long damage,long hp,Vector3f? direction=null,Vector3f? position=null,long impactOrdinal=0,int attackResult=0)\n    {\n        if(_combatEvents.Count==128)_combatEvents.RemoveAt(0);\n        _combatEvents.Add(new(checked(++_combatEventSequence),kind,ScopeEpoch,HeroGuid,target,target.CreationIdentity,_combatPendingDisplay,damage,hp,direction,position,_combatPendingSerial,_combatInstance,impactOrdinal){AttackResult=attackResult,TargetRefreshCount=target.RefreshCount});\n    }\n",
+    "sha256": "4b22b7f511a3e9d27f3658d1c7f1ba5a73a01d01a6d7c86ff84c1716446c9402"
+  },
+  "generated": {
+    "generated/Business.Feedback.cs": "19bd2afce82ccca67a06003ba99d4be5a7bfcb78d20afb17a1b6d68314136db0",
+    "generated/Combat.Declarations.cs": "684bb77dd73e5e725bf0c29a6ee7354c17f337243d8205f83de25cd73c489899",
+    "generated/FuhuTiming.Source.cs": "c1b7004a9f0bb7f106d125c3d4c188f75b40ed468ae8664e2a785e4cd5fd0cb8",
+    "generated/Combat.Helpers.cs": "4bdf4b4f72d46e27f93c7786413c6f1ea85961eb599a3ba268bafa809645fc0e"
+  },
+  "fixture_constructor_copy_source": "passed consumer22 actual ordinary object creation pattern; controlled local state newly prepared, not inherited runtime pass",
+  "declarations_source": {
+    "name": "whole event/state declarations",
+    "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+    "sha256": "8d902c3fc117a69efc86ababca045a8fe9d7822c5158c1adae9054991a6c0144",
+    "bytes": 1220,
+    "byte_offset": 219,
+    "start_line": 6,
+    "end_line": 19
+  }
+}
