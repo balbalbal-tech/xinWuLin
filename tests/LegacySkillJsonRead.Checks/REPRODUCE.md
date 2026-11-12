@@ -1,0 +1,17 @@
+# Reproduction and evidence boundaries
+
+## Read the retained evidence without starting .NET or Godot
+
+Run `python -B tests/LegacySkillJsonRead.Checks/validate.py` from a checkout. This reads only the packaged snapshots, strict complete logs, 31 ordered result records and identity summaries. It is a portable consistency check, not a repetition of the original raw PE/PDB reader or the complete runtime supervisor.
+
+## New compile/native attempt (recipe not executed)
+
+Use a new disposable directory, not the client or this source snapshot in place. Copy `project/` there, preserving its relative paths. Supply the already-authorized original `client/assets/ui/source/LegacySkillForm.json` as `project/inputs/LegacySkillForm.json`; do not download missing images. The fixture requires its recorded 8,994,121-byte provenance and SHA, which are test-only pins.
+
+For a compile-only rebuild, substitute the named placeholders in `probe.rsp.template` with the fresh project/output, .NET 8.0.428 root, Godot 4.6.3 Debug API directory and official 4.6.3 generator. Replace `@PROJECT_SLASH@` in the editorconfig with the absolute project directory ending in `/`, and `@PROJECT_BASE64@` with the Base64 UTF-8 encoding of exactly that string. Put the resulting editorconfig under the fresh output. Create bin/ref/generated output directories. The command is `dotnet <sdk>/Roslyn/bincore/csc.dll -noconfig @<output>/probe.rsp`. No NuGet restore is needed. These are templates, not an authorization to run tools or install dependencies.
+
+Before a native attempt, independently bind that new output's raw PE/PDB, exact original and generated source checksums, ScriptPath and two production types. Do not copy the historical MVID into a new identity contract. Deploy the new assembly/PDB with the matching runtime/deps files and GodotSharp into the fresh project's standard `.godot/mono/temp/bin/Debug` location. Construct a new identity JSON with `state=BOUND_TO_ACTUAL_NEW_READJSON_FIXTURE`, `scope=REAL_GODOT_FILEACCESS_READJSON_ONLY`, and five ordered `assemblies` records (LegacySkillJsonReadFixture, GodotSharp, GodotPlugins, System.Private.CoreLib, System.Text.Json), each with actual `name`, `full_name`, `mvid`, `path`, `bytes`, `sha256`. Bind all five to the exact binaries to be used; no example identity is a substitute for that verification.
+
+Set `LEGACY_JSON_TEST_PROJECT` to the absolute fresh project path; `LEGACY_JSON_REPORT` to its parent's new `business-result.json`; `LEGACY_JSON_CONTRACT` to the new identity JSON; and `LEGACY_JSON_CONTRACT_SHA256` to its SHA-256. `assets/ui/source` and the report must not exist. The fixture creates only its four allowlisted files under this disposable project. The headless Godot command uses `--path <project> --audio-driver Dummy --rendering-method gl_compatibility --log-file <fresh-log>`.
+
+A controlled native run needs bounded process supervision, actual terminal/reap evidence and independent cleanup. A printed PASS alone is insufficient. Require all 35 exact lines in both logs, 31 ordered full results and restored original resource. JsonException subclasses must be allowed only as justified by the actual loaded module; the historical JsonReaderException correction must not become generic exception acceptance. No ready-to-run supervisor is bundled, and this portable recipe has not been executed. The historical accepted evidence did use separate reviewed supervision and raw readers.

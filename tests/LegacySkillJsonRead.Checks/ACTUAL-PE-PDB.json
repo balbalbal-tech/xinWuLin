@@ -1,0 +1,250 @@
+{
+  "role": "probe",
+  "name": "LegacySkillJsonReadFixture",
+  "mvid": "f9ce1827-50bd-4036-bc32-24c13df03320",
+  "full_name": "LegacySkillJsonReadFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "assembly_identity": {
+    "name": "LegacySkillJsonReadFixture",
+    "version": "0.0.0.0",
+    "culture": "",
+    "flags": 0,
+    "public_key_hex": "",
+    "public_key_token": "null"
+  },
+  "dll": {
+    "bytes": 48128,
+    "sha256": "664ce8f477d010e782b231651c2b9a67a23541bf94806a83d189d16ec0a42204"
+  },
+  "pdb": {
+    "bytes": 23384,
+    "sha256": "8dd781ef8b21790e9a7256e337090393abb8e70f9794a94ce9bba000bea18a6c"
+  },
+  "reference_dll": {
+    "bytes": 8704,
+    "sha256": "6176605c8b9469236ace900834cbd0b9d55496e07bd0f54fa0d7b824df99e127"
+  },
+  "codeview": [
+    {
+      "guid": "d3697e8d-8921-4223-9295-849cb5675850",
+      "age": 1,
+      "stamp": 3362737292,
+      "pdb_path": "LegacySkillJsonReadFixture.pdb",
+      "major_version": 256,
+      "minor_version": 20557
+    }
+  ],
+  "pdb_id": "8d7e69d3218923429295849cb56758508c4c6fc8",
+  "assembly_references": [
+    {
+      "name": "System.Runtime",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "GodotSharp",
+      "version": "4.6.3.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "System.Runtime.InteropServices",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Text.Encoding.Extensions",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Collections",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Text.Json",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "cc7b13ffcd2ddd51"
+    },
+    {
+      "name": "System.Console",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Security.Cryptography",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Linq",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Memory",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "cc7b13ffcd2ddd51"
+    }
+  ],
+  "documents": [
+    {
+      "path": "project/client/UI/SourceUiResourceAssets.cs",
+      "bytes": 2275,
+      "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+      "recorded_algorithm": "SHA256",
+      "recorded_checksum": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+      "generated": false
+    },
+    {
+      "path": "project/client/World/AssetFile.cs",
+      "bytes": 5722,
+      "sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+      "recorded_algorithm": "SHA256",
+      "recorded_checksum": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+      "generated": false
+    },
+    {
+      "path": "project/tests/GlobalUsings.cs",
+      "bytes": 143,
+      "sha256": "8939cda9ed6eb82fdfe82677192e6ca1ed04a214b5d57054325bc37f4e69eddd",
+      "recorded_algorithm": "SHA256",
+      "recorded_checksum": "8939cda9ed6eb82fdfe82677192e6ca1ed04a214b5d57054325bc37f4e69eddd",
+      "generated": false
+    },
+    {
+      "path": "project/tests/LegacySkillJsonReadFixture.cs",
+      "bytes": 14194,
+      "sha256": "ace92ca55d334ab3f4c0c2f3679fadc81d93f086778eaa496eff532551bbf8cd",
+      "recorded_algorithm": "SHA256",
+      "recorded_checksum": "ace92ca55d334ab3f4c0c2f3679fadc81d93f086778eaa496eff532551bbf8cd",
+      "generated": false
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.GodotPluginsInitializerGenerator/GodotPlugins.Game.generated.cs",
+      "bytes": 1253,
+      "sha256": "7870166b33f91817432f480e7b2707b22005838c67dfd6cec2256efa7b88975f",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "a6b1ba189075b0f19f8154b35eda908de38ab5fa",
+      "generated": true
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.QA.LegacySkillJsonReadFixture_ScriptMethods.generated.cs",
+      "bytes": 17453,
+      "sha256": "301594d8c8f930b0d62da370cdf0b3d58e6ceb3b2f98de409940e57f913d49f4",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "a3149e15df03e44376cebe68a52bcd653531926c",
+      "generated": true
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.QA.LegacySkillJsonReadFixture_ScriptPath.generated.cs",
+      "bytes": 163,
+      "sha256": "809e621cf9472328cf2d2d29b7f4726fef318453f59f60d55e307f8d407a0ab7",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "d4485d322c027908c62028a807b6170ca8091f20",
+      "generated": true
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs",
+      "bytes": 131,
+      "sha256": "f2fb8b050304017ace341b753208a28c67eff7524c699e993f07ba7ec6b88c81",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "c963f8d01e89a6886c2a8e7b36b04a5b11cd5e5d",
+      "generated": true
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.QA.LegacySkillJsonReadFixture_ScriptProperties.generated.cs",
+      "bytes": 5564,
+      "sha256": "b765c0fb9c5e263c4ec12d41a7d382cdb447ae511d23da21ecdf21ae94de97e2",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "c046f6dd4df30ba12158acc028f0cf560058bf04",
+      "generated": true
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertyDefValGenerator/Jianxia2.Client.QA.LegacySkillJsonReadFixture_ScriptPropertyDefVal.generated.cs",
+      "bytes": 83,
+      "sha256": "ac9e51a4b326b4a85677d0d987c4b2ea69bf65fc4d34f360f99de204bf423adf",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "4649c250d1eab4ceeeb857f0cb57164040521708",
+      "generated": true
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/Jianxia2.Client.QA.LegacySkillJsonReadFixture_ScriptSerialization.generated.cs",
+      "bytes": 2007,
+      "sha256": "1d26a2e238bc4b7bb792a18eb4f7c73408dab7a7541549f0470889871ddf4b67",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "0df307b0be4ef2d8a8dc26d710a55d1a7e8b7982",
+      "generated": true
+    },
+    {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSignalsGenerator/Jianxia2.Client.QA.LegacySkillJsonReadFixture_ScriptSignals.generated.cs",
+      "bytes": 429,
+      "sha256": "a3dcfea66d4b92e4c498af9553f0549d40c394b54cf91a661c013c038b41cf74",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "28125e519e974d2f480b95f9f49ec54b1132368d",
+      "generated": true
+    }
+  ],
+  "original_sources": 4,
+  "generated_sources": 8,
+  "algorithms": {
+    "SHA256": 4,
+    "SHA1": 8
+  },
+  "script_paths": {
+    "Jianxia2.Client.QA.LegacySkillJsonReadFixture": "res://tests/LegacySkillJsonReadFixture.cs"
+  },
+  "script_registration_source": "PE CustomAttribute ScriptPath + AssemblyHasScripts",
+  "production_types": [
+    {
+      "type": "Jianxia2.Client.UI.SourceUiResourceAssets",
+      "type_rid": 8,
+      "method": "ReadJson",
+      "method_rid": 76,
+      "signature": "00010e0e",
+      "static": true,
+      "visibility": 1,
+      "method_access": 6
+    },
+    {
+      "type": "Jianxia2.Client.World.AssetFile",
+      "type_rid": 7,
+      "method": "Validate",
+      "method_rid": 73,
+      "signature": "0002010e1d05",
+      "static": true,
+      "visibility": 0,
+      "method_access": 3
+    }
+  ],
+  "original_pdb_checksums": true,
+  "original_sources_embedded": false,
+  "generated_sources_embedded": true,
+  "loaded": false,
+  "publication_projection": {
+    "original": {
+      "bytes": 10529,
+      "sha256": "a973fa1fd74bd47f13dfe9fa244485c3d04cb90732f16e0d904bc1cca0c7e203"
+    },
+    "path_policy": "Original source documents use project-relative paths; generated documents retain generator-relative suffix; PE/PDB host paths removed. All identities/checksums retained."
+  }
+}

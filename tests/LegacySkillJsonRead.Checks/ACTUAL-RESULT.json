@@ -1,0 +1,126 @@
+{
+  "status": "READJSON31_EVIDENCE_AND_FULLCLIENT_COMPILE_ACCEPTED_ORIGINAL_NATIVE_GUARD1_RETAINED",
+  "compile": {
+    "csc_exit": 0,
+    "guard_exit": 0,
+    "warnings": 0,
+    "log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_receipt": {
+      "bytes": 6940,
+      "sha256": "be2b9969fefac73e1b696d55230d5952b5eb1a5700efbaf445b0de59327ec9f0"
+    },
+    "whole_seconds": 7.444498880002357
+  },
+  "native_original": {
+    "engine_exit": 0,
+    "guard_exit": 1,
+    "actual_tool_terminal_exit": 1,
+    "status": "FAILED",
+    "overall_success": false,
+    "receipt": {
+      "bytes": 7042,
+      "sha256": "c184523ac97fa404b068c0eec0ae110bd1b057ef76755c362d6061a0df2b5169"
+    },
+    "tool_terminal": {
+      "bytes": 1437,
+      "sha256": "00993004cc67bbdf0efb5600900b78c89f913a65a4a4172866c34d2aaf76c9e4"
+    },
+    "whole_seconds": 7.006069257004128,
+    "native_seconds": 2.522942769996007,
+    "peak_single_rss_bytes": 457834496,
+    "peak_group_rss_bytes": 505262080,
+    "max_allocated_bytes": 34656256
+  },
+  "read_only_recovery": {
+    "accepted": true,
+    "status": "EXACT_READONLY_READJSON31_EVIDENCE_ACCEPTED_ORIGINAL_GUARD1_RETAINED",
+    "acceptance": {
+      "bytes": 4383,
+      "sha256": "4d05dcb49e2f0684e1bc8052785ef27958e5c4835b53afaa5ebdb0c3ed9916d2"
+    },
+    "independent_review": {
+      "bytes": 1986,
+      "sha256": "aae9b51bb21a2f53c322e82df005a8e24a0bb2e4ad18b592014466ab41482cc1"
+    },
+    "reader_sha256": "d3a0e5577596fafb9b3454c0670bd62a4fc1db954b4e840eb4b0a0477fbacf8d",
+    "reproduced_rejection": {
+      "function": "validate_report",
+      "line": 85,
+      "case": 20,
+      "actual_type": "System.Text.Json.JsonReaderException",
+      "frozen_predicate": "exact base type string, narrower than source caught is JsonException"
+    },
+    "raw_exception_inheritance": {
+      "dll_sha256": "b810a20841133985c841f3ea382057f2086f197999784901026af0bc381480a8",
+      "mvid": "9b1f8ee7-b5b4-4b97-ab49-eceef598710c",
+      "full_name": "System.Text.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "base_type": "System.Text.Json.JsonException",
+      "base_rid": 40,
+      "allowed_types": [
+        "System.Text.Json.JsonException",
+        "System.Text.Json.JsonReaderException"
+      ],
+      "raw_local_inheritance_edges": [
+        {
+          "type": "System.Text.Json.JsonReaderException",
+          "type_rid": 51,
+          "extends_type": "System.Text.Json.JsonException",
+          "extends_rid": 40
+        }
+      ]
+    },
+    "new_engine_or_CLR_execution": false,
+    "original_bytes_rewritten": false,
+    "python_negative_models": 42
+  },
+  "actual_checks": 31,
+  "positive": 9,
+  "negative": 22,
+  "dual_logs": {
+    "each": {
+      "bytes": 1538,
+      "sha256": "d27701a74bfead40c37bc6cbeb4cf49645574538b5181d2209f378ba9d64312f"
+    },
+    "whole_lines": 35,
+    "nonempty_lines": 34,
+    "same_bytes": true
+  },
+  "recorded_cleanup": {
+    "original": {
+      "bytes": 709,
+      "sha256": "1d172b4a047e958551077aaed4b14329b3d416cba793192a095983f0ef58cb86"
+    },
+    "independent_three_empty_scans": true,
+    "all_observed_original_starts_gone_including_zombies": true,
+    "flock_reacquired_released": true,
+    "new_live_cleanup_for_publication": false
+  },
+  "full_client": {
+    "status": "COMPILE_ONLY_ACCEPTED",
+    "source_inputs": 1865,
+    "changed_files": 1,
+    "unchanged_files": 1864,
+    "official_production_base": "a22d00ec19156e0b4ad59e7a9e089082b7366111",
+    "candidate_input_manifest_sha256": "be0836a85381d4575b574d874bc2a63cb1fce9202c20733fee96c1effcdd837d",
+    "new_artifact_identity": {
+      "mvid": "94990107-926a-4b40-b19b-ed70320c14ac",
+      "dll_sha256": "62da276d506353c9b4a3b2d09fbff8e5d3faa85971f9ebe374c78ed6bd9bd2d3",
+      "pdb_sha256": "87f1649cbfc8131b7bada21606b5ca6a2ecdad59ecb5055c06779a560382ea67"
+    },
+    "actual_record": "FULLCLIENT-ACTUAL.json",
+    "metadata_record": "FULLCLIENT-METADATA.json"
+  },
+  "boundaries": {
+    "ReadJson_real_FileAccess": true,
+    "Prefab_GameUi_Main": false,
+    "K_page_usable": false,
+    "missing_PNGs_recovered": false,
+    "Auth_Directory_Store": false,
+    "concurrent_short_read_race": false,
+    "mapped_PE_backing_file_proven": false
+  },
+  "portable_compile_and_native_recipe_executed": false
+}

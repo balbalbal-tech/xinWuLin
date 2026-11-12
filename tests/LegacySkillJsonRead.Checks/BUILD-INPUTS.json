@@ -1,0 +1,27 @@
+{
+  "actual_compilation": "Single csc.dll invocation, no restore or full Client build",
+  "compiler_argv": [
+    "dotnet",
+    "<SDK>/Roslyn/bincore/csc.dll",
+    "-noconfig",
+    "@<output>/probe.rsp"
+  ],
+  "noconfig_on_argv_not_rsp": true,
+  "reference_count": 164,
+  "framework_references": 163,
+  "GodotSharp_references": 1,
+  "generator_count": 1,
+  "source_count": 4,
+  "generated_document_count": 8,
+  "original_source_embedding": false,
+  "generated_embedding": true,
+  "actual_original_rsp": {
+    "bytes": 32608,
+    "sha256": "9c5879e4d3361d4e60c227f64582cac44ef33ef05e201b69d39cda53007f027b"
+  },
+  "actual_original_editorconfig": {
+    "bytes": 760,
+    "sha256": "42918f63decad76678e2d8b5273fe0f38c47c52bdb67567d7e4b2ee4a3479a53"
+  },
+  "template_only_transform": "Host roots become named placeholders; flags, reference filenames/order and four source suffixes unchanged. Templates are not compiler invocations."
+}

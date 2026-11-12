@@ -1,0 +1,35 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+LOADED LEGACY_JSON EXACT 5 MODULES 2 PRODUCTION TYPES
+CHECK LEGACY_JSON official_exact_read_full_content
+CHECK LEGACY_JSON exact_four_mib_plus_one
+CHECK LEGACY_JSON exact_nine_mib_boundary
+CHECK LEGACY_JSON exact_nine_mib_plus_one_rejected
+CHECK LEGACY_JSON generic_four_mib_boundary
+CHECK LEGACY_JSON generic_four_mib_plus_one_rejected
+CHECK LEGACY_JSON authored_same_length_one
+CHECK LEGACY_JSON authored_same_length_two
+CHECK LEGACY_JSON case_basename_no_special_cap
+CHECK LEGACY_JSON prefix_basename_no_special_cap
+CHECK LEGACY_JSON traversal_path_rejected
+CHECK LEGACY_JSON backslash_path_rejected
+CHECK LEGACY_JSON empty_segment_path_rejected
+CHECK LEGACY_JSON dot_segment_path_rejected
+CHECK LEGACY_JSON colon_path_rejected
+CHECK LEGACY_JSON outside_prefix_rejected
+CHECK LEGACY_JSON non_json_suffix_rejected
+CHECK LEGACY_JSON missing_file_distinct
+CHECK LEGACY_JSON empty_file_budget_rejected
+CHECK LEGACY_JSON malformed_json_rejected
+CHECK LEGACY_JSON invalid_utf8_structural_rejected
+CHECK LEGACY_JSON invalid_utf8_string_rejected
+CHECK LEGACY_JSON nonobject_root_rejected
+CHECK LEGACY_JSON duplicate_top_rejected
+CHECK LEGACY_JSON duplicate_nested_array_rejected
+CHECK LEGACY_JSON shallow_eight_objects_accepted
+CHECK LEGACY_JSON depth_eighty_rejected
+CHECK LEGACY_JSON utf8_bom_removed
+CHECK LEGACY_JSON comment_rejected
+CHECK LEGACY_JSON trailing_comma_rejected
+CHECK LEGACY_JSON official_restored_read_full_content
+PASS LEGACY_SKILL_JSON_READ 31

@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "relative": "project/LegacySkillJsonReadFixture.tscn",
+      "bytes": 197,
+      "sha256": "40bb54dbdb41781fe326bb5598abaa44c2b502708b5691a43d389043d21910c5"
+    },
+    {
+      "relative": "project/client/UI/SourceUiResourceAssets.cs",
+      "bytes": 2275,
+      "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5"
+    },
+    {
+      "relative": "project/client/World/AssetFile.cs",
+      "bytes": 5722,
+      "sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31"
+    },
+    {
+      "relative": "project/project.godot",
+      "bytes": 244,
+      "sha256": "337b1afaaa4773ded8937ae5a4880b14ab73823067deb49eb987daa2fbcd6153"
+    },
+    {
+      "relative": "project/tests/GlobalUsings.cs",
+      "bytes": 143,
+      "sha256": "8939cda9ed6eb82fdfe82677192e6ca1ed04a214b5d57054325bc37f4e69eddd"
+    },
+    {
+      "relative": "project/tests/LegacySkillJsonReadFixture.cs",
+      "bytes": 14194,
+      "sha256": "ace92ca55d334ab3f4c0c2f3679fadc81d93f086778eaa496eff532551bbf8cd"
+    }
+  ],
+  "production_path": "client/UI/SourceUiResourceAssets.cs",
+  "production_before": {
+    "bytes": 2027,
+    "sha256": "3361d8462e7f87336306bfc027fc3c98936ae8171ab8fd9b0f1b34e88dbce6bb"
+  },
+  "production_after": {
+    "bytes": 2275,
+    "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5"
+  },
+  "unchanged_AssetFile": {
+    "bytes": 5722,
+    "sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31"
+  },
+  "source_snapshot_is_actual_compiled_source": true,
+  "only_production_delta": "Exact ordinal res://assets/ui/source/LegacySkillForm.json budget 9 MiB; all other JSON 4 MiB; existing checks unchanged."
+}

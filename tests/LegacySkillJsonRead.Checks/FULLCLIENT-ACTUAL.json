@@ -1,0 +1,134 @@
+{
+  "status": "COMPLETE_CLIENT_COMPILE_ONLY_ACCEPTED",
+  "stage_exits": [
+    0,
+    0
+  ],
+  "guard_exit": 0,
+  "outer_exit": 0,
+  "warnings": 0,
+  "errors": 0,
+  "source_inputs": 1865,
+  "changed_inputs": 1,
+  "unchanged_inputs": 1864,
+  "source_production_base": "a22d00ec19156e0b4ad59e7a9e089082b7366111",
+  "publication_base_hint": "f973dd3375c2e9c2bd1b4870a747782ffc1025ca",
+  "recorded_elapsed_seconds": 123.917,
+  "actual_final_pre_release_seconds": 124.00471106399345,
+  "peak_owned_plus_supervisor_rss_bytes": 3248775168,
+  "allocated_output_at_receipt": 146849792,
+  "Client_compile_documents": 1532,
+  "Client_generated_documents": 2480,
+  "all_raw_script_registrations": 388,
+  "projects": [
+    {
+      "name": "Jianxia2.Client",
+      "mvid": "94990107-926a-4b40-b19b-ed70320c14ac",
+      "source_documents": 1532,
+      "generated_documents": 2480,
+      "dll": {
+        "bytes": 19807232,
+        "sha256": "62da276d506353c9b4a3b2d09fbff8e5d3faa85971f9ebe374c78ed6bd9bd2d3"
+      },
+      "pdb": {
+        "bytes": 5591916,
+        "sha256": "87f1649cbfc8131b7bada21606b5ca6a2ecdad59ecb5055c06779a560382ea67"
+      }
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "mvid": "55b1f891-2810-4f8f-af18-c757d4ac8bad",
+      "source_documents": 272,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 3646976,
+        "sha256": "9b51734fa13aee600507b6a48c559d0ea941ecbd8ce945566fe5ff50ad02922c"
+      },
+      "pdb": {
+        "bytes": 663620,
+        "sha256": "d15e971235101989eb6fd3f9977e927ad03c9fcaa8a73030c69b1950f7ece1da"
+      }
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "mvid": "3048ef59-f21d-4b88-9bd6-e1ab8921cbbe",
+      "source_documents": 34,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 254976,
+        "sha256": "8bd416a7be2a59facdec5518660c434c5f5106793c58f63bc3e5811c909beba4"
+      },
+      "pdb": {
+        "bytes": 83600,
+        "sha256": "c85339daafd44b080f46ef6184486acbed7cdfd428190307532e59af805ee40e"
+      }
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "mvid": "61be33d9-a9b1-45aa-8197-a220abf50629",
+      "source_documents": 5,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 19456,
+        "sha256": "3c4e3297e3abab4856ace3b31318799e0f3cd8fb1451fd427472964c11b4d8a1"
+      },
+      "pdb": {
+        "bytes": 13660,
+        "sha256": "88a5536c17a350b16451e4ffb702294e4da5e488861b2e0eb580091f3214f526"
+      }
+    }
+  ],
+  "receipt": {
+    "bytes": 15529,
+    "sha256": "29c7a79be5201942ead109ce9a4933897d28ce28e714011ac7c8b96fa70891a1"
+  },
+  "outer_result": {
+    "bytes": 4646,
+    "sha256": "231dfb4c516fded257ae81e038fd92fa4f289d4bcf8f4f5c3ab9dabb7c69f867"
+  },
+  "raw_metadata": {
+    "bytes": 2538572,
+    "sha256": "bd66839af1b9f0e2bb16113a291c411a566220868105b1dd3c59707c69a076b2"
+  },
+  "actual_exec_poll": {
+    "bytes": 3233,
+    "sha256": "09133340c00d06b9de90ca47986d1025afc89a8660c32c8862595e7f896880c6"
+  },
+  "independent_cleanup": {
+    "bytes": 1001,
+    "sha256": "828adaacfae160742d152b2c16be9a6972e33d30e72b7c5752315be3f777e138"
+  },
+  "cleanup_actual_exec": {
+    "bytes": 1843,
+    "sha256": "e96384447942681651ef236b02570aff9860b0b6bcc939e54fcde7e7f94ffdd0"
+  },
+  "held_receipt": {
+    "release_ready": true,
+    "lock_held_at_receipt": true,
+    "lock_released": false,
+    "lock_file_closed": false
+  },
+  "actual_terminal": {
+    "status": "LEGACY_SKILL_CAP_FULL_CLIENT_COMPILED_NOT_EXECUTED",
+    "receipt_sha256": "29c7a79be5201942ead109ce9a4933897d28ce28e714011ac7c8b96fa70891a1",
+    "final_pre_release_seconds": 124.00471106399345,
+    "lock_released": true,
+    "lock_file_closed": true
+  },
+  "recorded_cleanup": {
+    "historical_identity_count": 6,
+    "all_original_starts_gone_including_zombies": true,
+    "independent_global_empty_scans": 3,
+    "independent_flock_reacquired_released_closed": true
+  },
+  "independent_actual_review": {
+    "verdict": "ACCEPT_ACTUAL_FULLCLIENT_COMPILE_ONLY",
+    "original_review": {
+      "bytes": 4370,
+      "sha256": "fb632afee7b2e7bf786e8b3befc82c64049065c7412de6afb21cfddcbf54a25a"
+    },
+    "method": "Independent pure-Python complete outer reread returned byte-identical full result; no SDK/native/live-cleanup rerun."
+  },
+  "new_native_or_Main_UI_Auth_Directory_Store_Host_socket_execution": false,
+  "exceptional_OS_cleanup_paths_proven": false
+}

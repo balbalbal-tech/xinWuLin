@@ -1,0 +1,23 @@
+{
+  "official_production_base": "a22d00ec19156e0b4ad59e7a9e089082b7366111",
+  "publication_base_hint": "f973dd3375c2e9c2bd1b4870a747782ffc1025ca",
+  "resource": {
+    "path": "client/assets/ui/source/LegacySkillForm.json",
+    "observed_ref": "174ca71cc9cf2171a42f5d9225b355ea0aeca82f",
+    "git_blob": "6f9efec34f4e9a14c369bb561ca370e4aaa02934",
+    "bytes": 8994121,
+    "sha256": "2c76c79703cc8ada3c1c0b1c378180627c06e691c3a30692b9cc674c83a3a43f",
+    "included_in_test_package": false,
+    "pin_purpose": "Fixture provenance only, not a production exact-length/hash restriction."
+  },
+  "production_paths": [
+    "client/UI/SourceUiResourceAssets.cs",
+    "client/World/AssetFile.cs"
+  ],
+  "toolchain": {
+    "dotnet_sdk": "8.0.428",
+    "reference_and_runtime": "8.0.34",
+    "Godot": "4.6.3.stable.mono.official.7d41c59c4",
+    "generator": "Godot.SourceGenerators 4.6.3"
+  }
+}

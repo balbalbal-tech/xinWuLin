@@ -1,0 +1,902 @@
+{
+  "scope": "Sanitized selected summary of independently read raw full Client metadata; complete document inventories remain bound by original raw report hash, not bundled as binaries.",
+  "original_metadata": {
+    "bytes": 2538572,
+    "sha256": "bd66839af1b9f0e2bb16113a291c411a566220868105b1dd3c59707c69a076b2"
+  },
+  "assemblies": [
+    {
+      "name": "Jianxia2.Client",
+      "mvid": "94990107-926a-4b40-b19b-ed70320c14ac",
+      "pdb_id": "50704ab73de4ae45a3f32e0d21913311e7f6cb97",
+      "source_documents": 1532,
+      "generated_documents": 2480,
+      "algorithms": {
+        "SHA256": 1532,
+        "SHA1": 2480
+      },
+      "embedded_generated_bytes": 8395513,
+      "settings": [
+        "Configuration=Debug",
+        "Optimize=false",
+        "DebugType=portable",
+        "DebugSymbols=true",
+        "EmitCompilerGeneratedFiles=true",
+        "RunAnalyzers=",
+        "RunAnalyzersDuringBuild=",
+        "EnableNETAnalyzers=true",
+        "DisableImplicitGodotGeneratorReferences=",
+        "GodotDisabledSourceGenerators=",
+        "GodotSourceGenerators="
+      ],
+      "analyzers": [
+        {
+          "name": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "name": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "name": "Godot.SourceGenerators.dll",
+          "bytes": 119296,
+          "sha256": "3d32a37e503f21ccea9cc34bf57b4e929365fd62d04fc0ffaf4883abaf6339ee"
+        },
+        {
+          "name": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "name": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "name": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "name": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "name": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "name": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ],
+      "document_inventory_original_sha256": "46ad083fed8808e620cf7f668982c8e0a72274b8225f48d0621be23f3fa3ea4e",
+      "selected_source_documents": [
+        {
+          "path": "client/Business/New_ConfiguredNpcReadExpiryNotice.cs",
+          "bytes": 811,
+          "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c",
+          "generated": false
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.Stop.cs",
+          "bytes": 4905,
+          "sha256": "af31944c9dff237b5f2156163028cf5720b56bb722b3f329f57f3c19dbc21c2b",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "af31944c9dff237b5f2156163028cf5720b56bb722b3f329f57f3c19dbc21c2b",
+          "generated": false
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.cs",
+          "bytes": 63733,
+          "sha256": "5d87291f6c89ce57d1225ea3a8fae364afc5989e0e0ec7b67fc6cdfa348614ad",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "5d87291f6c89ce57d1225ea3a8fae364afc5989e0e0ec7b67fc6cdfa348614ad",
+          "generated": false
+        },
+        {
+          "path": "client/UI/SourceUiResourceAssets.cs",
+          "bytes": 2275,
+          "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+          "generated": false
+        },
+        {
+          "path": "client/World/AssetFile.cs",
+          "bytes": 5722,
+          "sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "mvid": "55b1f891-2810-4f8f-af18-c757d4ac8bad",
+      "pdb_id": "fcf92a93d9522d4bafa8c0ba7d8b861ee5bc97f8",
+      "source_documents": 272,
+      "generated_documents": 0,
+      "algorithms": {
+        "SHA256": 272
+      },
+      "embedded_generated_bytes": 0,
+      "settings": [
+        "Configuration=Debug",
+        "Optimize=false",
+        "DebugType=portable",
+        "DebugSymbols=true",
+        "EmitCompilerGeneratedFiles=true",
+        "RunAnalyzers=",
+        "RunAnalyzersDuringBuild=",
+        "EnableNETAnalyzers=true",
+        "DisableImplicitGodotGeneratorReferences=",
+        "GodotDisabledSourceGenerators=",
+        "GodotSourceGenerators="
+      ],
+      "analyzers": [
+        {
+          "name": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "name": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "name": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "name": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "name": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "name": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "name": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "name": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ],
+      "document_inventory_original_sha256": "568764d6b5c2cf68278288489a56cfa3bf9c30c0967904d129edd1564421e745",
+      "selected_source_documents": []
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "mvid": "3048ef59-f21d-4b88-9bd6-e1ab8921cbbe",
+      "pdb_id": "0e3879060a56e14d9fd1120acfac0ef88c046497",
+      "source_documents": 34,
+      "generated_documents": 0,
+      "algorithms": {
+        "SHA256": 34
+      },
+      "embedded_generated_bytes": 0,
+      "settings": [
+        "Configuration=Debug",
+        "Optimize=false",
+        "DebugType=portable",
+        "DebugSymbols=true",
+        "EmitCompilerGeneratedFiles=true",
+        "RunAnalyzers=",
+        "RunAnalyzersDuringBuild=",
+        "EnableNETAnalyzers=true",
+        "DisableImplicitGodotGeneratorReferences=",
+        "GodotDisabledSourceGenerators=",
+        "GodotSourceGenerators="
+      ],
+      "analyzers": [
+        {
+          "name": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "name": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "name": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "name": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "name": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "name": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "name": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "name": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ],
+      "document_inventory_original_sha256": "f6d1260ea0f4abec5bc510f99989dffb36934bc44e3623683284f544a349ed0d",
+      "selected_source_documents": []
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "mvid": "61be33d9-a9b1-45aa-8197-a220abf50629",
+      "pdb_id": "a30dd2f2687bbe47ac5317f7f3f2c34a55ecfec3",
+      "source_documents": 5,
+      "generated_documents": 0,
+      "algorithms": {
+        "SHA256": 5
+      },
+      "embedded_generated_bytes": 0,
+      "settings": [
+        "Configuration=Debug",
+        "Optimize=false",
+        "DebugType=portable",
+        "DebugSymbols=true",
+        "EmitCompilerGeneratedFiles=true",
+        "RunAnalyzers=",
+        "RunAnalyzersDuringBuild=",
+        "EnableNETAnalyzers=true",
+        "DisableImplicitGodotGeneratorReferences=",
+        "GodotDisabledSourceGenerators=",
+        "GodotSourceGenerators="
+      ],
+      "analyzers": [
+        {
+          "name": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "name": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "name": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "name": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "name": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "name": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "name": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "name": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ],
+      "document_inventory_original_sha256": "09db0bd422b19325fb40235ce7d9f00fd36c168d4ec3ff886f41f4d8c864bea6",
+      "selected_source_documents": []
+    }
+  ],
+  "selected_method_bindings": [
+    {
+      "type": "Jianxia2.Client.UI.SourceUiResourceAssets",
+      "method": "Read",
+      "rid": 14569,
+      "source": "client/UI/SourceUiResourceAssets.cs",
+      "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5"
+    },
+    {
+      "type": "Jianxia2.Client.UI.SourceUiResourceAssets",
+      "method": "ReadJson",
+      "rid": 14570,
+      "source": "client/UI/SourceUiResourceAssets.cs",
+      "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5"
+    },
+    {
+      "type": "Jianxia2.Client.UI.SourceUiResourceAssets",
+      "method": "Ensure",
+      "rid": 14571,
+      "source": "client/UI/SourceUiResourceAssets.cs",
+      "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5"
+    },
+    {
+      "type": "Jianxia2.Client.World.AssetFile",
+      "method": "Validate",
+      "rid": 15456,
+      "source": "client/World/AssetFile.cs",
+      "sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31"
+    },
+    {
+      "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+      "method": "_Process",
+      "rid": 28571,
+      "source": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "5d87291f6c89ce57d1225ea3a8fae364afc5989e0e0ec7b67fc6cdfa348614ad"
+    },
+    {
+      "type": "Jianxia2.Client.Business.NewConfiguredNpcReadExpiryNotice",
+      "method": "TryExpire",
+      "rid": 28309,
+      "source": "client/Business/New_ConfiguredNpcReadExpiryNotice.cs",
+      "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+    },
+    {
+      "type": "Jianxia2.Client.Business.NewConfiguredNpcReadExpiryNotice",
+      "method": "ForExpired",
+      "rid": 28310,
+      "source": "client/Business/New_ConfiguredNpcReadExpiryNotice.cs",
+      "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+    }
+  ],
+  "six_Stop_methods": {
+    "dll_sha256": "62da276d506353c9b4a3b2d09fbff8e5d3faa85971f9ebe374c78ed6bd9bd2d3",
+    "mvid": "94990107-926a-4b40-b19b-ed70320c14ac",
+    "methods": {
+      "CreateExplorerStopButton": {
+        "rid": 28909,
+        "rva": 4384440,
+        "signature": "200101128215"
+      },
+      "RefreshExplorerStop": {
+        "rid": 28910,
+        "rva": 4384556,
+        "signature": "2001010d"
+      },
+      "RequestExplorerStop": {
+        "rid": 28911,
+        "rva": 4384752,
+        "signature": "200001"
+      },
+      "AcceptExplorerStop": {
+        "rid": 28912,
+        "rva": 4385072,
+        "signature": "200101128ff9"
+      },
+      "RetireRejectedExplorerStop": {
+        "rid": 28913,
+        "rva": 4385516,
+        "signature": "200101128f21"
+      },
+      "RetireExplorerStop": {
+        "rid": 28914,
+        "rva": 4385596,
+        "signature": "200001"
+      }
+    },
+    "main_source_sha256": "5d87291f6c89ce57d1225ea3a8fae364afc5989e0e0ec7b67fc6cdfa348614ad",
+    "business_source_sha256": "27bba695fe834be8e21b18fbe66ab3224d6185821a20b0947c1ae2f979db2758"
+  },
+  "all_raw_script_paths": {
+    "Jianxia2.Client.Main": "res://Main.cs",
+    "Jianxia2.Client.QaEngineLogger": "res://QA/QaEngineLogger.cs",
+    "Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter": "res://SkillVisual/ActiveSkillVisualAdapter.cs",
+    "Jianxia2.Client.SkillVisual.CombatTestTargetFeedback": "res://SkillVisual/CombatTestTargetFeedback.cs",
+    "Jianxia2.Client.SkillVisual.CombatTestVisualAdapter": "res://SkillVisual/CombatTestVisualAdapter.cs",
+    "Jianxia2.Client.SkillVisual.JiayeMeshImpact": "res://SkillVisual/JiayeMeshImpact.cs",
+    "Jianxia2.Client.SkillVisual.JiayeSourceAnimation": "res://SkillVisual/JiayeSourceAnimation.cs",
+    "Jianxia2.Client.SkillVisual.JiayeUnityVisuals": "res://SkillVisual/JiayeUnityVisuals.cs",
+    "Jianxia2.Client.SkillVisual.LuohanMeshImpact": "res://SkillVisual/LuohanMeshImpact.cs",
+    "Jianxia2.Client.SkillVisual.LuohanSourceAnimation": "res://SkillVisual/LuohanSourceAnimation.cs",
+    "Jianxia2.Client.SkillVisual.LuohanUnityVisuals": "res://SkillVisual/LuohanUnityVisuals.cs",
+    "Jianxia2.Client.SkillVisual.MobileCombatNumbers": "res://SkillVisual/MobileCombatNumbers.cs",
+    "Jianxia2.Client.SkillVisual.RemoteCombatUnityVisuals": "res://SkillVisual/RemoteCombatUnityVisuals.cs",
+    "Jianxia2.Client.SkillVisual.SourceCastEffectPlayer": "res://SkillVisual/SourceCastEffectPlayer.cs",
+    "Jianxia2.Client.SkillVisual.Zhanmo.ZhanmoSourceAnimation": "res://SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs",
+    "Jianxia2.Client.SkillVisual.Zhanmo.ZhanmoUnityVisuals": "res://SkillVisual/Zhanmo/ZhanmoUnityVisuals.cs",
+    "Jianxia2.Client.SkillVisual.Zhanmo.ZhanmoWeaponTrail": "res://SkillVisual/Zhanmo/ZhanmoWeaponTrail.cs",
+    "Jianxia2.Client.SkillVisual.Wuxiang.WuxiangReceiptPresentation": "res://SkillVisual/Wuxiang/WuxiangReceiptPresentation.cs",
+    "Jianxia2.Client.SkillVisual.Wubu.WubuHitEffect": "res://SkillVisual/Wubu/WubuHitEffect.cs",
+    "Jianxia2.Client.SkillVisual.Wenshu.MobileWenshuVisuals": "res://SkillVisual/Wenshu/MobileWenshuVisuals.cs",
+    "Jianxia2.Client.SkillVisual.Wenshu.WenshuMeshImpact": "res://SkillVisual/Wenshu/WenshuMeshImpact.cs",
+    "Jianxia2.Client.SkillVisual.Wenshu.WenshuSourceAnimation": "res://SkillVisual/Wenshu/WenshuSourceAnimation.cs",
+    "Jianxia2.Client.SkillVisual.Wenshu.WenshuUnityVisuals": "res://SkillVisual/Wenshu/WenshuUnityVisuals.cs",
+    "Jianxia2.Client.SkillVisual.Weituo.MobileWeituoVisuals": "res://SkillVisual/Weituo/MobileWeituoVisuals.cs",
+    "Jianxia2.Client.SkillVisual.Weituo.WeituoHitPreview": "res://SkillVisual/Weituo/WeituoHitPreview.cs",
+    "Jianxia2.Client.SkillVisual.Weituo.WeituoMeshImpact": "res://SkillVisual/Weituo/WeituoMeshImpact.cs",
+    "Jianxia2.Client.SkillVisual.Weituo.WeituoReadyEffect": "res://SkillVisual/Weituo/WeituoReadyEffect.cs",
+    "Jianxia2.Client.SkillVisual.Weituo.WeituoSourceAnimation": "res://SkillVisual/Weituo/WeituoSourceAnimation.cs",
+    "Jianxia2.Client.SkillVisual.Weituo.WeituoSourcePreview": "res://SkillVisual/Weituo/WeituoSourcePreview.cs",
+    "Jianxia2.Client.SkillVisual.Weituo.WeituoUnityVisuals": "res://SkillVisual/Weituo/WeituoUnityVisuals.cs",
+    "Jianxia2.Client.SkillVisual.Unarmed.UnarmedReceiptPresentation": "res://SkillVisual/Unarmed/UnarmedReceiptPresentation.cs",
+    "Jianxia2.Client.SkillVisual.Tumo.TumoDemoReceiptPresentation": "res://SkillVisual/Tumo/TumoDemoReceiptPresentation.cs",
+    "Jianxia2.Client.SkillVisual.SourceSingle.SourceSinglePresentationPlayer": "res://SkillVisual/SourceSingle/SourceSinglePresentationPlayer.cs",
+    "Jianxia2.Client.SkillVisual.Qilin.QilinNodesProbe": "res://SkillVisual/Qilin/QilinNodesProbe.cs",
+    "Jianxia2.Client.SkillVisual.QA.JiayeUnityVisualAcceptance": "res://SkillVisual/QA/JiayeUnityVisualAcceptance.cs",
+    "Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance": "res://SkillVisual/QA/LuohanHitAudioAcceptance.cs",
+    "Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance": "res://SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+    "Jianxia2.Client.SkillVisual.QA.RabbitImpactPlacementAcceptance": "res://SkillVisual/QA/RabbitImpactPlacementAcceptance.cs",
+    "Jianxia2.Client.SkillVisual.Meihua.MeihuaReceiptPresentation": "res://SkillVisual/Meihua/MeihuaReceiptPresentation.cs",
+    "Jianxia2.Client.SkillVisual.Jinzhong.JinzhongReceiptPresentation": "res://SkillVisual/Jinzhong/JinzhongReceiptPresentation.cs",
+    "Jianxia2.Client.SkillVisual.Jingang.JingangReceiptPresentation": "res://SkillVisual/Jingang/JingangReceiptPresentation.cs",
+    "Jianxia2.Client.SkillVisual.Indra.IndraReadyEffect": "res://SkillVisual/Indra/IndraReadyEffect.cs",
+    "Jianxia2.Client.SkillVisual.Fuhu.FuhuSourceAnimation": "res://SkillVisual/Fuhu/FuhuSourceAnimation.cs",
+    "Jianxia2.Client.SkillVisual.Fuhu.FuhuUnityVisuals": "res://SkillVisual/Fuhu/FuhuUnityVisuals.cs",
+    "Jianxia2.Client.SkillVisual.Daxumi.MobileDaxumiVisuals": "res://SkillVisual/Daxumi/MobileDaxumiVisuals.cs",
+    "Jianxia2.Client.SkillVisual.Damo.DamoGoEffect": "res://SkillVisual/Damo/DamoGoEffect.cs",
+    "Jianxia2.Client.SkillVisual.Blade.SourceBladeTrailMesh": "res://SkillVisual/Blade/SourceBladeTrailMesh.cs",
+    "Jianxia2.Client.SkillVisual.Bawang.BawangSphereHitEffect": "res://SkillVisual/Bawang/BawangSphereHitEffect.cs",
+    "Jianxia2.Client.UI.GameUi": "res://UI/GameUi.cs",
+    "Jianxia2.Client.UI.CombatTestInventoryCapacityView": "res://UI/CombatTestInventoryCapacityView.cs",
+    "Jianxia2.Client.UI.CombatTestItemDescriptionScroll": "res://UI/CombatTestItemDescriptionScroll.cs",
+    "Jianxia2.Client.UI.ConfiguredWorldMapView": "res://UI/ConfiguredWorldMapView.cs",
+    "Jianxia2.Client.UI.ConfiguredWorldMinimapView": "res://UI/ConfiguredWorldMinimapView.cs",
+    "Jianxia2.Client.UI.FixedShopPreviewView": "res://UI/FixedShopPreviewView.cs",
+    "Jianxia2.Client.UI.FixedTextPreviewView": "res://UI/FixedTextPreviewView.cs",
+    "Jianxia2.Client.UI.MobileCombatHudHint": "res://UI/MobileCombatHudHint.cs",
+    "Jianxia2.Client.UI.MobileRootProtectionPanel": "res://UI/MobileRootProtectionPanel.cs",
+    "Jianxia2.Client.UI.NewCombinedBagEntry": "res://UI/NewCombinedBagEntry.cs",
+    "Jianxia2.Client.UI.NewCombinedSourceBagView": "res://UI/NewCombinedSourceBagView.cs",
+    "Jianxia2.Client.UI.NewConfiguredCombatNumbers": "res://UI/NewConfiguredCombatNumbers.cs",
+    "Jianxia2.Client.UI.NewConfiguredInventorySourceIcon": "res://UI/NewConfiguredInventorySourceIcon.cs",
+    "Jianxia2.Client.UI.NewConfiguredNpcReadView": "res://UI/NewConfiguredNpcReadView.cs",
+    "Jianxia2.Client.UI.NewConfiguredOrdinaryLifeView": "res://UI/NewConfiguredOrdinaryLifeView.cs",
+    "Jianxia2.Client.UI.NewConfiguredSourceCharacterView": "res://UI/NewConfiguredSourceCharacterView.cs",
+    "Jianxia2.Client.UI.NewConfiguredSourceHudView": "res://UI/NewConfiguredSourceHudView.cs",
+    "Jianxia2.Client.UI.NewConfiguredSourceInventoryView": "res://UI/NewConfiguredSourceInventoryView.cs",
+    "Jianxia2.Client.UI.NewDefault1267View": "res://UI/NewDefault1267View.cs",
+    "Jianxia2.Client.UI.NewDefaultGenericDialogueView": "res://UI/NewDefaultGenericDialogueView.cs",
+    "Jianxia2.Client.UI.NewGuide1206DialogueView": "res://UI/NewGuide1206DialogueView.cs",
+    "Jianxia2.Client.UI.NewManualLevelView": "res://UI/NewManualLevelView.cs",
+    "Jianxia2.Client.UI.NewMultiPartBagEntry": "res://UI/NewMultiPartBagEntry.cs",
+    "Jianxia2.Client.UI.NewMultiPartSourceBagView": "res://UI/NewMultiPartSourceBagView.cs",
+    "Jianxia2.Client.UI.NewPlayerHealthView": "res://UI/NewPlayerHealthView.cs",
+    "Jianxia2.Client.UI.NewQuest1201ConditionDialogueView": "res://UI/NewQuest1201ConditionDialogueView.cs",
+    "Jianxia2.Client.UI.NewQuest1201View": "res://UI/NewQuest1201View.cs",
+    "Jianxia2.Client.UI.NewQuest1202View": "res://UI/NewQuest1202View.cs",
+    "Jianxia2.Client.UI.NewQuest1203ExploreEntry": "res://UI/NewQuest1203ExploreEntry.cs",
+    "Jianxia2.Client.UI.NewQuest1203View": "res://UI/NewQuest1203View.cs",
+    "Jianxia2.Client.UI.NewRebindGuideCompletionView": "res://UI/NewRebindGuideCompletionView.cs",
+    "Jianxia2.Client.UI.NewRebindGuideDialogueView": "res://UI/NewRebindGuideDialogueView.cs",
+    "Jianxia2.Client.UI.NewRebindNpcRoleMenu": "res://UI/NewRebindNpcRoleMenu.cs",
+    "Jianxia2.Client.UI.NewRebindSourceTaskEntry": "res://UI/NewRebindSourceTaskEntry.cs",
+    "Jianxia2.Client.UI.NewRebindTaskRestoreView": "res://UI/NewRebindTaskRestoreView.cs",
+    "Jianxia2.Client.UI.NewRebindTaskSelectorView": "res://UI/NewRebindTaskSelectorView.cs",
+    "Jianxia2.Client.UI.NewRecordedQuestJournalView": "res://UI/NewRecordedQuestJournalView.cs",
+    "Jianxia2.Client.UI.NewSourceTaskFormView": "res://UI/NewSourceTaskFormView.cs",
+    "Jianxia2.Client.UI.NewTrainingEquipmentView": "res://UI/NewTrainingEquipmentView.cs",
+    "Jianxia2.Client.UI.OriginalShopPresentationView": "res://UI/OriginalShopPresentationView.cs",
+    "Jianxia2.Client.UI.SourcePrefabView": "res://UI/SourcePrefabView.cs",
+    "Jianxia2.Client.UI.WorldMapRouteButton": "res://UI/WorldMapRouteButton.cs",
+    "Jianxia2.Client.World.ActorView": "res://World/ActorView.cs",
+    "Jianxia2.Client.World.GameAudio": "res://World/GameAudio.cs",
+    "Jianxia2.Client.World.MapLoader": "res://World/MapLoader.cs",
+    "Jianxia2.Client.World.ActorOverheadHealthBar": "res://World/ActorOverheadHealthBar.cs",
+    "Jianxia2.Client.World.ActorWindupProgressBar": "res://World/ActorWindupProgressBar.cs",
+    "Jianxia2.Client.World.All31SourceMotionPresentation": "res://World/All31SourceMotionPresentation.cs",
+    "Jianxia2.Client.World.CombatFx": "res://World/CombatFx.cs",
+    "Jianxia2.Client.World.MapAmbientAudio": "res://World/MapAmbientAudio.cs",
+    "Jianxia2.Client.World.NewWorldSourceMotionPresentation": "res://World/NewWorldSourceMotionPresentation.cs",
+    "Jianxia2.Client.World.SourceRenderOrder": "res://World/SourceRenderOrder.cs",
+    "Jianxia2.Client.World.SourceSpellEffects": "res://World/SourceSpellEffects.cs",
+    "Jianxia2.Client.World.OriginalTargetSelection": "res://World/TargetSelection/OriginalTargetSelection.cs",
+    "Jianxia2.Client.QA.ActiveSkillLiveAcceptance": "res://QA/ActiveSkillLiveAcceptance.cs",
+    "Jianxia2.Client.QA.AdventureEnvelopeAcceptance": "res://QA/AdventureEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.AdventureLiveAcceptance": "res://QA/AdventureLiveAcceptance.cs",
+    "Jianxia2.Client.QA.AdventureLiveInputProbe": "res://QA/AdventureLiveInputProbe.cs",
+    "Jianxia2.Client.QA.AdventureRootDamageForwardingProbe": "res://QA/AdventureRootDamageForwardingProbe.cs",
+    "Jianxia2.Client.QA.AreaCombatLiveProbe": "res://QA/AreaCombatLiveProbe.cs",
+    "Jianxia2.Client.QA.AreaCombatNodesProbe": "res://QA/AreaCombatNodesProbe.cs",
+    "Jianxia2.Client.QA.AvatarLocomotionProbe": "res://QA/AvatarLocomotionProbe.cs",
+    "Jianxia2.Client.QA.BawangAllRootForwardingProbe": "res://QA/BawangAllRootForwardingProbe.cs",
+    "Jianxia2.Client.QA.BawangOrdinaryPresentationProbe": "res://QA/BawangOrdinaryPresentationProbe.cs",
+    "Jianxia2.Client.QA.BawangRootMenuProbe": "res://QA/BawangRootMenuProbe.cs",
+    "Jianxia2.Client.QA.BladeDamoPresentationProbe": "res://QA/BladeDamoPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeDaxumiPresentationProbe": "res://QA/BladeDaxumiPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeFengmoPresentationProbe": "res://QA/BladeFengmoPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeFuhuPresentationProbe": "res://QA/BladeFuhuPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeIdleFacingProbe": "res://QA/BladeIdleFacingProbe.cs",
+    "Jianxia2.Client.QA.BladeJiayePresentationProbe": "res://QA/BladeJiayePresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeLuohanPresentationProbe": "res://QA/BladeLuohanPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeRanmuPresentationProbe": "res://QA/BladeRanmuPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeReceiptEffectsProbe": "res://QA/BladeReceiptEffectsProbe.cs",
+    "Jianxia2.Client.QA.BladeRootFeedbackProbe": "res://QA/BladeRootFeedbackProbe.cs",
+    "Jianxia2.Client.QA.BladeWeituoPresentationProbe": "res://QA/BladeWeituoPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeWenshuPresentationProbe": "res://QA/BladeWenshuPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeWuchangPresentationProbe": "res://QA/BladeWuchangPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeWuyingPresentationProbe": "res://QA/BladeWuyingPresentationProbe.cs",
+    "Jianxia2.Client.QA.BladeZhanmoPresentationProbe": "res://QA/BladeZhanmoPresentationProbe.cs",
+    "Jianxia2.Client.QA.BusinessUiAcceptance": "res://QA/BusinessUiAcceptance.cs",
+    "Jianxia2.Client.QA.CanonicalCreatureClientAcceptance": "res://QA/CanonicalCreatureClientAcceptance.cs",
+    "Jianxia2.Client.QA.CanonicalCreatureHostAcceptance": "res://QA/CanonicalCreatureHostAcceptance.cs",
+    "Jianxia2.Client.QA.CanonicalCreatureRepeatedAcceptance": "res://QA/CanonicalCreatureRepeatedAcceptance.cs",
+    "Jianxia2.Client.QA.CanonicalCreatureRepeatedHostAcceptance": "res://QA/CanonicalCreatureRepeatedHostAcceptance.cs",
+    "Jianxia2.Client.QA.ChanyuanRetainedMenuProbe": "res://QA/ChanyuanRetainedMenuProbe.cs",
+    "Jianxia2.Client.QA.CityTourLiveAcceptance": "res://QA/CityTourLiveAcceptance.cs",
+    "Jianxia2.Client.QA.ClawDaggerEquipmentProbe": "res://QA/ClawDaggerEquipmentProbe.cs",
+    "Jianxia2.Client.QA.ClothingAppearanceSceneProbe": "res://QA/ClothingAppearanceSceneProbe.cs",
+    "Jianxia2.Client.QA.CombatRespawnProbe": "res://QA/CombatRespawnProbe.cs",
+    "Jianxia2.Client.QA.CombatSkillEnvelopeAcceptance": "res://QA/CombatSkillEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.CombatSkillLiveAcceptance": "res://QA/CombatSkillLiveAcceptance.cs",
+    "Jianxia2.Client.QA.CombatSourceIdentityProbe": "res://QA/CombatSourceIdentityProbe.cs",
+    "Jianxia2.Client.QA.CombatTestBladeThreeLiveProbe": "res://QA/CombatTestBladeThreeLiveProbe.cs",
+    "Jianxia2.Client.QA.CombatTestC1LiveProbe": "res://QA/CombatTestC1LiveProbe.cs",
+    "Jianxia2.Client.QA.CombatTestC2FxLiveProbe": "res://QA/CombatTestC2FxLiveProbe.cs",
+    "Jianxia2.Client.QA.CombatTestC2LiveProbe": "res://QA/CombatTestC2LiveProbe.cs",
+    "Jianxia2.Client.QA.CombatTestClickAttackProbe": "res://QA/CombatTestClickAttackProbe.cs",
+    "Jianxia2.Client.QA.CombatTestItemsBoundaryProbe": "res://QA/CombatTestItemsBoundaryProbe.cs",
+    "Jianxia2.Client.QA.CombatTestLifecycleProbe": "res://QA/CombatTestLifecycleProbe.cs",
+    "Jianxia2.Client.QA.CombatTestMonsterViewProbe": "res://QA/CombatTestMonsterViewProbe.cs",
+    "Jianxia2.Client.QA.CombatTestNpcClickProbe": "res://QA/CombatTestNpcClickProbe.cs",
+    "Jianxia2.Client.QA.CombatTestNpcRebuildProbe": "res://QA/CombatTestNpcRebuildProbe.cs",
+    "Jianxia2.Client.QA.CombatTestNpcUiFixture": "res://QA/CombatTestNpcUiFixture.cs",
+    "Jianxia2.Client.QA.CombatTestRecoveryProbe": "res://QA/CombatTestRecoveryProbe.cs",
+    "Jianxia2.Client.QA.CombatTestSkillBatchFailureCleanupProbe": "res://QA/CombatTestSkillBatchFailureCleanupProbe.cs",
+    "Jianxia2.Client.QA.CombatTestSkillBatchLiveProbe": "res://QA/CombatTestSkillBatchLiveProbe.cs",
+    "Jianxia2.Client.QA.CombatTestSkillBridgeProbe": "res://QA/CombatTestSkillBridgeProbe.cs",
+    "Jianxia2.Client.QA.CombatTestSkillIconsProbe": "res://QA/CombatTestSkillIconsProbe.cs",
+    "Jianxia2.Client.QA.CombatTestSkillSyncLiveProbe": "res://QA/CombatTestSkillSyncLiveProbe.cs",
+    "Jianxia2.Client.QA.CombatTestVisualProbe": "res://QA/CombatTestVisualProbe.cs",
+    "Jianxia2.Client.QA.CombatUiFeedbackLiveProbe": "res://QA/CombatUiFeedbackLiveProbe.cs",
+    "Jianxia2.Client.QA.CombatUiFeedbackProbe": "res://QA/CombatUiFeedbackProbe.cs",
+    "Jianxia2.Client.QA.CombatVisibleLoopProbe": "res://QA/CombatVisibleLoopProbe.cs",
+    "Jianxia2.Client.QA.CombinedRootMenuProbe": "res://QA/CombinedRootMenuProbe.cs",
+    "Jianxia2.Client.QA.ConnectionKeepaliveProbe": "res://QA/ConnectionKeepaliveProbe.cs",
+    "Jianxia2.Client.QA.ControlledReceiveMain": "res://QA/ControlledReceiveMain.cs",
+    "Jianxia2.Client.QA.DamoFollowupDamageProbe": "res://QA/DamoFollowupDamageProbe.cs",
+    "Jianxia2.Client.QA.DamoGoReceiptProbe": "res://QA/DamoGoReceiptProbe.cs",
+    "Jianxia2.Client.QA.DaxumiNodesProbe": "res://QA/DaxumiNodesProbe.cs",
+    "Jianxia2.Client.QA.DualBladeEquipmentProbe": "res://QA/DualBladeEquipmentProbe.cs",
+    "Jianxia2.Client.QA.EquipmentAppearanceSceneProbe": "res://QA/EquipmentAppearanceSceneProbe.cs",
+    "Jianxia2.Client.QA.EquipmentDeformationProbe": "res://QA/EquipmentDeformationProbe.cs",
+    "Jianxia2.Client.QA.EquipmentWireLiveProbe": "res://QA/EquipmentWireLiveProbe.cs",
+    "Jianxia2.Client.QA.EquippedLocomotionProbe": "res://QA/EquippedLocomotionProbe.cs",
+    "Jianxia2.Client.QA.FactionTravelGateProbe": "res://QA/FactionTravelGateProbe.cs",
+    "Jianxia2.Client.QA.FactionTravelLiveProbe": "res://QA/FactionTravelLiveProbe.cs",
+    "Jianxia2.Client.QA.FactionTravelRecoveryProbe": "res://QA/FactionTravelRecoveryProbe.cs",
+    "Jianxia2.Client.QA.FactionTravelSceneReadyProbe": "res://QA/FactionTravelSceneReadyProbe.cs",
+    "Jianxia2.Client.QA.FemaleCharacterUiProbe": "res://QA/FemaleCharacterUiProbe.cs",
+    "Jianxia2.Client.QA.FemaleMap25ActorProbe": "res://QA/FemaleMap25ActorProbe.cs",
+    "Jianxia2.Client.QA.FemaleRemoteEquipmentProbe": "res://QA/FemaleRemoteEquipmentProbe.cs",
+    "Jianxia2.Client.QA.FemaleStoryControllerProbe": "res://QA/FemaleStoryControllerProbe.cs",
+    "Jianxia2.Client.QA.FemaleStoryLiveAcceptance": "res://QA/FemaleStoryLiveAcceptance.cs",
+    "Jianxia2.Client.QA.FemaleWeaponPresentationProbe": "res://QA/FemaleWeaponPresentationProbe.cs",
+    "Jianxia2.Client.QA.FengmoNodesProbe": "res://QA/FengmoNodesProbe.cs",
+    "Jianxia2.Client.QA.GunsaoCombinedMenuProbe": "res://QA/GunsaoCombinedMenuProbe.cs",
+    "Jianxia2.Client.QA.GunsaoOrdinaryPresentationProbe": "res://QA/GunsaoOrdinaryPresentationProbe.cs",
+    "Jianxia2.Client.QA.GunsaoRecoveryDamageForwardingProbe": "res://QA/GunsaoRecoveryDamageForwardingProbe.cs",
+    "Jianxia2.Client.QA.GunsaoSourceActionProbe": "res://QA/GunsaoSourceActionProbe.cs",
+    "Jianxia2.Client.QA.HeadgearIconPresentationAcceptance": "res://QA/HeadgearIconPresentationAcceptance.cs",
+    "Jianxia2.Client.QA.HeadgearStorageLiveAcceptance": "res://QA/HeadgearStorageLiveAcceptance.cs",
+    "Jianxia2.Client.QA.HeadgearUseLiveAcceptance": "res://QA/HeadgearUseLiveAcceptance.cs",
+    "Jianxia2.Client.QA.HeroCastHurtProbe": "res://QA/HeroCastHurtProbe.cs",
+    "Jianxia2.Client.QA.IndraPresentationProbe": "res://QA/IndraPresentationProbe.cs",
+    "Jianxia2.Client.QA.IndraReadyPresentationProbe": "res://QA/IndraReadyPresentationProbe.cs",
+    "Jianxia2.Client.QA.JiayeSecondLessonLiveAcceptance": "res://QA/JiayeSecondLessonLiveAcceptance.cs",
+    "Jianxia2.Client.QA.JingangReceiptProbe": "res://QA/JingangReceiptProbe.cs",
+    "Jianxia2.Client.QA.JingangSourceProbe": "res://QA/JingangSourceProbe.cs",
+    "Jianxia2.Client.QA.JinzhongPresentationProbe": "res://QA/JinzhongPresentationProbe.cs",
+    "Jianxia2.Client.QA.Joint43AllRootForwardingProbe": "res://QA/Joint43AllRootForwardingProbe.cs",
+    "Jianxia2.Client.QA.Joint43RecoveryFourRootForwardingProbe": "res://QA/Joint43RecoveryFourRootForwardingProbe.cs",
+    "Jianxia2.Client.QA.Joint43RecoveryFourRootMenuProbe": "res://QA/Joint43RecoveryFourRootMenuProbe.cs",
+    "Jianxia2.Client.QA.Joint43RecoveryLieyangReceiptProbe": "res://QA/Joint43RecoveryLieyangReceiptProbe.cs",
+    "Jianxia2.Client.QA.Joint43RecoveryYangyanReceiptProbe": "res://QA/Joint43RecoveryYangyanReceiptProbe.cs",
+    "Jianxia2.Client.QA.Joint44AllRootForwardingProbe": "res://QA/Joint44AllRootForwardingProbe.cs",
+    "Jianxia2.Client.QA.Joint44LiuheOrdinaryPresentationProbe": "res://QA/Joint44LiuheOrdinaryPresentationProbe.cs",
+    "Jianxia2.Client.QA.Joint44LiuheRootMenuProbe": "res://QA/Joint44LiuheRootMenuProbe.cs",
+    "Jianxia2.Client.QA.JournalTextLayoutProbe": "res://QA/JournalTextLayoutProbe.cs",
+    "Jianxia2.Client.QA.JsonReceiveLifecycleProbe": "res://QA/JsonReceiveLifecycleProbe.cs",
+    "Jianxia2.Client.QA.KuangleiNodesProbe": "res://QA/KuangleiNodesProbe.cs",
+    "Jianxia2.Client.QA.LieyangRootReceiptProbe": "res://QA/LieyangRootReceiptProbe.cs",
+    "Jianxia2.Client.QA.LifeSkillJournalUiChecks": "res://QA/LifeSkillJournalUiChecks.cs",
+    "Jianxia2.Client.QA.LifeSkillLearningLiveAcceptance": "res://QA/LifeSkillLearningLiveAcceptance.cs",
+    "Jianxia2.Client.QA.LiveRabbitAcceptance": "res://QA/LiveRabbitAcceptance.cs",
+    "Jianxia2.Client.QA.LuohanImpactTurnProbe": "res://QA/LuohanImpactTurnProbe.cs",
+    "Jianxia2.Client.QA.LuohanJiayeHumanoidProbe": "res://QA/LuohanJiayeHumanoidProbe.cs",
+    "Jianxia2.Client.QA.MainHudLayoutProbe": "res://QA/MainHudLayoutProbe.cs",
+    "Jianxia2.Client.QA.MeihuaOrdinaryPresentationProbe": "res://QA/MeihuaOrdinaryPresentationProbe.cs",
+    "Jianxia2.Client.QA.MeihuaPresentationProbe": "res://QA/MeihuaPresentationProbe.cs",
+    "Jianxia2.Client.QA.Menu25Smoke": "res://QA/Menu25Smoke.cs",
+    "Jianxia2.Client.QA.MiehunNodesProbe": "res://QA/MiehunNodesProbe.cs",
+    "Jianxia2.Client.QA.MingjingCombinedMenuProbe": "res://QA/MingjingCombinedMenuProbe.cs",
+    "Jianxia2.Client.QA.MingjingOrdinaryPresentationProbe": "res://QA/MingjingOrdinaryPresentationProbe.cs",
+    "Jianxia2.Client.QA.MingjingRecoveryDamageForwardingProbe": "res://QA/MingjingRecoveryDamageForwardingProbe.cs",
+    "Jianxia2.Client.QA.MingjingSourceActionProbe": "res://QA/MingjingSourceActionProbe.cs",
+    "Jianxia2.Client.QA.MobileBootstrapLiveAcceptance": "res://QA/MobileBootstrapLiveAcceptance.cs",
+    "Jianxia2.Client.QA.MobileCombatSkillDetailRefreshProbe": "res://QA/MobileCombatSkillDetailRefreshProbe.cs",
+    "Jianxia2.Client.QA.MobileCombatSkillPanelProbe": "res://QA/MobileCombatSkillPanelProbe.cs",
+    "Jianxia2.Client.QA.MobileCombatSkillSliderProbe": "res://QA/MobileCombatSkillSliderProbe.cs",
+    "Jianxia2.Client.QA.MobileFemaleOptionDragProbe": "res://QA/MobileFemaleOptionDragProbe.cs",
+    "Jianxia2.Client.QA.MobileMapTransitionAcceptance": "res://QA/MobileMapTransitionAcceptance.cs",
+    "Jianxia2.Client.QA.MobileNpcOptionDragProbe": "res://QA/MobileNpcOptionDragProbe.cs",
+    "Jianxia2.Client.QA.MobileOnePathInputProbe": "res://QA/MobileOnePathInputProbe.cs",
+    "Jianxia2.Client.QA.MobileOnePathLiveAcceptance": "res://QA/MobileOnePathLiveAcceptance.cs",
+    "Jianxia2.Client.QA.MobileRootMedicineQuickUseProbe": "res://QA/MobileRootMedicineQuickUseProbe.cs",
+    "Jianxia2.Client.QA.MobileTumoDemoUiProbe": "res://QA/MobileTumoDemoUiProbe.cs",
+    "Jianxia2.Client.QA.MovementTcpCadenceProbe": "res://QA/MovementTcpCadenceProbe.cs",
+    "Jianxia2.Client.QA.NewMapTestCarrier": "res://QA/NewMapTestCarrier.cs",
+    "Jianxia2.Client.QA.NoHandModelEquipmentProbe": "res://QA/NoHandModelEquipmentProbe.cs",
+    "Jianxia2.Client.QA.NoviceHuntingDiagnostic": "res://QA/NoviceHuntingDiagnostic.cs",
+    "Jianxia2.Client.QA.NoviceHuntingGestureProbe": "res://QA/NoviceHuntingGestureProbe.cs",
+    "Jianxia2.Client.QA.NoviceRabbitAssetProbe": "res://QA/NoviceRabbitAssetProbe.cs",
+    "Jianxia2.Client.QA.NpcApproachLiveAcceptance": "res://QA/NpcApproachLiveAcceptance.cs",
+    "Jianxia2.Client.QA.NpcApproachProbe": "res://QA/NpcApproachProbe.cs",
+    "Jianxia2.Client.QA.NpcDeadlineProbe": "res://QA/NpcDeadlineProbe.cs",
+    "Jianxia2.Client.QA.NpcFacingProbe": "res://QA/NpcFacingProbe.cs",
+    "Jianxia2.Client.QA.NpcInteractionAudioComponentProbe": "res://QA/NpcInteractionAudioComponentProbe.cs",
+    "Jianxia2.Client.QA.NpcInteractionAudioProbe": "res://QA/NpcInteractionAudioProbe.cs",
+    "Jianxia2.Client.QA.NpcPathOwnershipProbe": "res://QA/NpcPathOwnershipProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryCombatFeedbackProbe": "res://QA/OrdinaryCombatFeedbackProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryCombatLifeProbe": "res://QA/OrdinaryCombatLifeProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryCombatLiveAcceptance": "res://QA/OrdinaryCombatLiveAcceptance.cs",
+    "Jianxia2.Client.QA.OrdinaryCombatUiChecks": "res://QA/OrdinaryCombatUiChecks.cs",
+    "Jianxia2.Client.QA.OrdinaryCraftingBoundaryProbe": "res://QA/OrdinaryCraftingBoundaryProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryCraftingLayoutProbe": "res://QA/OrdinaryCraftingLayoutProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryCraftingLiveAcceptance": "res://QA/OrdinaryCraftingLiveAcceptance.cs",
+    "Jianxia2.Client.QA.OrdinaryGrowthLayoutProbe": "res://QA/OrdinaryGrowthLayoutProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryGrowthLiveAcceptance": "res://QA/OrdinaryGrowthLiveAcceptance.cs",
+    "Jianxia2.Client.QA.OrdinaryObjectsAcceptance": "res://QA/OrdinaryObjectsAcceptance.cs",
+    "Jianxia2.Client.QA.OrdinarySkillPendingRecoveryProbe": "res://QA/OrdinarySkillPendingRecoveryProbe.cs",
+    "Jianxia2.Client.QA.OrdinarySkillQuest283InteractionProbe": "res://QA/OrdinarySkillQuest283InteractionProbe.cs",
+    "Jianxia2.Client.QA.OrdinarySkillXuanmingProbe": "res://QA/OrdinarySkillXuanmingProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryStorageBoundaryProbe": "res://QA/OrdinaryStorageBoundaryProbe.cs",
+    "Jianxia2.Client.QA.OrdinaryStorageLayoutProbe": "res://QA/OrdinaryStorageLayoutProbe.cs",
+    "Jianxia2.Client.QA.OriginalPlayerUiProbe": "res://QA/OriginalPlayerUiProbe.cs",
+    "Jianxia2.Client.QA.OriginalShopPresentationProbe": "res://QA/OriginalShopPresentationProbe.cs",
+    "Jianxia2.Client.QA.OriginalSkillFormProbe": "res://QA/OriginalSkillFormProbe.cs",
+    "Jianxia2.Client.QA.OriginalTargetSelectionProbe": "res://QA/OriginalTargetSelectionProbe.cs",
+    "Jianxia2.Client.QA.OverheadHealthBarProbe": "res://QA/OverheadHealthBarProbe.cs",
+    "Jianxia2.Client.QA.OwnerHpWireAcceptance": "res://QA/OwnerHpWireAcceptance.cs",
+    "Jianxia2.Client.QA.PathMainColdProbe": "res://QA/PathMainColdProbe.cs",
+    "Jianxia2.Client.QA.PathMovementTcpProbe": "res://QA/PathMovementTcpProbe.cs",
+    "Jianxia2.Client.QA.PathNpcApproachLiveProbe": "res://QA/PathNpcApproachLiveProbe.cs",
+    "Jianxia2.Client.QA.PathResyncPoseProbe": "res://QA/PathResyncPoseProbe.cs",
+    "Jianxia2.Client.QA.PlayerGrowthEnvelopeAcceptance": "res://QA/PlayerGrowthEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.PlayerGrowthLiveAcceptance": "res://QA/PlayerGrowthLiveAcceptance.cs",
+    "Jianxia2.Client.QA.QiExtensionDamageForwardingProbe": "res://QA/QiExtensionDamageForwardingProbe.cs",
+    "Jianxia2.Client.QA.QiExtensionRootMenuProbe": "res://QA/QiExtensionRootMenuProbe.cs",
+    "Jianxia2.Client.QA.QiongtuCombinedMenuProbe": "res://QA/QiongtuCombinedMenuProbe.cs",
+    "Jianxia2.Client.QA.QiongtuOrdinaryPresentationProbe": "res://QA/QiongtuOrdinaryPresentationProbe.cs",
+    "Jianxia2.Client.QA.QiongtuSourceActionProbe": "res://QA/QiongtuSourceActionProbe.cs",
+    "Jianxia2.Client.QA.QuanzhouVisualAudit": "res://QA/QuanzhouVisualAudit.cs",
+    "Jianxia2.Client.QA.Quest283GateProbe": "res://QA/Quest283GateProbe.cs",
+    "Jianxia2.Client.QA.Quest283LiveProbe": "res://QA/Quest283LiveProbe.cs",
+    "Jianxia2.Client.QA.Quest283UiProbe": "res://QA/Quest283UiProbe.cs",
+    "Jianxia2.Client.QA.RanmuLiveProbe": "res://QA/RanmuLiveProbe.cs",
+    "Jianxia2.Client.QA.RanmuLiveWitness": "res://QA/RanmuLiveWitness.cs",
+    "Jianxia2.Client.QA.RanmuNodesProbe": "res://QA/RanmuNodesProbe.cs",
+    "Jianxia2.Client.QA.RecoveredUnarmedSourceProbe": "res://QA/RecoveredUnarmedSourceProbe.cs",
+    "Jianxia2.Client.QA.RoleBagPreviewAcceptance": "res://QA/RoleBagPreviewAcceptance.cs",
+    "Jianxia2.Client.QA.RoleBagPreviewLiveAcceptance": "res://QA/RoleBagPreviewLiveAcceptance.cs",
+    "Jianxia2.Client.QA.RootMedicineSupplyViewProbe": "res://QA/RootMedicineSupplyViewProbe.cs",
+    "Jianxia2.Client.QA.RootWeaponPreparationProbe": "res://QA/RootWeaponPreparationProbe.cs",
+    "Jianxia2.Client.QA.RootWeaponReceiptProbe": "res://QA/RootWeaponReceiptProbe.cs",
+    "Jianxia2.Client.QA.RootWeaponSupplyUiProbe": "res://QA/RootWeaponSupplyUiProbe.cs",
+    "Jianxia2.Client.QA.RunLoopProbe": "res://QA/RunLoopProbe.cs",
+    "Jianxia2.Client.QA.ShanbengNodesProbe": "res://QA/ShanbengNodesProbe.cs",
+    "Jianxia2.Client.QA.ShidurenNodesProbe": "res://QA/ShidurenNodesProbe.cs",
+    "Jianxia2.Client.QA.ShixueNodesProbe": "res://QA/ShixueNodesProbe.cs",
+    "Jianxia2.Client.QA.SkillUiFixture": "res://QA/SkillUiFixture.cs",
+    "Jianxia2.Client.QA.SkillUiRebuildProbe": "res://QA/SkillUiRebuildProbe.cs",
+    "Jianxia2.Client.QA.SourceBladeTrailProbe": "res://QA/SourceBladeTrailProbe.cs",
+    "Jianxia2.Client.QA.SourceFontRawProbe": "res://QA/SourceFontRawProbe.cs",
+    "Jianxia2.Client.QA.SourceGroundProbe": "res://QA/SourceGroundProbe.cs",
+    "Jianxia2.Client.QA.SourceRendererCapacityProbe": "res://QA/SourceRendererCapacityProbe.cs",
+    "Jianxia2.Client.QA.SourceRenderingProbe": "res://QA/SourceRenderingProbe.cs",
+    "Jianxia2.Client.QA.SourceRenderWorldIsolation": "res://QA/SourceRenderWorldIsolation.cs",
+    "Jianxia2.Client.QA.SourceSamplerProbe": "res://QA/SourceSamplerProbe.cs",
+    "Jianxia2.Client.QA.SourceSingleNodesProbe": "res://QA/SourceSingleNodesProbe.cs",
+    "Jianxia2.Client.QA.SourceUiConfigurationProbe": "res://QA/SourceUiConfigurationProbe.cs",
+    "Jianxia2.Client.QA.SourceUiScrollProbe": "res://QA/SourceUiScrollProbe.cs",
+    "Jianxia2.Client.QA.SourceUiSlice1Probe": "res://QA/SourceUiSlice1Probe.cs",
+    "Jianxia2.Client.QA.SourceUiSlice2Probe": "res://QA/SourceUiSlice2Probe.cs",
+    "Jianxia2.Client.QA.SourceUiSlice3Probe": "res://QA/SourceUiSlice3Probe.cs",
+    "Jianxia2.Client.QA.StarterStoryLiveAcceptance": "res://QA/StarterStoryLiveAcceptance.cs",
+    "Jianxia2.Client.QA.StarterTownLiveAcceptance": "res://QA/StarterTownLiveAcceptance.cs",
+    "Jianxia2.Client.QA.StarterTrainingControllerScene": "res://QA/StarterTrainingControllerScene.cs",
+    "Jianxia2.Client.QA.StarterTrainingLiveAcceptance": "res://QA/StarterTrainingLiveAcceptance.cs",
+    "Jianxia2.Client.QA.StationPresentationAcceptance": "res://QA/StationPresentationAcceptance.cs",
+    "Jianxia2.Client.QA.Task273PointerProbe": "res://QA/Task273PointerProbe.cs",
+    "Jianxia2.Client.QA.TaskEquipmentCashUiProbe": "res://QA/TaskEquipmentCashUiProbe.cs",
+    "Jianxia2.Client.QA.TaskJournalAcceptance": "res://QA/TaskJournalAcceptance.cs",
+    "Jianxia2.Client.QA.TaskMerchantVisualProbe": "res://QA/TaskMerchantVisualProbe.cs",
+    "Jianxia2.Client.QA.TayingNodesProbe": "res://QA/TayingNodesProbe.cs",
+    "Jianxia2.Client.QA.TrainingAcceptance": "res://QA/TrainingAcceptance.cs",
+    "Jianxia2.Client.QA.TrainingLiveAcceptance": "res://QA/TrainingLiveAcceptance.cs",
+    "Jianxia2.Client.QA.TumoDemoPresentationProbe": "res://QA/TumoDemoPresentationProbe.cs",
+    "Jianxia2.Client.QA.TumoLiveProbe": "res://QA/TumoLiveProbe.cs",
+    "Jianxia2.Client.QA.TumoLiveWitness": "res://QA/TumoLiveWitness.cs",
+    "Jianxia2.Client.QA.TumoNodesProbe": "res://QA/TumoNodesProbe.cs",
+    "Jianxia2.Client.QA.WantedAcceptance": "res://QA/WantedAcceptance.cs",
+    "Jianxia2.Client.QA.WantedCombatEnvelopeAcceptance": "res://QA/WantedCombatEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedCombatLiveAcceptance": "res://QA/WantedCombatLiveAcceptance.cs",
+    "Jianxia2.Client.QA.WantedCombatLiveHud": "res://QA/WantedCombatLiveHud.cs",
+    "Jianxia2.Client.QA.WantedCombatReplayAcceptance": "res://QA/WantedCombatReplayAcceptance.cs",
+    "Jianxia2.Client.QA.WantedCombatViewAcceptance": "res://QA/WantedCombatViewAcceptance.cs",
+    "Jianxia2.Client.QA.WantedEnvelopeAcceptance": "res://QA/WantedEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedExperienceEnvelopeAcceptance": "res://QA/WantedExperienceEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedExperienceLiveAcceptance": "res://QA/WantedExperienceLiveAcceptance.cs",
+    "Jianxia2.Client.QA.WantedLifecycleEnvelopeAcceptance": "res://QA/WantedLifecycleEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedLifecycleLiveEnvelopeAcceptance": "res://QA/WantedLifecycleLiveEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedLiveEnvelopeAcceptance": "res://QA/WantedLiveEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedPlayerAssetAcceptance": "res://QA/WantedPlayerAssetAcceptance.cs",
+    "Jianxia2.Client.QA.WantedRecoveryEnvelopeAcceptance": "res://QA/WantedRecoveryEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedRecoveryLiveAcceptance": "res://QA/WantedRecoveryLiveAcceptance.cs",
+    "Jianxia2.Client.QA.WantedTurnInEnvelopeAcceptance": "res://QA/WantedTurnInEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedTurnInLiveEnvelopeAcceptance": "res://QA/WantedTurnInLiveEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedWarrantEnvelopeAcceptance": "res://QA/WantedWarrantEnvelopeAcceptance.cs",
+    "Jianxia2.Client.QA.WantedWarrantExperienceLiveAcceptance": "res://QA/WantedWarrantExperienceLiveAcceptance.cs",
+    "Jianxia2.Client.QA.WantedWarrantLiveAcceptance": "res://QA/WantedWarrantLiveAcceptance.cs",
+    "Jianxia2.Client.QA.WeituoCombatNodesProbe": "res://QA/WeituoCombatNodesProbe.cs",
+    "Jianxia2.Client.QA.WeituoHitSourceProbe": "res://QA/WeituoHitSourceProbe.cs",
+    "Jianxia2.Client.QA.WeituoLiveProbe": "res://QA/WeituoLiveProbe.cs",
+    "Jianxia2.Client.QA.WeituoLiveWitness": "res://QA/WeituoLiveWitness.cs",
+    "Jianxia2.Client.QA.WeituoReadySourceProbe": "res://QA/WeituoReadySourceProbe.cs",
+    "Jianxia2.Client.QA.WenshuHumanoidProbe": "res://QA/WenshuHumanoidProbe.cs",
+    "Jianxia2.Client.QA.WenshuLiveWitness": "res://QA/WenshuLiveWitness.cs",
+    "Jianxia2.Client.QA.WenshuNormalStorageProbe": "res://QA/WenshuNormalStorageProbe.cs",
+    "Jianxia2.Client.QA.WenshuReceiptOwnershipProbe": "res://QA/WenshuReceiptOwnershipProbe.cs",
+    "Jianxia2.Client.QA.WenshuSavedAdapterProbe": "res://QA/WenshuSavedAdapterProbe.cs",
+    "Jianxia2.Client.QA.WenshuSourceProbe": "res://QA/WenshuSourceProbe.cs",
+    "Jianxia2.Client.QA.WubuNodesProbe": "res://QA/WubuNodesProbe.cs",
+    "Jianxia2.Client.QA.WuxiangObserverPresentationProbe": "res://QA/WuxiangObserverPresentationProbe.cs",
+    "Jianxia2.Client.QA.WuxiangPresentationProbe": "res://QA/WuxiangPresentationProbe.cs",
+    "Jianxia2.Client.QA.WuxiangRetainedMenuProbe": "res://QA/WuxiangRetainedMenuProbe.cs",
+    "Jianxia2.Client.QA.WuyingSourceProbe": "res://QA/WuyingSourceProbe.cs",
+    "Jianxia2.Client.QA.WuyingThreePresentationProbe": "res://QA/WuyingThreePresentationProbe.cs",
+    "Jianxia2.Client.QA.XuanmingLiveProbe": "res://QA/XuanmingLiveProbe.cs",
+    "Jianxia2.Client.QA.XuanmingPresenceProbe": "res://QA/XuanmingPresenceProbe.cs",
+    "Jianxia2.Client.QA.YanguNodesProbe": "res://QA/YanguNodesProbe.cs",
+    "Jianxia2.Client.QA.YangyanAggregatedReceiptProbe": "res://QA/YangyanAggregatedReceiptProbe.cs",
+    "Jianxia2.Client.QA.YangyanNodesProbe": "res://QA/YangyanNodesProbe.cs",
+    "Jianxia2.Client.QA.YangyanRootReceiptProbe": "res://QA/YangyanRootReceiptProbe.cs",
+    "Jianxia2.Client.QA.YulongNodesProbe": "res://QA/YulongNodesProbe.cs",
+    "Jianxia2.Client.QA.ZhanmoNodesProbe": "res://QA/ZhanmoNodesProbe.cs",
+    "Jianxia2.Client.QA.ZhanmoWireLiveProbe": "res://QA/ZhanmoWireLiveProbe.cs",
+    "Jianxia2.Client.QA.ZhanmoWireWitness": "res://QA/ZhanmoWireWitness.cs",
+    "Jianxia2.Client.Business.BusinessMain": "res://Business/BusinessMain.cs",
+    "Jianxia2.Client.Business.AdventureView": "res://Business/AdventureView.cs",
+    "Jianxia2.Client.Business.NewWarningCanvas": "res://Business/ConfiguredWorld/NewWarningCanvas.cs",
+    "Jianxia2.Client.Business.NewRebindNpcActorSelection": "res://Business/NewRebindNpcActorSelection.cs",
+    "Jianxia2.Client.Business.NewRebindQueuedSessionRoot": "res://Business/NewRebindQueuedSessionRoot.cs",
+    "Jianxia2.Client.Business.OrdinaryObjectActorAdapter": "res://Business/OrdinaryObjectActorAdapter.cs",
+    "Jianxia2.Client.Business.StationView": "res://Business/StationView.cs",
+    "Jianxia2.Client.Business.TrainingView": "res://Business/TrainingView.cs",
+    "Jianxia2.Client.Business.WantedCombatView": "res://Business/WantedCombatView.cs",
+    "Jianxia2.Client.Business.StaticTransfer.StaticTransferLayer": "res://Business/StaticTransfer/StaticTransferLayer.cs",
+    "Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalCarrier": "res://Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs",
+    "Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredWorldPresentation": "res://Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs"
+  },
+  "actual_task_argument_summaries": [
+    {
+      "project": "Jianxia2.Client",
+      "task_argument_sha256": "39ba52409e63889a959e01f17fa31607600f584784c1fa685c0756c7d9687de5",
+      "argument_count": 1745,
+      "source_count": 1532,
+      "analyzer_count": 9,
+      "reference_count": 168,
+      "OS_temporary_rsp_captured": false,
+      "configs": [
+        {
+          "name": "Jianxia2.Client.GeneratedMSBuildEditorConfig.editorconfig",
+          "sha256": "90bbdefa5b0169d16ce3d3e62fa02ad071c8f362a0d8b840237f9128a390029c"
+        },
+        {
+          "name": "analysislevel_8_default.globalconfig",
+          "sha256": "b0cc89c3d9791837362988ebfd0444bcbeceb4f65abf02b7c37891f6ce7ded78"
+        }
+      ],
+      "verified_root_property_names": [
+        "build_property.GodotProjectDir",
+        "build_property.GodotProjectDirBase64",
+        "build_property.ProjectDir"
+      ]
+    },
+    {
+      "project": "Jianxia2.Shared",
+      "task_argument_sha256": "badc10a92c5a6238c66189af11f2bdb14614004881f63a2a47bb899fe0d758c5",
+      "argument_count": 480,
+      "source_count": 272,
+      "analyzer_count": 8,
+      "reference_count": 163,
+      "OS_temporary_rsp_captured": false,
+      "configs": [
+        {
+          "name": "Jianxia2.Shared.GeneratedMSBuildEditorConfig.editorconfig",
+          "sha256": "c978b0e81a93650dece42579fc62f1a8c366b1afa2c714868ce88ccf6758b3d1"
+        },
+        {
+          "name": "analysislevel_8_default.globalconfig",
+          "sha256": "b0cc89c3d9791837362988ebfd0444bcbeceb4f65abf02b7c37891f6ce7ded78"
+        }
+      ],
+      "verified_root_property_names": [
+        "build_property.ProjectDir"
+      ]
+    },
+    {
+      "project": "MobileWorldProtocol",
+      "task_argument_sha256": "20af671f70c864e8241729ca4a4997f436b8fa06455979a4c65711fe49dc5698",
+      "argument_count": 231,
+      "source_count": 34,
+      "analyzer_count": 8,
+      "reference_count": 163,
+      "OS_temporary_rsp_captured": false,
+      "configs": [
+        {
+          "name": "MobileWorldProtocol.GeneratedMSBuildEditorConfig.editorconfig",
+          "sha256": "ad16b971bdcb0d22847cc0f07fd7cb63c7ad5521ed2ded4395b2ecbde4611d5d"
+        },
+        {
+          "name": "analysislevel_8_default.globalconfig",
+          "sha256": "b0cc89c3d9791837362988ebfd0444bcbeceb4f65abf02b7c37891f6ce7ded78"
+        }
+      ],
+      "verified_root_property_names": [
+        "build_property.ProjectDir"
+      ]
+    },
+    {
+      "project": "MobileAttributeProtocol",
+      "task_argument_sha256": "d7b1df5a171b9754e56c0c8b29e1256353897a73d1f43b8e557e7490187d62d9",
+      "argument_count": 203,
+      "source_count": 5,
+      "analyzer_count": 8,
+      "reference_count": 164,
+      "OS_temporary_rsp_captured": false,
+      "configs": [
+        {
+          "name": "MobileAttributeProtocol.GeneratedMSBuildEditorConfig.editorconfig",
+          "sha256": "5397b13231e7f37401e96f38eec59c77d085446232b65c3a839357567a3d25a2"
+        },
+        {
+          "name": "analysislevel_8_default.globalconfig",
+          "sha256": "b0cc89c3d9791837362988ebfd0444bcbeceb4f65abf02b7c37891f6ce7ded78"
+        }
+      ],
+      "verified_root_property_names": [
+        "build_property.ProjectDir"
+      ]
+    }
+  ],
+  "empty_base64_interpretation": "actual generated/PE output consistent with empty Base64 plus exact plain project root; no internal fallback implementation claim",
+  "native_assembly_loaded_by_reader": false,
+  "projection_policy": "Binary host paths omitted; selected source paths relative to project; analyzer/config paths become filenames; full ScriptPath map and raw method facts unchanged."
+}

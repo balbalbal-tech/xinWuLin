@@ -1,0 +1,20 @@
+--- a/client/UI/SourceUiResourceAssets.cs
++++ b/client/UI/SourceUiResourceAssets.cs
+@@ -6,6 +6,8 @@
+ public static class SourceUiResourceAssets
+ {
+     public const int MaximumJsonBytes=4*1024*1024;
++    private const string LegacySkillFormPath="res://assets/ui/source/LegacySkillForm.json";
++    private const int MaximumLegacySkillFormBytes=9*1024*1024;
+     private static byte[] Read(string path,int maximum)
+     {
+         if(!path.StartsWith("res://assets/ui/source/",StringComparison.Ordinal)||path[6..].Contains(':')||path.Contains('\\')||path[6..].Split('/').Any(p=>p is "" or "." or ".."))throw new InvalidDataException("ui_resource_path");
+@@ -18,7 +20,7 @@
+     public static string ReadJson(string path)
+     {
+         if(!path.EndsWith(".json",StringComparison.Ordinal))throw new InvalidDataException("ui_json_path");
+-        try{return new UTF8Encoding(false,true).GetString(Read(path,MaximumJsonBytes));}
++        try{return new UTF8Encoding(false,true).GetString(Read(path,string.Equals(path,LegacySkillFormPath,StringComparison.Ordinal)?MaximumLegacySkillFormBytes:MaximumJsonBytes));}
+         catch(DecoderFallbackException e){throw new InvalidDataException("ui_json_encoding:"+path,e);}
+     }
+     public static void Ensure(IEnumerable<string> paths)

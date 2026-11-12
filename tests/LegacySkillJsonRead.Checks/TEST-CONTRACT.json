@@ -1,0 +1,219 @@
+{
+  "scope": "Real Godot FileAccess and actual SourceUiResourceAssets plus AssetFile ReadJson only",
+  "cases": [
+    {
+      "index": 1,
+      "label": "official_exact_read_full_content",
+      "mode": "Positive"
+    },
+    {
+      "index": 2,
+      "label": "exact_four_mib_plus_one",
+      "mode": "Positive"
+    },
+    {
+      "index": 3,
+      "label": "exact_nine_mib_boundary",
+      "mode": "Positive"
+    },
+    {
+      "index": 4,
+      "label": "exact_nine_mib_plus_one_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 5,
+      "label": "generic_four_mib_boundary",
+      "mode": "Positive"
+    },
+    {
+      "index": 6,
+      "label": "generic_four_mib_plus_one_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 7,
+      "label": "authored_same_length_one",
+      "mode": "Positive"
+    },
+    {
+      "index": 8,
+      "label": "authored_same_length_two",
+      "mode": "Positive"
+    },
+    {
+      "index": 9,
+      "label": "case_basename_no_special_cap",
+      "mode": "Reject"
+    },
+    {
+      "index": 10,
+      "label": "prefix_basename_no_special_cap",
+      "mode": "Reject"
+    },
+    {
+      "index": 11,
+      "label": "traversal_path_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 12,
+      "label": "backslash_path_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 13,
+      "label": "empty_segment_path_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 14,
+      "label": "dot_segment_path_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 15,
+      "label": "colon_path_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 16,
+      "label": "outside_prefix_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 17,
+      "label": "non_json_suffix_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 18,
+      "label": "missing_file_distinct",
+      "mode": "Reject"
+    },
+    {
+      "index": 19,
+      "label": "empty_file_budget_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 20,
+      "label": "malformed_json_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 21,
+      "label": "invalid_utf8_structural_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 22,
+      "label": "invalid_utf8_string_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 23,
+      "label": "nonobject_root_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 24,
+      "label": "duplicate_top_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 25,
+      "label": "duplicate_nested_array_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 26,
+      "label": "shallow_eight_objects_accepted",
+      "mode": "Positive"
+    },
+    {
+      "index": 27,
+      "label": "depth_eighty_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 28,
+      "label": "utf8_bom_removed",
+      "mode": "Positive"
+    },
+    {
+      "index": 29,
+      "label": "comment_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 30,
+      "label": "trailing_comma_rejected",
+      "mode": "Reject"
+    },
+    {
+      "index": 31,
+      "label": "official_restored_read_full_content",
+      "mode": "Positive"
+    }
+  ],
+  "expected_checks": 31,
+  "positive_checks": 9,
+  "negative_checks": 22,
+  "setup_gates_counted": false,
+  "strict_log_sequence": [
+    "exact official Godot banner",
+    "one empty separator",
+    "LOADED LEGACY_JSON EXACT 5 MODULES 2 PRODUCTION TYPES",
+    "CHECK LEGACY_JSON official_exact_read_full_content",
+    "CHECK LEGACY_JSON exact_four_mib_plus_one",
+    "CHECK LEGACY_JSON exact_nine_mib_boundary",
+    "CHECK LEGACY_JSON exact_nine_mib_plus_one_rejected",
+    "CHECK LEGACY_JSON generic_four_mib_boundary",
+    "CHECK LEGACY_JSON generic_four_mib_plus_one_rejected",
+    "CHECK LEGACY_JSON authored_same_length_one",
+    "CHECK LEGACY_JSON authored_same_length_two",
+    "CHECK LEGACY_JSON case_basename_no_special_cap",
+    "CHECK LEGACY_JSON prefix_basename_no_special_cap",
+    "CHECK LEGACY_JSON traversal_path_rejected",
+    "CHECK LEGACY_JSON backslash_path_rejected",
+    "CHECK LEGACY_JSON empty_segment_path_rejected",
+    "CHECK LEGACY_JSON dot_segment_path_rejected",
+    "CHECK LEGACY_JSON colon_path_rejected",
+    "CHECK LEGACY_JSON outside_prefix_rejected",
+    "CHECK LEGACY_JSON non_json_suffix_rejected",
+    "CHECK LEGACY_JSON missing_file_distinct",
+    "CHECK LEGACY_JSON empty_file_budget_rejected",
+    "CHECK LEGACY_JSON malformed_json_rejected",
+    "CHECK LEGACY_JSON invalid_utf8_structural_rejected",
+    "CHECK LEGACY_JSON invalid_utf8_string_rejected",
+    "CHECK LEGACY_JSON nonobject_root_rejected",
+    "CHECK LEGACY_JSON duplicate_top_rejected",
+    "CHECK LEGACY_JSON duplicate_nested_array_rejected",
+    "CHECK LEGACY_JSON shallow_eight_objects_accepted",
+    "CHECK LEGACY_JSON depth_eighty_rejected",
+    "CHECK LEGACY_JSON utf8_bom_removed",
+    "CHECK LEGACY_JSON comment_rejected",
+    "CHECK LEGACY_JSON trailing_comma_rejected",
+    "CHECK LEGACY_JSON official_restored_read_full_content",
+    "PASS LEGACY_SKILL_JSON_READ 31"
+  ],
+  "whole_lines": 35,
+  "nonempty_lines": 34,
+  "strict_unknown_late_warning_error_fail_rejection": true,
+  "full_report_cap_bytes": 65536,
+  "report_required": [
+    "31 exact labels/order/results",
+    "full positive returned content SHA/length",
+    "actual accepted exception class/reason per negative",
+    "same-length positive1/2 different content hashes",
+    "5 loaded fullName/MVID and corresponding declared file hashes",
+    "original input after-check true",
+    "original exact file restored in private stage"
+  ],
+  "truncation_short_read_runtime_tested": false,
+  "malformed_json_not_truncation_race": true,
+  "originals_never_overwritten": true,
+  "actual_new_fixture_identity": null,
+  "full_Main_auth_Store_K_page": false
+}

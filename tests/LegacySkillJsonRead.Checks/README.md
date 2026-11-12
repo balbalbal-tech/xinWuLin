@@ -1,0 +1,9 @@
+# LegacySkillForm ReadJson 31-check regression
+
+Status: the component compile passed; the real FileAccess native process exited 0 and produced 31 checks (9 positive, 22 negative). Its original guard exited 1 and remains FAILED. A separate exact read-only reader accepted the same artifacts after proving that the original JSON exception predicate incorrectly excluded a real JsonException subclass. No rerun or retroactive guard0 claim.
+
+The production candidate grants 9 MiB only for ordinal-exact `res://assets/ui/source/LegacySkillForm.json`. Other JSON remains 4 MiB. Path validation, strict UTF-8, AssetFile object/recursive-duplicate/depth/parser checks and short-read checks remain unchanged. Changed-content same-length positive cases prove the fixture does not impose a production resource hash allowlist.
+
+`project/` contains the actual four compiled C# inputs and the deployed scene/config, not test doubles. `ACTUAL-*` contains exact logs and clearly marked path-sanitized summaries. `EXPECTED.json` is the original independent case oracle. `validate.py` only checks this publication bundle. `REPRODUCE.md` describes a future controlled rebuild and its unexecuted portability boundary.
+
+Full Client integration compiled successfully against the accepted 1,865-input NPC baseline with only the cap source changed: restore/build/guard/outer all 0, zero warnings/errors, four PE/PDB pairs, 1,532 Client source and 2,480 generated documents, all 388 raw registrations. See FULLCLIENT-* for actual records. This is compile-only, not client execution. It does not prove Prefab/GameUi/Main construction, K-page usability, missing textures, Auth/Directory/Store, concurrent truncation, in-memory PE hashing, or a mapped backing-file path. Original failed attempts are preserved separately and identified in PREPARATION-HISTORY.json.

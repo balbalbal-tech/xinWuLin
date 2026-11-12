@@ -1,0 +1,47 @@
+{
+  "compile_a1": {
+    "actual_csc_exit": 1,
+    "actual_guard_exit": 1,
+    "reason": "Four CS0104 errors: ambiguous Godot.Environment/System.Environment.",
+    "dll_or_pdb_produced": false,
+    "generated_text_files": 8,
+    "original_receipt": {
+      "bytes": 6721,
+      "sha256": "de2ac3c2b8b6dddb1c655c90cd55546ae5f3c80729cf67ba68c6b88e1e5e4ca3"
+    },
+    "resolution": "Exactly four System.Environment qualifications; no production/31-contract change."
+  },
+  "compile_a2": {
+    "actual_csc_exit": 0,
+    "actual_guard_exit": 0,
+    "identity_record": "ACTUAL-PE-PDB.json"
+  },
+  "native_a1": {
+    "executed": false,
+    "reason": "Supervisor review HOLD; no native result."
+  },
+  "native_a2": {
+    "actual_engine_exit": 0,
+    "actual_guard_exit": 1,
+    "original_status": "FAILED",
+    "reason": "Old reader requires exact JsonException base-name string; actual case20 is raw-proven JsonReaderException subclass.",
+    "original_receipt": {
+      "bytes": 7042,
+      "sha256": "c184523ac97fa404b068c0eec0ae110bd1b057ef76755c362d6061a0df2b5169"
+    },
+    "resolution": "Separate exact read-only reader accepts same existing 31-check evidence, never reruns native or rewrites original FAILED receipt."
+  },
+  "full_client": {
+    "executed": true,
+    "status": "COMPILE_ONLY_ACCEPTED",
+    "stage_exits": [
+      0,
+      0
+    ],
+    "guard_exit": 0,
+    "outer_exit": 0,
+    "a1_supervisor": "Preserved unrun HOLD: final cleanup/clock/unlock could escape and receipt was post-release.",
+    "a2_supervisor": "Complete held finalization; honest pre-release receipt; separate terminal and independent actual cleanup.",
+    "old_Stop_1864_overlay": "Historical only; final build uses published NPC1865 baseline with only cap source changed."
+  }
+}
