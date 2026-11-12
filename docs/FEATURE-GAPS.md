@@ -4141,3 +4141,15 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - 后续独立[显示回归3/8](../tests/qa/inventory-manual-display-projection-20261112/README.md)也已实际通过：已花费后原 `$Manuallevelupcur/$ManuallevelupNeed` 显示90/20而非100/20，完整100/10/90账本；无 currentReceipt 的公开 View.Show 不显示“本次服务器已持久化”，且真实禁用点击不发请求；另经真实 Close→匹配Cancel4→当前Read5→新Open6仍显示90/20且无旧成功措辞。View.Show 投影检查与 Control 读取/重开检查分别记录，未用前者冒充后者。
 - 已按当前 main 逐项核验两套发布目录共28文件的 Git blob/长度与现存证据一致。3/8保留首次编译窗口0/0/1失败，随后仅修 metadata verifier 的0/0窗口和独立 native exit0，不倒改旧失败。原6资源、实际双日志与组件身份继续各自绑定；便携重建配方未执行。
 - 这些是显式 sender/context/权限/回包 doubles 下的真实表单验收，不证明完整 Main/auth、Host/TCP、真实服务端持久化或原GS扣费/退款。当前 View/ViewModel/Assets 与已测源相同；`55eea0b9` 的 Control/State schema22 selectedCharacter 门变更不冒称已重新跑过这两套 Form。原GS规则及完整经验系统边界保持开放。
+
+
+### 地图有限验证状态增量（2026-11-12，索引基线 `df7a8dfe`）
+
+本段只补充后续状态，保留以上全部历史固定点与失败。旧 `4256c44c` 的43项合成 catalog/helper通过仍不是完整地图、全31图或玩家进入验证。
+
+- **道路168/170已有有限真实Loader证据**：[168正式QA](qa/map168-finite-loader-20261112.md)（`fd8d9fff6819e768f8517cb76f607e9453f476f8`）和[170正式QA](qa/map170-finite-loader-20261112.md)（`0ad8041212b47be86391a5d25cbbe23f4ccb293f`）分别记录13项真实Loader检查与六模块身份。168原engine0/guard1/outer1的报告路径错误仍保留；后续只读验收确认同一次引擎结果，没有重跑引擎或改成原窗口全绿。170原engine/guard/outer均0。两者均为有限dummy-renderer场景，不是完整Catalog、Entry、Host/Store或GPU栅格化证明。
+- **混合导航与生命周期已有有限CPU证据**：[混合导航](qa/mixed-configured-travel-cpu-20261112.md)（`4ebfb0947c8226674f49b836e39b38cae71da152`）验证真实8/168/170导航和三行配置投影的23项检查/9拒绝；[生命周期](qa/configured-travel-lifecycle-cpu-20261112.md)（`4ba8e1b989fbddbc17577a1ac76b955ede09d6b7`）验证18标签/8负例。ValidateCommit只校验，重复校验不消费令牌；后状态是测试显式提供的值，Owner是Travel对象而非玩家认证身份。不能据此声称真实跨图持久提交、取消API或全189行Catalog通过。
+- **Map25四核心CPU已完成**：[正式QA](qa/map25-real-four-core-cpu-20261112.md)（`7f91238e2078c72c12cea82029a4207e5f668f8e`）记录9标签（含2身份拒绝，九个地面采样合算一标签）、配置入口和真实ground sampler。复用了已转换的原四核心，不是重新转换；该次没有PNG解码、Loader或runtime loadedSharedMVID观察。
+- **Map25纹理恢复与后续解码单独记账**：887目标/873独立内容已从现存ZIP恢复并逐字核hash，不是新增转换；官方目录元数据查询当时仅覆盖20目标，另867受列表截断未覆盖，不能称缺失或已核当前main全部blob。之后一次官方Godot Image解码实际873/887通过（engine/guard/outer均0），本段证据核表绑定原始结果和独立验收hash；其正式专页尚未发布，不使用待建链接。仅证明这些已恢复PNG的解码及尺寸，不等于ImageTexture、材质、Map25 Loader、Entry或GPU通过。Map25 Loader仍未运行。
+
+来源核表见[本次证据索引](qa/map-status-evidence-20261112.json)。这些结果不替代原版GS入口/配对规则，也不将恢复字节、解码、CPU准入、Loader和玩家进入合并成“全图可玩”。

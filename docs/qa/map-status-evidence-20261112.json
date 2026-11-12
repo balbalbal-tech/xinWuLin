@@ -1,0 +1,60 @@
+{
+  "index_base": {
+    "ref": "df7a8dfe",
+    "git_blob": "27d14c8ddbaf494f5c7bf0db2f40ebf991e9124d",
+    "sha256": "9ee90146eac8b6fbc8f8a249a426c4868a77cf447fa9dafd0e4f6416b0c8a346",
+    "bytes": 730135
+  },
+  "official_qa_verified": [
+    {
+      "path": "docs/qa/map168-finite-loader-20261112.md",
+      "blob": "3a0900825f7cd4add038ca2285f063cf72bd8c42",
+      "sha256": "fcb7874c5459a09e23e70b8c0df1c8adc9cbb0ecc4ae925ddaf7ccab2c3f7f99",
+      "verified_ref": "df7a8dfe"
+    },
+    {
+      "path": "docs/qa/map170-finite-loader-20261112.md",
+      "blob": "378ce1d1b75687af03ae28a16653c16ae249cd38",
+      "sha256": "443f5545ea351ded986c4d0131da4a43b2a9bba032747dd35a319040f81aef6d",
+      "verified_ref": "df7a8dfe"
+    },
+    {
+      "path": "docs/qa/mixed-configured-travel-cpu-20261112.md",
+      "blob": "55af5af62653098b026149549dc681d56e18a83c",
+      "sha256": "f5c716611bdd6a213b1e3a67eb0c0226dbc9f84bf8f8943ffb238c2f2a7dd145",
+      "verified_ref": "df7a8dfe"
+    },
+    {
+      "path": "docs/qa/configured-travel-lifecycle-cpu-20261112.md",
+      "blob": "63446b49fec8815c4965cbfb709470ed096b4a96",
+      "sha256": "dd97ce85d2d99402981cee457fbe9310b98009b37e9e1ba3c8636a13f193efab",
+      "verified_ref": "df7a8dfe"
+    },
+    {
+      "path": "docs/qa/map25-real-four-core-cpu-20261112.md",
+      "blob": "6c6c41e31ca64f19f8b2e2c1a1e1671673fd9c58",
+      "sha256": "8b3157a7c026d559f25e073fb5dd3cc15abbcf8a2cf54706d68d53515629a3c2",
+      "verified_ref": "df7a8dfe"
+    }
+  ],
+  "map25_local_decode_not_yet_published": {
+    "result_sha256": "c5f9d440d39de964874f7fb0708834bd3d1b349ec66084cf16057f3449de73bb",
+    "outer_receipt_sha256": "cc0aec09bdb848e2e02ef3bbcc69c11b49e6ed7702bdcb1e822ad2e55defdc3c",
+    "report_sha256": "bd166459ae59a683672cd7027b838d059ed436b9e574a6d9c2cb2bf804e9af7c",
+    "independent_outer_sha256": "1437978b5be874184dd689fb576dda6e99cd45182e0a088b3bec1430368adcb6",
+    "unique_contents": 873,
+    "targets": 887,
+    "errors": 0,
+    "scope": "official Godot Image decode and dimensions only; no ImageTexture/Loader/Entry/GPU"
+  },
+  "recovery_and_metadata": [
+    {
+      "file": "VERIFIED-MAP25-PNGS.json",
+      "sha256": "11c8ff91065f4cda2a99ec695e514871fea634a230b11e3ab296346360264e93"
+    },
+    {
+      "file": "RESULT.json",
+      "sha256": "8f5dcd3d0659d74ee099d654101ffe2a56d8eb2ab33a695ab7603e0407a04461"
+    }
+  ]
+}

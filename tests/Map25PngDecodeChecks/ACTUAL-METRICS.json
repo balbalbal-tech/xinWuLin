@@ -1,0 +1,52 @@
+{
+  "status": "MAP25_PNG873_ACCEPTED",
+  "limits": {
+    "whole_seconds": 60,
+    "work_seconds": 45,
+    "single_rss_bytes": 536870912,
+    "group_rss_bytes": 671088640,
+    "output_bytes": 4194304,
+    "external_bytes": 65536,
+    "log_bytes": 65536,
+    "report_bytes": 262144,
+    "gc_bytes": 268435456
+  },
+  "peak_group_rss": 187662336,
+  "peak_single_rss": 150220800,
+  "elapsed_seconds": 9.261698525999236,
+  "output_allocated_bytes": 1581056,
+  "engine_sha256": "cabf9ac16c55f8ca662da62e1f5908d3c35f765e312be62f104097bd8f78b987",
+  "engine_exit_code": 0,
+  "guard_exit_code": 0,
+  "outer_exit_code": 0,
+  "work_seconds": 1.7185539870006323,
+  "guard_post_scans": 2,
+  "independent_post_scans": 3,
+  "original_process_identity_gone": true,
+  "independent_lock_reacquired_released": true,
+  "external_allocated_bytes": 8192,
+  "original_result_sha256": "c5f9d440d39de964874f7fb0708834bd3d1b349ec66084cf16057f3449de73bb",
+  "original_tool_receipts_sha256": "cc0aec09bdb848e2e02ef3bbcc69c11b49e6ed7702bdcb1e822ad2e55defdc3c",
+  "actual_files": {
+    "observer.gd": {
+      "bytes": 1882,
+      "sha256": "db4338fd53c43f6dbbc0c57a9c31b981017cca1b3116779412f0309895cc4aa6"
+    },
+    "project.godot": {
+      "bytes": 147,
+      "sha256": "e3707590c2e7b6a23c94115a4dec3d1d2e6a93e77e17542d38ba8fdac14c83c4"
+    },
+    "ACTUAL-REPORT.json": {
+      "bytes": 168548,
+      "sha256": "bd166459ae59a683672cd7027b838d059ed436b9e574a6d9c2cb2bf804e9af7c"
+    },
+    "ACTUAL-RUN.log": {
+      "bytes": 60344,
+      "sha256": "531ed329b0d33eb7d5e1e56316b4f7f3ddb8ea273afb7875870d71a12560a07b"
+    },
+    "ACTUAL-ENGINE.log": {
+      "bytes": 60344,
+      "sha256": "531ed329b0d33eb7d5e1e56316b4f7f3ddb8ea273afb7875870d71a12560a07b"
+    }
+  }
+}
