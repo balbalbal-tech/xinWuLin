@@ -1,0 +1,57 @@
+{
+  "commands": [
+    {
+      "name": "offline-restore-client-project-graph",
+      "argv": [
+        "${DOTNET_ROOT}/dotnet",
+        "restore",
+        "${PROJECT}/client/Jianxia2.Client.csproj",
+        "--configfile",
+        "${PROJECT}/NuGet.Config",
+        "--packages",
+        "${BUILD_OUTPUT}/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:UseSharedCompilation=false",
+        "-m:1",
+        "-nr:false"
+      ],
+      "cwd": "${BUILD_OUTPUT}",
+      "exit_code": 0
+    },
+    {
+      "name": "real-client-build-only",
+      "argv": [
+        "${DOTNET_ROOT}/dotnet",
+        "build",
+        "${PROJECT}/client/Jianxia2.Client.csproj",
+        "--no-restore",
+        "-c",
+        "Debug",
+        "-p:UseSharedCompilation=false",
+        "-p:NuGetAudit=false",
+        "-m:1",
+        "-nr:false"
+      ],
+      "cwd": "${BUILD_OUTPUT}",
+      "exit_code": 0
+    }
+  ],
+  "actual_exec_poll_sha256": "42037d692efab98e97a8fb2d1c53aaa182b672f9e67a3f90d8b384df9e0d2b18",
+  "logs": [
+    {
+      "published": "fullclient-offline-restore-client-project-graph.log",
+      "original_bytes": 688,
+      "original_sha256": "cf7dee0b249ea6c7a15d977603729c611ba95fd799c797bfe32dadaf791513fa",
+      "normalization": "Only build project absolute path prefix replaced with ${PROJECT}."
+    },
+    {
+      "published": "fullclient-real-client-build-only.log",
+      "original_bytes": 794,
+      "original_sha256": "3d56a2fe47b0825f01beb78104ec14241a93187048be9b5cf9b6a0e3e46a1119",
+      "normalization": "Only build project absolute path prefix replaced with ${PROJECT}."
+    }
+  ],
+  "task_arguments_not_os_rsp": true,
+  "recipe_executed_from_published_package": false
+}

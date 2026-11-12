@@ -1,0 +1,52 @@
+{
+  "modules": [
+    {
+      "name": "TrainingCloseCopyFixture",
+      "FullName": "TrainingCloseCopyFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "ec9a3b64-0365-4392-8923-71174cbbfc42",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "4406bdac6db0d63db41cc755a4ded5a7a16b19f7f3ed04796737690bf6a6fe53",
+      "bytes": 206848
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "FullName": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "917b1390-9f43-44b2-9a4d-6527b5857ac3",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "a7713130451cbf8f135ec4e3fd2eee980423b86aa37b491ead91e669c3b8ad21",
+      "bytes": 3646976
+    },
+    {
+      "name": "GodotSharp",
+      "FullName": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentSha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+      "bytes": 6193152
+    },
+    {
+      "name": "System.Private.CoreLib",
+      "FullName": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "evidence": "actual-location",
+      "contextType": "System.Runtime.Loader.DefaultAssemblyLoadContext",
+      "deploymentSha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+      "bytes": 12775936
+    },
+    {
+      "name": "GodotPlugins",
+      "FullName": "GodotPlugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "8d262a75-e737-4ea9-8930-5eea8a55fd4a",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentSha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b",
+      "bytes": 12288
+    }
+  ],
+  "scope": "REAL_NEW_VIEW_STATE_CONTROLLED_BINDING",
+  "raw_receipt_sha256": "2b926388c87d37317616bbc6f25d820ff6bc175838408cf142481a9d68ced006",
+  "note": "Path-free projection of actual loaded receipt; deployment-map evidence is not mapped-memory PE hash proof."
+}

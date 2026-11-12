@@ -1,0 +1,95 @@
+{
+  "failures": [
+    {
+      "stage": "equipment-close-feedback-native8-once-a1-output",
+      "status": "FAILED",
+      "error": "RuntimeError: stage failed native",
+      "receipt_sha256": "f2394f0a852bf7be1acaab84d3885148d3c4bcc320cabcabf2a307b12c108e36",
+      "logs": [
+        {
+          "name": "native.log",
+          "bytes": 6572,
+          "sha256": "595ab437ec9baf9a11b9d85079f4ddc13f4943e8e35f9136b1e80abab00203b6"
+        },
+        {
+          "name": "godot.log",
+          "bytes": 6572,
+          "sha256": "595ab437ec9baf9a11b9d85079f4ddc13f4943e8e35f9136b1e80abab00203b6"
+        }
+      ]
+    },
+    {
+      "stage": "equipment-close-scroll-native8-once-a1-output",
+      "status": "FAILED",
+      "error": "RuntimeError: stage failed native",
+      "receipt_sha256": "7d1b5e12fed21194156fcb0bf3b9006c023099dd4602dac4a853962422504f51",
+      "logs": [
+        {
+          "name": "native.log",
+          "bytes": 6412,
+          "sha256": "1fe9fd6c2a2098325a052dec118b850e7e5779b551d7d2314fd4e5c784aa89bb"
+        },
+        {
+          "name": "godot.log",
+          "bytes": 6412,
+          "sha256": "1fe9fd6c2a2098325a052dec118b850e7e5779b551d7d2314fd4e5c784aa89bb"
+        }
+      ]
+    },
+    {
+      "stage": "equipment-close-scroll-keyboard-native8-once-a1-output",
+      "status": "FAILED",
+      "error": "RuntimeError: stage failed native",
+      "receipt_sha256": "938d43467b7876deb5b8038941af2ad849e43fb75463c083ffce62e82f42e7ce",
+      "logs": [
+        {
+          "name": "native.log",
+          "bytes": 12642,
+          "sha256": "fb0f2430166f618515335858d290e46eed429115874e6016bb52e9fa53ec622f"
+        },
+        {
+          "name": "godot.log",
+          "bytes": 12642,
+          "sha256": "fb0f2430166f618515335858d290e46eed429115874e6016bb52e9fa53ec622f"
+        }
+      ]
+    },
+    {
+      "stage": "equipment-close-safe-focus-native8-once-a1-output",
+      "status": "FAILED",
+      "error": "RuntimeError: stage failed native",
+      "receipt_sha256": "d767d17ce41d8d640e279ad942070592034f0097285eb6b0bcddd0511be4bbfa",
+      "logs": [
+        {
+          "name": "native.log",
+          "bytes": 6481,
+          "sha256": "2b8914ce65830901cacf366eb3b9f5fbdff06be85e8f910b02588d04c7425f2f"
+        },
+        {
+          "name": "godot.log",
+          "bytes": 6481,
+          "sha256": "2b8914ce65830901cacf366eb3b9f5fbdff06be85e8f910b02588d04c7425f2f"
+        }
+      ]
+    },
+    {
+      "stage": "equipment-close-disabled-focus-native8-once-a1-output",
+      "status": "FAILED",
+      "error": "RuntimeError: whole/phase deadline",
+      "receipt_sha256": "d0b21dea8bf51b83d4d9ca1c8944f999b524969af57bebfaf623a4ee1e06774a",
+      "logs": [
+        {
+          "name": "native.log",
+          "bytes": 12087,
+          "sha256": "04e5451f72479510f3177c488fe6084e985c4e81505008f629cd8703040328d0"
+        },
+        {
+          "name": "godot.log",
+          "bytes": 12087,
+          "sha256": "04e5451f72479510f3177c488fe6084e985c4e81505008f629cd8703040328d0"
+        }
+      ]
+    }
+  ],
+  "note": "Historical failures preserved; final success does not rewrite earlier geometry, initial-focus, disabled-focus or 90-second deadline outcomes."
+}
