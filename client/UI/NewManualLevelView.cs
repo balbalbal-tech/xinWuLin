@@ -6,7 +6,7 @@ public partial class NewManualLevelView:Control
  private readonly NewManualLevelViewModel model=new();private Button? confirm;private Label? status;public bool IsOpen=>model.IsOpen||status is not null;
  public event Action? Closed;
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
- public void ResetAuthenticatedSession(long connection,bool normalGeneric=false,bool trainingEquipment=false){ClearPanel();model.ResetAuthenticatedSession(connection,normalGeneric,trainingEquipment);}
+ public void ResetAuthenticatedSession(long connection,bool normalGeneric=false,bool trainingEquipment=false,bool default1267=false){ClearPanel();model.ResetAuthenticatedSession(connection,normalGeneric,trainingEquipment,default1267);}
  public void Show(NewManualLevelSnapshot snapshot,Action<NewManualLevelIntent>? sink=null,NewManualLevelUiReceipt? currentReceipt=null)
  {
   ClearPanel();
