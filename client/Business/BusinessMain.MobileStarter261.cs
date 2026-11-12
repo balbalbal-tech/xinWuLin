@@ -135,6 +135,8 @@ public partial class BusinessMain
         _mobileStarter261ViewSignature = signature;
         var token = new object(); _mobileStarter261ViewToken = token;
         string actor = selected.Owner.Presentation.Hero is { } hero ? selected.Owner.Presentation.CurrentName(hero.Guid) : "";
+        // NEW equipment-combat profile teaches GS35 only. Keep negotiation and
+        // saved learned records intact; do not offer callbacks the action gate rejects.
         _ui.ShowMobileStarter261(snapshot, token, actor, finish =>
         {
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
@@ -148,35 +150,35 @@ public partial class BusinessMain
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;
             OpenMobileCombatLesson(selected);
-        } : null, selected.Owner.CanUseCombatSecond ? () =>
+        } : null, !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatSecond ? () =>
         {
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
-                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatSecond) return;
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatSecond) return;
             OpenMobileCombatLesson(selected, 36);
-        } : null, selected.Owner.CanUseCombatFuhu ? () =>
+        } : null, !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatFuhu ? () =>
         {
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
-                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatFuhu) return;
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatFuhu) return;
             OpenMobileCombatLesson(selected, 46);
-        } : null, selected.Owner.CanUseCombatWenshu ? () =>
+        } : null, !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatWenshu ? () =>
         {
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
-                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatWenshu) return;
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatWenshu) return;
             OpenMobileCombatLesson(selected, 39);
         } : null, selected.Owner.CanUseCombatMedicine ? () =>
         {
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
                 !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatMedicine) return;
             OpenMobileMedicineClaim(selected);
-        } : null, weituoPractice: selected.Owner.CanUseCombatWeituo ? () =>
+        } : null, weituoPractice: !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatWeituo ? () =>
         {
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
-                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatWeituo) return;
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatWeituo) return;
             OpenMobileCombatLesson(selected, 38);
-        } : null, daxumiPractice: selected.Owner.CanUseCombatDaxumi ? () =>
+        } : null, daxumiPractice: !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatDaxumi ? () =>
         {
             if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||
-                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatDaxumi) return;
+                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatDaxumi) return;
             OpenMobileCombatLesson(selected, 41);
         } : null, ironSpear: selected.Owner.CanUseIronSpear ? () =>
         {
