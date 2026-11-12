@@ -1,0 +1,226 @@
+{
+  "schema": "ordinary-upgrade-selection-reachability-v1",
+  "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "finding": "Conditional source path, not proven real-input race or vulnerability",
+  "sources": [
+    {
+      "path": "MessageManager.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MessageManager.cs",
+      "git_blob": "864799415bbcdb4d2c04b5bee1d9401ec8212058",
+      "bytes": 10521,
+      "sha256": "400582df82c633e7090fcedff5b9fbb775af819bd5b3e9f09747f44c823e4a1e",
+      "excerpts": [
+        {
+          "start_line": 30,
+          "end_line": 41,
+          "text": "\tprivate MessageBox PushMsgBoxByBoxArgs(MessageBox.MessageBoxArg args)\n\t{\n\t\tForm form = UIMainLayer.Instance.TopForm();\n\t\tif (form != null && form.name == \"MessageBox\")\n\t\t{\n\t\t\t(form as MessageBox).SetMsgBoxArgs(args);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tform = UIMainLayer.Instance.PushForm(\"MessageBox\", new FormParamter(args), isRepeat: false, iScheckCanclose: false);\n\t\t}\n\t\treturn form as MessageBox;",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MessageManager.cs#L30-L41"
+        },
+        {
+          "start_line": 100,
+          "end_line": 119,
+          "text": "\tpublic MessageBox PopSngxMsgBox(string des, string b1str, Response b1listener, string b2str, Response b2listener, MessageData msgData = null, MessageBox.DontPromptType dontPromptType = MessageBox.DontPromptType.DONT_PROMPT_NONE, CDButtonData cdData = null, bool leftCownDown = true, bool canClose = true)\n\t{\n\t\tif (dontPromptType != MessageBox.DontPromptType.DONT_PROMPT_NONE && !GameSetting.Instance.CheckNeedPrompt(dontPromptType))\n\t\t{\n\t\t\tb1listener?.Invoke(null);\n\t\t\treturn null;\n\t\t}\n\t\tMessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();\n\t\tmessageBoxArg.type = MessageBox.MessageBoxType.TWO_BTN;\n\t\tmessageBoxArg.des = des;\n\t\tmessageBoxArg.b1str = b1str;\n\t\tmessageBoxArg.b1listener = b1listener;\n\t\tmessageBoxArg.b2str = b2str;\n\t\tmessageBoxArg.b2listener = b2listener;\n\t\tmessageBoxArg.data = msgData;\n\t\tmessageBoxArg.cdData = cdData;\n\t\tmessageBoxArg.leftCownDown = leftCownDown;\n\t\tmessageBoxArg.bDontPromptType = dontPromptType;\n\t\tmessageBoxArg.canClose = canClose;\n\t\treturn PushMsgBoxByBoxArgs(messageBoxArg);",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MessageManager.cs#L100-L119"
+        }
+      ]
+    },
+    {
+      "path": "MessageBox.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MessageBox.cs",
+      "git_blob": "131be72233114550ced00485a102573f25f2f766",
+      "bytes": 7741,
+      "sha256": "88861ff20268464566c09afaf7a85f236845584631446b008bcb4d74ed3dfbea",
+      "excerpts": [
+        {
+          "start_line": 187,
+          "end_line": 209,
+          "text": "\tpublic void Construct(string des, string b1str, Response b1listener, string b2str, Response b2listener, CDButtonData cdData = null, bool bLeftCownDown = true, string btn1Sprite = \"btn1_normal\", string btn2Sprite = \"btn1_normal\")\n\t{\n\t\tConstruct(des);\n\t\tMessageButton messageButton = AppendButton(b1str, b1listener, \"btn_cancel\", btn1Sprite);\n\t\tMessageButton messageButton2 = AppendButton(b2str, b2listener, \"btn_confirm\", btn2Sprite);\n\t\tif (cdData != null)\n\t\t{\n\t\t\t(bLeftCownDown ? messageButton : messageButton2).AddCownDown(cdData);\n\t\t}\n\t}\n\n\tprivate MessageButton AppendButton(string str, Response listener, string btnname, string btnSprite)\n\t{\n\t\t//IL_005e: Unknown result type (might be due to invalid IL or missing references)\n\t\tGameObject prefabByName = FormManager.Instance.GetPrefabByName(\"MessageButton\");\n\t\tNGUITools.SetActive(prefabByName, state: true);\n\t\tMessageButton messageButton = prefabByName.AddComponent<MessageButton>();\n\t\tmessageButton.SetPro(str, listener, this, btnSprite);\n\t\t((Object)prefabByName.gameObject).name = btnname;\n\t\tprefabByName.transform.parent = ButtonPanel.transform;\n\t\tprefabByName.transform.localScale = new Vector3(1f, 1f, 1f);\n\t\tResetMsgButtonPosition();\n\t\treturn messageButton;",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MessageBox.cs#L187-L209"
+        }
+      ]
+    },
+    {
+      "path": "RPCSession.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs",
+      "git_blob": "9a4b0d585f14da82eba005b08fa9d2210e740fd2",
+      "bytes": 2644,
+      "sha256": "fe95fcbc6c1d713f5ca184b24ff5a01453266cdb3456b03f5d2bdc3a2bbe0ed3",
+      "excerpts": [
+        {
+          "start_line": 21,
+          "end_line": 41,
+          "text": "\tpublic override void OnDisconnected(KConnection.CloseConnectionBy closeBy)\n\t{\n\t\tbase.OnDisconnected(closeBy);\n\t\tInterruptAllRPCRequests();\n\t}\n\n\tpublic override void Reset()\n\t{\n\t\tbase.Reset();\n\t\tm_allRPCReqs.Clear();\n\t}\n\n\tpublic WaitRPCPacketResp RPCInvokeAndDropNetPacket(NetPacket pck, float timeout = 5f)\n\t{\n\t\tulong num = ++m_rpcSN;\n\t\tm_rpcMetaInfo.Clear();\n\t\tm_rpcMetaInfo.Write(num);\n\t\tSendAndDropNetPacket(pck, m_rpcMetaInfo);\n\t\tWaitRPCPacketResp waitRPCPacketResp = new WaitRPCPacketResp(timeout);\n\t\tm_allRPCReqs.Add(num, waitRPCPacketResp);\n\t\treturn waitRPCPacketResp;",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs#L21-L41"
+        },
+        {
+          "start_line": 64,
+          "end_line": 80,
+          "text": "\tpublic void OnRPCReply(NetBuffer pck, RPCRespMetaInfo info)\n\t{\n\t\tif (m_allRPCReqs.TryGetValue(info.sn, out var value))\n\t\t{\n\t\t\tvalue.pck = pck;\n\t\t\tvalue.info = info;\n\t\t\tm_allRPCReqs.Remove(info.sn);\n\t\t}\n\t}\n\n\tpublic void InterruptAllRPCRequests()\n\t{\n\t\tforeach (KeyValuePair<ulong, WaitRPCPacketResp> allRPCReq in m_allRPCReqs)\n\t\t{\n\t\t\tallRPCReq.Value.info.err = 2;\n\t\t}\n\t\tm_allRPCReqs.Clear();",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs#L64-L80"
+        }
+      ]
+    },
+    {
+      "path": "WaitRPCPacketResp.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WaitRPCPacketResp.cs",
+      "git_blob": "b660e88b4e04dc0f2c0d57f302e2d59a44128b3d",
+      "bytes": 529,
+      "sha256": "54ce67f25bc84f6751c22f44aabb1f0d3aff121b18f60b9f061ef5910daf37e7",
+      "excerpts": [
+        {
+          "start_line": 11,
+          "end_line": 31,
+          "text": "\tpublic override bool keepWaiting\n\t{\n\t\tget\n\t\t{\n\t\t\tif (pck != null || info.err != 0)\n\t\t\t{\n\t\t\t\treturn false;\n\t\t\t}\n\t\t\tif (m_timeout < Time.realtimeSinceStartup)\n\t\t\t{\n\t\t\t\tinfo.err = 1;\n\t\t\t\treturn false;\n\t\t\t}\n\t\t\treturn true;\n\t\t}\n\t}\n\n\tpublic WaitRPCPacketResp(float timeout)\n\t{\n\t\tm_timeout = Time.realtimeSinceStartup + timeout;\n\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WaitRPCPacketResp.cs#L11-L31"
+        }
+      ]
+    },
+    {
+      "path": "MessageButton.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MessageButton.cs",
+      "git_blob": "bac130f43c4eda2ccf404b1294d0d35f167bc84d",
+      "bytes": 1462,
+      "sha256": "c04d9373227480bade4d145fcf42eb390d3eb857520167f5c7aa5d6c4349acb1",
+      "excerpts": [
+        {
+          "start_line": 40,
+          "end_line": 65,
+          "text": "\t\tmCdData = data;\n\t}\n\n\tprivate void OnResponsed(Response listener)\n\t{\n\t\tmParent.IsMustClose = true;\n\t\tlistener?.Invoke(mParent);\n\t}\n\n\tprivate void Update()\n\t{\n\t\tif (mCdData != null && mCdData._remainTime > 0f)\n\t\t{\n\t\t\tmCdData._remainTime -= AppGame.Instance.RealDeltaTime();\n\t\t\tif (mCdData._remainTime <= 0.001f)\n\t\t\t{\n\t\t\t\tOnResponsed(mCdData.mListener);\n\t\t\t}\n\t\t\tDescription.text = StringBuilderManager.Format(\"{0}({1})\", mDesStr, (mCdData._remainTime > 0f) ? ((int)mCdData._remainTime) : 0);\n\t\t}\n\t}\n\n\tpublic void OnClickResponsed()\n\t{\n\t\tOnResponsed(mListener);\n\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MessageButton.cs#L40-L65"
+        }
+      ]
+    },
+    {
+      "path": "CodeShare/Form.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/Form.cs",
+      "git_blob": "c86982197c5852a28fe6f724e6cd18d75c1aa3f2",
+      "bytes": 8219,
+      "sha256": "8f88aa1035768e10bd99e882f8f10ad59ca5dd549424012a8c006549f6ede7da",
+      "excerpts": [
+        {
+          "start_line": 61,
+          "end_line": 73,
+          "text": "\t\tpublic virtual bool IsMustClose\n\t\t{\n\t\t\tget\n\t\t\t{\n\t\t\t\treturn m_IsMustClose;\n\t\t\t}\n\t\t\tset\n\t\t\t{\n\t\t\t\tif (!SafeClose())\n\t\t\t\t{\n\t\t\t\t\tm_IsMustClose = true;\n\t\t\t\t}\n\t\t\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/Form.cs#L61-L73"
+        },
+        {
+          "start_line": 174,
+          "end_line": 203,
+          "text": "\t\tpublic virtual void Open()\n\t\t{\n\t\t\tif (IsClosed())\n\t\t\t{\n\t\t\t\tm_IsMustClose = false;\n\t\t\t\tNGUITools.SetActive(base.gameObject, state: true);\n\t\t\t\tOnOpen();\n\t\t\t}\n\t\t}\n\n\t\tpublic virtual void Close()\n\t\t{\n\t\t\tif (!IsClosed())\n\t\t\t{\n\t\t\t\tOnClose();\n\t\t\t\tFormManager.Instance.RemoveForm(this);\n\t\t\t}\n\t\t}\n\n\t\tprotected virtual void OnOpen()\n\t\t{\n\t\t\tDirty(isImmediate: true);\n\t\t\tRefreshRedDot();\n\t\t}\n\n\t\tprotected virtual void OnClose()\n\t\t{\n\t\t\tSetDepth(0, 0);\n\t\t\tm_onCloseCallBack?.Invoke();\n\t\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/Form.cs#L174-L203"
+        },
+        {
+          "start_line": 271,
+          "end_line": 297,
+          "text": "\t\tpublic static bool SafeClose(FormType formType, bool isPlay = true)\n\t\t{\n\t\t\tif (UIMainLayer.Instance.IsTopmostFormByType(formType))\n\t\t\t{\n\t\t\t\tUIMainLayer.Instance.PopForm();\n\t\t\t\treturn true;\n\t\t\t}\n\t\t\tif (!isPlay)\n\t\t\t{\n\t\t\t\tdo\n\t\t\t\t{\n\t\t\t\t\tUIMainLayer.Instance.PopForm();\n\t\t\t\t}\n\t\t\t\twhile (UIMainLayer.Instance.IsTopmostFormByType(formType));\n\t\t\t\treturn true;\n\t\t\t}\n\t\t\treturn false;\n\t\t}\n\n\t\tpublic static bool SafeClose(Form form, bool isPlay = true)\n\t\t{\n\t\t\treturn SafeClose(form.GetFormType(), isPlay);\n\t\t}\n\n\t\tpublic bool SafeClose()\n\t\t{\n\t\t\treturn SafeClose(GetFormType());",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/Form.cs#L271-L297"
+        }
+      ]
+    },
+    {
+      "path": "CodeShare/UIMainLayer.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/UIMainLayer.cs",
+      "git_blob": "225c038886f1659e19338ca52e46fba17a29505a",
+      "bytes": 4237,
+      "sha256": "50e9fc5762b4f7248c9b8dcd14688ac6fcc3d1f32e90199a6e8d78cdb019478c",
+      "excerpts": []
+    },
+    {
+      "path": "CodeShare/FormLayer.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/FormLayer.cs",
+      "git_blob": "510c656bfa4e9b479655093b3db18fcdc04aef8b",
+      "bytes": 97,
+      "sha256": "9a5d1881eb3cc3a2685b5614657bf86ae3309e6f5db8c33f21af084e344a6f93",
+      "excerpts": []
+    },
+    {
+      "path": "CodeShare/TableForm.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/TableForm.cs",
+      "git_blob": "2ec33baad2cb8110f4f3049aa98a162be476caba",
+      "bytes": 2728,
+      "sha256": "729cd5608875e1c84fdeb01aa29a6cc0669ab1756a7867efc9ccedc2c1a9ee71",
+      "excerpts": []
+    },
+    {
+      "path": "CodeShare/UILayerStack.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/UILayerStack.cs",
+      "git_blob": "a5ebdf14c5250a760cba3699a31798029535409e",
+      "bytes": 7517,
+      "sha256": "cb49ac98a59ed0d22a74926282faab9b387d561a37503b910b6e72c7d007ce31",
+      "excerpts": [
+        {
+          "start_line": 32,
+          "end_line": 41,
+          "text": "\t\tpublic Form PushForm(string formName, FormParamter arg = null, bool isRepeat = false, bool iScheckCanclose = true)\n\t\t{\n\t\t\tif (IsTopmostFormByName(\"LoadingForm\") || IsTopmostFormByName(\"WaitingBox\"))\n\t\t\t{\n\t\t\t\treturn null;\n\t\t\t}\n\t\t\tif (iScheckCanclose)\n\t\t\t{\n\t\t\t\tUIMainLayer.Instance.SetCanCloseMoveForm();\n\t\t\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/UILayerStack.cs#L32-L41"
+        },
+        {
+          "start_line": 252,
+          "end_line": 285,
+          "text": "\t\tpublic void PopForm()\n\t\t{\n\t\t\tif (mFormStack.Count == 0)\n\t\t\t{\n\t\t\t\treturn;\n\t\t\t}\n\t\t\twhile (true)\n\t\t\t{\n\t\t\t\tForm form = mFormStack.Pop();\n\t\t\t\tif (form != null)\n\t\t\t\t{\n\t\t\t\t\tif (form.IsNeedSetLayer())\n\t\t\t\t\t{\n\t\t\t\t\t\tSetLayer(isPush: false);\n\t\t\t\t\t}\n\t\t\t\t\tform.Close();\n\t\t\t\t\tif (Hero.Instance != null && Hero.Instance.Controller != null && !FormManager.Instance.IsClearingAll && (Object)(object)Hero.Instance.Controller.m_TutorialComponent != (Object)null)\n\t\t\t\t\t{\n\t\t\t\t\t\tHero.Instance.Controller.m_TutorialComponent.CheckForm();\n\t\t\t\t\t}\n\t\t\t\t\tif (mFormStack.Count == 0)\n\t\t\t\t\t{\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t\t\tForm form2 = mFormStack.Peek();\n\t\t\t\t\tif (form2 != null && !form2.IsMustClose)\n\t\t\t\t\t{\n\t\t\t\t\t\tform2.DirtyFromPop();\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\tbreak;\n\t\t\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/UILayerStack.cs#L252-L285"
+        }
+      ]
+    },
+    {
+      "path": "JinJiePage.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs",
+      "git_blob": "bb387f2e9c725bc81ebbdb9f8e06a38409b1fd11",
+      "bytes": 43273,
+      "sha256": "fb6224d509206c0c38619de2c929eb56cdb6bc41cbd442c4a5f524c4a2d18eae",
+      "excerpts": [
+        {
+          "start_line": 292,
+          "end_line": 332,
+          "text": "\tprotected override void OnOpen()\n\t{\n\t\tbase.OnOpen();\n\t\tm_OneKeyUp.SetActive(false);\n\t\twudangdaojiaSkillIndex = 5;\n\t\tm_Tips.SetActive(false);\n\t\tInitForm();\n\t\tSendGetAllSpellInfo();\n\t\tSendGetEquipSpellStoneInfo(delegate\n\t\t{\n\t\t\tInitSpellStonePart();\n\t\t});\n\t\tisFirstClick = true;\n\t\tlastWuGongData = null;\n\t\tif (m_itemInst != null)\n\t\t{\n\t\t\tOpenSpellBagForm(m_itemInst);\n\t\t}\n\t}\n\n\tpublic override void SetupArg(FormParamter p)\n\t{\n\t\tbase.SetupArg(p);\n\t\tif (p.mArg0 != null)\n\t\t{\n\t\t\tm_itemInst = (Item)p.mArg0;\n\t\t\tisIncludeEquip = false;\n\t\t}\n\t\tif (p.mArg1 != null)\n\t\t{\n\t\t\tisIncludeEquip = (bool)p.mArg1;\n\t\t}\n\t}\n\n\tprotected override void OnClose()\n\t{\n\t\tbase.OnClose();\n\t\tm_spellChoseForm?.Close();\n\t\tm_spellitemBagForm?.Close();\n\t\tm_itemInst = null;\n\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L292-L332"
+        },
+        {
+          "start_line": 533,
+          "end_line": 575,
+          "text": "\tprivate void OnClickItem(CodeShare.UIItemSlot slot)\n\t{\n\t\tif (slot == null)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tm_spellChoseForm.Close();\n\t\tm_spellitemBagForm.Close();\n\t\tWuGongData itemData = slot.GetItemData<WuGongData>();\n\t\tif (lastWuGongData != null)\n\t\t{\n\t\t\tif (lastWuGongData.spellStudy.Id == itemData.spellStudy.Id)\n\t\t\t{\n\t\t\t\tisFirstClick = false;\n\t\t\t\tlastWuGongData = itemData;\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tisFirstClick = true;\n\t\t\t\tlastWuGongData = itemData;\n\t\t\t}\n\t\t}\n\t\telse\n\t\t{\n\t\t\tisFirstClick = true;\n\t\t\tlastWuGongData = itemData;\n\t\t}\n\t\tif (itemData.IsCanStudy && isFirstClick)\n\t\t{\n\t\t\tStudySpell(itemData.spellStudy.spellid);\n\t\t}\n\t\telse if (itemData.IsCanStudy && !isFirstClick)\n\t\t{\n\t\t\tif (m_Tips.activeSelf)\n\t\t\t{\n\t\t\t\tStudySpell(itemData.spellStudy.spellid);\n\t\t\t}\n\t\t}\n\t\telse if (itemData.IsCanUpgrade && !isFirstClick)\n\t\t{\n\t\t\tif (m_Tips.activeSelf)\n\t\t\t{\n\t\t\t\tUprgideSpell(itemData.spellStudy.spellid);",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L533-L575"
+        },
+        {
+          "start_line": 600,
+          "end_line": 624,
+          "text": "\tprivate void Study(uint studyId, bool isOneKey = false)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(419);\n\t\tnetPacket.Write(studyId);\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\n\t\t{\n\t\t\tSpellState.Instance.LearnOneSpellLearnInfo(studyId);\n\t\t\tif (!isOneKey)\n\t\t\t{\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefreshLean);\n\t\t\t}\n\t\t});\n\t}\n\n\tprivate void UprgideSpell(uint id, bool isOneKey = false)\n\t{\n\t\tmCurId = id;\n\t\tuint num = 0u;\n\t\tulong num2 = 0uL;\n\t\tulong money = 0uL;\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L600-L624"
+        },
+        {
+          "start_line": 641,
+          "end_line": 681,
+          "text": "\t\tif (!isOneKey)\n\t\t{\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\n\t\t\t{\n\t\t\t\tSpellLevelup();\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tSpellLeveluOneKey(id);\n\t\t}\n\t}\n\n\tprivate void StudySpellNoBox(uint id)\n\t{\n\t\tmCurId = id;\n\t\tuint num = 0u;\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\n\t\t{\n\t\t\tnum = value.spellLevel + value.extLevel;\n\t\t}\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\n\t\tif (entry != null)\n\t\t{\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\n\t\t\t{\n\t\t\t\t_ = entry.costExp;\n\t\t\t}\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\n\t\t\t{\n\t\t\t\t_ = entry.costMoney;\n\t\t\t}\n\t\t}\n\t\tStudy(id);\n\t}\n\n\tprivate void StudySpell(uint id, bool isOneKey = false)\n\t{\n\t\tmCurId = id;",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L641-L681"
+        },
+        {
+          "start_line": 702,
+          "end_line": 735,
+          "text": "\t\tif (!isOneKey)\n\t\t{\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\n\t\t\t{\n\t\t\t\tStudy(id);\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tStudy(id, isOneKey: true);\n\t\t}\n\t}\n\n\tprivate void SpellLevelup()\n\t{\n\t\tNetPacket netPacket = NetPacket.New(418);\n\t\tnetPacket.Write(mCurId);\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\n\t\t{\n\t\t\tSpellState.Instance.LevelupOneSpellLearnInfo(mCurId);\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\n\t\t});\n\t}\n\n\tprivate void SpellLeveluOneKey(uint id)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(418);\n\t\tnetPacket.Write(id);\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\n\t\t{\n\t\t\tSpellState.Instance.LevelupOneSpellLearnInfo(id);\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefreshLean);\n\t\t});",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L702-L735"
+        }
+      ]
+    },
+    {
+      "path": "GameSession.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "git_blob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "excerpts": [
+        {
+          "start_line": 687,
+          "end_line": 723,
+          "text": "\tpublic IEnumerator RunRPCAndDropNetPacketAndCheck(NetPacket rpcReqPck, Action<NetBuffer, bool> cb, float timeout = 5f)\n\t{\n\t\tint opcode = rpcReqPck.Opcode;\n\t\tWaitRPCPacketResp resp = RPCInvokeAndDropNetPacket(rpcReqPck, timeout);\n\t\tyield return resp;\n\t\tif (resp.info.err == 0)\n\t\t{\n\t\t\tresp.pck.Read(out int value);\n\t\t\tif (value == 0)\n\t\t\t{\n\t\t\t\tcb?.Invoke(resp.pck, resp.info.eof);\n\t\t\t}\n\t\t}\n\t\telse\n\t\t{\n\t\t\tDebug.LogWarningFormat(\"RPC Invoke opcode[{0}] failed, {1}.\", new object[2]\n\t\t\t{\n\t\t\t\topcode,\n\t\t\t\tresp.info.err\n\t\t\t});\n\t\t}\n\t}\n\n\tpublic void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, int, bool> cb = null, float timeout = 5f)\n\t{\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));\n\t}\n\n\tpublic void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)\n\t{\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));\n\t}\n\n\tpublic void AsyncRPCInvokeAndCheck(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)\n\t{\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacketAndCheck(pck, cb, timeout));\n\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L687-L723"
+        }
+      ]
+    }
+  ],
+  "unclosed": [
+    "actual prefab/input/global lock",
+    "actual same-page input/reply scheduling",
+    "FormManager RemoveForm reuse and X0 lifecycle for close-reopen"
+  ],
+  "runtime_executed": false
+}
