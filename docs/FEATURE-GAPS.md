@@ -4100,3 +4100,20 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - **NPC1267**：[e31已发布独立View及13源完整编译记录](qa/npc1267-view-full-type-20261112.md)，没有Main接线或UI运行。已发View仍提示四页共享10秒。另一本地120秒阅读＋最终ACK后10秒确认候选，其37源业务闭包与13源新View仅完成编译/静态身份核验，尚未发布、未执行Store行为或真实UI，不覆盖旧规则与旧验证。
 - **技能**：[registry backing 55项已发布](qa/mobile-practice-registry-20261112.md)，不认证Peer或持久学习。本地B62已在显式合成DTO上执行真实39回执读取，但相关可用性生产候选尚未发布，不能称main已接可用性投影；39仍只限既有L1规则；42仍未获学习/写入授权。
 
+
+### 2026-11-12 学习恢复与1267规则补证（源码对照，基线8cf18236）
+
+以下专题补充已核源码与限制，不新增运行通过数；旧固定截点、历史证明与失败保持原文。文档发布不等于生产功能或完整玩家验收。
+
+- [学习确认与关页边界](feature-gaps/learning-dismissal-20261112/README.md)已由[3c9dc685](https://github.com/balbalbal-tech/xinWuLin/commit/3c9dc685d58a7180b37df7090786d58156acaffc)发布：关闭NEW学习页不撤销已发Learn，pending期间早重开不会因迟回自动续发Open。
+- [重开、NPC对象变化与地图退休](feature-gaps/learning-owner-transition-20261112/README.md)：同会话关页保留pending；当前scope/creation/death和旧view检查继续有效；合法43/44退休学习关联，新入场仅以只读State恢复权威技能事实，不自动Open/Learn。原GS相应引擎生命周期未闭合，不把NEW身份门称为原协议恢复。
+- [1267原版与临时规则](feature-gaps/guide1267-policy-boundary-20261112/README.md)：NEW120秒阅读/10秒确认、四页ACK后独立确认、服务端已提交位置到访和确定性唯一650分开记录。原客户端自动轮询发送363已由FG-GUIDE-004补证，本次再次核正式上游，不退回“原版必须手动点击探索”的说法；原363服务端消费与chance执行语义仍未知。
+- [GetLearningSkill设置者的有限检索](feature-gaps/learning-skill-setter-20261112/README.md)：8份GS脚本与3份原客户端文件未定位原生设置者，不等于不存在；官方搜索结果不完整。原客户端首次学习捕获参数ID、普通升级使用可变mCurId是两条不同结构，未证明换选竞态可达，也不能拼成GS yeslearn协议桥。当前确认应继续绑定明确技能、token与owner。
+
+对“已发布截至5fb1c470”旧段落追加后续状态：
+
+- [eb71e02e](https://github.com/balbalbal-tech/xinWuLin/commit/eb71e02e872504dd5dc1e81c03781e3396f65dec)已发布NPC1267的四份120/10生产修正及[有限组件验证说明](qa/npc1267-reading-confirmation-20261112.md)。旧“尚未发布/仅编译”只代表当时截点；不由组件验证推导完整Main/Host网络与真实UI旅程通过。
+- [54085aff](https://github.com/balbalbal-tech/xinWuLin/commit/54085aff83d9aa72bfe2c3741ef82f02e653e469)已在非35教学回调构建和复核排除装备模式，保留35与只读入口。[57断言说明](qa/menu-equipment-teaching-gates-20261112.md)限真实摘录与替身菜单，不增加学习权限、不恢复原玄苦技能树，也不覆盖本批学习生命周期的完整玩家过程。
+
+- **技能可用性服务端接线已发布**：[1e347e7c](https://github.com/balbalbal-tech/xinWuLin/commit/1e347e7c40ce0cd39d14dcc5769e5f63b2c697cf)已发布3份生产源及[范围说明](qa/mobile-practice-server-availability-20261112.md)，旧5fb截点的“可用性生产候选尚未发布”不再代表当前状态。199项纯检查不是完整Host验收；服务端adapter未实跑，不能由发布或静态接线推出真实玩家收发和持久学习已验证。
+- **NPC1267首屏等待谓词已修正**：[8cf18236](https://github.com/balbalbal-tech/xinWuLin/commit/8cf18236af3007d0a0f0ab0814754507a7d7b767)已发布View首屏阅读等待谓词及[13源编译说明](qa/npc1267-first-page-reading-wait-20261112.md)。完整源编译与实际IL核验不等于Godot场景、真实按钮输入、完整Main/Host或四页玩家旅程通过；不改120/10规则或授权。

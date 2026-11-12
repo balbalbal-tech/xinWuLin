@@ -1,0 +1,236 @@
+{
+  "schema": "guide1267-policy-boundaries-v1",
+  "current_ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+  "scope": "Static comparison; archived original row is not original server execution evidence.",
+  "sources": [
+    {
+      "path": "client/Business/New_Default1267ClientState.cs",
+      "ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/client/Business/New_Default1267ClientState.cs",
+      "bytes": 10147,
+      "git_blob": "10a8d2a1b9f2906f78eb1ef44c3969bbab0ad337",
+      "sha256": "16acef8db6f1e87dacc522b92e29109dfd4eb784b66ebb3c019f4059f3263a59",
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 24,
+          "text": " public sealed record Flight(NewDefault1267Request Request,long Deadline,long DialogGeneration,bool Mutation);\n // Wire Page.RemainingMilliseconds remains zero. Only Capability carries a <=10s bound.\n const long ReadingMilliseconds=120000,FlightMilliseconds=10000;\n readonly Dictionary<long,Flight> retiredFlights=[];const int MaximumRetiredFlights=16;\n readonly Func<long> clock;long sequence,dialogGeneration,dialogDeadline,dialogIssued;bool confirming;long entity;bool publisher,open;\n long rootFloor=-1;string rootFloorHash=\"\",reportedNotice=\"\";\n NewDefault1267Agreement? agreement;NewDefault1267Negotiation? negotiated;NewDefault1267RootScope? scope;\n public Flight? Pending{get;private set;}public NewDefault1267Reply? Display{get;private set;}\n public bool OutcomeUnknown{get;private set;}public string Notice{get;private set;}=\"\";\n public string? TakeNotice(){if(Notice.Length==0||Notice==reportedNotice)return null;reportedNotice=Notice;return Notice;}\n public string AvailableAction=>Display?.Status==\"Page\"?\"Acknowledge\":Display?.Status==\"Capability\"?(publisher?\"ExecuteAccept\":\"ExecuteSubmit\"):Display?.Status==\"Snapshot\"?(publisher&&Display.Phase==\"NotAccepted\"?\"BeginAccept\":!publisher&&Display.Phase==\"Ready\"?\"BeginSubmit\":\"\"):\"\";\n public bool IsOpen=>open;public bool CanAct=>open&&!OutcomeUnknown&&Pending is null&&scope?.State==\"Ready\";\n // Presentation-only local upper bound, never authority and never a deadline refresh.\n public bool IsReading=>open&&dialogDeadline>0&&!confirming;\n public long LocalRemainingMilliseconds\n {get{if(!open||dialogDeadline==0)return 0;long now=clock();return now<dialogIssued||now>=dialogDeadline?0:dialogDeadline-now;}}",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/client/Business/New_Default1267ClientState.cs#L9-L24"
+        },
+        {
+          "start_line": 48,
+          "end_line": 60,
+          "text": "  var d=Display;string token=\"\";int page=-1;\n  if(operation==\"Inspect\"){if(d is not null)return null;}\n  else if(operation==\"BeginAccept\"){if(!publisher||d?.Status!=\"Snapshot\"||d.Phase!=\"NotAccepted\")return null;}\n  else if(operation==\"BeginSubmit\"){if(publisher||d?.Status!=\"Snapshot\"||d.Phase!=\"Ready\")return null;}\n  else if(operation==\"Acknowledge\"){if(d?.Status!=\"Page\"||d.Page is null)return null;token=d.Page.AcknowledgeToken;page=d.Page.Index;}\n  else if(operation is \"ExecuteAccept\" or \"ExecuteSubmit\")\n  {if(d?.Status!=\"Capability\"||operation!=(publisher?\"ExecuteAccept\":\"ExecuteSubmit\"))return null;token=d.CapabilityToken;}\n  else return null;\n  var n=negotiated;var q=new NewDefault1267Request(1,n.Mode,1267,n.ManifestIdentity,n.BindingIdentity,n.CharacterId,n.ConnectionGeneration,n.MapEpoch,checked(++sequence),scope!.RootRevision!.Value,scope.RootSha256!,operation,entity,token,page);\n  if(!NewDefault1267Protocol.RequestShape(q,n))throw new InvalidDataException(\"default1267_local_request_shape\");\n  reportedNotice=\"\";long now=clock();Pending=new(q,checked(now+FlightMilliseconds),dialogGeneration,operation is \"BeginAccept\" or \"ExecuteAccept\" or \"ExecuteSubmit\");\n  if(operation is \"BeginAccept\" or \"BeginSubmit\")\n  {dialogIssued=now;confirming=operation==\"BeginSubmit\";dialogDeadline=checked(now+(confirming?FlightMilliseconds:ReadingMilliseconds));}",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/client/Business/New_Default1267ClientState.cs#L48-L60"
+        },
+        {
+          "start_line": 73,
+          "end_line": 94,
+          "text": "  // A correlated durable acknowledgement advances root knowledge even after dismissal.\n  bool older=reply.RootRevision<rootFloor;if(!older)RememberRoot(reply.RootRevision,reply.RootSha256);\n  if(retired)retiredFlights.Remove(id);else Pending=null;\n  if(!older&&negotiated==n&&scope?.State==\"Ready\")scope=new(n,\"Ready\",reply.RootRevision,reply.RootSha256);\n  // Acknowledgement may request an authoritative ledger read even after dismissal\n  // or write timeout; it never clears the session's OutcomeUnknown lock.\n  bool ledgerRefresh=reply.Status==\"Committed\"&&reply.PersistenceAcknowledged&&negotiated==n;\n  if(retired||older||!open||flight.DialogGeneration!=dialogGeneration||negotiated!=n)return ledgerRefresh;\n  Display=reply;Notice=reply.Code;\n  if(reply.Status is \"Page\" or \"Capability\")\n  {\n   long now=clock();\n   // Reading completes only on receipt before its absolute deadline, not on final ACK send.\n   if(dialogDeadline==0||now<dialogIssued||now>=dialogDeadline){Close();return ledgerRefresh;}\n   if(reply.Status==\"Capability\")\n   {\n    // A final ACK can start confirmation, but transport delay never grants extra local time.\n    long confirmationDeadline=Math.Min(flight.Deadline,checked(now+reply.RemainingMilliseconds));\n    if(reply.RemainingMilliseconds<=0||confirmationDeadline<=now){Close();return ledgerRefresh;}\n    confirming=true;dialogIssued=now;dialogDeadline=confirmationDeadline;\n   }\n  }",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/client/Business/New_Default1267ClientState.cs#L73-L94"
+        },
+        {
+          "start_line": 128,
+          "end_line": 134,
+          "text": " public void Expire()\n {\n  long now=clock();if(Pending is{} p&&now>=p.Deadline)\n  {RetireFlight(p);Pending=null;if(p.Mutation){OutcomeUnknown=true;Notice=\"任务写入结果未确认，需要只读核对存档；本候选不自动恢复或重试。\";}else Notice=\"任务请求超时，请重新核验。\";Close();}\n  if(open&&dialogDeadline>0&&(now<dialogIssued||now>=dialogDeadline)){Notice=\"NPC任务对话已过期，请重新核验；不会自动重试。\";Close();}\n }\n public void Close(){dialogGeneration++;open=false;Display=null;dialogDeadline=dialogIssued=0;confirming=false;entity=0;}",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/client/Business/New_Default1267ClientState.cs#L128-L134"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs",
+      "ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs",
+      "bytes": 6226,
+      "git_blob": "b82994cd15e4dca7706fe7f01a67a8713c0a44f1",
+      "sha256": "4c934a8830f681d63361973cc2258272a1c5eed581523161c584ea85ffdbd88e",
+      "excerpts": [
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "text": " // Reading never renews on intermediate ACK. Only the final validated page starts confirmation.\n internal const long ReadingMilliseconds=120000,ConfirmationMilliseconds=10000;",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs#L10-L11"
+        },
+        {
+          "start_line": 37,
+          "end_line": 63,
+          "text": " bool Near(CombatQuestSnapshot root,NewGuide1267Contact n){var p=root.Position;return p.MapId==n.Identity.MapId&&Math.Pow(p.X-n.X,2)+Math.Pow(p.Y-n.Y,2)+Math.Pow(p.Z-n.Z,2)<=2.25&&catalog.ContainsSegment((uint)p.MapId,p.X,p.Z,n.X,n.Z);}\n internal void RequireSourceContact(uint quest,bool accept,G.NpcIdentity selected)\n {if(quest!=1267)throw new InvalidOperationException(\"default1267_only_quest\");var root=Current();var source=binding.Require(quest);var npc=accept?source.Publisher:source.Verifier;if(root.DerivedLevel<source.Quest.MinLevel||selected!=npc.Identity||!Near(root,npc))throw new InvalidOperationException(\"default1267_contact_source_or_distance\");}\n internal (long Issued,long Deadline) Begin(uint quest,bool accept,G.NpcIdentity selected)\n {\n  Cancel();if(quest!=1267)throw new InvalidOperationException(\"default1267_only_quest\");var root=Current();var source=binding.Require(quest);var npc=accept?source.Publisher:source.Verifier;\n  var transactions=root.ReviewedGuides1267!.Transactions;var state=transactions.Length==0?null:transactions[^1].Transaction.After;var instance=state?.Quests.SingleOrDefault(q=>q.QuestId==quest);\n  bool phase=accept?state is not null&&instance is null&&state.Quests.All(q=>q.Phase==G.QuestPhase.Completed)&&(quest==1267||state.Quests.Any(q=>q.QuestId==quest-1&&q.Phase==G.QuestPhase.Completed)):instance?.Phase==G.QuestPhase.Ready;\n  if(!phase||root.DerivedLevel<source.Quest.MinLevel||selected!=npc.Identity||!Near(root,npc))throw new InvalidOperationException(\"default1267_contact_source_or_distance\");\n  contactRoot=root;contact=npc;task=source;accepting=accept;page=0;issued=clock.Milliseconds;deadline=checked(issued+(accept?ReadingMilliseconds:ConfirmationMilliseconds));\n  return(issued,deadline);\n }\n bool Valid(CombatQuestSnapshot root,long now)=>contactRoot is not null&&contact is not null&&root.AggregateSha256==contactRoot.AggregateSha256&&root.StoreRevision==contactRoot.StoreRevision&&now>=issued&&now<deadline&&Near(root,contact);\n internal (long Issued,long Deadline) AcknowledgePage(int index,uint group,uint dialogue,string textIdentity)\n {\n  var root=Current();long now=clock.Milliseconds;if(!Valid(root,now)||!accepting||task is null||page!=index||page>=task.AcceptancePages.Length){Cancel();throw new InvalidOperationException(\"default1267_contact_page_scope\");}\n  var expected=task.AcceptancePages[page];if(expected.GroupId!=group||expected.DialogueId!=dialogue||expected.TextIdentity!=textIdentity){Cancel();throw new InvalidOperationException(\"default1267_contact_page_identity\");}page++;\n  // The same captured time passed the original reading deadline. No expired page renews it.\n  if(page==task.AcceptancePages.Length){issued=now;deadline=checked(now+ConfirmationMilliseconds);}\n  return(issued,deadline);\n }\n public bool IsContact(G.NpcIdentity npc)\n {\n  return Matches(Current(),npc);\n }\n bool Matches(CombatQuestSnapshot root,G.NpcIdentity npc){if(!Valid(root,clock.Milliseconds)){Cancel();return false;}return contact!.Identity==npc&&(!accepting||page==task!.AcceptancePages.Length);}\n internal void Cancel(){contactRoot=null;contact=null;task=null;page=0;deadline=0;}",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs#L37-L63"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs",
+      "ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs",
+      "bytes": 11493,
+      "git_blob": "411706f2486adea01f672c232e57fb4217aa66a1",
+      "sha256": "34902507ccf45cc8ae7a3425f8f09d38976273c5ff719c07c4f0b033085db6a6",
+      "excerpts": [
+        {
+          "start_line": 94,
+          "end_line": 115,
+          "text": "   if(q.Operation==\"BeginAccept\")\n   {\n    Invalidate();if(!publisher)throw new InvalidOperationException(\"default1267_publisher_required\");contact.RequireSourceContact(1267,true,selected);\n    if(r.ReviewedGuides1267!.Revision==0){contact.Run(()=>save.Aggregate.AttachReviewedGuide1267(lease,r,contact,clock));attached=true;}\n    else if(!attached)throw new InvalidOperationException(\"default1267_cold_read_only\");\n    var window=contact.Begin(1267,true,selected);page=0;StartToken(\"AcceptPages\",q.EntityId,Current(),window);return Page(q.RequestId);\n   }\n   if(q.Operation==\"BeginSubmit\")\n   {Invalidate();if(publisher||!attached)throw new InvalidOperationException(\"default1267_live_verifier_required\");var window=contact.Begin(1267,false,selected);StartToken(\"ExecuteSubmit\",q.EntityId,r,window);return Reply(q.RequestId,\"Capability\",\"explicit_submit_required\");}\n   if(q.Operation==\"Acknowledge\")\n   {\n    RequireToken(q,\"AcceptPages\");if(q.PageIndex!=page)throw new InvalidOperationException(\"default1267_page_order\");\n    var sourcePage=source.AcceptancePages[page];var window=contact.AcknowledgePage(page,sourcePage.GroupId,sourcePage.DialogueId,sourcePage.TextIdentity);page++;\n    if(page<4){token=NewToken();return Page(q.RequestId);}\n    StartToken(\"ExecuteAccept\",q.EntityId,r,window);return Reply(q.RequestId,\"Capability\",\"explicit_accept_required\");\n   }\n   RequireToken(q,q.Operation);if(q.Operation is not(\"ExecuteAccept\" or \"ExecuteSubmit\"))throw new InvalidOperationException(\"default1267_operation\");\n   // Consume before mutation. Unknown persistence exits the session, never retries.\n   token=\"\";var ticket=contact.Run(()=>q.Operation==\"ExecuteAccept\"?save.Aggregate.PrepareReviewedGuide1267(lease,r):save.Aggregate.PrepareReviewedGuide1267Submit(lease,r));\n   var outcome=contact.Run(()=>save.Aggregate.ConfirmReviewedGuide1267(lease,r,ticket));Invalidate();\n   if(outcome.Status==\"OutcomeUnknown\"||save.IsFaulted)throw new InvalidDataException(\"default1267_persistence_unknown\");\n   return Reply(q.RequestId,outcome.Status==\"Applied\"?\"Committed\":\"Rejected\",outcome.Status);",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L94-L115"
+        },
+        {
+          "start_line": 119,
+          "end_line": 131,
+          "text": " internal void TryCommittedVisit()\n {\n  var contact=world;if(!attached||!rosterReady||retiredAttachment||contact is null)return;var r=Current();var p=position();\n  if(r.PlayerLife is not{Hp:>0}||r.PlayerLife.LifeSequence!=life||r.Position.MapId!=p.ClientMapId||r.Position.MapEpoch!=p.MapEpoch||r.Position.X!=p.X||r.Position.Z!=p.Z)return;\n  var task=r.ReviewedGuides1267!.Transactions.Last().Transaction.After.Quests.SingleOrDefault(q=>q.QuestId==1267);if(task?.Phase!=G.QuestPhase.Active)return;\n  try\n  {\n   var cap=contact.Run(()=>save.Aggregate.PrepareReviewedGuide1267Visit(lease,r));\n   var result=contact.Run(()=>save.Aggregate.ConfirmReviewedGuide1267Visit(lease,r,cap));\n   if(result.Status==\"OutcomeUnknown\"||save.IsFaulted)throw new InvalidDataException(\"default1267_visit_unknown\");\n   if(result.Status==\"Applied\")Invalidate();\n  }\n  catch(InvalidOperationException){if(save.IsFaulted)throw; /* Not at the source landmark: no mutation. */}",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L119-L131"
+        }
+      ]
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs",
+      "ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs",
+      "bytes": 2968,
+      "git_blob": "ca01c0a68ad3a64bbc2c85318917146a723e46a9",
+      "sha256": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d",
+      "excerpts": [
+        {
+          "start_line": 30,
+          "end_line": 38,
+          "text": "    publisher=new NpcIdentity(100013546,13546,1069,1,\"a1b0503f9c4f95291e0d58ebb2bfda9ea63dffe9005e0c71d0df035e125d8925\"); verifier=new NpcIdentity(100013545,13545,1071,1,\"b6474f12c88cb27926f1c82ac8a662d9c0e99151a4d33b6d0227f8326cb7ea84\");\n    target=new GuideSourceTarget(6,1,1,\"6c47c10382f1d054e245611ad22d77bbf09306ae55a67af5713a843f1f529e8a\",4.619999885559082,0.0,17.3700008392334);\n    break;\n   default: throw new InvalidDataException(\"guide1267_unreviewed_id\");\n  }\n  uint[] prerequisites=q.Id==1267?[]:[q.Id-1];\n  if(q.SourceSha256!=source || q.Primitive!=\"Guide\" || q.TargetCount!=1 || q.Experience!=650 || q.MinLevel!=3 || q.MaxLevel!=0 || q.CareerMask!=0 || q.Sect!=0 || q.Gender!=0 || q.Camp!=0 || !q.Prerequisites.SequenceEqual(prerequisites) || !q.Publishers.SequenceEqual(new[]{publisher}) || !q.Verifiers.SequenceEqual(new[]{verifier}) || !q.TalkTargets.IsEmpty || !q.KillTargets.IsEmpty || q.Guide!=target)\n   throw new InvalidDataException(\"guide1267_source_authority_mismatch\");\n }",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs#L30-L38"
+        }
+      ]
+    },
+    {
+      "path": "QuestLog.cs",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestLog.cs",
+      "bytes": 34495,
+      "git_blob": "93bfbcbec5bedb7b4a2dd156d9c29757354ab027",
+      "sha256": "ae1cc6ec70d0f50a74a194faea9bcebbd047c5030f8dca3c789087a339d9e934",
+      "excerpts": [
+        {
+          "start_line": 743,
+          "end_line": 764,
+          "text": "\tpublic static void RunAvailableQuest(QuestPrototype pQuestProto, uint objType, uint objID)\n\t{\n\t\tif (!QuestDef.IsNPCType((QuestObjType)objType))\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tCreatureController pController = AppGame.Instance.GetNearestLocatableController(objType, objID) as CreatureController;\n\t\tif (!(pController != null))\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tDialogueForm.StartDialogue(pController.m_Creature.GetEntry(), pQuestProto.questBeforeDialogues[0], delegate\n\t\t{\n\t\t\tif (pQuestProto.questConditions == null)\n\t\t\t{\n\t\t\t\tpController.OnClick();\n\t\t\t}\n\t\t\telse if (pQuestProto.questConditions.Count != 0)\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendAcceptQuest(pController.Guid, pQuestProto.questTypeID);\n\t\t\t}\n\t\t});",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestLog.cs#L743-L764"
+        },
+        {
+          "start_line": 911,
+          "end_line": 923,
+          "text": "\t\tcase QuestConditionType.PlayExplorer:\n\t\t{\n\t\t\tif (QuestDef.IsGuideType((QuestObjType)objType))\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendPlayExplorer(ObjGUID.ObjGUID_NULL);\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tLocatableController nearestLocatableController = AppGame.Instance.GetNearestLocatableController(objType, objID);\n\t\t\tif (nearestLocatableController != null)\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendPlayExplorer(nearestLocatableController.Guid);\n\t\t\t}\n\t\t\tbreak;",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestLog.cs#L911-L923"
+        },
+        {
+          "start_line": 1024,
+          "end_line": 1032,
+          "text": "\t\tcase QuestConditionType.PlayExplorer:\n\t\t\tif (QuestDef.IsGuideType((QuestObjType)questCondition.conditionArgs[0]))\n\t\t\t{\n\t\t\t\tuint inGuideArea = Hero.Instance.GetInGuideArea(questCondition.conditionIds);\n\t\t\t\tif (inGuideArea != 0)\n\t\t\t\t{\n\t\t\t\t\tobjType = questCondition.conditionArgs[0];\n\t\t\t\t\tobjID = inGuideArea;\n\t\t\t\t\treturn true;",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestLog.cs#L1024-L1032"
+        }
+      ]
+    },
+    {
+      "path": "DialogueForm.cs",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/DialogueForm.cs",
+      "bytes": 4762,
+      "git_blob": "2a51108a6484d5983b3abf7096b8abf79f87c8fc",
+      "sha256": "5a35ed9c0519b7072e1e6e83dba64a2276d95fd52ff8309792059adbf4133712",
+      "excerpts": [
+        {
+          "start_line": 58,
+          "end_line": 93,
+          "text": "\tprivate void ShowNextDialogue()\n\t{\n\t\tm_chatIndex++;\n\t\tAudioController.Play(\"fan_shu\");\n\t\tif (m_chatIndex < m_msgStrs.Count)\n\t\t{\n\t\t\tm_connectLbl.text = ColorTools.GetStringWithColor(ColorType.UnitIcon_PlayerGreen, m_msgStrs[m_chatIndex].Replace(\"\\\\n\", \"\\n\"));\n\t\t\treturn;\n\t\t}\n\t\tif (m_msgStrsStandbys != null && m_msgStrsStandbys.Count > 0)\n\t\t{\n\t\t\tm_msgStrs = m_msgStrsStandbys.Dequeue();\n\t\t\tm_cbFinished = m_cbFinishedStandbys.Dequeue();\n\t\t\tm_isReplyReq = m_isReplyReqStandbys.Dequeue();\n\t\t\tm_chatIndex = -1;\n\t\t\tShowNextDialogue();\n\t\t}\n\t\telse\n\t\t{\n\t\t\tSafeClose();\n\t\t}\n\t\tm_cbFinished?.Invoke();\n\t}\n\n\tpublic void OnClick_closeBtn()\n\t{\n\t\tif (m_isReplyReq)\n\t\t{\n\t\t\tm_cbFinished?.Invoke();\n\t\t}\n\t\tSafeClose();\n\t}\n\n\tpublic void OnClick_clicksBtn()\n\t{\n\t\tShowNextDialogue();",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/DialogueForm.cs#L58-L93"
+        },
+        {
+          "start_line": 115,
+          "end_line": 138,
+          "text": "\tpublic static void StartQuestDialogue(Creature pNPC, uint dialogueId, Action cb)\n\t{\n\t\tStartDialogue(GetDialogueMsgStrs(dialogueId, pNPC.GetEntry()), cb);\n\t}\n\n\tpublic static void StartDialogue(uint npcId, uint dialogueId, Action cb = null)\n\t{\n\t\tStartDialogue(GetDialogueMsgStrs(dialogueId, npcId), cb);\n\t}\n\n\tpublic static void StartDialogue(string msgStr, Action cb = null)\n\t{\n\t\tStartDialogue(new List<string> { msgStr }, cb);\n\t}\n\n\tpublic static void StartDialogue(List<string> msgStrs, Action cb = null, bool isReplyReq = false)\n\t{\n\t\tif (!UIMainLayer.Instance.IsTopmostFormByType(FormType.NPC_DIALOGUES_FORM))\n\t\t{\n\t\t\tUIMainLayer.Instance.PushForm(\"DialogueForm\", new FormParamter(msgStrs, cb, isReplyReq));\n\t\t}\n\t\telse\n\t\t{\n\t\t\t((DialogueForm)UIMainLayer.Instance.PeekTopmostForm()).SetupArg4Standby(msgStrs, cb, isReplyReq);",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/DialogueForm.cs#L115-L138"
+        }
+      ]
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/QuestEngine.cs",
+      "ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/GenericQuestCore/core/QuestEngine.cs",
+      "bytes": 8724,
+      "git_blob": "a813b8343c8d601e1c9f21aefd7792d1d030e973",
+      "sha256": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421",
+      "excerpts": [
+        {
+          "start_line": 21,
+          "end_line": 36,
+          "text": " public ContactEvidence Prepare(uint questId,ActionKind action,NpcIdentity npc) {lock(gate){using var operation=Enter();Check();CancelGuideProof();var c=Current();var q=deployment.Get(questId);Eligible(q,c);var existing=state.Quests.SingleOrDefault(x=>x.QuestId==questId);\n  var targets=action switch {ActionKind.Accept=>q.Publishers,ActionKind.Submit=>q.Verifiers,ActionKind.Talk when q.Primitive==\"Talk\"=>q.TalkTargets,_=>throw new InvalidOperationException(\"action_kind\")};\n  if(action==ActionKind.Accept?existing is not null:existing is null||existing.Phase!=(action==ActionKind.Submit?QuestPhase.Ready:QuestPhase.Active))throw new InvalidOperationException(\"quest_phase\");\n  if(!targets.Contains(npc)||npc.MapId!=c.MapId||!world.IsContact(npc))throw new InvalidOperationException(\"npc_contact\");\n  if(pending is not null)pending.Used=true;pending=new(owner,action,questId,c,npc,checked(Now()+10000),state.Revision);return pending;\n }}\n public void CancelContact(){lock(gate){using var operation=Enter();CancelGuideProof();if(pending is not null)pending.Used=true;pending=null;}}\n public OperationResult Confirm(ContactEvidence evidence) {lock(gate){using var operation=Enter();Check();CancelGuideProof();var c=Current();if(evidence is null||evidence.Owner!=owner||evidence.Used||!ReferenceEquals(evidence,pending))throw new InvalidOperationException(\"contact_capability\");\n  if(evidence.Context!=c||evidence.Revision!=state.Revision||Now()>=evidence.Expires||!world.IsContact(evidence.Npc))throw new InvalidOperationException(\"contact_fence\");\n  evidence.Used=true;pending=null;var q=deployment.Get(evidence.QuestId);Eligible(q,c);var quests=state.Quests;var rewards=state.Rewards;string? receipt=null;\n  if(evidence.Action==ActionKind.Accept){if(quests.Any(x=>x.QuestId==q.Id))throw new InvalidOperationException(\"already_accepted\");quests=quests.Add(new(q.Id,q.SourceSha256,QuestPhase.Active,0,Guid.NewGuid().ToString(\"N\"),Sequence()));}\n  else {var old=quests.Single(x=>x.QuestId==q.Id);var index=quests.IndexOf(old);\n   if(evidence.Action==ActionKind.Talk){if(q.Primitive!=\"Talk\"||old.Phase!=QuestPhase.Active)throw new InvalidOperationException(\"phase\");quests=quests.SetItem(index,old with {Progress=1,Phase=QuestPhase.Ready});}\n   else {if(old.Phase!=QuestPhase.Ready||rewards.Any(x=>x.QuestId==q.Id))throw new InvalidOperationException(\"already_rewarded_or_not_ready\");receipt=Policy.Hash(new {Domain=\"NEW-generic-quest-reward\",state.CharacterId,q.Id,old.InstanceId,q.SourceSha256,q.Experience,Deployment=deployment.Sha256});rewards=rewards.Add(new(q.Id,old.InstanceId,q.SourceSha256,q.Experience,receipt));quests=quests.SetItem(index,old with {Phase=QuestPhase.Completed});}\n  }\n  var after=state with {Revision=state.Revision+1,World=c,Quests=quests,Rewards=rewards};_ = after.TotalEarned;return Commit(evidence.Action.ToString(),after,c,receipt,evidence.Expires);",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/GenericQuestCore/core/QuestEngine.cs#L21-L36"
+        }
+      ]
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs",
+      "ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs",
+      "bytes": 3148,
+      "git_blob": "f5a64c20aa71374cde53f5a103f3844e8ba889fb",
+      "sha256": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+      "excerpts": [
+        {
+          "start_line": 6,
+          "end_line": 20,
+          "text": " static void ValidateCombined1267Visit(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.GuideRootObservation observed,G.IGuideRootProofAuthority authority)\n {\n  G.ReviewedGuide1267Admission.Require(d);ArgumentNullException.ThrowIfNull(authority);\n  if(before is null||observed is null||before.DeploymentSha256!=d.Sha256||before.Revision!=1||before.Quests.IsDefault||before.Quests.Length!=1||before.Rewards.IsDefault||!before.Rewards.IsEmpty||before.Deaths.IsDefault||!before.Deaths.IsEmpty||before.GuideVisits.IsDefault||!before.GuideVisits.IsEmpty)throw Conflict(\"combined1267_visit_accepted_before_required\");\n  var old=before.Quests[0];var q=d.Get(1267);var target=q.Guide!;\n  if(old.QuestId!=1267||old.SourceSha256!=q.SourceSha256||old.Phase!=G.QuestPhase.Active||old.Progress!=0||old.InstanceId is not{Length:32}||!old.InstanceId.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f')||old.AcceptedDeathFloor<0)throw Conflict(\"combined1267_visit_exact_active_instance\");\n  G.KillRootRecoveryRules.World(observed.World);\n  try{G.KillRootRecoveryRules.Eligible(q,observed.World,before);}catch(InvalidOperationException){throw Conflict(\"combined1267_visit_source_eligibility\");}\n  var w=observed.World;var b=before.World;\n  if(w.CharacterId!=before.CharacterId||w.CharacterId!=b.CharacterId||w.Connection!=b.Connection||w.MapId!=b.MapId||w.Epoch!=b.Epoch||w.PoseRevision<b.PoseRevision||w.Level<b.Level||w.Career!=b.Career||w.Sect!=b.Sect||w.Gender!=b.Gender||w.Camp!=b.Camp||w.MapId!=target.MapId||observed.StoreRevision<=old.AcceptedDeathFloor||observed.AggregateSha256 is not{Length:64}||!observed.AggregateSha256.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f')||!double.IsFinite(observed.X)||!double.IsFinite(observed.Y)||!double.IsFinite(observed.Z)||Math.Pow(observed.X-target.X,2)+Math.Pow(observed.Y-target.Y,2)+Math.Pow(observed.Z-target.Z,2)>2.25)throw Conflict(\"combined1267_visit_actual_root_scope_and_3d_target\");\n  if(tx is null||tx.Kind!=\"GuideVisit\"||tx.TransactionId is not{Length:32}||!tx.TransactionId.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f')||tx.BeforeRevision!=before.Revision||tx.BeforeSha256!=G.Policy.Hash(before)||tx.AfterSha256!=G.Policy.Hash(tx.After)||tx.TransactionSha256!=G.Policy.Hash(tx with{TransactionSha256=\"\"}))throw Conflict(\"combined1267_visit_transaction_chain\");\n  var visit=new G.GuideVisitCompletion(1267,old.InstanceId,q.SourceSha256,target,observed,\"\");visit=visit with{ReceiptId=G.Policy.Hash(new{Domain=\"NEW-guide-root-visit-v3-20261029\",Deployment=d.Sha256,Completion=visit})};\n  var expected=before with{Revision=2,World=w,Quests=[old with{Progress=1,Phase=G.QuestPhase.Ready}],GuideVisits=[visit]};\n  if(G.Policy.Hash(tx.After)!=G.Policy.Hash(expected))throw Conflict(\"combined1267_visit_exact_zero_reward_visit\");\n  authority.RequireActiveInstance(observed,1267,old.InstanceId,q.SourceSha256,target);authority.RequireDirectPreviousRoot(observed);",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs#L6-L20"
+        }
+      ]
+    },
+    {
+      "path": "config/reviewed-task-candidates/guide1267-1269-admission.v1.json",
+      "ref": "3c9dc685d58a7180b37df7090786d58156acaffc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/config/reviewed-task-candidates/guide1267-1269-admission.v1.json",
+      "bytes": 11102,
+      "git_blob": "8e3a3118bc502d462fb1549b96b019f1c351dd24",
+      "sha256": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 39,
+          "text": "{\n  \"policyVersion\": \"NEW-guide1267-1269-admission-only-v1-20261108\",\n  \"registrySha256\": \"d226981f9b5a5912cae6f5bb69bec307efd666b0c6dd5b8fa23ab0c89fec2eb0\",\n  \"quests\": [\n    {\n      \"sourceJson\": \"{\\\"questAfterDialogues\\\":[0,0,0,0,0],\\\"questBeforeDialogues\\\":[1267100,0,0,0,0],\\\"questCancelCost\\\":10,\\\"questCancelCostID\\\":0,\\\"questClass\\\":2,\\\"questConditions\\\":[{\\\"conditionArgs\\\":[1],\\\"conditionFlags\\\":[true,false],\\\"conditionIds\\\":[8],\\\"conditionNum\\\":1,\\\"conditionType\\\":8,\\\"forNavInfo\\\":{\\\"objID\\\":8,\\\"objType\\\":1}}],\\\"questFlags\\\":{\\\"isAnyCondition\\\":false,\\\"isAnyReqQuest\\\":false,\\\"isAutoAccept\\\":false,\\\"isAutoSubmit\\\":false,\\\"isCancelFailed\\\":false,\\\"isCantAcceptChequeFullable\\\":false,\\\"isCantAcceptFullable\\\":true,\\\"isCantArchive\\\":false,\\\"isCantCancel\\\":false,\\\"isCantSfxHint\\\":false,\\\"isCantSubmitFullable\\\":true,\\\"isCheckOnlyActvtJoinable\\\":false,\\\"isCycleRemove\\\":false,\\\"isDescForever\\\":false,\\\"isEnterSceneAeap\\\":false,\\\"isHeadless\\\":false,\\\"isHideTracker\\\":false,\\\"isLeaveSceneAeap\\\":false,\\\"isMapLimitHave\\\":false,\\\"isNeedJoinGuild\\\":false,\\\"isPendReqQuest\\\":false,\\\"isPrivate\\\":false,\\\"isReferActvtWhenSubmit\\\":false,\\\"isRemoveFailed\\\":false,\\\"isShowSubmit\\\":false,\\\"isSkippable\\\":false,\\\"isStoryMode\\\":false,\\\"isWatchStatus\\\":true},\\\"questGuider\\\":{\\\"objID\\\":0,\\\"objType\\\":0},\\\"questInitCheques\\\":null,\\\"questInitExtra\\\":{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},\\\"questInitItems\\\":null,\\\"questLeftId\\\":3,\\\"questLimitMapID\\\":0,\\\"questLimitMapType\\\":0,\\\"questPublisher\\\":{\\\"objID\\\":13548,\\\"objType\\\":2},\\\"questReferActvt\\\":0,\\\"questRepeatMax\\\":0,\\\"questRepeatType\\\":0,\\\"questReqCamp\\\":0,\\\"questReqCareer\\\":0,\\\"questReqCheques\\\":null,\\\"questReqExtra\\\":{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},\\\"questReqGender\\\":0,\\\"questReqItems\\\":null,\\\"questReqMaxLv\\\":0,\\\"questReqMinLv\\\":3,\\\"questReqQuestion\\\":{\\\"optionId\\\":1,\\\"questionId\\\":0},\\\"questReqQuests\\\":null,\\\"questReqSect\\\":0,\\\"questRewardCheques\\\":[{\\\"chance\\\":0.0,\\\"chequeType\\\":1,\\\"chequeValue\\\":650,\\\"isExtra\\\":false}],\\\"questRewardExtra\\\":{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},\\\"questRewardItems\\\":null,\\\"questSameAsID\\\":0,\\\"questScripts\\\":[{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null}],\\\"questShow\\\":0,\\\"questSkipCost\\\":0,\\\"questSkipCostID\\\":0,\\\"questSortOrder\\\":0,\\\"questSubClass\\\":0,\\\"questSubmitRevise\\\":{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},\\\"questSubmitTest\\\":{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null},\\\"questTimeMax\\\":0,\\\"questTypeID\\\":1267,\\\"questVerifier\\\":{\\\"objID\\\":13547,\\\"objType\\\":2},\\\"questWatchPlay\\\":{\\\"scriptArgs\\\":null,\\\"scriptIDs\\\":null}}\",\n      \"sourceSha256\": \"fdfb2c78a846354bbdf861c707a8f31dc6659194207a1c34eb239a7a67765dbc\",\n      \"reviewPolicyVersion\": \"NEW-guide1267-1269-admission-only-v1-20261108\",\n      \"reviewRegistrySha256\": \"d226981f9b5a5912cae6f5bb69bec307efd666b0c6dd5b8fa23ab0c89fec2eb0\",\n      \"publishers\": [\n        {\n          \"EntityId\": 100013548,\n          \"SpawnId\": 13548,\n          \"PrototypeId\": 1067,\n          \"MapId\": 1,\n          \"SourceSha256\": \"67b43b9122fb5dc96479ac8d2cf5a0bc1ae2c7ff412d29c4f8134e122554dc94\"\n        }\n      ],\n      \"verifiers\": [\n        {\n          \"EntityId\": 100013547,\n          \"SpawnId\": 13547,\n          \"PrototypeId\": 1068,\n          \"MapId\": 1,\n          \"SourceSha256\": \"c269a926463ac52f659fdd710625e6402b5d10f189300bb7a543db8df43e8284\"\n        }\n      ],\n      \"talkTargets\": [],\n      \"killTargets\": [],\n      \"guideTarget\": {\n        \"LandmarkId\": 8,\n        \"MapId\": 1,\n        \"MapType\": 1,\n        \"SourceIdentity\": \"ec2172ca93ddc9c5c0d9174ca304d2c5303996323cc9c4cb1f84460240eb3227\",\n        \"X\": -30.892200469970703,\n        \"Y\": 0.0,\n        \"Z\": 10.029999732971191\n      }\n    },",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c9dc685d58a7180b37df7090786d58156acaffc/config/reviewed-task-candidates/guide1267-1269-admission.v1.json#L1-L39"
+        }
+      ]
+    }
+  ],
+  "archived_original_1267": {
+    "sourceJson": "{\"questAfterDialogues\":[0,0,0,0,0],\"questBeforeDialogues\":[1267100,0,0,0,0],\"questCancelCost\":10,\"questCancelCostID\":0,\"questClass\":2,\"questConditions\":[{\"conditionArgs\":[1],\"conditionFlags\":[true,false],\"conditionIds\":[8],\"conditionNum\":1,\"conditionType\":8,\"forNavInfo\":{\"objID\":8,\"objType\":1}}],\"questFlags\":{\"isAnyCondition\":false,\"isAnyReqQuest\":false,\"isAutoAccept\":false,\"isAutoSubmit\":false,\"isCancelFailed\":false,\"isCantAcceptChequeFullable\":false,\"isCantAcceptFullable\":true,\"isCantArchive\":false,\"isCantCancel\":false,\"isCantSfxHint\":false,\"isCantSubmitFullable\":true,\"isCheckOnlyActvtJoinable\":false,\"isCycleRemove\":false,\"isDescForever\":false,\"isEnterSceneAeap\":false,\"isHeadless\":false,\"isHideTracker\":false,\"isLeaveSceneAeap\":false,\"isMapLimitHave\":false,\"isNeedJoinGuild\":false,\"isPendReqQuest\":false,\"isPrivate\":false,\"isReferActvtWhenSubmit\":false,\"isRemoveFailed\":false,\"isShowSubmit\":false,\"isSkippable\":false,\"isStoryMode\":false,\"isWatchStatus\":true},\"questGuider\":{\"objID\":0,\"objType\":0},\"questInitCheques\":null,\"questInitExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questInitItems\":null,\"questLeftId\":3,\"questLimitMapID\":0,\"questLimitMapType\":0,\"questPublisher\":{\"objID\":13548,\"objType\":2},\"questReferActvt\":0,\"questRepeatMax\":0,\"questRepeatType\":0,\"questReqCamp\":0,\"questReqCareer\":0,\"questReqCheques\":null,\"questReqExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questReqGender\":0,\"questReqItems\":null,\"questReqMaxLv\":0,\"questReqMinLv\":3,\"questReqQuestion\":{\"optionId\":1,\"questionId\":0},\"questReqQuests\":null,\"questReqSect\":0,\"questRewardCheques\":[{\"chance\":0.0,\"chequeType\":1,\"chequeValue\":650,\"isExtra\":false}],\"questRewardExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questRewardItems\":null,\"questSameAsID\":0,\"questScripts\":[{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null}],\"questShow\":0,\"questSkipCost\":0,\"questSkipCostID\":0,\"questSortOrder\":0,\"questSubClass\":0,\"questSubmitRevise\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questSubmitTest\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questTimeMax\":0,\"questTypeID\":1267,\"questVerifier\":{\"objID\":13547,\"objType\":2},\"questWatchPlay\":{\"scriptArgs\":null,\"scriptIDs\":null}}",
+    "source_sha256": "fdfb2c78a846354bbdf861c707a8f31dc6659194207a1c34eb239a7a67765dbc",
+    "json_pointer": "/quests/0/sourceJson"
+  },
+  "not_proven": [
+    "original server chance semantics",
+    "original dialogue/PlayExplorer server execution",
+    "full Main/Host/UI journey"
+  ],
+  "runtime_executed": false,
+  "original_automatic_polling_correction": {
+    "scope": "Official ranged reads reconfirm existing FG-GUIDE-004. Full blob SHA is tool metadata, not a digest of the ranged excerpt; no full-byte verification claimed for these two additions.",
+    "sources": [
+      {
+        "path": "HeroController.cs",
+        "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+        "official_full_blob": "1ac3955964aba00a5c891c2774fd2f17d1437737",
+        "start_line": 60,
+        "end_line": 74,
+        "text": "\t\tpathMoveComponent.OnMoveFinished = (Action<bool>)Delegate.Combine(pathMoveComponent.OnMoveFinished, new Action<bool>(OnFinishedMove));\n\t\tPathMoveComponent pathMoveComponent2 = base.MyHero.GetPathMoveComponent();\n\t\tpathMoveComponent2.OnLastMoveFinished = (Action<bool>)Delegate.Combine(pathMoveComponent2.OnLastMoveFinished, new Action<bool>(OnMoveToActionFinished));\n\t\tPathMoveComponent pathMoveComponent3 = base.MyHero.GetPathMoveComponent();\n\t\tpathMoveComponent3.OnFirstMoveFinished = (Action<bool>)Delegate.Combine(pathMoveComponent3.OnFirstMoveFinished, new Action<bool>(AutoWay.OnPathMoveFinished));\n\t\tPathMoveComponent pathMoveComponent4 = base.MyHero.GetPathMoveComponent();\n\t\tpathMoveComponent4.OnPartMove = (Action<Vector3, Vector3, float>)Delegate.Combine(pathMoveComponent4.OnPartMove, new Action<Vector3, Vector3, float>(AutoWay.OnAutoWayPartMove));\n\t\tPathMoveComponent pathMoveComponent5 = base.MyHero.GetPathMoveComponent();\n\t\tpathMoveComponent5.SubPathTraverser = (Func<Vector3, Vector3, bool>)Delegate.Combine(pathMoveComponent5.SubPathTraverser, new Func<Vector3, Vector3, bool>(AutoWay.TraverseOffMeshLink));\n\t\tStartCoroutine(Hero.Instance.GetQuestStorage().CheckQuestTooltipButton());\n\t}\n\n\tpublic override void Update()\n\t{\n\t\tif (GameState.Instance.IsInWorld)",
+        "excerpt_utf8_sha256": "4b6bd194eda467a3d3bf76566426bbeedc7c9ed8e2b630a1bc459e8737c82eec",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HeroController.cs#L60-L74"
+      },
+      {
+        "path": "QuestStorage.cs",
+        "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+        "official_full_blob": "e1058ad5284095747980ef5785423612db5bf356",
+        "start_line": 600,
+        "end_line": 627,
+        "text": "\t\t\tQUEST_STATUS.QMGR_QUEST_AVAILABLELACK_ITEM => Utils.BIT_ISSET(pQuestProto.questShow, 2), \n\t\t\tQUEST_STATUS.QMGR_QUEST_AVAILABLE => true, \n\t\t\t_ => false, \n\t\t};\n\t}\n\n\tpublic IEnumerator CheckQuestTooltipButton()\n\t{\n\t\twhile (true)\n\t\t{\n\t\t\tyield return (object)new WaitForSeconds(1f);\n\t\t\tif (AutoQuest.Instance.IsAuto())\n\t\t\t{\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tforeach (QuestLog item in m_allQuestLog)\n\t\t\t{\n\t\t\t\tif (item.QuestTooltipButton == -1 && item.CanShowTooltipButton(out var condIdx, out var objType, out var objID))\n\t\t\t\t{\n\t\t\t\t\titem.RunExecuteQuest(condIdx, objType, objID);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+        "excerpt_utf8_sha256": "48f0b8a1f1b884943b5d308a0f824a64df7abd80794d0ab851ac57f588b89fda",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestStorage.cs#L600-L627"
+      }
+    ],
+    "conclusion": "Original client can poll once per second and call RunExecuteQuest automatically when AutoQuest.IsAuto is false and eligibility succeeds; difference is client363 versus NEW server committed-position proof, not manual versus automatic."
+  }
+}

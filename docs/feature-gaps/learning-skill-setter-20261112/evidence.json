@@ -1,0 +1,187 @@
+{
+  "schema": "learning-skill-setter-bounded-search-v1",
+  "result": "Setter not located in the bounded retrieved source set; no repository-wide absence claim",
+  "gs_scripts_scanned": 8,
+  "client_files_scanned": 3,
+  "search_limits": [
+    "generic code search returned no results",
+    "official GS GetLearningSkill code search total_count0 incomplete_results=true",
+    "recursive GS tree read failed Transport closed; no full-tree scan",
+    "no original engine/binary execution or disassembly"
+  ],
+  "sources": [
+    {
+      "path": "script/global/skill_app.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/skill_app.lua",
+      "git_blob": "06889107c1e697db6ef4be47185395b1414b9657",
+      "bytes": 1928,
+      "encoding": "gbk",
+      "sha256": "39fde7a0e988d3765026223a42a3f7912af14caf85931c859f7e0eeeca5ee711",
+      "matches": [],
+      "excerpts": []
+    },
+    {
+      "path": "script/global/skill_process_callback_s.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/skill_process_callback_s.lua",
+      "git_blob": "f9895e54308220a8c041714827d358f0167fcb0a",
+      "bytes": 24358,
+      "encoding": "gb18030",
+      "sha256": "903117c75ae86b487ff776bee01e434a85a8980bc3bf6b0c60628d2e0ecb683a",
+      "matches": [],
+      "excerpts": []
+    },
+    {
+      "path": "script/global/main.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/main.lua",
+      "git_blob": "06616b48f5278b1451112622307e034e0b865952",
+      "bytes": 3011,
+      "encoding": "gbk",
+      "sha256": "91fb0782ba190a489bc42910e05d25c1a253fad2dbefb0cb8599695a96636e1b",
+      "matches": [],
+      "excerpts": []
+    },
+    {
+      "path": "script/global/globalcallback.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/globalcallback.lua",
+      "git_blob": "89a030c78b4b361efeb0ea27e13fc0a2b40ace10",
+      "bytes": 231,
+      "encoding": "utf-8",
+      "sha256": "492caa637c769a2daea6864941303bd58c6c9ff40d187f647d6f6e1174597baf",
+      "matches": [],
+      "excerpts": []
+    },
+    {
+      "path": "script/global/c2s_execute_func.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/c2s_execute_func.lua",
+      "git_blob": "64591b6af10a45e16e039fed342c2bb9b312fccf",
+      "bytes": 13792,
+      "encoding": "gb18030",
+      "sha256": "2d29b38501f55c9a55f2325fdd0eee61c6a7392678768470761b8a09af07d6b3",
+      "matches": [],
+      "excerpts": []
+    },
+    {
+      "path": "script/global/武师技能学习.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%AD%A6%E5%B8%88%E6%8A%80%E8%83%BD%E5%AD%A6%E4%B9%A0.lua",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "encoding": "utf-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": [],
+      "excerpts": []
+    },
+    {
+      "path": "script/global/技能树操作.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua",
+      "git_blob": "f29dd8887093ed360db3112f39abd7e5b8ec1c94",
+      "bytes": 3661,
+      "encoding": "gbk",
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "matches": [
+        {
+          "line": 70,
+          "text": "function learnskill(id)"
+        },
+        {
+          "line": 103,
+          "text": "function yeslearn()"
+        },
+        {
+          "line": 104,
+          "text": "  id = GetLearningSkill()"
+        }
+      ],
+      "excerpts": [
+        {
+          "start_line": 70,
+          "end_line": 137,
+          "text": "function learnskill(id)\n   local skillLevel = GetSkillLevel(id)\n    if (skillLevel == nil) then\nreturn\n\tend\n\n    if (skillLevel >= SKILLS[id][SKILLS[id][\"levelless\"][1]][1]) then\nreturn\n\tend\n\n   local needExp = get_learn_need_exp(id)\n\n   local needRep = 0\n        local needRepBefore = LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])\n    if (needRepBefore ~= nil) then\n  needRep = floor(needRepBefore)\n\tend\n\n   local tipbeforelearn = beforelearnskill(id)\n    if (type(tipbeforelearn) == \"string\") then\n  tipbeforelearn = tipbeforelearn..\"<enter>\"\nelse\n  tipbeforelearn = \"\"\n\tend\n\n    if (HaveLearnedSkill(id) == 0) then\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\nelse\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\n\tend\nend\n\n--学习，升级执行\nfunction yeslearn()\n  id = GetLearningSkill()\n    if (id == nil) then\nreturn\n\tend\n\n  n = canlearnskill(id)\n   if (n==0) then\n  return\n \tend\t\n   if (n==1) then\n  skillLevel = GetSkillLevel(id)\n    if (skillLevel == nil) then\nreturn\n\t\tend\n\n  needExp = get_learn_need_exp(id)\nModifyExp(-needExp)\t--扣除经验\n Pay(floor(needExp/2))\t--扣除金钱\n \n    if (HaveLearnedSkill(id)) == 0 then\n LearnSkill(id)\t\t--学会技能\n  else\n  LevelUpSkill(id)\t--升级技能\n\t\tend\n\nafterlearnskill(id)\n\n\tend\nshowlimit(n)\t--反馈信息给玩家\n\nend;\n\nfunction no()\nend;",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L70-L137"
+        }
+      ]
+    },
+    {
+      "path": "script/task/faction/faction_head.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua",
+      "git_blob": "41aaa67efcbdd2a1e4daff4051a553be533edc31",
+      "bytes": 39510,
+      "encoding": "gbk",
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "matches": [
+        {
+          "line": 646,
+          "text": "\t\tAllowLearnSkill()"
+        }
+      ],
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 12,
+          "text": "\n-- ====================== 文件信息 ======================\n\n-- 剑侠情缘onlineII 门派任务头文件\n-- Edited by peres\n-- 2005/02/17 PM 18:03\n\n-- ======================================================\nInclude(\"\\\\script\\\\global\\\\技能树操作.lua\")\nInclude(\"\\\\script\\\\lib\\\\globalfunctions.lua\");\nInclude(\"\\\\script\\\\equip_shop\\\\equip_shop_head.lua\")\nInclude(\"\\\\script\\\\task\\\\tasklink\\\\factiontasklink_temp.lua\"); -- 师门任务链的头文件",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L1-L12"
+        },
+        {
+          "start_line": 630,
+          "end_line": 647,
+          "text": "\t\tTalk(1,\"\",s_dia_main)\n\telse\n\t\tSay(s_dia_main,\n\t\t\tgetn(t_dia_show),\n\t\t\tt_dia_show\n\t\t)\n\tend\nend\n\n\n--学习技能\nfunction learn_skill(route_seq)\n\tif GetPlayerRoute() ~= route_seq then\t--流派检测\n\t\tTalk(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：大侠没入任何门派，不能学习武功哦！\")\n\telse\n\t\tSay(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：武功图标右下角出现，√表示可以学习该武功，出现↑表示可以升级该武功，用左键直接点击它们就好了。\")\n\t\tAllowLearnSkill()\n\tend",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L630-L647"
+        }
+      ]
+    },
+    {
+      "path": "JinJiePage.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs",
+      "git_blob": "bb387f2e9c725bc81ebbdb9f8e06a38409b1fd11",
+      "bytes": 43273,
+      "encoding": "utf-8",
+      "sha256": "fb6224d509206c0c38619de2c929eb56cdb6bc41cbd442c4a5f524c4a2d18eae",
+      "matches": [],
+      "excerpts": [
+        {
+          "start_line": 600,
+          "end_line": 615,
+          "text": "\tprivate void Study(uint studyId, bool isOneKey = false)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(419);\n\t\tnetPacket.Write(studyId);\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\n\t\t{\n\t\t\tSpellState.Instance.LearnOneSpellLearnInfo(studyId);\n\t\t\tif (!isOneKey)\n\t\t\t{\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefreshLean);\n\t\t\t}\n\t\t});",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L600-L615"
+        },
+        {
+          "start_line": 618,
+          "end_line": 652,
+          "text": "\tprivate void UprgideSpell(uint id, bool isOneKey = false)\n\t{\n\t\tmCurId = id;\n\t\tuint num = 0u;\n\t\tulong num2 = 0uL;\n\t\tulong money = 0uL;\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\n\t\t{\n\t\t\tnum = value.spellLevel + value.extLevel;\n\t\t}\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\n\t\tif (entry != null)\n\t\t{\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\n\t\t\t{\n\t\t\t\tnum2 = entry.costExp;\n\t\t\t}\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\n\t\t\t{\n\t\t\t\tmoney = entry.costMoney;\n\t\t\t}\n\t\t}\n\t\tif (!isOneKey)\n\t\t{\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\n\t\t\t{\n\t\t\t\tSpellLevelup();\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tSpellLeveluOneKey(id);\n\t\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L618-L652"
+        },
+        {
+          "start_line": 679,
+          "end_line": 735,
+          "text": "\tprivate void StudySpell(uint id, bool isOneKey = false)\n\t{\n\t\tmCurId = id;\n\t\tuint num = 0u;\n\t\tulong num2 = 0uL;\n\t\tulong money = 0uL;\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\n\t\t{\n\t\t\tnum = value.spellLevel + value.extLevel;\n\t\t}\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\n\t\tif (entry != null)\n\t\t{\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\n\t\t\t{\n\t\t\t\tnum2 = entry.costExp;\n\t\t\t}\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\n\t\t\t{\n\t\t\t\tmoney = entry.costMoney;\n\t\t\t}\n\t\t}\n\t\tif (!isOneKey)\n\t\t{\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\n\t\t\t{\n\t\t\t\tStudy(id);\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tStudy(id, isOneKey: true);\n\t\t}\n\t}\n\n\tprivate void SpellLevelup()\n\t{\n\t\tNetPacket netPacket = NetPacket.New(418);\n\t\tnetPacket.Write(mCurId);\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\n\t\t{\n\t\t\tSpellState.Instance.LevelupOneSpellLearnInfo(mCurId);\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\n\t\t});\n\t}\n\n\tprivate void SpellLeveluOneKey(uint id)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(418);\n\t\tnetPacket.Write(id);\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\n\t\t{\n\t\t\tSpellState.Instance.LevelupOneSpellLearnInfo(id);\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefreshLean);\n\t\t});",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L679-L735"
+        },
+        {
+          "start_line": 1227,
+          "end_line": 1240,
+          "text": "\tpublic void OnClick_LearnBtn()\n\t{\n\t\tif (lastWuGongData != null)\n\t\t{\n\t\t\tStudySpell(lastWuGongData.spellStudy.spellid);\n\t\t}\n\t}\n\n\tpublic void OnClick_UpgradBtn()\n\t{\n\t\tif (lastWuGongData != null)\n\t\t{\n\t\t\tUprgideSpell(lastWuGongData.spellStudy.spellid);\n\t\t}",
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L1227-L1240"
+        }
+      ]
+    },
+    {
+      "path": "SpellLearnInfo.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLearnInfo.cs",
+      "git_blob": "c21676dcb823763a5fe8c1b5eef967e7208b3d41",
+      "bytes": 190,
+      "encoding": "utf-8",
+      "sha256": "f1e47e6aa949f9c987a83433bec93a5726943d2eccf9e09bb40045af24ec6f10",
+      "matches": [],
+      "excerpts": []
+    },
+    {
+      "path": "GameSession.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "git_blob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "encoding": "utf-8",
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "matches": [],
+      "excerpts": []
+    }
+  ]
+}
