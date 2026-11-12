@@ -1,0 +1,5 @@
+CHECK baseline_active_terminal
+CHECK omitted_active_rejects_terminal
+CHECK omitted_terminal_retains_route
+CHECK later_active_can_reestablish_command
+PASS motion_omission_counterexample 4

@@ -1,0 +1,56 @@
+{
+  "projection": true,
+  "omissions": "Machine-specific invocation/environment fields omitted; this is a projection.",
+  "original_result": {
+    "bytes": 10621,
+    "sha256": "2988fa5ccdd28c7d88a52f90731bc2723d1f588b4b40998a98805612f391bed9"
+  },
+  "original_exec_poll": {
+    "bytes": 1413,
+    "sha256": "0d273b357f4bea3f91e19c6f79b62cbc7f861da6407df93e19affeaf593798d5"
+  },
+  "status": "MOTION_OMISSION_CPU_ACCEPTED",
+  "stages": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "elapsed_seconds": 0.734990649001702,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.12190141899918672,
+      "log": {
+        "bytes": 187,
+        "sha256": "9af0f4bdba3aee44cecd88068b4a3f66a0272f93be8b40ef8dd6bdaa042ea5b5"
+      }
+    }
+  ],
+  "elapsed_seconds": 6.33259550799994,
+  "peak_single_rss": 128507904,
+  "peak_group_rss": 166211584,
+  "output_allocated_bytes": 3776512,
+  "outer_exit": 0,
+  "outer_stdout": "{\n  \"status\": \"MOTION_OMISSION_CPU_OUTER_ACCEPTED\",\n  \"result_sha256\": \"2988fa5ccdd28c7d88a52f90731bc2723d1f588b4b40998a98805612f391bed9\",\n  \"outer_sha256\": \"0d273b357f4bea3f91e19c6f79b62cbc7f861da6407df93e19affeaf593798d5\",\n  \"allocated_output\": 3776512,\n  \"allocated_external\": 8192,\n  \"source_documents\": 2,\n  \"mvid\": \"2d480f6a-a006-4e21-b6ce-ff25d14a75fe\",\n  \"labels\": 4,\n  \"exact_transition_rejections\": 1,\n  \"exact_exceptions\": 0\n}\n",
+  "original_outer_execution": {
+    "bytes": 787,
+    "sha256": "363ac23ee26f57fbd8ed4ddee7d31beaeab14231d2ddda4a9b3146c9960c240d"
+  },
+  "cleanup": {
+    "scans": [
+      [],
+      [],
+      []
+    ],
+    "original_pid_start_gone": true,
+    "flock_acquired_released": true,
+    "original": {
+      "bytes": 1511,
+      "sha256": "4f240a8c26e6fd51660f7639e574fe995111e057ad4ea93e2c2db2e6b54588cf"
+    }
+  }
+}
