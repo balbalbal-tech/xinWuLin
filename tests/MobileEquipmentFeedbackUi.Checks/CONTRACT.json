@@ -1,0 +1,143 @@
+{
+  "fixed_ref": "0a72bd7f49ddbdcfab19c360263018e20c0b86e3",
+  "source_base": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+  "scope": "Whole real UI/feedback methods including Render on explicit empty-layout/state/notice doubles. No packet-state validation, request, original resource constructor/GetImage, native or server execution.",
+  "groups": [
+    {
+      "Label": "dispatch_current_panel_owner_and_local_refusal",
+      "Assertions": 5
+    },
+    {
+      "Label": "revision_rebuild_preserves_waiting_intent",
+      "Assertions": 5
+    },
+    {
+      "Label": "completion_consumed_once_before_rebuild",
+      "Assertions": 4
+    },
+    {
+      "Label": "reset_reopen_and_old_panel_close_retire_intent",
+      "Assertions": 5
+    }
+  ],
+  "assertion_details": [
+    "closed wrapper emits no notice",
+    "wrong owner dispatch emits no notice",
+    "current local refusal visible",
+    "refusal neither completes nor rebuilds",
+    "dispatch observation sends no request",
+    "actual revision branch rebuilds panel",
+    "rebuild keeps pending feedback silent",
+    "unchanged waiting frames do not rebuild or notify",
+    "intent survives actual Render method",
+    "empty-layout boundary performs no request or clone",
+    "actual Observe consumes notice before Render",
+    "one completion notice and revision rebuild",
+    "same evidence never repeats notice",
+    "UI does not write provided operation state",
+    "reset and late completion stay closed and silent",
+    "late old panel close does not retire replacement",
+    "reopen does not revive completed prior intent",
+    "explicit same-owner Show clears presentation intent",
+    "wrong owner observation resets without a success notice"
+  ],
+  "flags": [
+    "-nologo",
+    "-nostdlib+",
+    "-nullable:enable",
+    "-langversion:12",
+    "-deterministic+",
+    "-debug:portable",
+    "-optimize+",
+    "-warnaserror+",
+    "-fullpaths",
+    "-target:exe"
+  ],
+  "production_changes": 0,
+  "schema": 1,
+  "source_order": [
+    {
+      "prepared_name": "GameUi.MobileEquipment.cs",
+      "bytes": 11530,
+      "sha256": "ad0b7b3c0f3ea242d516e527aec0f95fa772cb176bb0e562d428c813f3a5ae0b",
+      "repository_path": "client/UI/GameUi.MobileEquipment.cs"
+    },
+    {
+      "prepared_name": "MobileEquipmentFeedback.cs",
+      "bytes": 2712,
+      "sha256": "260091c6008e82977649d8e5da4dbc6e93fa0ba988ac5da058cf1dc1c8f84c24",
+      "repository_path": "client/UI/MobileEquipmentFeedback.cs"
+    },
+    {
+      "prepared_name": "GodotApi.cs",
+      "bytes": 2181,
+      "sha256": "e4800eaab40329fd49145d967202bf4f26185670ef842ed859df77d699a97216",
+      "relative": "GodotApi.cs"
+    },
+    {
+      "prepared_name": "EquipmentState.cs",
+      "bytes": 789,
+      "sha256": "a25c7ccf6f7aea9fc7eb1b25482f72a47e24622661fe2697c876717dc1c69fe4",
+      "relative": "EquipmentState.cs"
+    },
+    {
+      "prepared_name": "UiBoundary.cs",
+      "bytes": 3358,
+      "sha256": "562cb479af42daad3acaa3e12455fb933076cfd29a3a04d5607aa7c5f31198fd",
+      "relative": "UiBoundary.cs"
+    },
+    {
+      "prepared_name": "Checks.cs",
+      "bytes": 6140,
+      "sha256": "ada91c533d69a2d9dde1e3161eb2182f2ae3a2c6a2f90b10732bc918fc28a6ce",
+      "relative": "Checks.cs"
+    },
+    {
+      "prepared_name": "Program.cs",
+      "bytes": 1132,
+      "sha256": "b40881c6883378cab8a4b1bb0138aaef2f651dd3f81022633d8bb6f6f58cbc6e",
+      "relative": "Program.cs"
+    },
+    {
+      "prepared_name": "GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f",
+      "relative": "GlobalUsings.cs"
+    }
+  ],
+  "runtimeconfig": {
+    "runtimeOptions": {
+      "tfm": "net8.0",
+      "framework": {
+        "name": "Microsoft.NETCore.App",
+        "version": "8.0.34"
+      },
+      "rollForward": "Disable"
+    }
+  },
+  "toolchain_dependency": {
+    "repository_path": "tests/MobileBagInspectionLifecycle.Checks/TOOLCHAIN-PINS.json",
+    "bytes": 72174,
+    "sha256": "dfa29a5bfc7fa72642d28905495e6e56f6de8f73a0f0187ef406ab4ae85f9163"
+  },
+  "existing_protocol_state_test_assertions": 19,
+  "existing_protocol_state_test_executed_for_this_package": false,
+  "existing_protocol_test_sha256": "177bed61fc00cafe1a08d1c2e503ba803ffa3728a9c63b4dc1b8faa46b0d740b",
+  "actual_artifacts": [
+    {
+      "filename": "Fixture.dll",
+      "bytes": 45568,
+      "sha256": "1e10a5e733e015b6041945ce8392543fd27cece18a03e7b9d1a4aba3acf6b872"
+    },
+    {
+      "filename": "Fixture.pdb",
+      "bytes": 18408,
+      "sha256": "1cf763cf44036d3febbbe40a3d566fe9a12cff11ddeb57e980acdedb65125d67"
+    },
+    {
+      "filename": "result.json",
+      "bytes": 1795,
+      "sha256": "37fd43cd525cbea76965cb0ede24bc936ab892885cbf139ca6d542c0c0a681b6"
+    }
+  ]
+}

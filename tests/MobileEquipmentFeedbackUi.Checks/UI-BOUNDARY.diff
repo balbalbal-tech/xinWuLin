@@ -1,0 +1,10 @@
+--- v1/UiBoundary.cs
++++ v2/UiBoundary.cs
+@@ -25,6 +25,7 @@
+ {
+     private string Page="adventure",_section="";
+     private bool ModalOpen;
++    private bool _mobileBagInspectionEnabled;
+     private SourcePrefabView? _sourcePanel;
+     internal readonly List<string> Trace=new(),Notices=new();
+     internal int RenderCalls,CloseCalls,RequestCalls;

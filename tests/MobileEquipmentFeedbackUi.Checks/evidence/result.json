@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "EQUIPMENT_FEEDBACK_UI_CONTRACT_PASSED",
+  "groups": [
+    {
+      "Label": "dispatch_current_panel_owner_and_local_refusal",
+      "Assertions": 5
+    },
+    {
+      "Label": "revision_rebuild_preserves_waiting_intent",
+      "Assertions": 5
+    },
+    {
+      "Label": "completion_consumed_once_before_rebuild",
+      "Assertions": 4
+    },
+    {
+      "Label": "reset_reopen_and_old_panel_close_retire_intent",
+      "Assertions": 5
+    }
+  ],
+  "details": [
+    "closed wrapper emits no notice",
+    "wrong owner dispatch emits no notice",
+    "current local refusal visible",
+    "refusal neither completes nor rebuilds",
+    "dispatch observation sends no request",
+    "actual revision branch rebuilds panel",
+    "rebuild keeps pending feedback silent",
+    "unchanged waiting frames do not rebuild or notify",
+    "intent survives actual Render method",
+    "empty-layout boundary performs no request or clone",
+    "actual Observe consumes notice before Render",
+    "one completion notice and revision rebuild",
+    "same evidence never repeats notice",
+    "UI does not write provided operation state",
+    "reset and late completion stay closed and silent",
+    "late old panel close does not retire replacement",
+    "reopen does not revive completed prior intent",
+    "explicit same-owner Show clears presentation intent",
+    "wrong owner observation resets without a success notice"
+  ],
+  "group_count": 4,
+  "assertions": 19,
+  "error": null,
+  "native_executed": false,
+  "network_executed": false,
+  "production_changed": false,
+  "scope": "Whole real UI/feedback methods including Render on explicit empty-layout/state/notice doubles. No packet-state validation, request, original resource constructor/GetImage, native or server execution."
+}

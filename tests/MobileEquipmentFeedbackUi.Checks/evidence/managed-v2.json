@@ -1,0 +1,85 @@
+{
+  "projection_kind": "selected_fields_and_public_tokens_not_original_bytes",
+  "receipt": {
+    "status": "PASSED",
+    "scope": "Whole real UI/feedback methods including Render on explicit empty-layout/state/notice doubles. No packet-state validation, request, original resource constructor/GetImage, native or server execution.",
+    "plan_sha256": "47b8efcf5f0b5c3208a3c39cc1726935db8765275473243801232da889fa9288",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T14:12:50Z",
+    "completed_utc": "2026-11-13T14:12:51Z",
+    "seconds": 1.629,
+    "commands": [
+      {
+        "name": "fixture-csc",
+        "argv": [
+          "$SDK/dotnet",
+          "$SDK/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@$V2_WINDOW/fixture.rsp"
+        ],
+        "stdout": "$V2_WINDOW/fixture-csc.stdout.log",
+        "stderr": "$V2_WINDOW/fixture-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "seconds": 1.208,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "fixture-run",
+        "argv": [
+          "$SDK/dotnet",
+          "$V2_WINDOW/Fixture.dll",
+          "$V2_WINDOW/result.json"
+        ],
+        "stdout": "$V2_WINDOW/fixture-run.stdout.log",
+        "stderr": "$V2_WINDOW/fixture-run.stderr.log",
+        "executed_input_sha256": "1e10a5e733e015b6041945ce8392543fd27cece18a03e7b9d1a4aba3acf6b872",
+        "exit_code": 0,
+        "seconds": 0.101,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "aa58ac376560a86814cdf92456dd85e7ddf1c12f117b68f6b4a4b202659905a6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 243,
+        "stderr_bytes": 0
+      }
+    ],
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "$V2_WINDOW/Fixture.dll",
+        "bytes": 45568,
+        "sha256": "1e10a5e733e015b6041945ce8392543fd27cece18a03e7b9d1a4aba3acf6b872"
+      },
+      {
+        "path": "$V2_WINDOW/Fixture.pdb",
+        "bytes": 18408,
+        "sha256": "1cf763cf44036d3febbbe40a3d566fe9a12cff11ddeb57e980acdedb65125d67"
+      },
+      {
+        "path": "$V2_WINDOW/result.json",
+        "bytes": 1795,
+        "sha256": "37fd43cd525cbea76965cb0ede24bc936ab892885cbf139ca6d542c0c0a681b6"
+      }
+    ]
+  },
+  "terminal": {
+    "chunk_id": "d52c41",
+    "wall_time_seconds": 1.7246e-05,
+    "exit_code": 0,
+    "original_token_count": 73,
+    "output": "{\"status\": \"PASSED\", \"receipt\": \"$V2_WINDOW/MANAGED-RECEIPT.json\", \"sha256\": \"c7727f2cf04a33c04e886f6e9d230536e36b86854072015578d0ece9e029f95f\", \"seconds\": 1.629}\n"
+  },
+  "originals": {
+    "ACTUAL-CALLS.json": "59a72c99e368fde66133587c12fb510eae933ade123b8e3ef4152c2fb355d242",
+    "ACTUAL-FREEZE.json": "555425a8ee45d77fc7d5d09cd9678f9ea6058f328508f71a23efce5c48c99926",
+    "ACTUAL-CONSUMER.json": "241240ab7a42a344c45cafcee5a3f64fc6f1b9d7b2cd2ef50557dd17df4baf1d",
+    "window/PLAN.json": "47b8efcf5f0b5c3208a3c39cc1726935db8765275473243801232da889fa9288",
+    "window/MANAGED-RECEIPT.json": "c7727f2cf04a33c04e886f6e9d230536e36b86854072015578d0ece9e029f95f"
+  }
+}

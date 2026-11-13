@@ -1,0 +1,41 @@
+{
+  "fixed_ref": "0a72bd7f49ddbdcfab19c360263018e20c0b86e3",
+  "whole_production": [
+    {
+      "repository_path": "client/UI/GameUi.MobileEquipment.cs",
+      "git_blob": "50a64a285d650eae716bff2411317d4cd9fa2dd7",
+      "bytes": 11530,
+      "sha256": "ad0b7b3c0f3ea242d516e527aec0f95fa772cb176bb0e562d428c813f3a5ae0b"
+    },
+    {
+      "repository_path": "client/UI/MobileEquipmentFeedback.cs",
+      "git_blob": "580db027edf61ddb488a25048300e06a7fa31d94",
+      "bytes": 2712,
+      "sha256": "260091c6008e82977649d8e5da4dbc6e93fa0ba988ac5da058cf1dc1c8f84c24"
+    }
+  ],
+  "real_field": {
+    "repository_path": "client/UI/GameUi.MobileEquipmentInspection.cs",
+    "git_blob": "2daab8efedda9e636ffb3302bc8757014d2ac644",
+    "type": "bool",
+    "start_byte": 231,
+    "end_byte": 277,
+    "span_sha256": "e5d1d1000080afa0ba1e35a6dacc127b85cd036d2450ace2f59e00ce0387a1c0",
+    "declaration": "    private bool _mobileBagInspectionEnabled;\n",
+    "bytes": 10036,
+    "sha256": "ad148862c6e92cfe7a3d20c94169a6b7f93acab610027f5e13805af58b14318b"
+  },
+  "before_double": {
+    "bytes": 3312,
+    "sha256": "21739bb40d652a3b15f5d52157c55b3b6d92d0e8f7ba4e19ddb8b13d12e1bf48"
+  },
+  "after_double": {
+    "bytes": 3358,
+    "sha256": "562cb479af42daad3acaa3e12455fb933076cfd29a3a04d5607aa7c5f31198fd"
+  },
+  "original_fixture_reader": {
+    "bytes": 6561,
+    "sha256": "43a8c4332f735416e4e90bf639f39ca22ea60e75a96dc2ea4f803ed2b79fb23e"
+  },
+  "scope": "Empty source panel collections mean original row/icon branches are unvisited; CloneSubtree/GetMobile throw if reached. Mutable equipment-state fields are supplied data, not protocol validation. Notice sink and page/modal environment are explicit collaborators."
+}
