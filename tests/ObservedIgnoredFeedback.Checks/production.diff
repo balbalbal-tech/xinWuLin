@@ -1,0 +1,19 @@
+--- a/client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs
++++ b/client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs
+@@ -136,10 +136,15 @@
+   if(RejectObservedPreparedDeadline())return;
+   // The same authenticated life may be dead. Accept only its terminal receipt; never a new action.
+   if(!OrdinaryPlayerLifeAllowsAction&&reply.State is not{Phase:"Committed" or "Rejected" or "Cancelled" or "OutcomeUnknown"})return;
++  bool wasOpened=observedPreparedClient.Opened,wasEnabled=observedPreparedClient.Enabled;
+   var state=observedPreparedClient.Accept(current,reply);
+   if(!observedPreparedClient.Busy)observedPreparedWaiting=false;
+   if(state is null)
+-  {if(observedPreparedClient.Opened)status.Text="NEW观察式准备攻击已协商：T选目标，2准备，3请求取消；非原版技能";return;}
++  {
++   if((!wasOpened&&observedPreparedClient.Opened)||(wasEnabled&&!observedPreparedClient.Enabled))
++    status.Text=observedPreparedClient.Opened?"NEW观察式准备攻击已协商：T选目标，2准备，3请求取消；非原版技能":observedPreparedClient.Code;
++   return;
++  }
+   if(state.Phase=="Cancelled")
+   {
+    if(all31Scope is null||!all31Client.CancelPreparedReservation(all31Scope,state.AttackSequence))

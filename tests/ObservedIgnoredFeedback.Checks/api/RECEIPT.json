@@ -1,0 +1,46 @@
+{
+  "status": "PASSED",
+  "scope": "Published5246461b includes Prepared44 and all previous map source. Sole uncommitted overlay is Observed-v2 null-feedback. Known-source direct-csc with official retained generator only; no output DLL/native/Main/Host/network/Auth/Store/resources execution. Old dependency overall Client OOM remains FAILED. Actual pending.",
+  "plan_sha256": "8cf31faa6116bbb9154a51a9d08ceca45d1532dce873633a1ef12fe576b31eb7",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T14:14:07Z",
+  "commands": [
+    {
+      "name": "client_compile_only",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@API_WINDOW@/client.rsp"
+      ],
+      "stdout": "@API_WINDOW@/client_compile_only.stdout.log",
+      "stderr": "@API_WINDOW@/client_compile_only.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 5,
+      "exit_code": 0,
+      "seconds": 37.661,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "512e5adaffee5b7af434fbdc32b8dd7de0553cadc8c9c49fe3940f0859d3fbd7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3845,
+      "stderr_bytes": 0
+    }
+  ],
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "@API_WINDOW@/Jianxia2.Client.dll",
+      "bytes": 17017344,
+      "sha256": "6d3aceef01be87f25f8bd5ce013e3fb76c231e975bfd504b08ba06a5320735b8"
+    },
+    {
+      "path": "@API_WINDOW@/Jianxia2.Client.pdb",
+      "bytes": 9288284,
+      "sha256": "caaa76e1113d710507d940846916f52532253719f72b15a86846bfce83a8135f"
+    }
+  ],
+  "seconds": 38.012,
+  "completed_utc": "2026-11-13T14:14:45Z"
+}

@@ -1,0 +1,27 @@
+{
+  "source_generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+  "whole_generated_file": {
+    "bytes": 203663,
+    "sha256": "7da220e1f7409bc3c3f5356ffeb1a31d839e3d293ebdb8412fe7cd74c43ca121"
+  },
+  "bridges": {
+    "TickObservedPreparedStrike": {
+      "declaration": "        public new static readonly global::Godot.StringName @TickObservedPreparedStrike = \"TickObservedPreparedStrike\";\n",
+      "declaration_sha256": "86b918ac76036b02998f0b8b8883c5bae57612799f7da2c2457715e90bd9bcbe",
+      "dispatch": "        if (method == MethodName.@TickObservedPreparedStrike && args.Count == 0) {\n            @TickObservedPreparedStrike();\n            ret = default;\n            return true;\n        }\n",
+      "dispatch_sha256": "0613b0007d8cd625e90980a8032093ee390e371ce5dcc130ca43ac84f4bab4e4"
+    },
+    "RetireObservedPreparedStrike": {
+      "declaration": "        public new static readonly global::Godot.StringName @RetireObservedPreparedStrike = \"RetireObservedPreparedStrike\";\n",
+      "declaration_sha256": "d04d3c45be6cde3c3a7f70b89d6ca2c8467b5a12121679d9567f010a74eca27b",
+      "dispatch": "        if (method == MethodName.@RetireObservedPreparedStrike && args.Count == 0) {\n            @RetireObservedPreparedStrike();\n            ret = default;\n            return true;\n        }\n",
+      "dispatch_sha256": "1a03bf7d78665789126658c59574210e9c4f9d88c6081eaf372e377b5acbf43c"
+    },
+    "HandleObservedPreparedStrikeShortcut": {
+      "declaration": "        public new static readonly global::Godot.StringName @HandleObservedPreparedStrikeShortcut = \"HandleObservedPreparedStrikeShortcut\";\n",
+      "declaration_sha256": "1250b7bdfb9c50473aaf6125f624a7f6edef9044ed4bbd8a3e1fbb3cd40f486e",
+      "dispatch": "        if (method == MethodName.@HandleObservedPreparedStrikeShortcut && args.Count == 1) {\n            var callRet = @HandleObservedPreparedStrikeShortcut(global::Godot.NativeInterop.VariantUtils.ConvertTo<global::Godot.InputEvent>(args[0]));\n            ret = global::Godot.NativeInterop.VariantUtils.CreateFrom<bool>(callRet);\n            return true;\n        }\n",
+      "dispatch_sha256": "235cce3a13c52b56302543e15b1577ba8c697113c36ec50c56db2db1c91a8909"
+    }
+  }
+}

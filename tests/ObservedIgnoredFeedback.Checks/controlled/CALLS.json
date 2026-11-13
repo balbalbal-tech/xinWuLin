@@ -1,0 +1,38 @@
+{
+  "raw_sha256": "a415ed21ae0634c7f1a4705a4471bc8044473f3aee365b05d9675fff94def9c5",
+  "projection": "path-token projection; execution-policy fields omitted; NOT byte-identical raw calls",
+  "calls": {
+    "exec": {
+      "arguments": {
+        "cmd": "python3 -B @RUNNER@ @WINDOW@/PLAN.json c2bebe8289eae674a45ffd555499f06ed01985d05c54b221a6e832747c511609",
+        "workdir": "@WINDOW@",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "result": {
+        "chunk_id": "22b127",
+        "wall_time_seconds": 1.000984601,
+        "session_id": 83831,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "polls": [
+      {
+        "arguments": {
+          "session_id": 83831,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 3000
+        },
+        "result": {
+          "chunk_id": "340f59",
+          "wall_time_seconds": 1.4332e-05,
+          "exit_code": 0,
+          "original_token_count": 68,
+          "output": "{\"status\": \"PASSED\", \"receipt\": \"@WINDOW@/MANAGED-RECEIPT.json\", \"sha256\": \"e4e812f805b4fc0627d3a3b6fd30f67298c61b0bb406805ae0f0881a36fe26c8\", \"seconds\": 2.697}\n"
+        }
+      }
+    ]
+  }
+}

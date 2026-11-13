@@ -1,0 +1,96 @@
+{
+  "fixed_ref": "0a72bd7f49ddbdcfab19c360263018e20c0b86e3",
+  "official_reads": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+      "bytes": 9243,
+      "sha256": "1ca651566cc6414fbb5af92b595b28cec1d5caa3c439b9368e02d9c6a552de86",
+      "git_blob": "1cfe993333d91290eeea92af02b0326cff40a20d"
+    },
+    {
+      "path": "client/Business/NewObservedPreparedStrikeClientState.cs",
+      "bytes": 10697,
+      "sha256": "a25ff22fcdabb7879642338b88be4038221cec7b6751521f95cc2b0a103dfc52",
+      "git_blob": "e75c598b400b467d296a8b61830403950472a7c5"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldClientInputs.cs",
+      "bytes": 9256,
+      "sha256": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+      "git_blob": "3be28067cccf5e0f651dae1123b197ca48c07e2b"
+    },
+    {
+      "path": "shared/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "bytes": 4664,
+      "sha256": "7d74b7f5896d92505d1563192a9f678e36b82e94e87023d3ee49473fed7bf8c2",
+      "git_blob": "8783eb713b6469ebb51a77a42a5b364e4471e5db"
+    },
+    {
+      "path": "shared/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "bytes": 3660,
+      "sha256": "1509e8a028c3982e0ccce56d0d3e3f25dc5a59e0156bbc2b94e42624673d1133",
+      "git_blob": "850e5781fe7b23f1346b805ba9894d003587cc7e"
+    }
+  ],
+  "recoverable_method": "    public static bool IsRecoverable(Exception error)=>error is IOException or UnauthorizedAccessException or\n        JsonException or InvalidDataException or ArgumentException or InvalidOperationException or\n        FormatException or KeyNotFoundException or IndexOutOfRangeException;",
+  "compile_files": [
+    {
+      "file": "fixture/BeforeObserved.cs",
+      "historical_path": "@SOURCE@/reference/client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+      "bytes": 9243,
+      "sha256": "1ca651566cc6414fbb5af92b595b28cec1d5caa3c439b9368e02d9c6a552de86"
+    },
+    {
+      "file": "../../client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+      "historical_path": "@SOURCE@/candidate/client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+      "bytes": 9468,
+      "sha256": "83132d738cf0f50477b4c7670e5b0391e19db391addcf11a2460b2a26aee8ef8"
+    },
+    {
+      "file": "fixture/ObservedState.cs",
+      "historical_path": "@SOURCE@/reference/client/Business/NewObservedPreparedStrikeClientState.cs",
+      "bytes": 10697,
+      "sha256": "a25ff22fcdabb7879642338b88be4038221cec7b6751521f95cc2b0a103dfc52"
+    },
+    {
+      "file": "fixture/Facade.cs",
+      "historical_path": "@SOURCE@/fixture/Facade.cs",
+      "bytes": 10288,
+      "sha256": "9d02143a42ae36d86d40de3dfb99e02a12a993700a7a64dd258baad25a921949"
+    },
+    {
+      "file": "fixture/Program.cs",
+      "historical_path": "@SOURCE@/fixture/Program.cs",
+      "bytes": 6531,
+      "sha256": "fe5f8f3d78776422159363cca7eeae6a9c522006c651ae18a3b05ff6451b29e6"
+    },
+    {
+      "file": "fixture/GlobalUsings.cs",
+      "historical_path": "@SOURCE@/fixture/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    }
+  ],
+  "compile_sources_each": 5,
+  "before_labels": [
+    "before_old_cancel_ack_overwrites_new_wait_only",
+    "before_duplicate_terminal_overwrites_confirmed_header_only",
+    "before_real_first_denial_has_no_feedback"
+  ],
+  "candidate_labels": [
+    "old_cancel_ack_preserves_complete_new_wait_snapshot",
+    "real_prepare_reply_before_deadline_updates_feedback",
+    "duplicate_cancel_terminal_preserves_complete_snapshot",
+    "real_open_transition_writes_ready_and_clears_waiting",
+    "real_first_denial_writes_code_and_clears_waiting",
+    "duplicate_open_is_not_new_handshake",
+    "never_opened_denial_keeps_complete_snapshot",
+    "hard_deadline_precedes_even_ignored_reply_no_import",
+    "dead_life_filters_nonterminal_before_helper",
+    "same_dead_life_accepts_terminal_and_releases_once",
+    "changed_receive_generation_does_not_write_old_reply",
+    "valid_commit_imports_once_and_clears_waiting",
+    "duplicate_commit_preserves_header_and_import_snapshot"
+  ],
+  "historical_source_identity": "Exact actual files moved for public reproduction; historical_path retains original path-token source location, not a claim the historical compiler read the new fixture paths."
+}

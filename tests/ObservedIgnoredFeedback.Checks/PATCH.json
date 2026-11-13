@@ -1,0 +1,5 @@
+{
+  "path": "client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+  "old": "  var state=observedPreparedClient.Accept(current,reply);\n  if(!observedPreparedClient.Busy)observedPreparedWaiting=false;\n  if(state is null)\n  {if(observedPreparedClient.Opened)status.Text=\"NEW观察式准备攻击已协商：T选目标，2准备，3请求取消；非原版技能\";return;}",
+  "replacement": "  bool wasOpened=observedPreparedClient.Opened,wasEnabled=observedPreparedClient.Enabled;\n  var state=observedPreparedClient.Accept(current,reply);\n  if(!observedPreparedClient.Busy)observedPreparedWaiting=false;\n  if(state is null)\n  {\n   if((!wasOpened&&observedPreparedClient.Opened)||(wasEnabled&&!observedPreparedClient.Enabled))\n    status.Text=observedPreparedClient.Opened?\"NEW观察式准备攻击已协商：T选目标，2准备，3请求取消；非原版技能\":observedPreparedClient.Code;\n   return;\n  }"
+}

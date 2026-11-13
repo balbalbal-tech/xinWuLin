@@ -1,0 +1,53 @@
+{
+  "raw_sha256": "27cc9d52061acd5f85ef89363c0806356398fe4168de0925a55c3af0329f439e",
+  "projection": "path-token projection; execution-policy fields omitted; NOT byte-identical raw calls",
+  "calls": {
+    "exec": {
+      "arguments": {
+        "cmd": "python3 -B @RUNNER@ @API_WINDOW@/PLAN.json 8cf31faa6116bbb9154a51a9d08ceca45d1532dce873633a1ef12fe576b31eb7",
+        "workdir": "@API_WINDOW@",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "result": {
+        "chunk_id": "3c5f11",
+        "wall_time_seconds": 1.001283866,
+        "session_id": 46680,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "polls": [
+      {
+        "arguments": {
+          "session_id": 46680,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 3000
+        },
+        "result": {
+          "chunk_id": "3d1e2f",
+          "wall_time_seconds": 5.000571491,
+          "session_id": 46680,
+          "original_token_count": 0,
+          "output": ""
+        }
+      },
+      {
+        "arguments": {
+          "session_id": 46680,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 3000
+        },
+        "result": {
+          "chunk_id": "eba664",
+          "wall_time_seconds": 1.4242e-05,
+          "exit_code": 0,
+          "original_token_count": 71,
+          "output": "{\"status\": \"PASSED\", \"receipt\": \"@API_WINDOW@/MANAGED-RECEIPT.json\", \"sha256\": \"37aa4e25d6c642cbb3bdf842dca5b016051d47c9de98ac07fb2e43ea9a79c72c\", \"seconds\": 38.012}\n"
+        }
+      }
+    ]
+  }
+}
