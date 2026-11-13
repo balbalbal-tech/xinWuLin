@@ -1,5 +1,7 @@
 # Portal waiting wording: source-only recovery, 2026-11-13
 
+> **Historical source-only checkpoint.** The sections below preserve the earlier 2026-11-13 recovery snapshot. They are not the latest validation status: a later complete-file .NET baseline/candidate run passed, documented in [the managed follow-up](portal-wait-feedback-managed-20261113.md). The two-literal production change is published in `6ae76befa3d4807ceff794771c4fd93108691db0`. This later evidence does not establish Godot/Main/visual acceptance or recover the older lost raw logs.
+
 ## Change and reason
 
 Fixed publication base: `eb348e1f6f01f8fd6da81e22ab2ed1efc28cba20`.

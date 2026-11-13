@@ -1,0 +1,211 @@
+{
+  "schema": "portal-feedback-managed-record-v1",
+  "status": "PASSED",
+  "publication_base": "6ae76befa3d4807ceff794771c4fd93108691db0",
+  "baseline_ref": "eb348e1f6f01f8fd6da81e22ab2ed1efc28cba20",
+  "scope": "full Feedback BCL helper only",
+  "started_utc": "2026-11-13T05:21:32Z",
+  "completed_utc": "2026-11-13T05:21:35Z",
+  "runner_reported_elapsed_seconds": 2.346,
+  "toolchain": {
+    "sdk": "8.0.428",
+    "runtime": "8.0.34",
+    "framework_reference_dlls": 163,
+    "restore_or_download": false
+  },
+  "source_sha256": {
+    "Program.cs": "009cf93a87ced210b4becf072313dcf7d6f096703e396cfe13d385c07722c7a8",
+    "GlobalUsings.cs": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db",
+    "inputs/baseline/NewConfiguredPortalFeedback.cs": "5d6a98a2002b43ddc170f81d9ddf825d65fcec2f5bfb48d7360ce1f7c36f251f",
+    "inputs/candidate/NewConfiguredPortalFeedback.cs": "b8ac1c1f6f5eaadee871f5f7221cd9920f835a91cea18c71a26ed4826b5a250c"
+  },
+  "stages": [
+    {
+      "name": "baseline-csc",
+      "exit_code": 0,
+      "seconds": 1.007,
+      "process_group_closed": true,
+      "termination_reason": null,
+      "stdout": {
+        "path": "actual/baseline-csc.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "actual/baseline-csc.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "baseline-run",
+      "exit_code": 0,
+      "seconds": 0.101,
+      "process_group_closed": true,
+      "termination_reason": null,
+      "stdout": {
+        "path": "actual/baseline-run.stdout.log",
+        "bytes": 51048,
+        "sha256": "37938d02b2a33db40302c247f081ed23bbc2b5ff5b052aee327fb0626ebca55a"
+      },
+      "stderr": {
+        "path": "actual/baseline-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "candidate-csc",
+      "exit_code": 0,
+      "seconds": 0.854,
+      "process_group_closed": true,
+      "termination_reason": null,
+      "stdout": {
+        "path": "actual/candidate-csc.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "actual/candidate-csc.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "candidate-run",
+      "exit_code": 0,
+      "seconds": 0.101,
+      "process_group_closed": true,
+      "termination_reason": null,
+      "stdout": {
+        "path": "actual/candidate-run.stdout.log",
+        "bytes": 53761,
+        "sha256": "6bb5030c9963e8126575253d92dcedccebe9c411414d0c21fb4af487f3d78cb9"
+      },
+      "stderr": {
+        "path": "actual/candidate-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "comparison": {
+    "rows_each": 197,
+    "scalar_rows": 96,
+    "group_rows": 97,
+    "cancel_rows": 4,
+    "changed_text_rows": 44,
+    "non_text_results_equal": true
+  },
+  "compiled_artifacts_not_in_repository": [
+    {
+      "name": "PortalFeedback.Before.Checks.dll",
+      "bytes": 24576,
+      "sha256": "667ab9018145ea646b3c35366efa5e5035ce547eb636156edbf1e518b37c297c"
+    },
+    {
+      "name": "PortalFeedback.Before.Checks.pdb",
+      "bytes": 18192,
+      "sha256": "dee6812717ce0c61619fac7204f63eb8e885a7bd563d28142457ec2808f35b0a"
+    },
+    {
+      "name": "PortalFeedback.Candidate.Checks.dll",
+      "bytes": 24576,
+      "sha256": "7d39d9c1a89a4fe27f67851fe3d1447e7927ef97eed61885c1a00d24c82b1ff0"
+    },
+    {
+      "name": "PortalFeedback.Candidate.Checks.pdb",
+      "bytes": 18200,
+      "sha256": "c88a7bc419a0c670c0db25f9a0194a0acc2688a454e8efece2454cc0de3f8006"
+    }
+  ],
+  "boundaries": [
+    "No Godot/Carrier/Main, rendered glyph or picking observation, server ACK or full-map acceptance.",
+    "No raw PE/PDB decoding or separately observed loaded MVID; source/RSP/runtime command and artifact hash linkage was checked.",
+    "Same-window runner reported process groups closed. No legacy global-lock/process-identity audit is claimed.",
+    "New managed evidence does not recover lost historical native/fullClient raw files.",
+    "reproduce.py is a new portable command adapter reviewed statically, not the runner used for this recorded execution."
+  ],
+  "files": [
+    {
+      "path": "Program.cs",
+      "bytes": 4256,
+      "sha256": "009cf93a87ced210b4becf072313dcf7d6f096703e396cfe13d385c07722c7a8"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 88,
+      "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+    },
+    {
+      "path": "inputs/baseline/NewConfiguredPortalFeedback.cs",
+      "bytes": 7397,
+      "sha256": "5d6a98a2002b43ddc170f81d9ddf825d65fcec2f5bfb48d7360ce1f7c36f251f"
+    },
+    {
+      "path": "inputs/candidate/NewConfiguredPortalFeedback.cs",
+      "bytes": 7457,
+      "sha256": "b8ac1c1f6f5eaadee871f5f7221cd9920f835a91cea18c71a26ed4826b5a250c"
+    },
+    {
+      "path": "compare_matrices.py",
+      "bytes": 4512,
+      "sha256": "84f13551c5368ee31e524c6469b9250fdf02b4ed543754d87ff37096fcdf2089"
+    },
+    {
+      "path": "comparison_selftest.py",
+      "bytes": 3211,
+      "sha256": "b707e1dbe3f482584523e3f0f0ed1598c286f2e3334be4895fe173b3c8a13590"
+    },
+    {
+      "path": "runtimeconfig.json",
+      "bytes": 171,
+      "sha256": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+    },
+    {
+      "path": "actual/MATRIX-COMPARISON.json",
+      "bytes": 1293,
+      "sha256": "aefe3cd6bf68d5f5501ad9ef7be83e48e2c87fe32704cec8acdb7b7923539e9f"
+    },
+    {
+      "path": "actual/baseline-csc.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual/baseline-csc.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual/baseline-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual/baseline-run.stdout.log",
+      "bytes": 51048,
+      "sha256": "37938d02b2a33db40302c247f081ed23bbc2b5ff5b052aee327fb0626ebca55a"
+    },
+    {
+      "path": "actual/candidate-csc.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual/candidate-csc.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual/candidate-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual/candidate-run.stdout.log",
+      "bytes": 53761,
+      "sha256": "6bb5030c9963e8126575253d92dcedccebe9c411414d0c21fb4af487f3d78cb9"
+    }
+  ]
+}
