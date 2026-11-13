@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "candidate_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a",
+  "baseline_sha256": "2166a138584ef3487e81a3244baa25b1c86cfcf7895cd76c870c3e0d052e32a7",
+  "package_sources": [
+    {
+      "path": "GodotApi.cs",
+      "bytes": 7714,
+      "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+    },
+    {
+      "path": "UiBoundary.cs",
+      "bytes": 5040,
+      "sha256": "d41c04d8b98dafdab626ebfe696fa533f201370cc7c06436cdb8e6d14d3946ee"
+    },
+    {
+      "path": "Checks.cs",
+      "bytes": 12008,
+      "sha256": "e2559a047cbbb240694bb15dfcd7eae6361e01f5fddb776771db4f62edfcca7c"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 1341,
+      "sha256": "c554b544029330d03c3e70f8dc7ddedc24b4395db480f3bd1d7fc9e68a317076"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 143,
+      "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+    },
+    {
+      "path": "ApiGlobalUsings.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "before/GameUi.LifeSkillJournal.cs",
+      "bytes": 6201,
+      "sha256": "2166a138584ef3487e81a3244baa25b1c86cfcf7895cd76c870c3e0d052e32a7"
+    }
+  ],
+  "repo_sources": [
+    {
+      "path": "client/UI/GameUi.LifeSkillJournal.cs",
+      "bytes": 7886,
+      "sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "path": "client/Business/LifeSkillJournal.cs",
+      "bytes": 2846,
+      "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+    },
+    {
+      "path": "shared/BusinessProtocol.cs",
+      "bytes": 3360,
+      "sha256": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f"
+    }
+  ],
+  "whole_production_sources": [
+    "GameUi.LifeSkillJournal.cs (before or candidate)",
+    "LifeSkillJournal.cs"
+  ],
+  "real_DTO_source": "shared/BusinessProtocol.cs",
+  "real_DTO_assembly_sha256": "59ecd602a96ff1972c0d760218eaf903f3dc8f5856bcd9c62736efaccf067e83",
+  "double_boundaries": [
+    "GodotApi.cs: deterministic managed node tree, visibility and signals; not engine scheduling or refcount evidence.",
+    "UiBoundary.cs: synthetic Prefab row and registration counters; no real SourcePrefabView/JSON/image construction.",
+    "Recipe entry and Close are explicit collaborators; Close never clears actual journal fields. Actual Bind/Observe/Render/Select/Reset/detail methods execute.",
+    "Only admitted IDs 1 and 3 are used. No artificial second page or changed crafting permissions."
+  ],
+  "fixed_compile_base": "e61a8e3458979a2d922eaf6ff65ab0e0230b163c",
+  "official_API_compile_scope": "fixed known graph plus sole candidate; no output execution",
+  "residuals": [
+    "Real snapshot changes still rebuild rows and retain registrations until view exit.",
+    "Repeated life-tab opening still clears selection/page and rebuilds; not fixed here."
+  ]
+}

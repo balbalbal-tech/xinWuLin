@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "managed": {
+    "status": "PASSED",
+    "seconds": 2.908,
+    "protected_inputs_unchanged": true,
+    "original_receipt_sha256": "56de95ec14670f5d3ffc9cb62c8ef5a3f4ed9b92891d49792850d8e9640a76ef",
+    "stages": [
+      {
+        "name": "baseline-csc",
+        "exit_code": 0,
+        "seconds": 1.107,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "logs": {
+          "stdout": {
+            "path": "logs/baseline-csc.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": 0,
+            "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "path_projection_only": false
+          },
+          "stderr": {
+            "path": "logs/baseline-csc.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": 0,
+            "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "path_projection_only": false
+          }
+        }
+      },
+      {
+        "name": "baseline-run",
+        "exit_code": 0,
+        "seconds": 0.101,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "logs": {
+          "stdout": {
+            "path": "logs/baseline-run.stdout.log",
+            "bytes": 75,
+            "sha256": "5747c7bc0700805edd65059da905528af21f6ab83838920efc0cadc63378ea5b",
+            "original_bytes": 75,
+            "original_sha256": "5747c7bc0700805edd65059da905528af21f6ab83838920efc0cadc63378ea5b",
+            "path_projection_only": false
+          },
+          "stderr": {
+            "path": "logs/baseline-run.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": 0,
+            "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "path_projection_only": false
+          }
+        }
+      },
+      {
+        "name": "candidate-csc",
+        "exit_code": 0,
+        "seconds": 1.004,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "logs": {
+          "stdout": {
+            "path": "logs/candidate-csc.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": 0,
+            "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "path_projection_only": false
+          },
+          "stderr": {
+            "path": "logs/candidate-csc.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": 0,
+            "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "path_projection_only": false
+          }
+        }
+      },
+      {
+        "name": "candidate-run",
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "logs": {
+          "stdout": {
+            "path": "logs/candidate-run.stdout.log",
+            "bytes": 344,
+            "sha256": "30937b37549b609c26b6eb750985f0dd9cf7f292c86049382842064825fb4b63",
+            "original_bytes": 344,
+            "original_sha256": "30937b37549b609c26b6eb750985f0dd9cf7f292c86049382842064825fb4b63",
+            "path_projection_only": false
+          },
+          "stderr": {
+            "path": "logs/candidate-run.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": 0,
+            "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "path_projection_only": false
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "filename": "Baseline.dll",
+        "bytes": 31744,
+        "sha256": "018dc850515a1e5e8c19f574350e27e7372d4880ababd7639cc03e5895e9aad9"
+      },
+      {
+        "filename": "Baseline.pdb",
+        "bytes": 18132,
+        "sha256": "3831111ce73b10f0c6b9209c2e8f5adfeb8f5712c7c5b73ffd8715a98e0dec53"
+      },
+      {
+        "filename": "baseline-result.json",
+        "bytes": 568,
+        "sha256": "3c647b71303672c8d2a2156680a497cbdf79e8c828eb7ea7921b7416cc7e95cc"
+      },
+      {
+        "filename": "Candidate.dll",
+        "bytes": 40448,
+        "sha256": "63aa287995019cd9fc9eb1084ada6e17b6f40ebe83573f8052b3f72aa8048289"
+      },
+      {
+        "filename": "Candidate.pdb",
+        "bytes": 20024,
+        "sha256": "5df3bd67027d536c832d1fef1445b9538e5c1157c0ad08d0f194315733b6e886"
+      },
+      {
+        "filename": "candidate-result.json",
+        "bytes": 1709,
+        "sha256": "dc1a27f31b8aee23ee4393dabf4f59a5fa32467b1d72de36c668c1de5d3a9cda"
+      }
+    ]
+  },
+  "api": {
+    "status": "PASSED",
+    "seconds": 38.688,
+    "protected_inputs_unchanged": true,
+    "original_receipt_sha256": "444da3139b19725e8fd5f34a7e2e0ce81eae4c67316e925162f8faa850c14e46",
+    "stage": {
+      "name": "api-csc",
+      "exit_code": 0,
+      "seconds": 38.395,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "logs": {
+        "stdout": {
+          "path": "logs/api-csc.stdout.log",
+          "bytes": 2189,
+          "sha256": "d7854c9d2ea4509906078082e41f8a943f7c4ff73703d5f8467fb4e459eb86e1",
+          "original_bytes": 3821,
+          "original_sha256": "c01612ec7c69e619e1d5b10d4a989e4187a003bd20862827e5cbb81870d9bd2e",
+          "path_projection_only": true
+        },
+        "stderr": {
+          "path": "logs/api-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_bytes": 0,
+          "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path_projection_only": false
+        }
+      }
+    }
+  },
+  "published_results": [
+    {
+      "path": "baseline-result.json",
+      "bytes": 568,
+      "sha256": "3c647b71303672c8d2a2156680a497cbdf79e8c828eb7ea7921b7416cc7e95cc"
+    },
+    {
+      "path": "candidate-result.json",
+      "bytes": 1709,
+      "sha256": "dc1a27f31b8aee23ee4393dabf4f59a5fa32467b1d72de36c668c1de5d3a9cda"
+    }
+  ],
+  "scope": "Whole UI/admission-model methods with managed doubles; known-Client official API compiler output not executed. No native UI acceptance."
+}

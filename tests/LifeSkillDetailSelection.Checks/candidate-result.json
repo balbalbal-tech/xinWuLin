@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "mode": "candidate",
+  "status": "CANDIDATE_DETAIL_SELECTION_PASSED",
+  "checks": [
+    "repeated_selection",
+    "detail_preserved",
+    "unchanged_snapshot",
+    "family1_navigation",
+    "owner_character",
+    "owner_generation",
+    "admission_and_unavailable",
+    "changed_snapshot_stale",
+    "close_reopen_late",
+    "reset",
+    "retired_button",
+    "pager_context",
+    "residual_snapshot_rebuild"
+  ],
+  "check_count": 13,
+  "observations": [
+    {
+      "label": "repeated_selection",
+      "assertions": 4
+    },
+    {
+      "label": "detail_preserved",
+      "assertions": 3
+    },
+    {
+      "label": "unchanged_snapshot",
+      "assertions": 2
+    },
+    {
+      "label": "family1_navigation",
+      "assertions": 32
+    },
+    {
+      "label": "owner_character",
+      "assertions": 3
+    },
+    {
+      "label": "owner_generation",
+      "assertions": 3
+    },
+    {
+      "label": "admission_and_unavailable",
+      "assertions": 5
+    },
+    {
+      "label": "changed_snapshot_stale",
+      "assertions": 4
+    },
+    {
+      "label": "close_reopen_late",
+      "assertions": 3
+    },
+    {
+      "label": "reset",
+      "assertions": 2
+    },
+    {
+      "label": "retired_button",
+      "assertions": 11
+    },
+    {
+      "label": "pager_context",
+      "assertions": 5
+    },
+    {
+      "label": "residual_snapshot_rebuild",
+      "assertions": 2
+    }
+  ],
+  "error": null,
+  "native_executed": false,
+  "scope": "Whole UI LifeSkillJournal and real pure admission model, real Shared DTO assembly, managed Godot/Prefab/recipe-opening boundaries. No original construction or crafting permission execution; real snapshot rebuild growth remains outside this fix."
+}

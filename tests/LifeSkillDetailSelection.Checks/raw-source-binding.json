@@ -1,0 +1,115 @@
+{
+  "status": "NEW_LIFE_CLIENT_RAW_SOURCE_BINDING_ACCEPTED",
+  "fixed_base": "e61a8e3458979a2d922eaf6ff65ab0e0230b163c",
+  "published_Map24_NPC27_included": true,
+  "assembly_identity": {
+    "name": "Jianxia2.Client",
+    "full_name": "Jianxia2.Client, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "mvid": "41b083e1-ea75-42a5-a2ab-ae7c6d0897e6",
+    "public_key_token": "null"
+  },
+  "PE_SHA256": "07a262f1a93f43b00c5f04f091083a84600dcb39d20e0f018dcaab074c0eb314",
+  "PDB_SHA256": "48a94c348365771d60725600c9b311e5a2163a958cfd437f67c6ea0ab7c24cf1",
+  "PDB_id": "7cca110734578f458a147ccd485a056aed5771b3",
+  "PDB_deterministic_sha256": "7cca110734578f750a147ccd485a056aed5771b35d6547c8dd65afe9fd9ac4a7",
+  "PDB_deterministic_hash_scope": "PDB with declared 20-byte #Pdb content ID zeroed, not whole-file SHA",
+  "source_documents": 1534,
+  "generated_documents": 2480,
+  "embedded_documents": 4014,
+  "selected_method_bindings": [
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ObserveLifeSkillJournal",
+      "method_rid": 10902,
+      "RVA": 1204512,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "OpenLifeSkillJournal",
+      "method_rid": 10903,
+      "RVA": 1204628,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "RenderLifeSkillJournal",
+      "method_rid": 10904,
+      "RVA": 1204696,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "LifeSkillJournalPanelCurrent",
+      "method_rid": 10905,
+      "RVA": 1206200,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "SelectLifeSkillJournalRow",
+      "method_rid": 10906,
+      "RVA": 1206280,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "PresentLifeSkillJournalDetails",
+      "method_rid": 10907,
+      "RVA": 1206460,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "SetLifeSkillDetailTitle",
+      "method_rid": 10908,
+      "RVA": 1206804,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "BindLifeSkillJournal",
+      "method_rid": 10909,
+      "RVA": 1207008,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ResetLifeSkillJournal",
+      "method_rid": 10910,
+      "RVA": 1207172,
+      "document_rid": 1272,
+      "source_sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    }
+  ],
+  "loaded_memory_identity_or_hash": false,
+  "IL_semantics_proven": false,
+  "CLR_or_native_executed": false,
+  "PE_CodeView": {
+    "type": 2,
+    "stamp": 3010549741,
+    "size": 173,
+    "guid": "0711ca7c-5734-458f-8a14-7ccd485a056a",
+    "age": 1,
+    "recorded_basename": "Jianxia2.Client.pdb",
+    "build_directory_omitted": true
+  },
+  "candidate_document": {
+    "document_rid": 1272,
+    "path": "client/UI/GameUi.LifeSkillJournal.cs",
+    "bytes": 7886,
+    "sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a",
+    "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+    "embedded": true,
+    "generated": false
+  },
+  "complete_document_inventory_included": false
+}
