@@ -55,7 +55,7 @@ public partial class NewConfiguredWorldMain
             result.Position.MapEpoch!=pending.Epoch||result.Position.Revision!=checked(pending.Revision+1)))
             throw new InvalidDataException("configured_world_stop_receipt_scope");
         RetireExplorerStop();
-        if(result.Accepted){AcceptPosition(result.Position);status.Text="服务器已确认停止步行；后续传送/NPC意图已取消。";}
+        if(result.Accepted){AcceptPosition(result.Position);status.Text="服务器已确认本次停止步行请求";}
         else{if(commandEpoch==pending.Epoch&&commandRevision==pending.Revision)commandRevision=null;status.Text="停止步行未完成："+result.Code;}
         RefreshExplorerStop(0);
     }
