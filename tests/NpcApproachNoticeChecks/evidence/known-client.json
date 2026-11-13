@@ -1,0 +1,97 @@
+{
+  "status": "PASSED_KNOWN_SOURCE_COMPILE_ONLY",
+  "compile_base": "f75f73c9c05a37b211e080657a943261e416431e",
+  "production_delta": [
+    "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+    "client/Business/New_ConfiguredWorldMain.NpcApproachNotice.cs"
+  ],
+  "original_receipt_sha256": "30228f6040f0753c9d85de2fb9815ec8b84a855daf114cfe36ff6b6bee244c88",
+  "original_call_record_sha256": "c8a5f3bcc81ad4dfc146ab2fee5c2d7a1875bf30eb6234c8e4e6f91edc34585c",
+  "original_full_consumer_sha256": "7beebbfe8c3202155be82af6d164038b379372c13f4a4bd80101c14bd108c442",
+  "plan_sha256": "331e2fa5c8fdd27209a38b5c3c311bb6f865afc5ba7ac1a6a96103bc3f96281b",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T09:00:35Z",
+  "completed_utc": "2026-11-13T09:01:14Z",
+  "seconds": 38.171,
+  "stage_seconds": 37.873,
+  "stage_count": 1,
+  "exit_code": 0,
+  "process_group_closed": true,
+  "pinned_inputs": 2305,
+  "known_client_sources": 1531,
+  "compiler_support_sources": 1,
+  "reference_count": 167,
+  "generator": "Godot.SourceGenerators 4.6.3; existing actual generator",
+  "generated_count": 2480,
+  "generated_inventory_canonical_sha256": "5624dde72408841a8a5ab4e2e0091ce0d8512dc68fd8b216f40cc4137e149015",
+  "generated_inventory_canonical_format": "UTF-8 JSON array from original consumer, sort_keys=true, ensure_ascii=false, separators comma/colon; not included in this compact package",
+  "bridge_files": [
+    {
+      "role": "NPC_noarg_wrapper_bridges",
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+      "bytes": 203663,
+      "sha256": "7da220e1f7409bc3c3f5356ffeb1a31d839e3d293ebdb8412fe7cd74c43ca121"
+    },
+    {
+      "role": "concrete_HeaderStatusLabel_Text_bridge",
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain.HeaderStatusLabel_ScriptProperties.generated.cs",
+      "bytes": 2452,
+      "sha256": "7d3d9610870f66f2343d7da0797ef919423eccdbf97d90ad57ada4c97745ce1c"
+    },
+    {
+      "role": "Main_status_concrete_type_bridge",
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptProperties.generated.cs",
+      "bytes": 149592,
+      "sha256": "3fa9f8fb5dac34b6dd712eed8d32af933a30bb5a05441bbe5c7c1d817b953499"
+    }
+  ],
+  "bridge_checks": [
+    "HeaderStatusLabel concrete Text bridge",
+    "Main status property concrete HeaderStatusLabel type",
+    "CancelNpcApproachForInput / CancelNpcApproachCore / TickNpcApproachCore no-argument method bridges"
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "info_count": 12,
+  "info_codes": [
+    "CS9258"
+  ],
+  "logs": [
+    {
+      "path": "evidence/known-client.stdout.log",
+      "original_bytes": 3725,
+      "original_sha256": "c2690c0b0b29d1ff1b329427b26e48c86b9b834d3ed8f7c568b21ef15aae3b8d",
+      "projected_bytes": 2189,
+      "projected_sha256": "87d328247a1105e35519bf2a1434613344c79b6645ba26f0a5bb59008e310dc8",
+      "source_root_prefix_removals": 12
+    },
+    {
+      "path": "evidence/known-client.stderr.log",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_bytes": 0,
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_root_prefix_removals": 0
+    }
+  ],
+  "log_projection": "Remove only the fixed local source-root prefix from 12 stdout lines, retaining repository-relative filenames and all diagnostic content; original and projected hashes are distinct.",
+  "artifacts": [
+    {
+      "filename": "Jianxia2.Client.dll",
+      "bytes": 16986624,
+      "sha256": "ecfe2767b316442b7ea6f7226cccdb70395afff762a1e9d84c46b4d705788fc7"
+    },
+    {
+      "filename": "Jianxia2.Client.pdb",
+      "bytes": 9267920,
+      "sha256": "0de5569f279522e39a6c38524fca9f6aee65830213fe46e5c5afc9b8ebcef677"
+    }
+  ],
+  "artifact_bytes_in_package": false,
+  "resource_complete_build": false,
+  "asset_textures_Csharp_exhaustiveness": false,
+  "result_DLL_executed": false,
+  "later_MapLoader_copy_compiled": false,
+  "prior_three_library_artifacts": "Separately verified direct-csc typecheck inputs; their original four-stage window remains FAILED at Client OOM, not relabeled a full success.",
+  "old_fullClient_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS"
+}

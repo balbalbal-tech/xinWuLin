@@ -7,7 +7,7 @@ public partial class NewConfiguredWorldMain
 {
     private readonly NewConfiguredNpcApproachIntent npcApproach=new();private uint npcApproachEntityId;
     // Shared with future multi-map Travel: this retires automatic dialogue, not an accepted server path.
-    private void CancelNpcApproach(){CancelGuideDestination();npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
+    private void CancelNpcApproachCore(){CancelGuideDestination();npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
     private bool NpcApproachModalOpen=>default1267State.IsOpen||TrainingEquipmentOpen||CharacterOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen;
     private bool NpcApproachAdmitted=>!exiting&&connection.Connected&&ready&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&
         position is not null&&world is not null&&map is not null&&mountedEpoch==position.MapEpoch&&nextPage==pages&&pages>0&&
@@ -27,7 +27,10 @@ public partial class NewConfiguredWorldMain
         if(!npcApproach.HasPending)return;
         bool cancel=input is InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left or MouseButton.Right or MouseButton.Middle}||input is InputEventScreenTouch{Pressed:true}||
             input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape or Key.Space or Key.M or Key.Key1 or Key.Kp1};
-        if(!cancel)return;CancelNpcApproach();
+        if(!cancel)return;
+        if(npcApproachNotice is{} notice&&notice.IntentId==npcApproach.CurrentId){CancelNpcApproachForInput();return;}
+        // No ordinary notice owner: preserve the prior tracker/other input behavior.
+        CancelNpcApproach();
         if(input is InputEventKey{Keycode:Key.Escape or Key.Space})status.Text="已取消NPC靠近意图；已发送的步行仍由服务器处理，不会自动打开对话";
     }
     // Use the exact negotiated source NPC identities for the existing server's
@@ -55,7 +58,7 @@ public partial class NewConfiguredWorldMain
         queuedMove=(issued.Request.TargetX,issued.Request.TargetZ);FlushMove();
         if(commandEpoch!=issued.Request.MapEpoch||commandRevision!=issued.Request.Revision||queuedMove is not null)
         {npcApproach.CancelIfCurrent(issued.IntentId,NewConfiguredNpcApproachEnd.Unavailable);return;}
-        status.Text=$"NEW 正在靠近 {target.Entity.Name}；真实到达后仅打开来源菜单。Esc/空格/新点击取消，不会自动接取或提交任务";
+        PresentNpcApproachRunning(issued.IntentId,$"NEW 正在靠近 {target.Entity.Name}；真实到达后仅打开来源菜单。Esc/空格/新点击取消，不会自动接取或提交任务");
     }
     private bool TaskTrackerApproachSettled()
     {
@@ -66,7 +69,7 @@ public partial class NewConfiguredWorldMain
             ReferenceEquals(ordinaryMotionActor,hero)&&ordinaryMotionActor is not null&&
             GodotObject.IsInstanceValid(ordinaryMotionActor)&&ordinaryMotionActor.AuthoritativeMotionArrivedAt(owner,p.Revision,p.X,p.Z);
     }
-    private void TickNpcApproach()
+    private void TickNpcApproachCore()
     {
         if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();return;}
         bool navigating=taskNavigationApproachId!=0;

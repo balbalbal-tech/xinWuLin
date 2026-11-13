@@ -1,0 +1,228 @@
+{
+  "fixed_publication_base": "ffe1a91db3f04ca39851a3eb9355c8dc447a3d0a",
+  "historical_fixture_base": "f247e84af4bbc7a625d116c2e4226058fbf7a888",
+  "original_bindings_sha256": "8cd09b361a70c0464680b0d555c89a1092ef98823282a3396e423a6445c78d95",
+  "historical_candidate_freeze_sha256": "a82f78128c109162447d0e7f0397a3d771479abba4523341d132fe59c0a2dbcb",
+  "HeaderStatusOwnership": "Published at a9e5e1e; not part of this NPC production delta",
+  "whole_files": [
+    {
+      "repo_path": "client/Business/New_ConfiguredWorldMain.NpcApproachNotice.cs",
+      "compiled": "fixtures/Notice.cs",
+      "sha256": "4b2381140cd3bfa88a0841bd4d865dedce1166e0f10ae1bfec2781ecaae4d285"
+    },
+    {
+      "repo_path": "client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs",
+      "compiled": "fixtures/HeaderStatusOwnership.cs",
+      "sha256": "2d3988ef1423cdc370399257aae7aef8bd300e9980b8ff06da4bf62adb6bdde1"
+    },
+    {
+      "repo_path": "client/Business/New_ConfiguredNpcApproachIntent.cs",
+      "compiled": "fixtures/Intent.cs",
+      "sha256": "236f62574852dbd1099fc60f5969a6ae864f3a9b5e3f3d314269ebe65e8cf4df"
+    },
+    {
+      "repo_path": "shared/New_ConfiguredPopulationContract.cs",
+      "compiled": "fixtures/PopulationContract.cs",
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d"
+    }
+  ],
+  "fragment_sources": [
+    {
+      "repo_path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "original_source_sha256": "f3586d6f0c7e285282bcd12e1a4d1a7fa58be85757db36564f8f9c1aa1ac0a07",
+      "current_source_sha256": "f3586d6f0c7e285282bcd12e1a4d1a7fa58be85757db36564f8f9c1aa1ac0a07",
+      "fragments": [
+        {
+          "signature": "private void CancelNpcApproachCore()",
+          "start_char": 378,
+          "end_char": 512,
+          "text": "private void CancelNpcApproachCore(){CancelGuideDestination();npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}",
+          "sha256": "d4951f27df730591f9b91c5c4e9ccb37427aca3901656fc225959f468f8654b6",
+          "current_start_char": 378,
+          "current_end_char": 512
+        },
+        {
+          "signature": "private void ObserveNpcApproachInput(InputEvent input)",
+          "start_char": 1696,
+          "end_char": 2580,
+          "text": "private void ObserveNpcApproachInput(InputEvent input)\n    {\n        ObserveTaskNavigationInput(input);\n        ObserveGuideDestinationInput(input);\n        if(!npcApproach.HasPending)return;\n        bool cancel=input is InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left or MouseButton.Right or MouseButton.Middle}||input is InputEventScreenTouch{Pressed:true}||\n            input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape or Key.Space or Key.M or Key.Key1 or Key.Kp1};\n        if(!cancel)return;\n        if(npcApproachNotice is{} notice&&notice.IntentId==npcApproach.CurrentId){CancelNpcApproachForInput();return;}\n        // No ordinary notice owner: preserve the prior tracker/other input behavior.\n        CancelNpcApproach();\n        if(input is InputEventKey{Keycode:Key.Escape or Key.Space})status.Text=\"已取消NPC靠近意图；已发送的步行仍由服务器处理，不会自动打开对话\";\n    }",
+          "sha256": "ddbb32067cfe4269f51f3f2c93a8a84c30c702740ce640caa606d57e2a2d7af4",
+          "current_start_char": 1696,
+          "current_end_char": 2580
+        },
+        {
+          "signature": "private void RequestNpcInteraction(uint entityId)",
+          "start_char": 3187,
+          "end_char": 4891,
+          "text": "private void RequestNpcInteraction(uint entityId)\n    {\n        CancelNpcApproach();\n        if(!NpcApproachAdmitted||position is null||map is null||npcSource is null||travelSent)return;\n        var target=roster.SingleOrDefault(x=>x.Entity.EntityId==entityId&&x.Entity.IsNpc&&x.Alive);if(target is null)return;\n        if(commandRevision is not null||queuedMove is not null)\n        {status.Text=\"NEW NPC：上次行走请求尚未确认；已取消旧靠近意图，请稍后重新点击\";return;}\n        double contactLimit=NpcInteractionContactLimit(target);\n        double dx=position.X-target.Entity.X,dz=position.Z-target.Entity.Z;\n        if(dx*dx+dz*dz<=contactLimit*contactLimit)\n        {OpenNpc(entityId);return;}\n        // Close the old UI/capabilities BEFORE Begin. Self-issued movement must not call CloseNpc again.\n        CloseNpc();pendingPortal=null;\n        if(!map.TryConfiguredNpcApproachWithinContact(position,target,contactLimit,out var plan)||CurrentNpcApproachOwner() is not{} owner)\n        {status.Text=\"NEW NPC：当前原导航没有可用的有界靠近路线，请点击地面走近后重试；未移动NPC或打开任务\";return;}\n        var issued=npcApproach.Begin(owner,position,target,plan);if(issued is null)return;npcApproachEntityId=target.Entity.EntityId;\n        // Exactly the ordinary movement queue/handler. It still owns the network request and server path.\n        queuedMove=(issued.Request.TargetX,issued.Request.TargetZ);FlushMove();\n        if(commandEpoch!=issued.Request.MapEpoch||commandRevision!=issued.Request.Revision||queuedMove is not null)\n        {npcApproach.CancelIfCurrent(issued.IntentId,NewConfiguredNpcApproachEnd.Unavailable);return;}\n        PresentNpcApproachRunning(issued.IntentId,$\"NEW 正在靠近 {target.Entity.Name}；真实到达后仅打开来源菜单。Esc/空格/新点击取消，不会自动接取或提交任务\");\n    }",
+          "sha256": "8b5440f8371e5fd3ce8e1b6fc21d195936bfdfd3c16c544bd6a8d8c6d07253bd",
+          "current_start_char": 3187,
+          "current_end_char": 4891
+        },
+        {
+          "signature": "private void TickNpcApproachCore()",
+          "start_char": 5526,
+          "end_char": 7196,
+          "text": "private void TickNpcApproachCore()\n    {\n        if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();return;}\n        bool navigating=taskNavigationApproachId!=0;\n        if(navigating&&!TaskNavigationNpcCurrent()){CancelRecordedTaskNavigation();return;}\n        bool tracked=trackerApproach.Current is not null;\n        if(tracked&&!TaskTrackerApproachCurrent()){CancelNpcApproach();return;}\n        if(position is null||CurrentNpcApproachOwner() is not{} owner){CancelNpcApproach();return;}\n        if(tracked&&trackerApproach.TryRequestRead(position.Revision,TaskTrackerApproachCurrent(),\n            commandRevision is null&&queuedMove is null,manualLevel.AuthenticatedCharacterId is null))manualLevel.RequestRefresh();\n        var target=roster.SingleOrDefault(x=>x.Entity.EntityId==npcApproachEntityId);\n        if(npcApproach.TryTakeOpen(owner,position,target,NpcApproachAdmitted,\n            travelSent||pendingPortal is not null||NpcApproachModalOpen||npcClient.Pending is not null||tracked&&InventoryOpen,\n            commandRevision is not null||queuedMove is not null||navigating&&!TaskTrackerApproachSettled()||tracked&&(!TaskTrackerCanInspect()||!TaskTrackerApproachSettled()),out var open)&&open is not null)\n        {if(navigating){if(open.IntentId==taskNavigationApproachId&&TaskNavigationNpcCurrent())CompleteRecordedTaskNavigation();else CancelRecordedTaskNavigation();}else if(tracked)CompleteTaskTrackerApproach(open);else OpenNpc(open.Target.Entity.EntityId);} // Intent already retired; tracker may issue only readonly Inspect.\n        if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();}\n    }",
+          "sha256": "332fdb09eea74d708d1c3b9a01dad634fba3b48169fe59fd34478052a7967ecd",
+          "current_start_char": 5526,
+          "current_end_char": 7196
+        }
+      ]
+    },
+    {
+      "repo_path": "client/Business/New_ConfiguredWorldMain.cs",
+      "original_source_sha256": "ead4a742dbccc34bc4eabb8b2cf2d99a7ca834cf08e78d90362a908e9439188a",
+      "current_source_sha256": "8ad6c53c6baa78c6577eb6cd1e818e6e254056004194c6285a671ee1b933da95",
+      "fragments": [
+        {
+          "signature": "private void FlushMove()",
+          "start_char": 46308,
+          "end_char": 46736,
+          "text": "private void FlushMove()\n    {\n        if(!PlayerHealthAllowsAction||!ready||travelSent||position is null||commandRevision is not null||queuedMove is not{ } target)return;\n        queuedMove=null;commandRevision=position.Revision;commandEpoch=position.MapEpoch;\n        _=connection.SendAsync(NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(position.MapEpoch,position.Revision,target.X,target.Z));\n    }",
+          "sha256": "a73ebf9c925e81601d1547d19f46336367bba7d7159d0c5e14662fb396112baa",
+          "current_start_char": 46364,
+          "current_end_char": 46792
+        }
+      ]
+    },
+    {
+      "repo_path": "client/Business/New_ConfiguredWorldMain.GuideDestination.cs",
+      "original_source_sha256": "ba9fb8f2dd8f4ad10f4ce5e255096e246d19908c7081645c2e109e2f67329b78",
+      "current_source_sha256": "ba9fb8f2dd8f4ad10f4ce5e255096e246d19908c7081645c2e109e2f67329b78",
+      "fragments": [
+        {
+          "signature": "private void CancelGuideDestination()",
+          "start_char": 3271,
+          "end_char": 3361,
+          "text": "private void CancelGuideDestination(){guideDestination.Cancel();guideDestinationRow=null;}",
+          "sha256": "9385adc0389536dc794d2f7a381d77e9be13f7dedb9f4e0dd28a9e4a037c59fc",
+          "current_start_char": 3271,
+          "current_end_char": 3361
+        }
+      ]
+    },
+    {
+      "repo_path": "shared/New_ConfiguredWorldContract.cs",
+      "original_source_sha256": "efd9f16d231fde7c03639bee6e2bbc6aa1836217cfde4ee361125f020d182b3c",
+      "current_source_sha256": "efd9f16d231fde7c03639bee6e2bbc6aa1836217cfde4ee361125f020d182b3c",
+      "fragments": [
+        {
+          "start_char": 205,
+          "end_char": 1666,
+          "text": "public static class NewConfiguredWorldContract\n{\n    public const string Profile=\"new-configured-world-v1\";\n    public const int Version=1,RuntimeMapOffset=1_000_000,MaximumMaps=4096;\n    public const ushort JoinRequest=63000,JoinResult=63001,MoveRequest=63002,State=63003,TravelRequest=63004,Rejected=63005,Roster=63006;\n    public const double PortalContactRadius=2,MaximumPathLength=256,Speed=6;\n    public const int MaximumPathPoints=256;\n    public const string NavigationReady=\"NativeNavigationAvailable\";\n    public static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web)\n    {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};\n    public static int RuntimeMapId(uint clientMapId)=>clientMapId is >0 and <=65535?checked(RuntimeMapOffset+(int)clientMapId):throw new InvalidDataException(\"configured_world_client_map_id\");\n    public static bool Finite(double value)=>double.IsFinite(value)&&Math.Abs(value)<=100000;\n    public static bool ResourceNameValid(string value)=>value is{Length:>0 and <=128}&&value.Trim()==value&&value.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or ' ');\n    public static void Validate(NewConfiguredWorldPosition value)\n    {\n        if(value.RuntimeMapId!=RuntimeMapId(value.ClientMapId)||value.MapEpoch<1||value.Revision<1||!Finite(value.X)||!Finite(value.Z))\n            throw new InvalidDataException(\"configured_world_position\");\n    }\n}",
+          "sha256": "1005fdc00122a137028f01e2e309dd9fa5b4d0c6f350e1212911e149f8a80b38",
+          "current_start_char": 205,
+          "current_end_char": 1666
+        },
+        {
+          "start_char": 2437,
+          "end_char": 2566,
+          "text": "public sealed record NewConfiguredWorldPosition(uint ClientMapId,int RuntimeMapId,long MapEpoch,long Revision,double X,double Z);",
+          "sha256": "332e63ccd23b15327665d7e6dd9f62f12f85302012639fb8d65459ff87544cc5",
+          "current_start_char": 2437,
+          "current_end_char": 2566
+        },
+        {
+          "start_char": 9792,
+          "end_char": 9902,
+          "text": "public sealed record NewConfiguredWorldMoveRequest(long MapEpoch,long Revision,double TargetX,double TargetZ);",
+          "sha256": "bc358d4120e3eb83b8eaa265d913e7fce2fd7b9a4c39d7e5dce8c1e56d736f3e",
+          "current_start_char": 9792,
+          "current_end_char": 9902
+        },
+        {
+          "start_char": 10212,
+          "end_char": 10394,
+          "text": "public sealed record NewConfiguredWorldRejected(string Code,long MapEpoch,long Revision,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] long? NpcRequestId=null);",
+          "sha256": "21bd6e7d15b4a948f982b45baaad7a3d51111f3afb0dad042690e47fcf6e1466",
+          "current_start_char": 10212,
+          "current_end_char": 10394
+        }
+      ]
+    }
+  ],
+  "fragment_outputs": [
+    {
+      "path": "fixtures/AdapterMethods.cs",
+      "prefix": "// Complete exact production method slices; external fields/callees are the explicit fixture facade.\nusing Godot;\nusing Jianxia2.Shared.ConfiguredWorld;\nnamespace Jianxia2.Client.Business;\npublic partial class NewConfiguredWorldMain\n{\n",
+      "fragments": [
+        {
+          "signature": "private void CancelNpcApproachCore()",
+          "start_char": 378,
+          "end_char": 512,
+          "text": "private void CancelNpcApproachCore(){CancelGuideDestination();npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}",
+          "sha256": "d4951f27df730591f9b91c5c4e9ccb37427aca3901656fc225959f468f8654b6"
+        },
+        {
+          "signature": "private void ObserveNpcApproachInput(InputEvent input)",
+          "start_char": 1696,
+          "end_char": 2580,
+          "text": "private void ObserveNpcApproachInput(InputEvent input)\n    {\n        ObserveTaskNavigationInput(input);\n        ObserveGuideDestinationInput(input);\n        if(!npcApproach.HasPending)return;\n        bool cancel=input is InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left or MouseButton.Right or MouseButton.Middle}||input is InputEventScreenTouch{Pressed:true}||\n            input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape or Key.Space or Key.M or Key.Key1 or Key.Kp1};\n        if(!cancel)return;\n        if(npcApproachNotice is{} notice&&notice.IntentId==npcApproach.CurrentId){CancelNpcApproachForInput();return;}\n        // No ordinary notice owner: preserve the prior tracker/other input behavior.\n        CancelNpcApproach();\n        if(input is InputEventKey{Keycode:Key.Escape or Key.Space})status.Text=\"已取消NPC靠近意图；已发送的步行仍由服务器处理，不会自动打开对话\";\n    }",
+          "sha256": "ddbb32067cfe4269f51f3f2c93a8a84c30c702740ce640caa606d57e2a2d7af4"
+        },
+        {
+          "signature": "private void RequestNpcInteraction(uint entityId)",
+          "start_char": 3187,
+          "end_char": 4891,
+          "text": "private void RequestNpcInteraction(uint entityId)\n    {\n        CancelNpcApproach();\n        if(!NpcApproachAdmitted||position is null||map is null||npcSource is null||travelSent)return;\n        var target=roster.SingleOrDefault(x=>x.Entity.EntityId==entityId&&x.Entity.IsNpc&&x.Alive);if(target is null)return;\n        if(commandRevision is not null||queuedMove is not null)\n        {status.Text=\"NEW NPC：上次行走请求尚未确认；已取消旧靠近意图，请稍后重新点击\";return;}\n        double contactLimit=NpcInteractionContactLimit(target);\n        double dx=position.X-target.Entity.X,dz=position.Z-target.Entity.Z;\n        if(dx*dx+dz*dz<=contactLimit*contactLimit)\n        {OpenNpc(entityId);return;}\n        // Close the old UI/capabilities BEFORE Begin. Self-issued movement must not call CloseNpc again.\n        CloseNpc();pendingPortal=null;\n        if(!map.TryConfiguredNpcApproachWithinContact(position,target,contactLimit,out var plan)||CurrentNpcApproachOwner() is not{} owner)\n        {status.Text=\"NEW NPC：当前原导航没有可用的有界靠近路线，请点击地面走近后重试；未移动NPC或打开任务\";return;}\n        var issued=npcApproach.Begin(owner,position,target,plan);if(issued is null)return;npcApproachEntityId=target.Entity.EntityId;\n        // Exactly the ordinary movement queue/handler. It still owns the network request and server path.\n        queuedMove=(issued.Request.TargetX,issued.Request.TargetZ);FlushMove();\n        if(commandEpoch!=issued.Request.MapEpoch||commandRevision!=issued.Request.Revision||queuedMove is not null)\n        {npcApproach.CancelIfCurrent(issued.IntentId,NewConfiguredNpcApproachEnd.Unavailable);return;}\n        PresentNpcApproachRunning(issued.IntentId,$\"NEW 正在靠近 {target.Entity.Name}；真实到达后仅打开来源菜单。Esc/空格/新点击取消，不会自动接取或提交任务\");\n    }",
+          "sha256": "8b5440f8371e5fd3ce8e1b6fc21d195936bfdfd3c16c544bd6a8d8c6d07253bd"
+        },
+        {
+          "signature": "private void TickNpcApproachCore()",
+          "start_char": 5526,
+          "end_char": 7196,
+          "text": "private void TickNpcApproachCore()\n    {\n        if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();return;}\n        bool navigating=taskNavigationApproachId!=0;\n        if(navigating&&!TaskNavigationNpcCurrent()){CancelRecordedTaskNavigation();return;}\n        bool tracked=trackerApproach.Current is not null;\n        if(tracked&&!TaskTrackerApproachCurrent()){CancelNpcApproach();return;}\n        if(position is null||CurrentNpcApproachOwner() is not{} owner){CancelNpcApproach();return;}\n        if(tracked&&trackerApproach.TryRequestRead(position.Revision,TaskTrackerApproachCurrent(),\n            commandRevision is null&&queuedMove is null,manualLevel.AuthenticatedCharacterId is null))manualLevel.RequestRefresh();\n        var target=roster.SingleOrDefault(x=>x.Entity.EntityId==npcApproachEntityId);\n        if(npcApproach.TryTakeOpen(owner,position,target,NpcApproachAdmitted,\n            travelSent||pendingPortal is not null||NpcApproachModalOpen||npcClient.Pending is not null||tracked&&InventoryOpen,\n            commandRevision is not null||queuedMove is not null||navigating&&!TaskTrackerApproachSettled()||tracked&&(!TaskTrackerCanInspect()||!TaskTrackerApproachSettled()),out var open)&&open is not null)\n        {if(navigating){if(open.IntentId==taskNavigationApproachId&&TaskNavigationNpcCurrent())CompleteRecordedTaskNavigation();else CancelRecordedTaskNavigation();}else if(tracked)CompleteTaskTrackerApproach(open);else OpenNpc(open.Target.Entity.EntityId);} // Intent already retired; tracker may issue only readonly Inspect.\n        if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();}\n    }",
+          "sha256": "332fdb09eea74d708d1c3b9a01dad634fba3b48169fe59fd34478052a7967ecd"
+        },
+        {
+          "signature": "private void FlushMove()",
+          "start_char": 46308,
+          "end_char": 46736,
+          "text": "private void FlushMove()\n    {\n        if(!PlayerHealthAllowsAction||!ready||travelSent||position is null||commandRevision is not null||queuedMove is not{ } target)return;\n        queuedMove=null;commandRevision=position.Revision;commandEpoch=position.MapEpoch;\n        _=connection.SendAsync(NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(position.MapEpoch,position.Revision,target.X,target.Z));\n    }",
+          "sha256": "a73ebf9c925e81601d1547d19f46336367bba7d7159d0c5e14662fb396112baa"
+        },
+        {
+          "signature": "private void CancelGuideDestination()",
+          "start_char": 3271,
+          "end_char": 3361,
+          "text": "private void CancelGuideDestination(){guideDestination.Cancel();guideDestinationRow=null;}",
+          "sha256": "9385adc0389536dc794d2f7a381d77e9be13f7dedb9f4e0dd28a9e4a037c59fc"
+        }
+      ],
+      "suffix": "\n}\n"
+    },
+    {
+      "path": "fixtures/WorldProtocolSlices.cs",
+      "prefix": "// Exact complete WorldContract static class plus Position/Move/Rejected records. Other WorldContract DTOs are excluded.\nusing System.Text.Json;\nusing System.Text.Json.Serialization;\nnamespace Jianxia2.Shared.ConfiguredWorld;\n",
+      "fragments": [
+        {
+          "start_char": 205,
+          "end_char": 1666,
+          "text": "public static class NewConfiguredWorldContract\n{\n    public const string Profile=\"new-configured-world-v1\";\n    public const int Version=1,RuntimeMapOffset=1_000_000,MaximumMaps=4096;\n    public const ushort JoinRequest=63000,JoinResult=63001,MoveRequest=63002,State=63003,TravelRequest=63004,Rejected=63005,Roster=63006;\n    public const double PortalContactRadius=2,MaximumPathLength=256,Speed=6;\n    public const int MaximumPathPoints=256;\n    public const string NavigationReady=\"NativeNavigationAvailable\";\n    public static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web)\n    {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};\n    public static int RuntimeMapId(uint clientMapId)=>clientMapId is >0 and <=65535?checked(RuntimeMapOffset+(int)clientMapId):throw new InvalidDataException(\"configured_world_client_map_id\");\n    public static bool Finite(double value)=>double.IsFinite(value)&&Math.Abs(value)<=100000;\n    public static bool ResourceNameValid(string value)=>value is{Length:>0 and <=128}&&value.Trim()==value&&value.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or ' ');\n    public static void Validate(NewConfiguredWorldPosition value)\n    {\n        if(value.RuntimeMapId!=RuntimeMapId(value.ClientMapId)||value.MapEpoch<1||value.Revision<1||!Finite(value.X)||!Finite(value.Z))\n            throw new InvalidDataException(\"configured_world_position\");\n    }\n}",
+          "sha256": "1005fdc00122a137028f01e2e309dd9fa5b4d0c6f350e1212911e149f8a80b38"
+        },
+        {
+          "start_char": 2437,
+          "end_char": 2566,
+          "text": "public sealed record NewConfiguredWorldPosition(uint ClientMapId,int RuntimeMapId,long MapEpoch,long Revision,double X,double Z);",
+          "sha256": "332e63ccd23b15327665d7e6dd9f62f12f85302012639fb8d65459ff87544cc5"
+        },
+        {
+          "start_char": 9792,
+          "end_char": 9902,
+          "text": "public sealed record NewConfiguredWorldMoveRequest(long MapEpoch,long Revision,double TargetX,double TargetZ);",
+          "sha256": "bc358d4120e3eb83b8eaa265d913e7fce2fd7b9a4c39d7e5dce8c1e56d736f3e"
+        },
+        {
+          "start_char": 10212,
+          "end_char": 10394,
+          "text": "public sealed record NewConfiguredWorldRejected(string Code,long MapEpoch,long Revision,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] long? NpcRequestId=null);",
+          "sha256": "21bd6e7d15b4a948f982b45baaad7a3d51111f3afb0dad042690e47fcf6e1466"
+        }
+      ],
+      "suffix": "\n"
+    }
+  ],
+  "known_Client_compile_base": "f75f73c9c05a37b211e080657a943261e416431e"
+}

@@ -1,0 +1,112 @@
+{
+  "status": "PASSED_CONTROLLED8_ONLY",
+  "original_receipt_sha256": "c77d5479995c099dd562d6904d7a8bb810b871373c930a2e63ed48ab0549443e",
+  "original_calls_sha256": "35fa601f40ffb7d4394d09e45f7e3dbfe3a74bc803647d6a243b9d0dc7af2874",
+  "independent_review_sha256": "0d5ca5f17bb768640e1f936baad59b357c01fedd67dcda2ff9983a8c207b4f1a",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "compiler_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+  "started_utc": "2026-11-13T08:40:17Z",
+  "completed_utc": "2026-11-13T08:40:19Z",
+  "seconds": 1.536,
+  "stage_exits": [
+    0,
+    0
+  ],
+  "same_window_process_groups_closed": [
+    true,
+    true
+  ],
+  "input_pin_count": 456,
+  "compiled_sources": [
+    {
+      "path": "fixtures/AdapterMethods.cs",
+      "bytes": 5422,
+      "sha256": "1c3bdb5e8c44ff505c9b268f058ecf00ace379bdf80479b0d898641516b953f0"
+    },
+    {
+      "path": "fixtures/ControlledBoundaries.cs",
+      "bytes": 1687,
+      "sha256": "9267a0e1f0735f3727f69cf9083a74006b973cc86c776d40ee28f2ebbfc880f3"
+    },
+    {
+      "path": "fixtures/Facade.cs",
+      "bytes": 6859,
+      "sha256": "c0581a076976a618a2d74becb88a42f0d066076e0ae6490c96d282e5bbce40d4"
+    },
+    {
+      "path": "fixtures/GlobalUsings.cs",
+      "bytes": 149,
+      "sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313"
+    },
+    {
+      "path": "fixtures/HeaderStatusOwnership.cs",
+      "bytes": 593,
+      "sha256": "2d3988ef1423cdc370399257aae7aef8bd300e9980b8ff06da4bf62adb6bdde1"
+    },
+    {
+      "path": "fixtures/Intent.cs",
+      "bytes": 6234,
+      "sha256": "236f62574852dbd1099fc60f5969a6ae864f3a9b5e3f3d314269ebe65e8cf4df"
+    },
+    {
+      "path": "fixtures/Notice.cs",
+      "bytes": 3121,
+      "sha256": "4b2381140cd3bfa88a0841bd4d865dedce1166e0f10ae1bfec2781ecaae4d285"
+    },
+    {
+      "path": "fixtures/PopulationContract.cs",
+      "bytes": 2085,
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d"
+    },
+    {
+      "path": "fixtures/Program.cs",
+      "bytes": 11168,
+      "sha256": "5bd8cc8f076b7eee52046ed9dfe048719c1080425ec1d8652588b9c194428475"
+    },
+    {
+      "path": "fixtures/WorldProtocolSlices.cs",
+      "bytes": 2115,
+      "sha256": "317b9e2ea25fa5b25b93c4cd4e14b6556363784be693d81cc113a2edefba9b34"
+    }
+  ],
+  "logs": [
+    {
+      "path": "evidence/compile.stdout.log",
+      "bytes": 129,
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+    },
+    {
+      "path": "evidence/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/notice.stdout.log",
+      "bytes": 424,
+      "sha256": "627daa5c0ae1402398dbcec342ed4edbf5527d188f2f2ea01f10b658f91ceb0c"
+    },
+    {
+      "path": "evidence/notice.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "artifacts": [
+    {
+      "filename": "NpcApproachNoticeChecks.dll",
+      "bytes": 74240,
+      "sha256": "d172dba6a73e6f887c5e72197ea28e4e295b53d81ba04fc61bf557a5566b0308"
+    },
+    {
+      "filename": "NpcApproachNoticeChecks.pdb",
+      "bytes": 39276,
+      "sha256": "68eaa447158f09d1436d42880bfca957bb4adadf2bd34c1c6f446a97e002a908"
+    }
+  ],
+  "artifact_bytes_in_this_package": false,
+  "known_Client_compile": "PASSED_KNOWN_SOURCE_COMPILE_ONLY",
+  "real_Main_native_network_catalog": false,
+  "old_fullClient_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS",
+  "supervision_scope": "wall-clock 30s compile/15s fixture/90s whole; 8MiB stage logs; same-window process-group cleanup, not OS quotas or cross-exec PID identity",
+  "known_Client_record": "evidence/known-client.json"
+}

@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "id": "input_retirement",
+      "cases": "Right/middle/left/touch/M input classification retains original mask. Begin/publish then actual input method retires intent and only its header; explicit new-input notice. Esc/Space positive. No new begin/send/open/queue clearing."
+    },
+    {
+      "id": "waiting_move",
+      "cases": "Keep old commandRevision nonnull; cancel local intent, then controlled old State/ACK and tick cannot open dialogue or clear server command bookkeeping. Original source's next-NPC waiting notice remains, not overwritten by old notification."
+    },
+    {
+      "id": "passive_retirement",
+      "cases": "Real TimeProvider 44.999 vs45 seconds; timeout no new input gives ended (not explicit-user-cancel) wording. Controlled target-null/mismatch/owner mismatch covers rejection gates only, not naturally occurring replacement."
+    },
+    {
+      "id": "newer_write",
+      "cases": "Different new task/map text and identical text newly written through concrete header setter both retain their newer write identity. Clearing old local intent may not overwrite either."
+    },
+    {
+      "id": "replacement_intent",
+      "cases": "The controlled final CancelTaskTrackerApproach seam starts/publishes another real intent after the original core has cancelled its old intent; old wrapper completion must not clear new owner or overwrite text. Include same NPC/text. CancelGuideDestination is the real pure field cleanup, not a reentry hook."
+    },
+    {
+      "id": "setter_reentry",
+      "cases": "Running-write setter changes intent/label/generation before return; no old owner is installed. Terminal setter starts replacement; no state writes after setter may erase it."
+    },
+    {
+      "id": "existing_owner_paths",
+      "cases": "TaskNavigation cancels its owned approach before NPC observer; its cancellation text wins. Tracker/guide branches not explicitly registered by this ordinary-NPC candidate remain untouched; callback diagnostics supersede stale notice. Unregistered tracker Esc/Space must execute the exact legacy text branch; this is preserved legacy behavior, not new write-owner coverage."
+    },
+    {
+      "id": "once_and_consumed",
+      "cases": "Real TryTakeOpen transitions to Consumed while the handoff double does not call CloseNpc: after Tick, pending=false and notice=null, with no cancelled/ended header write. Repeat Tick/cancel must write nothing. Then Begin a fresh unregistered tracker-like or ordinary test intent and Esc/Space: legacy branch runs; no stale record may swallow it. Separately inject a retained mismatched notice ID defensively, Begin an unregistered current intent and verify Input ID gate keeps the original branch. These stale-record injections are regression fences, not a natural world replacement claim."
+    }
+  ],
+  "expected_output": [
+    "CHECK ordinary_input_retirement",
+    "CHECK old_move_bookkeeping_and_wait",
+    "CHECK passive_deadline_and_invalidity",
+    "CHECK newer_header_write_identity",
+    "CHECK real_cancel_tail_reentry",
+    "CHECK managed_label_setter_reentry",
+    "CHECK existing_owner_input_order",
+    "CHECK consumed_cleanup_and_unregistered_input",
+    "PASS 8 controlled NPC notice groups; whole real Notice/Intent, complete adapter methods; facade boundaries; no Main/native/catalog/network"
+  ],
+  "compiled_method_boundary": "Six complete exact method slices: CancelCore, ObserveNpcApproachInput, RequestNpcInteraction, TickCore, FlushMove, CancelGuideDestination. Whole real Notice and Intent plus whole HeaderStatusOwnership dependency. Full Input here means ObserveNpcApproachInput, not engine _Input/_UnhandledInput.",
+  "fixture_recipe": {
+    "actual_methods": [
+      "Candidate PresentNpcApproachRunning, CancelNpcApproach, CancelNpcApproachForInput, CancelNpcApproachWithNotice, WriteRetiredNpcApproachNotice, TickNpcApproach as exact methods",
+      "Original CancelNpcApproachCore exact cancellation sequence",
+      "Original ObserveNpcApproachInput body, extracting literal before/candidate versions",
+      "Whole real NewConfiguredNpcApproachIntent and exact protocol records",
+      "Full RequestNpcInteraction and FlushMove slices execute against admission/map/transport facade; no real network. Complete TickCore is compiled, not a custom TryTakeOpen+tail replacement."
+    ],
+    "controlled_boundaries": [
+      "HeaderStatusLabel derived from a controlled managed Label with reentrant Text setter; actual candidate ownership partial byte-for-byte, not Godot property internals",
+      "CurrentNpcApproachOwner/position/target values synthetic; full real intent Begin/Cancel/TryTakeOpen, controlled plan representing matched start/arrival, no native planner",
+      "The entire unchanged TickNpcApproachCore method slice is compiled; its external fields/owner/admission/tracker/manual/Open/complete callees are explicit facade. OpenNpc handoff intentionally records only, so Consumed cleanup cannot rely on it calling CloseNpc.",
+      "CancelGuideDestination retains its real pure field cleanup with no injected callback. Original Cancel core order is exact. Reentry is injected only at the final CancelTaskTrackerApproach seam (after npcApproach.Cancel/entity reset), or managed Label setter. TaskNavigation input is a controlled sequencing double, not proof of arbitrary callback safety.",
+      "Send/queue transport is only a sentinel for unchanged exact source paths; no packets or assets",
+      "Whole PopulationContract and exact WorldContract static class plus Position/Move/Rejected declarations; not full Shared assembly. Controlled plan HasNativeArrival is a predicate only, not native navigation."
+    ],
+    "forbidden_claims": [
+      "No catalog/native route proof",
+      "No natural NPC replacement claim",
+      "No real UI event ordering execution",
+      "No old 89156 reconstruction",
+      "No promise to preserve a new intent created by an invented early cancellation callback: the unchanged original core subsequently cancels unconditionally."
+    ]
+  },
+  "status": "ACTUAL_CONTROLLED8_PASSED",
+  "scope": "Whole real Notice/Intent/Header ownership and six complete adapter methods with controlled external facades; not full Main/native/catalog/network.",
+  "original_plan_sha256": "395b33b1dd2a663be49d7ef003e297261dd9f7f836095d1d072e503839ea9df9"
+}
