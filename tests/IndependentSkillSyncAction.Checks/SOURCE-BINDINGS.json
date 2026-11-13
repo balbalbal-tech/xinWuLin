@@ -1,0 +1,98 @@
+{
+  "fixed_method_base": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+  "published_skill_sync_ref": "27fce537914559eeaecc7a1ee4baa3e0659f0e8a",
+  "compile_files": [
+    {
+      "historical_path": "@SOURCE@/source/BusinessMain.CombatTestSkillSync.cs",
+      "bytes": 8654,
+      "sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+      "repo_path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "git_blob": "2c3cdf950fbb7196be8a06791dd36c4334484cee"
+    },
+    {
+      "historical_path": "@SOURCE@/source/CombatTestSkillSyncBuffer.cs",
+      "bytes": 4155,
+      "sha256": "5f5f3d516dbc8862738e0370979095d48bbb2bc57b66d3485546a86331b83a03",
+      "repo_path": "client/Business/CombatTestSkillSyncBuffer.cs",
+      "git_blob": "10a0966c6a0705df0c6763034397c5b82b6d75c9"
+    },
+    {
+      "historical_path": "@SOURCE@/source/CombatTestSkillSyncEnvelope.cs",
+      "bytes": 3484,
+      "sha256": "3615b643319d4b6df46b63d8ce7d8e5d111f6d32b6f00ba6ca1f19eddcce18a9",
+      "repo_path": "client/Business/CombatTestSkillSyncEnvelope.cs",
+      "git_blob": "193637a93a024ce5c2232145e56669da632f1f14"
+    },
+    {
+      "historical_path": "@SOURCE@/source/CombatTestStaticSkillCatalog.Generated.cs",
+      "bytes": 186500,
+      "sha256": "2645e97921377e37dc2f51f86004c1764c4f52812b36c2e3f475cbbd61221a4a",
+      "repo_path": "client/Business/CombatTestStaticSkillCatalog.Generated.cs",
+      "git_blob": "fabbf7883774ff20700ec0cd40eaad42fec89161"
+    },
+    {
+      "historical_path": "@SOURCE@/fixture/SourceMembers.cs",
+      "bytes": 587,
+      "sha256": "4624f371003a8c157c758aadc8b8868914438d63732cc46debbfcdc16778ca72",
+      "file": "fixture/SourceMembers.cs"
+    },
+    {
+      "historical_path": "@SOURCE@/fixture/ActionDispatcher.cs",
+      "bytes": 4678,
+      "sha256": "140f508c1f7c69eace73c5fea8d750a2b44df974916ee436071663e2081415f8",
+      "file": "fixture/ActionDispatcher.cs"
+    },
+    {
+      "historical_path": "@SOURCE@/fixture/Facade.cs",
+      "bytes": 13349,
+      "sha256": "3725a2644a6d625c3193caf4abf1649255bedcfae933c6690c82d06eb0ce4c5d",
+      "file": "fixture/Facade.cs"
+    },
+    {
+      "historical_path": "@SOURCE@/fixture/Program.cs",
+      "bytes": 5634,
+      "sha256": "06e5d65a54639f986235bbfd47eb48b7ef3a8489a7c0f7cbc11e299f13887873",
+      "file": "fixture/Program.cs"
+    },
+    {
+      "historical_path": "@SOURCE@/fixture/Globals.cs",
+      "bytes": 125,
+      "sha256": "c647a78bda483374e7b4335330661626974f55246653f6662ed4ae3ad59e6d48",
+      "file": "fixture/Globals.cs"
+    }
+  ],
+  "assembled_members": [
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "text": "    private sealed record Pending(ushort Opcode, long Connection, long Authentication, uint Character);"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "text": "    private bool Match(string id, ushort opcode, out Pending pending)\n    {\n        if (_pending.TryGetValue(id, out var found) && found.Opcode == opcode && found.Connection == _connectionGeneration && found.Authentication == _authenticationGeneration)\n        { pending = found; return true; }\n        pending = null!; return false;\n    }"
+    },
+    {
+      "path": "client/Business/CombatTestSkillBook.cs",
+      "text": "public sealed record CombatTestSkillBinding(int SkillId, int Level);"
+    }
+  ],
+  "assembly_origins": [
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "bytes": 32929,
+      "sha256": "27bba695fe834be8e21b18fbe66ab3224d6185821a20b0947c1ae2f979db2758",
+      "git_blob": "28a407afaa0ce2fedad4097c37fbc84b56491837"
+    },
+    {
+      "path": "client/Business/CombatTestSkillBook.cs",
+      "bytes": 10101,
+      "sha256": "44fb19fb242bbd035ab9c6f312635d5d59bf6fe695053de924c7e46bdcc71443",
+      "git_blob": "ccc99e0703fcaedac62a094f7469b33d357459a0"
+    }
+  ],
+  "handle_action": {
+    "bytes": 4580,
+    "sha256": "02038f3f2b3aac30b4c7e88f9faaaae777cdcf5360a022d8fa75f274afe1ee98"
+  },
+  "source_freeze_sha256": "16b7446817a1353811686e376bc49d56fbf7fd588fc3d5292ff7833432febf27",
+  "historical_path_semantics": "Original inputs are mapped to public archives or exact published paths; original execution did not use these later public locations."
+}

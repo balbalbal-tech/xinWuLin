@@ -1,0 +1,86 @@
+{
+  "current_ref": "3690137f3046217743f41dee036fbed4881bd692",
+  "links": [
+    {
+      "parent": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+      "commit": "f6c2d173e8257bc266bba9cb01ea8eac9349d21b",
+      "tree": "2534df2b1d887c2327f6da2dab5da8b6fe172c96",
+      "files": 2,
+      "production_changes": [],
+      "original_proof_sha256": "7aa8281072a48493c37de90d159eb25aed5df6a661002ed19d0f87013d61991c"
+    },
+    {
+      "parent": "f6c2d173e8257bc266bba9cb01ea8eac9349d21b",
+      "commit": "48bd3320c8618d1750d2b0df22069da374cd4103",
+      "tree": "4bfec6beaf8f8f271a71e329fab49cb9722402a7",
+      "files": 27,
+      "production_changes": [
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.cs",
+          "before": "1184c1ec0070320727f225628404ca022c637c53",
+          "after": "48e377c3d853e7cac73b3aaab30403b672b84e0b"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs",
+          "before": null,
+          "after": "e889331a9df2f773b0f7f2785ff1495cc6fbcd69"
+        }
+      ],
+      "original_proof_sha256": "6fce6fa2af0fc7f7826549e844d94222395fa1f57d745d6f0d1bc5b671e13ab4"
+    },
+    {
+      "parent": "48bd3320c8618d1750d2b0df22069da374cd4103",
+      "commit": "1add38843af0d9e6b2f9b7b89c631f677a35228d",
+      "tree": "0f2ce3f4c6b8406cfe01d2b198c7ed708f5e979f",
+      "files": 33,
+      "production_changes": [
+        {
+          "path": "client/UI/GameUi.CombatTestItems.cs",
+          "before": "c32c72ccc11186427d314fdeb1d967d69780e4e9",
+          "after": "d3cb96d967ee7030314307f958a88c6578dc6f88"
+        }
+      ],
+      "original_proof_sha256": "2a99461d21c1f81a24a9998d12316484f7b05e7bd1b238b6c063df02fa1f6463"
+    },
+    {
+      "parent": "1add38843af0d9e6b2f9b7b89c631f677a35228d",
+      "commit": "27fce537914559eeaecc7a1ee4baa3e0659f0e8a",
+      "tree": "ffb44341cb6d7006398b18c47f73fba196055583",
+      "files": 38,
+      "production_changes": [
+        {
+          "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+          "before": "8380eaa1545575517b9f6e784c3145535dd803dd",
+          "after": "2c3cdf950fbb7196be8a06791dd36c4334484cee"
+        }
+      ],
+      "original_proof_sha256": "5dce872625a0d821ca9f13f30b503aeff05e7bf7be41b70bb9221e65216c3d97"
+    },
+    {
+      "parent": "27fce537914559eeaecc7a1ee4baa3e0659f0e8a",
+      "commit": "3690137f3046217743f41dee036fbed4881bd692",
+      "tree": "0830044956c3ef12dd7dc2ef90cdd66b416eab04",
+      "files": 68,
+      "production_changes": [
+        {
+          "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+          "before": "d1c003cf21de7c721464bc781796d6ff32bbb743",
+          "after": "3bf7008e5a63d07e8c7f5ac8c6c6ed2fb17172dd"
+        },
+        {
+          "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+          "before": "e13b2f4e26084b5d5abfdb70e5df5191a1249d38",
+          "after": "0368169faef2d88cb9903781ac8cfc69e8a7b3cc"
+        },
+        {
+          "path": "client/UI/ConfiguredWorldMapView.cs",
+          "before": "686a6f12de5357083caef11cd04d4d817e672404",
+          "after": "9a811ff121edb2a3cd066754a4dc79e1e2f4800f"
+        }
+      ],
+      "original_proof_sha256": "97382dfc1a055162c2f326e7fafb6496ef3feceafa78ab99cda724ce846a347a"
+    }
+  ],
+  "full_current_Client_compiled": false,
+  "scope": "Only identity continuity of referenced closure; no full latest graph compile or runtime claim."
+}

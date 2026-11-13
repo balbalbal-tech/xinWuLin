@@ -1,0 +1,65 @@
+{
+  "status": "PASSED",
+  "scope": "controlled managed fixture only",
+  "plan_sha256": "c29c54420967de2e3d9d5d5f297fdfbd64547f13e986ec63a75f61f0b62f7942",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T16:11:51Z",
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@WINDOW@/checks.rsp"
+      ],
+      "stdout": "@WINDOW@/compile.stdout.log",
+      "stderr": "@WINDOW@/compile.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 5,
+      "exit_code": 0,
+      "seconds": 1.506,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "4e6a7db78c7b52ad0afed6a2812c4598148258437d279616728d9c7d6b58a1ec",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 294,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "checks",
+      "argv": [
+        "@SDK@/dotnet",
+        "@WINDOW@/checks.dll"
+      ],
+      "stdout": "@WINDOW@/checks.stdout.log",
+      "stderr": "@WINDOW@/checks.stderr.log",
+      "executed_input_sha256": "664121ef27d6c991d4432fd2c8aec523e79b52417234c83e82e1843a1f132850",
+      "pid": 30,
+      "exit_code": 0,
+      "seconds": 0.201,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "51b254ca37ffcb4c5563c8cdef09143f92f3a310281297ed06e0e054af06e786",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 879,
+      "stderr_bytes": 0
+    }
+  ],
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "@WINDOW@/checks.dll",
+      "bytes": 205312,
+      "sha256": "664121ef27d6c991d4432fd2c8aec523e79b52417234c83e82e1843a1f132850"
+    },
+    {
+      "path": "@WINDOW@/checks.pdb",
+      "bytes": 52924,
+      "sha256": "b974bf9962d8075a6f299f776a28a15c30adbc61218d56b3e2fd6419d5e054cf"
+    }
+  ],
+  "seconds": 1.977,
+  "completed_utc": "2026-11-13T16:11:53Z"
+}

@@ -1,0 +1,53 @@
+{
+  "raw_sha256": "30d6c09c7d8521f391855355159f6ae5faac5c7aabb7c81b5edc4b17e9e5da76",
+  "projection": "path-token projection; execution-policy fields omitted; NOT byte-identical raw calls",
+  "calls": {
+    "preflight": {
+      "arguments": {
+        "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,runpy,hashlib,os\nN=Path('@AUDIT@');O=N/'combat-skill-sync-action-window-27fce537-20261113-a1'\nassert hashlib.sha256((O/'PLAN.json').read_bytes()).hexdigest()=='c29c54420967de2e3d9d5d5f297fdfbd64547f13e986ec63a75f61f0b62f7942'\nassert hashlib.sha256((O/'REQUEST.json').read_bytes()).hexdigest()=='25698aa04c0d4ab5ed8fd5889c33f9154410f6a6886c809bc8000eb163243a7e'\nresult=runpy.run_path(str(O/'verify_plan.py'))['run']()\nprocesses=[]\nfor d in Path('/proc').iterdir():\n if not d.name.isdigit():continue\n try: cmd=(d/'cmdline').read_bytes().split(b'\\0');comm=(d/'comm').read_text().strip()\n except FileNotFoundError:continue\n if comm in ['dotnet','Godot','godot','VBCSCompiler'] or (cmd and Path(os.fsdecode(cmd[0])).name in ['dotnet','Godot','godot','VBCSCompiler']):processes.append({'pid':int(d.name),'comm':comm,'argv':[os.fsdecode(x)for x in cmd if x]})\nassert not processes,processes\nprint(json.dumps(dict(result=result,visible_sdk_processes=processes,receipt_absent=not(O/'MANAGED-RECEIPT.json').exists()),ensure_ascii=False,indent=2))\nPY",
+        "workdir": "@WORKSPACE@",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000
+      },
+      "result": {
+        "chunk_id": "90054f",
+        "wall_time_seconds": 0.122425734,
+        "exit_code": 0,
+        "original_token_count": 273,
+        "output": "{\n  \"result\": {\n    \"status\": \"SKILL_SYNC_ACTION_PROPOSAL_UNRUN\",\n    \"pins\": 383,\n    \"source\": {\n      \"status\": \"SOURCE_ONLY_VERIFIED\",\n      \"sources\": 9,\n      \"groups_planned\": 3,\n      \"assertions_planned\": 15,\n      \"negative_models\": 7,\n      \"production_changes\": 0,\n      \"base_ref\": \"11a7272396c3af9a31af766ad5b3c8ca80c68a12\",\n      \"skill_sync_overlay_sha256\": \"dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5\",\n      \"real_methods\": [\n        \"HandleAction\",\n        \"Match\",\n        \"whole SkillSync partial including ResetIndependentSkillSync and IndependentSkillFailure\"\n      ],\n      \"reconnect\": false,\n      \"authentication\": false,\n      \"Host\": false,\n      \"native\": false,\n      \"network\": false,\n      \"compiled\": false\n    },\n    \"source_units\": 9,\n    \"BCL_refs\": 163,\n    \"fixed_Shared\": 1,\n    \"groups_planned\": 3,\n    \"assertions_planned\": 15,\n    \"actual\": null,\n    \"native\": false,\n    \"Host\": false,\n    \"reconnect\": false,\n    \"authentication\": false,\n    \"network\": false\n  },\n  \"visible_sdk_processes\": [],\n  \"receipt_absent\": true\n}\n"
+      }
+    },
+    "exec": {
+      "arguments": {
+        "cmd": "python3 -B @RUNNER@ @WINDOW@/PLAN.json c29c54420967de2e3d9d5d5f297fdfbd64547f13e986ec63a75f61f0b62f7942",
+        "workdir": "@WINDOW@",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "result": {
+        "chunk_id": "be6aa0",
+        "wall_time_seconds": 1.000748354,
+        "session_id": 47364,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "polls": [
+      {
+        "arguments": {
+          "session_id": 47364,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 4000
+        },
+        "result": {
+          "chunk_id": "cf3056",
+          "wall_time_seconds": 1.6865e-05,
+          "exit_code": 0,
+          "original_token_count": 68,
+          "output": "{\"status\": \"PASSED\", \"receipt\": \"@WINDOW@/MANAGED-RECEIPT.json\", \"sha256\": \"acff9f738a24d10bb5bfa1d61699ec7a94106b71cc0fd492c1481540dd79341d\", \"seconds\": 1.977}\n"
+        }
+      }
+    ]
+  }
+}

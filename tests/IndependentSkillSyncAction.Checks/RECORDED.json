@@ -1,0 +1,188 @@
+{
+  "status": "CONTROLLED_3_GROUPS_15_PASS",
+  "production_changes": 0,
+  "groups": 3,
+  "assertions": 15,
+  "original_pins": 383,
+  "seconds": 1.977,
+  "diagnostics": {
+    "warning": 1,
+    "error": 0,
+    "info": 0
+  },
+  "snapshot_pending_owner_serialized": false,
+  "raw_files": {
+    "PLAN.json": "c29c54420967de2e3d9d5d5f297fdfbd64547f13e986ec63a75f61f0b62f7942",
+    "MANAGED-RECEIPT.json": "acff9f738a24d10bb5bfa1d61699ec7a94106b71cc0fd492c1481540dd79341d",
+    "ACTUAL-TOOL-CALLS.json": "30d6c09c7d8521f391855355159f6ae5faac5c7aabb7c81b5edc4b17e9e5da76",
+    "ACTUAL-CHECK.json": "e52430ec0df0dbc0f8b75d7b2105696c5defe18588a519c68f1f97c1acc9ca07",
+    "ACTUAL-FREEZE.json": "22c48c8bf66db5cf44f24071a79aad1c11a2fb1faad0fdc9ad819eb3141ebbcc"
+  },
+  "outputs": [
+    {
+      "path": "@WINDOW@/checks.dll",
+      "bytes": 205312,
+      "sha256": "664121ef27d6c991d4432fd2c8aec523e79b52417234c83e82e1843a1f132850"
+    },
+    {
+      "path": "@WINDOW@/checks.pdb",
+      "bytes": 52924,
+      "sha256": "b974bf9962d8075a6f299f776a28a15c30adbc61218d56b3e2fd6419d5e054cf"
+    }
+  ],
+  "logs": {
+    "checks.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks.stdout.log": {
+      "bytes": 879,
+      "sha256": "51b254ca37ffcb4c5563c8cdef09143f92f3a310281297ed06e0e054af06e786",
+      "raw_bytes": 879,
+      "raw_sha256": "51b254ca37ffcb4c5563c8cdef09143f92f3a310281297ed06e0e054af06e786"
+    },
+    "compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.stdout.log": {
+      "bytes": 184,
+      "sha256": "2ff379d684230f7dd64126713f3987371961269df8f2350a9f98ec8e8424c671",
+      "raw_bytes": 294,
+      "raw_sha256": "4e6a7db78c7b52ad0afed6a2812c4598148258437d279616728d9c7d6b58a1ec"
+    }
+  },
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "native": false,
+  "real_reconnect": false,
+  "real_authentication": false,
+  "network": false,
+  "full_current_Client_compiled": false,
+  "dependency_history": {
+    "whole_status": "FAILED",
+    "stages": [
+      0,
+      0,
+      0,
+      -6
+    ],
+    "original_receipt_sha256": "ae7918e9b5533beadcdbe8a5803d302800a19282ab8d29f86cdb8bdb739ca912",
+    "Client_failure": "System.OutOfMemoryException",
+    "shared_dll": {
+      "bytes": 3552256,
+      "sha256": "59ecd602a96ff1972c0d760218eaf903f3dc8f5856bcd9c62736efaccf067e83"
+    },
+    "shared_pdb": {
+      "bytes": 1087888,
+      "sha256": "f420878fcf9d6281052b775c1367e7ce7850875eb322c446043970f90f4b78a0"
+    }
+  },
+  "portable": {
+    "status": "PREPARED_NOT_RUN",
+    "execution": "NOT_RUN",
+    "result": {
+      "execution": "NOT_RUN",
+      "inputs": 368,
+      "original_pins": 383,
+      "original_window": false,
+      "plan_sha256": "056bbe52a2c04864233b91330ef1f41b6956c5aee9c9a90e352b46eb9fa56dd9",
+      "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+      "status": "PREPARED_NOT_RUN"
+    },
+    "raw_result_sha256": "c0f90f8e581ba80bdcc702f66302949c680d18e31737400b7f02d3a3a36841bd"
+  },
+  "documents": {
+    "CALLS.json": {
+      "bytes": 3896,
+      "sha256": "7ba717584b8cd9329c928dc74312fc85f54db990ad6ea32cb9593e459a24ec55"
+    },
+    "CURRENT-SOURCE-RELATION.json": {
+      "bytes": 3427,
+      "sha256": "3c3f0512966b19ba1cf54ca3a7bf4ac39fb137bb28c712cfbba5cdbfd218c286"
+    },
+    "EXPECTED.json": {
+      "bytes": 1317,
+      "sha256": "47b7dbc986a17892ea9acea07130fa9fa6dbd66b9565e78f7d0be8d7628f0133"
+    },
+    "INPUTS.json": {
+      "bytes": 76178,
+      "sha256": "6a93847f66eb65377812ee6395ec0ef0b6592f88641f52e6f52b27a4e4dde4a3"
+    },
+    "PLAN.json": {
+      "bytes": 1547,
+      "sha256": "60da4b5d9d53a3e51ce292b53552f95fc58206569d25990f1efd18c913150958"
+    },
+    "README.md": {
+      "bytes": 5010,
+      "sha256": "a6d35ea6b5df6b1a71365a2ee608a048ce624c1a283770c680cab9e4ce987d29"
+    },
+    "RECEIPT.json": {
+      "bytes": 2259,
+      "sha256": "a966c3a646953cda7f47f86e43c565d19d623cb043be16bb511be96a3e0e5024"
+    },
+    "SOURCE-BINDINGS.json": {
+      "bytes": 4231,
+      "sha256": "eba1b5b7db08548da423429a6405ed35cd386db7e213c8cd877fc3c17f83a871"
+    },
+    "checks.rsp": {
+      "bytes": 15782,
+      "sha256": "f9a358e3f88b8cf33585fd3811fde6301ebd8a53af6ce3e2aec84c1e00d51048"
+    },
+    "fixture/ActionDispatcher.cs": {
+      "bytes": 4678,
+      "sha256": "140f508c1f7c69eace73c5fea8d750a2b44df974916ee436071663e2081415f8"
+    },
+    "fixture/Facade.cs": {
+      "bytes": 13349,
+      "sha256": "3725a2644a6d625c3193caf4abf1649255bedcfae933c6690c82d06eb0ce4c5d"
+    },
+    "fixture/Globals.cs": {
+      "bytes": 125,
+      "sha256": "c647a78bda483374e7b4335330661626974f55246653f6662ed4ae3ad59e6d48"
+    },
+    "fixture/Program.cs": {
+      "bytes": 5634,
+      "sha256": "06e5d65a54639f986235bbfd47eb48b7ef3a8489a7c0f7cbc11e299f13887873"
+    },
+    "fixture/SourceMembers.cs": {
+      "bytes": 587,
+      "sha256": "4624f371003a8c157c758aadc8b8868914438d63732cc46debbfcdc16778ca72"
+    },
+    "fixture.runtimeconfig.json": {
+      "bytes": 171,
+      "sha256": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+    },
+    "logs/checks.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/checks.stdout.log": {
+      "bytes": 879,
+      "sha256": "51b254ca37ffcb4c5563c8cdef09143f92f3a310281297ed06e0e054af06e786"
+    },
+    "logs/compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/compile.stdout.log": {
+      "bytes": 184,
+      "sha256": "2ff379d684230f7dd64126713f3987371961269df8f2350a9f98ec8e8424c671"
+    },
+    "minimal_managed_v3.py": {
+      "bytes": 6630,
+      "sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8"
+    },
+    "prepare_reproduction.py": {
+      "bytes": 3815,
+      "sha256": "d043123a3749b2590349b054f9b4f73c196b0a6f33d92f1e6c7df5b1f500b52f"
+    },
+    "validate_recorded.py": {
+      "bytes": 8729,
+      "sha256": "7e973af07f3f9649b54fd0c3f830d2d13ae76561c503882c595e5334896d6d02"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PLANNED_NOT_COMPILED_OR_RUN",
+  "sources": [
+    "source/BusinessMain.CombatTestSkillSync.cs",
+    "source/CombatTestSkillSyncBuffer.cs",
+    "source/CombatTestSkillSyncEnvelope.cs",
+    "source/CombatTestStaticSkillCatalog.Generated.cs",
+    "fixture/SourceMembers.cs",
+    "fixture/ActionDispatcher.cs",
+    "fixture/Facade.cs",
+    "fixture/Program.cs",
+    "fixture/Globals.cs"
+  ],
+  "labels": [
+    "current_generic_failure_retires_own_nonce_and_schedules_retry",
+    "generic_retry_waits_full_one_second",
+    "capacity_full_preserves_generic_retry_snapshot",
+    "matched_other_action_releases_only_its_slot",
+    "freed_slot_sends_one_full_query_after_registration",
+    "registered_query_not_sent_twice",
+    "old_generic_receipt_preserves_new_query_snapshot",
+    "duplicate_old_generic_receipts_preserve_snapshot",
+    "same_nonce_wrong_opcode_does_not_consume_pending",
+    "current_failure_once_duplicate_does_not_spend_retry_budget",
+    "real_reset_clears_owned_sync_state_not_unrelated_pending",
+    "new_facade_connection_authentication_registers_distinct_request",
+    "old_valid_reply_cannot_consume_new_identity_request",
+    "old_generic_failure_cannot_consume_new_identity_request",
+    "current_valid_reply_remains_eligible_after_reset"
+  ],
+  "groups": 3,
+  "assertions": 15
+}
