@@ -1,0 +1,107 @@
+{
+  "schema": "world-map-portal-intent-source-v1",
+  "publication_base": "ffe1a91db3f04ca39851a3eb9355c8dc447a3d0a",
+  "compiled_base": "f75f73c9c05a37b211e080657a943261e416431e",
+  "production_paths": [
+    "client/Business/New_ConfiguredWorldMain.cs",
+    "client/UI/ConfiguredWorldMapView.cs",
+    "client/UI/ConfiguredWorldMapView.PortalIntent.cs",
+    "client/UI/WorldMapPortalIntentFeedback.cs"
+  ],
+  "files": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 64839,
+      "sha256": "0992e9ae9a1e2174d494d3cd4e157a4a943b96d4c5233a8e58e685075e78c63c"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63138,
+      "sha256": "c215988cd639af2765b12b503e52f49b37a5747e3b6da756a2272ce0d527efd2"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalIntent.cs",
+      "bytes": 1244,
+      "sha256": "9cf825fed6ae173341d99eb185462ec594e23ade1e58eea3d68017452ce3b3b5"
+    },
+    {
+      "path": "client/UI/WorldMapPortalIntentFeedback.cs",
+      "bytes": 1353,
+      "sha256": "65a3da7ed14c8836d2ea43c57b39060b79343d2e421393d62ded8ae939f66860"
+    },
+    {
+      "path": "client/UI/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    }
+  ],
+  "before_hashes": {
+    "client/Business/New_ConfiguredWorldMain.cs": "8ad6c53c6baa78c6577eb6cd1e818e6e254056004194c6285a671ee1b933da95",
+    "client/UI/ConfiguredWorldMapView.cs": "8c3e7856329522dc29174c7036c2ac970c23bcb2665fae89a8f8ac18f43b235c"
+  },
+  "patches": {
+    "client/Business/New_ConfiguredWorldMain.cs": [
+      [
+        "worldMap.ConfigureRuntimeMonsterPosition(CaptureWorldMapRuntimeMonster);",
+        "worldMap.ConfigureRuntimeMonsterPosition(CaptureWorldMapRuntimeMonster);\n        // NEW read-only current intent; never a command or a server acknowledgement.\n        worldMap.ConfigurePortalIntent(() =>\n            !gracefulExitStarted && !exiting && configuration is not null && connection.Connected && ready &&\n            position is { } intentPosition && intentPosition.MapEpoch == mountedEpoch &&\n            worldMapRuntimeCatalog is { } intentCatalog && pendingPortal is { } intentKey\n                ? new WorldMapPortalIntentSnapshot(intentCatalog, intentPosition.ClientMapId,\n                    intentPosition.MapEpoch, intentKey, travelSent)\n                : null);"
+      ],
+      [
+        "presentation?.RefreshPortalFeedback(pendingPortal,travelSent);RefreshMapFacing();RefreshExplorerMinimap();",
+        "presentation?.RefreshPortalFeedback(pendingPortal,travelSent);RefreshMapFacing();RefreshExplorerMinimap();worldMap.RefreshPortalIntentNotice();"
+      ],
+      [
+        "if(gracefulExitStarted){TickGracefulExit();return;}",
+        "if(gracefulExitStarted){worldMap?.RefreshPortalIntentNotice();TickGracefulExit();return;}"
+      ],
+      [
+        "if(exiting||configuration is null)return;",
+        "if(exiting||configuration is null){worldMap?.RefreshPortalIntentNotice();return;}"
+      ]
+    ],
+    "client/UI/ConfiguredWorldMapView.cs": [
+      [
+        "public override void _ExitTree() { _currentMapContext=null;",
+        "public override void _ExitTree() { _portalIntentRead=null; _currentMapContext=null;"
+      ],
+      [
+        "ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;_runtimeSnapshotPoint=null;",
+        "ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;_portalIntentNotice=null;_runtimeSnapshotPoint=null;"
+      ],
+      [
+        "        var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);",
+        "        CreatePortalIntentNotice(column);\n        var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);"
+      ]
+    ]
+  },
+  "test_inputs": [
+    {
+      "path": "Program.cs",
+      "bytes": 5186,
+      "sha256": "15e1ae2a4b0645aaf1009e478c0c367e24fbb7f6e360b4efa8b728d0a0b4b3aa"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "path": "EXPECTED.json",
+      "bytes": 6656,
+      "sha256": "7443d54c579476376b23108a9834c8ab16fd715337d742f4f4e874a60d31faf1"
+    },
+    {
+      "path": "runtimeconfig.json",
+      "bytes": 171,
+      "sha256": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+    }
+  ],
+  "compile_source_graph": {
+    "known_files": 1838,
+    "known_CSharp": 1834,
+    "Client_component_sources": 1532,
+    "support_sources": 1,
+    "manifest_sha256": "c9259f165abc4a277c773ce61576fb9cc48d500ad7a7d3f4d8bd7863a85e8806",
+    "MapLoader_sha256": "81471e953fc4fcae4b621cbb0790c4ecba66fa88ff569837a413efc95c37407f"
+  },
+  "publication_added_MapLoader_not_compiled_here": true
+}

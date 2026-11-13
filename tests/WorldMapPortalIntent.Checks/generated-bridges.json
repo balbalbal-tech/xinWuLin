@@ -1,0 +1,126 @@
+[
+  {
+    "kind": "ScriptProperties",
+    "original": {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptProperties.generated.cs",
+      "bytes": 45881,
+      "sha256": "ab49b314b97e0ded4b121e7d5b67e030976f32a3966be5c213d9f1392db6500d"
+    },
+    "sections": [
+      {
+        "first_line": 1,
+        "last_line": 10,
+        "text": "﻿using Godot;\nusing Godot.NativeInterop;\n\nnamespace Jianxia2.Client.UI {\n\npartial class ConfiguredWorldMapView\n{\n#pragma warning disable CS0109 // Disable warning about redundant 'new' keyword\n    /// <summary>\n    /// Cached StringNames for the properties and fields contained in this class, for fast lookup.\n",
+        "sha256": "6ab3c507fb90c71e2c3432283182c059037e37844fd4759eb5559aa778ed2ce5"
+      },
+      {
+        "first_line": 69,
+        "last_line": 75,
+        "text": "        /// <summary>\n        /// Cached name for the '_portalIntentNotice' field.\n        /// </summary>\n        public new static readonly global::Godot.StringName @_portalIntentNotice = \"_portalIntentNotice\";\n        /// <summary>\n        /// Cached name for the '_runtimeMonsterNotice' field.\n        /// </summary>\n",
+        "sha256": "90fc8a91ea57a1a7719bc036cfb34aa29b4d0ad34d9477e673e30d62898444df"
+      },
+      {
+        "first_line": 277,
+        "last_line": 282,
+        "text": "        }\n        if (name == PropertyName.@_portalIntentNotice) {\n            this.@_portalIntentNotice = global::Godot.NativeInterop.VariantUtils.ConvertTo<global::Godot.Label>(value);\n            return true;\n        }\n        if (name == PropertyName.@_runtimeMonsterNotice) {\n",
+        "sha256": "4a3e8cf8918eca011643b3883c858ac60ef35f02055dc8e5efbcbef90c995914"
+      },
+      {
+        "first_line": 499,
+        "last_line": 504,
+        "text": "        }\n        if (name == PropertyName.@_portalIntentNotice) {\n            value = global::Godot.NativeInterop.VariantUtils.CreateFrom<global::Godot.Label>(this.@_portalIntentNotice);\n            return true;\n        }\n        if (name == PropertyName.@_runtimeMonsterNotice) {\n",
+        "sha256": "af60e1abc747509fcc5cc6d2de71d7c546e378264764384bb97ec1709d28c226"
+      },
+      {
+        "first_line": 710,
+        "last_line": 714,
+        "text": "        properties.Add(new(type: (global::Godot.Variant.Type)24, name: PropertyName.@_portalDestinationSearch, hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)4096, exported: false));\n        properties.Add(new(type: (global::Godot.Variant.Type)24, name: PropertyName.@_portalIntentNotice, hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)4096, exported: false));\n        properties.Add(new(type: (global::Godot.Variant.Type)24, name: PropertyName.@_runtimeMonsterNotice, hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)4096, exported: false));\n        properties.Add(new(type: (global::Godot.Variant.Type)1, name: PropertyName.@_runtimeMonsterSelected, hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)4096, exported: false));\n        properties.Add(new(type: (global::Godot.Variant.Type)4, name: PropertyName.@_runtimeMonsterIdentity, hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)4096, exported: false));\n",
+        "sha256": "bd00f0f1e4cfb48b4e3b72b284e76a896af12c4e10abcbb02ace4023b2b7b08c"
+      }
+    ]
+  },
+  {
+    "kind": "ScriptMethods",
+    "original": {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptMethods.generated.cs",
+      "bytes": 55189,
+      "sha256": "8a2e16db939fe073bab0da4eaf36f11e400cac8043186cae2bb55f85475c4754"
+    },
+    "sections": [
+      {
+        "first_line": 1,
+        "last_line": 10,
+        "text": "﻿using Godot;\nusing Godot.NativeInterop;\n\nnamespace Jianxia2.Client.UI {\n\npartial class ConfiguredWorldMapView\n{\n#pragma warning disable CS0109 // Disable warning about redundant 'new' keyword\n    /// <summary>\n    /// Cached StringNames for the methods contained in this class, for fast lookup.\n",
+        "sha256": "f73256414267c9b6ba37329c3edadc4619a4ce7e84bc387228d31fa3b70c26f7"
+      },
+      {
+        "first_line": 69,
+        "last_line": 75,
+        "text": "        /// <summary>\n        /// Cached name for the 'RefreshPortalIntentNotice' method.\n        /// </summary>\n        public new static readonly global::Godot.StringName @RefreshPortalIntentNotice = \"RefreshPortalIntentNotice\";\n        /// <summary>\n        /// Cached name for the 'ClearRuntimeMonsterSelection' method.\n        /// </summary>\n",
+        "sha256": "4ae1ba87dfb87ba5b3186173e18071f18df2702ac4c29fc5ea0359ef28c875d5"
+      },
+      {
+        "first_line": 248,
+        "last_line": 252,
+        "text": "        methods.Add(new(name: MethodName.@CreatePortalIntentNotice, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)24, name: \"column\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false, className: new global::Godot.StringName(\"Container\")),  }, defaultArguments: null));\n        methods.Add(new(name: MethodName.@RefreshPortalIntentNotice, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n        methods.Add(new(name: MethodName.@ClearRuntimeMonsterSelection, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n        methods.Add(new(name: MethodName.@_Process, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)3, name: \"delta\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n        methods.Add(new(name: MethodName.@RefreshRuntimeMonsterPosition, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n",
+        "sha256": "35e0b839ad97a05e09921a8d048b4edd9086f78844c24b2dd4ce670163beb94d"
+      },
+      {
+        "first_line": 364,
+        "last_line": 369,
+        "text": "        }\n        if (method == MethodName.@RefreshPortalIntentNotice && args.Count == 0) {\n            @RefreshPortalIntentNotice();\n            ret = default;\n            return true;\n        }\n",
+        "sha256": "a57fc6ab5cf9436a52684af21217b714be130f18fbccb51f97607fbe8c8192b3"
+      },
+      {
+        "first_line": 635,
+        "last_line": 639,
+        "text": "        }\n        if (method == MethodName.@RefreshPortalIntentNotice) {\n           return true;\n        }\n        if (method == MethodName.@ClearRuntimeMonsterSelection) {\n",
+        "sha256": "579b1362654f840031dd64743ad9dec1f88e897181608498a8b66217c4f0df35"
+      }
+    ]
+  },
+  {
+    "kind": "ScriptSerialization",
+    "original": {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptSerialization.generated.cs",
+      "bytes": 16495,
+      "sha256": "286eba0bcce90b05d87a3c15a1fff96c2197b2085e49dfbb3925a41e5801bfc2"
+    },
+    "sections": [
+      {
+        "first_line": 1,
+        "last_line": 10,
+        "text": "﻿using Godot;\nusing Godot.NativeInterop;\n\nnamespace Jianxia2.Client.UI {\n\npartial class ConfiguredWorldMapView\n{\n    /// <inheritdoc/>\n    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]\n    protected override void SaveGodotObjectData(global::Godot.Bridge.GodotSerializationInfo info)\n",
+        "sha256": "76c3dc32cfb51fc5e5c4eea4676d6eb4c6456a36ca4397142db20c2953f9f67d"
+      },
+      {
+        "first_line": 23,
+        "last_line": 27,
+        "text": "        info.AddProperty(PropertyName.@_portalDestinationSearch, global::Godot.Variant.From<global::Godot.LineEdit>(this.@_portalDestinationSearch));\n        info.AddProperty(PropertyName.@_portalIntentNotice, global::Godot.Variant.From<global::Godot.Label>(this.@_portalIntentNotice));\n        info.AddProperty(PropertyName.@_runtimeMonsterNotice, global::Godot.Variant.From<global::Godot.Label>(this.@_runtimeMonsterNotice));\n        info.AddProperty(PropertyName.@_runtimeMonsterSelected, global::Godot.Variant.From<bool>(this.@_runtimeMonsterSelected));\n        info.AddProperty(PropertyName.@_runtimeMonsterIdentity, global::Godot.Variant.From<string>(this.@_runtimeMonsterIdentity));\n",
+        "sha256": "fa565d19d24c8e363fbdbf0a30a05bff709b38258a48932f9f6f617944b9cc91"
+      },
+      {
+        "first_line": 91,
+        "last_line": 96,
+        "text": "            this.@_portalDestinationSearch = _value__portalDestinationSearch.As<global::Godot.LineEdit>();\n        if (info.TryGetProperty(PropertyName.@_portalIntentNotice, out var _value__portalIntentNotice))\n            this.@_portalIntentNotice = _value__portalIntentNotice.As<global::Godot.Label>();\n        if (info.TryGetProperty(PropertyName.@_runtimeMonsterNotice, out var _value__runtimeMonsterNotice))\n            this.@_runtimeMonsterNotice = _value__runtimeMonsterNotice.As<global::Godot.Label>();\n        if (info.TryGetProperty(PropertyName.@_runtimeMonsterSelected, out var _value__runtimeMonsterSelected))\n",
+        "sha256": "7d9f24a6cb9a55e60f40cc3cf6e7afca7281eace0135c56674d611d080a85f11"
+      }
+    ]
+  },
+  {
+    "kind": "ScriptPath",
+    "original": {
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptPath.generated.cs",
+      "bytes": 152,
+      "sha256": "258f0af4ab37f92b2577b705cf0277d20b7c4eddf267269bf5c78035b9747731"
+    },
+    "sections": [
+      {
+        "first_line": 1,
+        "last_line": 9,
+        "text": "﻿using Godot;\nnamespace Jianxia2.Client.UI {\n\n[ScriptPathAttribute(\"res://UI/ConfiguredWorldMapView.cs\")]\npartial class ConfiguredWorldMapView\n{\n}\n\n}\n",
+        "sha256": "258f0af4ab37f92b2577b705cf0277d20b7c4eddf267269bf5c78035b9747731"
+      }
+    ]
+  }
+]

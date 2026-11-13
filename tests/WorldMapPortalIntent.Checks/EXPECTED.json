@@ -1,0 +1,277 @@
+{
+  "Schema": "world-map-portal-intent-v1",
+  "Checks": 30,
+  "Rows": [
+    {
+      "Id": "no-catalog",
+      "Text": "",
+      "IsOpen": false,
+      "CurrentMapId": 0,
+      "SelectedMapId": 0,
+      "OwnerEpoch": 0,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "closed",
+      "Text": "",
+      "IsOpen": false,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "empty-intent",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "B-local-target",
+      "Text": "NEW 当前传送意图：入口B → 少林；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "B-processing-not-ACK",
+      "Text": "NEW 当前传送意图：入口B → 少林；处理中，等待服务器切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "newer-C-replaces-B",
+      "Text": "NEW 当前传送意图：入口C → 野外；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "browse-another-map-retains-current-source-intent",
+      "Text": "NEW 当前传送意图：入口C → 野外；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 2,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "close-hides",
+      "Text": "",
+      "IsOpen": false,
+      "CurrentMapId": 1,
+      "SelectedMapId": 2,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "reopen-reads-current-C-not-old-B",
+      "Text": "NEW 当前传送意图：入口C → 野外；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "cancel-clears-display",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "explicit-reselection",
+      "Text": "NEW 当前传送意图：入口B → 少林；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "unknown-key",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "foreign-source-row",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "wrong-source-owner",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "zero-source-owner",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "old-epoch",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "zero-epoch",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "negative-epoch",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "null-key",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "whitespace-key",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "processing-unknown-key",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "blocked-row-is-only-a-retained-display",
+      "Text": "NEW 当前传送意图：保留入口 → 少林；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "position-change-does-not-claim-arrival",
+      "Text": "NEW 当前传送意图：入口B → 少林；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "equal-revision-new-catalog-retires-old-snapshot",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "new-catalog-current-intent",
+      "Text": "NEW 当前传送意图：入口C → 野外；本地目标，尚未切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 7,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "new-epoch-closes-window",
+      "Text": "",
+      "IsOpen": false,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 8,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "reopen-new-epoch-old-intent-hidden",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 8,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "new-epoch-new-intent",
+      "Text": "NEW 当前传送意图：入口B → 少林；处理中，等待服务器切图",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 8,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "rejection-retired-intent",
+      "Text": "",
+      "IsOpen": true,
+      "CurrentMapId": 1,
+      "SelectedMapId": 1,
+      "OwnerEpoch": 8,
+      "StateUnchanged": true
+    },
+    {
+      "Id": "removed-source-catalog-closes",
+      "Text": "",
+      "IsOpen": false,
+      "CurrentMapId": 1,
+      "SelectedMapId": 2,
+      "OwnerEpoch": 8,
+      "StateUnchanged": true
+    }
+  ],
+  "MainOrGodotOrTransport": false
+}

@@ -58,7 +58,15 @@ public partial class NewConfiguredWorldMain:Node
         status=new HeaderStatusLabel{Text="NEW 独立测试世界 · 连接中…",AutowrapMode=TextServer.AutowrapMode.WordSmart,
             MaxLinesVisible=2,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,
             SizeFlagsHorizontal=Control.SizeFlags.ExpandFill,MouseFilter=Control.MouseFilterEnum.Stop};header.AddChild(status);
-        CreateExplorerMinimap(canvas);worldMap=new ConfiguredWorldMapView();canvas.AddChild(worldMap);worldMap.ConfigureRuntimeMonsterPosition(CaptureWorldMapRuntimeMonster);worldMap.PortalWalkRequested+=SelectPortal;ConfigureWorldMapNpcEntry();ConfigureWorldMapPointEntry();
+        CreateExplorerMinimap(canvas);worldMap=new ConfiguredWorldMapView();canvas.AddChild(worldMap);worldMap.ConfigureRuntimeMonsterPosition(CaptureWorldMapRuntimeMonster);
+        // NEW read-only current intent; never a command or a server acknowledgement.
+        worldMap.ConfigurePortalIntent(() =>
+            !gracefulExitStarted && !exiting && configuration is not null && connection.Connected && ready &&
+            position is { } intentPosition && intentPosition.MapEpoch == mountedEpoch &&
+            worldMapRuntimeCatalog is { } intentCatalog && pendingPortal is { } intentKey
+                ? new WorldMapPortalIntentSnapshot(intentCatalog, intentPosition.ClientMapId,
+                    intentPosition.MapEpoch, intentKey, travelSent)
+                : null);worldMap.PortalWalkRequested+=SelectPortal;ConfigureWorldMapNpcEntry();ConfigureWorldMapPointEntry();
         npcView=new NewConfiguredNpcReadView();canvas.AddChild(npcView);npcView.Closed+=()=>{CancelNpcApproach();npcClient.Cancel();CloseNpcStatus();};
         questClient=new();canvas.AddChild(questClient);questClient.Configure((opcode,request)=>GuardBusinessSend(()=>connection.SendAsync(opcode,request)),()=>position,message=>status.Text=message);
         quest1202=new();canvas.AddChild(quest1202);quest1202.Configure(request=>GuardBusinessSend(()=>connection.SendAsync(NewConfiguredCombatProtocol.Quest1202Action,request)),()=>position,()=>CombatContext,()=>CurrentCombatInstance,message=>status.Text=message);
@@ -127,9 +135,9 @@ public partial class NewConfiguredWorldMain:Node
     }
     public override void _Process(double delta)
     {
-        if(gracefulExitStarted){TickGracefulExit();return;}
+        if(gracefulExitStarted){worldMap?.RefreshPortalIntentNotice();TickGracefulExit();return;}
         RefreshHeaderTooltip();RefreshExplorerStop(delta);
-        if(exiting||configuration is null)return;
+        if(exiting||configuration is null){worldMap?.RefreshPortalIntentNotice();return;}
         if(connection.Notices.TryDequeue(out var notice)){while(connection.Notices.TryDequeue(out _)){}Fail("连接已断开："+notice);return;}
         if(connection.Connected)
         {
@@ -139,7 +147,7 @@ public partial class NewConfiguredWorldMain:Node
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
         RefreshDefault1267();TickPreparedStrike();TickObservedPreparedStrike();RefreshLobby();AdmitDefaultGuide1206Owner();RefreshTrainingEquipment();RefreshInventory();TickPlayerHealth();TickOrdinaryWarning();TickRecordedTaskNavigation();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
-        presentation?.RefreshPortalFeedback(pendingPortal,travelSent);RefreshMapFacing();RefreshExplorerMinimap();
+        presentation?.RefreshPortalFeedback(pendingPortal,travelSent);RefreshMapFacing();RefreshExplorerMinimap();worldMap.RefreshPortalIntentNotice();
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
         if(options?.All31CombatEnabled==true&&(all31Client.WaitingForHealth||all31Client.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW全图战斗响应超时；不自动重试，请显式重连");return;}

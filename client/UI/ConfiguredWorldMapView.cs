@@ -120,7 +120,7 @@ public partial class ConfiguredWorldMapView : Control
             BuildWindow();
         }).CallDeferred();
     }
-    public override void _ExitTree() { _currentMapContext=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
+    public override void _ExitTree() { _portalIntentRead=null; _currentMapContext=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
         ResetNpcMarkerLayer();BeginSourcePointCatalogBinding();
@@ -173,7 +173,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
-        ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;_runtimeSnapshotPoint=null;_runtimeSnapshotActions=null;
+        ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;_portalIntentNotice=null;_runtimeSnapshotPoint=null;_runtimeSnapshotActions=null;
         _submitUniqueMapSearch=null;
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
         _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;_portalDestinationSearch=null;
@@ -238,6 +238,7 @@ public partial class ConfiguredWorldMapView : Control
             returnCurrent.TooltipText="NEW：恢复本次窗口内当前地图的查看视野、缩放和实体筛选，不是定位自己；不移动或传送。角色、目录或范围变化后不恢复旧视图。";
             returnRow.AddChild(returnCurrent);
         }
+        CreatePortalIntentNotice(column);
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);
         var left = new VBoxContainer {Name="WorldMapDirectoryColumn",CustomMinimumSize=new(compact?0:224,0),
             SizeFlagsHorizontal=compact?SizeFlags.ExpandFill:SizeFlags.Fill,Visible=!compact||!_detail};body.AddChild(left);

@@ -1,0 +1,138 @@
+{
+  "schema": "world-map-portal-intent-recorded-v1",
+  "pure30": {
+    "status": "PASSED",
+    "started_utc": "2026-11-13T08:32:39Z",
+    "completed_utc": "2026-11-13T08:32:41Z",
+    "seconds": 1.528,
+    "rows": 30,
+    "original_receipt_sha256": "c0eff5623a8863af47d344b07baf97d190a171bf39cfc4d4712d3a933a8b7a16",
+    "original_plan_sha256": "5b89b6db13dcaad4542d874351e718fbc74bfc771896ada8da141b15001f0119",
+    "stages": [
+      {
+        "name": "projection-csc",
+        "exit_code": 0,
+        "seconds": 1.206,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "logs": [
+          {
+            "stream": "stdout",
+            "path": "logs/projection-csc.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": true
+          },
+          {
+            "stream": "stderr",
+            "path": "logs/projection-csc.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": true
+          }
+        ]
+      },
+      {
+        "name": "projection-run",
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "logs": [
+          {
+            "stream": "stdout",
+            "path": "logs/projection-run.stdout.log",
+            "bytes": 5334,
+            "sha256": "9c66258132b92924e4f474ef0cf5972a258774ba3fb45fc8d029f01dfcf89083",
+            "original_bytes": true
+          },
+          {
+            "stream": "stderr",
+            "path": "logs/projection-run.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": true
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "WorldMapPortalIntent.Checks.dll",
+        "bytes": 51712,
+        "sha256": "d86fd8c26c8e8b9f7102eda81ebfa930c1cd310abb3991d438a149eae137eada"
+      },
+      {
+        "name": "WorldMapPortalIntent.Checks.pdb",
+        "bytes": 28420,
+        "sha256": "da393eaa03efc6249ede3ae3c70c243ba69f5354628bc03ba1c746ab3d92f952"
+      }
+    ],
+    "scope": "Actual helper and full Catalog/WindowState only; no Main/View/Godot."
+  },
+  "known_Client_compile": {
+    "status": "PASSED_COMPILE_ONLY",
+    "fixed_base": "f75f73c9c05a37b211e080657a943261e416431e",
+    "started_utc": "2026-11-13T08:52:56Z",
+    "completed_utc": "2026-11-13T08:53:34Z",
+    "seconds": 37.939,
+    "original_receipt_sha256": "2296e5d280959fc836f2f4228cd6b09cedc6eec2e9ccfd14087a4b567a8298b5",
+    "original_plan_sha256": "8c94ea02797d737141ff75ad3d9e5a73ce770b4ae9e5b18e7e955489c0f07147",
+    "stages": [
+      {
+        "name": "client_compile_only",
+        "exit_code": 0,
+        "seconds": 37.648,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "logs": [
+          {
+            "stream": "stdout",
+            "path": "logs/client-compile.stdout.projected.log",
+            "bytes": 2345,
+            "sha256": "d44963e18cf09d49cb0418111bfa3c9d6755479b2b0ce09a5366a86d77f560d9",
+            "original_bytes": false,
+            "original_sha256": "256a9a21eb884c8cfaa71c0a561b3cee39fa93628dc9666e0be8aa97c59ea9c2",
+            "original_size": 3773,
+            "projection": "Replace the exact private source-root prefix with $SOURCE_ROOT/; no other changes."
+          },
+          {
+            "stream": "stderr",
+            "path": "logs/client-compile.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_bytes": true
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Jianxia2.Client.dll",
+        "bytes": 16986112,
+        "sha256": "776b413d38d62347eb33ab2ec650e087e6462fece719805d94df8858fcbbad71"
+      },
+      {
+        "name": "Jianxia2.Client.pdb",
+        "bytes": 9268032,
+        "sha256": "987a1a81680e244c89b3c3cc314f0b2ff451c509323bd840c31c29b68f02e2ac"
+      }
+    ],
+    "generated_sources": 2480,
+    "info_CS9258": 12,
+    "warnings": 0,
+    "errors": 0,
+    "source_inputs": 1532,
+    "support_inputs": 1,
+    "references": 167,
+    "output_DLL_executed": false,
+    "loaded_MVID_observed": false,
+    "scope": "Known Client source and real Godot generator compile only; no Main/native/UI/resource-complete build. f75 does not include later MapLoader wording."
+  },
+  "bridge_excerpt_file": {
+    "path": "generated-bridges.json",
+    "bytes": 11210,
+    "sha256": "3b21f2cd28a5267dab80c21806ed54f8b6c2ad512d3c4e58c7b54aad8be422a9"
+  },
+  "portable_recipe_executed": false
+}
