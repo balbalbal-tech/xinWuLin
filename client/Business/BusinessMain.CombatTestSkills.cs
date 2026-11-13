@@ -17,7 +17,7 @@ public partial class BusinessMain
         _ui.CombatTestSkillCastRequested += (skill, level) =>
         {
             string? before = _pendingCombatTest;
-            CastCombatTestSkill(skill, level);
+            RequestCombatTestSkillApproach(skill, level);
             // A controller-side recheck may reject a just-clicked local intent
             // without sending a packet. It must not strand the UI's one-shot latch.
             if (_pendingCombatTest is null || _pendingCombatTest == before) _combatTestSkillIntentResolved = true;

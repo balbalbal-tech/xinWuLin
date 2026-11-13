@@ -1,0 +1,292 @@
+{
+  "scope": "Six-group controlled managed execution of completed approach + owned deferred feedback, not native/Client/Host/network execution.",
+  "status": "ACCEPTED",
+  "group_count": 6,
+  "groups": [
+    "exact_skill_near_and_single_arrival",
+    "cancellation_and_stale_owner_target_skill",
+    "reentrant_new_request_retains_its_owner",
+    "failed_plan_send_and_existing_gate",
+    "owned_feedback_deferred_and_newer_equal_text",
+    "reentrant_notice_preserves_new_intent_feedback"
+  ],
+  "plan_sha256": "8928dbd319a092cc7ec7b58751dd5bafcd3884d480912c71d5940805c6ddaa09",
+  "original_receipt_sha256": "9bc076a28de38c5705a554287dc5563aee26b56afec0e59973dfba7dac08adb1",
+  "original_tool_calls_sha256": "f7adf402f206fd9b3d088b5ae8312704fa99a0af857a4607308ad608b919c1b4",
+  "terminal_elapsed_seconds": 1.971502,
+  "receipt_elapsed_seconds": 1.969904,
+  "stages": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "elapsed_seconds": 1.16488,
+      "leader_reaped": true,
+      "group_closed": true
+    },
+    {
+      "name": "checks",
+      "exit_code": 0,
+      "elapsed_seconds": 0.203077,
+      "leader_reaped": true,
+      "group_closed": true
+    }
+  ],
+  "diagnostic_counts": {
+    "warning": 9,
+    "error": 0,
+    "info": 0
+  },
+  "logs": [
+    {
+      "path": "compile.stdout.log",
+      "original_bytes": 2056,
+      "original_sha256": "f60022721b05de1725484ede7f67d2236fa6b36e265fb3ff2900e9bc2abcd7af",
+      "bytes": 1273,
+      "sha256": "f7de81fecac79b18ec10147cbeefc59c09d6a8c0116af56b3b0aba8deb4e8815",
+      "projection": "Only original source-directory prefix before fixture filenames replaced by fixture/; all diagnostics and order retained."
+    },
+    {
+      "path": "compile.stderr.log",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection": "Byte-identical to original."
+    },
+    {
+      "path": "checks.stdout.log",
+      "original_bytes": 291,
+      "original_sha256": "694d2c656b96991707083a8aa91be2ef0a97ef2208befce30fe6137a69e5043e",
+      "bytes": 291,
+      "sha256": "694d2c656b96991707083a8aa91be2ef0a97ef2208befce30fe6137a69e5043e",
+      "projection": "Byte-identical to original."
+    },
+    {
+      "path": "checks.stderr.log",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection": "Byte-identical to original."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "approach.dll",
+      "bytes": 56320,
+      "sha256": "cf6558747579b130b3bbb89debd50f95671d363733561bf9a3bcc6b292085c81"
+    },
+    {
+      "path": "approach.pdb",
+      "bytes": 22328,
+      "sha256": "b726bdacd37816ffd3ef289707878ec5d8dea42798366c9dc9ee1f137ad27756"
+    }
+  ],
+  "compile_inputs": {
+    "sources": 8,
+    "bcl_references": 163,
+    "shared_libraries": [
+      {
+        "path": "Jianxia2.Shared.dll",
+        "bytes": 3646976,
+        "sha256": "30da285ce13df31191afa22d824a1798b54365a241908bff288bff8735a4fbed"
+      },
+      {
+        "path": "MobileWorldProtocol.dll",
+        "bytes": 259584,
+        "sha256": "9d77a298cd8e1df813ca716aa3d076fc6ed66d913103d06b55000638d9a607bb"
+      },
+      {
+        "path": "MobileAttributeProtocol.dll",
+        "bytes": 19456,
+        "sha256": "afb752553635b1b9347438a13577ec3423e54e515e17995e40af48f057f792e0"
+      }
+    ],
+    "sdk": "8.0.428",
+    "bcl_ref_version": "8.0.34",
+    "language": "12.0",
+    "nullable": true,
+    "optimize": false,
+    "portable_pdb": true
+  },
+  "reusable_project": "New wrapper preserves the exact eight source closure and real Shared dependencies. The csproj wrapper itself has not been executed.",
+  "joint_Client_API": {
+    "status": "API_COMPILE_ACCEPTED",
+    "scope": "API-only fixed26014 + accepted joint-v1 eight-source graph + explicit frozen v2 overlays",
+    "exact_combat_inputs": [
+      {
+        "path": "client/Business/BusinessMain.CombatTestCast.cs",
+        "bytes": 8507,
+        "sha256": "e77b549e30567de97dac505521b5a190e5f6f15a8e16cd1ef49411b9bae9f7e7"
+      },
+      {
+        "path": "client/Business/BusinessMain.CombatTestClickAttack.cs",
+        "bytes": 7123,
+        "sha256": "18e00a50b297e71f266bc19826f8710b4b0fef3a1ee59a89f13442bcd77d9252"
+      },
+      {
+        "path": "client/Business/BusinessMain.CombatTestSkillApproach.cs",
+        "bytes": 8408,
+        "sha256": "2290a2fb4099654b197730ce4d6922af7fad2a402f1ee8173421f2e766104d05"
+      },
+      {
+        "path": "client/Business/BusinessMain.CombatTestSkills.cs",
+        "bytes": 9519,
+        "sha256": "e576b95610200b8a7ec98bba249b830cc6e65b24450a848d7932c98d7ab8efd5"
+      },
+      {
+        "path": "client/Business/CombatTestClickAttackIntent.cs",
+        "bytes": 6343,
+        "sha256": "1a315ca3fb4ccee7b7da03845cbdbf18c3e0385ec219ac51f358832ed627252a"
+      },
+      {
+        "path": "client/UI/GameUi.Adventure.cs",
+        "bytes": 11467,
+        "sha256": "c1a881bc5d7ae3d1b31c0a9cfb517df5414091125734a7acc86c878b3452294a"
+      }
+    ],
+    "receipt_sha256": "89dfc431bebd39742c603da093c6487c264befc930f05b6a64dfd683aeb6279a",
+    "plan_sha256": "8e3d77777b0ddb9f8207784a81e7d174b57df1ed372271d44808e0626ecab80f",
+    "source_inputs_sha256": "15dbda9b1e6cfb16a6e6488fe0fd950c62b5e00b0b263d54ebef58cead75c755",
+    "original_candidate_bindings_sha256": "9ff8fd74c914f6fc2dcee7129e1b1f56c61719115ced40977fc9ec51e05df292",
+    "original_calls_sha256": "3087c5d6495d0022c4592ef82ac02211096867045035b1564c569df9858ff696",
+    "terminal_elapsed_seconds": 35.008679,
+    "receipt_elapsed_seconds": 35.007301,
+    "stage_exit_code": 0,
+    "group_closed": true,
+    "inputs_unchanged": true,
+    "diagnostics": {
+      "warning": 0,
+      "error": 0,
+      "info": 12
+    },
+    "combined_sources": 1543,
+    "references": 168,
+    "outputs_not_executed": true,
+    "excluded_project_embeds_count": 10,
+    "artifacts": [
+      {
+        "path": "Jianxia2.Client.dll",
+        "bytes": 17051648,
+        "sha256": "0ee556664686a3d54b1b5c20574987d1960689e8d6a8549b8d221b190bc39c68"
+      },
+      {
+        "path": "Jianxia2.Client.pdb",
+        "bytes": 5608872,
+        "sha256": "bb14521dac028e62a8ec7d8202c01499578ca8abff7c46bd2553235b21229ce8"
+      }
+    ],
+    "log_hashes": [
+      {
+        "path": "compile.stdout.log",
+        "bytes": 3041,
+        "sha256": "257297801f50581aa37b97ba83a32b7c2398f435472d47d95bbf2ea34c1457c9"
+      },
+      {
+        "path": "compile.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "claim": "Exact six production files included in a combined API/type compilation. No resources/native/input/server execution or full-experience acceptance."
+  },
+  "known_limit": "Deferred queue/widget behavior is controlled, not a native UI execution proof. No native input/server/asset completeness claim.",
+  "historical_original5": {
+    "status": "ACCEPTED",
+    "group_count": 4,
+    "groups": [
+      "exact_skill_near_and_single_arrival",
+      "cancellation_and_stale_owner_target_skill",
+      "reentrant_new_request_retains_its_owner",
+      "failed_plan_send_and_existing_gate"
+    ],
+    "plan_sha256": "53ec04b8590567bbc78d60048f559161cc6b9eda369999c6a1013e6952a8c799",
+    "original_receipt_sha256": "54ed2451095f3be43bb2ab657bbc51c2946c576240598bf4771fd17989563e54",
+    "original_tool_calls_sha256": "c52ce63543423a66b349eec7d7749a0e3faa23884bc7bfe078550e9898fbd916",
+    "terminal_elapsed_seconds": 1.80276,
+    "receipt_elapsed_seconds": 1.801581,
+    "diagnostic_counts": {
+      "error": 0,
+      "info": 0,
+      "warning": 9
+    },
+    "artifacts": [
+      {
+        "bytes": 52224,
+        "path": "approach.dll",
+        "sha256": "8305bf70bdfd50c9061f7b96de89ad89660ed486419dc2917e6d021900c66d18"
+      },
+      {
+        "bytes": 20832,
+        "path": "approach.pdb",
+        "sha256": "45582e95e62fe987e43cb5536d10fb2eade4291772344be95c3f7e0a54a0bf14"
+      }
+    ],
+    "joint_Client_API": {
+      "status": "API_COMPILE_ACCEPTED",
+      "scope": "fixed26014 recovered Client + Combat5/NPC2/map04dd, API only; no output/native/server execution; ten project embeds omitted",
+      "exact_combat_inputs": [
+        {
+          "path": "client/Business/BusinessMain.CombatTestCast.cs",
+          "bytes": 8507,
+          "sha256": "e77b549e30567de97dac505521b5a190e5f6f15a8e16cd1ef49411b9bae9f7e7"
+        },
+        {
+          "path": "client/Business/BusinessMain.CombatTestClickAttack.cs",
+          "bytes": 7123,
+          "sha256": "18e00a50b297e71f266bc19826f8710b4b0fef3a1ee59a89f13442bcd77d9252"
+        },
+        {
+          "path": "client/Business/BusinessMain.CombatTestSkillApproach.cs",
+          "bytes": 6991,
+          "sha256": "9d73ec8af01cc8351247a23b2c8772ffd31c20b21aadbe54b3145df3b545d9dc"
+        },
+        {
+          "path": "client/Business/BusinessMain.CombatTestSkills.cs",
+          "bytes": 9519,
+          "sha256": "e576b95610200b8a7ec98bba249b830cc6e65b24450a848d7932c98d7ab8efd5"
+        },
+        {
+          "path": "client/Business/CombatTestClickAttackIntent.cs",
+          "bytes": 6343,
+          "sha256": "1a315ca3fb4ccee7b7da03845cbdbf18c3e0385ec219ac51f358832ed627252a"
+        }
+      ],
+      "receipt_sha256": "c93e93e6a02d18ec0a429c217f7efd76de0069910055d63c391257ab8d1cfcbe",
+      "original_candidate_bindings_sha256": "766ddb11cf34da42b5d7b24009b6bb19be27cf7da6cf55601a8b237e10662f6f",
+      "terminal_elapsed_seconds": 38.469447,
+      "receipt_elapsed_seconds": 38.46764,
+      "diagnostics": {
+        "errors": 0,
+        "warnings": 0,
+        "information": 12
+      },
+      "outputs_not_executed": true,
+      "artifacts": [
+        {
+          "path": "Jianxia2.Client.dll",
+          "bytes": 17033728,
+          "sha256": "050fafd4a093f88e0e969b00f42d4063788a7c3701070d64543d6768de1bdbb7"
+        },
+        {
+          "path": "Jianxia2.Client.pdb",
+          "bytes": 5602124,
+          "sha256": "77476721872ee396e8f26e8c09c436ecc69656c11ceac7baeeb5df7d54fdf280"
+        }
+      ],
+      "log_hashes": [
+        {
+          "path": "compile.stdout.log",
+          "bytes": 3041,
+          "sha256": "6c3fe97dc948928deeb5e60e5688f333da911967b081cf42963b1d9f827ad1cf"
+        },
+        {
+          "path": "compile.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "claim": "Only API/type compilation of recovered fixed26014 + original Combat5/NPC2/Map1; not complete embedded assets/native/full-experience acceptance."
+    }
+  }
+}

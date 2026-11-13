@@ -41,6 +41,20 @@ internal sealed class CombatTestClickAttackIntent
         _pending = new(target, targetPosition, destination, choice, weaponType, expectedMovementSequence,
             minimumPositionRevision, requestedMove, nowMs,reach); RetirementReason = ""; return true;
     }
+    // Separate explicit instances need no synthetic mouse Click calls.
+    internal bool BeginExplicit(CombatTestTargetRef target, Vec3 targetPosition, Vec3 destination,
+        CombatTestAttackChoice choice, int weaponType, long expectedMovementSequence,
+        long minimumPositionRevision, bool requestedMove, long nowMs, double? reach = null)
+    {
+        if (_pending is not null) return false;
+        var before = Selected;
+        Selected = target;
+        if (Begin(target, targetPosition, destination, choice, weaponType, expectedMovementSequence,
+            minimumPositionRevision, requestedMove, nowMs, reach)) return true;
+        Selected = before;
+        return false;
+    }
+
     internal CombatTestAttackPoll Poll(CombatTestTargetRef? currentTarget, Vec3 targetPosition,
         AdventureMovementState? movement, int weaponType, bool contextActive, bool modalOpen,
         bool foreignMutation, bool canCastNow, long nowMs, out CombatTestAttackDispatch? dispatch,double? currentReach=null)

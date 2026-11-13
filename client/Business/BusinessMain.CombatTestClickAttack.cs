@@ -13,6 +13,7 @@ public partial class BusinessMain
 
     private void CancelCombatTestClickAttack(string reason = "cancelled")
     {
+        CancelCombatTestSkillApproach(reason);
         _combatTestClickAttack.Cancel(reason);
         _combatTestClickAttackChoice = null; _combatTestClickAttackLocalSequence = 0;
     }
@@ -65,6 +66,7 @@ public partial class BusinessMain
     }
     private void ProcessCombatTestClickAttack()
     {
+        ProcessCombatTestSkillApproach();
         if (!_combatTestClickAttack.PendingAttack || _combatTestClickAttackChoice is not { } choice) return;
         var target = _adventure?.SelectedCombatTestTarget;
         bool targetCurrent = target is not null && CombatTestTargetCurrent(target, out _);

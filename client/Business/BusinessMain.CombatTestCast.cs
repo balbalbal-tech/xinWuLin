@@ -52,7 +52,7 @@ public partial class BusinessMain
         if(!_adventure.TryHitCombatTest(mouse.Position,out var target))return false;
         // New entity-down supersedes an old approach immediately, before the
         // user releases it. Keep the prior selection for normal two-click use.
-        if(_combatTestClickAttack.PendingAttack)
+        if(_combatTestClickAttack.PendingAttack || _combatTestSkillApproachOwner is not null)
         {
             var selected=_combatTestClickAttack.Selected;CancelCombatTestClickAttack("new_target_pointer_down");
             if(selected is not null)_combatTestClickAttack.Click(selected);

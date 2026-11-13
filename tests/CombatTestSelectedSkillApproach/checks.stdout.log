@@ -1,0 +1,7 @@
+PASS exact_skill_near_and_single_arrival
+PASS cancellation_and_stale_owner_target_skill
+PASS reentrant_new_request_retains_its_owner
+PASS failed_plan_send_and_existing_gate
+PASS owned_feedback_deferred_and_newer_equal_text
+PASS reentrant_notice_preserves_new_intent_feedback
+RESULT groups=6

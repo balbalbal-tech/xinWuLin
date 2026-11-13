@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion><Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><Optimize>false</Optimize>
+    <DebugType>portable</DebugType><Deterministic>true</Deterministic>
+    <RepoRoot>$(MSBuildThisFileDirectory)../..</RepoRoot>
+    <PythonExecutable Condition="'$(PythonExecutable)' == ''">python3</PythonExecutable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;Facade.cs;RealMethods.cs;FeedbackMethods.cs;GlobalUsings.cs" />
+    <Compile Include="../../client/Business/BusinessMain.CombatTestSkillApproach.cs" Link="Real/BusinessMain.CombatTestSkillApproach.cs" />
+    <Compile Include="../../client/Business/CombatTestClickAttackIntent.cs" Link="Real/CombatTestClickAttackIntent.cs" />
+    <Compile Include="../../client/Business/CombatTestAttackPlanner.cs" Link="Real/CombatTestAttackPlanner.cs" />
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedDependencyDirectory)/Jianxia2.Shared.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="MobileWorldProtocol"><HintPath>$(SharedDependencyDirectory)/MobileWorldProtocol.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="MobileAttributeProtocol"><HintPath>$(SharedDependencyDirectory)/MobileAttributeProtocol.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+  <Target Name="ValidateRealSources" BeforeTargets="CoreCompile">
+    <Error Condition="'$(SharedDependencyDirectory)' == ''" Text="Supply SharedDependencyDirectory containing the three real compiled Shared libraries; no substitute DTOs are used." />
+    <Exec Command="&quot;$(PythonExecutable)&quot; -B &quot;$(MSBuildThisFileDirectory)validate_sources.py&quot; --repo &quot;$(RepoRoot)&quot; --shared &quot;$(SharedDependencyDirectory)&quot;" />
+  </Target>
+</Project>
