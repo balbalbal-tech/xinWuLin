@@ -1,0 +1,99 @@
+{
+  "fixed_ref": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+  "fixed_tree": "669c8f74311896cd34394d89e412ea83c435650c",
+  "production_changes": 0,
+  "compiled_sources": [
+    {
+      "path": "shared/GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "path": "shared/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "path": "shared/WorldMapRouteButton.cs",
+      "bytes": 605,
+      "sha256": "f2dd99559e12750e539733efaa23a053634b27e2c1daf885f6b57a741617253c"
+    },
+    {
+      "path": "shared/WorldMapDirectoryLabel.cs",
+      "bytes": 522,
+      "sha256": "597b9d6787fcfca2cc68291a5cead4a8d72fc6af5d77ab58fe24ca77cf8d7de5"
+    },
+    {
+      "path": "fixture/FixtureUi.cs",
+      "bytes": 1670,
+      "sha256": "3773b2ad9457725863bafed673fb2dd4e078563e4268f482217f7529cb25595e"
+    },
+    {
+      "path": "fixture/ControlledView.cs",
+      "bytes": 7733,
+      "sha256": "f3ee5a279f15107787c81f48a5eb261cd0ebd401ca219893a8f651e49c5dfaff"
+    },
+    {
+      "path": "fixture/Program.cs",
+      "bytes": 3996,
+      "sha256": "5286d63b1985b0e3516ce7a676fb7dfeb19f9849114cbf3755dfb1183156945c"
+    }
+  ],
+  "reference_sources": [
+    {
+      "repo_path": "client/UI/ConfiguredWorldMapView.cs",
+      "local": "reference/ConfiguredWorldMapView.cs",
+      "bytes": 63261,
+      "sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04",
+      "git_blob": "686a6f12de5357083caef11cd04d4d817e672404"
+    },
+    {
+      "repo_path": "client/UI/WorldMapCatalog.cs",
+      "local": "shared/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa",
+      "git_blob": "fae228309c945681613fc7ddb51518ba9f838e08"
+    },
+    {
+      "repo_path": "client/UI/WorldMapDirectoryLabel.cs",
+      "local": "shared/WorldMapDirectoryLabel.cs",
+      "bytes": 522,
+      "sha256": "597b9d6787fcfca2cc68291a5cead4a8d72fc6af5d77ab58fe24ca77cf8d7de5",
+      "git_blob": "84de0db718aa818b716326616f0540a2bcfb8fe2"
+    },
+    {
+      "repo_path": "client/UI/WorldMapEntitySearch.cs",
+      "local": "reference/WorldMapEntitySearch.cs",
+      "bytes": 1493,
+      "sha256": "289d30e306868f4574eedd6dbc8e0972ed570f7ee71da1d5855a054da83c0056",
+      "git_blob": "47925fe7417c1a68aa1ec4d73737d6cefc9dc383"
+    },
+    {
+      "repo_path": "client/UI/WorldMapRouteButton.cs",
+      "local": "shared/WorldMapRouteButton.cs",
+      "bytes": 605,
+      "sha256": "f2dd99559e12750e539733efaa23a053634b27e2c1daf885f6b57a741617253c",
+      "git_blob": "77c0bad08ba100e6e2546a1a736b90833c1238a8"
+    }
+  ],
+  "real_methods": [
+    "FillMapList",
+    "Select",
+    "SelectDetail",
+    "Current",
+    "ExperimentalMapAllowed",
+    "Availability"
+  ],
+  "complete_sources": [
+    "WorldMapCatalog.cs (includes WindowState and EntityQuery)",
+    "WorldMapRouteButton.cs",
+    "WorldMapDirectoryLabel.cs"
+  ],
+  "controlled": [
+    "Godot controls/Ui",
+    "BuildWindow",
+    "lifecycle wrappers",
+    "CaptureCurrentMapContext/ResetNpcMarkerLayer"
+  ],
+  "source_freeze_sha256": "5251fe3af3ecf08f65b244a8765ee914ed8bf1c701f5218fcb708e4f59c37458"
+}

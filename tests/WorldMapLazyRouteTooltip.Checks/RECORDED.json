@@ -1,0 +1,91 @@
+{
+  "status": "LAZY_TOOLTIP_CONTROLLED_OBSERVED",
+  "date": "2026-11-13",
+  "fixed_source": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+  "production_changes": 0,
+  "portable_recipe_executed": false,
+  "native": false,
+  "full_View_runtime": false,
+  "new_API_compile": false,
+  "preparation_history": {
+    "r1_executed": false,
+    "r1_static_command_metadata_corrected": true,
+    "CSharp_and_oracle_changed": false
+  },
+  "managed": {
+    "status": "PASSED",
+    "seconds": 1.639,
+    "protected_inputs_unchanged": true,
+    "flows": 8,
+    "observations": 23,
+    "receipt_sha256": "e14d8ec81027ca0680a405460d93a722d280a487d115bfb09b190d022c542fe0",
+    "original_tool_calls_sha256": "9be6293cb0ae64dbc3d65f95f5cb49429a19a26f450bf01732ddc45f56cbb00b",
+    "actual_check_sha256": "e0bb83ea18a018e81354419e8abc69c0e7945954ade32bfad570b103f1b9d39f",
+    "actual_freeze_sha256": "83349115fc6b51b7d4f4d4c53522a20d2ba2e063da127d5489f16e19445db22d",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "plan_sha256": "4fab1617c618aad906222f884a7397a9a50278130b705e095c386e97e109498e",
+    "stages": [
+      {
+        "name": "fixture-csc",
+        "exit_code": 0,
+        "seconds": 1.307,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "stdout": {
+          "path": "logs/fixture-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/fixture-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      },
+      {
+        "name": "fixture-run",
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "925c384f6daf3b8c61002a4c90079ace6e66c274e2197bcaa5ade88489a25b0e",
+        "stdout": {
+          "path": "logs/fixture-run.stdout.log",
+          "bytes": 28282,
+          "sha256": "91da9a48a96501a6fd6c10e1a9f521f814f33f33deb21e8a002c9ad522a7894a",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/fixture-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "fixture.dll",
+        "bytes": 66048,
+        "sha256": "925c384f6daf3b8c61002a4c90079ace6e66c274e2197bcaa5ade88489a25b0e"
+      },
+      {
+        "path": "fixture.pdb",
+        "bytes": 34604,
+        "sha256": "d5797f0024bd0f14a0a8f8a266f2c1a7a787208026d8d85067f6fb928cc75b8a"
+      }
+    ],
+    "comparison": {
+      "observations": 23,
+      "flows": 8,
+      "all_full_strings_and_states_equal": true,
+      "production_changes": 0,
+      "full_View": false,
+      "native": false,
+      "network": false
+    }
+  }
+}

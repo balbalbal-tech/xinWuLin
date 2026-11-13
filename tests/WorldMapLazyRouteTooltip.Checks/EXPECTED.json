@@ -1,0 +1,1242 @@
+[
+  {
+    "Case": "live-near",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：near [出生点 2] · X 10.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "same-button-far",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：far [出生点 3] · X 100.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 90,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "repeat-far",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：far [出生点 3] · X 100.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 90,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "invalid-coordinate",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：near [出生点 2] · X 10.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": null,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "old-row-after-query",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "#3",
+      "RoutesOnly": false,
+      "UniqueResultAction": true,
+      "Rows": [
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "fresh-no-route-row",
+    "Name": "WorldMapSelect_3",
+    "Text": "Island  [3]",
+    "Disabled": false,
+    "TooltipText": "Island · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "Island · \n\nNEW：当前目录未给出首段已可用的跨图路线；不代表原版没有路线。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "#3",
+      "RoutesOnly": false,
+      "UniqueResultAction": true,
+      "Rows": [
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "restored-row-route",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：near [出生点 2] · X 10.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 3,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "old-after-rebuild",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 5,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "fresh-after-rebuild",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：near [出生点 2] · X 10.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 5,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "old-after-catalog",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 6,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "B"
+    }
+  },
+  {
+    "Case": "fresh-after-catalog",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：replacement-near [出生点 2] · X 10.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 6,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "B"
+    }
+  },
+  {
+    "Case": "old-owner-closed",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": false,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": null,
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 5,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 8,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "old-owner-reopened",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 7,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 8,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "fresh-owner-reopened",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：near [出生点 2] · X 10.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 7,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 8,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "target-became-current-closed",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": "",
+    "State": {
+      "Case": "",
+      "Open": false,
+      "Detail": false,
+      "Current": 2,
+      "Selected": 2,
+      "Query": null,
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 5,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 90,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "target-current-old-reopened",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": "",
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 2,
+      "Selected": 2,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 2,
+          "Text": "● End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 7,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 90,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "target-current-fresh",
+    "Name": "WorldMapSelect_2",
+    "Text": "● End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": false,
+    "InCurrentRows": true,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": "",
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 2,
+      "Selected": 2,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 2,
+          "Text": "● End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 7,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 90,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "old-after-close",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": false,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": null,
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 5,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "old-after-reopen",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": false,
+    "Tooltip": "End · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 7,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "fresh-after-reopen",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": false,
+    "TooltipText": "End · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "End · \n\nNEW 传送路线参考（1段）：Start [1] → End [2]\n首段入口：near [出生点 2] · X 10.0 / Z 0.0\n首段入口来源：目录标记：原版传送点\n距首段入口直线约 10.0 坐标单位（不是步行距离，也不是到达证明）。\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": false,
+          "TooltipText": "End · ",
+          "HasRouteTooltip": true
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 7,
+      "RowsGeneration": 2,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "current-static",
+    "Name": "WorldMapSelect_1",
+    "Text": "● Start  [1]",
+    "Disabled": false,
+    "TooltipText": "Start · ",
+    "HasRouteTooltip": false,
+    "InCurrentRows": true,
+    "Tooltip": "Start · ",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": true,
+          "TooltipText": "fixture scope",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "disabled-static",
+    "Name": "WorldMapSelect_2",
+    "Text": "End  [2]",
+    "Disabled": true,
+    "TooltipText": "fixture scope",
+    "HasRouteTooltip": false,
+    "InCurrentRows": true,
+    "Tooltip": "fixture scope",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": true,
+          "TooltipText": "fixture scope",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  },
+  {
+    "Case": "allowed-no-route",
+    "Name": "WorldMapSelect_3",
+    "Text": "Island  [3]",
+    "Disabled": false,
+    "TooltipText": "Island · ",
+    "HasRouteTooltip": true,
+    "InCurrentRows": true,
+    "Tooltip": "Island · \n\nNEW：当前目录未给出首段已可用的跨图路线；不代表原版没有路线。",
+    "StateUnchanged": true,
+    "RawSameMapDescribe": null,
+    "State": {
+      "Case": "",
+      "Open": true,
+      "Detail": false,
+      "Current": 1,
+      "Selected": 1,
+      "Query": "",
+      "RoutesOnly": false,
+      "UniqueResultAction": false,
+      "Rows": [
+        {
+          "Id": 1,
+          "Text": "● Start  [1]",
+          "Disabled": false,
+          "TooltipText": "Start · ",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 2,
+          "Text": "End  [2]",
+          "Disabled": true,
+          "TooltipText": "fixture scope",
+          "HasRouteTooltip": false
+        },
+        {
+          "Id": 3,
+          "Text": "Island  [3]",
+          "Disabled": false,
+          "TooltipText": "Island · ",
+          "HasRouteTooltip": true
+        }
+      ],
+      "EmptyText": null,
+      "NpcQuery": "",
+      "NpcKind": 0,
+      "NpcPage": 0,
+      "Zoom": 0,
+      "ContextCaptures": 0,
+      "MarkerResets": 0,
+      "ViewGeneration": 4,
+      "RowsGeneration": 1,
+      "OwnerEpoch": 7,
+      "X": 0,
+      "Z": 0,
+      "CatalogRevision": "A"
+    }
+  }
+]
