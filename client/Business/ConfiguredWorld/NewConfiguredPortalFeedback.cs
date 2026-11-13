@@ -103,7 +103,7 @@ public static class NewConfiguredPortalFeedback
         string code, bool selected, bool sent, bool multiple)
     {
         if (!current) return new("", "ffffff", false);
-        if (sent) return new(selected ? "[已请求] 等待服务器切图" : "[等待] 已有传送请求处理中", "ffffff", false);
+        if (sent) return new(selected ? "[处理中] 等待服务器切图，请勿重复操作" : "[处理中] 已有传送请求；等待服务器切图，请勿重复操作", "ffffff", false);
         if (!available) return new("[不可通行] " + BlockedLabel(code), "e1b36b", false);
         if (selected) return new("[靠近中] Esc取消传送意图", "a8ffbb", false);
         return new(multiple ? "[可交互] 点击选择目的地" : "[可通行] 点击靠近后请求传送", "72dfff", true);
