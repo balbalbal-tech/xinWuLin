@@ -1,0 +1,64 @@
+{
+  "scope": "NEW_UNSIGNED_MANAGED_IDENTITY_ONLY",
+  "date": "2026-11-13",
+  "platform": "Linux x64",
+  "SDK": "8.0.428",
+  "runtime": "8.0.34",
+  "actual_compile_method": "single csc, two exact original sources, 163 framework references; no NuGet restore or Godot",
+  "compiled_sources": [
+    {
+      "path": "IdentityInspector.cs",
+      "bytes": 6367,
+      "sha256": "70b67b93403dc4acdb87b409ea0b8d7b333a2c6fbe6db916b1adf4cecd6e78ef"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 8997,
+      "sha256": "34b677193972388b7c21169d2a4f7df8b07ad842909c6a236b0158b1ccc026ba"
+    }
+  ],
+  "compile_exit": 0,
+  "managed_exit": 0,
+  "actual_runner_terminal_exit": 0,
+  "read_only_outer_exit": 0,
+  "ordered_check_count": 19,
+  "reported_seconds": 1.271,
+  "original_process_groups_closed": [
+    true,
+    true
+  ],
+  "compiler_stdout_bytes": 0,
+  "compiler_stderr_bytes": 0,
+  "managed_stderr_bytes": 0,
+  "original_managed_stdout": {
+    "bytes": 13364,
+    "sha256": "21f601a4d46480c248de2b7ce1ce0dafb3995667f5f8b804a0b3e9c1a34e795d"
+  },
+  "projection": "Only original run-root prefix replaced with <run-root> recursively in actual parsed JSON; no result values or order changed",
+  "dll": {
+    "bytes": 28672,
+    "sha256": "ab97e76805ecef51632998abfc71919aef5fdaac7cab764b0ab0e9a3db0eec49"
+  },
+  "pdb": {
+    "bytes": 18224,
+    "sha256": "3c381cdd630fbbba9e1b94f81f1b0101d0aada37b8ca2b91fb2a5aed7bfc5a5b"
+  },
+  "changed_declared_copy": {
+    "bytes": 28673,
+    "sha256": "63843bdfa48dd048e9fc24372dcc77cf1c80576ae6b92e664d44f5951063f3df"
+  },
+  "observed_loaded_mvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+  "observed_loaded_full_name": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "independent_source_and_actual_review_accepted": true,
+  "independent_raw_PE_PDB_reader_executed": false,
+  "portable_msbuild_wrapper_executed": false,
+  "production_modified": false,
+  "native16_or_Godot_proven": false,
+  "bookkeeping_error_preserved": {
+    "exit": 127,
+    "reason": "Extra heredoc delimiter after successful saving of two evidence records; subsequent read-only rehash confirmed both records and eleven targets unchanged",
+    "runtime_retry": false,
+    "records_rewritten": false
+  },
+  "excluded": "SDK/binary files, internal grants and machine-specific supervisor data are not distributed; old missing Prefab/native16 evidence is not reconstructed"
+}

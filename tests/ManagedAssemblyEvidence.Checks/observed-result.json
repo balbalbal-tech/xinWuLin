@@ -1,0 +1,351 @@
+{
+  "schema": "managed-assembly-evidence-checks-v1",
+  "status": "PASS",
+  "checks": [
+    {
+      "label": "stream_location_is_empty",
+      "evidence": {
+        "actual_location": ""
+      }
+    },
+    {
+      "label": "stream_loaded_metadata_and_explicit_disk",
+      "evidence": {
+        "Status": "LOADED_METADATA_AND_DECLARED_FILE_ACCEPTED",
+        "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "LoadedLocation": "",
+        "LoadedLocationEmpty": true,
+        "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+        "DeclaredFileBytes": 28672,
+        "DeclaredFileSha256": "ab97e76805ecef51632998abfc71919aef5fdaac7cab764b0ab0e9a3db0eec49",
+        "DeclaredFileFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "DeclaredFileMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "DiskHashIsLoadedMemoryHash": false,
+        "MappedBackingPathProven": false
+      }
+    },
+    {
+      "label": "path_loaded_location_matches_explicit_disk",
+      "evidence": {
+        "Status": "LOADED_METADATA_AND_DECLARED_FILE_ACCEPTED",
+        "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "LoadedLocation": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+        "LoadedLocationEmpty": false,
+        "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+        "DeclaredFileBytes": 28672,
+        "DeclaredFileSha256": "ab97e76805ecef51632998abfc71919aef5fdaac7cab764b0ab0e9a3db0eec49",
+        "DeclaredFileFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "DeclaredFileMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "DiskHashIsLoadedMemoryHash": false,
+        "MappedBackingPathProven": false
+      }
+    },
+    {
+      "label": "empty_location_requires_explicit_file_not_backing_claim",
+      "evidence": {
+        "Status": "LOADED_METADATA_AND_DECLARED_FILE_ACCEPTED",
+        "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "LoadedLocation": "",
+        "LoadedLocationEmpty": true,
+        "DeclaredFilePath": "<run-root>/case-files/declared-copy.dll",
+        "DeclaredFileBytes": 28672,
+        "DeclaredFileSha256": "ab97e76805ecef51632998abfc71919aef5fdaac7cab764b0ab0e9a3db0eec49",
+        "DeclaredFileFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "DeclaredFileMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "DiskHashIsLoadedMemoryHash": false,
+        "MappedBackingPathProven": false
+      }
+    },
+    {
+      "label": "wrong_declared_hash",
+      "evidence": {
+        "code": "disk_sha_mismatch",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "DeclaredFileBytes": 28672,
+          "DeclaredFileSha256": "ab97e76805ecef51632998abfc71919aef5fdaac7cab764b0ab0e9a3db0eec49",
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "wrong_expected_mvid",
+      "evidence": {
+        "code": "loaded_mvid_mismatch",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "wrong_expected_full_name",
+      "evidence": {
+        "code": "loaded_full_name_mismatch",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "nonempty_location_cannot_use_alternate_file",
+      "evidence": {
+        "code": "loaded_location_differs",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "LoadedLocationEmpty": false,
+          "DeclaredFilePath": "<run-root>/case-files/declared-copy.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "missing_explicit_file",
+      "evidence": {
+        "code": "declared_file_unreadable_or_invalid",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/case-files/missing.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "relative_explicit_path",
+      "evidence": {
+        "code": "declared_path_not_absolute",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "declared-copy.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "noncanonical_explicit_path",
+      "evidence": {
+        "code": "declared_path_not_canonical",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/case-files/./declared-copy.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "zero_expected_size",
+      "evidence": {
+        "code": "expected_size_bound",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "too_large_expected_size",
+      "evidence": {
+        "code": "expected_size_bound",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "wrong_expected_length",
+      "evidence": {
+        "code": "disk_size_mismatch",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "DeclaredFileBytes": 28672,
+          "DeclaredFileSha256": "ab97e76805ecef51632998abfc71919aef5fdaac7cab764b0ab0e9a3db0eec49",
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "malformed_expected_sha",
+      "evidence": {
+        "code": "expected_sha_format",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/ManagedAssemblyEvidence.Checks.dll",
+          "DeclaredFileBytes": null,
+          "DeclaredFileSha256": null,
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "matching_hash_does_not_make_invalid_pe_valid",
+      "evidence": {
+        "code": "declared_file_unreadable_or_invalid",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/case-files/not-a-pe.dll",
+          "DeclaredFileBytes": 4,
+          "DeclaredFileSha256": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "post_load_disk_change_rejected_by_original_contract",
+      "evidence": {
+        "code": "disk_size_mismatch",
+        "evidence": {
+          "Status": "LOADED_METADATA_OBSERVED_DISK_UNCHECKED",
+          "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+          "LoadedLocation": "",
+          "LoadedLocationEmpty": true,
+          "DeclaredFilePath": "<run-root>/case-files/declared-copy.dll",
+          "DeclaredFileBytes": 28673,
+          "DeclaredFileSha256": "63843bdfa48dd048e9fc24372dcc77cf1c80576ae6b92e664d44f5951063f3df",
+          "DeclaredFileFullName": null,
+          "DeclaredFileMvid": null,
+          "DiskHashIsLoadedMemoryHash": false,
+          "MappedBackingPathProven": false
+        }
+      }
+    },
+    {
+      "label": "changed_declared_file_can_match_metadata_without_proving_loaded_bytes",
+      "evidence": {
+        "Status": "LOADED_METADATA_AND_DECLARED_FILE_ACCEPTED",
+        "LoadedFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "LoadedMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "LoadedLocation": "",
+        "LoadedLocationEmpty": true,
+        "DeclaredFilePath": "<run-root>/case-files/declared-copy.dll",
+        "DeclaredFileBytes": 28673,
+        "DeclaredFileSha256": "63843bdfa48dd048e9fc24372dcc77cf1c80576ae6b92e664d44f5951063f3df",
+        "DeclaredFileFullName": "ManagedAssemblyEvidence.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "DeclaredFileMvid": "0d78e7bf-ffd2-4299-a65b-c913c0cae081",
+        "DiskHashIsLoadedMemoryHash": false,
+        "MappedBackingPathProven": false
+      }
+    },
+    {
+      "label": "original_declared_file_and_supplied_stream_bytes_unchanged",
+      "evidence": null
+    }
+  ],
+  "load_input_sha256": "ab97e76805ecef51632998abfc71919aef5fdaac7cab764b0ab0e9a3db0eec49",
+  "load_input_bytes": 28672,
+  "load_input_hash_is_loaded_memory_hash": false,
+  "loaded_memory_image_hash_proven": false,
+  "mapped_backing_path_proven": false,
+  "native16_or_Godot_executed": false,
+  "scope": "new ordinary unsigned managed fixture identity semantics only; not production/native evidence"
+}

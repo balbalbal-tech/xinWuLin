@@ -1,0 +1,24 @@
+{
+  "schema": "managed-identity-expected-v1",
+  "ordered_labels": [
+    "stream_location_is_empty",
+    "stream_loaded_metadata_and_explicit_disk",
+    "path_loaded_location_matches_explicit_disk",
+    "empty_location_requires_explicit_file_not_backing_claim",
+    "wrong_declared_hash",
+    "wrong_expected_mvid",
+    "wrong_expected_full_name",
+    "nonempty_location_cannot_use_alternate_file",
+    "missing_explicit_file",
+    "relative_explicit_path",
+    "noncanonical_explicit_path",
+    "zero_expected_size",
+    "too_large_expected_size",
+    "wrong_expected_length",
+    "malformed_expected_sha",
+    "matching_hash_does_not_make_invalid_pe_valid",
+    "post_load_disk_change_rejected_by_original_contract",
+    "changed_declared_file_can_match_metadata_without_proving_loaded_bytes",
+    "original_declared_file_and_supplied_stream_bytes_unchanged"
+  ]
+}
