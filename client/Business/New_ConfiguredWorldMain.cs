@@ -135,6 +135,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     public override void _Process(double delta)
     {
+        RefreshNpcReadPendingNotice();
         if(gracefulExitStarted){worldMap?.RefreshPortalIntentNotice();TickGracefulExit();return;}
         RefreshHeaderTooltip();RefreshExplorerStop(delta);
         if(exiting||configuration is null){worldMap?.RefreshPortalIntentNotice();return;}
@@ -521,7 +522,11 @@ public partial class NewConfiguredWorldMain:Node
             var target=roster.SingleOrDefault(x=>x.Entity.EntityId==npcClient.Menu.EntityId&&x.Alive&&x.Entity.IsNpc);
             if(target is null)return;CloseNpc();worldMap.Close();guide1203.OpenNpc(target,key.EndsWith(":publisher",StringComparison.Ordinal)?NewConfiguredGuideAction.Accept:NewConfiguredGuideAction.Submit);return;
         }
-        CloseNpcStatus();npcView.SetPending(true);_=connection.SendAsync(NewConfiguredNpcReadProtocol.Read,npcClient.Read(position,key,page));
+        CloseNpcStatus();npcView.SetPending(true);
+        var npcReadTransport=connection;int npcReadOwner=generation,npcReadReceiveGeneration=npcReadTransport.CaptureReceiveLease().Generation;
+        var npcReadRequest=npcClient.Read(position,key,page);
+        _=npcReadTransport.SendAsync(NewConfiguredNpcReadProtocol.Read,npcReadRequest);
+        PresentNpcReadPending(npcReadRequest,npcReadOwner,npcReadTransport,npcReadReceiveGeneration);
     }
     private void AcceptNpc(NewConfiguredNpcReadResult value)
     {
@@ -565,7 +570,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void Fail(string reason)
     {if(gracefulExitStarted){RecordGracefulApplicationFault(reason);return;}RetireDefault1267Session();RetireExplorerStop();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);RetirePlayerHealthSession();npcStatusClient.Invalidate();manualLevel?.Invalidate();guide1203?.Invalidate();guideServerGeneration=0;combatJoined=false;generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
-    public override void _ExitTree(){if(gracefulExitStarted){ExitGracefulTree();return;}RetireDefault1267Session();RetireRecordedQuestJournalSession();RetireTrainingEquipmentSession();RetireOrdinaryWarningSession();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);CancelNpcApproach();genericTalk?.Invalidate(false);talkFamilyView?.Invalidate(false);ClearKillTaskContact(false);ClearTalkFamilyEntry();playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
+    public override void _ExitTree(){npcReadPendingNotice=null;if(gracefulExitStarted){ExitGracefulTree();return;}RetireDefault1267Session();RetireRecordedQuestJournalSession();RetireTrainingEquipmentSession();RetireOrdinaryWarningSession();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);CancelNpcApproach();genericTalk?.Invalidate(false);talkFamilyView?.Invalidate(false);ClearKillTaskContact(false);ClearTalkFamilyEntry();playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
 }
 
 

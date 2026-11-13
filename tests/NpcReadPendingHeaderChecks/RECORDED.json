@@ -1,0 +1,183 @@
+{
+  "api": {
+    "Cancel29_included": false,
+    "Client_component_sources": 1538,
+    "artifacts": [
+      {
+        "bytes": 17021440,
+        "path": "Jianxia2.Client.dll",
+        "sha256": "9941178904f7947b7be124f459c7a59175ee9b53f8d0c11e802c30a25ffb622c"
+      },
+      {
+        "bytes": 9291056,
+        "path": "Jianxia2.Client.pdb",
+        "sha256": "5dcc9ca55af6e01fd6aec36165e983cbde457907a914a6be74c0932b66f4d8b0"
+      }
+    ],
+    "compiler_wrapper_sources": 1,
+    "diagnostics": {
+      "errors": 0,
+      "info": 12,
+      "warnings": 0
+    },
+    "donor_boundary": "Three fixed prerequisite library stages passed; their earlier whole window FAILED on Client OOM, not relabeled. No resource-complete runtime library claim.",
+    "fixed_base": "5246461b7d861ad968caa92a8900a1adea98e744",
+    "full_inventory_attached": false,
+    "full_resource_completeness": false,
+    "generated_excerpts": {
+      "Main_full_file": {
+        "bytes": 204517,
+        "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+        "sha256": "65731390edfc50e3d8aa6b1aa1428a1032859551da31bdde4a341d86f8fd5598"
+      },
+      "Main_methods": {
+        "ReadNpc": "if (method == MethodName.@ReadNpc && args.Count == 2) {\n            @ReadNpc(global::Godot.NativeInterop.VariantUtils.ConvertTo<string>(args[0]), global::Godot.NativeInterop.VariantUtils.ConvertTo<int>(args[1]));\n            ret = default;\n            return true;\n        }",
+        "RefreshNpcReadPendingNotice": "if (method == MethodName.@RefreshNpcReadPendingNotice && args.Count == 0) {\n            @RefreshNpcReadPendingNotice();\n            ret = default;\n            return true;\n        }"
+      },
+      "Npc_View_ScriptPath": "﻿using Godot;\nnamespace Jianxia2.Client.UI {\n\n[ScriptPathAttribute(\"res://UI/NewConfiguredNpcReadView.cs\")]\npartial class NewConfiguredNpcReadView\n{\n}\n\n}\n",
+      "Npc_View_full_file": {
+        "bytes": 156,
+        "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.UI.NewConfiguredNpcReadView_ScriptPath.generated.cs",
+        "sha256": "9beb0863b007ff13f863909d9620760808d789f58be16abe430e0f077632c971"
+      },
+      "excerpt_is_not_whole_Main_file": true
+    },
+    "known_files": 1844,
+    "original_actual_report_sha256": "122f7cacdd0d8a6989db530ef32e1a4352c86cebe82fd78062935a1c53783bde",
+    "original_inventory_entries": 2480,
+    "original_receipt_sha256": "08d02aa411dc3c82c64a1959ba5b8bfda959589199d61f21d490d1a95b03df37",
+    "original_tool_calls_sha256": "43138950418d004f06e61fd2a2908217fefc61a5c765b8e7faf9ecbfcc27f959",
+    "output_DLL_executed": false,
+    "pins": 6051,
+    "projection_rule": "Only the canonical source-root prefix was removed from API stdout; original and projected SHA/bytes are separate. No diagnostic lines removed.",
+    "raw_PDB_source_binding_proof": false,
+    "raw_graph_manifest_sha256": "18de01f2aec5238801d58f3bc8b384632fdd36696063724a13fc088a9f6ddc47",
+    "references": 167,
+    "roles": {
+      "GodotPluginsInitializerGenerator": 1,
+      "ScriptMethodsGenerator": 418,
+      "ScriptPathAttributeGenerator": 389,
+      "ScriptPropertiesGenerator": 418,
+      "ScriptPropertyDefValGenerator": 418,
+      "ScriptRegistrarGenerator": 0,
+      "ScriptSerializationGenerator": 418,
+      "ScriptSignalsGenerator": 418
+    },
+    "seconds": 42.751,
+    "stage": {
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "exit_code": 0,
+      "name": "client_compile_only",
+      "original_stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3833,
+        "sha256": "df5d737825e2e67a7926809a7a46758d0c0698974507e308d3fd62ede8879957"
+      },
+      "process_group_closed": true,
+      "seconds": 42.244,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/api.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2189,
+        "path": "logs/api.stdout.log",
+        "sha256": "d7854c9d2ea4509906078082e41f8a943f7c4ff73703d5f8467fb4e459eb86e1"
+      },
+      "termination_reason": null
+    },
+    "status": "PASSED_COMPILE_ONLY"
+  },
+  "controlled": {
+    "BCL_refs": 163,
+    "artifacts": [
+      {
+        "bytes": 38400,
+        "path": "NpcReadPendingHeaderChecks.dll",
+        "sha256": "c724675037a5ccf23962244c23eb269401ea62b4aed384752db0a8754e344f75"
+      },
+      {
+        "bytes": 26784,
+        "path": "NpcReadPendingHeaderChecks.pdb",
+        "sha256": "b349d358bd0e2b3495f59cdbcf837dcb7bec408a8db9b41f4e7a8c2282b8a75d"
+      }
+    ],
+    "expected_lines": [
+      "CHECK ordinary_read_before_candidate_and_exact_order",
+      "CHECK read_failure_and_non_current_request",
+      "CHECK repeat_tick_and_same_text_new_write",
+      "CHECK manual_close_next_frame_exact_restore",
+      "CHECK reply_headers_and_request_replacement",
+      "CHECK scope_loss_label_and_exit_boundaries",
+      "CHECK present_setter_reentry_no_orphan_or_old_record",
+      "CHECK retirement_setter_reentry_preserves_new_request",
+      "PASS 8 NPC_READ_PENDING_HEADER_CHECKS"
+    ],
+    "groups": 8,
+    "original_actual_report_sha256": "e46dca743072844224a85e16c579ac5ac94debb8ce06aa231e5ce194e36ce9bd",
+    "original_receipt_sha256": "295065b0d793eeec89ac6a8735cae577eebc4bf141e7e75db89939ebddca449a",
+    "original_tool_calls_sha256": "01bb0401f19725e7752accf7eefbf9d251acbb319f1f23530023b20a3586cafa",
+    "pins": 431,
+    "plan_sha256": "a60824979da1ceec15ec3d6454ae148740565662f66c678c3a8168ca88d67de9",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "seconds": 1.236,
+    "sources": 9,
+    "stages": [
+      {
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "name": "compile",
+        "process_group_closed": true,
+        "seconds": 0.855,
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/compile.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 129,
+          "path": "logs/compile.stdout.log",
+          "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+        },
+        "termination_reason": null
+      },
+      {
+        "executed_input_sha256": "c724675037a5ccf23962244c23eb269401ea62b4aed384752db0a8754e344f75",
+        "exit_code": 0,
+        "name": "notice",
+        "process_group_closed": true,
+        "seconds": 0.051,
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/notice.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 414,
+          "path": "logs/notice.stdout.log",
+          "sha256": "2e07802e522ef72eb038898b95185af08a100408784fc082f7760c3e70988b92"
+        },
+        "termination_reason": null
+      }
+    ],
+    "status": "PASSED"
+  },
+  "schema": "npc-pending-read-header-record-v1",
+  "scope": {
+    "Main_or_native_or_network_executed": false,
+    "control_doubles": [
+      "State.Read",
+      "transport",
+      "View",
+      "Godot Label",
+      "position"
+    ],
+    "earlier_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS",
+    "group_cleanup": "Runner process-group-closed plus later empty SDK process snapshot only; no cross-exec PID-start/flock/RSS claim.",
+    "real_State_Read_and_catalog": false
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "SDK_or_native_executed": false,
+  "accept_actual": {
+    "SDK_or_native_executed": false,
+    "accept": [
+      {
+        "output": {
+          "Main_execution": false,
+          "core_groups": 8,
+          "fixture_sources": 9,
+          "fullClient_compilation": false,
+          "negative_fences": 2,
+          "real_catalog": false,
+          "status": "RECORDED_CORE_EVIDENCE_VERIFIED"
+        },
+        "source": "before",
+        "status": "PASS_UNMODIFIED_READER_IN_MEMORY_FILE_MAPPING"
+      },
+      {
+        "output": {
+          "Main_execution": false,
+          "core_groups": 8,
+          "fixture_sources": 9,
+          "fullClient_compilation": false,
+          "negative_fences": 2,
+          "real_catalog": false,
+          "status": "RECORDED_CORE_EVIDENCE_VERIFIED"
+        },
+        "source": "candidate",
+        "status": "PASS_UNMODIFIED_READER_IN_MEMORY_FILE_MAPPING"
+      }
+    ],
+    "accept_reader_git_blob": "e8432693295dcb1a1ff989d086475b563a38f9c7",
+    "accept_reader_sha256": "dd5e6544ce2ff717b48511887e507d97ef593f537a432f870d1b447ed90c17c5",
+    "unchanged_methods": [
+      {
+        "method": "private void AcceptNpc(",
+        "sha256": "11c34c496b50bad49e498e8daa7647f931d16737988a1dce446285c1d34bb886",
+        "unchanged": true
+      },
+      {
+        "method": "private void Move(",
+        "sha256": "c2b20358bada50e6db3d9e84f3775423dab4a26056b357fb64570736679e6a02",
+        "unchanged": true
+      },
+      {
+        "method": "private void FlushMove(",
+        "sha256": "151ddaf9f2b0f284ea1e786d1b3fcbb69186a1851bf845330c426882ce6fea53",
+        "unchanged": true
+      },
+      {
+        "method": "private void SelectPortal(",
+        "sha256": "62e5b12dd6c4ec0de42abba3b27beac6856e5f1f3cf7c27f5861893e672f3f9b",
+        "unchanged": true
+      }
+    ]
+  },
+  "conclusions": [
+    {
+      "result": "Unmodified public reader passed before/candidate via explicit in-memory production file mapping. Exact Accept prefix and State/helper/protocol unchanged.",
+      "test": "NpcAcceptExpiryCoreNoCatalog"
+    },
+    {
+      "result": "Default fixed fixtures unaffected. Optional --repo-root wholeMain SHA 8ad6... already differs from the current before 0992...; README explicitly requires the matching historical candidate. No migration.",
+      "test": "NpcApproachNoticeChecks"
+    },
+    {
+      "result": "WholeMain historical identity gates already reject current before as well as candidate. Keep immutable historical sources/logs/checkers. Not a new behavioral regression.",
+      "test": "NpcReadEntryExpiry / NpcReadTimeoutNotice"
+    },
+    {
+      "result": "Copied fixture/log reader independent of current Main; exact narrow guard describes its earlier one-line stage. No fixture rerun.",
+      "test": "NpcRejectionOwnerChecks"
+    },
+    {
+      "result": "Source-linked SourceMotion.cs, not Main.cs; no changed input. Old native/OS routing fixture not rerun.",
+      "test": "ConfiguredApplicationFocusRetirement"
+    },
+    {
+      "result": "Relevant Main Move/FlushMove/SelectPortal unchanged; log-only and fixed-fixture readers unaffected. No whole engine rerun.",
+      "test": "ExplorerStopReceiptChecks / ExplorerStopPendingChecks"
+    },
+    {
+      "result": "Source collectors use globs and include the new partial. Old engine/resource preparers not run.",
+      "test": "WorldMapMainPortalDispatch / NewConfiguredNpcInteraction"
+    },
+    {
+      "result": "Historical recorded native fixture; no current Python Main hash assertion in the inspected directory. Not rerun.",
+      "test": "RecordedJournalMainNotice"
+    }
+  ],
+  "fixed_ref": "e6d6528ae49d07877fb7088c460dedd515008299",
+  "legacy_checker_edits": [],
+  "read_files": [
+    {
+      "git_blob": "5e77cdc70992fdf07e63fcc233dd87a3471498bb",
+      "path": "tests/NpcApproachNoticeChecks/verify_recorded.py"
+    },
+    {
+      "git_blob": "a5b3ce770dbd54244ba85cb3b70aca25c6767c88",
+      "path": "tests/NpcApproachNoticeChecks/README.md"
+    },
+    {
+      "git_blob": "a6d7fa4aab1032aed22fe12ab5a41cfa1c10ec44",
+      "path": "tests/NpcApproachNoticeChecks/SOURCE-BINDINGS.json"
+    },
+    {
+      "git_blob": "2448997e0709e8139fc304912b8cbf2feb85dc01",
+      "path": "tests/NpcReadEntryExpiry/validate_source.py"
+    },
+    {
+      "git_blob": "b31ad9a3639061469b780cb97d5b268462f0990d",
+      "path": "tests/NpcReadEntryExpiry/validate_portal_compatibility.py"
+    },
+    {
+      "git_blob": "afc259aa66cdcf6030d0faa92510273bddef3d59",
+      "path": "tests/NpcReadEntryExpiry/README.md"
+    },
+    {
+      "git_blob": "2448a6f4fe2fee4883499c4602d9420b2d199253",
+      "path": "tests/NpcReadTimeoutNotice/validate_portal_compatibility.py"
+    },
+    {
+      "git_blob": "1695d7b16ee1e5faa315e1816772aa3f4278a1ee",
+      "path": "tests/NpcReadTimeoutNotice/README.md"
+    },
+    {
+      "git_blob": "e8432693295dcb1a1ff989d086475b563a38f9c7",
+      "path": "tests/NpcAcceptExpiryCoreNoCatalog/validate_evidence.py"
+    },
+    {
+      "git_blob": "655dd640444b7bb5cbf450acfe81dbfefffce48b",
+      "path": "tests/NpcAcceptExpiryCoreNoCatalog/README.md"
+    },
+    {
+      "git_blob": "d71b3d0b99d3f73399a9db1e1faeddbef71f46d6",
+      "path": "tests/NpcRejectionOwnerChecks/validate_recorded.py"
+    },
+    {
+      "git_blob": "fb3c7dc9b75759f0bf79ada6261c38fc57dc8f5c",
+      "path": "tests/NpcRejectionOwnerChecks/narrow_guard.py"
+    },
+    {
+      "git_blob": "e125817a493ebc51e5d3bbfd502a57321e18c4af",
+      "path": "tests/NpcRejectionOwnerChecks/README.md"
+    },
+    {
+      "git_blob": "9b60ea718b9208c43a690bfa0baf6822152abf9f",
+      "path": "tests/WorldMapMainPortalDispatch/prepare.py"
+    },
+    {
+      "git_blob": "4dc85e0cf7833a377ec8030c4e192b9892573cd8",
+      "path": "tests/NewConfiguredNpcInteraction/prepare.py"
+    },
+    {
+      "git_blob": "5e136ac6edf6628bbda269bfd867a4d9f3fba374",
+      "path": "tests/ConfiguredApplicationFocusRetirement/verify_inputs.py"
+    },
+    {
+      "git_blob": "67cdb5104e3418971173ca0b6918a58f2fb2cb24",
+      "path": "tests/ConfiguredApplicationFocusRetirement/README.md"
+    },
+    {
+      "git_blob": "ae60f2816979aaf5b3ac3153e13094d12a090445",
+      "path": "tests/ExplorerStopPendingChecks/validate_logs.py"
+    },
+    {
+      "git_blob": "71648509269d02c76eef1099873b02eb968d65a7",
+      "path": "tests/ExplorerStopReceiptChecks/validate_recorded.py"
+    }
+  ],
+  "recursive_tree_attempts": "Two read-only Transport closed errors; used nonrecursive root and selected subtrees, no mutation.",
+  "root_entries": 2057,
+  "root_truncated": false,
+  "scope": "Targeted source-reader audit, not an exhaustive run of the repository tests.",
+  "tests_root_tree": "29cd12033e3029f53d6ab1934589c2bf192d3d7b"
+}
