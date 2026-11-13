@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "variant": "before",
+  "status": "PASSED",
+  "groups": [
+    {
+      "Label": "current_owner_max_only_update_retains_old_summary",
+      "Assertions": 4
+    }
+  ],
+  "details": [
+    "provided_old_and_next_inventory_valid",
+    "before_stores_new_snapshot",
+    "before_does_not_refresh_capacity_snapshot",
+    "before_summary_retains_prior_limit"
+  ],
+  "group_count": 1,
+  "assertions": 4,
+  "error": null,
+  "scope": "Exact complete UI Observe method, whole inventory gate/summary and State/Item records; explicit UI and unused peripheral DTO doubles. No native, original construction, requests or server admission."
+}

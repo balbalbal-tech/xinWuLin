@@ -1,0 +1,632 @@
+{
+  "projection": "Selected exact results with recursive fixed path tokens. Full generated/document ledgers omitted; original file hashes and canonical ledger digests retained. Not original JSON bytes.",
+  "originals": {
+    "compile_result": "2a70485d0aaafc1f05b69290ef1c21e7a631cce55ad6c3837c2e25a10c5d280c",
+    "raw_result": "ba94dd64f71c124bec3dc423779986eb2f537af0857334118bd835ab9bcc170d",
+    "original_calls": "8ba117d6e3c7c99cffaccef428aed98ea652cab5d097ccf81fe9ce2cbf151931",
+    "original_receipt": "65109985b0840536b080332ac0b42e1613396ff8fea72ee225ec4f43475971f3",
+    "original_consumer": "f69faa61bed37221b1b8de6fe1d9d0e96a7c56718ce25ee12c8f77e60f0bad97",
+    "reviewed_consumer": "a5e18223c17143a3f2876cde4d59b4b3c5ad5fcc054b063efbc285115c91a85d",
+    "successor_result": "6b39f2bf163b54bf3fbb7e327d85754786452582737ccac581ccecce36f55d22",
+    "generator_rule": "b44f84f7b015c4d55f433c5815139067126837525bdc5b2214ef66997609f4d3"
+  },
+  "receipt": {
+    "status": "PASSED",
+    "scope": "Known Client official API csc only; clean fixed11a plus sole capacity observer. Not a full resource build, no output DLL/native/Main/Host/network/Auth/Store execution.",
+    "plan_sha256": "f89279573b1511f1dd7d72bc299788133cbbb70bdea697c3291f3728fef5f08d",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T14:48:10Z",
+    "commands": [
+      {
+        "name": "client_compile_only",
+        "argv": [
+          "@SDK@/dotnet",
+          "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@@API@/client.rsp"
+        ],
+        "stdout": "@API@/client_compile_only.stdout.log",
+        "stderr": "@API@/client_compile_only.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "pid": 5,
+        "exit_code": 0,
+        "seconds": 43.145,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "ed66f81a38ddb6628bc3afcf0f40b1bb629239be78b53b50d06a5419a197bfa0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 3953,
+        "stderr_bytes": 0
+      }
+    ],
+    "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "@API@/Jianxia2.Client.dll",
+        "bytes": 17017856,
+        "sha256": "d95491661300d4ec4faa611080c5df3833344cd807d2f71837c40356c7ff2a26"
+      },
+      {
+        "path": "@API@/Jianxia2.Client.pdb",
+        "bytes": 9288628,
+        "sha256": "a115d291728b43f351405059f545eb3dac4c96411276d54da4496b60c81f540e"
+      }
+    ],
+    "seconds": 43.453,
+    "completed_utc": "2026-11-13T14:48:53Z"
+  },
+  "compile": {
+    "status": "SOLE_11A_CAPACITY_KNOWN_CLIENT_COMPILE_ACCEPTED",
+    "fixed_base": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+    "production_candidate_files": 1,
+    "inputs": 2258,
+    "references": 167,
+    "Client_sources": 1537,
+    "support_sources": 1,
+    "seconds": 43.453,
+    "warning_count": 0,
+    "error_count": 0,
+    "diagnostics": [
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/Business/New_ConfiguredWorldMain.Character.cs(24,5): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/Business/New_ConfiguredWorldMain.Character.cs(24,64): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/Business/New_ConfiguredWorldMain.Character.cs(24,98): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/Business/New_ConfiguredWorldMain.Character.cs(25,5): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/Business/New_ConfiguredWorldMain.Character.cs(25,53): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/Business/New_ConfiguredWorldMain.Character.cs(26,8): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/Business/New_ConfiguredWorldMain.Character.cs(26,23): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/UI/GameUi.SourceConfiguration.cs(16,13): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/UI/GameUi.SourceConfiguration.cs(16,70): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/UI/GameUi.SourceConfiguration.cs(16,84): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/UI/GameUi.SourceConfiguration.cs(16,96): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      },
+      {
+        "severity": "info",
+        "code": "CS9258",
+        "line": "@SOURCE@/client/UI/GameUi.SourceConfiguration.cs(16,110): info CS9258: 'field' is a contextual keyword in property accessors starting in language version preview. Use '@field' instead."
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "@API@/Jianxia2.Client.dll",
+        "bytes": 17017856,
+        "sha256": "d95491661300d4ec4faa611080c5df3833344cd807d2f71837c40356c7ff2a26"
+      },
+      {
+        "path": "@API@/Jianxia2.Client.pdb",
+        "bytes": 9288628,
+        "sha256": "a115d291728b43f351405059f545eb3dac4c96411276d54da4496b60c81f540e"
+      }
+    ],
+    "outputs_executed": false,
+    "native_executed": false,
+    "resource_complete_build": false,
+    "asset_Csharp_exhaustiveness": false,
+    "published_11a_cumulative_source_included": true,
+    "generated_count": 2480,
+    "generated_inventory_canonical_sha256": "1ff0ee3a6f2659daab33d4954f31b6185dee4d4c86ecfaa0b3dcc3c15911051f",
+    "logs": [
+      {
+        "public_file": "api-client_compile_only.stdout.log",
+        "public_bytes": 2297,
+        "public_sha256": "abd29c2a484a9c7eddd62c8188c7f745fecd7f2fbbf4f089a3bb4b96dedb6266",
+        "original_bytes": 3953,
+        "original_sha256": "ed66f81a38ddb6628bc3afcf0f40b1bb629239be78b53b50d06a5419a197bfa0",
+        "path_projection_only": true
+      },
+      {
+        "public_file": "api-client_compile_only.stderr.log",
+        "public_bytes": 0,
+        "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original_bytes": 0,
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path_projection_only": true
+      }
+    ]
+  },
+  "raw": {
+    "status": "NEW_11A_CAPACITY_CLIENT_RAW_SOURCE_BINDING_ACCEPTED",
+    "fixed_base": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+    "fixed_tree": "9bb676c0916d403f8c9136ea26afd7fff12dd5cd",
+    "production_candidate_files": 1,
+    "assembly_identity": {
+      "name": "Jianxia2.Client",
+      "full_name": "Jianxia2.Client, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "1829f2f6-2dfd-49ea-aaf3-2453ee8bc7f9",
+      "public_key_token": "null"
+    },
+    "PE_SHA256": "d95491661300d4ec4faa611080c5df3833344cd807d2f71837c40356c7ff2a26",
+    "PDB_SHA256": "a115d291728b43f351405059f545eb3dac4c96411276d54da4496b60c81f540e",
+    "PE_CodeView": {
+      "type": 2,
+      "stamp": 3312193383,
+      "size": 184,
+      "guid": "ac395e37-f4dd-4dad-95c6-cacfd0a52855",
+      "age": 1,
+      "path": "@API@/Jianxia2.Client.pdb"
+    },
+    "PDB_id": "375e39acddf4ad4d95c6cacfd0a52855670f6cc5",
+    "PDB_deterministic_sha256": "375e39acddf4ad9dd5c6cacfd0a52855670f6c454ff6a4f4acb7b7c89783e18f",
+    "PDB_deterministic_hash_scope": "PDB with declared 20-byte #Pdb content ID zeroed, not whole-file SHA",
+    "source_documents": 1538,
+    "generated_documents": 2480,
+    "embedded_documents": 4018,
+    "selected_method_bindings": [
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "ObserveLifeSkillJournal",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10902,
+        "RVA": 1204528,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "OpenLifeSkillJournal",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10903,
+        "RVA": 1204644,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "RenderLifeSkillJournal",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10904,
+        "RVA": 1204768,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "LifeSkillJournalPanelCurrent",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10909,
+        "RVA": 1207432,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "SelectLifeSkillJournalRow",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10910,
+        "RVA": 1207512,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "PresentLifeSkillJournalDetails",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10911,
+        "RVA": 1207692,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "SetLifeSkillDetailTitle",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10912,
+        "RVA": 1208036,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "BindLifeSkillJournal",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10913,
+        "RVA": 1208240,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "ResetLifeSkillJournal",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10914,
+        "RVA": 1208480,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "ValidateLifeSkillRowPool",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10905,
+        "RVA": 1206520,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "RetireLifeSkillRows",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10906,
+        "RVA": 1206760,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "FailLifeSkillRows",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10907,
+        "RVA": 1207048,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "ClearLifeSkillPanelState",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "method_rid": 10908,
+        "RVA": 1207196,
+        "document_rid": 1274,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "OpenOrdinaryCrafting",
+        "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs",
+        "method_rid": 11209,
+        "RVA": 1307544,
+        "document_rid": 1319,
+        "source_sha256": "6954b985a2cc14c9783065dcbd7ae9f2092c1a0e2bac294f0edfaee028f58098"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "ShowOrdinaryCrafting",
+        "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs",
+        "method_rid": 11210,
+        "RVA": 1309128,
+        "document_rid": 1319,
+        "source_sha256": "6954b985a2cc14c9783065dcbd7ae9f2092c1a0e2bac294f0edfaee028f58098"
+      },
+      {
+        "type": "Jianxia2.Client.Business.NewRecordedQuestJournalPresentation",
+        "method": "RecordOverview",
+        "repository_path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+        "method_rid": 27535,
+        "RVA": 4200796,
+        "document_rid": 284,
+        "source_sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a"
+      },
+      {
+        "type": "Jianxia2.Client.UI.NewRecordedQuestJournalView",
+        "method": "Present",
+        "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+        "method_rid": 14066,
+        "RVA": 1917784,
+        "document_rid": 1407,
+        "source_sha256": "507ded63f7cd997d563f855a071848860234c843a521c19474401ef71225e0f6"
+      },
+      {
+        "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+        "method": "TickPreparedStrike",
+        "repository_path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+        "method_rid": 28950,
+        "RVA": 4375992,
+        "document_rid": 361,
+        "source_sha256": "1f7c5fa4006fbc5ca21cd133234254f2b81719f61fc52c8e5119895490ac5547"
+      },
+      {
+        "type": "Jianxia2.Client.UI.NewConfiguredNpcReadView",
+        "method": "UpdateKeyboardChoices",
+        "repository_path": "client/UI/NewConfiguredNpcReadView.Keyboard.cs",
+        "method_rid": 12643,
+        "RVA": 1747440,
+        "document_rid": 1369,
+        "source_sha256": "8d1cc8d2345e84e8070f1620682f11ff6203c4e6a3d7fd20246a041eb1b00124"
+      },
+      {
+        "type": "Jianxia2.Client.UI.NewConfiguredNpcReadView",
+        "method": "_Process",
+        "repository_path": "client/UI/NewConfiguredNpcReadView.cs",
+        "method_rid": 12648,
+        "RVA": 1748468,
+        "document_rid": 1370,
+        "source_sha256": "8cfd2d21e0d97e525f3ce1f9159d8a034e7e0eba69c5fc06cea5a4118cbaf746"
+      },
+      {
+        "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+        "method": "SelectDetail",
+        "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+        "method_rid": 11968,
+        "RVA": 1647172,
+        "document_rid": 1241,
+        "source_sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04"
+      },
+      {
+        "type": "Jianxia2.Client.UI.WorldMapIncomingPortals",
+        "method": "ReadPage",
+        "repository_path": "client/UI/WorldMapIncomingPortals.cs",
+        "method_rid": 14822,
+        "RVA": 2102380,
+        "document_rid": 1444,
+        "source_sha256": "b89e673c385bc4a83cab87f5802aba9ac61121fd2a664bef627d69acae32384a"
+      },
+      {
+        "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+        "method": "AddIncomingPortalPages",
+        "repository_path": "client/UI/ConfiguredWorldMapView.IncomingPages.cs",
+        "method_rid": 11896,
+        "RVA": 1630792,
+        "document_rid": 1228,
+        "source_sha256": "f62032719f7fb71bfaf137a30637964c6973e2179f3c66cfbfc6de806a0dc575"
+      },
+      {
+        "type": "Jianxia2.Client.UI.NewConfiguredNpcReadModel",
+        "method": "Show",
+        "repository_path": "client/UI/NewConfiguredNpcReadModel.cs",
+        "method_rid": 12635,
+        "RVA": 1744944,
+        "document_rid": 1368,
+        "source_sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8"
+      },
+      {
+        "type": "Jianxia2.Client.UI.WorldMapDirectoryLabel",
+        "method": "Format",
+        "repository_path": "client/UI/WorldMapDirectoryLabel.cs",
+        "method_rid": 14816,
+        "RVA": 2101016,
+        "document_rid": 1441,
+        "source_sha256": "597b9d6787fcfca2cc68291a5cead4a8d72fc6af5d77ab58fe24ca77cf8d7de5"
+      },
+      {
+        "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+        "method": "TickObservedPreparedStrike",
+        "repository_path": "client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+        "method_rid": 28848,
+        "RVA": 4358512,
+        "document_rid": 351,
+        "source_sha256": "83132d738cf0f50477b4c7670e5b0391e19db391addcf11a2460b2a26aee8ef8"
+      },
+      {
+        "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+        "method": "RetireObservedPreparedStrike",
+        "repository_path": "client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+        "method_rid": 28853,
+        "RVA": 4360530,
+        "document_rid": 351,
+        "source_sha256": "83132d738cf0f50477b4c7670e5b0391e19db391addcf11a2460b2a26aee8ef8"
+      },
+      {
+        "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+        "method": "HandleObservedPreparedStrikeShortcut",
+        "repository_path": "client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs",
+        "method_rid": 28851,
+        "RVA": 4359012,
+        "document_rid": 351,
+        "source_sha256": "83132d738cf0f50477b4c7670e5b0391e19db391addcf11a2460b2a26aee8ef8"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "ObserveCombatTestItems",
+        "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+        "method_rid": 10800,
+        "RVA": 1171412,
+        "document_rid": 1260,
+        "source_sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "RenderCombatTestItems",
+        "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+        "method_rid": 10804,
+        "RVA": 1172384,
+        "document_rid": 1260,
+        "source_sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699"
+      },
+      {
+        "type": "Jianxia2.Client.UI.GameUi",
+        "method": "SetCombatTestItemsBusy",
+        "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+        "method_rid": 10801,
+        "RVA": 1171672,
+        "document_rid": 1260,
+        "source_sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699"
+      }
+    ],
+    "loaded_memory_identity_or_hash": false,
+    "IL_semantics_proven": false,
+    "CLR_or_native_executed": false
+  },
+  "documents_canonical_sha256": "22e55513fdf08b030177d0e05f9402d17347b13e9269ef199c0c9adff943a9e2",
+  "first_consumer": {
+    "chunk_id": "263068",
+    "wall_time_seconds": 0.609312429,
+    "exit_code": 1,
+    "original_token_count": 108,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"@API@/verify_compile.py\", line 103, in validate\n    assert mt.count('StringName @'+name+' = \"'+name+'\";')==1,name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ObserveCombatTestItems\n"
+  },
+  "terminal_results": [
+    {
+      "chunk_id": "4d66b0",
+      "wall_time_seconds": 1.000893296,
+      "session_id": 66023,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "7eef06",
+      "wall_time_seconds": 5.000570734,
+      "session_id": 66023,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "a76663",
+      "wall_time_seconds": 5.001186115,
+      "session_id": 66023,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "362fa0",
+      "wall_time_seconds": 5.001609978,
+      "session_id": 66023,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "3f04b0",
+      "wall_time_seconds": 4.461063856,
+      "exit_code": 0,
+      "original_token_count": 74,
+      "output": "{\"status\": \"PASSED\", \"receipt\": \"@API@/MANAGED-RECEIPT.json\", \"sha256\": \"65109985b0840536b080332ac0b42e1613396ff8fea72ee225ec4f43475971f3\", \"seconds\": 43.453}\n"
+    }
+  ],
+  "successor": {
+    "status": "READONLY_SUCCESSOR_COMPILE_AND_RAW_ACCEPTED",
+    "original_consumer": "FAILED: ObserveCombatTestItems generated bridge prediction 1",
+    "replacement_prediction": {
+      "ObserveCombatTestItems": 0,
+      "RenderCombatTestItems": 1,
+      "SetCombatTestItemsBusy": 1
+    },
+    "models": {
+      "positive": 1,
+      "negative": 12,
+      "cases": [
+        "0:ObserveCombatTestItems:declaration",
+        "0:ObserveCombatTestItems:invocation",
+        "0:RenderCombatTestItems:declaration",
+        "0:RenderCombatTestItems:invocation",
+        "0:SetCombatTestItemsBusy:declaration",
+        "0:SetCombatTestItemsBusy:invocation",
+        "1:ObserveCombatTestItems:declaration",
+        "1:ObserveCombatTestItems:invocation",
+        "1:RenderCombatTestItems:declaration",
+        "1:RenderCombatTestItems:invocation",
+        "1:SetCombatTestItemsBusy:declaration",
+        "1:SetCombatTestItemsBusy:invocation"
+      ]
+    },
+    "SDK_rerun": false,
+    "frozen_original_modified": false
+  },
+  "generator": {
+    "sha256": "3d32a37e503f21ccea9cc34bf57b4e929365fd62d04fc0ffaf4883abaf6339ee",
+    "methods": [
+      {
+        "method_rid": 53,
+        "method": "Godot.SourceGenerators.ExtensionMethods.HasGodotCompatibleSignature",
+        "RVA": 11996,
+        "IL_bytes": 336,
+        "IL_sha256": "e60fb5cbc02b5d046acf1330b27cbcaf9f1c36a15d9bd53c5506aef25c9f15d4"
+      },
+      {
+        "method_rid": 54,
+        "method": "Godot.SourceGenerators.ExtensionMethods.WhereHasGodotCompatibleSignature",
+        "RVA": 12344,
+        "IL_bytes": 22,
+        "IL_sha256": "aa7661a3bd68d0d7a2f9f03b8ca703f0f17fc60bad15a03d43a66c910cc9f517"
+      },
+      {
+        "method_rid": 91,
+        "method": "Godot.SourceGenerators.MarshalUtils.ConvertManagedTypeToMarshalType",
+        "RVA": 14248,
+        "IL_bytes": 2122,
+        "IL_sha256": "f0c6bf03028dc5aaf54fcfd545c07dfa20649fc9ab63b42cd3f0b7816877643a"
+      },
+      {
+        "method_rid": 92,
+        "method": "Godot.SourceGenerators.MarshalUtils.SimpleDerivesFrom",
+        "RVA": 16382,
+        "IL_bytes": 31,
+        "IL_sha256": "31ae0a9b072cd1ca24a92f49eb75f8bb60485bb2b6a4e87ae050ef6a21f4e064"
+      },
+      {
+        "method_rid": 129,
+        "method": "Godot.SourceGenerators.ScriptMethodsGenerator.VisitGodotScriptClass",
+        "RVA": 18696,
+        "IL_bytes": 1602,
+        "IL_sha256": "f618e49f834f400bd64c826178104fffae98b693109391b98a29302caf546b8b"
+      },
+      {
+        "method_rid": 200,
+        "method": "<>c.<HasGodotCompatibleSignature>b__35_0",
+        "RVA": 40736,
+        "IL_bytes": 10,
+        "IL_sha256": "ea309833437852fba5d5f648c27c56c09eb3f60738fc312c396634c068bf0f07"
+      },
+      {
+        "method_rid": 201,
+        "method": "<>c.<HasGodotCompatibleSignature>b__35_2",
+        "RVA": 40747,
+        "IL_bytes": 8,
+        "IL_sha256": "dcb6bea5f95e05d4bcf13956c2e37144ab704d3ca578cd8b80c1eb452b5a7c0b"
+      },
+      {
+        "method_rid": 202,
+        "method": "<>c.<HasGodotCompatibleSignature>b__35_3",
+        "RVA": 40756,
+        "IL_bytes": 7,
+        "IL_sha256": "e93e55b77a2b8d4f3759d7cfa637d181008d3a1cd2cb74bad22618cd16ebf4ff"
+      },
+      {
+        "method_rid": 205,
+        "method": "<>c__DisplayClass35_0.<HasGodotCompatibleSignature>b__1",
+        "RVA": 40783,
+        "IL_bytes": 18,
+        "IL_sha256": "4364234a08c9bc3511c8febc2b6a6b0d606f813f9225be25e34ac7b56f1c01ba"
+      },
+      {
+        "method_rid": 217,
+        "method": "<WhereHasGodotCompatibleSignature>d__36.MoveNext",
+        "RVA": 41296,
+        "IL_bytes": 158,
+        "IL_sha256": "bcef4dfb52fcc2328726331868a100a2e755b6821121df56c89a638db4eeda67"
+      }
+    ],
+    "reason": "Plain sealed CombatTestState is not GodotObject or a GodotSharp Variant-compatible type; generator excludes unconvertible parameter signatures. This does not exclude the compiled managed method."
+  }
+}

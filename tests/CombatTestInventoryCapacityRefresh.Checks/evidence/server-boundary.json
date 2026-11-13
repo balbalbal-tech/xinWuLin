@@ -1,0 +1,68 @@
+{
+  "original_audit_sha256": "dce584b6044aa9897decf2729c17697be4d15b03e202b5e5e649b22ada08470c",
+  "audit": {
+    "status": "STATIC_SERVER_PRODUCER_BOUNDARY_ONLY",
+    "repository": "balbalbal-tech/xinWuLin",
+    "ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+    "sources": [
+      {
+        "path": "server-business/Online/CombatTest/CombatTestService.cs",
+        "bytes": 24392,
+        "sha256": "3eec7ca9927a0437f524f75d2e0f769606ba079eaa80a6ad06b5e7c041a51cc2",
+        "git_blob": "cd86ebdce4a369953cb6d1ebff2c1e4782dfc3e6",
+        "excerpts": [
+          {
+            "first_line": 121,
+            "last_line": 128,
+            "text": "                    string? unavailable=CombatTestItemPolicy.ConsumableGrantUnavailable(row?.Items,action);\n                    return new CombatTestMenuOption(action,\"领取配置药品（1个，仅一次）：\"+d.Name,ready&&unavailable is null,unavailable??denied);\n                })],\n            InventoryFreeCells = p.Inventory.FreeCells, InventoryWeight = p.Inventory.CurrentWeight, InventoryMaximumWeight = p.Inventory.MaximumWeight };\n        return DecorateState?.Invoke(state, caller.CharacterId, view) ?? view;\n    }\n    private static string Intent(CombatTestActionRequest r) => AdventureInitialPolicy.Digest(JsonSerializer.Serialize(r with\n        { RequestId = \"\", MenuToken = \"\", MovementSession = \"\" }, BusinessStore.Json));"
+          }
+        ]
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/CombatTestInventoryLimits.cs",
+        "bytes": 2284,
+        "sha256": "75d1d093f305d486e81a3dc98f272120607b5be75c6d5ac7fa3a8f3e27930ab7",
+        "git_blob": "fba4df46c8df08b0e35803eab5c584b72a8e8436",
+        "excerpts": [
+          {
+            "first_line": 8,
+            "last_line": 15,
+            "text": "{\n    internal const string ResourceName = \"CombatTestItems.InventoryLimits\";\n    internal const string TrustedSha256 = \"611a36157945debefae0bf70715a2d67c8c3c1e6b51329dfaa3007166a01a595\";\n    private static readonly Lazy<Snapshot> snapshot = new(LoadEmbedded);\n    internal static Snapshot Current => snapshot.Value;\n    internal sealed record Snapshot(int MaximumWeight, int PotionStock, int MaximumLedgerEntries);\n    private static Snapshot LoadEmbedded()\n    {"
+          }
+        ]
+      },
+      {
+        "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+        "bytes": 35614,
+        "sha256": "a0cb124f94b5c2e664da0b587c827b6157bc675c343b79fe04ed0d75e7d757d7",
+        "git_blob": "5ff59c08fa6e1c30e11611ffc4773c03a0c2b637",
+        "excerpts": [
+          {
+            "first_line": 119,
+            "last_line": 126,
+            "text": "        if(code is not null) return code;\n        // Only successful operations can adopt stack/capacity policy. None of\n        // the original character, story or skill authorities is initialized here.\n        inventory.Version=2;inventory.MaximumWeight=MaximumWeight;\n        p.Inventory=inventory;test.Items=ledger;p.Hp=hp;test.Resources.Mana=mana;\n        if(action==\"grant-equipment\")CompleteDefaultLoadoutIfReady(proposal,characterId);\n        return null;\n    }"
+          },
+          {
+            "first_line": 303,
+            "last_line": 310,
+            "text": "        if(i is null||i.Width!=8||i.Height!=8||i.BagSlots is not{Count:64}||i.StorageSlots is not null||i.Items is null||i.Equipment is null||i.Equipment.Count>5||i.NextInstanceId is <1 or >((long)int.MaxValue+1))throw new InvalidDataException(\"combat_test_item_inventory_shape\");\n        if(t is null)\n        {\n            if(i.Items.Count!=0||i.Equipment.Count!=0||i.NextInstanceId!=1||i.BagSlots.Any(x=>x!=0)||i.MaximumWeight!=AdventureInitialPolicy.MaximumWeight||i.Version!=1||test.Receipts.Any(r=>IsGrantAction(r.Action)||r.Action==\"use-potion\"))throw new InvalidDataException(\"combat_test_item_unrecorded_inventory\");\n            return;\n        }\n        if(t.CooldownPolicySha256!=NewConsumableCooldownPolicy.Current.Identity||t.PolicyId!=Id||t.CatalogSha256!=CatalogSha256||t.MaximumWeight!=MaximumWeight||i.MaximumWeight!=MaximumWeight||i.Version!=2||t.Issued is null||t.Grants is null||t.Uses is null||t.CooldownUntilUnixMs is null||t.Grants.Count+t.Uses.Count>MaximumLedgerEntries||t.Grants.Count==0||t.Issued.Count>MaximumLedgerEntries||t.Issued.Count+1!=i.NextInstanceId)throw new InvalidDataException(\"combat_test_item_ledger_shape\");\n        if(t.Issued.Any(x=>x.Value is null)||test.Receipts is null)throw new InvalidDataException(\"combat_test_item_null_ledger\");"
+          },
+          {
+            "first_line": 306,
+            "last_line": 313,
+            "text": "            if(i.Items.Count!=0||i.Equipment.Count!=0||i.NextInstanceId!=1||i.BagSlots.Any(x=>x!=0)||i.MaximumWeight!=AdventureInitialPolicy.MaximumWeight||i.Version!=1||test.Receipts.Any(r=>IsGrantAction(r.Action)||r.Action==\"use-potion\"))throw new InvalidDataException(\"combat_test_item_unrecorded_inventory\");\n            return;\n        }\n        if(t.CooldownPolicySha256!=NewConsumableCooldownPolicy.Current.Identity||t.PolicyId!=Id||t.CatalogSha256!=CatalogSha256||t.MaximumWeight!=MaximumWeight||i.MaximumWeight!=MaximumWeight||i.Version!=2||t.Issued is null||t.Grants is null||t.Uses is null||t.CooldownUntilUnixMs is null||t.Grants.Count+t.Uses.Count>MaximumLedgerEntries||t.Grants.Count==0||t.Issued.Count>MaximumLedgerEntries||t.Issued.Count+1!=i.NextInstanceId)throw new InvalidDataException(\"combat_test_item_ledger_shape\");\n        if(t.Issued.Any(x=>x.Value is null)||test.Receipts is null)throw new InvalidDataException(\"combat_test_item_null_ledger\");\n        if(!t.Issued.Keys.Order().SequenceEqual(Enumerable.Range(1,t.Issued.Count).Select(x=>(long)x)))throw new InvalidDataException(\"combat_test_item_issuance_sequence\");\n        HashSet<long> located=[];\n        foreach(long id in i.BagSlots)if(id!=0&&(!i.Items.ContainsKey(id)||!located.Add(id)))throw new InvalidDataException(\"combat_test_item_bag_ownership\");"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      "CombatTestState snapshot projects the stored inventory MaximumWeight directly.",
+      "The selected item policy adopts version2 and its fixed embedded maximum only after a successful item operation. Its validator distinguishes initial empty-ledger inventory from version2 ledger with policy-equal maximum.",
+      "No arbitrary maximum-only dynamic change was established. The proposed UI change remains a missing dependency in the client-admitted DTO display contract, not a reproduced current-server maximum-only scenario."
+    ],
+    "runtime": false,
+    "Store_or_Host_executed": false,
+    "production_modified": false
+  },
+  "maximum_only_dynamic_server_change_demonstrated": false
+}

@@ -1,0 +1,131 @@
+{
+  "projection": "Exact recursive path-token substitution; not original bytes. Log/artifact identities retain original values.",
+  "original_sha256": "5ad3d34e48961d7732fc2d0a2484fb0f1b113af7607a89ab6a431a98aa2ece45",
+  "value": {
+    "status": "PASSED",
+    "scope": "Exact complete UI Observe method, whole inventory gate/summary and State/Item records; explicit UI and unused peripheral DTO doubles. No native, original construction, requests or server admission.",
+    "plan_sha256": "5bf223d78b8d9df104459434bb133714648e931ad7b933878518680883909801",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T14:37:21Z",
+    "commands": [
+      {
+        "name": "before-csc",
+        "argv": [
+          "@SDK@/dotnet",
+          "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@@FIXTURE@/window/before.rsp"
+        ],
+        "stdout": "@FIXTURE@/window/before-csc.stdout.log",
+        "stderr": "@FIXTURE@/window/before-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "pid": 5,
+        "exit_code": 0,
+        "seconds": 1.005,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "before-run",
+        "argv": [
+          "@SDK@/dotnet",
+          "@FIXTURE@/window/before.dll",
+          "@FIXTURE@/window/before-result.json"
+        ],
+        "stdout": "@FIXTURE@/window/before-run.stdout.log",
+        "stderr": "@FIXTURE@/window/before-run.stderr.log",
+        "executed_input_sha256": "435ea05c93ba67d69b64337dbf919d9653fe96f2cfbf0367d39d017ac6f193b0",
+        "pid": 12,
+        "exit_code": 0,
+        "seconds": 0.101,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "cece64b4a060ff6ec12c38c35dc0273277c18d0c565c4db5237f9d75ae0e31fc",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 78,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "candidate-csc",
+        "argv": [
+          "@SDK@/dotnet",
+          "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@@FIXTURE@/window/candidate.rsp"
+        ],
+        "stdout": "@FIXTURE@/window/candidate-csc.stdout.log",
+        "stderr": "@FIXTURE@/window/candidate-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "pid": 17,
+        "exit_code": 0,
+        "seconds": 0.804,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "candidate-run",
+        "argv": [
+          "@SDK@/dotnet",
+          "@FIXTURE@/window/candidate.dll",
+          "@FIXTURE@/window/candidate-result.json"
+        ],
+        "stdout": "@FIXTURE@/window/candidate-run.stdout.log",
+        "stderr": "@FIXTURE@/window/candidate-run.stderr.log",
+        "executed_input_sha256": "f75e49f08baaabaf4e4322e2f3cb4979fb766e36dd8aaa7c7e572bbef87fdc34",
+        "pid": 25,
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "5e3029c712392f5c96a28dcf6c4d59e620640c2bb807ad76f1c444731586d27c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 486,
+        "stderr_bytes": 0
+      }
+    ],
+    "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "@FIXTURE@/window/before.dll",
+        "bytes": 68608,
+        "sha256": "435ea05c93ba67d69b64337dbf919d9653fe96f2cfbf0367d39d017ac6f193b0"
+      },
+      {
+        "path": "@FIXTURE@/window/before.pdb",
+        "bytes": 21500,
+        "sha256": "6c37e311844d0232aadf9c92c93b1f4fc7cc69897843d6a0511aaf0a5f165752"
+      },
+      {
+        "path": "@FIXTURE@/window/before-result.json",
+        "bytes": 641,
+        "sha256": "740029f8ede24bb2a4a425f670f79d11b9125e82c24b32d6e5f30a87baa1b44d"
+      },
+      {
+        "path": "@FIXTURE@/window/candidate.dll",
+        "bytes": 78848,
+        "sha256": "f75e49f08baaabaf4e4322e2f3cb4979fb766e36dd8aaa7c7e572bbef87fdc34"
+      },
+      {
+        "path": "@FIXTURE@/window/candidate.pdb",
+        "bytes": 22600,
+        "sha256": "3984ded249f609860c11345c23da15be1ce5c703064d0adc60c875029932b5f9"
+      },
+      {
+        "path": "@FIXTURE@/window/candidate-result.json",
+        "bytes": 2606,
+        "sha256": "e9170dfd85235191715b518b8f7e301b17b2914188b296984f698c58806c12a2"
+      }
+    ],
+    "seconds": 2.562,
+    "completed_utc": "2026-11-13T14:37:23Z"
+  }
+}

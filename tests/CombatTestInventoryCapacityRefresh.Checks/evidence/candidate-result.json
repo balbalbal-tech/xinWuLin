@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "variant": "candidate",
+  "status": "PASSED",
+  "groups": [
+    {
+      "Label": "max_increase_refreshes_once",
+      "Assertions": 4
+    },
+    {
+      "Label": "max_decrease_at_weight_limit_refreshes_once",
+      "Assertions": 3
+    },
+    {
+      "Label": "zero_weight_unknown_known_transitions",
+      "Assertions": 3
+    },
+    {
+      "Label": "same_max_repeated_observe_no_rebuild",
+      "Assertions": 3
+    },
+    {
+      "Label": "existing_items_freecells_weight_triggers_preserved",
+      "Assertions": 3
+    },
+    {
+      "Label": "three_revision_regressions_rejected",
+      "Assertions": 3
+    },
+    {
+      "Label": "different_character_or_generation_resets",
+      "Assertions": 2
+    },
+    {
+      "Label": "closed_or_missing_old_state_no_effect",
+      "Assertions": 2
+    },
+    {
+      "Label": "invalid_inventory_marks_busy_without_acceptance",
+      "Assertions": 2
+    },
+    {
+      "Label": "unrelated_fields_update_current_without_rebuild",
+      "Assertions": 3
+    }
+  ],
+  "details": [
+    "increase_renders_supplied_snapshot_once",
+    "increase_summary_uses_new_limit",
+    "increase_keeps_admission_paths_unchanged",
+    "increase_inputs_not_mutated",
+    "decrease_renders_supplied_snapshot",
+    "decrease_reports_new_limit_not_headroom",
+    "decrease_does_not_rewrite_items_or_permissions",
+    "zero_max_initial_summary_unknown",
+    "unknown_to_known_refreshes",
+    "known_to_unknown_withdraws_old_limit",
+    "same_capacity_no_rebuild_for_100_observations",
+    "same_capacity_still_accepts_latest_snapshot",
+    "same_capacity_no_owner_or_busy_side_effect",
+    "changed_item_still_rebuilds",
+    "changed_slots_and_items_still_rebuild",
+    "changed_weight_still_rebuilds_without_invented_distribution",
+    "test_revision_regression_rejected",
+    "actor_revision_regression_rejected",
+    "player_revision_regression_rejected",
+    "different_character_resets_before_acceptance",
+    "different_generation_resets_before_acceptance",
+    "closed_view_ignores_provided_snapshot",
+    "missing_old_snapshot_ignored",
+    "invalid_inventory_marks_busy_no_render",
+    "invalid_inventory_not_accepted_as_current",
+    "unrelated_changes_do_not_expand_rebuild_trigger",
+    "unrelated_changes_still_update_current_state",
+    "unrelated_changes_keep_existing_admission"
+  ],
+  "group_count": 10,
+  "assertions": 28,
+  "error": null,
+  "scope": "Exact complete UI Observe method, whole inventory gate/summary and State/Item records; explicit UI and unused peripheral DTO doubles. No native, original construction, requests or server admission."
+}

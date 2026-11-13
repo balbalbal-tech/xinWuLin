@@ -1,0 +1,23 @@
+--- original/verify_compile.py
++++ readonly/verify_compile_reviewed.py
+@@ -1,9 +1,9 @@
+ """Read-only sole capacity-observer fixed11a compile contract. Never launches SDK."""
+ from pathlib import Path
+ import hashlib,json,re,runpy,sys
+-sys.path.insert(0,str(Path(__file__).resolve().parent))
++sys.path.insert(0,'@API@')
+ import config_contract as mapping
+-O=Path(__file__).resolve().parent
++O=Path('@API@')
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def validate(actual=False):
+  c=json.loads((O/'SOURCE-CONTRACT.json').read_text());p=json.loads((O/'PLAN.json').read_text())
+@@ -99,7 +99,7 @@
+   assert len(hits)==1,(role,needle,len(hits))
+   return hits[0]
+  methods=one('ScriptMethodsGenerator','partial class GameUi');mt=methods.read_text()
+- for name in ['LifeSkillJournalPanelCurrent','SelectLifeSkillJournalRow','PresentLifeSkillJournalDetails','ValidateLifeSkillRowPool','RetireLifeSkillRows','ClearLifeSkillPanelState','ClearMobileCombatSkillPanelState','RetireMobileCombatSkillRows','GetMobileCombatSkillRow','ObserveCombatTestItems','RenderCombatTestItems','SetCombatTestItemsBusy']:
++ for name in ['LifeSkillJournalPanelCurrent','SelectLifeSkillJournalRow','PresentLifeSkillJournalDetails','ValidateLifeSkillRowPool','RetireLifeSkillRows','ClearLifeSkillPanelState','ClearMobileCombatSkillPanelState','RetireMobileCombatSkillRows','GetMobileCombatSkillRow','RenderCombatTestItems','SetCombatTestItemsBusy']:
+   assert mt.count('StringName @'+name+' = "'+name+'";')==1,name
+   assert len(re.findall(r'@'+name+r'\(',mt))==1,name
+  path=one('ScriptPathAttributeGenerator','partial class GameUi')

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "production_path": "client/UI/GameUi.CombatTestItems.cs",
+  "fixed_controlled_ref": "5246461b7d861ad968caa92a8900a1adea98e744",
+  "fixed_API_ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+  "before": {
+    "bytes": 26598,
+    "sha256": "0ed3fc685cb393227557b753d1d1638282e478debc90d2070b217a27d45a665b"
+  },
+  "candidate": {
+    "bytes": 26656,
+    "sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699"
+  },
+  "before_git_blob": "c32c72ccc11186427d314fdeb1d967d69780e4e9",
+  "single_insertion": "||old.InventoryMaximumWeight!=state.InventoryMaximumWeight",
+  "whole": [
+    {
+      "repository_path": "client/Business/CombatTestItemGate.cs",
+      "bytes": 7095,
+      "sha256": "18650ed2d16b0c7a83e258c751e9653dd9c6079c6cd1f9e7e843e63ff3eb8871"
+    },
+    {
+      "repository_path": "client/Business/CombatTestInventorySummary.cs",
+      "bytes": 3001,
+      "sha256": "cfd55fd7ab2a04852cb7d20295a80b1b52a5e2af52a1b47b7bf59074dd43bd7b"
+    },
+    {
+      "repository_path": "shared/CombatTestProtocol.cs",
+      "bytes": 7409,
+      "sha256": "247613373c908ce2cfc26a15edd8eddc197d5e9a551ad0c8d932aa8fc30b5950"
+    },
+    {
+      "repository_path": "shared/CombatTestItemProtocol.cs",
+      "bytes": 1046,
+      "sha256": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4"
+    }
+  ],
+  "observer_spans": {
+    "before": {
+      "start": 5437,
+      "end": 6137,
+      "sha256": "e82d26e0fe44b3ccb3dc97a939ce408f3a8d93f425c150e190411de7ac8361ad"
+    },
+    "candidate": {
+      "start": 5437,
+      "end": 6195,
+      "sha256": "7b0749367518fb2ce567f00827920abe60e110bafc1f081ad1f48b015013a46b"
+    }
+  },
+  "fragments": [
+    {
+      "repository_path": "shared/Protocol.cs",
+      "start": 2536,
+      "end": 2638,
+      "whole_sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3",
+      "span_sha256": "136b3b447078b6814d38241c9cd49e82b3104d119cd85e3106e4adae02d16da0"
+    },
+    {
+      "repository_path": "shared/CombatTestCombatProtocol.cs",
+      "start": 222,
+      "end": 2278,
+      "whole_sha256": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7",
+      "span_sha256": "4f5b19b004ca9fd047ef7246a3fd00339354875028a9c50998c6550d7fb04436"
+    }
+  ],
+  "observer_wrapper": {
+    "prefix": "using Jianxia2.Shared;\nusing Jianxia2.Client.Business;\nnamespace Jianxia2.Client.UI;\npublic partial class GameUi\n{\n",
+    "suffix": "}\n"
+  },
+  "shared_prefix": "namespace Jianxia2.Shared;\n"
+}

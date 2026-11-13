@@ -1,0 +1,63 @@
+{
+  "original_calls_sha256": "6e486017bd9375c2c1fa4d5e6c6552a9e593c9a25ea9bec654ab08432c91e766",
+  "original_summary_sha256": "a347a6ae72c952e66481bea8ec27f1e4989e68b9ba9bce95ce0e4541a22c079b",
+  "summary": {
+    "status": "CONTROLLED_OBSERVER_ACCEPTED",
+    "fixed_ref": "5246461b7d861ad968caa92a8900a1adea98e744",
+    "original_exec_chunk": "b28b11",
+    "session_id": 53109,
+    "terminal_chunk": "fd95fe",
+    "terminal_exit_code": 0,
+    "receipt_sha256": "5ad3d34e48961d7732fc2d0a2484fb0f1b113af7607a89ab6a431a98aa2ece45",
+    "before_groups": 1,
+    "before_assertions": 4,
+    "candidate_groups": 10,
+    "candidate_assertions": 28,
+    "seconds": 2.562,
+    "all_stage_groups_closed": true,
+    "native_executed": false,
+    "server_reachability_verified": false,
+    "original_constructor_executed": false,
+    "original_v1_unrun": true,
+    "readonly_consumer": {
+      "status": "CONTROLLED_CAPACITY_OBSERVE_ACCEPTED",
+      "pins": 408,
+      "before_groups": 1,
+      "candidate_groups": 10,
+      "negative_models": 20,
+      "runtime_executed": true,
+      "seconds": 2.562,
+      "before_assertions": 4,
+      "candidate_assertions": 28
+    }
+  },
+  "terminal_results": [
+    {
+      "chunk_id": "b28b11",
+      "wall_time_seconds": 1.000631578,
+      "session_id": 53109,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "fd95fe",
+      "wall_time_seconds": 1.4372e-05,
+      "exit_code": 0,
+      "original_token_count": 74,
+      "output": "{\"status\": \"PASSED\", \"receipt\": \"@FIXTURE@/window/MANAGED-RECEIPT.json\", \"sha256\": \"5ad3d34e48961d7732fc2d0a2484fb0f1b113af7607a89ab6a431a98aa2ece45\", \"seconds\": 2.562}\n"
+    }
+  ],
+  "projection": "Selected exact tool result objects with path tokens; requests, approval fields and preflight omitted.",
+  "nullable_successor": {
+    "v1_runtime_attempted": false,
+    "old": "ReferenceEquals(u._combatItemsState,next)&&u._combatItemsState.Level==2",
+    "new": "ReferenceEquals(u._combatItemsState,next)&&u._combatItemsState?.Level==2",
+    "before_sha256": "cd791651cbf5b3eb4ec05dabc3f842c46cd198ef2d312ccdaa764e1ba59e8b23",
+    "after_sha256": "aa391215e63af6afbbf617ee9144c0a0782d957dc3e3dde832195b9fdc48c239",
+    "production_unchanged": true,
+    "expected_groups_assertions_unchanged": true
+  },
+  "original_contract_sha256": "e016f250aa5309ca7928cd28097dc393e3850240d66ba3ef6e5b952c273092d9",
+  "original_plan_sha256": "5bf223d78b8d9df104459434bb133714648e931ad7b933878518680883909801",
+  "original_actual_freeze_sha256": "89400732b9428db6ea3222f78c2c06f47d8020fbfef7667e62e1eb8ff7d72c69"
+}
