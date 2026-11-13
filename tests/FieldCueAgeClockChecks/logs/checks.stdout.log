@@ -1,0 +1,11 @@
+PASS exact age 0 reports conservative 1
+PASS exact elapsed 249 accepted as age 250
+PASS exact elapsed 250 rejected without retiring
+PASS fraction 249.999 accepted conservatively as 250
+PASS fraction 250.001 rejected
+PASS nonzero consumed 37 with 286.999 gives 250
+PASS nonzero consumed 37 with 287.000 rejected
+PASS cue read before rollback accepted
+PASS backward submillisecond tick rejects and retires through double
+PASS retired cue read refuses without reading provider
+RESULT groups=3 assertions=10 production_changes=0

@@ -1,0 +1,29 @@
+{
+  "fixed_commit": "ffe1a91db3f04ca39851a3eb9355c8dc447a3d0a",
+  "complete_controller_sha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db",
+  "method_slices": {
+    "TryGetCueAgeMilliseconds": "2b93d047d9fb6f92897e71f6e332e7d675c2c90131b84923cd8b889233001b18",
+    "Clock": "09164e86e88096acafe249b9c89aa52cb1b46b13051865508d1d104cc2225330"
+  },
+  "strike_declaration_sha256": "83619a493165125cc7cdb29322983346677f92614ec992868c87bbfb2a363c79",
+  "fixture_files": {
+    "ControllerMethods.cs": "6a8ba66fcb95c2d911d465dd91edc975204f78c14125f16998185e470d7694c5",
+    "Facade.cs": "0a8cdc6c0a9c14e0a366491df525c6a4ce5c593500931ef276707740220c4ad5",
+    "Program.cs": "3a00fe139247e9157433c9be327958a99a6e6a3fc83c85503affb154af630a4b",
+    "Strike.cs": "5492b6e5e34c01cacc0081d98e94230ca5bf2dca1a2dc93a4dbb49c656dd9c08"
+  },
+  "production_sources": [
+    {
+      "path": "server-business/Online/FieldAi/NewFieldAiController.cs",
+      "sha256": "8ad61f94c87d81b9676acd9e853f0aaed2e6b13f4676a99c1a92ae588930ea0e",
+      "bytes": 22274,
+      "git_blob": "da40910f6df9fc699e73fce61be9aa27e6d975bf"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "sha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db",
+      "bytes": 25453,
+      "git_blob": "63c9f6b1791ec8b3aa0866288dbedc0afbf72275"
+    }
+  ]
+}

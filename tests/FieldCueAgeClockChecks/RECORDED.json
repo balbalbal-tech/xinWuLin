@@ -1,0 +1,80 @@
+{
+  "status": "RECORDED_CONTROLLED_PASS",
+  "groups": 3,
+  "assertions": 10,
+  "production_changes": 0,
+  "scope": "Exact two-method NEW cue-age time boundary; controlled state/Retire/MonsterRow, real BCL GetElapsedTime. Not full controller, permit, owner authorization, cleanup, Host, Core, health, Store or native.",
+  "raw_receipt_sha256": "c03d705e9bd915e7fb31911ad768b61ed2b2522aa4b9c5ae99a8a4bd0b2a0b13",
+  "raw_tool_calls_sha256": "8d6ac450ce6b82b7e3eec2f739f5444706e927eaa8dc5fa92d25c23400db68c5",
+  "raw_reader_call_sha256": "adbaaa3045d2e42c05ea4739813c1eb7e000190aa5d78bf20dbd6d66c2dc342d",
+  "plan_sha256": "148c8ba08c779a6c7f0dd40bee9a3bb459f0f5824b22beb2df7a3cfa0ef3dc24",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T10:01:44Z",
+  "completed_utc": "2026-11-13T10:01:45Z",
+  "seconds": 1.251,
+  "protected_inputs_unchanged": true,
+  "input_pins": 384,
+  "compile_sources": 4,
+  "bcl_references": 163,
+  "compiler_warning_count": 0,
+  "compiler_error_count": 0,
+  "stage_results": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "seconds": 0.857,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "checks",
+      "exit_code": 0,
+      "seconds": 0.103,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "d6dfa134443fe68b26d1ddbf42ed117395c822104e67b12a5dda17126a2b20aa",
+      "stdout_sha256": "275c64cd6299432a8ea1a283afa0aff5df07a861ae4c8982ddabd305c27649e1",
+      "stdout_bytes": 525,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    }
+  ],
+  "outputs": [
+    {
+      "name": "cue-age.dll",
+      "sha256": "d6dfa134443fe68b26d1ddbf42ed117395c822104e67b12a5dda17126a2b20aa",
+      "bytes": 16384
+    },
+    {
+      "name": "cue-age.pdb",
+      "sha256": "fce01e55d4c775528d4a7e094a5197a226fb45b3e8de7648ffcbf05d8e6b9759",
+      "bytes": 12648
+    }
+  ],
+  "limits": {
+    "compiler_seconds": 30,
+    "fixture_seconds": 15,
+    "whole_seconds": 90,
+    "gc_heap_bytes": 268435456,
+    "stage_log_cap_bytes": 8388608,
+    "rss_or_cgroup_quota": false
+  },
+  "expected_stdout_lines": [
+    "PASS exact age 0 reports conservative 1",
+    "PASS exact elapsed 249 accepted as age 250",
+    "PASS exact elapsed 250 rejected without retiring",
+    "PASS fraction 249.999 accepted conservatively as 250",
+    "PASS fraction 250.001 rejected",
+    "PASS nonzero consumed 37 with 286.999 gives 250",
+    "PASS nonzero consumed 37 with 287.000 rejected",
+    "PASS cue read before rollback accepted",
+    "PASS backward submillisecond tick rejects and retires through double",
+    "PASS retired cue read refuses without reading provider",
+    "RESULT groups=3 assertions=10 production_changes=0"
+  ]
+}
