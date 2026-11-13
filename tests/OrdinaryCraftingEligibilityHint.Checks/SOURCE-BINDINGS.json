@@ -1,0 +1,110 @@
+{
+  "managed_fixed_base": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "api_fixed_base": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "before": {
+    "bytes": 14023,
+    "sha256": "8a4da2907aa463bf8d9d70ffb287fd62c86cea6a2a3594e57fb31f746d4afe5d",
+    "git_blob": "5ea8517899f25e960e15ac7674bacf0b18c278ca"
+  },
+  "candidate": {
+    "bytes": 14986,
+    "sha256": "1bc1f04ca3c6ebcdac7a0099172684c8c8a294f3aa65f0e84dfa0db5aaa99470",
+    "git_blob": "ebcbde041e5cea9e50ce1466059276043f08fb72"
+  },
+  "managed_repository_inputs": [
+    {
+      "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs",
+      "bytes": 14986,
+      "sha256": "1bc1f04ca3c6ebcdac7a0099172684c8c8a294f3aa65f0e84dfa0db5aaa99470",
+      "git_blob": "ebcbde041e5cea9e50ce1466059276043f08fb72"
+    },
+    {
+      "repository_path": "shared/OrdinaryCraftingProtocol.cs",
+      "bytes": 2113,
+      "sha256": "d774a49122768ac231373f2fe9d02fc3e39a488f7080639452fbb36352e1c10a",
+      "git_blob": "87df9dbcaa6aad99a120392b930bc4ad42edfd82"
+    },
+    {
+      "repository_path": "client/Business/OrdinaryCraftingQueue.cs",
+      "bytes": 4913,
+      "sha256": "88656ab78e06e4d0c753c5ed65995bfe0150bc22c71b8dc1e2142be23882f48e",
+      "git_blob": "cf8cc291c282cf12bede1d2f1025ec28245ed10c"
+    },
+    {
+      "repository_path": "shared/Protocol.cs",
+      "bytes": 61706,
+      "sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3",
+      "git_blob": "50ed75bbf35657023e9c175338e3643703b3afce"
+    }
+  ],
+  "versioned_span": {
+    "start_byte": 2536,
+    "end_byte": 2637,
+    "span_sha256": "51ef73c9234a4e9a74ed5e98d21ef4ebf1a5ac39df20ed076f5e7af666e56196",
+    "prefix": "namespace Jianxia2.Shared;\n",
+    "suffix": "\n",
+    "repository_path": "shared/Protocol.cs"
+  },
+  "api_selected_sources": [
+    {
+      "repository_path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "bytes": 2058,
+      "sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a",
+      "git_blob": "7f63352695838ad49d67cf156de067742764544a"
+    },
+    {
+      "repository_path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4249,
+      "sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b",
+      "git_blob": "44f5764ab0b5baa6f85aacc4d5b2145d102b6ffd"
+    },
+    {
+      "repository_path": "client/UI/ConfiguredWorldMapView.IncomingPages.cs",
+      "bytes": 3149,
+      "sha256": "f62032719f7fb71bfaf137a30637964c6973e2179f3c66cfbfc6de806a0dc575",
+      "git_blob": "07159a8b5dd4af4b7617cb7d9651678c16402592"
+    },
+    {
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63245,
+      "sha256": "5c5103d4cef10b7217c843c38bba6abd19637e46f8f59f50252e815d7ecfe87f",
+      "git_blob": "940f2e75aa2037e75f29a6575c85d3264597f55d"
+    },
+    {
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+      "bytes": 12971,
+      "sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+      "git_blob": "7feab53855bf6c028f1cd3218675b241bd2911d1"
+    },
+    {
+      "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs",
+      "bytes": 14986,
+      "sha256": "1bc1f04ca3c6ebcdac7a0099172684c8c8a294f3aa65f0e84dfa0db5aaa99470",
+      "git_blob": "ebcbde041e5cea9e50ce1466059276043f08fb72"
+    },
+    {
+      "repository_path": "client/UI/NewConfiguredNpcReadView.Keyboard.cs",
+      "bytes": 3875,
+      "sha256": "8d1cc8d2345e84e8070f1620682f11ff6203c4e6a3d7fd20246a041eb1b00124",
+      "git_blob": "b12e318dff6f6c2d64a13e95872104cb5029ceb0"
+    },
+    {
+      "repository_path": "client/UI/NewConfiguredNpcReadView.cs",
+      "bytes": 16590,
+      "sha256": "8cfd2d21e0d97e525f3ce1f9159d8a034e7e0eba69c5fc06cea5a4118cbaf746",
+      "git_blob": "6c9ab989ed3df3d5e5c397fef6f21ee7c37ed121"
+    },
+    {
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 14190,
+      "sha256": "507ded63f7cd997d563f855a071848860234c843a521c19474401ef71225e0f6",
+      "git_blob": "e81a1495b7192ab6b3b43d0badf96429666bac84"
+    },
+    {
+      "repository_path": "client/UI/WorldMapIncomingPortals.cs",
+      "bytes": 4974,
+      "sha256": "b89e673c385bc4a83cab87f5802aba9ac61121fd2a664bef627d69acae32384a",
+      "git_blob": "caa86474606ec5254f03846152687eb47b7b016c"
+    }
+  ]
+}

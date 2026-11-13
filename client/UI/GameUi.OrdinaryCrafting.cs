@@ -83,6 +83,23 @@ public partial class GameUi
         }
         if (_craftingCount>1 && fresh && state is not null && !Business.OrdinaryCraftingQueue.Known(state))
         { displayStatus="NEW队列不支持当前规则"; status=displayStatus+"\n"+status; }
+        // A successful read can still report a known current eligibility block.
+        // Preserve prior result/queue text; this is not a request or permission.
+        string? unavailable = !busy && fresh && state is { CanStart: false, Pending: null }
+            ? state.Code switch
+            {
+                "craft_inventory_full" => "当前不可制作：行囊已满",
+                "craft_stamina_insufficient" => "当前不可制作：精力不足",
+                "craft_history_capacity" => "当前不可制作：制造记录已达上限",
+                "craft_weight_exceeded" => "当前不可制作：行囊负重超限",
+                "craft_item_identity_exhausted" => "当前不可制作：物品编号已达上限",
+                _ => null
+            } : null;
+        if (unavailable is not null)
+        {
+            displayStatus = unavailable + "\n" + displayStatus;
+            status = unavailable + "\n" + status;
+        }
         OrdinaryCraftingText=$"家传技艺 · 窝头\n精力 {state?.AvailableStamina.ToString()??"—"}/{state?.MaximumStamina.ToString()??"—"} · 消耗2\n{status}";
         if(!OrdinaryCraftingOpen || _craftingPanel is not {} p || !GodotObject.IsInstanceValid(p)) return;
         p.SetText("$JingliValue",state is null?"2 / —":$"2 / {state.AvailableStamina}");

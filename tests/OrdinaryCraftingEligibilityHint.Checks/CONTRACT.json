@@ -1,0 +1,357 @@
+{
+  "checks": {
+    "before": [
+      "baseline_full_inventory_generic",
+      "baseline_depleted_after_completed"
+    ],
+    "candidate": [
+      "inventory_full_reason",
+      "stamina_reason_retains_completed",
+      "history_capacity_reason",
+      "weight_reason",
+      "identity_capacity_reason",
+      "busy_keeps_confirmation",
+      "stale_keeps_sync_notice",
+      "pending_keeps_countdown",
+      "canstart_ignores_contradictory_code",
+      "unknown_empty_keep_fallback",
+      "queue_summaries_retained",
+      "unchanged_controls_and_notice_matrix"
+    ]
+  },
+  "assertions": {
+    "before": [
+      2,
+      2
+    ],
+    "candidate": [
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      4,
+      6,
+      406
+    ]
+  },
+  "statuses": {
+    "before": "BASELINE_GAPS_OBSERVED",
+    "candidate": "ELIGIBILITY_HINT_MANAGED_PASSED"
+  },
+  "scenario_ids": [
+    "craft_inventory_full",
+    "craft_stamina_insufficient",
+    "craft_history_capacity",
+    "craft_weight_exceeded",
+    "craft_item_identity_exhausted",
+    "busy",
+    "stale",
+    "stale-empty",
+    "pending",
+    "contradictory-canstart",
+    "unknown",
+    "empty",
+    "absent",
+    "ready",
+    "not-adopted",
+    "unlearned",
+    "queue-active",
+    "queue-stopped",
+    "queue-completed",
+    "unsupported",
+    "count-max",
+    "count-two",
+    "count-pending",
+    "count-busy",
+    "count-stale",
+    "zero-maximum",
+    "half-stamina"
+  ],
+  "observation_fields": [
+    "Id",
+    "Display",
+    "Text",
+    "StartTooltip",
+    "SliderTooltip",
+    "StartDisabled",
+    "CancelDisabled",
+    "AddDisabled",
+    "SubtractDisabled",
+    "StartCaption",
+    "CancelCaption",
+    "CountText",
+    "InputText",
+    "InputEditable",
+    "FamilyLevel",
+    "StaminaText",
+    "ExperienceText",
+    "Fill",
+    "StartModulate",
+    "CancelModulate",
+    "EventCalls",
+    "StartSubscribers",
+    "CancelSubscribers"
+  ],
+  "codes": [
+    "craft_inventory_full",
+    "craft_stamina_insufficient",
+    "craft_history_capacity",
+    "craft_weight_exceeded",
+    "craft_item_identity_exhausted"
+  ],
+  "reasons": [
+    "当前不可制作：行囊已满",
+    "当前不可制作：精力不足",
+    "当前不可制作：制造记录已达上限",
+    "当前不可制作：行囊负重超限",
+    "当前不可制作：物品编号已达上限"
+  ],
+  "reason_by_scenario": {
+    "craft_inventory_full": "craft_inventory_full",
+    "craft_stamina_insufficient": "craft_stamina_insufficient",
+    "craft_history_capacity": "craft_history_capacity",
+    "craft_weight_exceeded": "craft_weight_exceeded",
+    "craft_item_identity_exhausted": "craft_item_identity_exhausted",
+    "queue-active": "craft_inventory_full",
+    "queue-stopped": "craft_inventory_full",
+    "queue-completed": "craft_stamina_insufficient",
+    "unsupported": "craft_inventory_full"
+  },
+  "result_scope": "Whole actual Show/UI methods, real crafting DTO and Queue.Known with explicit managed Godot/Prefab/icon/life collaborators. No original constructor/GetImage, native layout, request execution, server writes or cancellation-receipt interpretation.",
+  "schema": 1,
+  "fixed_api_base": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "compiler_flags": [
+    "-nologo",
+    "-nostdlib+",
+    "-nullable:enable",
+    "-langversion:12",
+    "-deterministic+",
+    "-debug:portable",
+    "-optimize+",
+    "-warnaserror+",
+    "-fullpaths",
+    "-target:exe"
+  ],
+  "only_insertion": "        // A successful read can still report a known current eligibility block.\n        // Preserve prior result/queue text; this is not a request or permission.\n        string? unavailable = !busy && fresh && state is { CanStart: false, Pending: null }\n            ? state.Code switch\n            {\n                \"craft_inventory_full\" => \"当前不可制作：行囊已满\",\n                \"craft_stamina_insufficient\" => \"当前不可制作：精力不足\",\n                \"craft_history_capacity\" => \"当前不可制作：制造记录已达上限\",\n                \"craft_weight_exceeded\" => \"当前不可制作：行囊负重超限\",\n                \"craft_item_identity_exhausted\" => \"当前不可制作：物品编号已达上限\",\n                _ => null\n            } : null;\n        if (unavailable is not null)\n        {\n            displayStatus = unavailable + \"\\n\" + displayStatus;\n            status = unavailable + \"\\n\" + status;\n        }\n",
+  "insertion_anchor": "        OrdinaryCraftingText=",
+  "fixture_sources": [
+    {
+      "relative": "Versioned.cs",
+      "bytes": 129,
+      "sha256": "e22ee305f56feba5894f9d9fd0aaf9aab122a6f6e1237e649f3c3bc41cad4924"
+    },
+    {
+      "relative": "GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f"
+    },
+    {
+      "relative": "GodotApi.cs",
+      "bytes": 3312,
+      "sha256": "eb2b20aeb1a4ee56f3305c91513a271d36ec08db42b192cb2eb29bea7817e8bf"
+    },
+    {
+      "relative": "UiBoundary.cs",
+      "bytes": 5260,
+      "sha256": "96e7b2de4ed9a4a7504ae881ba57fb81b01b2b857869692bb4dcfebe10cb31c7"
+    },
+    {
+      "relative": "Checks.cs",
+      "bytes": 13054,
+      "sha256": "edb2e96caf43b898769a5aa70c1085e06b3510a41a53342ea87c5c9fd3be7d0f"
+    },
+    {
+      "relative": "Program.cs",
+      "bytes": 1913,
+      "sha256": "8e75ce4c06ca3ea8188a98353b3ea9adc5b0388400f627dad6de0e141d3175b0"
+    }
+  ],
+  "runtimeconfig": {
+    "runtimeOptions": {
+      "tfm": "net8.0",
+      "framework": {
+        "name": "Microsoft.NETCore.App",
+        "version": "8.0.34"
+      },
+      "rollForward": "Disable"
+    }
+  },
+  "toolchain_dependency": {
+    "repository_path": "tests/MobileBagInspectionLifecycle.Checks/TOOLCHAIN-PINS.json",
+    "bytes": 72174,
+    "sha256": "dfa29a5bfc7fa72642d28905495e6e56f6de8f73a0f0187ef406ab4ae85f9163"
+  },
+  "api_compile_summary": {
+    "input_pins": 2267,
+    "known_source_files": 1842,
+    "Client_component_sources": 1536,
+    "support_sources": 1,
+    "references": 167,
+    "generated_sources": 2480,
+    "informational_diagnostics": 12,
+    "warnings": 0,
+    "errors": 0,
+    "newly_published_source_updates": [
+      "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "client/UI/NewRecordedQuestJournalView.cs",
+      "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "client/UI/NewConfiguredNpcReadView.Keyboard.cs",
+      "client/UI/NewConfiguredNpcReadView.cs",
+      "client/UI/ConfiguredWorldMapView.cs",
+      "client/UI/WorldMapIncomingPortals.cs",
+      "client/UI/ConfiguredWorldMapView.IncomingPages.cs"
+    ]
+  },
+  "api_disk_identity": {
+    "name": "Jianxia2.Client",
+    "full_name": "Jianxia2.Client, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "mvid": "44d65c17-f76e-4716-b427-9e3e342cb3f0",
+    "public_key_token": "null"
+  },
+  "api_artifacts": [
+    {
+      "filename": "Jianxia2.Client.dll",
+      "bytes": 17016832,
+      "sha256": "b472fd768cbf58b57be2c02765341a264e3856da7bd79e764034f6ecec1a5967"
+    },
+    {
+      "filename": "Jianxia2.Client.pdb",
+      "bytes": 9287520,
+      "sha256": "1dfbe366bf1cad704155e7e739b015560ad8ca7e67b80723cfdc218bdeff79a7"
+    }
+  ],
+  "api_method_contract": [
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ObserveLifeSkillJournal",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "OpenLifeSkillJournal",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "RenderLifeSkillJournal",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "LifeSkillJournalPanelCurrent",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "SelectLifeSkillJournalRow",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "PresentLifeSkillJournalDetails",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "SetLifeSkillDetailTitle",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "BindLifeSkillJournal",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ResetLifeSkillJournal",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ValidateLifeSkillRowPool",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "RetireLifeSkillRows",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "FailLifeSkillRows",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ClearLifeSkillPanelState",
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "OpenOrdinaryCrafting",
+      "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ShowOrdinaryCrafting",
+      "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs"
+    },
+    {
+      "type": "Jianxia2.Client.Business.NewRecordedQuestJournalPresentation",
+      "method": "RecordOverview",
+      "repository_path": "client/Business/NewRecordedQuestJournalPresentation.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.NewRecordedQuestJournalView",
+      "method": "Present",
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs"
+    },
+    {
+      "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+      "method": "TickPreparedStrike",
+      "repository_path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.NewConfiguredNpcReadView",
+      "method": "UpdateKeyboardChoices",
+      "repository_path": "client/UI/NewConfiguredNpcReadView.Keyboard.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.NewConfiguredNpcReadView",
+      "method": "_Process",
+      "repository_path": "client/UI/NewConfiguredNpcReadView.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+      "method": "SelectDetail",
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.WorldMapIncomingPortals",
+      "method": "ReadPage",
+      "repository_path": "client/UI/WorldMapIncomingPortals.cs"
+    },
+    {
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+      "method": "AddIncomingPortalPages",
+      "repository_path": "client/UI/ConfiguredWorldMapView.IncomingPages.cs"
+    }
+  ],
+  "scope_not_verified": [
+    "native layout and line wrapping",
+    "original SourcePrefab construction/GetImage",
+    "TCP/Auth/Store",
+    "request or server behavior",
+    "full resource graph",
+    "loaded-memory identity"
+  ],
+  "historical4a_api": {
+    "status": "HISTORICAL_SEPARATE_COMPILE_NOT_CURRENT_CUMULATIVE",
+    "raw_result_sha256": "86adf6f3f17394b79c553d8e7efcd5f6295dae51fb5194187e53429566ce827a"
+  }
+}

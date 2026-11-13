@@ -1,0 +1,141 @@
+{
+  "projection_kind": "selected_fields_and_public_tokens_not_original_bytes",
+  "originals": {
+    "ACTUAL-CALLS.json": "fdac7d650c872a143600fd3cfeb4e3792e2dd3e53e39e39186069dd4ccbee6ef",
+    "ACTUAL-FREEZE.json": "01a4a0bbc5dd221440ff21dac7a8dd0debcf72d9b5035d65b9dea8c820881510",
+    "ACTUAL-CONSUMER.json": "50a86ecfc44f654880672ca420f3d6e665d42875f33c7176ac19341506bea8e8",
+    "window/MANAGED-RECEIPT.json": "f3076ad30fb648a926ebacd623c49daa4bc10ea85750637f2206d5ea0760b6b1",
+    "window/PLAN.json": "de5cdcac071b79f5044f8454b62efdb52e90633ca596add7e67669597beeb02e"
+  },
+  "terminal": {
+    "exit_code": 0,
+    "initial_running": true,
+    "poll_count": 1
+  },
+  "receipt": {
+    "status": "PASSED",
+    "scope": "Whole actual Show/UI methods, real crafting DTO and Queue.Known with explicit managed Godot/Prefab/icon/life collaborators. No original constructor/GetImage, native layout, request execution, server writes or cancellation-receipt interpretation.",
+    "plan_sha256": "de5cdcac071b79f5044f8454b62efdb52e90633ca596add7e67669597beeb02e",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T12:36:40Z",
+    "completed_utc": "2026-11-13T12:36:43Z",
+    "seconds": 3.028,
+    "commands": [
+      {
+        "name": "before-csc",
+        "argv": [
+          "$SDK/dotnet",
+          "$SDK/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@$MANAGED_WINDOW/before.rsp"
+        ],
+        "stdout": "$MANAGED_WINDOW/before-csc.stdout.log",
+        "stderr": "$MANAGED_WINDOW/before-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "seconds": 1.105,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "before-run",
+        "argv": [
+          "$SDK/dotnet",
+          "$MANAGED_WINDOW/before.dll",
+          "before",
+          "$MANAGED_WINDOW/before.json",
+          "-"
+        ],
+        "stdout": "$MANAGED_WINDOW/before-run.stdout.log",
+        "stderr": "$MANAGED_WINDOW/before-run.stderr.log",
+        "executed_input_sha256": "4c6294a8a17b5bd22968902293303528e0b3b454c1a4c12cc0618f7f285e91e9",
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "75bf64a6b0b50174b2a43f0514bb9ca4344850731e03f352b57ce0d07d9d981e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 108,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "candidate-csc",
+        "argv": [
+          "$SDK/dotnet",
+          "$SDK/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@$MANAGED_WINDOW/candidate.rsp"
+        ],
+        "stdout": "$MANAGED_WINDOW/candidate-csc.stdout.log",
+        "stderr": "$MANAGED_WINDOW/candidate-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "seconds": 1.155,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "candidate-run",
+        "argv": [
+          "$SDK/dotnet",
+          "$MANAGED_WINDOW/candidate.dll",
+          "candidate",
+          "$MANAGED_WINDOW/candidate.json",
+          "$MANAGED_WINDOW/before.json"
+        ],
+        "stdout": "$MANAGED_WINDOW/candidate-run.stdout.log",
+        "stderr": "$MANAGED_WINDOW/candidate-run.stderr.log",
+        "executed_input_sha256": "1ecddecdf10a8f401a48d20ee7ba9493a2527589765fd83a2288b126d4e91955",
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "11bece31c04d8dd508f745a0e4b3b176ccf4bb2a8608f43db6a458678e4e5661",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 418,
+        "stderr_bytes": 0
+      }
+    ],
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "$MANAGED_WINDOW/before.dll",
+        "bytes": 90624,
+        "sha256": "4c6294a8a17b5bd22968902293303528e0b3b454c1a4c12cc0618f7f285e91e9"
+      },
+      {
+        "path": "$MANAGED_WINDOW/before.pdb",
+        "bytes": 25772,
+        "sha256": "1dd27ec02971530cc51f51ac06fce3f7f7aecbe7b3f476ca9f4b3c86a04c1c15"
+      },
+      {
+        "path": "$MANAGED_WINDOW/before.json",
+        "bytes": 45639,
+        "sha256": "e3a078168f6218647d4ffd3f32bddc0ca80664f366b3744c5ceda7aa00428f1b"
+      },
+      {
+        "path": "$MANAGED_WINDOW/candidate.dll",
+        "bytes": 91136,
+        "sha256": "1ecddecdf10a8f401a48d20ee7ba9493a2527589765fd83a2288b126d4e91955"
+      },
+      {
+        "path": "$MANAGED_WINDOW/candidate.pdb",
+        "bytes": 25852,
+        "sha256": "2ad6bd07624a9c2a510351cdbc2ee8e9803a98333a728a6f8f2786f5d21a93e5"
+      },
+      {
+        "path": "$MANAGED_WINDOW/candidate.json",
+        "bytes": 49504,
+        "sha256": "7ba046574e89d08f5c9386beb35c2f91b487163cc17c1f31c829a973092c7c89"
+      }
+    ]
+  }
+}
