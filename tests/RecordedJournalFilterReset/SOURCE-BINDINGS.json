@@ -1,0 +1,150 @@
+{
+  "Godot_Backspace_symbol": "F:Godot.Key.Backspace",
+  "Godot_reference_xml_sha256": "0f6aa2a7dbef0e1267a22ef84789df3f60bf760136cb4d4da0c4948e662529bf",
+  "api_base": "48bd3320c8618d1750d2b0df22069da374cd4103",
+  "api_source_freeze_sha256": "afeb0637e167b151f2c4251faad9a823ec09275954cfecf2f525df0b544855ad",
+  "api_source_manifest_sha256": "63024ebcf9c996bb4769c7ef665147b6be78c026384f74eabf417add39a73475",
+  "before": {
+    "bytes": 14190,
+    "git_blob": "e81a1495b7192ab6b3b43d0badf96429666bac84",
+    "path": "client/UI/NewRecordedQuestJournalView.cs",
+    "sha256": "507ded63f7cd997d563f855a071848860234c843a521c19474401ef71225e0f6"
+  },
+  "compile_sources": [
+    "fixtures/NewRecordedQuestJournalView.cs",
+    "fixtures/BeforeView.cs",
+    "fixtures/NewRecordedQuestJournalFilter.cs",
+    "fixtures/NewRecordedQuestJournalPresentation.cs",
+    "fixtures/NewRecordedQuestJournalSelection.cs",
+    "fixtures/New_RecordedQuestLogProtocol.cs",
+    "fixtures/NewRecordedQuestJournalClientState.cs",
+    "fixtures/Facade.cs",
+    "fixtures/Program.cs",
+    "fixtures/GlobalUsings.cs"
+  ],
+  "controlled_base": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+  "fixtures": [
+    {
+      "bytes": 15100,
+      "path": "fixtures/NewRecordedQuestJournalView.cs",
+      "sha256": "d3538275f416605366fcde23070f126f0c4cf9b972823bb07fbd1a5fc90de542"
+    },
+    {
+      "bytes": 14204,
+      "path": "fixtures/BeforeView.cs",
+      "sha256": "2afbec46823dd88bebee3e7e2c54968e0da7c337af4ea738114f7ea25652b769"
+    },
+    {
+      "bytes": 2169,
+      "path": "fixtures/NewRecordedQuestJournalFilter.cs",
+      "sha256": "dd6badf240b1e14cc31bdabef8cbe69dba9b40dc8d55da3a3446c2c854c399fa"
+    },
+    {
+      "bytes": 2058,
+      "path": "fixtures/NewRecordedQuestJournalPresentation.cs",
+      "sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a"
+    },
+    {
+      "bytes": 796,
+      "path": "fixtures/NewRecordedQuestJournalSelection.cs",
+      "sha256": "33bfea884da569455783bedfab7a528018fbd5245f64455ea9da12b0aabc9501"
+    },
+    {
+      "bytes": 5393,
+      "path": "fixtures/New_RecordedQuestLogProtocol.cs",
+      "sha256": "5d493a6b5cb7c14343e4373dc7a52ff329f53d2bd0888a9f50b44e861a7efad4"
+    },
+    {
+      "bytes": 6698,
+      "path": "fixtures/NewRecordedQuestJournalClientState.cs",
+      "sha256": "dd59f4584ca3e02bd63335398bdaf3cda3487d3b7c326527e3a01c15bab368a0"
+    },
+    {
+      "bytes": 6054,
+      "path": "fixtures/Facade.cs",
+      "sha256": "2967740c4e474ace962db8b825271808455f56b56b0b2928af7692a5277771b3"
+    },
+    {
+      "bytes": 9699,
+      "path": "fixtures/Program.cs",
+      "sha256": "5879541c6a3aa8e1dc510fc539a36b6cfccd62d8074883af53c33f1e92b6ae42"
+    },
+    {
+      "bytes": 112,
+      "path": "fixtures/GlobalUsings.cs",
+      "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f"
+    }
+  ],
+  "namespace_wrapper_only": "BeforeView: original namespace replaced with using Jianxia2.Client.UI; + namespace Before;",
+  "production": {
+    "bytes": 15100,
+    "path": "client/UI/NewRecordedQuestJournalView.cs",
+    "sha256": "d3538275f416605366fcde23070f126f0c4cf9b972823bb07fbd1a5fc90de542"
+  },
+  "publication_checked_ref": "3690137f3046217743f41dee036fbed4881bd692",
+  "publication_since_api_source_changes": [
+    {
+      "git_blob": "2c3cdf950fbb7196be8a06791dd36c4334484cee",
+      "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "status": "modified"
+    },
+    {
+      "git_blob": "3bf7008e5a63d07e8c7f5ac8c6c6ed2fb17172dd",
+      "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+      "status": "modified"
+    },
+    {
+      "git_blob": "0368169faef2d88cb9903781ac8cfc69e8a7b3cc",
+      "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "status": "modified"
+    },
+    {
+      "git_blob": "9a811ff121edb2a3cd066754a4dc79e1e2f4800f",
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "status": "modified"
+    },
+    {
+      "git_blob": "d3cb96d967ee7030314307f958a88c6578dc6f88",
+      "path": "client/UI/GameUi.CombatTestItems.cs",
+      "status": "modified"
+    }
+  ],
+  "replacements": [
+    [
+      "NEW本地筛选：全部记录 → 未完成记录 → 待提交记录。仅按上次确认状态筛选；待提交记录不代表当前提交资格。不刷新服务器、不导航/接取/提交/领奖，关闭后恢复全部。",
+      "NEW本地筛选：全部记录 → 未完成记录 → 待提交记录。仅按上次确认状态筛选；待提交记录不代表当前提交资格。不刷新服务器、不导航/接取/提交/领奖，关闭后恢复全部。日志内有键盘焦点时，Ctrl+Backspace 一步清除筛选并返回全部记录。"
+    ],
+    [
+      " public override void _UnhandledKeyInput(InputEvent input)\n {\n",
+      " public override void _UnhandledKeyInput(InputEvent input)\n {\n  // NEW local shortcut; the ordinary three-state click cycle remains unchanged.\n  if(input is InputEventKey{Pressed:true,Echo:false,CtrlPressed:true,AltPressed:false,MetaPressed:false,ShiftPressed:false,Keycode:Key.Backspace})\n  {\n   if(!IsOpen||!current()||shown is null||filterButton is not{} filter||\n    !GodotObject.IsInstanceValid(filter)||filter.IsQueuedForDeletion()||filter.Disabled||!filter.IsVisibleInTree()||\n    GetViewport().GuiGetFocusOwner() is not{} focus||!IsAncestorOf(focus)||\n    !GodotObject.IsInstanceValid(focus)||focus.IsQueuedForDeletion()||!focus.IsVisibleInTree())return;\n   GetViewport().SetInputAsHandled();\n   if(filterMode!=NewRecordedQuestJournalFilterMode.All)\n   {filterMode=NewRecordedQuestJournalFilterMode.All;filterChanged=true;Present(lastStatus,shown,lastCanRead);}\n   return;\n  }\n"
+    ]
+  ],
+  "source_freeze_sha256": "15c4c06e03c31baf9b9b761f05941ba4af92e2dfb8e4c3830ca8cc7562fa0477",
+  "unchanged_dependencies": [
+    {
+      "bytes": 2169,
+      "path": "client/Business/NewRecordedQuestJournalFilter.cs",
+      "sha256": "dd6badf240b1e14cc31bdabef8cbe69dba9b40dc8d55da3a3446c2c854c399fa"
+    },
+    {
+      "bytes": 2058,
+      "path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a"
+    },
+    {
+      "bytes": 796,
+      "path": "client/Business/NewRecordedQuestJournalSelection.cs",
+      "sha256": "33bfea884da569455783bedfab7a528018fbd5245f64455ea9da12b0aabc9501"
+    },
+    {
+      "bytes": 5393,
+      "path": "shared/New_RecordedQuestLogProtocol.cs",
+      "sha256": "5d493a6b5cb7c14343e4373dc7a52ff329f53d2bd0888a9f50b44e861a7efad4"
+    },
+    {
+      "bytes": 6698,
+      "path": "client/Business/NewRecordedQuestJournalClientState.cs",
+      "sha256": "dd59f4584ca3e02bd63335398bdaf3cda3487d3b7c326527e3a01c15bab368a0"
+    }
+  ]
+}

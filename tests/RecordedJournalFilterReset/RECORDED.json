@@ -1,0 +1,183 @@
+{
+  "api": {
+    "Client_component_sources": 1538,
+    "NPC27_Cancel29_Observed39_included": true,
+    "artifacts": [
+      {
+        "bytes": 17022464,
+        "path": "Jianxia2.Client.dll",
+        "sha256": "49c7aab1313171547323d5b333ce7e8f19800df120ad20c90ef7db452eb72edc"
+      },
+      {
+        "bytes": 9291808,
+        "path": "Jianxia2.Client.pdb",
+        "sha256": "6aa90ae7e9bfe387fb83ac4cd17fc6597c71b74b7d3652bd6c7587fbe600f32c"
+      }
+    ],
+    "diagnostics": {
+      "errors": 0,
+      "info": 12,
+      "warnings": 0
+    },
+    "fixed_base": "48bd3320c8618d1750d2b0df22069da374cd4103",
+    "generated_excerpts": {
+      "Journal_ScriptPath": "﻿using Godot;\nnamespace Jianxia2.Client.UI {\n\n[ScriptPathAttribute(\"res://UI/NewRecordedQuestJournalView.cs\")]\npartial class NewRecordedQuestJournalView\n{\n}\n\n}\n",
+      "Journal_method": "if (method == MethodName.@_UnhandledKeyInput && args.Count == 1) {\n            @_UnhandledKeyInput(global::Godot.NativeInterop.VariantUtils.ConvertTo<global::Godot.InputEvent>(args[0]));\n            ret = default;\n            return true;\n        }",
+      "Journal_method_field": "StringName @_UnhandledKeyInput = \"_UnhandledKeyInput\";"
+    },
+    "generated_inventory_count": 2480,
+    "generated_inventory_sha256": "5e4ce2fe686fee9ac1bf2120511b01c211ccc40371dcf91ed71d47a81a4eae6b",
+    "generated_whole_file_identities": [
+      {
+        "bytes": 7662,
+        "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptMethods.generated.cs",
+        "sha256": "1b95b8d4d1f3e42fb3f04831ab513dd70dcd6e8b0aa192e0a2bf6c5432c89794"
+      },
+      {
+        "bytes": 162,
+        "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptPath.generated.cs",
+        "sha256": "59c68e3e2231feb94751b6ae9720ed2feb6f7031b1737da17d8791130fd8b170"
+      },
+      {
+        "bytes": 204517,
+        "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+        "sha256": "65731390edfc50e3d8aa6b1aa1428a1032859551da31bdde4a341d86f8fd5598"
+      }
+    ],
+    "known_files": 1844,
+    "later_Map_Capacity_SkillSync_included": false,
+    "original_actual_sha256": "7c7884a2cdac28caf10bc773a389eab4f30f6aa05a1d3f654858bda6d4e8df09",
+    "original_plan_sha256": "512dcbf122880e35886bce1bbefbd11937b95714cd2019d565dd9121df9969e1",
+    "original_raw_calls_sha256": "60e4cf647b6e9d2850fe452921282d8d3888a8b079814d56657f85ced77764d1",
+    "original_receipt_sha256": "793a376bd0ba42f1bb1d0fefa726d16276e13ef5fdf07504b3f1ad3e6999fd9e",
+    "output_DLL_executed": false,
+    "pins": 7961,
+    "references": 167,
+    "roles": {
+      "GodotPluginsInitializerGenerator": 1,
+      "ScriptMethodsGenerator": 418,
+      "ScriptPathAttributeGenerator": 389,
+      "ScriptPropertiesGenerator": 418,
+      "ScriptPropertyDefValGenerator": 418,
+      "ScriptRegistrarGenerator": 0,
+      "ScriptSerializationGenerator": 418,
+      "ScriptSignalsGenerator": 418
+    },
+    "seconds": 41.343,
+    "stage": {
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "exit_code": 0,
+      "name": "client_compile_only",
+      "process_group_closed": true,
+      "seconds": 40.719,
+      "stderr": {
+        "bytes": 0,
+        "original_bytes": 0,
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "logs/api.stderr.log",
+        "projection": "source-root -> source/",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2273,
+        "original_bytes": 3845,
+        "original_sha256": "66207e63d35baee404ffadda3e2a82268945cbcabbf0272c0baad582ed4b1ae0",
+        "path": "logs/api.stdout.log",
+        "projection": "source-root -> source/",
+        "sha256": "7b6030544652e03d85ba49d384b43c0b813f3ece9474ec3000794bdb2b54431c"
+      },
+      "termination_reason": null
+    },
+    "status": "PASSED_COMPILE_ONLY",
+    "wrapper_sources": 1
+  },
+  "controlled": {
+    "BCL_refs": 163,
+    "artifacts": [
+      {
+        "bytes": 86528,
+        "path": "JournalFilterResetChecks.dll",
+        "sha256": "7fc0f4f5241de18135f31b26ca92c47b2513b72c527d2d000c3c8e040d81c4a6"
+      },
+      {
+        "bytes": 54568,
+        "path": "JournalFilterResetChecks.pdb",
+        "sha256": "4143838e24e5ac9c8748f332845aaa096dd8d4543b6a29b1dfa9ab98e283b832"
+      }
+    ],
+    "expected_lines": [
+      "CHECK before_no_shortcut_candidate_clears_both_filters",
+      "CHECK empty_match_restore_overview_and_selection_contract",
+      "CHECK repeat_echo_release_and_modifier_fences",
+      "CHECK pending_owner_close_reopen_and_old_callbacks",
+      "CHECK focus_foreign_hidden_and_queued_controls_not_consumed",
+      "CHECK existing_page_navigation_and_tooltip_preserved",
+      "PASS 6 controlled journal filter-reset groups; whole before/candidate View with managed facade; no native/Main/network"
+    ],
+    "groups": 6,
+    "original_actual_sha256": "d0c341760b3d567fd17b1452c27d5c40551519f356c26d3112d684cfbb4f896a",
+    "original_plan_sha256": "f0a72fd10892952d60d47c41959a4491ad24e31cfc440a8e7a894051aea06fef",
+    "original_raw_calls_sha256": "a99816c8dbc92a92a5739b2073bf72535fbeec6118dac2e969232fb8bbaf2e58",
+    "original_receipt_sha256": "3e0f3b22db285e924efb9f35f4f450652edbb2b7a3de194dbf2413816a65c98c",
+    "pins": 429,
+    "seconds": 1.432,
+    "sources": 10,
+    "stages": [
+      {
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "name": "compile",
+        "process_group_closed": true,
+        "seconds": 0.858,
+        "stderr": {
+          "bytes": 0,
+          "original_bytes": 0,
+          "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "logs/compile.stderr.log",
+          "projection": "byte-identical",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 129,
+          "original_bytes": 129,
+          "original_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+          "path": "logs/compile.stdout.log",
+          "projection": "byte-identical",
+          "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+        },
+        "termination_reason": null
+      },
+      {
+        "executed_input_sha256": "7fc0f4f5241de18135f31b26ca92c47b2513b72c527d2d000c3c8e040d81c4a6",
+        "exit_code": 0,
+        "name": "reset",
+        "process_group_closed": true,
+        "seconds": 0.204,
+        "stderr": {
+          "bytes": 0,
+          "original_bytes": 0,
+          "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "logs/reset.stderr.log",
+          "projection": "byte-identical",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 442,
+          "original_bytes": 442,
+          "original_sha256": "d1aee64abd0721c3b569c6ccf7c5b3c137aea69dc79241ce783029367af82c84",
+          "path": "logs/reset.stdout.log",
+          "projection": "byte-identical",
+          "sha256": "d1aee64abd0721c3b569c6ccf7c5b3c137aea69dc79241ce783029367af82c84"
+        },
+        "termination_reason": null
+      }
+    ],
+    "status": "PASSED"
+  },
+  "scope": {
+    "Main_network_task_action_executed": false,
+    "NEW_design": true,
+    "earlier_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS",
+    "native_keyboard_dispatch": false
+  }
+}

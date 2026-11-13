@@ -1,0 +1,38 @@
+{
+  "README_only_history_notice": true,
+  "aggregate": {
+    "applicable_in_examined_directories": null,
+    "native_harness_executed": false,
+    "repo_wide_aggregate_executed": false
+  },
+  "cases": [
+    {
+      "exit_code": 0,
+      "mode": "matched_before",
+      "stderr": "",
+      "stdout": "{\"API_compile_only\": true, \"candidate_source_files\": 3, \"combined_groups\": 14, \"no_runtime_executed_by_reader\": true, \"production_updates\": 2, \"sources\": 9, \"status\": \"PUBLIC_PROJECTION_CONSISTENT\"}\n"
+    },
+    {
+      "exception": "AssertionError",
+      "exit_code": 1,
+      "message": "client/UI/NewRecordedQuestJournalView.cs",
+      "mode": "reset_candidate_overlay",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 17, in <module>\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"<historical-repo>/tests/RecordedJournalCombined14/verify_evidence.py\", line 19, in <module>\n    check(x);assert check(x)==check(next(y for y in b['candidate_files'] if y['path'].endswith('/candidate/'+x['path'])))\n    ^^^^^^^^\n  File \"<historical-repo>/tests/RecordedJournalCombined14/verify_evidence.py\", line 7, in check\n    d=(R/x['path']).read_bytes();assert len(d)==x['bytes'] and sha(d)==x['sha256'],x['path'];return d\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: client/UI/NewRecordedQuestJournalView.cs\n",
+      "stdout": ""
+    }
+  ],
+  "no_SDK": true,
+  "no_reader_changed": true,
+  "old_command_on_candidate_checkout": "FAILS_PRODUCTION_VIEW_IDENTITY",
+  "old_reader_changed": false,
+  "original_call_record_sha256": "d99f9a3e3ea8afb312750cfd2cac8b80c290be175a5f8e682b3ba8e32968867f",
+  "other_related_scope": [
+    "AwaitingFilter already historical-bound; unchanged",
+    "Filter60/ListProgress74/MainNotice retain executed snapshots; not rerun",
+    "Native JournalHarness: no Ctrl/Backspace input; original Tab/Enter/paging sequence unchanged; not executed"
+  ],
+  "reader_official_blob": "27b70301709639cc8c66766218801df40f0020a6",
+  "reader_sha256": "f88942ec93145e2d964917d3add2071a86378c09ae60399707b4b3de83e57110",
+  "runtime_rerun": false,
+  "status": "EXPECTED_HISTORICAL_IDENTITY_BOUNDARY"
+}

@@ -38,7 +38,7 @@ public partial class NewRecordedQuestJournalView:Control
     {
      groupLabel.Hide();filterButton=new(){Name="SourceQuestJournalFilter",Text="全部记录",Position=groupLabel.Position,Size=groupLabel.Size,FocusMode=FocusModeEnum.All,MouseFilter=MouseFilterEnum.Stop};
      filterButton.AddThemeFontOverride("font",groupLabel.GetThemeFont("font"));filterButton.AddThemeFontSizeOverride("font_size",groupLabel.GetThemeFontSize("font_size"));
-     filterButton.TooltipText="NEW本地筛选：全部记录 → 未完成记录 → 待提交记录。仅按上次确认状态筛选；待提交记录不代表当前提交资格。不刷新服务器、不导航/接取/提交/领奖，关闭后恢复全部。";
+     filterButton.TooltipText="NEW本地筛选：全部记录 → 未完成记录 → 待提交记录。仅按上次确认状态筛选；待提交记录不代表当前提交资格。不刷新服务器、不导航/接取/提交/领奖，关闭后恢复全部。日志内有键盘焦点时，Ctrl+Backspace 一步清除筛选并返回全部记录。";
      groupLabel.GetParent().AddChild(filterButton);
      filterButton.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||shown is null||filterButton.Disabled)return;filterMode=NewRecordedQuestJournalFilter.Next(filterMode);filterChanged=true;Present(lastStatus,shown,lastCanRead);};
     }
@@ -95,6 +95,18 @@ public partial class NewRecordedQuestJournalView:Control
  }
  public override void _UnhandledKeyInput(InputEvent input)
  {
+  // NEW local shortcut; the ordinary three-state click cycle remains unchanged.
+  if(input is InputEventKey{Pressed:true,Echo:false,CtrlPressed:true,AltPressed:false,MetaPressed:false,ShiftPressed:false,Keycode:Key.Backspace})
+  {
+   if(!IsOpen||!current()||shown is null||filterButton is not{} filter||
+    !GodotObject.IsInstanceValid(filter)||filter.IsQueuedForDeletion()||filter.Disabled||!filter.IsVisibleInTree()||
+    GetViewport().GuiGetFocusOwner() is not{} focus||!IsAncestorOf(focus)||
+    !GodotObject.IsInstanceValid(focus)||focus.IsQueuedForDeletion()||!focus.IsVisibleInTree())return;
+   GetViewport().SetInputAsHandled();
+   if(filterMode!=NewRecordedQuestJournalFilterMode.All)
+   {filterMode=NewRecordedQuestJournalFilterMode.All;filterChanged=true;Present(lastStatus,shown,lastCanRead);}
+   return;
+  }
   if(!IsOpen||!current()||input is not InputEventKey{Pressed:true} key||
    key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||
    key.Keycode is not(Key.Pageup or Key.Pagedown or Key.Home or Key.End)||

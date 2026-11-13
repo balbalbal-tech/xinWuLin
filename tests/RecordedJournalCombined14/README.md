@@ -1,3 +1,5 @@
+> 历史源绑定说明：本目录 reader 严格核对原筛选＋概览阶段的生产 View/Presentation 身份，只在匹配 evidence/source-binding.json 的快照上运行，例如 3690137f3046217743f41dee036fbed4881bd692。新增 Ctrl+Backspace 清除筛选后，同一旧命令在候选 checkout 会因 View 身份不同而拒绝；这不是历史 14 组行为失败，也不构成新兼容通过。保留原 reader、预期、源码和日志，不弱化身份门。新快捷操作的 6 组受控证据及独立 API 编译见 tests/RecordedJournalFilterReset/verify_evidence.py，它不冒充重跑历史 14 组。
+
 # NEW recorded-task overview, integrated with the published three-mode filter
 Production delta from fixed 3df8c26a: only the RecordOverview presentation helper and one RenderDetail call. The third filter and its native-harness migration were already published and are not updated here. The three files under tests/candidate are frozen test inputs; Filter is a published dependency, while the overview changes View and Presentation.
 
