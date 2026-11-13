@@ -1,0 +1,108 @@
+{
+  "production": [
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63425,
+      "sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+      "bytes": 2327,
+      "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "bytes": 3916,
+      "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703"
+    }
+  ],
+  "self_center_hunk": {
+    "before": "                if (!WorldMapLocalZoom.TryCenter(projection, x, z, size.X, size.Y,\n                    imageScroll.GetHScrollBar().Page, imageScroll.GetVScrollBar().Page, out var target)) return;\n                imageScroll.ScrollHorizontal = (int)target.Horizontal;",
+    "after": "                if (!WorldMapLocalZoom.TryCenter(projection, x, z, size.X, size.Y,\n                    imageScroll.GetHScrollBar().Page, imageScroll.GetVScrollBar().Page, out var target)) return;\n                RetireRouteFirstLocation();\n                imageScroll.ScrollHorizontal = (int)target.Horizontal;"
+  },
+  "self_sources": [
+    {
+      "path": "fixture/FixtureUi.cs",
+      "bytes": 2799,
+      "sha256": "8e954571703d486b3ba55b9908c583dd69e7a078fc44dce6a72f6da14f0e9073"
+    },
+    {
+      "path": "fixture/candidate/ConfiguredWorldMapView.PortalPreview.cs",
+      "bytes": 2327,
+      "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2"
+    },
+    {
+      "path": "fixture/candidate/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "bytes": 3916,
+      "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703"
+    },
+    {
+      "path": "self9/Program.cs",
+      "bytes": 1630,
+      "sha256": "47ab5f141c3b44a739df3c26efb92750b2b1db24060331037f94c92546f8eb3d"
+    },
+    {
+      "path": "self9/baseline/ControlledView.cs",
+      "bytes": 10795,
+      "sha256": "b66a0a34da02eefd8567224460ab30905ac67760760d2fdebaca179367a49409"
+    },
+    {
+      "path": "self9/candidate/ControlledView.cs",
+      "bytes": 10839,
+      "sha256": "acb6a187e578b40563658f4f0df806efdb876440820194793b87bdaeac0a198d"
+    },
+    {
+      "path": "shared/GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "path": "shared/OriginalWorldMapLocalMap.cs",
+      "bytes": 24274,
+      "sha256": "49a09f2a992793f45fb2fb591f235d7b39013573f3e78c00f3c4b05f91cd9992"
+    },
+    {
+      "path": "shared/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "path": "shared/WorldMapLocalZoom.cs",
+      "bytes": 6171,
+      "sha256": "3ca9bc042584d91063f9c552308a4e5f2ce6915ac1465c55ee7c6b2766680ae9"
+    },
+    {
+      "path": "shared/WorldMapPortalPreview.cs",
+      "bytes": 1100,
+      "sha256": "6dd276a6c94ffea95b7933aef362feeff0e207f88e09f7d1a5eb68050e211779"
+    }
+  ],
+  "self_managed_inputs": {
+    "baseline": [
+      "shared/GlobalUsings.cs",
+      "shared/WorldMapCatalog.cs",
+      "shared/WorldMapLocalZoom.cs",
+      "shared/WorldMapPortalPreview.cs",
+      "shared/OriginalWorldMapLocalMap.cs",
+      "fixture/FixtureUi.cs",
+      "self9/Program.cs",
+      "self9/baseline/ControlledView.cs",
+      "fixture/candidate/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "fixture/candidate/ConfiguredWorldMapView.PortalPreview.cs"
+    ],
+    "candidate": [
+      "shared/GlobalUsings.cs",
+      "shared/WorldMapCatalog.cs",
+      "shared/WorldMapLocalZoom.cs",
+      "shared/WorldMapPortalPreview.cs",
+      "shared/OriginalWorldMapLocalMap.cs",
+      "fixture/FixtureUi.cs",
+      "self9/Program.cs",
+      "self9/candidate/ControlledView.cs",
+      "fixture/candidate/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "fixture/candidate/ConfiguredWorldMapView.PortalPreview.cs"
+    ]
+  },
+  "whole_View_from_published_before_plus_original9hunks_plus_self1": true,
+  "no_new_request_or_permission": true
+}

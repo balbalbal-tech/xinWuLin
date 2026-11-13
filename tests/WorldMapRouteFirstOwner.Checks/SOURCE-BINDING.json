@@ -1,0 +1,229 @@
+{
+  "fixed_controlled_before": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+  "fixed_API_base": "5246461b7d861ad968caa92a8900a1adea98e744",
+  "patch": {
+    "fixed_ref": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+    "production_files": 3,
+    "changes": [
+      {
+        "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+        "before_sha256": "91e7219426fe52346c9d4e0dcef3c9def47055d3652c6703819aa7c41973c525",
+        "after_sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703",
+        "hunks": [
+          {
+            "before": "    // Explicit read-only route-to-image bridge.",
+            "after": "    private object? _routeFirstLocationOwner;\n    private void RetireRouteFirstLocation()=>_routeFirstLocationOwner=null;\n\n    // Explicit read-only route-to-image bridge."
+          },
+          {
+            "before": "        uint source=_state.CurrentMapId;long owner=_state.OwnerEpoch;",
+            "after": "        RetireRouteFirstLocation();\n        uint source=_state.CurrentMapId;long owner=_state.OwnerEpoch;"
+          },
+          {
+            "before": "        Callable.From(()=>",
+            "after": "        var locationOwner=new object();_routeFirstLocationOwner=locationOwner;\n        Callable.From(()=>"
+          },
+          {
+            "before": "            if(!Current(next)||!ReferenceEquals(catalog,_state.Catalog)",
+            "after": "            if(!ReferenceEquals(locationOwner,_routeFirstLocationOwner)||!Current(next)||!ReferenceEquals(catalog,_state.Catalog)"
+          },
+          {
+            "before": "            if(!WorldMapPortalPreview.TryLocate(catalog,source,first,projection,size.X,size.Y,",
+            "after": "            _routeFirstLocationOwner=null;\n            if(!WorldMapPortalPreview.TryLocate(catalog,source,first,projection,size.X,size.Y,"
+          }
+        ]
+      },
+      {
+        "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+        "before_sha256": "bead74cd68674758d4b48f003000a1d3e6b7cca2b9c684cf81662b373c7589f7",
+        "after_sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2",
+        "hunks": [
+          {
+            "before": "            ClearRuntimeMonsterSelection();",
+            "after": "            RetireRouteFirstLocation();\n            ClearRuntimeMonsterSelection();"
+          }
+        ]
+      },
+      {
+        "path": "client/UI/ConfiguredWorldMapView.cs",
+        "before_sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04",
+        "after_sha256": "e5ee77f5943b63aee77ba579ba729870f8d590f8f6a9992f337c5f66736c5b11",
+        "hunks": [
+          {
+            "before": "                    scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target))return;\n                ClearRuntimeMonsterSelection();",
+            "after": "                    scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target))return;\n                RetireRouteFirstLocation();\n                ClearRuntimeMonsterSelection();"
+          },
+          {
+            "before": "            // index against newly filtered rows, even when the same numeric index exists.\n            ClearRuntimeMonsterSelection();",
+            "after": "            // index against newly filtered rows, even when the same numeric index exists.\n            RetireRouteFirstLocation();\n            ClearRuntimeMonsterSelection();"
+          },
+          {
+            "before": "        if(!Current(generation)||rowsGeneration!=_npcRowsGeneration)return false;\n        ClearRuntimeMonsterSelection();",
+            "after": "        if(!Current(generation)||rowsGeneration!=_npcRowsGeneration)return false;\n        RetireRouteFirstLocation();\n        ClearRuntimeMonsterSelection();"
+          }
+        ]
+      }
+    ],
+    "scope": "Pending route-first deferred placement vs newer explicit static locator/result clear only"
+  },
+  "sources": [
+    {
+      "key": "shared/GlobalUsings.cs",
+      "location": "fixture",
+      "path": "shared/GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "key": "shared/WorldMapCatalog.cs",
+      "location": "fixture",
+      "path": "shared/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "key": "shared/WorldMapLocalZoom.cs",
+      "location": "fixture",
+      "path": "shared/WorldMapLocalZoom.cs",
+      "bytes": 6171,
+      "sha256": "3ca9bc042584d91063f9c552308a4e5f2ce6915ac1465c55ee7c6b2766680ae9"
+    },
+    {
+      "key": "shared/WorldMapPortalPreview.cs",
+      "location": "fixture",
+      "path": "shared/WorldMapPortalPreview.cs",
+      "bytes": 1100,
+      "sha256": "6dd276a6c94ffea95b7933aef362feeff0e207f88e09f7d1a5eb68050e211779"
+    },
+    {
+      "key": "shared/OriginalWorldMapLocalMap.cs",
+      "location": "fixture",
+      "path": "shared/OriginalWorldMapLocalMap.cs",
+      "bytes": 24274,
+      "sha256": "49a09f2a992793f45fb2fb591f235d7b39013573f3e78c00f3c4b05f91cd9992"
+    },
+    {
+      "key": "reference/WorldMapEntitySearch.cs",
+      "location": "fixture",
+      "path": "reference/WorldMapEntitySearch.cs",
+      "bytes": 1493,
+      "sha256": "289d30e306868f4574eedd6dbc8e0972ed570f7ee71da1d5855a054da83c0056"
+    },
+    {
+      "key": "fixture/FixtureUi.cs",
+      "location": "fixture",
+      "path": "fixture/FixtureUi.cs",
+      "bytes": 2799,
+      "sha256": "8e954571703d486b3ba55b9908c583dd69e7a078fc44dce6a72f6da14f0e9073"
+    },
+    {
+      "key": "fixture/Program.cs",
+      "location": "fixture",
+      "path": "fixture/Program.cs",
+      "bytes": 2535,
+      "sha256": "5e01e6cb5b3c529259e924b866aa57b5d007de37d8829b4e817d723de3c86559"
+    },
+    {
+      "key": "fixture/baseline/ControlledView.cs",
+      "location": "fixture",
+      "path": "fixture/baseline/ControlledView.cs",
+      "bytes": 9095,
+      "sha256": "694bcdf94ad09089ff249772ec62f6c8eb72634b8d0b698d85b69008ea10068f"
+    },
+    {
+      "key": "fixture/candidate/ControlledView.cs",
+      "location": "fixture",
+      "path": "fixture/candidate/ControlledView.cs",
+      "bytes": 9215,
+      "sha256": "634f31605724f77fc6083e4109183e9601d8273ea42a81fbc32040cfccfe8215"
+    },
+    {
+      "key": "reference/ConfiguredWorldMapView.before.cs",
+      "location": "fixture",
+      "path": "reference/ConfiguredWorldMapView.before.cs",
+      "bytes": 63261,
+      "sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04"
+    },
+    {
+      "key": "fixture/baseline/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "location": "fixture",
+      "path": "fixture/baseline/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "bytes": 3577,
+      "sha256": "91e7219426fe52346c9d4e0dcef3c9def47055d3652c6703819aa7c41973c525"
+    },
+    {
+      "key": "fixture/baseline/ConfiguredWorldMapView.PortalPreview.cs",
+      "location": "fixture",
+      "path": "fixture/baseline/ConfiguredWorldMapView.PortalPreview.cs",
+      "bytes": 2287,
+      "sha256": "bead74cd68674758d4b48f003000a1d3e6b7cca2b9c684cf81662b373c7589f7"
+    },
+    {
+      "key": "fixture/candidate/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "location": "fixture",
+      "path": "fixture/candidate/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "bytes": 3916,
+      "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703"
+    },
+    {
+      "key": "fixture/candidate/ConfiguredWorldMapView.PortalPreview.cs",
+      "location": "fixture",
+      "path": "fixture/candidate/ConfiguredWorldMapView.PortalPreview.cs",
+      "bytes": 2327,
+      "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2"
+    },
+    {
+      "key": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+      "location": "repo",
+      "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+      "bytes": 2327,
+      "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2"
+    },
+    {
+      "key": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "location": "repo",
+      "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "bytes": 3916,
+      "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703"
+    },
+    {
+      "key": "client/UI/ConfiguredWorldMapView.cs",
+      "location": "repo",
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63381,
+      "sha256": "e5ee77f5943b63aee77ba579ba729870f8d590f8f6a9992f337c5f66736c5b11"
+    }
+  ],
+  "managed_inputs": {
+    "baseline": [
+      "shared/GlobalUsings.cs",
+      "shared/WorldMapCatalog.cs",
+      "shared/WorldMapLocalZoom.cs",
+      "shared/WorldMapPortalPreview.cs",
+      "shared/OriginalWorldMapLocalMap.cs",
+      "fixture/FixtureUi.cs",
+      "fixture/Program.cs",
+      "fixture/baseline/ControlledView.cs",
+      "fixture/baseline/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "fixture/baseline/ConfiguredWorldMapView.PortalPreview.cs"
+    ],
+    "candidate": [
+      "shared/GlobalUsings.cs",
+      "shared/WorldMapCatalog.cs",
+      "shared/WorldMapLocalZoom.cs",
+      "shared/WorldMapPortalPreview.cs",
+      "shared/OriginalWorldMapLocalMap.cs",
+      "fixture/FixtureUi.cs",
+      "fixture/Program.cs",
+      "fixture/candidate/ControlledView.cs",
+      "fixture/candidate/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "fixture/candidate/ConfiguredWorldMapView.PortalPreview.cs"
+    ]
+  },
+  "control_doubles": [
+    "Godot controls",
+    "deferred delivery",
+    "BuildWindow/lifecycle",
+    "unrelated marker side effects"
+  ],
+  "full_View_compiled_not_runtime": true
+}

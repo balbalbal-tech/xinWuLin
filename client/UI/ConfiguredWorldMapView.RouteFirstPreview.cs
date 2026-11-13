@@ -2,10 +2,14 @@ using Godot;
 namespace Jianxia2.Client.UI;
 public partial class ConfiguredWorldMapView
 {
+    private object? _routeFirstLocationOwner;
+    private void RetireRouteFirstLocation()=>_routeFirstLocationOwner=null;
+
     // Explicit read-only route-to-image bridge. Never carries a PortalSelection or request.
     private void ShowRouteFirstEntry(WorldMapCatalog catalog,uint destination,long generation,Label oldNotice)
     {
         if(!Current(generation)||!ReferenceEquals(catalog,_state.Catalog)||destination!=_state.SelectedMapId)return;
+        RetireRouteFirstLocation();
         uint source=_state.CurrentMapId;long owner=_state.OwnerEpoch;
         string description="本次点击时的路线参考（不是通行许可）\n"+
             catalog.DescribePortalRoute(source,destination,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z);
@@ -26,12 +30,14 @@ public partial class ConfiguredWorldMapView
         var scroll=_detailImageScroll;var marker=_detailEntityPreview;var projection=_detailImageMap;var size=_detailImageSize;
         if(scroll is null||marker is null||projection is null)
         {notice.Text+="\n当前资源缺少底图；未定位。";return;}
+        var locationOwner=new object();_routeFirstLocationOwner=locationOwner;
         Callable.From(()=>
         {
-            if(!Current(next)||!ReferenceEquals(catalog,_state.Catalog)||_state.CurrentMapId!=source||_state.OwnerEpoch!=owner||
+            if(!ReferenceEquals(locationOwner,_routeFirstLocationOwner)||!Current(next)||!ReferenceEquals(catalog,_state.Catalog)||_state.CurrentMapId!=source||_state.OwnerEpoch!=owner||
                 _state.SelectedMapId!=source||!_experimentalPortalWalk||!ExperimentalMapAllowed(source)||!ExperimentalMapAllowed(destination)||
                 !ReferenceEquals(scroll,_detailImageScroll)||!ReferenceEquals(marker,_detailEntityPreview)||
                 !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree()||!GodotObject.IsInstanceValid(marker)||!marker.IsInsideTree())return;
+            _routeFirstLocationOwner=null;
             if(!WorldMapPortalPreview.TryLocate(catalog,source,first,projection,size.X,size.Y,
                 scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,_experimentalMapSet,out var target))
             {notice.Text+="\n布局或入口不可定位；没有移动或传送。";return;}

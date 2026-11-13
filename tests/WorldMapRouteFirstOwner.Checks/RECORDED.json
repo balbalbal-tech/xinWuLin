@@ -1,0 +1,224 @@
+{
+  "status": "CONTROLLED_ROUTE_FIRST_OWNER_AND_KNOWN_CLIENT_API_OBSERVED",
+  "date": "2026-11-13",
+  "fixed_API_base": "5246461b7d861ad968caa92a8900a1adea98e744",
+  "publication_relationship_base": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+  "current_publication_base_compiled": false,
+  "production_changes": 3,
+  "portable_recipe_executed": false,
+  "native": false,
+  "full_View_runtime": false,
+  "actual_tooltip_wiring_tested": false,
+  "managed": {
+    "status": "PASSED",
+    "seconds": 3.114,
+    "protected_inputs_unchanged": true,
+    "receipt_sha256": "2dd10dec539c0a4108333b3fa1c2c127d8fc604ae82195861b500ea87598ec3c",
+    "actual_check_sha256": "a645544aa2bee0dfdef282be1d34f91a0bd17b61c8c839c4fc5cd01829e903c3",
+    "stages": [
+      {
+        "name": "baseline-csc",
+        "exit_code": 0,
+        "seconds": 1.256,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "stdout": {
+          "path": "logs/baseline-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/baseline-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      },
+      {
+        "name": "baseline-run",
+        "exit_code": 0,
+        "seconds": 0.202,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "8aed762214a559d297a924901b84beab937a097ed800a14eeaf5f805af51134e",
+        "stdout": {
+          "path": "logs/baseline-run.stdout.log",
+          "bytes": 59016,
+          "sha256": "5a495c3cfb2b6304491d7993556a368e34d5807e254cb0331dd0963e9db8ff75",
+          "raw_bytes": 59016,
+          "raw_sha256": "5a495c3cfb2b6304491d7993556a368e34d5807e254cb0331dd0963e9db8ff75",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/baseline-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      },
+      {
+        "name": "candidate-csc",
+        "exit_code": 0,
+        "seconds": 1.206,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "stdout": {
+          "path": "logs/candidate-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/candidate-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      },
+      {
+        "name": "candidate-run",
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "0f0985e4d60bcba4ccc676ea66f8d2b3abe8b6e8b0efaaae1cd3b5c17fea1858",
+        "stdout": {
+          "path": "logs/candidate-run.stdout.log",
+          "bytes": 58127,
+          "sha256": "619a80bb5fc711b359ce347644c5205380b7b30cbff7852d0b84f3d9892e5891",
+          "raw_bytes": 58127,
+          "raw_sha256": "619a80bb5fc711b359ce347644c5205380b7b30cbff7852d0b84f3d9892e5891",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/candidate-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "baseline.dll",
+        "bytes": 92160,
+        "sha256": "8aed762214a559d297a924901b84beab937a097ed800a14eeaf5f805af51134e"
+      },
+      {
+        "path": "baseline.pdb",
+        "bytes": 52164,
+        "sha256": "bead4f6f30528900e1cd0a10cb05e0284d50f56cc7cc3ac4bd7c465223f87882"
+      },
+      {
+        "path": "candidate.dll",
+        "bytes": 92672,
+        "sha256": "0f0985e4d60bcba4ccc676ea66f8d2b3abe8b6e8b0efaaae1cd3b5c17fea1858"
+      },
+      {
+        "path": "candidate.pdb",
+        "bytes": 52340,
+        "sha256": "3940e7877090c1e18754eaa8a66b3e5077916006203a6410023ad1f1d78b33ac"
+      }
+    ],
+    "comparison": {
+      "flows_each": 16,
+      "snapshots_each": 32,
+      "changed_cases": [
+        "portal-B",
+        "entity-C",
+        "same-point-new-target",
+        "invalid-portal-clear",
+        "filter-clear",
+        "center-B",
+        "consume-once"
+      ],
+      "full_oracle_equal": true,
+      "full_View": false,
+      "native": false,
+      "network": false,
+      "duplicate_callback_is_artificial": true
+    }
+  },
+  "api": {
+    "status": "PASSED",
+    "seconds": 40.756,
+    "protected_inputs_unchanged": true,
+    "receipt_sha256": "75e085717fce58c284f97d6ec58608ba0e9132683e1aeb2c943d74bf5042c969",
+    "actual_check_sha256": "c025dc934deb97ab94168fa711691e554f21f4d3bf1d432ab7c56412f485924d",
+    "stages": [
+      {
+        "name": "client_compile_only",
+        "exit_code": 0,
+        "seconds": 40.328,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "stdout": {
+          "path": "logs/api-client_compile_only.stdout.projected.log",
+          "bytes": 2189,
+          "sha256": "d7854c9d2ea4509906078082e41f8a943f7c4ff73703d5f8467fb4e459eb86e1",
+          "raw_bytes": 3785,
+          "raw_sha256": "136bb683a5f64fa8ede8fce4331c7ce4c617b31e41d8fe23435f9f649d8720ce",
+          "projection": "removed only local canonical source-root prefix"
+        },
+        "stderr": {
+          "path": "logs/api-client_compile_only.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "Jianxia2.Client.dll",
+        "bytes": 17017856,
+        "sha256": "434dcb47a85009319a19fab2773395ea53a23790e74014f78ede60c6df6cc798"
+      },
+      {
+        "path": "Jianxia2.Client.pdb",
+        "bytes": 9286948,
+        "sha256": "d24d25f6c8fe4d48c4a549866489cfa03011b1ef583415e67fff9c4d44fd05ad"
+      }
+    ],
+    "diagnostics": {
+      "info": 12,
+      "warnings": 0,
+      "errors": 0
+    },
+    "generated_count": 2480,
+    "generator_roles": {
+      "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+      "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+      "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+      "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+      "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+      "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+      "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+    },
+    "known_files": 1843,
+    "Client_component_sources": 1537,
+    "wrapper_sources": 1,
+    "references": 167,
+    "compiled_fixed_base": "5246461b7d861ad968caa92a8900a1adea98e744",
+    "output_DLL_executed": false,
+    "raw_PDB_source_binding_proof": false
+  }
+}

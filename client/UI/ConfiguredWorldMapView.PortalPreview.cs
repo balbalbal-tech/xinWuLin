@@ -8,6 +8,7 @@ public partial class ConfiguredWorldMapView
         var button=Ui.Button("定位入口",()=>
         {
             if(!Current(generation)||!_detail||!GodotObject.IsInstanceValid(row)||!row.IsInsideTree()||!row.IsVisibleInTree())return;
+            RetireRouteFirstLocation();
             ClearRuntimeMonsterSelection();
             _detailEntityPointRatio=null;
             if(_detailEntityPreview is{} previous&&GodotObject.IsInstanceValid(previous))previous.Visible=false;

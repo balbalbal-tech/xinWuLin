@@ -1,0 +1,86 @@
+{
+  "status": "STATIC_RELATION_ONLY",
+  "owner16_original_candidate_View_sha256": "e5ee77f5943b63aee77ba579ba729870f8d590f8f6a9992f337c5f66736c5b11",
+  "integrated_candidate_View_sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913",
+  "owner16_extracted_spans_unchanged": [
+    {
+      "label": "Current",
+      "bytes": 91,
+      "sha256": "1378f9b47a7a4052cc713790e53a54569128a199897439155301afa8b6a63fea"
+    },
+    {
+      "label": "ExperimentalMapAllowed",
+      "bytes": 112,
+      "sha256": "40fe7d9d69b4aacd9d5b6d427074f9be62cdbb4c45c8a844d350c522d5b12ff2"
+    },
+    {
+      "label": "Select_and_SelectDetail",
+      "bytes": 485,
+      "sha256": "38153c76f2d00e60c6aed08f7703543129658e704b49850779eef5bd2740dc40"
+    },
+    {
+      "label": "LocateEntityPoint",
+      "bytes": 1316,
+      "sha256": "3ce16f9f42ab97c23e99861005156ffdc50b420290de22ee52c444cb42d32625"
+    },
+    {
+      "label": "FillNpcResults_reset_span",
+      "bytes": 581,
+      "sha256": "e2e2f959a07017341a2064a4ee152af95e85892a2df2b3d8c53f2b74954afa35"
+    },
+    {
+      "label": "portal_center_button_span",
+      "bytes": 1680,
+      "sha256": "27536ed531e86682328318c126cf8d748db634485d1cbfb1fb1c3c89d5551eea"
+    }
+  ],
+  "owner16_full_partials_unchanged": [
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+      "bytes": 2327,
+      "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "bytes": 3916,
+      "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703"
+    }
+  ],
+  "shared_sources_unchanged": [
+    {
+      "path": "shared/GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "path": "shared/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "path": "shared/WorldMapLocalZoom.cs",
+      "bytes": 6171,
+      "sha256": "3ca9bc042584d91063f9c552308a4e5f2ce6915ac1465c55ee7c6b2766680ae9"
+    },
+    {
+      "path": "shared/WorldMapPortalPreview.cs",
+      "bytes": 1100,
+      "sha256": "6dd276a6c94ffea95b7933aef362feeff0e207f88e09f7d1a5eb68050e211779"
+    },
+    {
+      "path": "shared/OriginalWorldMapLocalMap.cs",
+      "bytes": 24274,
+      "sha256": "49a09f2a992793f45fb2fb591f235d7b39013573f3e78c00f3c4b05f91cd9992"
+    }
+  ],
+  "UI_double_and_entity_enum_unchanged": true,
+  "self_hosts_preserve_entire_old_candidate_host_prefix": true,
+  "self_center_full_blocks": {
+    "before_sha256": "dc5aa0c07027c5ebd5353a395433470dc7012a8585628318061efd648a278f48",
+    "after_sha256": "576c1a8fc2283092db715420161109961a53718e8727ab8dfaeb6318d69f3d2b"
+  },
+  "scope": "The original16 and newer9 fixtures ran separately against their original bound sources. This byte relationship is static; original16 was not rerun on integrated sources.",
+  "integrated25flow_runtime": false,
+  "full_View": false,
+  "native": false
+}

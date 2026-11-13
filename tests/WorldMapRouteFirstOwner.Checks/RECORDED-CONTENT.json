@@ -1,0 +1,182 @@
+[
+  {
+    "path": "EXPECTED-baseline.json",
+    "bytes": 45987,
+    "sha256": "f4dec3bfa09db5a126f60f52532b25fe33e4a2780121f18fca0f93351ad0d856"
+  },
+  {
+    "path": "EXPECTED-candidate.json",
+    "bytes": 45483,
+    "sha256": "82b39868b8e785b21d6debe54f47f283afbdcef56fc0dec3319dca6c568ac4d3"
+  },
+  {
+    "path": "GENERATED-BRIDGES.json",
+    "bytes": 3249,
+    "sha256": "546359c31242f757249ef40a3b2d2fe3cb35fafa7d7a0b1f57df804648ccfd7d"
+  },
+  {
+    "path": "LEGACY-COMPATIBILITY.json",
+    "bytes": 1365,
+    "sha256": "76e91c6747d8315e009b2cbed9157ead877ce35976267a26eafb4f6d030eff85"
+  },
+  {
+    "path": "README.md",
+    "bytes": 3360,
+    "sha256": "31322df1a4415826062aff95612d55a10f991e07bbd141050063c6e980b44972"
+  },
+  {
+    "path": "RECORDED.json",
+    "bytes": 8307,
+    "sha256": "64dae450648c78545796e47905a72a6d044b53e810bfcd21d9166549c8807d0b"
+  },
+  {
+    "path": "SOURCE-BINDING.json",
+    "bytes": 9726,
+    "sha256": "e5382005109441402913079c0f28bb70b191f2ce4056bb6c12f216303cbeb55c"
+  },
+  {
+    "path": "TOOLCHAIN.json",
+    "bytes": 1980,
+    "sha256": "8cfa7c9d77ff9202cf82fddf51aeb2d330fefa3b6dffb45403dad8351e5eec19"
+  },
+  {
+    "path": "compare.py",
+    "bytes": 1935,
+    "sha256": "ac5b54e7890951e4003ce286c8d072995000e525c4315fe69815ddaf2e2acc3f"
+  },
+  {
+    "path": "fixture/FixtureUi.cs",
+    "bytes": 2799,
+    "sha256": "8e954571703d486b3ba55b9908c583dd69e7a078fc44dce6a72f6da14f0e9073"
+  },
+  {
+    "path": "fixture/Program.cs",
+    "bytes": 2535,
+    "sha256": "5e01e6cb5b3c529259e924b866aa57b5d007de37d8829b4e817d723de3c86559"
+  },
+  {
+    "path": "fixture/baseline/ConfiguredWorldMapView.PortalPreview.cs",
+    "bytes": 2287,
+    "sha256": "bead74cd68674758d4b48f003000a1d3e6b7cca2b9c684cf81662b373c7589f7"
+  },
+  {
+    "path": "fixture/baseline/ConfiguredWorldMapView.RouteFirstPreview.cs",
+    "bytes": 3577,
+    "sha256": "91e7219426fe52346c9d4e0dcef3c9def47055d3652c6703819aa7c41973c525"
+  },
+  {
+    "path": "fixture/baseline/ControlledView.cs",
+    "bytes": 9095,
+    "sha256": "694bcdf94ad09089ff249772ec62f6c8eb72634b8d0b698d85b69008ea10068f"
+  },
+  {
+    "path": "fixture/candidate/ConfiguredWorldMapView.PortalPreview.cs",
+    "bytes": 2327,
+    "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2"
+  },
+  {
+    "path": "fixture/candidate/ConfiguredWorldMapView.RouteFirstPreview.cs",
+    "bytes": 3916,
+    "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703"
+  },
+  {
+    "path": "fixture/candidate/ControlledView.cs",
+    "bytes": 9215,
+    "sha256": "634f31605724f77fc6083e4109183e9601d8273ea42a81fbc32040cfccfe8215"
+  },
+  {
+    "path": "logs/api-client_compile_only.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/api-client_compile_only.stdout.projected.log",
+    "bytes": 2189,
+    "sha256": "d7854c9d2ea4509906078082e41f8a943f7c4ff73703d5f8467fb4e459eb86e1"
+  },
+  {
+    "path": "logs/baseline-csc.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/baseline-csc.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/baseline-run.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/baseline-run.stdout.log",
+    "bytes": 59016,
+    "sha256": "5a495c3cfb2b6304491d7993556a368e34d5807e254cb0331dd0963e9db8ff75"
+  },
+  {
+    "path": "logs/candidate-csc.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/candidate-csc.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/candidate-run.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/candidate-run.stdout.log",
+    "bytes": 58127,
+    "sha256": "619a80bb5fc711b359ce347644c5205380b7b30cbff7852d0b84f3d9892e5891"
+  },
+  {
+    "path": "prepare.py",
+    "bytes": 3652,
+    "sha256": "5a23cc88036a3cfae5e804b1584b3e186b9d89e50a3c9e3b3fee5a8e9db648e4"
+  },
+  {
+    "path": "reference/ConfiguredWorldMapView.before.cs",
+    "bytes": 63261,
+    "sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04"
+  },
+  {
+    "path": "reference/WorldMapEntitySearch.cs",
+    "bytes": 1493,
+    "sha256": "289d30e306868f4574eedd6dbc8e0972ed570f7ee71da1d5855a054da83c0056"
+  },
+  {
+    "path": "runtimeconfig.json",
+    "bytes": 141,
+    "sha256": "1c14f837cfeee7cc951a7aaa0e27812627812e9b98bb8bda10c4b3a5bb095474"
+  },
+  {
+    "path": "shared/GlobalUsings.cs",
+    "bytes": 119,
+    "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+  },
+  {
+    "path": "shared/OriginalWorldMapLocalMap.cs",
+    "bytes": 24274,
+    "sha256": "49a09f2a992793f45fb2fb591f235d7b39013573f3e78c00f3c4b05f91cd9992"
+  },
+  {
+    "path": "shared/WorldMapCatalog.cs",
+    "bytes": 20684,
+    "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+  },
+  {
+    "path": "shared/WorldMapLocalZoom.cs",
+    "bytes": 6171,
+    "sha256": "3ca9bc042584d91063f9c552308a4e5f2ce6915ac1465c55ee7c6b2766680ae9"
+  },
+  {
+    "path": "shared/WorldMapPortalPreview.cs",
+    "bytes": 1100,
+    "sha256": "6dd276a6c94ffea95b7933aef362feeff0e207f88e09f7d1a5eb68050e211779"
+  }
+]

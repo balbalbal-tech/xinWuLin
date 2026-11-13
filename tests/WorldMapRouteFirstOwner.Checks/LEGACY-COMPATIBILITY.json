@@ -1,0 +1,28 @@
+{
+  "native": false,
+  "stage_builders_executed": false,
+  "old_readers_changed": false,
+  "method_bodies_still_bound": true,
+  "incoming_source_checker": {
+    "before": true,
+    "candidate": true,
+    "sha256": "8b145a3c1de5f878802e24161707a594ddf8bc7ab694ae4af49a47ca256b4ab7"
+  },
+  "viewed": {
+    "default_status": "CONTROLLED28_AND_KNOWN_CLIENT_API_OBSERVED",
+    "matching_historical_status": "CONTROLLED28_AND_KNOWN_CLIENT_API_OBSERVED",
+    "candidate_repo": "EXPECTED_VIEW_IDENTITY_REJECTION",
+    "rejected_path": "client/UI/ConfiguredWorldMapView.cs",
+    "reader_sha256": "6f0c3a1811cf5ae8bf8155e35942f7947dec54e2c832273ff4deb83e70ee9767",
+    "README_already_explains_historical_identity": true
+  },
+  "lazy_tooltip": {
+    "default_status": "LAZY_TOOLTIP_CONTROLLED_OBSERVED",
+    "matching_historical_status": "LAZY_TOOLTIP_CONTROLLED_OBSERVED",
+    "candidate_repo": "EXPECTED_VIEW_IDENTITY_REJECTION",
+    "rejected_path": "client/UI/ConfiguredWorldMapView.cs",
+    "reader_sha256": "3cbbdf145ada3b0e070a7f7ca413e7bf2d952834f27bb81c8c13a29f5924729b",
+    "README_already_explains_historical_identity": true
+  },
+  "native_scope": "Existing RouteFirstNative14 scenarios and fixed private staging were read, not executed. No current native compatibility claim. Missing named check_binding paths do not establish an exhaustive absence of tests."
+}

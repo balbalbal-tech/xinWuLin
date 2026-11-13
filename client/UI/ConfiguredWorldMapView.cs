@@ -445,6 +445,7 @@ public partial class ConfiguredWorldMapView : Control
                     !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree())return;
                 if(!WorldMapLocalZoom.TryCenter(_detailImageMap,portal.X,portal.Z,_detailImageSize.X,_detailImageSize.Y,
                     scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target))return;
+                RetireRouteFirstLocation();
                 ClearRuntimeMonsterSelection();
                 scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
                 for(Node? parent=scroll.GetParent();parent is not null;parent=parent.GetParent())
@@ -503,6 +504,7 @@ public partial class ConfiguredWorldMapView : Control
             if (!Current(generation)) return;
             // Retire old indices before removal. Never interpret an old ItemClicked
             // index against newly filtered rows, even when the same numeric index exists.
+            RetireRouteFirstLocation();
             ClearRuntimeMonsterSelection();
             long rowsGeneration = ++_npcRowsGeneration;
             _detailEntityPointRatio=null;
@@ -627,6 +629,7 @@ public partial class ConfiguredWorldMapView : Control
     private bool LocateEntityPoint(WorldMapCatalogNpc row,long generation,long rowsGeneration)
     {
         if(!Current(generation)||rowsGeneration!=_npcRowsGeneration)return false;
+        RetireRouteFirstLocation();
         ClearRuntimeMonsterSelection();
         _detailEntityPointRatio=null;
         if(_detailEntityPreview is{} previous&&GodotObject.IsInstanceValid(previous))previous.Visible=false;
@@ -745,6 +748,7 @@ public partial class ConfiguredWorldMapView : Control
                     !GodotObject.IsInstanceValid(imageScroll) || !imageScroll.IsInsideTree()) return;
                 if (!WorldMapLocalZoom.TryCenter(projection, x, z, size.X, size.Y,
                     imageScroll.GetHScrollBar().Page, imageScroll.GetVScrollBar().Page, out var target)) return;
+                RetireRouteFirstLocation();
                 imageScroll.ScrollHorizontal = (int)target.Horizontal;
                 imageScroll.ScrollVertical = (int)target.Vertical;
             });
