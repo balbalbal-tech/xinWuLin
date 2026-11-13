@@ -1,0 +1,60 @@
+using System;
+
+class Equipment { public long Revision = 1; }
+class Display
+{
+    public bool Waiting;
+    public int Writes;
+    public void Requested(Equipment state, long revision, bool queued) { Writes++; Waiting = queued; }
+}
+class Window
+{
+    public Equipment State = new();
+    public Display _mobileBagInspectionDisplay = new();
+    public Func<Equipment, bool>? MobileBagInspectionRequested;
+    public bool TextFocused, Active = true;
+    public int Epoch, Refreshes;
+    void RefreshMobileBagInspectionText() => Refreshes++;
+    public Action Bind()
+    {
+        var state = State; int epoch = Epoch;
+        bool Current() => Active && Epoch == epoch && ReferenceEquals(state, State);
+__REQUEST__
+        return Request;
+    }
+}
+class Program
+{
+    static void Check(bool value, string reason) { if (!value) throw new Exception(reason); }
+    static void Main()
+    {
+        var closed = new Window(); var old = closed.Bind();
+        closed.MobileBagInspectionRequested = _ => { closed.Epoch++; closed._mobileBagInspectionDisplay = new(); return true; };
+        old(); Check(closed._mobileBagInspectionDisplay.Writes == 0 && closed.Refreshes == 0, "old callback wrote replacement");
+        Console.WriteLine("PASS close/replacement rejects old waiting");
+
+        var same = new Window(); var request = same.Bind(); int sends = 0;
+        same.MobileBagInspectionRequested = _ => { sends++; if (sends == 1) request(); return true; };
+        request(); Check(sends == 1 && same._mobileBagInspectionDisplay.Writes == 1 && same.Refreshes == 1, "same window reentered");
+        Console.WriteLine("PASS same-window reentry sends once");
+
+        var changed = new Window(); var change = changed.Bind();
+        changed.MobileBagInspectionRequested = s => { s.Revision++; return true; };
+        change(); Check(changed._mobileBagInspectionDisplay.Writes == 0 && changed.Refreshes == 0, "revision changed during callback");
+        Console.WriteLine("PASS changed revision rejects old waiting");
+
+        var failed = new Window(); var retry = failed.Bind();
+        failed.MobileBagInspectionRequested = _ => throw new InvalidOperationException("synthetic");
+        try { retry(); throw new Exception("exception lost"); } catch (InvalidOperationException) { }
+        failed.MobileBagInspectionRequested = _ => false; retry();
+        Check(failed._mobileBagInspectionDisplay.Writes == 1 && !failed._mobileBagInspectionDisplay.Waiting, "latch stayed armed");
+        Console.WriteLine("PASS exception releases only local latch; explicit retry retained");
+
+        var gates = new Window(); var gated = gates.Bind(); int gatedSends = 0;
+        gates.MobileBagInspectionRequested = _ => { gatedSends++; return true; };
+        gates.Active = false; gated(); gates.Active = true; gates.TextFocused = true; gated();
+        gates.TextFocused = false; gates._mobileBagInspectionDisplay.Waiting = true; gated();
+        Check(gatedSends == 0 && gates.Refreshes == 0, "existing gate bypassed");
+        Console.WriteLine("PASS existing inactive/text/waiting gates retained");
+    }
+}

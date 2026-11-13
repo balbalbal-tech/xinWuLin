@@ -127,11 +127,21 @@ public partial class GameUi
         bool Current() => MobileBagInspectionOpen && epoch == _mobileBagInspectionTipEpoch &&
             ReferenceEquals(bag, _mobileEquipmentPanel) && bagEpoch == _mobileEquipmentEpoch &&
             ReferenceEquals(state, _mobileEquipment) && state.Active && !state.Busy && _mobileBagInspectionEnabled;
+        bool dispatching = false;
         void Request()
         {
-            if (!Current() || TextFocused || _mobileBagInspectionDisplay.Waiting) return;
-            bool queued = MobileBagInspectionRequested?.Invoke(state) == true;
-            _mobileBagInspectionDisplay.Requested(state, state.Revision, queued); RefreshMobileBagInspectionText();
+            if (dispatching || !Current() || TextFocused || _mobileBagInspectionDisplay.Waiting) return;
+            long revision = state.Revision;
+            dispatching = true;
+            try
+            {
+                bool queued = MobileBagInspectionRequested?.Invoke(state) == true;
+                // The callback may retire/rebuild this tip or change equipment.
+                // Never write an old request's waiting state into its replacement.
+                if (!Current() || state.Revision != revision) return;
+                _mobileBagInspectionDisplay.Requested(state, revision, queued); RefreshMobileBagInspectionText();
+            }
+            finally { dispatching = false; } // This closure's latch, not the new tip's.
         }
         refresh.Pressed += Request;
         Request(); // One explicit opening click, never a timer/frame poll.
