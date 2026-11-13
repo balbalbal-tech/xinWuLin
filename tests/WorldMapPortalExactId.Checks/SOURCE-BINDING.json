@@ -1,0 +1,148 @@
+{
+  "fixed_ref": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+  "fixed_tree": "a51f2dc2d89f6aaf206b26f158fd5437120eda52",
+  "Filter36_dependency_published": true,
+  "production_changes": [
+    "client/UI/WorldMapPortalFilter.cs",
+    "client/UI/ConfiguredWorldMapView.PortalFilter.cs"
+  ],
+  "test_contract_migration": "tests/WorldMapPortalFilter/Program.cs",
+  "sources": [
+    {
+      "path": "client/UI/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs",
+      "bytes": 1472,
+      "sha256": "a4b6055e550edf4403d48550747e133ae6c33f8be783dbdc72eababf28a8ae87"
+    },
+    {
+      "path": "client/UI/WorldMapPortalFilterDraft.cs",
+      "bytes": 1322,
+      "sha256": "3db4678aa0c6a14c228fb49f46af6c254a5c13b07f1362704fc5855bacda4b3d"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63462,
+      "sha256": "a9ec10b8619329d7e448f65839d1bd7a77a5bfa5de994bab16c6d358f88f352a"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/fixture/pure/GlobalUsings.cs",
+      "bytes": 88,
+      "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/fixture/pure/Program.cs",
+      "bytes": 2870,
+      "sha256": "eabd7b546e55b9b1a2e38b764c1935361311ad4d6161cc62d40130f76a30cb1b"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/baseline/WorldMapPortalFilter.cs",
+      "bytes": 643,
+      "sha256": "d7e5bf4b7fb4963d175c4285feb42589c52f98c2a14435756ca568c2a2bf6ef2"
+    },
+    {
+      "path": "client/UI/WorldMapPortalFilter.cs",
+      "bytes": 1107,
+      "sha256": "a1e64a6e661b744dd04a90ee0d40da8e1ba6dc437852a28900790a1c3b22b82e"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/fixture/rebuild/GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/fixture/rebuild/FixtureUi.cs",
+      "bytes": 2881,
+      "sha256": "0e49c7667fb96a076131b7dab48ea23049f10e947396be6ddcebb4b57cdfa0e9"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/fixture/rebuild/ControlledHost.cs",
+      "bytes": 6052,
+      "sha256": "142ab2d714f554ba3092f3c0327c8357b319ec0b09e5e27ed30f7f740493bf53"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/fixture/rebuild/Program.cs",
+      "bytes": 2580,
+      "sha256": "51decd67efaff5a671b1d4722525bd00f43be9ac362e0db3e885e56fd230cc94"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/baseline/ConfiguredWorldMapView.PortalFilter.cs",
+      "bytes": 2425,
+      "sha256": "65b211918c05332df005397f9b7e0fba4d16ce1aa58746067dce4919f38c0afc"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalFilter.cs",
+      "bytes": 2502,
+      "sha256": "be8a1f52511c7d15b3f9a82f130fe03d1c32df9c0fc5cb9ab0e279be82afa68c"
+    },
+    {
+      "path": "tests/WorldMapPortalExactId.Checks/baseline/OriginalProgram.cs",
+      "bytes": 2455,
+      "sha256": "4c15ff63d301e0f52b0670e1f796444ce752909d9d048a3adaee46c645f7f52d"
+    },
+    {
+      "path": "tests/WorldMapPortalFilter/Program.cs",
+      "bytes": 2458,
+      "sha256": "5b985e64bc7295f3e954939c3feacdc766a58a169743e7d3addc2777d226ffd0"
+    }
+  ],
+  "controlled_sources": {
+    "pure": {
+      "baseline": [
+        "tests/WorldMapPortalExactId.Checks/fixture/pure/GlobalUsings.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/pure/Program.cs",
+        "client/UI/WorldMapCatalog.cs",
+        "tests/WorldMapPortalExactId.Checks/baseline/WorldMapPortalFilter.cs"
+      ],
+      "candidate": [
+        "tests/WorldMapPortalExactId.Checks/fixture/pure/GlobalUsings.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/pure/Program.cs",
+        "client/UI/WorldMapCatalog.cs",
+        "client/UI/WorldMapPortalFilter.cs"
+      ]
+    },
+    "rebuild": {
+      "baseline": [
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/GlobalUsings.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/FixtureUi.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/ControlledHost.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/Program.cs",
+        "client/UI/WorldMapCatalog.cs",
+        "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs",
+        "client/UI/WorldMapPortalFilterDraft.cs",
+        "tests/WorldMapPortalExactId.Checks/baseline/WorldMapPortalFilter.cs",
+        "tests/WorldMapPortalExactId.Checks/baseline/ConfiguredWorldMapView.PortalFilter.cs"
+      ],
+      "candidate": [
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/GlobalUsings.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/FixtureUi.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/ControlledHost.cs",
+        "tests/WorldMapPortalExactId.Checks/fixture/rebuild/Program.cs",
+        "client/UI/WorldMapCatalog.cs",
+        "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs",
+        "client/UI/WorldMapPortalFilterDraft.cs",
+        "client/UI/WorldMapPortalFilter.cs",
+        "client/UI/ConfiguredWorldMapView.PortalFilter.cs"
+      ]
+    }
+  },
+  "full_View_source_only_in_controlled_tests": "client/UI/ConfiguredWorldMapView.cs",
+  "full_View_compiled_in_API_only": true,
+  "real_methods": [
+    "AddPortalDestinationFilter",
+    "PreserveExplicitLocalDrafts",
+    "CurrentExplicitDraftControl",
+    "WorldMapPortalFilterDraft.Capture",
+    "WorldMapPortalFilterDraft.Restore",
+    "WorldMapWindowState lifecycle"
+  ],
+  "doubles": [
+    "FixtureUi controls and signals",
+    "ControlledHost.BuildControlled",
+    "Godot object/ancestor validity"
+  ],
+  "original_resource_fed_suite_run": false
+}

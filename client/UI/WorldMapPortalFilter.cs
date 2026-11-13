@@ -8,6 +8,11 @@ public static class WorldMapPortalFilter
     {
         string text=query?.Trim()??"";
         if(text.Length==0)return true;
+        // Share the directory's exact map-ID syntax, including fail-closed invalid prefixes.
+        // This matches the destination map, never the entrance/NPC identity.
+        if(text.StartsWith('#')||text.StartsWith("地图:",StringComparison.Ordinal)||
+            text.StartsWith("地图：",StringComparison.Ordinal)||text.StartsWith("map:",StringComparison.OrdinalIgnoreCase))
+            return catalog.Search(text).Any(map=>map.Id==portal.TargetMapId);
         string name=catalog.Find(portal.TargetMapId)?.Name??"";
         return name.Contains(text,StringComparison.OrdinalIgnoreCase)||
             text.All(char.IsAsciiDigit)&&portal.TargetMapId.ToString(CultureInfo.InvariantCulture).Contains(text,StringComparison.Ordinal);

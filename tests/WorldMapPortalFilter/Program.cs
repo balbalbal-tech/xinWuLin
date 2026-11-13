@@ -16,7 +16,7 @@ foreach(var p in portals)
  Check(WorldMapPortalFilter.Matches(catalog,p,p.TargetMapId.ToString(CultureInfo.InvariantCulture)),"id invariant");
  Check(!WorldMapPortalFilter.Matches(catalog,p,"导游"),"source NPC not destination");
  Check(!WorldMapPortalFilter.Matches(catalog,p,"not-present-target"),"no match");
- Check(!WorldMapPortalFilter.Matches(catalog,p,"#"+p.TargetMapId),"no exact-id syntax introduced");
+ Check(WorldMapPortalFilter.Matches(catalog,p,"#"+p.TargetMapId),"explicit exact destination map id");
  Check((catalog.ResolvePortal(new(p.Key,1,p.SpawnId,1),1,1) is not null)==p.Available,"filter leaves admission unchanged");
 }
 var c=new WorldMapCatalog("english",new[]{new WorldMapCatalogMap(1,"Source"),new WorldMapCatalogMap(25,"Quanzhou")},new[]{new WorldMapCatalogPortal("a",1,1,"Guide",0,0,25),new WorldMapCatalogPortal("b",1,1,"Guide",0,0,25,Available:false)},Array.Empty<WorldMapCatalogNpc>());

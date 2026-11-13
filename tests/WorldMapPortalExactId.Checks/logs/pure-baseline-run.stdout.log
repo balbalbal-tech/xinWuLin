@@ -1,0 +1,25 @@
+{"Case":"null","Query":null,"VisibleKeys":["a","b","c","d","e","f"],"AvailableKeys":["a","c","e","f"],"DirectoryIds":[1,25,26,125,250],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"empty","Query":"","VisibleKeys":["a","b","c","d","e","f"],"AvailableKeys":["a","c","e","f"],"DirectoryIds":[1,25,26,125,250],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"spaces","Query":"  ","VisibleKeys":["a","b","c","d","e","f"],"AvailableKeys":["a","c","e","f"],"DirectoryIds":[1,25,26,125,250],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"name_case","Query":"QUAN","VisibleKeys":["a","b","c"],"AvailableKeys":["a","c"],"DirectoryIds":[25,125],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"bare_digits","Query":"25","VisibleKeys":["a","b","c","d","e"],"AvailableKeys":["a","c","e"],"DirectoryIds":[25,26,125,250],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"bare_substring","Query":"2","VisibleKeys":["a","b","c","d","e"],"AvailableKeys":["a","c","e"],"DirectoryIds":[25,26,125,250],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"hash_destination","Query":"#25","VisibleKeys":["d"],"AvailableKeys":[],"DirectoryIds":[25],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"hash_not_spawn","Query":"#125","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[125],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"hash_unavailable_destination","Query":"#250","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[250],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"hash_unknown","Query":"#999","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"map_ascii","Query":"map:25","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[25],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"map_case","Query":"MAP:25","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[25],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"map_chinese","Query":"\u5730\u56FE:25","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[25],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"map_full_colon","Query":"\u5730\u56FE\uFF1A25","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[25],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"map_trim","Query":" map: 25 ","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[25],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"hash_leading_zero","Query":"#025","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[25],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"invalid_hash_name_collision","Query":"#bad","VisibleKeys":["e"],"AvailableKeys":["e"],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"invalid_map_name_collision","Query":"map:abc","VisibleKeys":["d"],"AvailableKeys":[],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"invalid_chinese_name_collision","Query":"\u5730\u56FE:abc","VisibleKeys":["e"],"AvailableKeys":["e"],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"map_zero","Query":"map:0","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"hash_zero","Query":"#0","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"entity_prefix_keeps_name_semantics","Query":"entity:25","VisibleKeys":["e"],"AvailableKeys":["e"],"DirectoryIds":[125],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"hash_inner_space","Query":"# 25","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"entrance_name_not_target","Query":"Guide","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}
+{"Case":"full_width_bare_digits","Query":"\uFF12\uFF15","VisibleKeys":[],"AvailableKeys":[],"DirectoryIds":[],"StateUnchanged":true,"SameRecords":true,"TotalRecords":6}

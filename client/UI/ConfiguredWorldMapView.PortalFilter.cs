@@ -16,7 +16,7 @@ public partial class ConfiguredWorldMapView
         input.CustomMinimumSize=new(240,0);controls.AddChild(input);
         _portalDestinationSearch=input;
         input.FocusExited+=()=>QueuePendingResize(generation);
-        input.TooltipText="NEW：只筛下方传送入口列表，目标地图名称或编号包含匹配。不会移动、传送或取消已接受的请求；底图标记不变。";
+        input.TooltipText="NEW：只筛下方传送入口列表；名称或裸编号包含匹配，#25、地图:25、map:25 精确匹配目的地图编号（不是入口/NPC编号）。不会移动、传送或取消已接受的请求；底图标记不变。";
         var count=Ui.Label("",14,Ui.Muted);count.Name="WorldMapPortalFilterCount";
         bool CurrentFilter()=>Current(generation)&&_detail&&GodotObject.IsInstanceValid(controls)&&controls.IsInsideTree();
         // Same presentation defaults as Ui.Button; assign before binding the Refresh closure.

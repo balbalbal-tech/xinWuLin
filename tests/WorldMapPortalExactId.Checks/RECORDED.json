@@ -1,0 +1,399 @@
+{
+  "status": "CONTROLLED_EXECUTION_AND_API_COMPILATION_OBSERVED",
+  "records": {
+    "pure": {
+      "status": "PASSED",
+      "started_utc": "2026-11-13T10:57:52Z",
+      "completed_utc": "2026-11-13T10:57:55Z",
+      "seconds": 2.645,
+      "protected_inputs_unchanged": true,
+      "original_receipt_sha256": "588de5260d5d766fec5b0766638cdb218f2e3c37827a929b1c223fd472bc3ef1",
+      "original_plan_sha256": "32a8e32fafcb8a49e716416b4061f2700699dea84e81facf9019dfbcc58b1be3",
+      "original_actual_freeze_sha256": "6a11a04a968dd5b4c1e967ffd127f0d7fadb3e6889b84f2e8b8cc84efa7c4246",
+      "stages": [
+        {
+          "name": "baseline-csc",
+          "exit_code": 0,
+          "seconds": 1.155,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "stdout": {
+            "path": "logs/pure-baseline-csc.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/pure-baseline-csc.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        },
+        {
+          "name": "baseline-run",
+          "exit_code": 0,
+          "seconds": 0.151,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "e8d0c078ce131bd4fdb0997930e9a932a36052dd4503e8f327846f97419d832a",
+          "stdout": {
+            "path": "logs/pure-baseline-run.stdout.log",
+            "bytes": 4223,
+            "sha256": "2bec4c008638f52cefeebb71d7cec323495720238c7673beb40949ea21be61ad",
+            "original": {
+              "bytes": 4223,
+              "sha256": "2bec4c008638f52cefeebb71d7cec323495720238c7673beb40949ea21be61ad"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/pure-baseline-run.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        },
+        {
+          "name": "candidate-csc",
+          "exit_code": 0,
+          "seconds": 0.955,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "stdout": {
+            "path": "logs/pure-candidate-csc.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/pure-candidate-csc.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        },
+        {
+          "name": "candidate-run",
+          "exit_code": 0,
+          "seconds": 0.101,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "dbb66f79f88bd88d803f30ef6f1f7f427fab16fc9c4791f36aef8ea45e8cc958",
+          "stdout": {
+            "path": "logs/pure-candidate-run.stdout.log",
+            "bytes": 4284,
+            "sha256": "01e66ffee72da6669269fdc3a8d36ebd985453b8d29629c56d2c27bd904ad804",
+            "original": {
+              "bytes": 4284,
+              "sha256": "01e66ffee72da6669269fdc3a8d36ebd985453b8d29629c56d2c27bd904ad804"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/pure-candidate-run.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "baseline.dll",
+          "bytes": 47104,
+          "sha256": "e8d0c078ce131bd4fdb0997930e9a932a36052dd4503e8f327846f97419d832a"
+        },
+        {
+          "name": "baseline.pdb",
+          "bytes": 27072,
+          "sha256": "7fde1b39fa19582f6876fe08c4f50dc54102971dc322bfff9704adfb224341b8"
+        },
+        {
+          "name": "candidate.dll",
+          "bytes": 47616,
+          "sha256": "dbb66f79f88bd88d803f30ef6f1f7f427fab16fc9c4791f36aef8ea45e8cc958"
+        },
+        {
+          "name": "candidate.pdb",
+          "bytes": 27336,
+          "sha256": "ad9fce9703e1d1a73fb028b01f3d28f7a4d73b80ecd0534dc433ad54f4b57683"
+        }
+      ],
+      "comparison": {
+        "status": "EXACT_EXPECTED_MATCH",
+        "cases_each": 25,
+        "changed_cases": [
+          "hash_destination",
+          "hash_not_spawn",
+          "hash_unavailable_destination",
+          "map_ascii",
+          "map_case",
+          "map_chinese",
+          "map_full_colon",
+          "map_trim",
+          "hash_leading_zero",
+          "invalid_hash_name_collision",
+          "invalid_map_name_collision",
+          "invalid_chinese_name_collision"
+        ],
+        "scope": "pure Catalog and destination filter only; no View, Main, Godot or network"
+      }
+    },
+    "rebuild": {
+      "status": "PASSED",
+      "started_utc": "2026-11-13T11:23:33Z",
+      "completed_utc": "2026-11-13T11:23:36Z",
+      "seconds": 2.721,
+      "protected_inputs_unchanged": true,
+      "original_receipt_sha256": "5f0b3a5d1a8cb095c40c01935f59c97d1903fad855c7c11ccba04edc624bc805",
+      "original_plan_sha256": "755e2aaf8cf94844c0a73444f13681c3d7a51590ae7697d31ac944f77f43eaf9",
+      "original_actual_freeze_sha256": "8a01661eaee44ff8badd0c15693140a4ba207d606d5c7518abc0a6053a3bbc2b",
+      "stages": [
+        {
+          "name": "baseline-csc",
+          "exit_code": 0,
+          "seconds": 1.055,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "stdout": {
+            "path": "logs/rebuild-baseline-csc.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/rebuild-baseline-csc.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        },
+        {
+          "name": "baseline-run",
+          "exit_code": 0,
+          "seconds": 0.152,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "9e53ce4a0cfee36a70bdd3ee3b2411310e284ed3694a2ddd30d513af28358980",
+          "stdout": {
+            "path": "logs/rebuild-baseline-run.stdout.log",
+            "bytes": 21395,
+            "sha256": "de108b941d6d6082dd8fcfcd0ac92132ebf4773c03963b6a17d1433d8b874c97",
+            "original": {
+              "bytes": 21395,
+              "sha256": "de108b941d6d6082dd8fcfcd0ac92132ebf4773c03963b6a17d1433d8b874c97"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/rebuild-baseline-run.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        },
+        {
+          "name": "candidate-csc",
+          "exit_code": 0,
+          "seconds": 1.055,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "stdout": {
+            "path": "logs/rebuild-candidate-csc.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/rebuild-candidate-csc.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        },
+        {
+          "name": "candidate-run",
+          "exit_code": 0,
+          "seconds": 0.151,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "0bebdbaec70d9506a0e6a4554588a24a126d4d5c14bbb29f2c7b70f11205a6a2",
+          "stdout": {
+            "path": "logs/rebuild-candidate-run.stdout.log",
+            "bytes": 20282,
+            "sha256": "d44b8983209e62475f0478b3cb666c0385fa0bcf307e60cc908245042bf82f0b",
+            "original": {
+              "bytes": 20282,
+              "sha256": "d44b8983209e62475f0478b3cb666c0385fa0bcf307e60cc908245042bf82f0b"
+            },
+            "projection": "none"
+          },
+          "stderr": {
+            "path": "logs/rebuild-candidate-run.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "baseline.dll",
+          "bytes": 64512,
+          "sha256": "9e53ce4a0cfee36a70bdd3ee3b2411310e284ed3694a2ddd30d513af28358980"
+        },
+        {
+          "name": "baseline.pdb",
+          "bytes": 37772,
+          "sha256": "2a59e834c35f09c31da9ea429200ffc4e2d4ede7e07229b4c5a46eba7da965f6"
+        },
+        {
+          "name": "candidate.dll",
+          "bytes": 64512,
+          "sha256": "0bebdbaec70d9506a0e6a4554588a24a126d4d5c14bbb29f2c7b70f11205a6a2"
+        },
+        {
+          "name": "candidate.pdb",
+          "bytes": 38076,
+          "sha256": "cca84e6c26ec248acba6aaa6aa2917ffbea5a09f18f0ef6c44ee270b79bbd07b"
+        }
+      ],
+      "comparison": {
+        "status": "EXACT_CONTROLLED_REBUILD_MATRIX",
+        "flows_each": 17,
+        "snapshots_each": 50,
+        "changed_snapshots": 33,
+        "changed_state_fields": 66,
+        "changed_fields": [
+          "VisibleKeys",
+          "Count"
+        ],
+        "scope": "real filter/draft/state methods; UI and BuildControlled doubles; no full View/Godot/Main/network"
+      }
+    },
+    "api": {
+      "status": "PASSED",
+      "started_utc": "2026-11-13T11:29:37Z",
+      "completed_utc": "2026-11-13T11:30:15Z",
+      "seconds": 37.546,
+      "protected_inputs_unchanged": true,
+      "original_receipt_sha256": "a363b4f2b27d183c63ff12958de059d14f9a74b34f7bd62cf1c7c2625b4906f9",
+      "original_plan_sha256": "09a0e7c1ac42e3c5ddac10def718b910e9791ee6f59d35063e4019b70040d4f4",
+      "original_actual_freeze_sha256": "d30ea924329b2b06a59de23318a36ca2de00168a6c01b42255f1479fe2e44642",
+      "stages": [
+        {
+          "name": "client_compile_only",
+          "exit_code": 0,
+          "seconds": 37.215,
+          "termination_reason": null,
+          "process_group_closed": true,
+          "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "stdout": {
+            "path": "logs/api-client_compile_only.stdout.projected.log",
+            "bytes": 2189,
+            "sha256": "d7854c9d2ea4509906078082e41f8a943f7c4ff73703d5f8467fb4e459eb86e1",
+            "original": {
+              "bytes": 3761,
+              "sha256": "72f62afa992f3ae15f8a19445a0140dd9bcd27df1881e078c80d3db475734c6c"
+            },
+            "projection": "remove canonical source-root prefix only"
+          },
+          "stderr": {
+            "path": "logs/api-client_compile_only.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "projection": "none"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "Jianxia2.Client.dll",
+          "bytes": 17000960,
+          "sha256": "61cd04c0902220a64d72965721c94237dd73876307739ee36c6637f98f76e80c"
+        },
+        {
+          "name": "Jianxia2.Client.pdb",
+          "bytes": 9276800,
+          "sha256": "4dff82063d8631ee0d3964daed27fd02e75a5d6941b3688563b6c0132322e554"
+        }
+      ],
+      "diagnostics": {
+        "info": 12,
+        "warnings": 0,
+        "errors": 0
+      },
+      "generated_count": 2480,
+      "known_files": 1840,
+      "Client_sources": 1534,
+      "compiler_wrapper_sources": 1,
+      "references": 167,
+      "compiled_fixed_base": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+      "candidate_production_changes": 2,
+      "source_manifest_sha256": "3f59c0c589763ed107e3d2ae362e189625d8df605a253e245fd119905369bcbf",
+      "output_DLL_executed": false,
+      "native": false,
+      "raw_PDB_source_binding": false
+    }
+  },
+  "portable_recipe_executed": false,
+  "old30_strict_empty_gate": "FAILED, unchanged; see world-map-portal-filter-draft-20261113 QA",
+  "limits": "Original stage/whole timeouts and 8 MiB log cap; managed GC limits are not OS RSS/disk quotas."
+}
