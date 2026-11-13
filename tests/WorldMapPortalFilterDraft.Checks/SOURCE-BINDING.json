@@ -1,0 +1,224 @@
+{
+  "base_commit": "e61a8e3458979a2d922eaf6ff65ab0e0230b163c",
+  "production": [
+    {
+      "path": "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs",
+      "bytes": 1472,
+      "sha256": "a4b6055e550edf4403d48550747e133ae6c33f8be783dbdc72eababf28a8ae87"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalFilter.cs",
+      "bytes": 2425,
+      "sha256": "65b211918c05332df005397f9b7e0fba4d16ce1aa58746067dce4919f38c0afc"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63462,
+      "sha256": "a9ec10b8619329d7e448f65839d1bd7a77a5bfa5de994bab16c6d358f88f352a"
+    },
+    {
+      "path": "client/UI/WorldMapPortalFilterDraft.cs",
+      "bytes": 1322,
+      "sha256": "3db4678aa0c6a14c228fb49f46af6c254a5c13b07f1362704fc5855bacda4b3d"
+    }
+  ],
+  "base_production": [
+    {
+      "path": "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs",
+      "bytes": 1128,
+      "sha256": "25fdb035b8c1dfdd0af53f8a4cf8c13908114594676fa2927c49f26c1c5c9195",
+      "git_blob": "eebc160bc2bba3139dfe33ff3aa6170c40e87726"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalFilter.cs",
+      "bytes": 2225,
+      "sha256": "6be4d670807cf0c3d349db04853753942c8c149b801feb8a1f19ba36ceeabe80",
+      "git_blob": "e2ccfce8d3ba39262328e5f85229d3b690dd78b4"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63138,
+      "sha256": "c215988cd639af2765b12b503e52f49b37a5747e3b6da756a2272ce0d527efd2",
+      "git_blob": "c703a6b5a71b5071d9e635355c3c0b8a70032ba9"
+    }
+  ],
+  "new_source": "client/UI/WorldMapPortalFilterDraft.cs",
+  "preserved_published": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 64839,
+      "sha256": "0992e9ae9a1e2174d494d3cd4e157a4a943b96d4c5233a8e58e685075e78c63c"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalIntent.cs",
+      "bytes": 1244,
+      "sha256": "9cf825fed6ae173341d99eb185462ec594e23ade1e58eea3d68017452ce3b3b5"
+    },
+    {
+      "path": "client/UI/WorldMapPortalIntentFeedback.cs",
+      "bytes": 1353,
+      "sha256": "65a3da7ed14c8836d2ea43c57b39060b79343d2e421393d62ded8ae939f66860"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "bytes": 8706,
+      "sha256": "f3586d6f0c7e285282bcd12e1a4d1a7fa58be85757db36564f8f9c1aa1ac0a07"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproachNotice.cs",
+      "bytes": 3121,
+      "sha256": "4b2381140cd3bfa88a0841bd4d865dedce1166e0f10ae1bfec2781ecaae4d285"
+    }
+  ],
+  "filter_patches": {
+    "client/UI/ConfiguredWorldMapView.cs": [
+      [
+        "private void BuildWindow()\n    {",
+        "private void BuildWindow() => BuildWindow(null);\n    private void BuildWindow(WorldMapPortalFilterDraft? portalFilterDraft)\n    {"
+      ],
+      [
+        "if (_detail) BuildDetail(); else if(!compact) BuildWorld();",
+        "if (_detail) BuildDetail(portalFilterDraft); else if(!compact) BuildWorld();"
+      ],
+      [
+        "private void BuildDetail()\n    {",
+        "private void BuildDetail() => BuildDetail(null);\n    private void BuildDetail(WorldMapPortalFilterDraft? portalFilterDraft)\n    {"
+      ],
+      [
+        "AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation);",
+        "AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation,portalFilterDraft);"
+      ],
+      [
+        "_currentMapContext=null; PreserveExplicitLocalDrafts(generation,catalog); _state.SetCatalog(catalog); BuildWindow();",
+        "_currentMapContext=null; var refreshDraft=PreserveExplicitLocalDrafts(generation,catalog,1); _state.SetCatalog(catalog); BuildWindow(refreshDraft);"
+      ],
+      [
+        "PreserveExplicitLocalDrafts(generation,catalog);\n                _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow();",
+        "var sortDraft=PreserveExplicitLocalDrafts(generation,catalog,1);\n                _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow(sortDraft);"
+      ],
+      [
+        "PreserveExplicitLocalDrafts(generation,catalog);\n        var point=_detailEntityPointRatio;",
+        "var portalFilterDraft=PreserveExplicitLocalDrafts(generation,catalog);\n        var point=_detailEntityPointRatio;"
+      ],
+      [
+        "        BuildWindow();\n        if(!Current(generation+1)||!_detail||_detailImageMap is null)return;",
+        "        BuildWindow(portalFilterDraft);\n        if(!Current(generation+1)||!_detail||_detailImageMap is null)return;"
+      ]
+    ],
+    "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs": [
+      [
+        "private void PreserveExplicitLocalDrafts(long generation,WorldMapCatalog? catalog)",
+        "private WorldMapPortalFilterDraft? PreserveExplicitLocalDrafts(long generation,WorldMapCatalog? catalog,int additionalViewRefreshes=0)"
+      ],
+      [
+        "if(!Current(generation)||!_detail||catalog is null||!ReferenceEquals(catalog,_state.Catalog))return;",
+        "if(!Current(generation)||!_detail||catalog is null||!ReferenceEquals(catalog,_state.Catalog))return null;"
+      ],
+      [
+        "{ _coordinateXDraft=x!.Text;_coordinateZDraft=z!.Text; }\n    }",
+        "{ _coordinateXDraft=x!.Text;_coordinateZDraft=z!.Text; }\n        // Read the current control now, including an explicitly emptied or retyped word.\n        var portal=_portalDestinationSearch;\n        return CurrentExplicitDraftControl(portal)\n            ? WorldMapPortalFilterDraft.Capture(_state,portal!.Text,additionalViewRefreshes) : null;\n    }"
+      ]
+    ],
+    "client/UI/ConfiguredWorldMapView.PortalFilter.cs": [
+      [
+        "IReadOnlyList<(Control Row,WorldMapCatalogPortal Portal)> rows,long generation)",
+        "IReadOnlyList<(Control Row,WorldMapCatalogPortal Portal)> rows,long generation,WorldMapPortalFilterDraft? portalFilterDraft=null)"
+      ],
+      [
+        "input.CustomMinimumSize=new(240,0);controls.AddChild(input);",
+        "// Restore before TextChanged is bound: only the final Refresh below updates rows.\n        input.Text=portalFilterDraft?.Restore(_state)??\"\";\n        input.CustomMinimumSize=new(240,0);controls.AddChild(input);"
+      ]
+    ]
+  },
+  "controlled_sources": {
+    "baseline": [
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/GlobalUsings.cs",
+        "bytes": 119,
+        "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/FixtureUi.cs",
+        "bytes": 2859,
+        "sha256": "b74809044d398624a8a8dc3a28839db2da9e1289c56271b388213f6af7531e1c"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/Program.cs",
+        "bytes": 2088,
+        "sha256": "bd58ec0d27f670bdcbea31695c42547cc7115babf812c0c9681cc984dca20e28"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/WorldMapCatalog.cs",
+        "bytes": 20684,
+        "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/WorldMapPortalFilter.cs",
+        "bytes": 643,
+        "sha256": "d7e5bf4b7fb4963d175c4285feb42589c52f98c2a14435756ca568c2a2bf6ef2"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/baseline-Host.cs",
+        "bytes": 5747,
+        "sha256": "dfcbbfdcc22daeec1d18949ff1e6a6ea54cb6089f872796759d96dd17f44394e"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/baseline/ConfiguredWorldMapView.ExplicitDrafts.cs",
+        "bytes": 1128,
+        "sha256": "25fdb035b8c1dfdd0af53f8a4cf8c13908114594676fa2927c49f26c1c5c9195"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/baseline/ConfiguredWorldMapView.PortalFilter.cs",
+        "bytes": 2225,
+        "sha256": "6be4d670807cf0c3d349db04853753942c8c149b801feb8a1f19ba36ceeabe80"
+      }
+    ],
+    "candidate": [
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/GlobalUsings.cs",
+        "bytes": 119,
+        "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/FixtureUi.cs",
+        "bytes": 2859,
+        "sha256": "b74809044d398624a8a8dc3a28839db2da9e1289c56271b388213f6af7531e1c"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/Program.cs",
+        "bytes": 2088,
+        "sha256": "bd58ec0d27f670bdcbea31695c42547cc7115babf812c0c9681cc984dca20e28"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/WorldMapCatalog.cs",
+        "bytes": 20684,
+        "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/WorldMapPortalFilter.cs",
+        "bytes": 643,
+        "sha256": "d7e5bf4b7fb4963d175c4285feb42589c52f98c2a14435756ca568c2a2bf6ef2"
+      },
+      {
+        "path": "tests/WorldMapPortalFilterDraft.Checks/fixture/candidate-Host.cs",
+        "bytes": 5924,
+        "sha256": "0b358e9bf7ff04d8fe5ddd2d1bcfbb2c8fdd5a00b46dec7ff895c0dd15374ddb"
+      },
+      {
+        "path": "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs",
+        "bytes": 1472,
+        "sha256": "a4b6055e550edf4403d48550747e133ae6c33f8be783dbdc72eababf28a8ae87"
+      },
+      {
+        "path": "client/UI/ConfiguredWorldMapView.PortalFilter.cs",
+        "bytes": 2425,
+        "sha256": "65b211918c05332df005397f9b7e0fba4d16ce1aa58746067dce4919f38c0afc"
+      },
+      {
+        "path": "client/UI/WorldMapPortalFilterDraft.cs",
+        "bytes": 1322,
+        "sha256": "3db4678aa0c6a14c228fb49f46af6c254a5c13b07f1362704fc5855bacda4b3d"
+      }
+    ]
+  }
+}

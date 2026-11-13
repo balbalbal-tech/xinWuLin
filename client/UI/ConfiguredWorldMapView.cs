@@ -199,7 +199,8 @@ public partial class ConfiguredWorldMapView : Control
     private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
     // NEW single-column navigation at narrow logical viewport widths.
     private bool CompactLayout => GetViewportRect().Size.X < 720;
-    private void BuildWindow()
+    private void BuildWindow() => BuildWindow(null);
+    private void BuildWindow(WorldMapPortalFilterDraft? portalFilterDraft)
     {
         if (_state.Catalog is not { } catalog) return;
         string search = _search?.Text ?? ""; bool compact=CompactLayout; _state.RefreshView(); ClearWindow();
@@ -228,7 +229,7 @@ public partial class ConfiguredWorldMapView : Control
         _location = Ui.Label("", compact?16:18); _location.SizeFlagsHorizontal = SizeFlags.ExpandFill; _location.ClipText = true; _location.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; header.AddChild(_location);
         long generation = _state.ViewGeneration;
         actions.AddChild(Ui.Button("当前位置", () => { if (!Current(generation)) return; Select(_state.CurrentMapId); }));
-        actions.AddChild(Ui.Button("刷新", () => { if (!Current(generation)) return; _currentMapContext=null; PreserveExplicitLocalDrafts(generation,catalog); _state.SetCatalog(catalog); BuildWindow(); }));
+        actions.AddChild(Ui.Button("刷新", () => { if (!Current(generation)) return; _currentMapContext=null; var refreshDraft=PreserveExplicitLocalDrafts(generation,catalog,1); _state.SetCatalog(catalog); BuildWindow(refreshDraft); }));
         var close = Ui.Button("关闭 ×", () => { if (Current(generation)) Close(); }); close.Name = "WorldMapClose"; actions.AddChild(close);
         if(_currentMapContext is not null&&(!_detail||_state.SelectedMapId!=_state.CurrentMapId))
         {
@@ -276,7 +277,7 @@ public partial class ConfiguredWorldMapView : Control
             body.AddChild(details);details.AddChild(_content);
         }
         else body.AddChild(_content);
-        if (_detail) BuildDetail(); else if(!compact) BuildWorld();
+        if (_detail) BuildDetail(portalFilterDraft); else if(!compact) BuildWorld();
         var note = Ui.Wrap(_experimentalMapSet is not null?_experimentalMapReason:"选择条目查看详情，不会直接传送。NEW：配置目录条数并非原游戏实装地图总数；未接入条目仅作配置参考。跨图仍需到本图传送NPC并由服务器校验。", 16, Ui.Muted);
         column.AddChild(note); UpdateLocation();
     }
@@ -360,7 +361,8 @@ public partial class ConfiguredWorldMapView : Control
             }
         }
     }
-    private void BuildDetail()
+    private void BuildDetail() => BuildDetail(null);
+    private void BuildDetail(WorldMapPortalFilterDraft? portalFilterDraft)
     {
         if (_content is null || _state.Catalog is not { } catalog || catalog.Find(_state.SelectedMapId) is not { } selected) return;
         long generation = _state.ViewGeneration;
@@ -400,8 +402,8 @@ public partial class ConfiguredWorldMapView : Control
             var sort=Ui.Button("按当前位置就近排列入口",()=>
             {
                 if(!Current(generation)||selected.Id!=_state.CurrentMapId||_state.X is not double x||_state.Z is not double z||!double.IsFinite(x)||!double.IsFinite(z))return;
-                PreserveExplicitLocalDrafts(generation,catalog);
-                _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow();
+                var sortDraft=PreserveExplicitLocalDrafts(generation,catalog,1);
+                _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow(sortDraft);
             });
             sort.Name="WorldMapSortNearbyPortals";
             sort.TooltipText="NEW：仅按点击时坐标到入口的直线距离排序；移动后可再次点击重排。不代表步行距离、可达性或准入，不自动走路或传送。不可用入口仍保留原禁用状态。";
@@ -474,7 +476,7 @@ public partial class ConfiguredWorldMapView : Control
                 action.Reparent(buttons);
             }
         }
-        AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation);
+        AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation,portalFilterDraft);
         // All-configuration default remains NEW; the explicit curated mode restores only a verified map25 subset.
         var npcSearch = Ui.Input("筛选来源点名称或出生点ID"); _npcSearch = npcSearch;
         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
@@ -643,13 +645,13 @@ public partial class ConfiguredWorldMapView : Control
     // outline. No locate, movement, or travel request is issued.
     private void RebuildLocalZoom(long generation,WorldMapCatalog? catalog)
     {
-        PreserveExplicitLocalDrafts(generation,catalog);
+        var portalFilterDraft=PreserveExplicitLocalDrafts(generation,catalog);
         var point=_detailEntityPointRatio;
         WorldMapLocalScrollTarget? center=null;
         if(_detailImageScroll is{} old&&GodotObject.IsInstanceValid(old)&&old.IsInsideTree()&&
             WorldMapLocalZoom.TryViewportCenter(_detailImageSize.X,_detailImageSize.Y,
                 old.GetHScrollBar().Page,old.GetVScrollBar().Page,old.ScrollHorizontal,old.ScrollVertical,out var ratio))center=ratio;
-        BuildWindow();
+        BuildWindow(portalFilterDraft);
         if(!Current(generation+1)||!_detail||_detailImageMap is null)return;
         if(point is{} outline&&_detailEntityPreview is{} marker&&GodotObject.IsInstanceValid(marker)&&marker.IsInsideTree())
         {marker.Position=outline*_detailImageSize-marker.Size/2;marker.Visible=true;_detailEntityPointRatio=outline;}

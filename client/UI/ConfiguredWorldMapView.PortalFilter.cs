@@ -5,12 +5,14 @@ public partial class ConfiguredWorldMapView
 {
     private LineEdit? _portalDestinationSearch;
     private void AddPortalDestinationFilter(WorldMapCatalog catalog,ScrollContainer scroll,
-        IReadOnlyList<(Control Row,WorldMapCatalogPortal Portal)> rows,long generation)
+        IReadOnlyList<(Control Row,WorldMapCatalogPortal Portal)> rows,long generation,WorldMapPortalFilterDraft? portalFilterDraft=null)
     {
         if(_content is null||rows.Count==0)return;
         var controls=new HFlowContainer{Name="WorldMapPortalFilterRow"};_content.AddChild(controls);
         _content.MoveChild(controls,scroll.GetIndex());
         var input=Ui.Input("筛选传送目的地名称或编号");input.Name="WorldMapPortalDestinationFilter";input.MaxLength=64;
+        // Restore before TextChanged is bound: only the final Refresh below updates rows.
+        input.Text=portalFilterDraft?.Restore(_state)??"";
         input.CustomMinimumSize=new(240,0);controls.AddChild(input);
         _portalDestinationSearch=input;
         input.FocusExited+=()=>QueuePendingResize(generation);

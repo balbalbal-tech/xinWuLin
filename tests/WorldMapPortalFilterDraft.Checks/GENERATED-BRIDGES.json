@@ -1,0 +1,352 @@
+{
+  "status": "ACTUAL_COMPILE_GENERATED_EXCERPTS",
+  "entries": [
+    {
+      "file_name": "Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptMethods.generated.cs",
+      "original_bytes": 55189,
+      "original_sha256": "ff4dd765070c6c4f0141f5438dbe11cf687ed81c071240a66940356ef329d0a0",
+      "excerpts": [
+        {
+          "line": 168,
+          "text": "        public new static readonly global::Godot.StringName @BuildWindow = \"BuildWindow\";\n"
+        },
+        {
+          "line": 169,
+          "text": "        /// <summary>\n"
+        },
+        {
+          "line": 170,
+          "text": "        /// Cached name for the 'FillMapList' method.\n"
+        },
+        {
+          "line": 171,
+          "text": "        /// </summary>\n"
+        },
+        {
+          "line": 172,
+          "text": "        public new static readonly global::Godot.StringName @FillMapList = \"FillMapList\";\n"
+        },
+        {
+          "line": 173,
+          "text": "        /// <summary>\n"
+        },
+        {
+          "line": 188,
+          "text": "        public new static readonly global::Godot.StringName @BuildDetail = \"BuildDetail\";\n"
+        },
+        {
+          "line": 189,
+          "text": "        /// <summary>\n"
+        },
+        {
+          "line": 190,
+          "text": "        /// Cached name for the 'UpdateLocation' method.\n"
+        },
+        {
+          "line": 191,
+          "text": "        /// </summary>\n"
+        },
+        {
+          "line": 192,
+          "text": "        public new static readonly global::Godot.StringName @UpdateLocation = \"UpdateLocation\";\n"
+        },
+        {
+          "line": 193,
+          "text": "        /// <summary>\n"
+        },
+        {
+          "line": 224,
+          "text": "        public new static readonly global::Godot.StringName @RefreshPortalIntentNotice = \"RefreshPortalIntentNotice\";\n"
+        },
+        {
+          "line": 225,
+          "text": "    }\n"
+        },
+        {
+          "line": 226,
+          "text": "    /// <summary>\n"
+        },
+        {
+          "line": 227,
+          "text": "    /// Get the method information for all the methods declared in this class.\n"
+        },
+        {
+          "line": 228,
+          "text": "    /// This method is used by Godot to register the available methods in the editor.\n"
+        },
+        {
+          "line": 229,
+          "text": "    /// Do not call this method.\n"
+        },
+        {
+          "line": 273,
+          "text": "        methods.Add(new(name: MethodName.@BuildWindow, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n"
+        },
+        {
+          "line": 274,
+          "text": "        methods.Add(new(name: MethodName.@FillMapList, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n"
+        },
+        {
+          "line": 275,
+          "text": "        methods.Add(new(name: MethodName.@Select, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)2, name: \"id\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n"
+        },
+        {
+          "line": 276,
+          "text": "        methods.Add(new(name: MethodName.@SelectDetail, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)2, name: \"id\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), new(type: (global::Godot.Variant.Type)4, name: \"detailQuery\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n"
+        },
+        {
+          "line": 277,
+          "text": "        methods.Add(new(name: MethodName.@BuildWorld, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n"
+        },
+        {
+          "line": 278,
+          "text": "        methods.Add(new(name: MethodName.@BuildDetail, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n"
+        },
+        {
+          "line": 279,
+          "text": "        methods.Add(new(name: MethodName.@UpdateLocation, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n"
+        },
+        {
+          "line": 280,
+          "text": "        methods.Add(new(name: MethodName.@Availability, returnVal: new(type: (global::Godot.Variant.Type)4, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)33, arguments: new() { new(type: (global::Godot.Variant.Type)4, name: \"value\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n"
+        },
+        {
+          "line": 281,
+          "text": "        methods.Add(new(name: MethodName.@Number, returnVal: new(type: (global::Godot.Variant.Type)4, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)33, arguments: new() { new(type: (global::Godot.Variant.Type)3, name: \"value\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n"
+        },
+        {
+          "line": 282,
+          "text": "        methods.Add(new(name: MethodName.@MarkerIcon, returnVal: new(type: (global::Godot.Variant.Type)24, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false, className: new global::Godot.StringName(\"TextureRect\")), flags: (global::Godot.MethodFlags)33, arguments: new() { new(type: (global::Godot.Variant.Type)4, name: \"name\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), new(type: (global::Godot.Variant.Type)5, name: \"size\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n"
+        },
+        {
+          "line": 283,
+          "text": "        methods.Add(new(name: MethodName.@Icon, returnVal: new(type: (global::Godot.Variant.Type)24, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false, className: new global::Godot.StringName(\"TextureRect\")), flags: (global::Godot.MethodFlags)33, arguments: new() { new(type: (global::Godot.Variant.Type)4, name: \"name\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), new(type: (global::Godot.Variant.Type)5, name: \"size\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n"
+        },
+        {
+          "line": 287,
+          "text": "        methods.Add(new(name: MethodName.@RefreshPortalIntentNotice, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n"
+        },
+        {
+          "line": 288,
+          "text": "        return methods;\n"
+        },
+        {
+          "line": 289,
+          "text": "    }\n"
+        },
+        {
+          "line": 290,
+          "text": "#pragma warning restore CS0109\n"
+        },
+        {
+          "line": 291,
+          "text": "    /// <inheritdoc/>\n"
+        },
+        {
+          "line": 292,
+          "text": "    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]\n"
+        },
+        {
+          "line": 485,
+          "text": "        if (method == MethodName.@BuildWindow && args.Count == 0) {\n"
+        },
+        {
+          "line": 486,
+          "text": "            @BuildWindow();\n"
+        },
+        {
+          "line": 487,
+          "text": "            ret = default;\n"
+        },
+        {
+          "line": 488,
+          "text": "            return true;\n"
+        },
+        {
+          "line": 489,
+          "text": "        }\n"
+        },
+        {
+          "line": 490,
+          "text": "        if (method == MethodName.@FillMapList && args.Count == 0) {\n"
+        },
+        {
+          "line": 491,
+          "text": "            @FillMapList();\n"
+        },
+        {
+          "line": 510,
+          "text": "        if (method == MethodName.@BuildDetail && args.Count == 0) {\n"
+        },
+        {
+          "line": 511,
+          "text": "            @BuildDetail();\n"
+        },
+        {
+          "line": 512,
+          "text": "            ret = default;\n"
+        },
+        {
+          "line": 513,
+          "text": "            return true;\n"
+        },
+        {
+          "line": 514,
+          "text": "        }\n"
+        },
+        {
+          "line": 515,
+          "text": "        if (method == MethodName.@UpdateLocation && args.Count == 0) {\n"
+        },
+        {
+          "line": 516,
+          "text": "            @UpdateLocation();\n"
+        },
+        {
+          "line": 555,
+          "text": "        if (method == MethodName.@RefreshPortalIntentNotice && args.Count == 0) {\n"
+        },
+        {
+          "line": 556,
+          "text": "            @RefreshPortalIntentNotice();\n"
+        },
+        {
+          "line": 557,
+          "text": "            ret = default;\n"
+        },
+        {
+          "line": 558,
+          "text": "            return true;\n"
+        },
+        {
+          "line": 559,
+          "text": "        }\n"
+        },
+        {
+          "line": 560,
+          "text": "        return base.InvokeGodotClassMethod(method, args, out ret);\n"
+        },
+        {
+          "line": 561,
+          "text": "    }\n"
+        },
+        {
+          "line": 708,
+          "text": "        if (method == MethodName.@BuildWindow) {\n"
+        },
+        {
+          "line": 709,
+          "text": "           return true;\n"
+        },
+        {
+          "line": 710,
+          "text": "        }\n"
+        },
+        {
+          "line": 711,
+          "text": "        if (method == MethodName.@FillMapList) {\n"
+        },
+        {
+          "line": 712,
+          "text": "           return true;\n"
+        },
+        {
+          "line": 713,
+          "text": "        }\n"
+        },
+        {
+          "line": 723,
+          "text": "        if (method == MethodName.@BuildDetail) {\n"
+        },
+        {
+          "line": 724,
+          "text": "           return true;\n"
+        },
+        {
+          "line": 725,
+          "text": "        }\n"
+        },
+        {
+          "line": 726,
+          "text": "        if (method == MethodName.@UpdateLocation) {\n"
+        },
+        {
+          "line": 727,
+          "text": "           return true;\n"
+        },
+        {
+          "line": 728,
+          "text": "        }\n"
+        },
+        {
+          "line": 750,
+          "text": "        if (method == MethodName.@RefreshPortalIntentNotice) {\n"
+        },
+        {
+          "line": 751,
+          "text": "           return true;\n"
+        },
+        {
+          "line": 752,
+          "text": "        }\n"
+        },
+        {
+          "line": 753,
+          "text": "        return base.HasGodotClassMethod(method);\n"
+        },
+        {
+          "line": 754,
+          "text": "    }\n"
+        },
+        {
+          "line": 755,
+          "text": "}\n"
+        }
+      ]
+    },
+    {
+      "file_name": "Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptPath.generated.cs",
+      "original_bytes": 152,
+      "original_sha256": "258f0af4ab37f92b2577b705cf0277d20b7c4eddf267269bf5c78035b9747731",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "﻿using Godot;\n"
+        },
+        {
+          "line": 2,
+          "text": "namespace Jianxia2.Client.UI {\n"
+        },
+        {
+          "line": 3,
+          "text": "\n"
+        },
+        {
+          "line": 4,
+          "text": "[ScriptPathAttribute(\"res://UI/ConfiguredWorldMapView.cs\")]\n"
+        },
+        {
+          "line": 5,
+          "text": "partial class ConfiguredWorldMapView\n"
+        },
+        {
+          "line": 6,
+          "text": "{\n"
+        },
+        {
+          "line": 7,
+          "text": "}\n"
+        },
+        {
+          "line": 8,
+          "text": "\n"
+        },
+        {
+          "line": 9,
+          "text": "}\n"
+        }
+      ]
+    }
+  ],
+  "not_native_or_raw_PDB_binding": true
+}

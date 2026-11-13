@@ -11,7 +11,7 @@ assert '_content.MoveChild(controls,scroll.GetIndex())' in s
 assert all(token not in s for token in ['WalkRequested','RequestPortal(','_dispatchingPoint','_state.Select('])
 assert '!Current(generation)||!GodotObject.IsInstanceValid(row)||!row.IsVisibleInTree()||!ExperimentalPortalAllowed(portal)' in main
 assert '_state.RequestPortal(portal.Key, portal.SourceMapId, portal.SpawnId, generation)' in main
-assert 'AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation)' in main
+assert 'AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation,portalFilterDraft)' in main
 print('PASS 9 static binding checks (not engine execution)')
 
 # Resize lifetime contract; these are source assertions, not native focus events.
@@ -25,5 +25,7 @@ assert '_portalDestinationSearch=null;' in cleanup
 assert 'if(SearchHasFocus()){_pendingResizeGeneration=_state.ViewGeneration;return;}' in main
 assert 'if(SearchHasFocus()){_pendingResizeGeneration=generation;return;}' in main
 assert 'if(!Current(generation)' in main
-assert 'input.Text=""' in s and 'Text=' not in s[s.index('var input='):s.index('input.CustomMinimumSize=')]
+# NEW same-owner draft retention replaces the historical always-empty rebuild contract.
+# Restore must precede TextChanged, while the existing explicit-clear action remains.
+assert 'input.Text=""' in s and 'input.Text=portalFilterDraft?.Restore(_state)??"";' in s[s.index('var input='):s.index('input.CustomMinimumSize=')] and s.index('input.Text=portalFilterDraft?.Restore(_state)??"";') < s.index('input.TextChanged+=_=>Refresh()')
 print('PASS 9 additional static resize/focus contracts; no engine-event acceptance')
