@@ -1,0 +1,40 @@
+{
+  "original_actual_check_sha256": "11c0e6b0ef4d75bc20fe904e9316b0e4067d4f42049d8d502b79485b938d5506",
+  "source_graph": {
+    "fixed_ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+    "fixed_tree": "9bb676c0916d403f8c9136ea26afd7fff12dd5cd",
+    "known_files": 1843,
+    "Client_cs": 1537,
+    "Shared_cs": 302,
+    "candidate_delta": [
+      "client/Business/BusinessMain.CombatTestSkillSync.cs"
+    ],
+    "current_base_manifest_sha256": "bf62a151a85a78dfa3a22013c4ea9767facb693a2cbb533b20799940fab736a5",
+    "source_manifest_sha256": "0595eccf88f248e19b0e1595a6bc0df97789b9e37ddb1ed9401912de9f1efd14",
+    "source_freeze_sha256": "d0748f1e1dd8f7dccee341220a9eed6dad487e276c895851b17849cd4fa4ba10",
+    "published_overlays": [
+      "client/UI/GameUi.OrdinaryCrafting.cs",
+      "client/Business/New_ConfiguredWorldMain.ObservedPreparedStrike.cs"
+    ]
+  },
+  "generated_count": 2480,
+  "generated_inventory_sha256": "1c999eca87fdd40cac73de4af118bb501bc64d0629cbdf93a71f2d8d633ebe0a",
+  "generator_roles": {
+    "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+    "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+    "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+    "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+    "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+    "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+    "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+  },
+  "references": 167,
+  "wrapper_sources": 1,
+  "csc_seconds": 41.204,
+  "scope": {
+    "raw_PDB_binding": false,
+    "output_executed": false,
+    "native": false,
+    "full_resources": false
+  }
+}

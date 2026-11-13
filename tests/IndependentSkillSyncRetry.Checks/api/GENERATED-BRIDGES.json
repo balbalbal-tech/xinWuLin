@@ -1,0 +1,83 @@
+{
+  "source_generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs",
+  "whole_generated_file": {
+    "bytes": 493174,
+    "sha256": "2a84491c2d7197b9987dd7a507cc32d18be826aa6d8a4aef4cfaefc107fdf43d"
+  },
+  "bridges": {
+    "ResetIndependentSkillSync": {
+      "declaration": "        public new static readonly global::Godot.StringName @ResetIndependentSkillSync = \"ResetIndependentSkillSync\";\n",
+      "registration": "        methods.Add(new(name: MethodName.@ResetIndependentSkillSync, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n",
+      "dispatch": "        if (method == MethodName.@ResetIndependentSkillSync && args.Count == 0) {\n            @ResetIndependentSkillSync();\n            ret = default;\n            return true;\n        }\n",
+      "availability": "        if (method == MethodName.@ResetIndependentSkillSync) {\n           return true;\n        }\n",
+      "declaration_sha256": "ab6263ed8aeceb1a3f76d4883022209091cceaa89d1b2f2c1e0373442bd7bc9f",
+      "registration_sha256": "109709b4aaa3e54208e29650cbb032cd11e837da2c1262e0827e9164aea2ba25",
+      "dispatch_sha256": "9a8a7b0711d52c622ac1a87979859c21dbb2e287ecace8784c45c591428329a0",
+      "availability_sha256": "da3223439cae0d17d7a09fb96940db26e41096f2169194bb44a0de4fe2aa88af"
+    },
+    "RetireCombatTestSkillSync": {
+      "declaration": "        public new static readonly global::Godot.StringName @RetireCombatTestSkillSync = \"RetireCombatTestSkillSync\";\n",
+      "registration": "        methods.Add(new(name: MethodName.@RetireCombatTestSkillSync, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)1, name: \"preserve\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n",
+      "dispatch": "        if (method == MethodName.@RetireCombatTestSkillSync && args.Count == 1) {\n            @RetireCombatTestSkillSync(global::Godot.NativeInterop.VariantUtils.ConvertTo<bool>(args[0]));\n            ret = default;\n            return true;\n        }\n",
+      "availability": "        if (method == MethodName.@RetireCombatTestSkillSync) {\n           return true;\n        }\n",
+      "declaration_sha256": "f5ad72998128833682dafff25255b74367e58f2c7c7754cf018d5dbd5079a1af",
+      "registration_sha256": "9d617462e7793c2310178247cc2b0495c2641711b4fbc6bb359668c96246f64e",
+      "dispatch_sha256": "632bf067759f82d644675956ceb54d53dca825abcdd01d67c77db4e676b8f327",
+      "availability_sha256": "dbfa29cb885cd745fa2d0aabd8c85ad711c0e0a7225019b57e79206595cbf5da"
+    },
+    "RequestIndependentSkills": {
+      "declaration": "        public new static readonly global::Godot.StringName @RequestIndependentSkills = \"RequestIndependentSkills\";\n",
+      "registration": "        methods.Add(new(name: MethodName.@RequestIndependentSkills, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)1, name: \"full\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n",
+      "dispatch": "        if (method == MethodName.@RequestIndependentSkills && args.Count == 1) {\n            @RequestIndependentSkills(global::Godot.NativeInterop.VariantUtils.ConvertTo<bool>(args[0]));\n            ret = default;\n            return true;\n        }\n",
+      "availability": "        if (method == MethodName.@RequestIndependentSkills) {\n           return true;\n        }\n",
+      "declaration_sha256": "68db6a9ee4b9153b464cc076a3c0261dfbc4b298a9e135c0f1b34077277b64a2",
+      "registration_sha256": "91997d587be58374cbf054b5932b9191f60e137483f8f093069cab749bc2ac3a",
+      "dispatch_sha256": "399d8040abaeefb96eeb174fefc32d72b51be22ea4a8e48baba010196bb54b9d",
+      "availability_sha256": "0b1c4d73535d5e784a344ebf943173aa42adce7c4dfac0b2809d0a2fdd5bc4e9"
+    },
+    "FailIndependentSkills": {
+      "declaration": "        public new static readonly global::Godot.StringName @FailIndependentSkills = \"FailIndependentSkills\";\n",
+      "registration": "        methods.Add(new(name: MethodName.@FailIndependentSkills, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)4, name: \"code\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), new(type: (global::Godot.Variant.Type)1, name: \"versionMismatch\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n",
+      "dispatch": "        if (method == MethodName.@FailIndependentSkills && args.Count == 2) {\n            @FailIndependentSkills(global::Godot.NativeInterop.VariantUtils.ConvertTo<string>(args[0]), global::Godot.NativeInterop.VariantUtils.ConvertTo<bool>(args[1]));\n            ret = default;\n            return true;\n        }\n",
+      "availability": "        if (method == MethodName.@FailIndependentSkills) {\n           return true;\n        }\n",
+      "declaration_sha256": "f0e5820ca3316160df1e2fd7c5d43ac0745bf906c3246f6fcf97128b84017b04",
+      "registration_sha256": "bd5898da34587362a2961806b4e4ceb4c3fdfc2088950c9fa765ad4f82e48615",
+      "dispatch_sha256": "8f16de5e7a673ac9bf1d5e5435b9f3acee2a28b7f028826f7adf48ff44948c48",
+      "availability_sha256": "653d95281307c2376a521a6ea41a8bafc9a878c3a724783713f98f42f05c4020"
+    },
+    "ResyncIndependentSkills": {
+      "declaration": "        public new static readonly global::Godot.StringName @ResyncIndependentSkills = \"ResyncIndependentSkills\";\n",
+      "registration": "        methods.Add(new(name: MethodName.@ResyncIndependentSkills, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)4, name: \"code\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n",
+      "dispatch": "        if (method == MethodName.@ResyncIndependentSkills && args.Count == 1) {\n            @ResyncIndependentSkills(global::Godot.NativeInterop.VariantUtils.ConvertTo<string>(args[0]));\n            ret = default;\n            return true;\n        }\n",
+      "availability": "        if (method == MethodName.@ResyncIndependentSkills) {\n           return true;\n        }\n",
+      "declaration_sha256": "46bb65117b4b5c973ca49d1b0266640c9b9c50846413da1969030c2140056518",
+      "registration_sha256": "a5b52a0c914275ebfe5ee0d4c75088f4fbaad18f5f6be959a499a63dac0e323c",
+      "dispatch_sha256": "16bf3e90431ef70173591446a349859d16a04791bcd0288d60a918439f190daf",
+      "availability_sha256": "8dfc703b981ffbb559aedf4996790c99f64bff2dd56e5428eba867d78719f538"
+    },
+    "ProcessIndependentSkills": {
+      "declaration": "        public new static readonly global::Godot.StringName @ProcessIndependentSkills = \"ProcessIndependentSkills\";\n",
+      "registration": "        methods.Add(new(name: MethodName.@ProcessIndependentSkills, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));\n",
+      "dispatch": "        if (method == MethodName.@ProcessIndependentSkills && args.Count == 0) {\n            @ProcessIndependentSkills();\n            ret = default;\n            return true;\n        }\n",
+      "availability": "        if (method == MethodName.@ProcessIndependentSkills) {\n           return true;\n        }\n",
+      "declaration_sha256": "b801b9b791d1cc0ebbaa81277815fe2581c9d251266b23f718ba54e9ca87d9c6",
+      "registration_sha256": "2c48372d2ae8aff35f34b3c22df8bd6fdc24b2423ba7f3883d36d54ddd388ead",
+      "dispatch_sha256": "1f3a1c43aa0be2def76feb8067d64b02ef6e838f3157955475bd61a1bcb75583",
+      "availability_sha256": "d119d9e2d0e0afba780a3f759775fcd5e0ef54c1948bd0ccac12b4ff92069c3d"
+    },
+    "RejectIndependentSkills": {
+      "declaration": "        public new static readonly global::Godot.StringName @RejectIndependentSkills = \"RejectIndependentSkills\";\n",
+      "registration": "        methods.Add(new(name: MethodName.@RejectIndependentSkills, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: new() { new(type: (global::Godot.Variant.Type)4, name: \"code\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false),  }, defaultArguments: null));\n",
+      "dispatch": "        if (method == MethodName.@RejectIndependentSkills && args.Count == 1) {\n            @RejectIndependentSkills(global::Godot.NativeInterop.VariantUtils.ConvertTo<string>(args[0]));\n            ret = default;\n            return true;\n        }\n",
+      "availability": "        if (method == MethodName.@RejectIndependentSkills) {\n           return true;\n        }\n",
+      "declaration_sha256": "f4202a3be4058d6ef7a552a66b2ffca8aa92b1e58bb6eb0c43c60581476a74a9",
+      "registration_sha256": "dad6ad631cbc8d431eb16d0b157116bf7b74584b4b41792f9eb0ff8031b923c4",
+      "dispatch_sha256": "7a48133d8c0ff8c13f2975fc008f77366aafbcba9f6a42d10d9ce190255b75be",
+      "availability_sha256": "475f26fba1bedcc6574c09a0d94450c67f239130311cf99e7ecdf34d18c04e6d"
+    }
+  },
+  "nonvariant_no_bridge": [
+    "HandleIndependentSkillPacket",
+    "IndependentSkillFailure"
+  ]
+}

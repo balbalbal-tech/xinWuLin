@@ -1,0 +1,55 @@
+{
+  "status": "BOUNDED_ADJACENT_SOURCE_COMPATIBILITY_NO_MIGRATION_NEEDED",
+  "fixed_ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+  "fixed_directories": [
+    {
+      "path": "tests/CombatTestSkillSyncClient",
+      "files": [
+        {
+          "path": "tests/CombatTestSkillSyncClient/CombatTestSkillSyncClient.csproj",
+          "sha": "3f654ea9de0d87ce152951e9b78007b963db9782",
+          "size": 915,
+          "type": "file"
+        },
+        {
+          "path": "tests/CombatTestSkillSyncClient/Program.cs",
+          "sha": "78179989adeda21c2119f1445582c038f75669be",
+          "size": 6882,
+          "type": "file"
+        },
+        {
+          "path": "tests/CombatTestSkillSyncClient/README.md",
+          "sha": "0ada58d9d70cfce04cdc33e2f76c0921862b6274",
+          "size": 4161,
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "tests/CombatTestSkillUiBoundaries",
+      "files": [
+        {
+          "path": "tests/CombatTestSkillUiBoundaries/CombatTestSkillUiBoundaries.csproj",
+          "sha": "65e58ab8345d62e46e6e5d0ffeb2ac768ef74be7",
+          "size": 671,
+          "type": "file"
+        },
+        {
+          "path": "tests/CombatTestSkillUiBoundaries/Program.cs",
+          "sha": "8517c7e2ebba9f83e122ee3c5ab408bd8446022f",
+          "size": 16080,
+          "type": "file"
+        }
+      ]
+    }
+  ],
+  "conclusion": "Both existing projects link Buffer/Envelope/static catalog/Book rather than the changed BusinessMain skill-sync partial. No Python reader exists in these two listed directories. Existing Program assertions and linked production helpers remain unchanged. The real LiveProbe method signatures remain unchanged and the source is included in the known-Client compile; it is not rerun.",
+  "old_results_modified": false,
+  "old_tests_executed": false,
+  "repository_wide_exhaustiveness": false,
+  "false_alarms_rejected": [
+    "ProcessCombatTest checks CombatTestOwner before ProcessIndependentSkills, so a temporary map-owner gap alone is not this retry-loss path.",
+    "Book suspension followed by same-revision newer world gates is already covered; no UI/book change is made."
+  ],
+  "limits": "Conditional capacity-full recovery is controlled, not a native UI reproduction of filling 32 requests. No old Host/auth/TCP probe was executed."
+}

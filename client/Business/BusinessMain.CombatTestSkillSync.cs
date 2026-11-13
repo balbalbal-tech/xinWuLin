@@ -51,6 +51,7 @@ public partial class BusinessMain
             KnownSession = full ? "" : _combatTestSkillSync.Session, KnownRevision = full ? 0 : _combatTestSkillSync.Revision, KnownHash = full ? "" : _combatTestSkillSync.Hash };
         _pendingSkillSync = new(id, owner, Time.GetTicksMsec());
         _pending.Add(id, new(CombatTestSkillSyncOp.Query, _connectionGeneration, _authenticationGeneration, _selected));
+        _skillSyncRetryAt = 0;
         _skillSyncQueries++;
         _ = _connection.SendAsync(CombatTestSkillSyncOp.Query, request);
     }
@@ -73,7 +74,7 @@ public partial class BusinessMain
         if (_skillSyncOwner.Length > 0 && CurrentSkillSyncOwner != _skillSyncOwner) ResetIndependentSkillSync();
         if (_pendingSkillSync is {} p && Time.GetTicksMsec() - p.Sent >= 5000) { FailIndependentSkills("skill_sync_timeout", false); return; }
         if (_skillSyncRetryAt > 0)
-        { if (!_skillSyncFailed && _pendingSkillSync is null && Time.GetTicksMsec() >= _skillSyncRetryAt) { _skillSyncRetryAt = 0; RequestIndependentSkills(true); } return; }
+        { if (!_skillSyncFailed && _pendingSkillSync is null && Time.GetTicksMsec() >= _skillSyncRetryAt) { RequestIndependentSkills(true); } return; }
         if (!_skillSyncNegotiated && !_skillSyncFailed) RequestIndependentSkills();
     }
     private void HandleIndependentSkillPacket(Packet packet)

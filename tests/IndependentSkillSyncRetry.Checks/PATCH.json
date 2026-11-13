@@ -1,0 +1,15 @@
+{
+  "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+  "before_sha256": "3fc4a404e40340490ffff9ded852a642b334baa143c70e0a5bf45b7d4b7609da",
+  "candidate_sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+  "replacements": [
+    {
+      "before": "        _skillSyncQueries++;",
+      "after": "        _skillSyncRetryAt = 0;\n        _skillSyncQueries++;"
+    },
+    {
+      "before": "{ _skillSyncRetryAt = 0; RequestIndependentSkills(true); }",
+      "after": "{ RequestIndependentSkills(true); }"
+    }
+  ]
+}

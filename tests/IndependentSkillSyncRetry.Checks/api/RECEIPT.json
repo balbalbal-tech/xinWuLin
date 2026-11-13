@@ -1,0 +1,46 @@
+{
+  "status": "PASSED",
+  "scope": "controlled managed fixture only",
+  "plan_sha256": "2da9bc58894c43f6c45c3c182ce25c4897a8eb881ddb0dc1a4a690d09ced2826",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T15:00:33Z",
+  "commands": [
+    {
+      "name": "client_compile_only",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@API_WINDOW@/client.rsp"
+      ],
+      "stdout": "@API_WINDOW@/client_compile_only.stdout.log",
+      "stderr": "@API_WINDOW@/client_compile_only.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 5,
+      "exit_code": 0,
+      "seconds": 41.204,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "9794f5b95a87fb3d7e8e3062134b4e8e159050cdcd30de7961d9e057a06a14b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3833,
+      "stderr_bytes": 0
+    }
+  ],
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "@API_WINDOW@/Jianxia2.Client.dll",
+      "bytes": 17017856,
+      "sha256": "86c91e363932d2ded7a4f82902d33bd640f567c64e0504676568ae19b45a3449"
+    },
+    {
+      "path": "@API_WINDOW@/Jianxia2.Client.pdb",
+      "bytes": 9288600,
+      "sha256": "06673dbd950a7b6fdc2820d72f9d2ae107a0d39b28b09af4cc02268b1453c5b4"
+    }
+  ],
+  "seconds": 41.602,
+  "completed_utc": "2026-11-13T15:01:15Z"
+}

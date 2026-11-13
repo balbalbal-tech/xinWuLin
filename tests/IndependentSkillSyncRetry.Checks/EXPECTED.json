@@ -1,0 +1,45 @@
+{
+  "status": "PLANNED_NOT_COMPILED_OR_RUN",
+  "before": [
+    "reference/client/Business/BusinessMain.CombatTestSkillSync.cs",
+    "reference/client/Business/CombatTestSkillSyncBuffer.cs",
+    "reference/client/Business/CombatTestSkillSyncEnvelope.cs",
+    "reference/client/Business/CombatTestStaticSkillCatalog.Generated.cs",
+    "fixture/SourceMembers.cs",
+    "fixture/Facade.cs",
+    "fixture/Program.cs",
+    "fixture/Globals.cs"
+  ],
+  "candidate": [
+    "candidate/client/Business/BusinessMain.CombatTestSkillSync.cs",
+    "reference/client/Business/CombatTestSkillSyncBuffer.cs",
+    "reference/client/Business/CombatTestSkillSyncEnvelope.cs",
+    "reference/client/Business/CombatTestStaticSkillCatalog.Generated.cs",
+    "fixture/SourceMembers.cs",
+    "fixture/Facade.cs",
+    "fixture/Program.cs",
+    "fixture/Globals.cs"
+  ],
+  "before_labels": [
+    "before_resync_capacity_discards_retry",
+    "before_save_pending_capacity_discards_retry"
+  ],
+  "candidate_labels": [
+    "before_deadline_no_state_change",
+    "full_capacity_retains_entire_retry_state",
+    "released_slot_registers_exactly_one_full_query_before_send",
+    "accepted_snapshot_finishes_without_extra_query",
+    "local_backpressure_does_not_spend_server_retry_budget",
+    "second_server_busy_keeps_one_second_delay",
+    "fourth_server_busy_still_fails_closed",
+    "registered_request_five_second_timeout_unchanged",
+    "synchronous_success_does_not_resurrect_retry",
+    "synchronous_busy_keeps_new_deadline_after_request_returns",
+    "reentrant_new_registration_survives_outer_request_return",
+    "changed_actor_retires_old_retry_then_new_owner_registers",
+    "unnegotiated_first_query_capacity_recovery_unchanged",
+    "explicit_legacy_gate_unchanged"
+  ],
+  "before_gap": 2,
+  "candidate_checks": 14
+}
