@@ -63,6 +63,7 @@ public sealed class NewConfiguredNpcReadModel
         if(configuredInspectionQuests is{Count:>0})Body+="\n标记为服务端任务核验的配置入口不表示已获资格：必须先读取当前角色/NPC状态，再由服务器授予每一步能力；其他来源菜单仍只读。";
         if(quest1204InspectionEnabled)Body+="\nNEW1204：此独立新角色模式的源任务核验入口；需在任务面板另行接取/确认最后对白/提交。旧只读状态列表不评估1204，以独立面板的服务端状态为准。";
         if (!string.IsNullOrEmpty(statusReasons)) Body += "\nNEW独立状态说明（不修改原资料，不产生任务权限）\n" + statusReasons;
+        if (result.Kind == "Menu" && result.Choices.Length == 0) Body += "\nNEW · 本页没有来源选项；不代表没有任务，也不表示当前可接取或提交。";
         Rows = rows.AsReadOnly();
         Generation++;
         IsOpen = true;

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><EnableDefaultCompileItems>false</EnableDefaultCompileItems><Nullable>enable</Nullable><LangVersion>12</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/UI/NewConfiguredNpcReadModel.cs" />
+    <Compile Include="fixtures/BeforeModel.cs" />
+    <Compile Include="fixtures/New_ConfiguredNpcReadProtocol.cs" />
+    <Compile Include="fixtures/TalkFamilyLimitSlice.cs" />
+    <Compile Include="fixtures/GlobalUsings.cs" />
+    <Compile Include="fixtures/Program.cs" />
+  </ItemGroup>
+</Project>

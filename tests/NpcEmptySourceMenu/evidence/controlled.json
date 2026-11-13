@@ -1,0 +1,176 @@
+{
+  "artifacts": [
+    {
+      "bytes": 41472,
+      "path": "NpcEmptyMenuChecks.dll",
+      "sha256": "b2020e317a85b1ed7dc38f5dae3da8213ea976c13bf5e4f331f7b9d4e2ae5d7f"
+    },
+    {
+      "bytes": 25964,
+      "path": "NpcEmptyMenuChecks.pdb",
+      "sha256": "741a684c62d72e3cf861586b729e3c838903b179cdb9e796ac558c7b6736ebd8"
+    }
+  ],
+  "before_namespace_only": true,
+  "commands": [
+    {
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "exit_code": 0,
+      "name": "compile",
+      "process_group_closed": true,
+      "seconds": 0.854,
+      "termination_reason": null
+    },
+    {
+      "executed_input_sha256": "b2020e317a85b1ed7dc38f5dae3da8213ea976c13bf5e4f331f7b9d4e2ae5d7f",
+      "exit_code": 0,
+      "name": "model",
+      "process_group_closed": true,
+      "seconds": 0.101,
+      "termination_reason": null
+    }
+  ],
+  "expected_lines": [
+    "CHECK empty_menu_explains_scope_without_new_action",
+    "CHECK nonempty_menu_remains_byte_equivalent",
+    "CHECK source_preview_empty_choices_not_mislabeled",
+    "CHECK source_status_and_inspection_text_preserved",
+    "CHECK notice_recomputed_on_replace_close_and_reopen",
+    "CHECK invalid_contract_rejections_unchanged",
+    "PASS 6 controlled empty-menu model groups; whole before/candidate Model with synthetic DTO; no View/catalog/Main/network"
+  ],
+  "groups": 6,
+  "historical_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS",
+  "independent_review": {
+    "View_native_catalog_Main_network_executed": false,
+    "actual_freeze_sha256": "7130d345353fe130485942ca3f69233cf96af9903bb66fa006fa702df7e28dad",
+    "errors": 0,
+    "exact_lines": 7,
+    "groups": 6,
+    "pins": 431,
+    "receipt_sha256": "88ca2f5b661661a4aa75c227e1a0c2a8772d602fb7208f416e7d938869466c0d",
+    "same_model_before_verified_at": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+    "source_base": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+    "source_files": 6,
+    "status": "INDEPENDENT_CONTROLLED_MODEL6_ACCEPTED",
+    "warnings": 0
+  },
+  "logs": [
+    {
+      "bytes": 129,
+      "path": "tests/NpcEmptySourceMenu/logs/compile.stdout.log",
+      "projection": "byte-identical",
+      "raw_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "stage": "compile",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "tests/NpcEmptySourceMenu/logs/compile.stderr.log",
+      "projection": "byte-identical",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "compile",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 412,
+      "path": "tests/NpcEmptySourceMenu/logs/model.stdout.log",
+      "projection": "byte-identical",
+      "raw_sha256": "c2987fa3e2710334968c1a4b5572627bcf982c169b228f7dc39866560cde5327",
+      "sha256": "c2987fa3e2710334968c1a4b5572627bcf982c169b228f7dc39866560cde5327",
+      "stage": "model",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "tests/NpcEmptySourceMenu/logs/model.stderr.log",
+      "projection": "byte-identical",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "model",
+      "stream": "stderr"
+    }
+  ],
+  "model_before_verified_at": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "pins": 431,
+  "portable_recipe": "Prepare-only relocation, not the original supervisor or another C# run.",
+  "pre_runtime_static_correction": {
+    "SDK_runs": 0,
+    "original_exit_code": 1,
+    "original_validator_sha256": "30dfb8e83bbc6fb977bfe17a54a7426e476be43915f57215b3f09df4dd48a640",
+    "production_candidate_changed": false,
+    "reason": "Validator searched entire replacement including unchanged Rows anchor. Check only newly inserted prefix, while exact full before/candidate replacement remains verified.",
+    "record_identity": {
+      "bytes": 405,
+      "path": "STATIC-VALIDATOR-CORRECTION.json",
+      "sha256": "ca6133817d0389a812e38d8a127df97fa67c5bed8c6bafafcfeaa5c102ee0fd3"
+    }
+  },
+  "raw_evidence": {
+    "actual_check": {
+      "bytes": 1110,
+      "path": "ACTUAL-CHECK.json",
+      "sha256": "92ae7f4977513fb55f68e68bd413a8cee02c80f83914323ccb618e92536c51da"
+    },
+    "independent_review": {
+      "bytes": 562,
+      "path": "NPC-EMPTY-MENU6-ACTUAL-REVIEW-20261113.json",
+      "sha256": "db3931584b40435ad3df7c06aafb481d47f2fbb0554095989ca82c404dbfab51"
+    },
+    "receipt": {
+      "bytes": 3635,
+      "path": "MANAGED-RECEIPT.json",
+      "sha256": "88ca2f5b661661a4aa75c227e1a0c2a8772d602fb7208f416e7d938869466c0d"
+    },
+    "tool_calls": {
+      "bytes": 8252,
+      "path": "ACTUAL-TOOL-CALLS.json",
+      "sha256": "d2a16b8997061f5fe674977de4b509186e2d0fecf2e37df44c2ad8742cd8edc7"
+    }
+  },
+  "scope_flags": {
+    "Main": false,
+    "View": false,
+    "catalog": false,
+    "native": false,
+    "network": false
+  },
+  "seconds": 1.269,
+  "source_base": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "source_files": [
+    {
+      "bytes": 7842,
+      "path": "client/UI/NewConfiguredNpcReadModel.cs",
+      "sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8"
+    },
+    {
+      "bytes": 7676,
+      "path": "tests/NpcEmptySourceMenu/fixtures/BeforeModel.cs",
+      "sha256": "4024bdda48a80095b63bf79a6cc19fbdd7a40d79070683750d70dde5d10ddfd0"
+    },
+    {
+      "bytes": 1436,
+      "path": "tests/NpcEmptySourceMenu/fixtures/New_ConfiguredNpcReadProtocol.cs",
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93"
+    },
+    {
+      "bytes": 280,
+      "path": "tests/NpcEmptySourceMenu/fixtures/TalkFamilyLimitSlice.cs",
+      "sha256": "bd0bfcec2f81716f8c27c7be2d28c7e5cbb9f3858948906e03316ac1ecf4af58"
+    },
+    {
+      "bytes": 112,
+      "path": "tests/NpcEmptySourceMenu/fixtures/GlobalUsings.cs",
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "bytes": 5148,
+      "path": "tests/NpcEmptySourceMenu/fixtures/Program.cs",
+      "sha256": "b39f43e7d65c111c51f05d8f7a997c6000866ed3d6bb99288fee1b17531f207f"
+    }
+  ],
+  "status": "CONTROLLED_MODEL6_PASSED",
+  "supervision": "Per-stage/whole wall clock, 8MiB logs and own process-group closure; not OS/RSS/cgroup/global PID/start-identity or flock proof."
+}

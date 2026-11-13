@@ -1,0 +1,33 @@
+{
+  "actual_fixture_sha256": "b39f43e7d65c111c51f05d8f7a997c6000866ed3d6bb99288fee1b17531f207f",
+  "before": {
+    "bytes": 7666,
+    "git_blob": "7c4bdb1d4c8920077129c029757bf9208417e763",
+    "path": "client/UI/NewConfiguredNpcReadModel.cs",
+    "sha256": "b9684c0967f4f4b782d8bdafe95d28b99c9f7d6df0fd961dec786c9b38302eda"
+  },
+  "constant_line": " public const int Version=1,LifetimeMilliseconds=10000,MaximumQuests=16,MaximumPages=16,MaximumTextChars=4096;\n",
+  "constant_provenance": {
+    "bytes": 7640,
+    "path": "tests/NpcEmptySourceMenu/provenance/New_ConfiguredTalkFamilyProtocol.cs",
+    "sha256": "d1f15cccb76d1d4ca47ba33421324b5a0dee30742ea43cf151b6d4f777e379e8"
+  },
+  "full_catalog_source_reference": {
+    "dataset_loaded": false,
+    "git_blob": "5f517617017b02f03bf1e21a22eb47d0a0b8ed0d",
+    "lines": "105-116",
+    "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4a58e6a3d03f4e07eba09ee023925611363aeff3/shared/New_ConfiguredNpcSourceCatalog.cs"
+  },
+  "production": {
+    "bytes": 7842,
+    "path": "client/UI/NewConfiguredNpcReadModel.cs",
+    "sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8"
+  },
+  "publication_base": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "replacement": [
+    "        Rows = rows.AsReadOnly();",
+    "        if (result.Kind == \"Menu\" && result.Choices.Length == 0) Body += \"\\nNEW · 本页没有来源选项；不代表没有任务，也不表示当前可接取或提交。\";\n        Rows = rows.AsReadOnly();"
+  ],
+  "source_base": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "source_freeze_sha256": "abcab877fec399bfd4b699708b5a172bf57f462310ba265291cb40c360e1b2bd"
+}
