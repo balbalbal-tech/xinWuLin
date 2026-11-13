@@ -1,0 +1,294 @@
+{
+  "status": "CONTROLLED28_AND_KNOWN_CLIENT_API_OBSERVED",
+  "date": "2026-11-13",
+  "fixed_API_base": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "publication_relationship_base": "24bd730a7c03a1e3bd8cf7e3c27404b26e698ad2",
+  "current_publication_base_compiled": false,
+  "production_changes": 2,
+  "portable_recipe_executed": false,
+  "native": false,
+  "full_View_runtime": false,
+  "managed": {
+    "status": "PASSED",
+    "seconds": 2.772,
+    "protected_inputs_unchanged": true,
+    "receipt_sha256": "07a3ddd93f4987630821c13343388b2df6e706572cacf3f1d2a27d1ca471723b",
+    "actual_check_sha256": "9bf12b330c98e9a745b467838813c608a894d6e84b76b2f875bd52d1d5e46633",
+    "stages": [
+      {
+        "name": "baseline-csc",
+        "exit_code": 0,
+        "seconds": 1.213,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "stdout": {
+          "path": "logs/baseline-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/baseline-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      },
+      {
+        "name": "baseline-run",
+        "exit_code": 0,
+        "seconds": 0.152,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "3a60cb6d0bc16f6b4aae661d941153cd1a7152e3cdcc2b7f848d715237070672",
+        "stdout": {
+          "path": "logs/baseline-run.stdout.log",
+          "bytes": 11911,
+          "sha256": "97fc5301954263cc804858d6c075bcdedaa8007bfcd9136d034bef057f7f520a",
+          "raw_bytes": 11911,
+          "raw_sha256": "97fc5301954263cc804858d6c075bcdedaa8007bfcd9136d034bef057f7f520a",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/baseline-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      },
+      {
+        "name": "candidate-csc",
+        "exit_code": 0,
+        "seconds": 0.954,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "stdout": {
+          "path": "logs/candidate-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/candidate-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      },
+      {
+        "name": "candidate-run",
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "c20eba139982a8d42fc0208fa0747453449bf3523e851c99f53118776a89bbb5",
+        "stdout": {
+          "path": "logs/candidate-run.stdout.log",
+          "bytes": 12262,
+          "sha256": "f4c74aa78b5d8da7c787df4826cc2f63b6e35025ad7da885f6f52b7a97116a70",
+          "raw_bytes": 12262,
+          "raw_sha256": "f4c74aa78b5d8da7c787df4826cc2f63b6e35025ad7da885f6f52b7a97116a70",
+          "projection": "byte-exact"
+        },
+        "stderr": {
+          "path": "logs/candidate-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "baseline.dll",
+        "bytes": 60416,
+        "sha256": "3a60cb6d0bc16f6b4aae661d941153cd1a7152e3cdcc2b7f848d715237070672"
+      },
+      {
+        "path": "baseline.pdb",
+        "bytes": 33652,
+        "sha256": "bf34fb2f56ec395b38ee727afb1bbec12a5fd1520f2375391c6ca2383ca4d134"
+      },
+      {
+        "path": "candidate.dll",
+        "bytes": 60928,
+        "sha256": "c20eba139982a8d42fc0208fa0747453449bf3523e851c99f53118776a89bbb5"
+      },
+      {
+        "path": "candidate.pdb",
+        "bytes": 34172,
+        "sha256": "9cffd23f32632fe52745665a55b121ebe3895b32e67a425abf5fac2d8f2965dd"
+      }
+    ],
+    "rows_each": 28,
+    "changed_texts": 13,
+    "comparison": {
+      "status": "EXACT_EXPECTED_MATRICES_MATCH",
+      "rows_each": 28,
+      "changed_texts": [
+        {
+          "case": "same-map-detail",
+          "map": 25,
+          "before": "● Current  [25]",
+          "after": "● [正在查看] Current  [25]"
+        },
+        {
+          "case": "view-b",
+          "map": 8,
+          "before": "West  [8]",
+          "after": "[正在查看] West  [8]"
+        },
+        {
+          "case": "view-c",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        },
+        {
+          "case": "clear-selected",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        },
+        {
+          "case": "rebuild",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        },
+        {
+          "case": "zero-clear",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        },
+        {
+          "case": "old-row-after-rebuild",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        },
+        {
+          "case": "reenter-c",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        },
+        {
+          "case": "catalog-fallback",
+          "map": 25,
+          "before": "● Current  [25]",
+          "after": "● [正在查看] Current  [25]"
+        },
+        {
+          "case": "scope-allowed-click",
+          "map": 8,
+          "before": "West  [8]",
+          "after": "[正在查看] West  [8]"
+        },
+        {
+          "case": "route-filter",
+          "map": 8,
+          "before": "West  [8]",
+          "after": "[正在查看] West  [8]"
+        },
+        {
+          "case": "route-clear",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        },
+        {
+          "case": "current-change-view-c",
+          "map": 9,
+          "before": "North  [9]",
+          "after": "[正在查看] North  [9]"
+        }
+      ],
+      "only_changed_field": "Rows.Text",
+      "controlled_methods_not_full_View": true,
+      "native": false
+    }
+  },
+  "api": {
+    "status": "PASSED",
+    "seconds": 39.619,
+    "protected_inputs_unchanged": true,
+    "receipt_sha256": "8d8b7c3b4aea22437d30f1dcb462473ad52f95ebbcc228a929f603f3ab93dbe7",
+    "actual_check_sha256": "9a423de95ff2867a1ab3a4c4cbbd50806d61727ef278fb944e663ae36b264a3d",
+    "stages": [
+      {
+        "name": "client_compile_only",
+        "exit_code": 0,
+        "seconds": 39.211,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "stdout": {
+          "path": "logs/api-client_compile_only.stdout.projected.log",
+          "bytes": 2189,
+          "sha256": "d7854c9d2ea4509906078082e41f8a943f7c4ff73703d5f8467fb4e459eb86e1",
+          "raw_bytes": 3773,
+          "raw_sha256": "f54d2193a9c825d87aa1e4355635456a1f90976da74d985841c39f0ac2325757",
+          "projection": "removed only local canonical source-root prefix"
+        },
+        "stderr": {
+          "path": "logs/api-client_compile_only.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-exact"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "Jianxia2.Client.dll",
+        "bytes": 17016320,
+        "sha256": "19d84acbdac566aa07ac9a5a52f1187608e53c7f5a75e35136858ae294231f07"
+      },
+      {
+        "path": "Jianxia2.Client.pdb",
+        "bytes": 9286024,
+        "sha256": "499d0084a43c2a729d3cffedb09c5fc7796f7c81e78e8cb513a0ce138d008e20"
+      }
+    ],
+    "diagnostics": {
+      "info": 12,
+      "warnings": 0,
+      "errors": 0
+    },
+    "generated_count": 2480,
+    "generator_roles": {
+      "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+      "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+      "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+      "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+      "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+      "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+      "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+    },
+    "known_files": 1843,
+    "Client_component_sources": 1537,
+    "wrapper_sources": 1,
+    "references": 167,
+    "compiled_fixed_base": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+    "output_DLL_executed": false,
+    "raw_PDB_source_binding_proof": false
+  }
+}

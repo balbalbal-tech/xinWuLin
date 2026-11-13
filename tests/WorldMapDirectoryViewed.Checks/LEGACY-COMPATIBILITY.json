@@ -1,0 +1,46 @@
+{
+  "audit_ref": "24bd730a7c03a1e3bd8cf7e3c27404b26e698ad2",
+  "incoming_source_checker": {
+    "before": true,
+    "candidate": true,
+    "checker_unchanged": true
+  },
+  "incoming_recorded_reader": {
+    "default": "MANAGED_COMPONENT_AND_API_COMPILATION_OBSERVED",
+    "matching_historical_repo": "MANAGED_COMPONENT_AND_API_COMPILATION_OBSERVED",
+    "candidate_repo": "EXPECTED_VIEW_IDENTITY_REJECTION",
+    "rejected_path": "client/UI/ConfiguredWorldMapView.cs"
+  },
+  "CurrentUi": {
+    "before_selected": 34,
+    "candidate_selected": 34,
+    "existing_public_omissions": [
+      "WorldMapIncomingPortals",
+      "WorldMapPortalFilter"
+    ],
+    "candidate_public_omissions": [
+      "WorldMapDirectoryLabel",
+      "WorldMapIncomingPortals",
+      "WorldMapPortalFilter"
+    ],
+    "old_prepare_unchanged": true,
+    "stage_builder_executed": false
+  },
+  "DirectoryEnter": {
+    "fixed_absolute_source_pin_count": 33,
+    "all_pins_absolute": true,
+    "private_stage_required": true,
+    "prepare_and_native_not_run": true
+  },
+  "Probes": {
+    "directory_rows_located_by_ID_not_exact_label": true,
+    "native_not_run": true
+  },
+  "older_filter_draft": {
+    "default_has_historical_production_identity_gate": true,
+    "existing_README_already_warns_after_exactID": true,
+    "not_rerun_in_this_audit": true
+  },
+  "old_hash_gates_unchanged": true,
+  "native": false
+}

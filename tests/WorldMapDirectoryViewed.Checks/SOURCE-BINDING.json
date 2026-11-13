@@ -1,0 +1,124 @@
+{
+  "fixed_base": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "sources": [
+    {
+      "key": "Global",
+      "location": "fixture",
+      "path": "shared/GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "key": "Catalog",
+      "location": "fixture",
+      "path": "shared/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "key": "Route",
+      "location": "fixture",
+      "path": "shared/WorldMapRouteButton.cs",
+      "bytes": 605,
+      "sha256": "f2dd99559e12750e539733efaa23a053634b27e2c1daf885f6b57a741617253c"
+    },
+    {
+      "key": "Ui",
+      "location": "fixture",
+      "path": "fixture/FixtureUi.cs",
+      "bytes": 1670,
+      "sha256": "3773b2ad9457725863bafed673fb2dd4e078563e4268f482217f7529cb25595e"
+    },
+    {
+      "key": "Program",
+      "location": "fixture",
+      "path": "fixture/Program.cs",
+      "bytes": 3115,
+      "sha256": "7bdb76b0e8074c1b0da6b9411f620d0e876fa72756715c8072a0356b89354805"
+    },
+    {
+      "key": "BeforeHost",
+      "location": "fixture",
+      "path": "fixture/baseline/ControlledView.cs",
+      "bytes": 7365,
+      "sha256": "fc5632beb21f33e96370959d27cf590a5a5fe44e9e3650298b4cb8dbea44e7cc"
+    },
+    {
+      "key": "AfterHost",
+      "location": "fixture",
+      "path": "fixture/candidate/ControlledView.cs",
+      "bytes": 7381,
+      "sha256": "4aa4ff1ad41c7cd7b5e5beeebffe3628bff3a27412cd610f7110b2da16c04b64"
+    },
+    {
+      "key": "Helper",
+      "location": "repo",
+      "path": "client/UI/WorldMapDirectoryLabel.cs",
+      "bytes": 522,
+      "sha256": "597b9d6787fcfca2cc68291a5cead4a8d72fc6af5d77ab58fe24ca77cf8d7de5"
+    },
+    {
+      "key": "View",
+      "location": "repo",
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63261,
+      "sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04"
+    }
+  ],
+  "managed_inputs": {
+    "baseline": [
+      "Global",
+      "Catalog",
+      "Route",
+      "Ui",
+      "BeforeHost",
+      "Program"
+    ],
+    "candidate": [
+      "Global",
+      "Catalog",
+      "Route",
+      "Ui",
+      "AfterHost",
+      "Program",
+      "Helper"
+    ]
+  },
+  "preserved_repo_sources": [
+    {
+      "path": "client/UI/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "path": "client/UI/WorldMapRouteButton.cs",
+      "bytes": 605,
+      "sha256": "f2dd99559e12750e539733efaa23a053634b27e2c1daf885f6b57a741617253c"
+    },
+    {
+      "path": "client/UI/WorldMapEntitySearch.cs",
+      "bytes": 1493,
+      "sha256": "289d30e306868f4574eedd6dbc8e0972ed570f7ee71da1d5855a054da83c0056"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.IncomingPages.cs",
+      "bytes": 3149,
+      "sha256": "f62032719f7fb71bfaf137a30637964c6973e2179f3c66cfbfc6de806a0dc575"
+    },
+    {
+      "path": "client/UI/WorldMapIncomingPortals.cs",
+      "bytes": 4974,
+      "sha256": "b89e673c385bc4a83cab87f5802aba9ac61121fd2a664bef627d69acae32384a"
+    }
+  ],
+  "before_View": {
+    "path": "client/UI/ConfiguredWorldMapView.cs",
+    "bytes": 63245,
+    "sha256": "5c5103d4cef10b7217c843c38bba6abd19637e46f8f59f50252e815d7ecfe87f",
+    "git_blob": "940f2e75aa2037e75f29a6575c85d3264597f55d"
+  },
+  "old_expression": "(map.Id == _state.CurrentMapId ? \"● \" : \"\") + map.Name + \"  [\" + map.Id + \"]\"",
+  "new_expression": "WorldMapDirectoryLabel.Format(map.Id,map.Name,_state.CurrentMapId,_state.SelectedMapId,_detail)",
+  "full_View_compiled_not_runtime": true,
+  "controlled_Host_and_UI_are_doubles": true
+}

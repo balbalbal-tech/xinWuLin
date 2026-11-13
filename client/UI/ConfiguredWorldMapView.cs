@@ -298,7 +298,7 @@ public partial class ConfiguredWorldMapView : Control
             // does not promote a route preview into a movement/travel intent.
             if (_routesOnly && (!ExperimentalMapAllowed(map.Id) || map.Id != _state.CurrentMapId &&
                 (!_experimentalPortalWalk || catalog.PreviewPortalRoute(_state.CurrentMapId, map.Id, _experimentalMapSet) is not { Count: > 0 }))) continue;
-            var button = WorldMapRouteButton.Create((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
+            var button = WorldMapRouteButton.Create(WorldMapDirectoryLabel.Format(map.Id,map.Name,_state.CurrentMapId,_state.SelectedMapId,_detail),
                 () => { if (Current(generation) && rowsGeneration == _mapRowsGeneration) SelectDetail(map.Id, detailQuery); }, new(214, 40));
             button.Disabled=!ExperimentalMapAllowed(map.Id);
             button.Name = "WorldMapSelect_" + map.Id; button.Alignment = HorizontalAlignment.Left;

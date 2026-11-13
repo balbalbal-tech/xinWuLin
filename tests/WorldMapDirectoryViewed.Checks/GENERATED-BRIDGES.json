@@ -1,0 +1,57 @@
+{
+  "generated_count": 2480,
+  "roles": {
+    "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+    "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+    "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+    "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+    "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+    "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+    "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+  },
+  "method_file": {
+    "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptMethods.generated.cs",
+    "bytes": 55189,
+    "sha256": "ff4dd765070c6c4f0141f5438dbe11cf687ed81c071240a66940356ef329d0a0"
+  },
+  "method_excerpts": [
+    {
+      "method": "BuildWindow",
+      "line_start_1": 168,
+      "text": "        public new static readonly global::Godot.StringName @BuildWindow = \"BuildWindow\";\n"
+    },
+    {
+      "method": "BuildWindow",
+      "line_start_1": 485,
+      "text": "        if (method == MethodName.@BuildWindow && args.Count == 0) {\n            @BuildWindow();\n            ret = default;\n            return true;\n        }\n"
+    },
+    {
+      "method": "BuildDetail",
+      "line_start_1": 188,
+      "text": "        public new static readonly global::Godot.StringName @BuildDetail = \"BuildDetail\";\n"
+    },
+    {
+      "method": "BuildDetail",
+      "line_start_1": 510,
+      "text": "        if (method == MethodName.@BuildDetail && args.Count == 0) {\n            @BuildDetail();\n            ret = default;\n            return true;\n        }\n"
+    },
+    {
+      "method": "RefreshPortalIntentNotice",
+      "line_start_1": 224,
+      "text": "        public new static readonly global::Godot.StringName @RefreshPortalIntentNotice = \"RefreshPortalIntentNotice\";\n"
+    },
+    {
+      "method": "RefreshPortalIntentNotice",
+      "line_start_1": 555,
+      "text": "        if (method == MethodName.@RefreshPortalIntentNotice && args.Count == 0) {\n            @RefreshPortalIntentNotice();\n            ret = default;\n            return true;\n        }\n"
+    }
+  ],
+  "script_path_file": {
+    "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptPath.generated.cs",
+    "bytes": 152,
+    "sha256": "258f0af4ab37f92b2577b705cf0277d20b7c4eddf267269bf5c78035b9747731"
+  },
+  "script_path_text": "﻿using Godot;\nnamespace Jianxia2.Client.UI {\n\n[ScriptPathAttribute(\"res://UI/ConfiguredWorldMapView.cs\")]\npartial class ConfiguredWorldMapView\n{\n}\n\n}\n",
+  "native_or_loaded_identity": false,
+  "raw_PDB_source_binding_proof": false
+}

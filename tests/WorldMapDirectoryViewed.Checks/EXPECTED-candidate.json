@@ -1,0 +1,901 @@
+[
+  {
+    "Case": "initial-overview",
+    "Open": true,
+    "Detail": false,
+    "Current": 25,
+    "Selected": 25,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 0,
+    "MarkerResets": 0
+  },
+  {
+    "Case": "same-map-detail",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 25,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● [正在查看] Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 0,
+    "MarkerResets": 1
+  },
+  {
+    "Case": "view-b",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 8,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "[正在查看] West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 1,
+    "MarkerResets": 2
+  },
+  {
+    "Case": "view-c",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "hide-selected",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "#8",
+    "RoutesOnly": false,
+    "UniqueResultAction": true,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "clear-selected",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "rebuild",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "zero-result",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "#999",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [],
+    "EmptyText": "未找到匹配地图",
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "zero-clear",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "old-row-after-query",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "#25",
+    "RoutesOnly": false,
+    "UniqueResultAction": true,
+    "Rows": [
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "old-row-after-rebuild",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 2,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "overview-back",
+    "Open": true,
+    "Detail": false,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 3,
+    "MarkerResets": 3
+  },
+  {
+    "Case": "reenter-c",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 4,
+    "MarkerResets": 4
+  },
+  {
+    "Case": "close-old-callback",
+    "Open": false,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": null,
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 4,
+    "MarkerResets": 4
+  },
+  {
+    "Case": "reopen",
+    "Open": true,
+    "Detail": false,
+    "Current": 25,
+    "Selected": 25,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 4,
+    "MarkerResets": 4
+  },
+  {
+    "Case": "owner-retire",
+    "Open": false,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 25,
+    "Query": null,
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 5,
+    "MarkerResets": 5
+  },
+  {
+    "Case": "owner-reopen",
+    "Open": true,
+    "Detail": false,
+    "Current": 25,
+    "Selected": 25,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 5,
+    "MarkerResets": 5
+  },
+  {
+    "Case": "catalog-fallback",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 25,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 25,
+        "Text": "● [正在查看] Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 6,
+    "MarkerResets": 6
+  },
+  {
+    "Case": "catalog-removes-current",
+    "Open": false,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 8,
+    "Query": null,
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 6,
+    "MarkerResets": 6
+  },
+  {
+    "Case": "missing-current-open-rejected",
+    "Open": false,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 8,
+    "Query": null,
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 6,
+    "MarkerResets": 6
+  },
+  {
+    "Case": "catalog-restored-reopen",
+    "Open": true,
+    "Detail": false,
+    "Current": 25,
+    "Selected": 25,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 6,
+    "MarkerResets": 6
+  },
+  {
+    "Case": "scope-blocked",
+    "Open": true,
+    "Detail": false,
+    "Current": 25,
+    "Selected": 25,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": true,
+        "TooltipText": "fixture scope"
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 0,
+    "MarkerResets": 0
+  },
+  {
+    "Case": "scope-allowed-click",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 8,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "[正在查看] West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": true,
+        "TooltipText": "fixture scope"
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 1,
+    "MarkerResets": 1
+  },
+  {
+    "Case": "route-filter",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 8,
+    "Query": "",
+    "RoutesOnly": true,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "[正在查看] West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 1,
+    "MarkerResets": 1
+  },
+  {
+    "Case": "route-hides-selected",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": true,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 7,
+    "MarkerResets": 7
+  },
+  {
+    "Case": "route-clear",
+    "Open": true,
+    "Detail": true,
+    "Current": 25,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "● Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 7,
+    "MarkerResets": 7
+  },
+  {
+    "Case": "current-change-reopen",
+    "Open": true,
+    "Detail": false,
+    "Current": 8,
+    "Selected": 8,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "● West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 7,
+    "MarkerResets": 7
+  },
+  {
+    "Case": "current-change-view-c",
+    "Open": true,
+    "Detail": true,
+    "Current": 8,
+    "Selected": 9,
+    "Query": "",
+    "RoutesOnly": false,
+    "UniqueResultAction": false,
+    "Rows": [
+      {
+        "Id": 8,
+        "Text": "● West  [8]",
+        "Disabled": false,
+        "TooltipText": "West · "
+      },
+      {
+        "Id": 9,
+        "Text": "[正在查看] North  [9]",
+        "Disabled": false,
+        "TooltipText": "North · "
+      },
+      {
+        "Id": 25,
+        "Text": "Current  [25]",
+        "Disabled": false,
+        "TooltipText": "Current · "
+      }
+    ],
+    "EmptyText": null,
+    "NpcQuery": "",
+    "NpcKind": 0,
+    "NpcPage": 0,
+    "Zoom": 0,
+    "ContextCaptures": 8,
+    "MarkerResets": 8
+  }
+]
