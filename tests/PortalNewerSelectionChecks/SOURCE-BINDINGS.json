@@ -1,0 +1,28 @@
+{
+  "schema": "portal-newer-selection-source-bindings-v1",
+  "integration_base": "65ea64faefd4e3bbc92e4ffab2fffa49e6905d8a",
+  "integration_base_main_sha256": "a96f9adbbb910314f4b21b18cca4407434b29b2f5648782ebdec205f78a676e2",
+  "publication_candidate_main_sha256": "ead4a742dbccc34bc4eabb8b2cf2d99a7ca834cf08e78d90362a908e9439188a",
+  "fixture_baseline_main_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+  "four_full_methods_identical_at_integration": true,
+  "old_predicate": "if(!PortalContactReady(p))Move(p.X,p.Z,preservePortal:true);",
+  "new_predicate": "if(commandRevision is not null||!PortalContactReady(p))Move(p.X,p.Z,preservePortal:true);",
+  "baseline_methods": {
+    "SelectPortal": "    private void SelectPortal(WorldMapPortalSelection selection)\n    {\n        if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();\n        if(!PlayerHealthAllowsAction)return;\n        CloseNpc();\n        if(!FieldPortalTravelAllowed){status.Text=ActiveFieldMapRestrictionNotice;return;}\n        if(options?.CombatEnabled==true){status.Text=\"NEW战斗实验固定地图1；跨图请使用原31图只读模式\";return;}\n        if(!ready||travelSent||position is null||selection.OwnerEpoch!=mountedEpoch||selection.SourceMapId!=position.ClientMapId)return;\n        var portal=portals.FirstOrDefault(s=>s.Portal.Key==selection.Key&&s.Portal.SpawnId==selection.SpawnId);\n        if(portal is null||!FieldPortalMemberAllowed(portal.Portal))return;\n        if(!portal.Available){status.Text=NewConfiguredPortalFeedback.Blocked(portal.Code);return;}\n        worldMap.Close();pendingPortal=portal.Portal.Key;travelSent=false;queuedMove=null;\n        var p=portal.Portal;\n        if(!PortalContactReady(p))Move(p.X,p.Z,preservePortal:true);\n    }\n",
+    "Move": "    private void Move(double x,double z,bool preservePortal=false)\n    {\n        worldMap?.ClearPointWalkFeedback();\n        if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();\n        CancelClickAttack();\n        if(!PlayerHealthAllowsAction)return;\n        CloseNpc();\n        if(!PlayerHealthAllowsAction||!ready||travelSent||position is null)return;\n        if(!preservePortal)pendingPortal=null;\n        queuedMove=(x,z);FlushMove();\n    }\n",
+    "FlushMove": "    private void FlushMove()\n    {\n        if(!PlayerHealthAllowsAction||!ready||travelSent||position is null||commandRevision is not null||queuedMove is not{ } target)return;\n        queuedMove=null;commandRevision=position.Revision;commandEpoch=position.MapEpoch;\n        _=connection.SendAsync(NewConfiguredWorldContract.MoveRequest,new NewConfiguredWorldMoveRequest(position.MapEpoch,position.Revision,target.X,target.Z));\n    }\n",
+    "TickPortalTravel": "    private void TickPortalTravel()\n    {\n        if(position is null)return;\n        if(FieldPortalTravelAllowed&&pendingPortal is{ } key&&!travelSent&&commandRevision is null&&queuedMove is null&&(options?.FieldAiV4Enabled!=true||manualLevel.CanEnterWorld))\n        {\n            var p=portals.FirstOrDefault(s=>s.Portal.Key==key&&s.Available)?.Portal;\n            if(p is null||!FieldPortalMemberAllowed(p)){pendingPortal=null;return;}\n            if(PortalContactReady(p))\n            {if(!BeginPlayerHealthTravel(p))return;travelSent=true;CancelNpcApproach();if(options?.FieldAiV4Enabled==true)ClearFieldAiMap();_ =SendWarningFencedTravel(new NewConfiguredWorldTravelRequest(position.MapEpoch,position.Revision,key));}\n        }\n    }\n"
+  },
+  "declarations": {
+    "NewConfiguredWorldPosition": "public sealed record NewConfiguredWorldPosition(uint ClientMapId,int RuntimeMapId,long MapEpoch,long Revision,double X,double Z);",
+    "NewConfiguredPortal": "public sealed record NewConfiguredPortal(string Key,uint SourceClientMapId,uint SpawnId,uint PrototypeId,string Name,\n    double X,double Z,uint TargetClientMapId,uint TeleportPointId,double TargetX,double TargetZ,string Rule,\n    uint SourceMapType=1,uint TargetMapType=1);",
+    "NewConfiguredPortalStatus": "public sealed record NewConfiguredPortalStatus(NewConfiguredPortal Portal,bool Available,string Code);",
+    "NewConfiguredWorldMoveRequest": "public sealed record NewConfiguredWorldMoveRequest(long MapEpoch,long Revision,double TargetX,double TargetZ);",
+    "NewConfiguredWorldTravelRequest": "public sealed record NewConfiguredWorldTravelRequest(long MapEpoch,long Revision,string PortalKey);",
+    "WorldMapPortalSelection": "public sealed record WorldMapPortalSelection(string Key, uint SourceMapId, uint SpawnId, long OwnerEpoch);"
+  },
+  "command_clear_fragment": "        if(commandRevision is long revision&&commandEpoch==next.MapEpoch&&next.Revision>revision)commandRevision=null;",
+  "cancel_branch": "{pendingPortal=null;queuedMove=null;presentation.RefreshPortalFeedback(null,false);status.Text=\"已取消传送意图；已发送的步行仍由服务器处理，不会自动传送\";GetViewport().SetInputAsHandled();return;}",
+  "retirement_fragment": "ready=false;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;",
+  "scope": "Declaration slices are in a controlled assembly; fragments are not full InputEvent or AcceptPosition execution."
+}

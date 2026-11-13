@@ -392,7 +392,7 @@ public partial class NewConfiguredWorldMain:Node
         if(!portal.Available){status.Text=NewConfiguredPortalFeedback.Blocked(portal.Code);return;}
         worldMap.Close();pendingPortal=portal.Portal.Key;travelSent=false;queuedMove=null;
         var p=portal.Portal;
-        if(!PortalContactReady(p))Move(p.X,p.Z,preservePortal:true);
+        if(commandRevision is not null||!PortalContactReady(p))Move(p.X,p.Z,preservePortal:true);
     }
     private void Move(double x,double z,bool preservePortal=false)
     {
