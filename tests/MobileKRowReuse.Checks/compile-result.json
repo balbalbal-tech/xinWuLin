@@ -1,0 +1,55 @@
+{
+  "Client_sources": 1530,
+  "support_sources": 1,
+  "references": 167,
+  "seconds": 39.242,
+  "warning_count": 0,
+  "error_count": 0,
+  "new_K_generated_methods": [
+    "ClearMobileCombatSkillPanelState",
+    "RetireMobileCombatSkillRows",
+    "GetMobileCombatSkillRow"
+  ],
+  "published_Header_Click_bridge_preserved": true,
+  "prior_library_window_status": "FAILED_CLIENT_OOM_PRESERVED",
+  "schema": 1,
+  "status": "COMPILE_ONLY_PASSED",
+  "fixed_base": "f75f73c9c05a37b211e080657a943261e416431e",
+  "later_ffe_MapLoader_included": false,
+  "info_count": 12,
+  "generated_count": 2480,
+  "generated_roles": {
+    "GodotPluginsInitializerGenerator": 1,
+    "ScriptMethodsGenerator": 418,
+    "ScriptPathAttributeGenerator": 389,
+    "ScriptPropertiesGenerator": 418,
+    "ScriptPropertyDefValGenerator": 418,
+    "ScriptSerializationGenerator": 418,
+    "ScriptSignalsGenerator": 418
+  },
+  "prepared_generator_directories": 8,
+  "empty_prepared_role": "ScriptRegistrarGenerator",
+  "output_DLL_executed": false,
+  "resource_complete_build": false,
+  "asset_Csharp_exhaustiveness": false,
+  "artifacts": [
+    {
+      "filename": "Jianxia2.Client.dll",
+      "bytes": 16984576,
+      "sha256": "73b5be5fcfb44383ab41e2cc3271bcd69d80fa88427913e1cff02d594b4eefef"
+    },
+    {
+      "filename": "Jianxia2.Client.pdb",
+      "bytes": 9265656,
+      "sha256": "ffae5fc7af836f551754b822e7f2b705a34075fa1aa90b671eaf4553a8b44804"
+    }
+  ],
+  "original_reader_failure": {
+    "exit_code": 1,
+    "reason": "Prepared eight generator directories incorrectly treated as eight nonempty output categories.",
+    "corrected_readonly_exit_code": 0,
+    "correction": "All eight directories still exist; actual seven categories match the previous generator inventory; only ScriptRegistrarGenerator is empty.",
+    "compiler_reexecuted": false
+  },
+  "raw_source_binding_file": "raw-source-binding.json"
+}

@@ -1,0 +1,46 @@
+{
+  "parsed_result": {
+    "assembly": {
+      "name": "GodotSharp",
+      "full_name": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "public_key_token": "null"
+    },
+    "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+    "Node_type_row": 26,
+    "type_attributes": [],
+    "module_attributes": [
+      {
+        "type": "System.Security.UnverifiableCodeAttribute..ctor",
+        "value_hex": "01000000"
+      },
+      {
+        "type": "System.Runtime.CompilerServices.RefSafetyRulesAttribute..ctor",
+        "value_hex": "01000b0000000000"
+      }
+    ],
+    "assembly_nullable_attributes": [],
+    "GetParent_overloads": [
+      {
+        "method_row": 551,
+        "flags": 134,
+        "signature_hex": "3001001e00",
+        "attributes": [],
+        "parameters": []
+      },
+      {
+        "method_row": 609,
+        "flags": 134,
+        "signature_hex": "20001268",
+        "attributes": [],
+        "parameters": []
+      }
+    ]
+  },
+  "xml_member": "M:Godot.Node.GetParent",
+  "xml_summary": "Returns this node's parent node, or null if the node doesn't have a parent.",
+  "conclusion": "The official non-generic method returns class Godot.Node, with no nullable annotation or context at method, return parameter, Node type, module or assembly level. It is a nullable-oblivious API whose documented runtime value can be null. The fixture's Node? annotation was stronger than that API and generated six nullable errors in whole baseline source.",
+  "fixture_change": "public Node? GetParent()=>parent;  ->  public Node GetParent()=>parent!;",
+  "limit": "The null-forgiving expression only suppresses the fixture implementation return warning; it does not change any returned value. The fixture remains compiled with nullable enabled and warnings-as-errors; no production source or test assertion changes.",
+  "SDK_executed_for_contract_read": false
+}

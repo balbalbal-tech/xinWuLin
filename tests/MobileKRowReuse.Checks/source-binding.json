@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "candidate_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74",
+  "baseline_sha256": "8a92014e19a9ec0cc3bc8e723e35ab4f5d0332161bb14b129d626b9581498847",
+  "package_sources": [
+    {
+      "path": "GodotApi.cs",
+      "bytes": 7548,
+      "sha256": "5df3c270894af94853f7350ea78114c331bafb146a93ebb9da94f27cc8cd27ab"
+    },
+    {
+      "path": "UiBoundary.cs",
+      "bytes": 10322,
+      "sha256": "b70cc498d5b3b3be5b673fa1a2c17a0c78ce493fbcf2894370ed61cf04414d6b"
+    },
+    {
+      "path": "Checks.cs",
+      "bytes": 20343,
+      "sha256": "126a415e1cb91490f56cc55abbd58c860c71a85743479456ea4f95cd005ad685"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 1409,
+      "sha256": "9710a0d7356b24bca3d997ca729e85ac0009370d3594c33ee32f9f4789cc26c8"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 143,
+      "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+    },
+    {
+      "path": "ApiGlobalUsings.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "before/GameUi.MobileCombatSkills.cs",
+      "bytes": 16803,
+      "sha256": "8a92014e19a9ec0cc3bc8e723e35ab4f5d0332161bb14b129d626b9581498847"
+    }
+  ],
+  "repo_sources": [
+    {
+      "path": "client/UI/GameUi.MobileCombatSkills.cs",
+      "bytes": 19817,
+      "sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "path": "client/Business/MobileCombatShortcutBook.cs",
+      "bytes": 4103,
+      "sha256": "7dfbfcdeab03cbd63635f7bdafc92a803b12609003a4d0a9ab5e89c0952a01b1"
+    },
+    {
+      "path": "client/UI/GameUi.MobileCombatHudTooltip.cs",
+      "bytes": 3852,
+      "sha256": "f005ba519c4e0533ea7ddc182ad9b7f152a0a14fdc30de301cffb6ab881edaf9"
+    }
+  ],
+  "whole_production_sources": [
+    "GameUi.MobileCombatSkills.cs (before or candidate)",
+    "MobileCombatShortcutBook.cs",
+    "GameUi.MobileCombatHudTooltip.cs"
+  ],
+  "double_boundaries": [
+    "GodotApi.cs: deterministic managed nodes, subscriptions, visibility, notifications, simple coordinate placeholders and deferred queue.",
+    "UiBoundary.cs: explicit fake prefab row construction, close/remove collaborator and hint presentation; no production SourcePrefabView, MobileCombatHudHint, SourceIcons or Godot library is compiled.",
+    "CloseModal double never clears pool/click/tooltip state; actual production exit closures must do so.",
+    "ScrollBegin is checked as a request in the actual order; double press state is not native up-event cancellation evidence."
+  ],
+  "fixed_compile_base": "f75f73c9c05a37b211e080657a943261e416431e",
+  "official_API_compile_scope": "known fixed-base graph plus candidate, no output execution"
+}

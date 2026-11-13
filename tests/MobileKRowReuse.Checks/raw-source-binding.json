@@ -1,0 +1,123 @@
+{
+  "status": "NEW_K_CLIENT_RAW_SOURCE_BINDING_ACCEPTED",
+  "fixed_base": "f75f73c9c05a37b211e080657a943261e416431e",
+  "later_ffe_MapLoader_included": false,
+  "assembly_identity": {
+    "name": "Jianxia2.Client",
+    "full_name": "Jianxia2.Client, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "mvid": "e4ef3b61-31c5-4f56-9b26-8cc24023797b",
+    "public_key_token": "null"
+  },
+  "PE_SHA256": "73b5be5fcfb44383ab41e2cc3271bcd69d80fa88427913e1cff02d594b4eefef",
+  "PDB_SHA256": "ffae5fc7af836f551754b822e7f2b705a34075fa1aa90b671eaf4553a8b44804",
+  "PDB_id": "2fc45a18e4c4ed47b6e7346e7c84a06eabbbafef",
+  "PDB_deterministic_sha256": "2fc45a18e4c4ed4736e7346e7c84a06eabbbafef30b318f062f9e3a2e97a5a2c",
+  "PDB_deterministic_hash_scope": "PDB with declared 20-byte #Pdb content ID zeroed, not whole-file SHA",
+  "source_documents": 1531,
+  "generated_documents": 2480,
+  "embedded_documents": 4011,
+  "selected_method_bindings": [
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "CloseMobileCombatSkills",
+      "method_rid": 10969,
+      "RVA": 1228528,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ClearMobileCombatSkillPanelState",
+      "method_rid": 10970,
+      "RVA": 1228592,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "ToggleMobileCombatSkills",
+      "method_rid": 10971,
+      "RVA": 1228692,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "BindMobileCombatSkillScrollCancellation",
+      "method_rid": 10972,
+      "RVA": 1229600,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "MobileCombatSkillPanelCurrent",
+      "method_rid": 10975,
+      "RVA": 1230540,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "BindMobileCombatSkillClick",
+      "method_rid": 10976,
+      "RVA": 1230584,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "RenderMobileCombatSkillRows",
+      "method_rid": 10977,
+      "RVA": 1230712,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "RetireMobileCombatSkillRows",
+      "method_rid": 10978,
+      "RVA": 1232344,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "GetMobileCombatSkillRow",
+      "method_rid": 10979,
+      "RVA": 1232788,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "RefreshMobileCombatSkillResources",
+      "method_rid": 10980,
+      "RVA": 1232984,
+      "document_rid": 1282,
+      "source_sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74"
+    }
+  ],
+  "loaded_memory_identity_or_hash": false,
+  "IL_semantics_proven": false,
+  "CLR_or_native_executed": false,
+  "PE_CodeView": {
+    "type": 2,
+    "stamp": 4021271467,
+    "size": 164,
+    "guid": "185ac42f-c4e4-47ed-b6e7-346e7c84a06e",
+    "age": 1,
+    "recorded_basename": "Jianxia2.Client.pdb",
+    "build_directory_omitted": true
+  },
+  "candidate_document": {
+    "document_rid": 1282,
+    "path": "client/UI/GameUi.MobileCombatSkills.cs",
+    "bytes": 19817,
+    "sha256": "462cd439ca3fc1b4b88d895994d4cd9ff21ef1d16ba23bb2f8bda564774f0e74",
+    "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+    "embedded": true,
+    "generated": false
+  },
+  "complete_document_inventory_included": false
+}

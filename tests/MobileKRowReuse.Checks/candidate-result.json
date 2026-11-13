@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "mode": "candidate",
+  "status": "CANDIDATE_LIFECYCLE_CONTRACT_PASSED",
+  "check_count": 16,
+  "checks": [
+    "first_open",
+    "repeat_swaps",
+    "learned_shrink_expand",
+    "same_count_different_ids",
+    "held_press_rebind",
+    "stale_delegates",
+    "resource_fast_path",
+    "scroll_cancel",
+    "choice_lifecycle",
+    "tooltip_retirement",
+    "generic_close",
+    "late_old_exit",
+    "hide_and_reopen",
+    "broken_pool",
+    "clone_exception",
+    "capacity_bound"
+  ],
+  "observations": [
+    {
+      "label": "first_open",
+      "assertions": 6,
+      "managed_boundary_events": 32
+    },
+    {
+      "label": "repeat_swaps",
+      "assertions": 435,
+      "managed_boundary_events": 4602
+    },
+    {
+      "label": "learned_shrink_expand",
+      "assertions": 15,
+      "managed_boundary_events": 129
+    },
+    {
+      "label": "same_count_different_ids",
+      "assertions": 5,
+      "managed_boundary_events": 55
+    },
+    {
+      "label": "held_press_rebind",
+      "assertions": 4,
+      "managed_boundary_events": 23
+    },
+    {
+      "label": "stale_delegates",
+      "assertions": 7,
+      "managed_boundary_events": 133
+    },
+    {
+      "label": "resource_fast_path",
+      "assertions": 7,
+      "managed_boundary_events": 4
+    },
+    {
+      "label": "scroll_cancel",
+      "assertions": 6,
+      "managed_boundary_events": 2
+    },
+    {
+      "label": "choice_lifecycle",
+      "assertions": 5,
+      "managed_boundary_events": 115
+    },
+    {
+      "label": "tooltip_retirement",
+      "assertions": 7,
+      "managed_boundary_events": 80
+    },
+    {
+      "label": "generic_close",
+      "assertions": 5,
+      "managed_boundary_events": 32
+    },
+    {
+      "label": "late_old_exit",
+      "assertions": 5,
+      "managed_boundary_events": 64
+    },
+    {
+      "label": "hide_and_reopen",
+      "assertions": 6,
+      "managed_boundary_events": 67
+    },
+    {
+      "label": "broken_pool",
+      "assertions": 12,
+      "managed_boundary_events": 132
+    },
+    {
+      "label": "clone_exception",
+      "assertions": 14,
+      "managed_boundary_events": 84
+    },
+    {
+      "label": "capacity_bound",
+      "assertions": 3,
+      "managed_boundary_events": 48
+    }
+  ],
+  "error": null,
+  "native_executed": false,
+  "scope": "Whole GameUi skills and tooltip partials plus real ShortcutBook; controlled managed Godot/Prefab/Hint collaborators. No native press cancellation, renderer, prefab construction or resource release proof."
+}

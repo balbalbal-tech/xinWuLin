@@ -6,7 +6,10 @@ public partial class GameUi
 {
     private SourcePrefabView? _mobileCombatSkillPanel;
     private int? _mobileCombatSkillDetailId;
+    private const int MobileCombatSkillRowCapacity = 6;
     private readonly List<Control> _mobileCombatSkillRows = [];
+    private readonly Dictionary<int, Control> _mobileCombatSkillRowPool = [];
+    private long _mobileCombatSkillRowsRevision;
     private readonly Dictionary<Button, Action> _mobileCombatSkillClicks = [];
     private SourceScrollRegion? _mobileCombatSkillScroll, _mobileCombatSkillStatusScroll;
     internal bool MobileCombatSkillsOpen => Page == "adventure" && ModalOpen && _section == "mobile-combat-skills" &&
@@ -14,15 +17,28 @@ public partial class GameUi
 
     internal void CloseMobileCombatSkills()
     {
-        if (MobileCombatSkillsOpen) CloseModal();
-        _mobileCombatSkillPanel = null; _mobileCombatSkillDetailId = null; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear(); _mobileCombatSkillScroll = null; _mobileCombatSkillStatusScroll = null;
+        try { if (MobileCombatSkillsOpen) CloseModal(); }
+        finally { ClearMobileCombatSkillPanelState(); }
+    }
+    private void ClearMobileCombatSkillPanelState()
+    {
+        ++_mobileCombatSkillRowsRevision;
+        _mobileCombatSkillPanel = null; _mobileCombatSkillDetailId = null;
+        _mobileCombatSkillRows.Clear(); _mobileCombatSkillRowPool.Clear(); _mobileCombatSkillClicks.Clear();
+        _mobileCombatSkillScroll = null; _mobileCombatSkillStatusScroll = null;
     }
     internal bool ToggleMobileCombatSkills()
     {
         if (MobileCombatSkillsOpen) { CloseMobileCombatSkills(); return true; }
         if (Page != "adventure" || ModalOpen || !_mobileCombatShortcuts.Ready || _mobileCombatHudOwner is null) return false;
         var panel = OpenRetainedPanel("LegacySkillForm", "mobile-combat-skills", exclusiveTextureLifetime: true);
-        _mobileCombatSkillPanel = panel; _mobileCombatSkillDetailId = null; _mobileCombatSkillRows.Clear(); _mobileCombatSkillClicks.Clear();
+        ClearMobileCombatSkillPanelState(); _mobileCombatSkillPanel = panel;
+        panel.TreeExiting += () =>
+        {
+            // Generic CloseModal also destroys this view. A late old view must
+            // never clear the pool belonging to a newly opened panel.
+            if (ReferenceEquals(_mobileCombatSkillPanel, panel)) ClearMobileCombatSkillPanelState();
+        };
         panel.SetLegacyLayerOffset(1500);
         foreach (var (_, button) in panel.Buttons()) button.Disabled = true;
         foreach (var close in panel.Objects("$closeBtn")) if (FirstButton(close) is { } button) button.Disabled = false;
@@ -109,23 +125,20 @@ public partial class GameUi
     private void BindMobileCombatSkillClick(Button button, Action action)
     {
         if (_mobileCombatSkillClicks.Remove(button, out var previous)) button.Pressed -= previous;
-        _mobileCombatSkillClicks[button] = action; button.Pressed += action;
+        long revision = _mobileCombatSkillRowsRevision;
+        Action current = () => { if (revision == _mobileCombatSkillRowsRevision) action(); };
+        _mobileCombatSkillClicks[button] = current; button.Pressed += current;
         button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
     }
     private void RenderMobileCombatSkillRows(bool preserveChoice = false)
     {
         if (!MobileCombatSkillsOpen || _mobileCombatSkillPanel is not { } panel || _mobileCombatHudOwner is not { } owner) return;
         if (preserveChoice && RefreshMobileCombatSkillResources(panel, owner)) return;
-        foreach (var old in _mobileCombatSkillRows)
-        {
-            foreach (var button in Tree(old).OfType<Button>()) _mobileCombatSkillClicks.Remove(button);
-            old.GetParent()?.RemoveChild(old); old.QueueFree();
-        }
-        _mobileCombatSkillRows.Clear();
         var page = panel.Object("$jiBenPage?")!;
         var grid = SourcePrefabView.ChildNamed(page, "$skillGrid?") ?? throw new InvalidDataException("mobile_combat_skill_grid_missing");
         var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_combat_skill_template_missing");
         template.Visible = false;
+        if (!RetireMobileCombatSkillRows(grid)) return;
         var choice = SourcePrefabView.ChildNamed(page, "$SpellChoseForm?") ?? throw new InvalidDataException("mobile_combat_skill_choice_missing");
         bool restoreChoice = preserveChoice && choice.Visible;
         choice.Visible = false;
@@ -138,7 +151,8 @@ public partial class GameUi
         long epoch = _mobileCombatShortcuts.Epoch; int rowIndex = 0; var cell = panel.GridCell(grid);
         foreach (var skill in MobileCombatShortcutBook.Skills.Where(s => _mobileCombatShortcuts.Learned(s.Id)))
         {
-            var row = panel.CloneSubtree(template, grid); _mobileCombatSkillRows.Add(row); row.Visible = true;
+            var row = GetMobileCombatSkillRow(panel, template, grid, skill.Id);
+            _mobileCombatSkillRows.Add(row); row.Visible = true;
             row.SetMeta("mobile_combat_skill_id", skill.Id);
             row.Position = template.Position + new Vector2(0, rowIndex++ * cell.Y);
             TextIn(row, "$skillName", skill.Name); TextIn(row, "$skillInfo", "1级 · 快捷" + (_mobileCombatShortcuts.SlotOf(skill.Id) + 1) + MobileCombatResourceSummary(skill.Id));
@@ -165,6 +179,54 @@ public partial class GameUi
                 if (restoreChoice) ShowMobileCombatSkillDestinations(panel, page, choice, owner, epoch, skill);
                 else RenderMobileCombatSkillDetail(panel, page, owner, epoch, skill);
             }
+        }
+    }
+    private bool RetireMobileCombatSkillRows(Control grid)
+    {
+        // A broken pool is not repaired by allocating replacements in the same
+        // view: that would again retain old graphics and hit-test entries.
+        foreach (var row in _mobileCombatSkillRowPool.Values)
+            if (!GodotObject.IsInstanceValid(row) || row.IsQueuedForDeletion() ||
+                !row.IsInsideTree() || !ReferenceEquals(row.GetParent(), grid))
+            { CloseMobileCombatSkills(); return false; }
+        ++_mobileCombatSkillRowsRevision;
+        foreach (var row in _mobileCombatSkillRowPool.Values)
+        {
+            row.Visible = false;
+            foreach (var button in Tree(row).OfType<Button>())
+            {
+                if (_mobileCombatSkillClicks.Remove(button, out var previous)) button.Pressed -= previous;
+                // Retire a press before rebinding the same native button. The
+                // resource-only fast path deliberately never reaches here.
+                button.Notification((int)Control.NotificationScrollBegin);
+                button.Disabled = true; button.TooltipText = "";
+                button.GetNodeOrNull<MobileCombatHudHint>("MobileCombatLiveHint")?.Present("", true);
+                _mobileCombatSkillTooltipRows.Remove(button);
+            }
+        }
+        _mobileCombatSkillRows.Clear(); return true;
+    }
+    private Control GetMobileCombatSkillRow(SourcePrefabView panel, Control template, Control grid, int skillId)
+    {
+        if (_mobileCombatSkillRowPool.TryGetValue(skillId, out var existing)) return existing;
+        try
+        {
+            if (_mobileCombatSkillRowPool.Count >= MobileCombatSkillRowCapacity)
+                throw new InvalidDataException("mobile_combat_skill_row_capacity");
+            var row = panel.CloneSubtree(template, grid);
+            _mobileCombatSkillRowPool.Add(skillId, row); return row;
+        }
+        catch (Exception creationFailure)
+        {
+            // CloneSubtree can attach partial nodes before throwing. Retire the
+            // entire panel rather than retrying another clone in that view.
+            try { CloseMobileCombatSkills(); }
+            catch (Exception cleanupFailure)
+            {
+                try { creationFailure.Data["MobileCombatSkillRowCleanupFailure"] = cleanupFailure; }
+                catch { }
+            }
+            throw;
         }
     }
     private bool RefreshMobileCombatSkillResources(SourcePrefabView panel, object owner)
