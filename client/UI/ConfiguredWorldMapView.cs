@@ -43,6 +43,8 @@ public partial class ConfiguredWorldMapView : Control
     private readonly List<AtlasTexture> _ownedAtlasTextures = [];
     private readonly Dictionary<string, Texture2D?> _images = new(StringComparer.Ordinal);
     private bool _detail;
+    // One-step display breadcrumb, not a travel intent or saved viewport.
+    private (WorldMapCatalog Catalog,uint Origin,uint Destination,uint CurrentMap,long Epoch)? _portalDetailOrigin;
     private bool _routesOnly;
     private (uint Map,long Epoch,double X,double Z)? _portalNearOrigin;
     private double _zoom = .5;
@@ -68,7 +70,7 @@ public partial class ConfiguredWorldMapView : Control
         var owned=allowedMaps?.Take(32).ToArray();
         if(owned is not null&&(owned.Length is <1 or >31||owned.Any(id=>id is <1 or >65535)||owned.Distinct().Count()!=owned.Length))throw new InvalidDataException("world_map_experimental_scope_set");
         if(reason is null||reason.Length>256||owned is not null&&string.IsNullOrWhiteSpace(reason))throw new InvalidDataException("world_map_experimental_reason");
-        ResetNpcMarkerLayer();_currentMapContext=null;ClearPointWalkFeedback();_experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
+        ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;ClearPointWalkFeedback();_experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
         if(IsOpen){if(_experimentalMapSet is{} maps&&!maps.Contains(_state.SelectedMapId)){_state.Select(maps.Contains(_state.CurrentMapId)?_state.CurrentMapId:maps.Min());_detail=false;}BuildWindow();}
     }
     private bool ExperimentalMapAllowed(uint id)=>_experimentalMapSet is null||_experimentalMapSet.Contains(id);
@@ -120,12 +122,12 @@ public partial class ConfiguredWorldMapView : Control
             BuildWindow();
         }).CallDeferred();
     }
-    public override void _ExitTree() { _portalIntentRead=null; _currentMapContext=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
+    public override void _ExitTree() { _portalIntentRead=null; _currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
         ResetNpcMarkerLayer();BeginSourcePointCatalogBinding();
         bool wasOpen = IsOpen;
-        _currentMapContext=null;RetireMapFacingOwner();ClearPointWalkFeedback();ResetCoordinateDraft();
+        _currentMapContext=null;_portalDetailOrigin=null;RetireMapFacingOwner();ClearPointWalkFeedback();ResetCoordinateDraft();
         _state.SetCatalog(catalog);
         if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
         else if (IsOpen) BuildWindow();
@@ -133,7 +135,7 @@ public partial class ConfiguredWorldMapView : Control
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
     {
         bool wasOpen = IsOpen;
-        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){ResetNpcMarkerLayer();_currentMapContext=null;RetireMapFacingOwner();}
+        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;RetireMapFacingOwner();}
         if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch)ChangeSourcePointLocationOwner();
         RetireInvalidPointLocation(mapId, x, z, ownerEpoch);
         _state.SetLocation(mapId, x, z, ownerEpoch);
@@ -145,12 +147,12 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
-        ResetNpcMarkerLayer();_currentMapContext=null;_detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+        ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;_detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
         RetireSourcePointIntents();
-        bool wasOpen = IsOpen; ResetNpcMarkerLayer();_currentMapContext=null;_walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
+        bool wasOpen = IsOpen; ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
         if (wasOpen) OpenChanged?.Invoke(false);
     }
     public void Toggle() { if (IsOpen) Close(); else Open(); }
@@ -203,6 +205,9 @@ public partial class ConfiguredWorldMapView : Control
     private void BuildWindow(WorldMapPortalFilterDraft? portalFilterDraft)
     {
         if (_state.Catalog is not { } catalog) return;
+        if(_portalDetailOrigin is{} origin&&(!ReferenceEquals(origin.Catalog,catalog)||origin.Destination!=_state.SelectedMapId||
+            origin.CurrentMap!=_state.CurrentMapId||origin.Epoch!=_state.OwnerEpoch||!ExperimentalMapAllowed(origin.Origin)))
+            _portalDetailOrigin=null;
         string search = _search?.Text ?? ""; bool compact=CompactLayout; _state.RefreshView(); ClearWindow();
         var blocker = new Control { Name = "WorldMapWindow", MouseFilter = MouseFilterEnum.Stop }; AddChild(blocker); Ui.Fill(blocker); _window = blocker;
         var dim = new ColorRect { Color = new Color(0, 0, 0, .75f), MouseFilter = MouseFilterEnum.Stop }; blocker.AddChild(dim); Ui.Fill(dim);
@@ -316,11 +321,15 @@ public partial class ConfiguredWorldMapView : Control
         if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label(_routesOnly ? "未找到可规划路线地图" : "未找到匹配地图", 17, Ui.Muted));
     }
     private void Select(uint id) => SelectDetail(id, null);
-    private void SelectDetail(uint id, string? detailQuery)
+    private void SelectDetail(uint id, string? detailQuery,uint? portalOrigin=null)
     {
         if(!ExperimentalMapAllowed(id)||_state.Catalog?.Find(id) is null)return;
+        uint previousMap=_state.SelectedMapId;
         if(id!=_state.CurrentMapId)CaptureCurrentMapContext();
         if (!_state.Select(id)) return;
+        _portalDetailOrigin=portalOrigin is uint source&&source==previousMap&&source!=id&&
+            _state.Catalog is{} sourceCatalog&&sourceCatalog.Find(source) is not null&&ExperimentalMapAllowed(source)
+            ?(sourceCatalog,source,id,_state.CurrentMapId,_state.OwnerEpoch):null;
         ResetNpcMarkerLayer();
         _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = detailQuery ?? ""; _npcKind = WorldMapEntityKind.All; BuildWindow();
     }
@@ -370,6 +379,28 @@ public partial class ConfiguredWorldMapView : Control
         var selectedTitle=Ui.Label(selected.Name + "  [" + selected.Id + "]",23,Ui.Gold);
         if(CompactLayout){selectedTitle.ClipText=true;selectedTitle.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;selectedTitle.SizeFlagsHorizontal=SizeFlags.ExpandFill;}
         header.AddChild(selectedTitle);
+        if(_portalDetailOrigin is{} origin&&ReferenceEquals(origin.Catalog,catalog)&&
+            origin.Destination==selected.Id&&origin.CurrentMap==_state.CurrentMapId&&origin.Epoch==_state.OwnerEpoch&&
+            ExperimentalMapAllowed(origin.Origin)&&catalog.Find(origin.Origin) is{} originMap)
+        {
+            var originContent=_content;
+            var returnOrigin=new Button{Name="WorldMapReturnPortalOrigin",Text="返回入口图",
+                CustomMinimumSize=new(0,46),MouseDefaultCursorShape=CursorShape.PointingHand,
+                SizeFlagsHorizontal=SizeFlags.ShrinkBegin};
+            returnOrigin.TooltipText=$"NEW：返回入口所在的 {originMap.Name} [{origin.Origin}] 详情，沿用普通选图的缩放和筛选重置；此按钮不移动或传送，也不取消此前动作。";
+            returnOrigin.Pressed+=()=>
+            {
+                if(!Current(generation)||!_detail||_portalDetailOrigin is not{} currentOrigin||currentOrigin!=origin||
+                    !ReferenceEquals(catalog,_state.Catalog)||!ReferenceEquals(_content,originContent)||selected.Id!=_state.SelectedMapId||
+                    origin.CurrentMap!=_state.CurrentMapId||origin.Epoch!=_state.OwnerEpoch||
+                    !GodotObject.IsInstanceValid(originContent)||originContent.IsQueuedForDeletion()||!originContent.IsInsideTree()||!originContent.IsVisibleInTree()||
+                    !GodotObject.IsInstanceValid(returnOrigin)||returnOrigin.Disabled||returnOrigin.IsQueuedForDeletion()||
+                    !returnOrigin.IsInsideTree()||!returnOrigin.IsVisibleInTree()||!ReferenceEquals(returnOrigin.GetParent(),originContent)||
+                    !ExperimentalMapAllowed(selected.Id)||!ExperimentalMapAllowed(origin.Origin)||catalog.Find(origin.Origin) is null)return;
+                Select(origin.Origin);
+            };
+            originContent.AddChild(returnOrigin);
+        }
         if(selected.Id!=_state.CurrentMapId)
         {
             // NEW explicit touch-accessible snapshot; never a travel command.
@@ -456,6 +487,27 @@ public partial class ConfiguredWorldMapView : Control
             locate.TooltipText="NEW：只滚动底图查看静态入口位置，保留缩放；不走路或传送，不代表入口已可用。缺少底图校准或坐标越界时不可定位。";
             row.AddChild(locate);
             AddPortalPreview(row,portal,generation,portalNotice);
+            // NEW: open the destination's local information, not a travel action.
+            var destinationMap=catalog.Find(portal.TargetMapId);
+            var viewDestination=new Button
+            {
+                Name="WorldMapViewPortalTarget_"+portal.SpawnId,Text="查看目的图",
+                CustomMinimumSize=new(0,46),MouseDefaultCursorShape=CursorShape.PointingHand,
+                SizeFlagsVertical=SizeFlags.ShrinkBegin,
+                Disabled=destinationMap is null||portal.TargetMapId==selected.Id||!ExperimentalMapAllowed(portal.TargetMapId)
+            };
+            viewDestination.TooltipText="NEW：只切换本地地图详情；不走近 NPC、不传送，也不表示入口可用。目的图不在当前目录或显示范围时不可查看。";
+            viewDestination.Pressed+=()=>
+            {
+                if(!Current(generation)||!_detail||!ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId||
+                    !GodotObject.IsInstanceValid(row)||row.IsQueuedForDeletion()||!row.IsInsideTree()||!row.IsVisibleInTree()||
+                    !GodotObject.IsInstanceValid(viewDestination)||viewDestination.Disabled||viewDestination.IsQueuedForDeletion()||
+                    !viewDestination.IsInsideTree()||!viewDestination.IsVisibleInTree()||!row.IsAncestorOf(viewDestination)||
+                    !ExperimentalMapAllowed(selected.Id)||!ExperimentalMapAllowed(portal.TargetMapId)||
+                    portal.TargetMapId==selected.Id||catalog.Find(portal.TargetMapId) is null)return;
+                SelectDetail(portal.TargetMapId,null,selected.Id);
+            };
+            row.AddChild(viewDestination);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
                 if(!Current(generation)||!GodotObject.IsInstanceValid(row)||!row.IsVisibleInTree()||!ExperimentalPortalAllowed(portal))return;
@@ -473,6 +525,7 @@ public partial class ConfiguredWorldMapView : Control
                 var buttons=new HFlowContainer();row.AddChild(buttons);
                 locate.Reparent(buttons);
                 row.GetNode<Control>("WorldMapPortalPreview_"+portal.SpawnId).Reparent(buttons);
+                viewDestination.Reparent(buttons);
                 action.Reparent(buttons);
             }
         }
