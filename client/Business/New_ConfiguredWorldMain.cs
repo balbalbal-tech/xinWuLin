@@ -226,7 +226,7 @@ public partial class NewConfiguredWorldMain:Node
                 AcceptNpc(Decode<NewConfiguredNpcReadResult>(packet));break;
             case NewConfiguredWorldContract.Rejected:
                 var rejected=Decode<NewConfiguredWorldRejected>(packet);
-                if(taskNavigation.Active)CancelRecordedTaskNavigation();
+                if(rejected.NpcRequestId is null&&taskNavigation.Active)CancelRecordedTaskNavigation();
                 npcApproach.ObserveRejected(rejected);guideDestination.ObserveRejected(rejected);
                 if(rejected.NpcRequestId is not null)
                 {if(npcClient.Reject(rejected)){CloseNpc();status.Text="NPC操作未完成（需重新点击）："+rejected.Code;}break;}
