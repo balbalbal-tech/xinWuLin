@@ -41,6 +41,7 @@ public partial class GameUi
         if (p.Object("$fuSkillGrid?") is {} grid && p.GridTemplate(grid) is {} template) template.Visible = false;
         foreach (var close in p.Objects("$closeBtn")) if (FirstButton(close) is {} button) button.Disabled = false;
         UpdateMobileLifeSkillJournal(snapshot);
+        BindMobileLifeCostPoints(p);
     }
     internal void UpdateMobileLifeSkillJournal(MobileLifeSkillSnapshot snapshot)
     {
@@ -94,6 +95,7 @@ public partial class GameUi
     }
     internal void CloseMobileLifeSkillJournal()
     {
+        ClearMobileLifeCostPoints();
         ClearMobileLifeSkillRows();
         if (MobileLifeSkillJournalOpen) CloseModal();
         _mobileLifePanel = null; _mobileLifeSignature = ""; MobileLifeSkillJournalText = "";

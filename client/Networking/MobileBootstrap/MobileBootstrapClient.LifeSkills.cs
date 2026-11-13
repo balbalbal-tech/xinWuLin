@@ -79,6 +79,7 @@ public sealed partial class MobileBootstrapClient
     private bool TryHandleLifeSkillRpc(Packet packet)
     {
         var reply=MobileWorldCodec.DecodeRpcResponse(packet);
+        if (TryHandleLifeCostPointRpc(reply)) return true;
         if(!_lifeSkillOutstanding.Contains(reply.Sequence)&&_lifeSkillCompleted!=reply.Sequence)return false;
         if (_gsLifeSkillOutstanding.Contains(reply.Sequence)) throw new InvalidDataException("gs_life_reply_contract_mismatch");
         // Parse success bodies even if stale; malformed wire is never hidden.
@@ -114,6 +115,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void TickLifeSkills()
     {
+        TickLifeCostPoints();
         if(_lifeSkillCharacter!=0&&!LifeSkillOwnerCurrent){RetireLifeSkills();return;}
         if(_lifeSkillPending.HasValue&&_milliseconds()-_lifeSkillRequestedAt>=5000)
         {
@@ -123,12 +125,14 @@ public sealed partial class MobileBootstrapClient
     }
     private void RetireLifeSkills()
     {
+        CancelLifeCostPointQuery();
         _lifeSkillSendScope.Cancel();_lifeSkillSendScope.Dispose();_lifeSkillSendScope=new();
         _lifeSkillPending=null;_lifeSkillState=MobileLifeSkillLoadState.Unknown;_lifeSkillError=null;
         ClearLifeSkillRows();
         _lifeSkillCharacter=0;_lifeSkillConnection=_lifeSkillAuthentication=-1;
     }
     private void ResetLifeSkillConnection()
-    { _lifeSkillOutstanding.Clear(); _gsLifeSkillOutstanding.Clear(); _lifeSkillCompleted=null;
+    { ResetLifeCostPointConnection();
+        _lifeSkillOutstanding.Clear(); _gsLifeSkillOutstanding.Clear(); _lifeSkillCompleted=null;
         _gsLifeSkillVersion = 0; _gsLifeSkillConnection = _gsLifeSkillAuthentication = -1; }
 }

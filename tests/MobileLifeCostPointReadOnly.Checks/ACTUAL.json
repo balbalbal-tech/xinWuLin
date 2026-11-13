@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "record_kind": "Selected-field summary of original records, not verbatim receipts or a new execution",
+  "fixed_source_base": "26014e45bbe856b76bd253d3913765fdb12c9cea",
+  "production_files": [
+    {
+      "path": "client/Business/BusinessMain.MobileLifeSkillJournal.cs",
+      "before": {
+        "bytes": 2688,
+        "sha256": "cb267f408da595492923ff4231617f961663b1d83e3ba4413163d21cff1a8d0c",
+        "git_blob": "0620b3b6236e346d71affc66cf7d6b83ae7dffdf"
+      },
+      "after": {
+        "bytes": 3627,
+        "sha256": "abaf45036ea3b5778130c0a3325995903ca8c97f1dc363071f14174e8242dd7b",
+        "git_blob": "bcb2b368c05b350df654d4b800a551ac45f95197"
+      }
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.LifeCostPoints.cs",
+      "before": null,
+      "after": {
+        "bytes": 6483,
+        "sha256": "2d6eea97f7b8378501efb0238167f198203d722623cd322d24e0af18ead1d7b7",
+        "git_blob": "c7fdad4f37e78bf2fcf259da16d9433a400840be"
+      }
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.LifeSkills.cs",
+      "before": {
+        "bytes": 8285,
+        "sha256": "77a25e163fa83f4c0322a8399abb8694a0007ce6ab0db027991192c8e3c47687",
+        "git_blob": "b7171709dde6daa68d5840b2a1173553f5c19886"
+      },
+      "after": {
+        "bytes": 8450,
+        "sha256": "4f225772a0fbf925a5f54399c29216f1b5be7a61e318d170f3479f279dee613f",
+        "git_blob": "3ac5b9625e665afd4910fe3cdb74bf6f73bc02f5"
+      }
+    },
+    {
+      "path": "client/UI/GameUi.MobileLifeCostPoints.cs",
+      "before": null,
+      "after": {
+        "bytes": 4101,
+        "sha256": "7bd15b9bd803463447d3a046cb27081e31923d7e13e5b1834ec082e022992eb5",
+        "git_blob": "ac3f663021e958e86413932395e16d35f7f2bf53"
+      }
+    },
+    {
+      "path": "client/UI/GameUi.MobileLifeSkillJournal.cs",
+      "before": {
+        "bytes": 6081,
+        "sha256": "2d72379e2e5c89632f8899ec675a2d4eaf43762b1ccba4162931b63eb4396a2c",
+        "git_blob": "7894928049e9caa0e5ccb166709bedb40ce7a7c2"
+      },
+      "after": {
+        "bytes": 6155,
+        "sha256": "4b7b24a9036ff4adc8391d9f824c6db92a32e54ea2ba4772737b79155f0746d1",
+        "git_blob": "7112885c1faeb50d855bc8ca42f6896dc0b9fc8d"
+      }
+    }
+  ],
+  "unchanged_codec_sources": [
+    {
+      "repo_path": "shared/MobileWorldProtocol/MobileLifeSkillCostPointCodec.cs",
+      "bytes": 2139,
+      "sha256": "695d48d8ea1afd26bd1fed92790f682c3d93b38a5635e9783cc94d64c0772b12",
+      "git_blob": "5820fd37eaa5b821c24825d2d32fc2bca9a1f7d1"
+    },
+    {
+      "repo_path": "shared/MobileWorldProtocol/MobileNpcDialogueCodec.cs",
+      "bytes": 3715,
+      "sha256": "c1dfb20e04231f32dad100b0dd119d9a48d577cbb554b0553690cc0c7379713e",
+      "git_blob": "cf6ac14d693ea79acc6de85b6f3c2894fedf89b6"
+    }
+  ],
+  "fixture_sources": [
+    {
+      "path": "Facade.cs",
+      "bytes": 2360,
+      "sha256": "754c4db0235189c216444b90f095cc3b17ab6c8aa92ccb3065ac3640cab07d21",
+      "git_blob": "471decb577be2c06fde55285361aab91f63b3e28"
+    },
+    {
+      "path": "Checks.cs",
+      "bytes": 8660,
+      "sha256": "09401e5c5510ba61fc882c923ec7dff8fb35fec8af44c3e801525192293b8d1f",
+      "git_blob": "e7b66eed7c4557a7d41abcdc49eaaa96dfc6c233"
+    }
+  ],
+  "controlled": {
+    "original_plan_sha256": "a16a2e2641c3a7d178e9cdb19638b67fef4aa2d8deb2488f11423025b14930eb",
+    "original_receipt_sha256": "024341c1b090ae3d285e6d9f1877d26b20595eb180c6f2891527ca7a108bfe4f",
+    "status": "ACCEPTED",
+    "inputs_unchanged": true,
+    "elapsed_seconds_from_receipt": 1.703029,
+    "stages": [
+      {
+        "name": "compile",
+        "exit_code": 0,
+        "group_closed": true,
+        "elapsed_seconds": 0.910256
+      },
+      {
+        "name": "checks",
+        "exit_code": 0,
+        "group_closed": true,
+        "elapsed_seconds": 0.253323
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "CostPoint.Checks.dll",
+        "bytes": 27136,
+        "sha256": "0fc90790e7794939aeb2e4fc1e20e16c7dc9fa32a4a8f4b16df9dfe7242b9f48"
+      },
+      {
+        "name": "CostPoint.Checks.pdb",
+        "bytes": 14600,
+        "sha256": "ee4e082d6f2891922ace4f5cfef14c28003cd9ff4fb6cfae99d94c77bd7e82b2"
+      },
+      {
+        "name": "compile.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "compile.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "run.stdout.log",
+        "bytes": 417,
+        "sha256": "9305296eb42354fb99c7c26d2587422777e6dc96df58553b7c82835b51e555d6"
+      },
+      {
+        "name": "run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "result": {
+      "status": "PASS",
+      "group_count": 4,
+      "assertions": 181,
+      "groups": [
+        {
+          "name": "owner_sequence_duplicate",
+          "assertions": 17
+        },
+        {
+          "name": "timeout_close_manual_retry",
+          "assertions": 14
+        },
+        {
+          "name": "send_and_rpc_failure",
+          "assertions": 13
+        },
+        {
+          "name": "bounded_tombstones_and_connection_reset",
+          "assertions": 137
+        }
+      ]
+    },
+    "original_calls_sha256": "c8c63aecb6b255a121b18b26e0b2e91976d329fba86e52a479d2f8c20539c6ce",
+    "compiler_diagnostics": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "joint_api": {
+    "original_plan_sha256": "8e3d77777b0ddb9f8207784a81e7d174b57df1ed372271d44808e0626ecab80f",
+    "original_receipt_sha256": "89dfc431bebd39742c603da093c6487c264befc930f05b6a64dfd683aeb6279a",
+    "status": "ACCEPTED",
+    "inputs_unchanged": true,
+    "elapsed_seconds_from_receipt": 35.007301,
+    "stages": [
+      {
+        "name": "joint-client-api-v2",
+        "exit_code": 0,
+        "group_closed": true,
+        "elapsed_seconds": 34.350831
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "Jianxia2.Client.dll",
+        "bytes": 17051648,
+        "sha256": "0ee556664686a3d54b1b5c20574987d1960689e8d6a8549b8d221b190bc39c68"
+      },
+      {
+        "name": "Jianxia2.Client.pdb",
+        "bytes": 5608872,
+        "sha256": "bb14521dac028e62a8ec7d8202c01499578ca8abff7c46bd2553235b21229ce8"
+      },
+      {
+        "name": "compile.stdout.log",
+        "bytes": 3041,
+        "sha256": "257297801f50581aa37b97ba83a32b7c2398f435472d47d95bbf2ea34c1457c9"
+      },
+      {
+        "name": "compile.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "compiler_diagnostics": {
+      "info": 12,
+      "warning": 0,
+      "error": 0
+    },
+    "original_calls_sha256": "3087c5d6495d0022c4592ef82ac02211096867045035b1564c569df9858ff696",
+    "terminal_elapsed_seconds": 35.008679
+  },
+  "scope": {
+    "controlled": "Whole new network partial and published codec; transport, clock and outer lifecycle are explicit doubles. No sockets or native UI.",
+    "api": "Fixed 26014 source graph plus independently selected joint overlays; includes the exact five production sources above. Compile only, not a full project build or DLL execution. Ten Client embedded resources were omitted.",
+    "unverified": [
+      "Server support and live CostPoint2 response",
+      "Native layout/focus or original prefab/resource construction",
+      "Current JingLi/QiLi balances",
+      "Interpretation or unit of NextRecoverTime",
+      "MSBuild execution of the supplied portable csproj"
+    ]
+  }
+}
