@@ -1,0 +1,100 @@
+{
+  "status": "KNOWNCLIENT_COMPILE_ONLY_PASSED",
+  "fixed_ref": "ffe1a91db3f04ca39851a3eb9355c8dc447a3d0a",
+  "production_delta": [
+    "client/UI/NewRecordedQuestJournalView.cs",
+    "client/Business/NewRecordedQuestJournalFilter.cs"
+  ],
+  "known_official_files": 1836,
+  "candidate_known_files": 1837,
+  "known_client_sources": 1531,
+  "global_usings": 1,
+  "references": 167,
+  "pinned_inputs": 2320,
+  "generated_sources": 2480,
+  "source_manifest_sha256": "9372891a96816273081c10d2c55077b4c51c7e116242557a06145d73d75f535a",
+  "official_base_manifest_sha256": "45650c7ff6e6b9db7d06bfb1310599910f6930f68c892abb6ee03fd8298aef9d",
+  "source_freeze_sha256": "374656901865f4d7ff16b82e632a36f0fb254440bdced9d88748931ceb0df120",
+  "raw_receipt_sha256": "98f79696f96f0e970c86f2e34ff21fee3e026125a5cba406c69a8315f054505f",
+  "raw_actual_calls_sha256": "a609ddaeb66c435434a3fa39eb69021ea36a09fa2b090a2fbf5955265cf8df02",
+  "raw_consumer_sha256": "6b893458c28dee70ed5123db3bb8de1309f8dde6996529f5ae1348a804eee904",
+  "plan_sha256": "f9f56ca2238027cd422c013a6f97262c4f82f9deaac5fb13e334a0f584f7c113",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "seconds": 41.526,
+  "commands": [
+    {
+      "name": "client_compile_only",
+      "exit_code": 0,
+      "seconds": 41.227,
+      "termination_reason": null,
+      "process_group_closed": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Jianxia2.Client.dll",
+      "bytes": 16982528,
+      "sha256": "ce1a14c4e0b70b7a21eb711449f73b12106b874d8341e43b03b81013ae8c884a"
+    },
+    {
+      "path": "Jianxia2.Client.pdb",
+      "bytes": 9267620,
+      "sha256": "4206ac52a2a6e27fa5e1bd4e5eb042ac953172fcce8176bcf3898a7e7bde1028"
+    }
+  ],
+  "diagnostics": {
+    "info_count": 12,
+    "info_codes": [
+      "CS9258"
+    ],
+    "warnings": 0,
+    "errors": 0
+  },
+  "logs": [
+    {
+      "kind": "known-client",
+      "stage": "client_compile_only",
+      "stream": "stdout",
+      "raw_bytes": 3833,
+      "raw_sha256": "63253d57a7a3503f8240ca83ec0503d23fc3ffff1df714bddf81be4e5a92ac33",
+      "projection": "Remove only fixed known-source root prefix; retain repository-relative path, line, column and full diagnostic text",
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/logs/known-client-client_compile_only.stdout.log",
+      "bytes": 2189,
+      "sha256": "d7854c9d2ea4509906078082e41f8a943f7c4ff73703d5f8467fb4e459eb86e1"
+    },
+    {
+      "kind": "known-client",
+      "stage": "client_compile_only",
+      "stream": "stderr",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection": "unchanged",
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/logs/known-client-client_compile_only.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "generated_evidence": [
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/generated/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptProperties.generated.cs",
+      "bytes": 14139,
+      "sha256": "1eaeb4e05a7fc632b7d8148e00f2fe9f2b726b782bfccdab9c26c41613328b55",
+      "original_generated_relative_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptProperties.generated.cs"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/generated/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptSerialization.generated.cs",
+      "bytes": 4948,
+      "sha256": "8774e19e0bcc3c903dca9f9ef982b71b8c699154c486df2a6a74aa4981f839f4",
+      "original_generated_relative_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptSerialization.generated.cs"
+    }
+  ],
+  "Main_unchanged_sha256": "8ad6c53c6baa78c6577eb6cd1e818e6e254056004194c6285a671ee1b933da95",
+  "NPC27_included_in_fixed_compile": false,
+  "NPC27_subsequently_published_commit": "bea033fd5296442228c780242c9843719cb26394",
+  "coordinator_reported_current_main_prefix": "e61a8e34",
+  "current_main_compile_equivalence_claim": false,
+  "prior_libraries": "Existing direct-csc Shared/World/Attribute outputs. Original four-stage donor overall FAILED: three library stages passed, original Client stage OOM. Reused exact identities, not resource-complete libraries.",
+  "boundary": "Real Godot API and actual generator typecheck of fixed known graph. Not MSBuild/resource/texture-C# completeness or executing resulting Client/Main/native objects.",
+  "generated_semantics": "Actual enum property getter/setter and serialization for filterMode. Existing HeaderStatusLabel Text and Main concrete status bridges checked separately. No native bridge execution.",
+  "historical_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS"
+}

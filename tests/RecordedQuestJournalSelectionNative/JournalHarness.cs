@@ -56,6 +56,8 @@ public partial class JournalHarness : Node
             Check(Text().Contains("任务 1204 ·"), "close and reopen clear prior reading preference");
             Check(Button("SourceQuestJournalClose").HasFocus(), "opening initially focuses safe close control");
             await KeyPress(Key.Tab);
+            Check(Button("SourceQuestJournalFilter").HasFocus(), "Tab reaches local filter before confirmed task rows");
+            await KeyPress(Key.Tab);
             Check(Button("SourceQuestJournalRow1204").HasFocus(), "Tab reaches first confirmed task row");
             Check(!Button("SourceQuestJournalRow1204").HasThemeStyleboxOverride("focus"), "keyboard focus is not hidden by source empty style override");
             await KeyPress(Key.Tab);
@@ -140,7 +142,7 @@ public partial class JournalHarness : Node
             var rowOrder = Nodes(view).OfType<Button>().Select(b => b.Name.ToString()).Where(n => n.StartsWith("SourceQuestJournalRow")).ToArray();
             Check(rowOrder.SequenceEqual(new[] { "SourceQuestJournalRow1206", "SourceQuestJournalRow1205", "SourceQuestJournalRow1207", "SourceQuestJournalRow1204" }), "recorded pending and accepted tasks precede unknown and completed history");
             Check(Text().Contains("任务 1206 ·"), "fresh open initially reads highest priority recorded task");
-            Check(Text().Contains("[待提交]") && Text().Contains("[已接取]") && Text().Contains("[状态未知]") && Text().Contains("[已完成]"), "original list rows expose distinct recorded state labels");
+            Check(Text().Contains("[待提交 1/1]") && Text().Contains("[已接取 0/3]") && Text().Contains("[状态未知]") && Text().Contains("[已完成]"), "original list rows expose distinct recorded state labels");
             var completedLabel = Nodes(view).OfType<Label>().Single(l => l.Text.StartsWith("[已完成]"));
             Check(completedLabel.ClipText && completedLabel.TextOverrunBehavior == TextServer.OverrunBehavior.TrimEllipsis && completedLabel.GetGlobalRect().End.X <= Button("SourceQuestJournalRow1204").GetGlobalRect().End.X + .5f, "long status and title stay inside original row");
             Check(completedLabel.GetThemeFont("font").GetStringSize("[已完成]", fontSize: completedLabel.GetThemeFontSize("font_size")).X <= completedLabel.Size.X, "complete recorded status remains visible before clipped source title");

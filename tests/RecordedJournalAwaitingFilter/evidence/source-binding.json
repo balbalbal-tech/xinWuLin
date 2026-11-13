@@ -1,0 +1,90 @@
+{
+  "fixed_ref": "ffe1a91db3f04ca39851a3eb9355c8dc447a3d0a",
+  "base_tree": "8c5e4d488c87b5964d660caff451d49b7bb71290",
+  "production_paths": [
+    "client/UI/NewRecordedQuestJournalView.cs",
+    "client/Business/NewRecordedQuestJournalFilter.cs"
+  ],
+  "original_view_sha256": "51dd9635d940f4c8983e80f5ad8f46740c806e2aff312764edb3949cfabee16b",
+  "original_view_blob": "d505aa15536becc5ab68d69e489d371ecff4c9b2",
+  "replacements": [
+    [
+      " bool hideCompleted,filterChanged;",
+      " NewRecordedQuestJournalFilterMode filterMode;bool filterChanged;"
+    ],
+    [
+      "filterButton.TooltipText=\"NEW本地筛选：点击切换全部记录/未完成记录；只隐藏已核验完成记录，不刷新服务器、不接取/提交/领奖。关闭日志后恢复全部。\";",
+      "filterButton.TooltipText=\"NEW本地筛选：全部记录 → 未完成记录 → 待提交记录。仅按上次确认状态筛选；待提交记录不代表当前提交资格。不刷新服务器、不导航/接取/提交/领奖，关闭后恢复全部。\";"
+    ],
+    [
+      "hideCompleted=!hideCompleted;",
+      "filterMode=NewRecordedQuestJournalFilter.Next(filterMode);"
+    ],
+    [
+      "filterButton.Text=hideCompleted?\"未完成记录\":\"全部记录\";",
+      "filterButton.Text=NewRecordedQuestJournalFilter.Label(filterMode);"
+    ],
+    [
+      "snapshot?.Rows.Where(x=>!hideCompleted||x.Category!=\"Completed\")",
+      "snapshot?.Rows.Where(x=>NewRecordedQuestJournalFilter.Includes(filterMode,x.Category))"
+    ],
+    [
+      "(hideCompleted?\"当前筛选无匹配记录\":\"当前没有已记录任务\")",
+      "(filterMode!=NewRecordedQuestJournalFilterMode.All?\"当前筛选无匹配记录\":\"当前没有已记录任务\")"
+    ],
+    [
+      "(hideCompleted?\"已确认记录中没有未完成任务；切回全部可查看已完成记录。\":\"服务器已确认1204–1209范围内没有已记录任务。\")",
+      "NewRecordedQuestJournalFilter.EmptyDetail(filterMode)"
+    ],
+    [
+      "hideCompleted=false;",
+      "filterMode=NewRecordedQuestJournalFilterMode.All;"
+    ]
+  ],
+  "production_identities": [
+    {
+      "path": "client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 14093,
+      "sha256": "bc036a817fcd4976edc9392c057cea80402183fe7608a407087a7a27b11d8605"
+    },
+    {
+      "path": "client/Business/NewRecordedQuestJournalFilter.cs",
+      "bytes": 2169,
+      "sha256": "dd6badf240b1e14cc31bdabef8cbe69dba9b40dc8d55da3a3446c2c854c399fa"
+    }
+  ],
+  "unchanged_dependency_blobs": [
+    {
+      "repo_path": "client/Business/NewRecordedQuestJournalSelection.cs",
+      "published_test_path": "tests/RecordedJournalAwaitingFilter/fixtures/NewRecordedQuestJournalSelection.cs",
+      "git_blob": "5812be7b27ff828a054a5fcd581fee8f597d6510"
+    },
+    {
+      "repo_path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "published_test_path": "tests/RecordedJournalAwaitingFilter/fixtures/NewRecordedQuestJournalPresentation.cs",
+      "git_blob": "e4163116b8da2e5d024514cf612d6abccc9f5f2c"
+    },
+    {
+      "repo_path": "client/Business/NewRecordedQuestJournalClientState.cs",
+      "published_test_path": "tests/RecordedJournalAwaitingFilter/fixtures/NewRecordedQuestJournalClientState.cs",
+      "git_blob": "7df227ebfd19013c0c85b8ee5c025ad910693917"
+    },
+    {
+      "repo_path": "shared/New_RecordedQuestLogProtocol.cs",
+      "published_test_path": "tests/RecordedJournalAwaitingFilter/fixtures/New_RecordedQuestLogProtocol.cs",
+      "git_blob": "3a8467f6fb0817a1fd7041a5726928547684f867"
+    }
+  ],
+  "prior_coverage": [
+    {
+      "path": "tests/RecordedJournalLocalFilter/README.md",
+      "blob": "aafd7b45d4033e5cbe354a3e8be81bb1e741556d"
+    },
+    {
+      "path": "tests/RecordedJournalListProgress/README.md",
+      "blob": "554c2dd3987e9f2b4b27c44e2d58a7b953076bea"
+    }
+  ],
+  "new_behavior": "Local All -> Unfinished -> AwaitingSubmit -> All over last-confirmed Category, not current eligibility.",
+  "Main_transport_state_protocol_selection_unchanged": true
+}

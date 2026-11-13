@@ -1,0 +1,147 @@
+{
+  "status": "PASSED_CONTROLLED_MANAGED_FACADE",
+  "groups": 8,
+  "expected_lines": [
+    "CHECK cycle_all_unfinished_awaiting_all",
+    "CHECK exact_categories_no_eligibility",
+    "CHECK whole_view_cycle_rows_no_actions",
+    "CHECK selection_fallback_and_stale_rows",
+    "CHECK empty_filter_not_empty_server_records",
+    "CHECK same_owner_refresh_and_category_changes",
+    "CHECK changed_owner_close_reopen_old_callback",
+    "CHECK whole_view_retire_and_selection_contract",
+    "PASS 8 controlled journal awaiting-filter groups; whole View with managed facade, real state/protocol/selection; no native/Main/network/authority"
+  ],
+  "source_files": [
+    {
+      "path": "client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 14093,
+      "sha256": "bc036a817fcd4976edc9392c057cea80402183fe7608a407087a7a27b11d8605"
+    },
+    {
+      "path": "client/Business/NewRecordedQuestJournalFilter.cs",
+      "bytes": 2169,
+      "sha256": "dd6badf240b1e14cc31bdabef8cbe69dba9b40dc8d55da3a3446c2c854c399fa"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/fixtures/NewRecordedQuestJournalSelection.cs",
+      "bytes": 796,
+      "sha256": "33bfea884da569455783bedfab7a528018fbd5245f64455ea9da12b0aabc9501"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/fixtures/NewRecordedQuestJournalPresentation.cs",
+      "bytes": 1030,
+      "sha256": "7627a9391eb9ab87e7c642e2ec558642e146a2bb2bbcba6a5a6f8fae0b5009d8"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/fixtures/NewRecordedQuestJournalClientState.cs",
+      "bytes": 6698,
+      "sha256": "dd59f4584ca3e02bd63335398bdaf3cda3487d3b7c326527e3a01c15bab368a0"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/fixtures/New_RecordedQuestLogProtocol.cs",
+      "bytes": 5393,
+      "sha256": "5d493a6b5cb7c14343e4373dc7a52ff329f53d2bd0888a9f50b44e861a7efad4"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/fixtures/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/fixtures/Facade.cs",
+      "bytes": 6014,
+      "sha256": "f77cc375349975ad7ccfa76a4539e1c769196f640a05095bfc70eeae66e4f769"
+    },
+    {
+      "path": "tests/RecordedJournalAwaitingFilter/fixtures/Program.cs",
+      "bytes": 8269,
+      "sha256": "49bfbd989e0073a78fe56fb209f72ebe47f44bde2446200403f0b9e4312f9524"
+    }
+  ],
+  "fixed_ref": "ffe1a91db3f04ca39851a3eb9355c8dc447a3d0a",
+  "raw_receipt_sha256": "9e7acc59fc42991dd3914617b032eb051a15e63bd30820c8a467c5ce1087295a",
+  "raw_actual_calls_sha256": "8698d750972f91473d5c1e2033363688336dbd3d3cb9d3fc4bbc9deb1d6f9e46",
+  "plan_sha256": "b28d2d38145383b35f5cb2b65d124231485008add34ac283aa2c9718f3b49052",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "seconds": 1.622,
+  "protected_inputs_unchanged": true,
+  "pinned_inputs": 427,
+  "commands": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "seconds": 1.109,
+      "termination_reason": null,
+      "process_group_closed": true
+    },
+    {
+      "name": "journal",
+      "exit_code": 0,
+      "seconds": 0.153,
+      "termination_reason": null,
+      "process_group_closed": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "NpcJournalAwaitingFilterChecks.dll",
+      "bytes": 73728,
+      "sha256": "11c90862c0b5cf97a27859c3b6fcc82683ffc0d3482b6f997ef5c56c1a27c27d"
+    },
+    {
+      "path": "NpcJournalAwaitingFilterChecks.pdb",
+      "bytes": 43268,
+      "sha256": "1c7e23d0e218aacb771e47f67ca1ea24ddd7ab948873109fe6ac7f6885dbcdb9"
+    }
+  ],
+  "logs": [
+    {
+      "kind": "controlled",
+      "stage": "compile",
+      "stream": "stdout",
+      "raw_bytes": 129,
+      "raw_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "projection": "unchanged",
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/logs/controlled-compile.stdout.log",
+      "bytes": 129,
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+    },
+    {
+      "kind": "controlled",
+      "stage": "compile",
+      "stream": "stderr",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection": "unchanged",
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/logs/controlled-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "controlled",
+      "stage": "journal",
+      "stream": "stdout",
+      "raw_bytes": 486,
+      "raw_sha256": "d32db4ea1b7b392bcdaf6c2a3ae6b71f6f3ab064c921bc24afad19f0a328aff5",
+      "projection": "unchanged",
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/logs/controlled-journal.stdout.log",
+      "bytes": 486,
+      "sha256": "d32db4ea1b7b392bcdaf6c2a3ae6b71f6f3ab064c921bc24afad19f0a328aff5"
+    },
+    {
+      "kind": "controlled",
+      "stage": "journal",
+      "stream": "stderr",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection": "unchanged",
+      "path": "tests/RecordedJournalAwaitingFilter/evidence/logs/controlled-journal.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "boundary": "Whole production View/helper plus real State/Protocol/Selection/Presentation, synthetic local JSON and managed UI facade. Not native lifecycle, pixels/layout, physical input, Main, network, server authority, catalog or resource-complete runtime.",
+  "cleanup_scope": "Runner closes only its spawned process groups. No global PID-start/flock/RSS/disk/cgroup proof claimed.",
+  "historical_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS"
+}
