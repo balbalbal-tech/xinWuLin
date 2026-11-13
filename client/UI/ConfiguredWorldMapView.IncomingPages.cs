@@ -1,0 +1,43 @@
+using Godot;
+namespace Jianxia2.Client.UI;
+
+public partial class ConfiguredWorldMapView
+{
+    // NEW presentation only. Page buttons never select a map or emit a request.
+    private void AddIncomingPortalPages(WorldMapCatalog catalog,uint selectedMapId,long generation)
+    {
+        if(_content is not{} content)return;
+        var initial=WorldMapIncomingPortals.ReadPage(catalog,selectedMapId,_experimentalPortalWalk,_experimentalMapSet);
+        if(initial.Text.Length==0)return;
+        long ownerEpoch=_state.OwnerEpoch;
+        var panel=new VBoxContainer{Name="WorldMapIncomingPortalsPanel"};content.AddChild(panel);
+        var label=Ui.Wrap(initial.Text,14,Ui.Muted);label.Name="WorldMapIncomingPortals";panel.AddChild(label);
+        if(initial.PageCount<=1)return;
+        var controls=new HFlowContainer{Name="WorldMapIncomingPortalPages"};panel.AddChild(controls);
+        var previous=new Button{Name="WorldMapIncomingPrevious",Text="上一页",Disabled=true};
+        var next=new Button{Name="WorldMapIncomingNext",Text="下一页",Disabled=false};
+        previous.TooltipText=next.TooltipText="NEW：只翻阅进入此图的目录入口参考，不切换地图、不步行、不传送。";
+        controls.AddChild(previous);controls.AddChild(next);
+        int page=initial.PageIndex;
+        bool CurrentPage()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
+            selectedMapId==_state.SelectedMapId&&ownerEpoch==_state.OwnerEpoch&&
+            _experimentalPortalWalk&&ExperimentalMapAllowed(selectedMapId)&&ReferenceEquals(content,_content)&&
+            GodotObject.IsInstanceValid(content)&&!content.IsQueuedForDeletion()&&content.IsInsideTree()&&IsAncestorOf(content)&&
+            GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&panel.IsInsideTree()&&panel.IsVisibleInTree()&&content.IsAncestorOf(panel)&&
+            GodotObject.IsInstanceValid(label)&&!label.IsQueuedForDeletion()&&label.IsInsideTree()&&label.IsVisibleInTree()&&panel.IsAncestorOf(label)&&
+            GodotObject.IsInstanceValid(controls)&&!controls.IsQueuedForDeletion()&&controls.IsInsideTree()&&panel.IsAncestorOf(controls)&&
+            GodotObject.IsInstanceValid(previous)&&!previous.IsQueuedForDeletion()&&previous.IsInsideTree()&&controls.IsAncestorOf(previous)&&
+            GodotObject.IsInstanceValid(next)&&!next.IsQueuedForDeletion()&&next.IsInsideTree()&&controls.IsAncestorOf(next);
+        void Shift(int delta,Button sender)
+        {
+            if(!CurrentPage()||!GodotObject.IsInstanceValid(sender)||sender.IsQueuedForDeletion()||sender.Disabled||
+                !sender.IsInsideTree()||!sender.IsVisibleInTree()||!controls.IsAncestorOf(sender))return;
+            var result=WorldMapIncomingPortals.ReadPage(catalog,selectedMapId,_experimentalPortalWalk,_experimentalMapSet,page+delta);
+            if(result.Text.Length==0)return;
+            page=result.PageIndex;label.Text=result.Text;
+            previous.Disabled=page==0;next.Disabled=page+1>=result.PageCount;
+        }
+        previous.Pressed+=()=>Shift(-1,previous);
+        next.Pressed+=()=>Shift(1,next);
+    }
+}

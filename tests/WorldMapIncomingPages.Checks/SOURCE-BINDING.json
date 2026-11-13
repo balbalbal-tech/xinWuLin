@@ -1,0 +1,94 @@
+{
+  "fixed_base": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "sources": [
+    {
+      "key": "GlobalUsings",
+      "location": "fixture",
+      "path": "fixture/shared/GlobalUsings.cs",
+      "bytes": 119,
+      "sha256": "4b6c85b2be6d523dba0022c62efe7ee860491059f34ead7e63fbf293bc1999eb"
+    },
+    {
+      "key": "Catalog",
+      "location": "fixture",
+      "path": "fixture/shared/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    },
+    {
+      "key": "Helper",
+      "location": "repo",
+      "path": "client/UI/WorldMapIncomingPortals.cs",
+      "bytes": 4974,
+      "sha256": "b89e673c385bc4a83cab87f5802aba9ac61121fd2a664bef627d69acae32384a"
+    },
+    {
+      "key": "Partial",
+      "location": "repo",
+      "path": "client/UI/ConfiguredWorldMapView.IncomingPages.cs",
+      "bytes": 3149,
+      "sha256": "f62032719f7fb71bfaf137a30637964c6973e2179f3c66cfbfc6de806a0dc575"
+    },
+    {
+      "key": "View",
+      "location": "repo",
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63245,
+      "sha256": "5c5103d4cef10b7217c843c38bba6abd19637e46f8f59f50252e815d7ecfe87f"
+    },
+    {
+      "key": "PureProgram",
+      "location": "fixture",
+      "path": "fixture/pure/Program.cs",
+      "bytes": 5444,
+      "sha256": "63882bd401df1b501840068bb857f5d02abb2dcf5bfe125cfe5630b09eb6d504"
+    },
+    {
+      "key": "ControlledProgram",
+      "location": "fixture",
+      "path": "fixture/controlled/Program.cs",
+      "bytes": 1972,
+      "sha256": "decd906a405ffa82f93dafbc40d68e872ca7e03a13158b1f8879b9fe7bd6c330"
+    },
+    {
+      "key": "ControlledHost",
+      "location": "fixture",
+      "path": "fixture/controlled/ControlledHost.cs",
+      "bytes": 4246,
+      "sha256": "f4fc56ad6b9aae0e0b98e77b5f94727e2d5c3588dbed42e170f164758b390766"
+    },
+    {
+      "key": "FixtureUi",
+      "location": "fixture",
+      "path": "fixture/controlled/FixtureUi.cs",
+      "bytes": 3140,
+      "sha256": "a6d07f5325bfd58448e76addcffebf11d754294ea29e3356ed013ff0b19a4028"
+    }
+  ],
+  "managed_inputs": {
+    "pure": [
+      "GlobalUsings",
+      "Catalog",
+      "Helper",
+      "PureProgram"
+    ],
+    "controlled": [
+      "GlobalUsings",
+      "Catalog",
+      "Helper",
+      "Partial",
+      "FixtureUi",
+      "ControlledHost",
+      "ControlledProgram"
+    ]
+  },
+  "additional_repo_bindings": [
+    {
+      "path": "client/UI/WorldMapCatalog.cs",
+      "bytes": 20684,
+      "sha256": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa"
+    }
+  ],
+  "full_View_compiled_not_runtime": true,
+  "controlled_Host_and_UI_are_doubles": true
+}
