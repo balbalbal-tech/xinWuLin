@@ -21,7 +21,7 @@ public partial class NewConfiguredWorldMain:Node
     private int nextPage,pages,generation;private long mountedEpoch;private uint mapFacingMountedMap;private bool exiting,connecting,ready;
     private Node3D? world;private MapLoader? map;private ActorView? hero;private Camera3D? camera;
     private NewConfiguredWorldPresentation? presentation;private ConfiguredWorldMapView worldMap=null!;
-    private Label status=null!;private string? pendingPortal;private bool travelSent;
+    private HeaderStatusLabel status=null!;private string? pendingPortal;private bool travelSent;
     private (double X,double Z)? queuedMove;private long? commandRevision;private long commandEpoch;
     private double noStateSeconds;
     private string headerTooltipText="";
@@ -398,7 +398,7 @@ public partial class NewConfiguredWorldMain:Node
     {
         worldMap?.ClearPointWalkFeedback();
         if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();
-        CancelClickAttack();
+        CancelClickAttackForUserAction();
         if(!PlayerHealthAllowsAction)return;
         CloseNpc();
         if(!PlayerHealthAllowsAction||!ready||travelSent||position is null)return;

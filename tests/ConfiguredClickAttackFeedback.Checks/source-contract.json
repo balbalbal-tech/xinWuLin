@@ -1,0 +1,346 @@
+{
+  "fixed_base": "f247e84af4bbc7a625d116c2e4226058fbf7a888",
+  "production_identities": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 64086,
+      "sha256": "1840fa995287aa1f44ee3ebe28e80e44d626c07f5fcbb24520eeb33e202a52db"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.ClickAttack.cs",
+      "bytes": 9257,
+      "sha256": "ec44b5a8d8c769689a59f847e1cff96a769c2b413dcb4014d55801ecc3fa23df"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs",
+      "bytes": 593,
+      "sha256": "2d3988ef1423cdc370399257aae7aef8bd300e9980b8ff06da4bf62adb6bdde1"
+    }
+  ],
+  "official_main_sha256": "ead4a742dbccc34bc4eabb8b2cf2d99a7ca834cf08e78d90362a908e9439188a",
+  "official_main_git_blob": "56d84ea1f538a7760bfb3d46d60a65d1a909e18c",
+  "source_motion_repo_path": "client/Business/New_ConfiguredWorldMain.SourceMotion.cs",
+  "source_motion_sha256": "685f35b4ddc772f2c4617217cb780e156c5858c0773c0c03d25e04c39c95bdef",
+  "silent_and_passive_methods_unchanged": [
+    {
+      "signature_prefix": " private void CancelClickAttack(",
+      "bytes": 164,
+      "sha256": "b927bfd9d8aef4e7f44c1a6afab2a6cb96d2e18097014f32aac825f1205d2115"
+    },
+    {
+      "signature_prefix": " private void RequestClickAttack(",
+      "bytes": 1037,
+      "sha256": "b19436091f2fb2c156959bf9d8bd4a72f8eb9208c3a646121da4619fac43987d"
+    },
+    {
+      "signature_prefix": " private bool ClickAttackTargetPosition(",
+      "bytes": 1109,
+      "sha256": "60daa4771bf87c36a2aa46d20d75fe344cccc2edf5fe4799dd782cf048167c3e"
+    },
+    {
+      "signature_prefix": " private void TickClickAttack(",
+      "bytes": 2622,
+      "sha256": "2ed1846bd61f8233c55582e07f6f7b2c29a38ff440999ce8a44f4191b3392088"
+    },
+    {
+      "signature_prefix": " private void ObserveClickAttackIssued(",
+      "bytes": 440,
+      "sha256": "ca696e7daba5fedd07fcd99d39d3b4393dff124c4036696fcf472fe00cc21a1c"
+    },
+    {
+      "signature_prefix": " private void ObserveClickAttackResult(",
+      "bytes": 1337,
+      "sha256": "f4e0debb5fa318f0f18904f5c60e15200466e3d26ceaa5e5193a6c6efd58758d"
+    }
+  ],
+  "project_sources": {
+    "HistoricalBefore.csproj": [
+      "historical-passive/Program.cs",
+      "historical-passive/Facade.cs",
+      "historical-passive/GlobalUsings.cs",
+      "shared/Intent.cs",
+      "fixtures/BeforePassive.ClickAttack.cs"
+    ],
+    "HistoricalPassive.csproj": [
+      "historical-passive/Program.cs",
+      "historical-passive/Facade.cs",
+      "historical-passive/GlobalUsings.cs",
+      "shared/Intent.cs",
+      "fixtures/PassiveCandidate.ClickAttack.cs",
+      "../../client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs"
+    ],
+    "ExplicitBefore.csproj": [
+      "explicit/Program.cs",
+      "explicit/Facade.cs",
+      "explicit/ControlledDeclarations.cs",
+      "explicit/GlobalUsings.cs",
+      "shared/Intent.cs",
+      "shared/PortalFeedback.cs",
+      "../../client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs",
+      "explicit/before/DispatchMethods.cs",
+      "fixtures/PassiveCandidate.ClickAttack.cs"
+    ],
+    "ExplicitCandidate.csproj": [
+      "explicit/Program.cs",
+      "explicit/Facade.cs",
+      "explicit/ControlledDeclarations.cs",
+      "explicit/GlobalUsings.cs",
+      "shared/Intent.cs",
+      "shared/PortalFeedback.cs",
+      "../../client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs",
+      "explicit/candidate/DispatchMethods.cs",
+      "../../client/Business/New_ConfiguredWorldMain.ClickAttack.cs"
+    ]
+  },
+  "original_explicit_candidate_sha256": "ec44b5a8d8c769689a59f847e1cff96a769c2b413dcb4014d55801ecc3fa23df",
+  "historical_passive_sha256": "eae518af713085480f5c81f322de4e67b140c4f3fae58ce38abff12743e3d587",
+  "required_unchanged_repo_sources": [
+    {
+      "path": "client/Business/New_ConfiguredClickAttackIntent.cs",
+      "fixture": "shared/Intent.cs",
+      "sha256": "a27163e52184da6ec33d0310fda161ddecf2df4102b10c73e3953793d5771b44"
+    },
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs",
+      "fixture": "shared/PortalFeedback.cs",
+      "sha256": "b8ac1c1f6f5eaadee871f5f7221cd9920f835a91cea18c71a26ed4826b5a250c"
+    }
+  ],
+  "payload_pins": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.ClickAttack.cs",
+      "bytes": 9257,
+      "sha256": "ec44b5a8d8c769689a59f847e1cff96a769c2b413dcb4014d55801ecc3fa23df"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs",
+      "bytes": 593,
+      "sha256": "2d3988ef1423cdc370399257aae7aef8bd300e9980b8ff06da4bf62adb6bdde1"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 64086,
+      "sha256": "1840fa995287aa1f44ee3ebe28e80e44d626c07f5fcbb24520eeb33e202a52db"
+    },
+    {
+      "path": "docs/qa/combat-click-feedback-final-20261113.md",
+      "bytes": 1872,
+      "sha256": "4d411de522bea5dad48221f68500f000a009833d968f7256d1bae5ba897f6a68"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/ExplicitBefore.csproj",
+      "bytes": 839,
+      "sha256": "6e954ac8d627357ea5068c4d9a282bc67562bd67c3a87c7055ce925b8c6607d1"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/ExplicitCandidate.csproj",
+      "bytes": 862,
+      "sha256": "6c9c969e8e67f62e15c369968f872f3a82ed544879fc2d0544d05ea18772ec83"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/HistoricalBefore.csproj",
+      "bytes": 620,
+      "sha256": "7f9356d4d0033d1d96b2057d2aca27627390972b2988e90c4584251afc030652"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/HistoricalPassive.csproj",
+      "bytes": 714,
+      "sha256": "da0f2a028772f9a3b36d7292ed75911639ef325baa9a961c91783ae34e49606d"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/NuGet.Config",
+      "bytes": 112,
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/README.md",
+      "bytes": 3916,
+      "sha256": "15f9e6c3d21d49a6d8c544d9c134612ad093b864e5f2c506471cc65d044ebd84"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/evidence/generated-bridges.json",
+      "bytes": 4762,
+      "sha256": "52c488276123067a10c688115b17f1fe29d4ee4d976fbca40306a0f2dbd7038a"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/evidence/method-bindings.json",
+      "bytes": 11010,
+      "sha256": "9c5de0eb235a5131fff453307be66bada615263b19c1b338a026cdb6110c3c2d"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/evidence.json",
+      "bytes": 15547,
+      "sha256": "b1f64861cbfc6afa3f1a537f53e7c25bd0a3756a70e17293d608f8cfb37512ca"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/explicit/ControlledDeclarations.cs",
+      "bytes": 1189,
+      "sha256": "57ab45c421ebbab4beacc170e7f2251782da369a726d61675e1e5c3997b10fa0"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/explicit/Facade.cs",
+      "bytes": 11609,
+      "sha256": "efc9bfd03ab1fa3d8e6f76708c57e0901b9c82ada071cfb30b5987e97a21f523"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/explicit/GlobalUsings.cs",
+      "bytes": 125,
+      "sha256": "c647a78bda483374e7b4335330661626974f55246653f6662ed4ae3ad59e6d48"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/explicit/Program.cs",
+      "bytes": 5286,
+      "sha256": "dfeb88d4ab27287d5085e873cc39d259aa983efb69baed1e2b27a221c24f5ff7"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/explicit/before/DispatchMethods.cs",
+      "bytes": 6000,
+      "sha256": "f5bd117ee109e687a3fb4c51f75ca99d32505b313bd77a5caca99a3f203273b4"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/explicit/candidate/DispatchMethods.cs",
+      "bytes": 6013,
+      "sha256": "4361ff5521d4b9cb188b0ace78e5f13da0643308813d2ca13d5f754e26cd4a02"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/fixtures/BeforePassive.ClickAttack.cs",
+      "bytes": 7538,
+      "sha256": "ecbd306a69d4d657e45b3305bb668bc6aa9383b0ac9023e22b402b15e59b3ca0"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/fixtures/PassiveCandidate.ClickAttack.cs",
+      "bytes": 8639,
+      "sha256": "eae518af713085480f5c81f322de4e67b140c4f3fae58ce38abff12743e3d587"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/historical-passive/Facade.cs",
+      "bytes": 6936,
+      "sha256": "667e9e0ab427a6b23c81199b531ad8a21c736676a9b071213e0ef271f18169e2"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/historical-passive/GlobalUsings.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/historical-passive/Program.cs",
+      "bytes": 5804,
+      "sha256": "e0517e553a63b21398c6908ea0857e11323651b3760cee651fa058f4ea7fdd2c"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/before_checks.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/before_checks.stdout.log",
+      "bytes": 211,
+      "sha256": "63652fd71b9be11a900a01604afbe55514999088e489c802e84a1d8363ed7f28"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/before_compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/before_compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/candidate_checks.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/candidate_checks.stdout.log",
+      "bytes": 960,
+      "sha256": "35b0a06dd5209a0982b0251f620d42e375737fa5d9a37a0c22b3cadfea986b1e"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/candidate_compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/explicit/candidate_compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/final-compile/client_compile_only.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/final-compile/client_compile_only.stdout.log",
+      "bytes": 2189,
+      "sha256": "87d328247a1105e35519bf2a1434613344c79b6645ba26f0a5bb59008e310dc8"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/before_compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/before_compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/before_expected_gap.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/before_expected_gap.stdout.log",
+      "bytes": 154,
+      "sha256": "377174c6511aec8087e31bfa28e22a99d9c77799fddf7926b4b25bf02f5a3f65"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/candidate_checks.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/candidate_checks.stdout.log",
+      "bytes": 1139,
+      "sha256": "a5de8432a7e922c50d2166937a8b5a00840ce969532d1a3829be04a5a2d9e9bb"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/candidate_compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/logs/historical-passive/candidate_compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/narrow_main.py",
+      "bytes": 863,
+      "sha256": "d3c06d4f4ee3dfffc50e2cb08a85ed0f963a63d72ee970b7a7ba567b826ba1f2"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/production.diff",
+      "bytes": 7189,
+      "sha256": "e048b85ce89e044b4bad11f7658ec3ea189a2f3e4be6eba808466ec9148e4dbf"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/shared/Intent.cs",
+      "bytes": 4451,
+      "sha256": "a27163e52184da6ec33d0310fda161ddecf2df4102b10c73e3953793d5771b44"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/shared/PortalFeedback.cs",
+      "bytes": 7457,
+      "sha256": "b8ac1c1f6f5eaadee871f5f7221cd9920f835a91cea18c71a26ed4826b5a250c"
+    },
+    {
+      "path": "tests/ConfiguredClickAttackFeedback.Checks/status.json",
+      "bytes": 602,
+      "sha256": "9e98d8b5c7d15240fbe26a429607c4574746520b6f64c9901204f53630330c4d"
+    }
+  ]
+}

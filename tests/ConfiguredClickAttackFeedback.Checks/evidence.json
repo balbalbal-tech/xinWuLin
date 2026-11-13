@@ -1,0 +1,381 @@
+{
+  "historical_passive": {
+    "status": "PASSED",
+    "plan_sha256": "694d8a2e37d72dac2e6a01258b650906452680aaeafdbf9d55fd9770b5ec9ecd",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T05:23:53Z",
+    "completed_utc": "2026-11-13T05:23:55Z",
+    "seconds": 2.216,
+    "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+    "protected_inputs_unchanged": true,
+    "receipt_sha256": "67715ab48d0e309c55a2f4b140004506d6c0be61ff62ba6d0dcd866d870a3040",
+    "commands": [
+      {
+        "name": "before_compile",
+        "exit_code": 0,
+        "seconds": 0.854,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/historical-passive/before_compile.stdout.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/historical-passive/before_compile.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      },
+      {
+        "name": "before_expected_gap",
+        "exit_code": 0,
+        "seconds": 0.101,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/historical-passive/before_expected_gap.stdout.log",
+          "raw_bytes": 154,
+          "raw_sha256": "377174c6511aec8087e31bfa28e22a99d9c77799fddf7926b4b25bf02f5a3f65",
+          "projected_bytes": 154,
+          "projected_sha256": "377174c6511aec8087e31bfa28e22a99d9c77799fddf7926b4b25bf02f5a3f65",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/historical-passive/before_expected_gap.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      },
+      {
+        "name": "candidate_compile",
+        "exit_code": 0,
+        "seconds": 0.704,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/historical-passive/candidate_compile.stdout.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/historical-passive/candidate_compile.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      },
+      {
+        "name": "candidate_checks",
+        "exit_code": 0,
+        "seconds": 0.101,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/historical-passive/candidate_checks.stdout.log",
+          "raw_bytes": 1139,
+          "raw_sha256": "a5de8432a7e922c50d2166937a8b5a00840ce969532d1a3829be04a5a2d9e9bb",
+          "projected_bytes": 1139,
+          "projected_sha256": "a5de8432a7e922c50d2166937a8b5a00840ce969532d1a3829be04a5a2d9e9bb",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/historical-passive/candidate_checks.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "before-change.dll",
+        "bytes": 41984,
+        "sha256": "dedff3a7a3a9006952306145ce0d3f547703bfee74db651a8a15fed523fdfd41"
+      },
+      {
+        "name": "before-change.pdb",
+        "bytes": 28064,
+        "sha256": "bcf18251484b1e77a3dc7684bb4416bcacc042907ac0c6f05b4d7cb0260eba3a"
+      },
+      {
+        "name": "candidate.dll",
+        "bytes": 44032,
+        "sha256": "0b9130c25472c87a3fdf02ff0680d5b184f02120cb7372026ebb061741da7b6d"
+      },
+      {
+        "name": "candidate.pdb",
+        "bytes": 29532,
+        "sha256": "9b8c0deb1936bea8e1d29374bf86c1d1f19d0ab8fa840515013ef3dba3ee097e"
+      }
+    ],
+    "candidate_checks": 22,
+    "before_expected_gap_checks": 1,
+    "rerun_on_final_source": false,
+    "compiled_candidate_sha256": "eae518af713085480f5c81f322de4e67b140c4f3fae58ce38abff12743e3d587",
+    "scope": "Historical whole ClickAttack + real Intent + Header ownership with external facade doubles; not final whole-file runtime."
+  },
+  "explicit_component": {
+    "status": "PASSED",
+    "plan_sha256": "8933ae603fa505c9aa63ba8b8abbbc2b07c0681ebba45c9c4304eb8b16c02195",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T07:56:37Z",
+    "completed_utc": "2026-11-13T07:56:40Z",
+    "seconds": 2.707,
+    "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+    "protected_inputs_unchanged": true,
+    "receipt_sha256": "fe6099455af2397d69429ac0bc9d80aaf9b2e11fb47958e8ddd81b0ba046cbfb",
+    "commands": [
+      {
+        "name": "before_compile",
+        "exit_code": 0,
+        "seconds": 1.108,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/explicit/before_compile.stdout.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/explicit/before_compile.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      },
+      {
+        "name": "before_checks",
+        "exit_code": 0,
+        "seconds": 0.101,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/explicit/before_checks.stdout.log",
+          "raw_bytes": 211,
+          "raw_sha256": "63652fd71b9be11a900a01604afbe55514999088e489c802e84a1d8363ed7f28",
+          "projected_bytes": 211,
+          "projected_sha256": "63652fd71b9be11a900a01604afbe55514999088e489c802e84a1d8363ed7f28",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/explicit/before_checks.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      },
+      {
+        "name": "candidate_compile",
+        "exit_code": 0,
+        "seconds": 0.957,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/explicit/candidate_compile.stdout.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/explicit/candidate_compile.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      },
+      {
+        "name": "candidate_checks",
+        "exit_code": 0,
+        "seconds": 0.101,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/explicit/candidate_checks.stdout.log",
+          "raw_bytes": 960,
+          "raw_sha256": "35b0a06dd5209a0982b0251f620d42e375737fa5d9a37a0c22b3cadfea986b1e",
+          "projected_bytes": 960,
+          "projected_sha256": "35b0a06dd5209a0982b0251f620d42e375737fa5d9a37a0c22b3cadfea986b1e",
+          "projection": "byte-identical"
+        },
+        "stderr": {
+          "path": "logs/explicit/candidate_checks.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "byte-identical"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "before.dll",
+        "bytes": 76288,
+        "sha256": "ac96791e186228fd8e1b85a2f2021036108b5755ff5abcc35036916e5469525c"
+      },
+      {
+        "name": "before.pdb",
+        "bytes": 43152,
+        "sha256": "b39bc8270da4c32b40b7e77f65820e0aef94177c0be27cbd7065c3909e9e156e"
+      },
+      {
+        "name": "candidate.dll",
+        "bytes": 76288,
+        "sha256": "b8978b5de7dde2a34d4fe54697b1f6b3b88cefb5b298a616ed09b13a31cc4dd5"
+      },
+      {
+        "name": "candidate.pdb",
+        "bytes": 43316,
+        "sha256": "35e3bb2707990a909bd70868fc803c264428cbc2b4b79ef0432bffde3adca60a"
+      }
+    ],
+    "candidate_checks": 15,
+    "before_expected_gap_checks": 2,
+    "compiled_candidate_sha256": "ec44b5a8d8c769689a59f847e1cff96a769c2b413dcb4014d55801ecc3fa23df",
+    "source_count_each": 9,
+    "BCL_references": 163,
+    "native_input_dispatch": false,
+    "full_Main_runtime": false,
+    "source_relation": "Whole ClickAttack/Intent/Header/PortalFeedback and exact Input/UnhandledInput/Move/FlushMove slices match final source. Tested facade excludes actual portal picking and native dispatch; original full Main was Combat-only."
+  },
+  "final_known_source_compile": {
+    "status": "PASSED",
+    "plan_sha256": "d866c2a3412a94ad78a40469f071e9b2e847b1f6843d1d329d49b24a7b3dcbf4",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T08:11:15Z",
+    "completed_utc": "2026-11-13T08:11:54Z",
+    "seconds": 38.179,
+    "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+    "protected_inputs_unchanged": true,
+    "receipt_sha256": "954ca0e2c5f2be879af2610cba9bd992277181f4c29f4c47bd1fdec50dde91e6",
+    "commands": [
+      {
+        "name": "client_compile_only",
+        "exit_code": 0,
+        "seconds": 37.891,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout": {
+          "path": "logs/final-compile/client_compile_only.stdout.log",
+          "raw_bytes": 3509,
+          "raw_sha256": "ebd8b889bded6c04766551923504213ee508871b09e703bb570ab068556ca2e3",
+          "projected_bytes": 2189,
+          "projected_sha256": "87d328247a1105e35519bf2a1434613344c79b6645ba26f0a5bb59008e310dc8",
+          "projection": "remove source-root prefix only"
+        },
+        "stderr": {
+          "path": "logs/final-compile/client_compile_only.stderr.log",
+          "raw_bytes": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected_bytes": 0,
+          "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": "remove source-root prefix only"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "Jianxia2.Client.dll",
+        "bytes": 16981504,
+        "sha256": "544313d7e24831592d19ac99bf3922855b952032a472d7f6bc86aa9623bf49a2"
+      },
+      {
+        "name": "Jianxia2.Client.pdb",
+        "bytes": 9262604,
+        "sha256": "e74b62ba0b916291a2f63e6dc552809adcf2114ed27040bcb473ff325e61b3e3"
+      }
+    ],
+    "client_sources": 1530,
+    "global_usings_sources": 1,
+    "known_graph_cs": 1832,
+    "projects": 4,
+    "generated_files": 2480,
+    "info_count": 12,
+    "warning_count": 0,
+    "error_count": 0,
+    "fixed_dependency_artifacts": 6,
+    "resource_complete_build": false,
+    "native": false,
+    "output_DLL_executed": false,
+    "textures_Csharp_exhaustiveness": false,
+    "new_wrapper_generator_bridge": true,
+    "source_manifest_sha256": "ef28f60a9708203741447f6338c27a8687aa62c77ca901c8ba916bee531ef165",
+    "generated_inventory_sha256": "d2af2104a7a33f43efad86ff3d0cd391723f011efb80ea1344a7d2f4ea715696",
+    "known_source_main_sha256": "1840fa995287aa1f44ee3ebe28e80e44d626c07f5fcbb24520eeb33e202a52db",
+    "known_source_click_sha256": "ec44b5a8d8c769689a59f847e1cff96a769c2b413dcb4014d55801ecc3fa23df",
+    "known_source_header_sha256": "2d3988ef1423cdc370399257aae7aef8bd300e9980b8ff06da4bf62adb6bdde1",
+    "receipt_and_artifacts_are_new": true,
+    "fixed_libraries": [
+      {
+        "name": "Jianxia2.Shared.dll",
+        "bytes": 3552256,
+        "sha256": "59ecd602a96ff1972c0d760218eaf903f3dc8f5856bcd9c62736efaccf067e83"
+      },
+      {
+        "name": "Jianxia2.Shared.pdb",
+        "bytes": 1087888,
+        "sha256": "f420878fcf9d6281052b775c1367e7ce7850875eb322c446043970f90f4b78a0"
+      },
+      {
+        "name": "MobileWorldProtocol.dll",
+        "bytes": 253952,
+        "sha256": "e91be3b54b6885ffe9f3e3a1ab3a18d5297a711f346fb6d58b6fb4ed1022c885"
+      },
+      {
+        "name": "MobileWorldProtocol.pdb",
+        "bytes": 122632,
+        "sha256": "3a44296483bc359be1b911e33516623c741fd70e54a1193feb073635ddedc839"
+      },
+      {
+        "name": "MobileAttributeProtocol.dll",
+        "bytes": 18944,
+        "sha256": "6708e5694536559127fb91d9ba73c5100de23cf42237064409d0dba415397236"
+      },
+      {
+        "name": "MobileAttributeProtocol.pdb",
+        "bytes": 16432,
+        "sha256": "d2a92eb9cea6a068544c5a673da3069dfb66ecdef41ee1ac9e9862f0c934c489"
+      }
+    ]
+  },
+  "history": {
+    "prior_four_project_window_stage_exits": [
+      0,
+      0,
+      0,
+      -6
+    ],
+    "prior_client_failure": "Out of memory at 512 MiB GC setting; failed artifacts preserved, not relabeled pass",
+    "prior_client_only_retry": "Passed at 2 GiB; separate window, not one four-stage success",
+    "prior_generator_first_attempt": "Before-stage failed with 11 CS0016 output-directory errors; candidate did not run. Separate prepared-directory successor passed.",
+    "old_64_file_package_overwritten": false
+  }
+}

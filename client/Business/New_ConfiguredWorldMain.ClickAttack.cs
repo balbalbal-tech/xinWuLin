@@ -3,16 +3,29 @@ using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 public partial class NewConfiguredWorldMain
 {
+ private const string ClickAttackRunningNotice="正在接近已点击怪物；到普攻距离后按服务器确认连续普攻。新点击/界面/按键取消。";
+ private const string ClickAttackEndedNotice="NEW 本次自动接近／连续普攻已结束；需要攻击时请重新点击怪物。已发送的攻击和步行仍由服务器处理。";
+ private sealed record ClickAttackStatusOwner(NewClickAttackOwner Intent,HeaderStatusLabel Label,object Write);
+ private ClickAttackStatusOwner? clickAttackStatusOwner;
  private readonly NewConfiguredClickAttackIntent clickAttack=new();private (double X,double Z)? clickAttackGoal;private long clickAttackNextAt;
  private NewConfiguredAll31Attack? clickAttackIssuedRequest;private NewClickAttackOwner? clickAttackIssuedOwner;
  private long ClickAttackNow=>System.Environment.TickCount64;
  private NewClickAttackOwner? ClickAttackOwner
  {get{var lease=connection.CaptureReceiveLease();return lease.CanDrain&&position is{} p&&all31Client.InstanceId.Length==32?new(connection,generation,lease.Generation,p.ClientMapId,p.MapEpoch,all31Client.InstanceId):null;}}
- private void CancelClickAttack(){clickAttack.Cancel();clickAttackGoal=null;clickAttackIssuedRequest=null;clickAttackIssuedOwner=null;}
+ private void CancelClickAttack(){clickAttack.Cancel();clickAttackGoal=null;clickAttackIssuedRequest=null;clickAttackIssuedOwner=null;clickAttackStatusOwner=null;}
+ private const string ClickAttackCancelledNotice="NEW 已取消本次自动接近／连续普攻；已发送的攻击和步行仍由服务器处理。";
+ private void CancelClickAttackForUserAction()
+ {
+  var intentOwner=clickAttack.Owner;var noticeOwner=clickAttackStatusOwner;
+  CancelClickAttack();
+  if(!clickAttack.Active&&noticeOwner is{} notice&&ReferenceEquals(notice.Intent,intentOwner)&&notice.Intent.LocalGeneration==generation&&
+   ReferenceEquals(status,notice.Label)&&notice.Label.OwnsWrite(notice.Write)&&status.Text==ClickAttackRunningNotice)
+   status.Text=ClickAttackCancelledNotice;
+ }
  private void ObserveClickAttackInput(InputEvent input)
  {
   if(!clickAttack.Active)return;
-  if(input is InputEventMouseButton{Pressed:true}||input is InputEventScreenTouch{Pressed:true}||input is InputEventKey{Pressed:true,Echo:false})CancelClickAttack();
+  if(input is InputEventMouseButton{Pressed:true}||input is InputEventScreenTouch{Pressed:true}||input is InputEventKey{Pressed:true,Echo:false})CancelClickAttackForUserAction();
  }
  private bool ClickAttackAdmitted=>!exiting&&connection.Connected&&ready&&TalkFamilyWorldAdmitted&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&position is not null&&map is not null&&mountedEpoch==position.MapEpoch&&options?.All31CombatEnabled==true&&all31MapRegistry is not null&&all31Client.HasPublished&&!travelSent&&pendingPortal is null&&!BasicAttackModalOpen&&!BasicAttackTextFocused&&npcClient.Pending is null;
  private void RequestClickAttack(uint entity)
@@ -23,7 +36,10 @@ public partial class NewConfiguredWorldMain
   CloseNpc();pendingPortal=null;
   if(!RememberClickedTargetBeforeApproach(entity,life.Generation,owner))return;
   clickAttack.Begin(owner,entity,life.Generation,ClickAttackNow);presentation.SelectNewCombatTarget(entity);
-  status.Text="正在接近已点击怪物；到普攻距离后按服务器确认连续普攻。新点击/界面/按键取消。";TickClickAttack();
+  var noticeLabel=status;var noticeWrite=noticeLabel.WriteOwnedText(ClickAttackRunningNotice);
+  if(ReferenceEquals(clickAttack.Owner,owner)&&owner.LocalGeneration==generation&&ReferenceEquals(status,noticeLabel)&&noticeLabel.OwnsWrite(noticeWrite))
+   clickAttackStatusOwner=new(owner,noticeLabel,noticeWrite);
+  TickClickAttack();
  }
  private bool ClickAttackTargetPosition(uint entity,NewConfiguredAll31HealthRow life,out double x,out double z)
  {
@@ -38,7 +54,15 @@ public partial class NewConfiguredWorldMain
  private void TickClickAttack()
  {
   if(!clickAttack.Active)return;
-  if(!ClickAttackAdmitted||!all31Client.Published.TryGetValue(clickAttack.EntityId,out var life)||!clickAttack.Validate(ClickAttackOwner,life.Generation,life.Hp>0,ClickAttackNow)){CancelClickAttack();return;}
+  var intentOwner=clickAttack.Owner;var noticeOwner=clickAttackStatusOwner;
+  if(!ClickAttackAdmitted||!all31Client.Published.TryGetValue(clickAttack.EntityId,out var life)||!clickAttack.Validate(ClickAttackOwner,life.Generation,life.Hp>0,ClickAttackNow))
+  {
+   CancelClickAttack();
+   if(noticeOwner is{} notice&&ReferenceEquals(notice.Intent,intentOwner)&&notice.Intent.LocalGeneration==generation&&
+    ReferenceEquals(status,notice.Label)&&notice.Label.OwnsWrite(notice.Write)&&status.Text==ClickAttackRunningNotice)
+    status.Text=ClickAttackEndedNotice;
+   return;
+  }
   if(clickAttack.AwaitingCompleteHealth(life.TargetRevision,all31Client.Ready)||!all31Client.Ready)return;
   // A known non-commit pose rejection waits only for a strictly newer, fully admitted same-life pose.
   if(clickAttack.ReobserveAfterPose>0&&(!RuntimeAttackPose(clickAttack.EntityId,out long? refreshedPose)||clickAttack.AwaitingNewPose(refreshedPose)))return;

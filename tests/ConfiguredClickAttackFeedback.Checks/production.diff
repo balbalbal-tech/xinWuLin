@@ -1,0 +1,102 @@
+--- a/client/Business/New_ConfiguredWorldMain.cs
++++ b/client/Business/New_ConfiguredWorldMain.cs
+@@ -21,7 +21,7 @@
+     private int nextPage,pages,generation;private long mountedEpoch;private uint mapFacingMountedMap;private bool exiting,connecting,ready;
+     private Node3D? world;private MapLoader? map;private ActorView? hero;private Camera3D? camera;
+     private NewConfiguredWorldPresentation? presentation;private ConfiguredWorldMapView worldMap=null!;
+-    private Label status=null!;private string? pendingPortal;private bool travelSent;
++    private HeaderStatusLabel status=null!;private string? pendingPortal;private bool travelSent;
+     private (double X,double Z)? queuedMove;private long? commandRevision;private long commandEpoch;
+     private double noStateSeconds;
+     private string headerTooltipText="";
+@@ -398,7 +398,7 @@
+     {
+         worldMap?.ClearPointWalkFeedback();
+         if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();
+-        CancelClickAttack();
++        CancelClickAttackForUserAction();
+         if(!PlayerHealthAllowsAction)return;
+         CloseNpc();
+         if(!PlayerHealthAllowsAction||!ready||travelSent||position is null)return;
+--- a/client/Business/New_ConfiguredWorldMain.ClickAttack.cs
++++ b/client/Business/New_ConfiguredWorldMain.ClickAttack.cs
+@@ -3,16 +3,29 @@
+ namespace Jianxia2.Client.Business;
+ public partial class NewConfiguredWorldMain
+ {
++ private const string ClickAttackRunningNotice="正在接近已点击怪物；到普攻距离后按服务器确认连续普攻。新点击/界面/按键取消。";
++ private const string ClickAttackEndedNotice="NEW 本次自动接近／连续普攻已结束；需要攻击时请重新点击怪物。已发送的攻击和步行仍由服务器处理。";
++ private sealed record ClickAttackStatusOwner(NewClickAttackOwner Intent,HeaderStatusLabel Label,object Write);
++ private ClickAttackStatusOwner? clickAttackStatusOwner;
+  private readonly NewConfiguredClickAttackIntent clickAttack=new();private (double X,double Z)? clickAttackGoal;private long clickAttackNextAt;
+  private NewConfiguredAll31Attack? clickAttackIssuedRequest;private NewClickAttackOwner? clickAttackIssuedOwner;
+  private long ClickAttackNow=>System.Environment.TickCount64;
+  private NewClickAttackOwner? ClickAttackOwner
+  {get{var lease=connection.CaptureReceiveLease();return lease.CanDrain&&position is{} p&&all31Client.InstanceId.Length==32?new(connection,generation,lease.Generation,p.ClientMapId,p.MapEpoch,all31Client.InstanceId):null;}}
+- private void CancelClickAttack(){clickAttack.Cancel();clickAttackGoal=null;clickAttackIssuedRequest=null;clickAttackIssuedOwner=null;}
++ private void CancelClickAttack(){clickAttack.Cancel();clickAttackGoal=null;clickAttackIssuedRequest=null;clickAttackIssuedOwner=null;clickAttackStatusOwner=null;}
++ private const string ClickAttackCancelledNotice="NEW 已取消本次自动接近／连续普攻；已发送的攻击和步行仍由服务器处理。";
++ private void CancelClickAttackForUserAction()
++ {
++  var intentOwner=clickAttack.Owner;var noticeOwner=clickAttackStatusOwner;
++  CancelClickAttack();
++  if(!clickAttack.Active&&noticeOwner is{} notice&&ReferenceEquals(notice.Intent,intentOwner)&&notice.Intent.LocalGeneration==generation&&
++   ReferenceEquals(status,notice.Label)&&notice.Label.OwnsWrite(notice.Write)&&status.Text==ClickAttackRunningNotice)
++   status.Text=ClickAttackCancelledNotice;
++ }
+  private void ObserveClickAttackInput(InputEvent input)
+  {
+   if(!clickAttack.Active)return;
+-  if(input is InputEventMouseButton{Pressed:true}||input is InputEventScreenTouch{Pressed:true}||input is InputEventKey{Pressed:true,Echo:false})CancelClickAttack();
++  if(input is InputEventMouseButton{Pressed:true}||input is InputEventScreenTouch{Pressed:true}||input is InputEventKey{Pressed:true,Echo:false})CancelClickAttackForUserAction();
+  }
+  private bool ClickAttackAdmitted=>!exiting&&connection.Connected&&ready&&TalkFamilyWorldAdmitted&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&position is not null&&map is not null&&mountedEpoch==position.MapEpoch&&options?.All31CombatEnabled==true&&all31MapRegistry is not null&&all31Client.HasPublished&&!travelSent&&pendingPortal is null&&!BasicAttackModalOpen&&!BasicAttackTextFocused&&npcClient.Pending is null;
+  private void RequestClickAttack(uint entity)
+@@ -23,7 +36,10 @@
+   CloseNpc();pendingPortal=null;
+   if(!RememberClickedTargetBeforeApproach(entity,life.Generation,owner))return;
+   clickAttack.Begin(owner,entity,life.Generation,ClickAttackNow);presentation.SelectNewCombatTarget(entity);
+-  status.Text="正在接近已点击怪物；到普攻距离后按服务器确认连续普攻。新点击/界面/按键取消。";TickClickAttack();
++  var noticeLabel=status;var noticeWrite=noticeLabel.WriteOwnedText(ClickAttackRunningNotice);
++  if(ReferenceEquals(clickAttack.Owner,owner)&&owner.LocalGeneration==generation&&ReferenceEquals(status,noticeLabel)&&noticeLabel.OwnsWrite(noticeWrite))
++   clickAttackStatusOwner=new(owner,noticeLabel,noticeWrite);
++  TickClickAttack();
+  }
+  private bool ClickAttackTargetPosition(uint entity,NewConfiguredAll31HealthRow life,out double x,out double z)
+  {
+@@ -38,7 +54,15 @@
+  private void TickClickAttack()
+  {
+   if(!clickAttack.Active)return;
+-  if(!ClickAttackAdmitted||!all31Client.Published.TryGetValue(clickAttack.EntityId,out var life)||!clickAttack.Validate(ClickAttackOwner,life.Generation,life.Hp>0,ClickAttackNow)){CancelClickAttack();return;}
++  var intentOwner=clickAttack.Owner;var noticeOwner=clickAttackStatusOwner;
++  if(!ClickAttackAdmitted||!all31Client.Published.TryGetValue(clickAttack.EntityId,out var life)||!clickAttack.Validate(ClickAttackOwner,life.Generation,life.Hp>0,ClickAttackNow))
++  {
++   CancelClickAttack();
++   if(noticeOwner is{} notice&&ReferenceEquals(notice.Intent,intentOwner)&&notice.Intent.LocalGeneration==generation&&
++    ReferenceEquals(status,notice.Label)&&notice.Label.OwnsWrite(notice.Write)&&status.Text==ClickAttackRunningNotice)
++    status.Text=ClickAttackEndedNotice;
++   return;
++  }
+   if(clickAttack.AwaitingCompleteHealth(life.TargetRevision,all31Client.Ready)||!all31Client.Ready)return;
+   // A known non-commit pose rejection waits only for a strictly newer, fully admitted same-life pose.
+   if(clickAttack.ReobserveAfterPose>0&&(!RuntimeAttackPose(clickAttack.EntityId,out long? refreshedPose)||clickAttack.AwaitingNewPose(refreshedPose)))return;
+--- /dev/null
++++ b/client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs
+@@ -0,0 +1,16 @@
++namespace Jianxia2.Client.Business;
++public partial class NewConfiguredWorldMain
++{
++ // Managed writes through the concrete header type each get a fresh identity,
++ // including identical text. Native/base-typed property writes are not covered.
++ private partial class HeaderStatusLabel
++ {
++  private object textWrite=new();
++  public new string Text {get=>base.Text;set=>WriteOwnedText(value);}
++  internal object WriteOwnedText(string value)
++  {
++   object write=new();textWrite=write;base.Text=value;return write;
++  }
++  internal bool OwnsWrite(object write)=>ReferenceEquals(textWrite,write);
++ }
++}

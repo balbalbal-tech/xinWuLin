@@ -1,0 +1,19 @@
+# Click feedback: historical component, final component, final compile
+
+NEW local-only feedback. An owned click approach now ends visibly after passive invalidation, and active input or Move cancels it with a distinct notice. Neither notice claims cancellation of server-side attacks or walking already sent. Skills 39/L1 and 42, retry/protocol/permission rules and original-game equivalence claims remain unchanged.
+
+## Three distinct evidence layers
+
+1. Historical passive component: 22 assertions, plus one before-change expected-gap, actually passed against the stored PassiveCandidate.ClickAttack fixture. This is NOT a new run of all 22 against the final ClickAttack file. The six complete methods listed in source-contract, including Request, Tick and silent Cancel, are byte-identical to final; real Intent and Header ownership are identical. ObserveClickAttackInput changed later and is not covered by this byte-reuse claim.
+2. Explicit component: two before-change expected-gap assertions and 15 candidate assertions passed in a separate four-stage window. The complete ClickAttack/Intent/Header/PortalFeedback and Input/UnhandledInput/Move/FlushMove method slices match final source. The fixture calls real Input then UnhandledInput explicitly, with external Godot/UI/camera/health/transport doubles. It does not run native event dispatch, real full Main, server, or actual portal picking. Its complete original Main base lacked the later published Map predicate; unchanged selected method bytes do not imply indirect portal behavior was rerun.
+3. Final known-source compile: a new Client-only csc run on f247 plus the three narrow production changes passed with the actual stored Godot generator, 1530 Client sources plus GlobalUsings and six fixed dependency DLL/PDB inputs. 2480 generated files, Header Text get/set/serialization, concrete Main status field and new cancellation-method bridge were checked. Twelve CS9258 information diagnostics are preserved, zero warnings/errors. No generated/output assembly was executed. This is not a full resource project build, and textures C# exhaustiveness remains unresolved.
+
+The earlier four-project attempt remains failed at its Client OOM after three libraries succeeded. Final Client compile reuses those successful library artifacts; do not combine separate windows into one four-stage pass. The earlier narrow generator output-directory failure and its successful successor remain historical, not erased.
+
+## Reproducibility and boundaries
+
+verify_evidence.py is read-only Python: validates all recorded bytes, exact source relations, result layers, logs, generated bridge excerpts and project source lists. It does not invoke .NET or replay behavior. The four csproj files describe the exact historical or explicit controlled closures; they were projected from actual direct-csc source lists, and no csproj build is claimed. HistoricalPassive deliberately links the stored historical ClickAttack, not the final production partial. ExplicitCandidate links final production ClickAttack. No automatic SDK download or test execution is performed.
+
+Default CancelClickAttack remains silent for lifecycle callers. Only ObserveClickAttackInput and Move use the new user-action wrapper. Exact intent reference, generation, label and write token guard the local display; identical-text managed writes get a new token. Native/base-typed label writes are outside the token guarantee. Reentrant setters cannot let old cancellation clear a new intent.
+
+Final Main is a two-replacement narrow delta from fixed f247: status field type and Move cancellation call. The published Map25 predicate is preserved; no unpublished NPC rejection gate, MapLoader change or Stop feature is included. Publication must apply narrow changes to the then-current base, never overwrite unrelated changes with an old whole Main. This package does not authorize or perform publication.

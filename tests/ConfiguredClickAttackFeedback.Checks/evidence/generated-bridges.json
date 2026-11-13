@@ -1,0 +1,114 @@
+[
+  {
+    "generated_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+    "whole_file_bytes": 198789,
+    "whole_file_sha256": "88f3c7805112a69b74cc751054f2947ed22adafbeb7a468278e5a4017ddc5d03",
+    "selected_lines": [
+      {
+        "line": 76,
+        "text": "        public new static readonly global::Godot.StringName @CancelClickAttackForUserAction = \"CancelClickAttackForUserAction\";"
+      },
+      {
+        "line": 882,
+        "text": "        methods.Add(new(name: MethodName.@CancelClickAttackForUserAction, returnVal: new(type: (global::Godot.Variant.Type)0, name: \"\", hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)6, exported: false), flags: (global::Godot.MethodFlags)1, arguments: null, defaultArguments: null));"
+      },
+      {
+        "line": 1160,
+        "text": "        if (method == MethodName.@CancelClickAttackForUserAction && args.Count == 0) {"
+      },
+      {
+        "line": 1161,
+        "text": "            @CancelClickAttackForUserAction();"
+      },
+      {
+        "line": 2214,
+        "text": "        if (method == MethodName.@CancelClickAttackForUserAction) {"
+      }
+    ]
+  },
+  {
+    "generated_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain.HeaderStatusLabel_ScriptProperties.generated.cs",
+    "whole_file_bytes": 2452,
+    "whole_file_sha256": "7d3d9610870f66f2343d7da0797ef919423eccdbf97d90ad57ada4c97745ce1c",
+    "selected_lines": [
+      {
+        "line": 18,
+        "text": "        public new static readonly global::Godot.StringName @Text = \"Text\";"
+      },
+      {
+        "line": 24,
+        "text": "        if (name == PropertyName.@Text) {"
+      },
+      {
+        "line": 25,
+        "text": "            this.@Text = global::Godot.NativeInterop.VariantUtils.ConvertTo<string>(value);"
+      },
+      {
+        "line": 28,
+        "text": "        return base.SetGodotClassPropertyValue(name, value);"
+      },
+      {
+        "line": 34,
+        "text": "        if (name == PropertyName.@Text) {"
+      },
+      {
+        "line": 35,
+        "text": "            value = global::Godot.NativeInterop.VariantUtils.CreateFrom<string>(this.@Text);"
+      },
+      {
+        "line": 38,
+        "text": "        return base.GetGodotClassPropertyValue(name, out value);"
+      },
+      {
+        "line": 49,
+        "text": "        properties.Add(new(type: (global::Godot.Variant.Type)4, name: PropertyName.@Text, hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)4096, exported: false));"
+      }
+    ]
+  },
+  {
+    "generated_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptProperties.generated.cs",
+    "whole_file_bytes": 149592,
+    "whole_file_sha256": "3fa9f8fb5dac34b6dd712eed8d32af933a30bb5a05441bbe5c7c1d817b953499",
+    "selected_lines": [
+      {
+        "line": 708,
+        "text": "        public new static readonly global::Godot.StringName @status = \"status\";"
+      },
+      {
+        "line": 1222,
+        "text": "        if (name == PropertyName.@status) {"
+      },
+      {
+        "line": 1223,
+        "text": "            this.@status = global::Godot.NativeInterop.VariantUtils.ConvertTo<global::Jianxia2.Client.Business.NewConfiguredWorldMain.HeaderStatusLabel>(value);"
+      },
+      {
+        "line": 1976,
+        "text": "        if (name == PropertyName.@status) {"
+      },
+      {
+        "line": 1977,
+        "text": "            value = global::Godot.NativeInterop.VariantUtils.CreateFrom<global::Jianxia2.Client.Business.NewConfiguredWorldMain.HeaderStatusLabel>(this.@status);"
+      },
+      {
+        "line": 2080,
+        "text": "        properties.Add(new(type: (global::Godot.Variant.Type)24, name: PropertyName.@status, hint: (global::Godot.PropertyHint)0, hintString: \"\", usage: (global::Godot.PropertyUsageFlags)4096, exported: false));"
+      }
+    ]
+  },
+  {
+    "generated_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain.HeaderStatusLabel_ScriptSerialization.generated.cs",
+    "whole_file_bytes": 951,
+    "whole_file_sha256": "bc2c0ceb704a867bf24e9bdbab77e5bc1cc7a663e51cad7ee8b86d501da4dd03",
+    "selected_lines": [
+      {
+        "line": 15,
+        "text": "        info.AddProperty(PropertyName.@Text, global::Godot.Variant.From<string>(this.@Text));"
+      },
+      {
+        "line": 23,
+        "text": "            this.@Text = _value_Text.As<string>();"
+      }
+    ]
+  }
+]
