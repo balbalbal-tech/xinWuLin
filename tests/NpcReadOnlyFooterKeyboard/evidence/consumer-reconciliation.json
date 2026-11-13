@@ -1,0 +1,51 @@
+{
+  "SDK_rerun": false,
+  "actual_contract": "One no-argument call assigns callRet; CreateFrom<bool>(callRet) assigns ret; return true; bool return metadata and argument count must match.",
+  "config_negative_cases": 4,
+  "corrected_status": "PASSED_READONLY_RECONCILIATION",
+  "identities": {
+    "corrected_gate": {
+      "bytes": 1819,
+      "path": "bridge_gate.py",
+      "sha256": "431edc2a8fad37780700915a856e324d51a1cd8b6e0eeb2899b018353c51b3a7"
+    },
+    "corrected_reader": {
+      "bytes": 10637,
+      "path": "actual_reader.py",
+      "sha256": "90561346d41210ef781ac0ab44d1c12b2699cc50f93161c550bd966529389992"
+    },
+    "gate_diff": {
+      "bytes": 1456,
+      "path": "gate.diff",
+      "sha256": "0f4336e8cb49ee707f4411a63db048a061f25b8ac5a84e7123295b04c12c2bb6"
+    },
+    "original_failure": {
+      "bytes": 1679,
+      "path": "ORIGINAL-CONSUMER-FAILURE.json",
+      "sha256": "425f672c65a6cf2c57b5a37cfc455c6d18abe9faf4b1f0103e93f6c8913ebd3e"
+    },
+    "original_gate": {
+      "bytes": 1243,
+      "path": "bridge_gate.py",
+      "sha256": "139c531a5d0b2176f52d5db9d33bcb13aae8405049cc7622cac123f3178fc86a"
+    },
+    "original_reader": {
+      "bytes": 9792,
+      "path": "verify_compile.py",
+      "sha256": "c907f5627364a091131bd3a9e6b0fb77c941f80d409f5cabe08bb70af7eaf171"
+    },
+    "reader_diff": {
+      "bytes": 6183,
+      "path": "reader.diff",
+      "sha256": "a234c31a70b14abea8fd9e895fff0fcad2cd1a919ef9de92f694899e7e3b37ae"
+    }
+  },
+  "negative_bridge_cases": 10,
+  "original_consumer_exit_code": 1,
+  "original_frozen_files_unchanged": true,
+  "original_output_projection": "{\"Client_component_cs\": 1535, \"SDK_executed\": false, \"Shared_cs\": 302, \"fresh_remote_head_and_root\": true, \"full_resource_completeness\": false, \"known_files\": 1841, \"only_candidate_files\": [\"client/UI/NewConfiguredNpcReadView.Keyboard.cs\", \"client/UI/NewConfiguredNpcReadView.cs\"], \"projects\": 4, \"recursive_client_read\": \"transport error; saved verified publication-chain provenance used\", \"status\": \"FIXED4A58_SOURCE_ONLY\"}\nTraceback (most recent call last):\n  File \"frozen-api-reader/verify_compile.py\", line 90, in <module>\n    gate['footer_bridge']((P/gm).read_text(),(P/gp).read_text())\n  File \"frozen-api-reader/bridge_gate.py\", line 13, in footer_bridge\n    assert re.search(r'ret\\s*=.*@RefreshTestEntryAvailability\\(\\)',text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "original_output_projection_sha256": "beade3fc6743db8936dbf5b33c4b76a4bb1abf0721192309e6ae56eca288afe7",
+  "original_output_raw_sha256": "9b2901bfeb99f6cdaff5e62183b246c396883e44850d7c48c719095ea7abefa8",
+  "original_status": "FAILED_READER_ASSUMPTION",
+  "reason": "Wrong reader assumption: bool generator uses callRet local followed by CreateFrom<bool>(callRet), not inline direct ret assignment. Compiler successful; old reader, source, PLAN and receipt remain unchanged."
+}

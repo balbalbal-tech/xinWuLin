@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><EnableDefaultCompileItems>false</EnableDefaultCompileItems><Nullable>enable</Nullable><LangVersion>12</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="fixtures/Facade.cs" />
+    <Compile Include="fixtures/GlobalUsings.cs" />
+    <Compile Include="fixtures/NewConfiguredNpcReadModel.cs" />
+    <Compile Include="fixtures/New_ConfiguredNpcReadProtocol.cs" />
+    <Compile Include="fixtures/Probe.cs" />
+    <Compile Include="fixtures/Program.cs" />
+    <Compile Include="fixtures/TalkFamilyLimitSlice.cs" />
+    <Compile Include="../../client/UI/NewConfiguredNpcReadView.Keyboard.cs" />
+    <Compile Include="../../client/UI/NewConfiguredNpcReadView.cs" />
+  </ItemGroup>
+</Project>

@@ -6,10 +6,29 @@ public partial class NewConfiguredNpcReadView
 {
     private Button? _keyboardClose;
 
+    // NEW keyboard access is limited to the two existing read-only footer routes.
+    // Upgrade/claim/training and unknown shortcut names retain their mouse-only contract.
+    private IEnumerable<Button> ReadOnlyKeyboardTestButtons() => _testEntries
+        .Where(x => GodotObject.IsInstanceValid(x.Button) && !x.Button.IsQueuedForDeletion() && (x.Button.Name.ToString() is "NewNpcTestInventoryRead" or "NewNpcTestCharacterRead"))
+        .Select(x => x.Button);
+
+    private bool RefreshTestEntryAvailability()
+    {
+        bool changed = false;
+        foreach (var entry in _testEntries)
+            if (GodotObject.IsInstanceValid(entry.Button) && !entry.Button.IsQueuedForDeletion())
+            {
+                bool disabled = _model.Pending || !entry.Current();
+                if (entry.Button.Disabled != disabled) { entry.Button.Disabled = disabled; changed = true; }
+            }
+        return changed;
+    }
+
     // NEW keyboard access to the existing read callbacks, not execution authority.
     private void UpdateKeyboardChoices(bool hadFocus)
     {
         var buttons = _buttons.Select(x => x.Button)
+            .Concat(ReadOnlyKeyboardTestButtons())
             .Concat(_keyboardClose is null ? Array.Empty<Button>() : new[] { _keyboardClose })
             .Where(b => GodotObject.IsInstanceValid(b) && !b.Disabled && b.IsVisibleInTree()).ToArray();
         for (int i = 0; i < buttons.Length; i++)

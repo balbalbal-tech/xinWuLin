@@ -1,0 +1,386 @@
+{
+  "both_partial_compile_includes_already_present": true,
+  "code_search_count_zero_not_absence_proof": true,
+  "code_search_incomplete": true,
+  "complete_subtrees": [
+    {
+      "entries": 2,
+      "git_tree": "35f415e5eaddb2270c0b23c873e0afa810ce85b9",
+      "path": "tests/ConfiguredNpcTestShortcuts",
+      "truncated": false
+    },
+    {
+      "entries": 20,
+      "git_tree": "6140eb1e728d47c6139a078741c7ef33519f973b",
+      "path": "tests/ConfiguredSourceNpcNativeQa",
+      "truncated": false
+    },
+    {
+      "entries": 6,
+      "git_tree": "33bb9f8adb162cd50576aa185c2d7656c8260f09",
+      "path": "tests/NewConfiguredNpcInteraction",
+      "truncated": false
+    },
+    {
+      "entries": 6,
+      "git_tree": "68251385f39e4cef22d8d692712ebd8db3648420",
+      "path": "tests/NewNpcReadResourceReview",
+      "truncated": false
+    },
+    {
+      "entries": 19,
+      "git_tree": "72fe7df41fea57b638823f45b41326c83a7dd5b3",
+      "path": "tests/Npc1267ReadingScene",
+      "truncated": false
+    },
+    {
+      "entries": 22,
+      "git_tree": "c1f11070ba8a636f957aea0844fbea80731cc570",
+      "path": "tests/Npc1267TerminalScene",
+      "truncated": false
+    },
+    {
+      "entries": 24,
+      "git_tree": "9db8a797e7b9d0c24b3c94c0cc8c41222d8402d1",
+      "path": "tests/NpcReadEntryExpiry",
+      "truncated": false
+    },
+    {
+      "entries": 5,
+      "git_tree": "e86b3b16439df5c27cf92cdc1bdc2132fa8d1abb",
+      "path": "tests/NpcReadKeyboard",
+      "truncated": false
+    },
+    {
+      "entries": 19,
+      "git_tree": "358d7e2a5244886e8df1aa28366e4a18bb630749",
+      "path": "tests/NpcReadTimeoutNotice",
+      "truncated": false
+    },
+    {
+      "entries": 10,
+      "git_tree": "a2d9929d625a2437638b922ce7b7928138927f74",
+      "path": "tests/Npc1267DetachedMain",
+      "truncated": false
+    },
+    {
+      "entries": 18,
+      "git_tree": "0d4c2bef8f68326931697f2ce8059c91cfac31cf",
+      "path": "tests/Npc1267ScrollLateScene",
+      "truncated": false
+    },
+    {
+      "entries": 23,
+      "git_tree": "6ef6a4e0762803f5e9a7f2a2860cfdf2297b50e6",
+      "path": "tests/Npc1267SnapshotScene",
+      "truncated": false
+    }
+  ],
+  "findings": [
+    {
+      "finding": "Generic NewTestShortcut retains FocusMode.None; only two different exact IDs are newly included. Historical test and logs unchanged; native test not rerun.",
+      "git_blob": "86acd1046f3690220615bc9a9602667085c66a85",
+      "path": "tests/NpcReadKeyboard/NpcKeyboardHarness.cs"
+    },
+    {
+      "finding": "CompileNpcSources already includes both whole production View and Keyboard partial; no Compile Include migration needed.",
+      "git_blob": "6ab18c9385aae11a5d14e282fee09eabcfea902f",
+      "path": "tests/NpcReadKeyboard/NpcKeyboardHarness.csproj"
+    },
+    {
+      "finding": "Controlled result view harness does not pass footer entries; no footer-specific assertion changes. Native execution remains unrun.",
+      "git_blob": "0a2b8f22ba199219cf307c457dcb964cf04581f0",
+      "path": "tests/NewNpcReadResourceReview/NpcResourceHarness.cs"
+    },
+    {
+      "finding": "Historical exact Main/cap and selected method sources are not either changed footer partial. Existing historical Main mismatch is not introduced or repaired by this change.",
+      "git_blob": "083ce7ab6c4ffe9a577d4b2bcbbdce097aa44520",
+      "path": "tests/NpcReadEntryExpiry/validate_evidence.py"
+    },
+    {
+      "finding": "Historical Main-specific binding, not footer View/Keyboard; unchanged.",
+      "git_blob": "2448a6f4fe2fee4883499c4602d9420b2d199253",
+      "path": "tests/NpcReadTimeoutNotice/validate_portal_compatibility.py"
+    },
+    {
+      "finding": "Policy/model/state fixture, not a native keyboard dispatcher. The production model and owner callback contract remain unchanged.",
+      "git_blob": "a4d9130f16cab1637eac585670280bb7d4fc7c9a",
+      "path": "tests/ConfiguredNpcTestShortcuts/Program.cs"
+    }
+  ],
+  "fixed_ref": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "frozen_1267_contract_dependencies": [
+    {
+      "git_blob": "c62a60d29d9a4aa5df108958ca8ea202bb83c2f4",
+      "path": "tests/Npc1267ReadingScene/source-contract.json",
+      "repository_sources": [
+        "client/UI/Ui.cs",
+        "client/UI/SourceFonts.cs",
+        "client/UI/SourceIcons.cs",
+        "client/UI/SourcePrefabView.cs",
+        "client/UI/SourcePrefabView.Layout.cs",
+        "client/UI/SourcePrefabView.Construction.cs",
+        "client/UI/SourceUiResourceAssets.cs",
+        "client/UI/SourceUiPngInput.cs",
+        "client/World/AssetFile.cs",
+        "client/Business/New_Default1267ClientState.cs",
+        "client/UI/NewDefault1267View.cs"
+      ]
+    },
+    {
+      "git_blob": "0f254d23bd227c3600b05d24a34cd63d922adc49",
+      "path": "tests/Npc1267TerminalScene/source-contract.json",
+      "repository_sources": [
+        "client/UI/Ui.cs",
+        "client/UI/SourceFonts.cs",
+        "client/UI/SourceIcons.cs",
+        "client/UI/SourcePrefabView.cs",
+        "client/UI/SourcePrefabView.Layout.cs",
+        "client/UI/SourcePrefabView.Construction.cs",
+        "client/UI/SourceUiResourceAssets.cs",
+        "client/UI/SourceUiPngInput.cs",
+        "client/World/AssetFile.cs",
+        "client/Business/New_Default1267ClientState.cs",
+        "client/UI/NewDefault1267View.cs"
+      ]
+    },
+    {
+      "git_blob": "e67b31e2374951137b872bd517213914791e3b5f",
+      "path": "tests/Npc1267ScrollLateScene/source-contract.json",
+      "repository_sources": [
+        "client/UI/Ui.cs",
+        "client/UI/SourceFonts.cs",
+        "client/UI/SourceIcons.cs",
+        "client/UI/SourcePrefabView.cs",
+        "client/UI/SourcePrefabView.Layout.cs",
+        "client/UI/SourcePrefabView.Construction.cs",
+        "client/UI/SourceUiResourceAssets.cs",
+        "client/UI/SourceUiPngInput.cs",
+        "client/World/AssetFile.cs",
+        "client/Business/New_Default1267ClientState.cs",
+        "client/UI/NewDefault1267View.cs"
+      ]
+    },
+    {
+      "git_blob": "b4f6c81190e16a99ba523d0632875dff30b700a7",
+      "path": "tests/Npc1267SnapshotScene/source-contract.json",
+      "repository_sources": [
+        "client/UI/Ui.cs",
+        "client/UI/SourceFonts.cs",
+        "client/UI/SourceIcons.cs",
+        "client/UI/SourcePrefabView.cs",
+        "client/UI/SourcePrefabView.Layout.cs",
+        "client/UI/SourcePrefabView.Construction.cs",
+        "client/UI/SourceUiResourceAssets.cs",
+        "client/UI/SourceUiPngInput.cs",
+        "client/World/AssetFile.cs",
+        "client/Business/New_Default1267ClientState.cs",
+        "client/UI/NewDefault1267View.cs"
+      ]
+    }
+  ],
+  "generic_NewTestShortcut_focus_exclusion_preserved": true,
+  "migration_files": [],
+  "native_or_SDK_runs_for_this_audit": 0,
+  "reviewed_files": [
+    {
+      "git_blob": "db0d26e492f01db2684877821fedca6ae4b8563d",
+      "path": "tests/ConfiguredNpcTestShortcuts/ConfiguredNpcTestShortcuts.csproj"
+    },
+    {
+      "git_blob": "51d8182beaeb491668965ecb6aed16fd5d30070f",
+      "path": "tests/ConfiguredSourceNpcNativeQa/ConfiguredSourceNpcNativeQa.csproj"
+    },
+    {
+      "git_blob": "435f3aeaa4a789705ae75a8bbc97ca4feb9c0301",
+      "path": "tests/ConfiguredSourceNpcNativeQa/README.md"
+    },
+    {
+      "git_blob": "f7c85db0942c50e7f6ba99b5f6da95fd461acc62",
+      "path": "tests/ConfiguredSourceNpcNativeQa/prepare.py"
+    },
+    {
+      "git_blob": "4dc85e0cf7833a377ec8030c4e192b9892573cd8",
+      "path": "tests/NewConfiguredNpcInteraction/prepare.py"
+    },
+    {
+      "git_blob": "fd9d5f6e07d2eda7dcafb6373b1c1b13ae6152e4",
+      "path": "tests/NewConfiguredNpcInteraction/stage_runtime.py"
+    },
+    {
+      "git_blob": "27f8b0795c25c277feed8a44cef4d15e28c17f5b",
+      "path": "tests/NewConfiguredNpcInteraction/tcp_smoke.py"
+    },
+    {
+      "git_blob": "83d159b2e7f0899ccb3366d564b6001ed9fb4704",
+      "path": "tests/NewNpcReadResourceReview/NpcResourceHarness.csproj"
+    },
+    {
+      "git_blob": "f51194a0383f76e820f6af1b44ec1dbace30538b",
+      "path": "tests/NewNpcReadResourceReview/README.md"
+    },
+    {
+      "git_blob": "b398af3201bfac6f8dc1739b2924f801c848ecb6",
+      "path": "tests/Npc1267ReadingScene/README.md"
+    },
+    {
+      "git_blob": "3b79e4f6f7e2f5348b9c35787020c8006765cc93",
+      "path": "tests/Npc1267ReadingScene/artifact_parser.py"
+    },
+    {
+      "git_blob": "8c1a8ac589d04dcf5dcfde736373d85e43b7de66",
+      "path": "tests/Npc1267ReadingScene/bind_contract.py"
+    },
+    {
+      "git_blob": "fc0466c21d094ed130d86e538201429c83c34f43",
+      "path": "tests/Npc1267ReadingScene/prepare.py"
+    },
+    {
+      "git_blob": "c62a60d29d9a4aa5df108958ca8ea202bb83c2f4",
+      "path": "tests/Npc1267ReadingScene/source-contract.json"
+    },
+    {
+      "git_blob": "63feff1c99a39592acb3667a260251bbeb89d94c",
+      "path": "tests/Npc1267ReadingScene/test_scene_log.py"
+    },
+    {
+      "git_blob": "10922e74c8e887b9571baed36708ef3aafc5f612",
+      "path": "tests/Npc1267ReadingScene/verify_package.py"
+    },
+    {
+      "git_blob": "a82d2214e925261f527e39ce9ae5bf7613f7d1aa",
+      "path": "tests/Npc1267ReadingScene/verify_scene_log.py"
+    },
+    {
+      "git_blob": "bd57d3d5832064d5c8f903b8cfb9029598772225",
+      "path": "tests/Npc1267TerminalScene/README.md"
+    },
+    {
+      "git_blob": "bdda338f7785219cf61987aed5023182513e7efa",
+      "path": "tests/Npc1267TerminalScene/artifact_parser.py"
+    },
+    {
+      "git_blob": "43490e1de3b9a779a05c6dc4df491278249051a7",
+      "path": "tests/Npc1267TerminalScene/bind_contract.py"
+    },
+    {
+      "git_blob": "fc0466c21d094ed130d86e538201429c83c34f43",
+      "path": "tests/Npc1267TerminalScene/prepare.py"
+    },
+    {
+      "git_blob": "0f254d23bd227c3600b05d24a34cd63d922adc49",
+      "path": "tests/Npc1267TerminalScene/source-contract.json"
+    },
+    {
+      "git_blob": "36328758b67dccc617b79e071c60bceeb4b47356",
+      "path": "tests/Npc1267TerminalScene/test_package.py"
+    },
+    {
+      "git_blob": "649b5bc30490f90e906fcc3020c4691f322eecfa",
+      "path": "tests/Npc1267TerminalScene/verify_terminal_log.py"
+    },
+    {
+      "git_blob": "8c975c1d66bb20077c013f971eca70ac61eaae6e",
+      "path": "tests/NpcReadEntryExpiry/NpcReadEntryExpiry.csproj"
+    },
+    {
+      "git_blob": "afc259aa66cdcf6030d0faa92510273bddef3d59",
+      "path": "tests/NpcReadEntryExpiry/README.md"
+    },
+    {
+      "git_blob": "222ed645454af0673b5bfd21445838faf65acd7b",
+      "path": "tests/NpcReadEntryExpiry/selftest_evidence.py"
+    },
+    {
+      "git_blob": "698bf1e3e4e434445fc9eda6aacda0bd3d23a569",
+      "path": "tests/NpcReadEntryExpiry/source-contract.json"
+    },
+    {
+      "git_blob": "083ce7ab6c4ffe9a577d4b2bcbbdce097aa44520",
+      "path": "tests/NpcReadEntryExpiry/validate_evidence.py"
+    },
+    {
+      "git_blob": "b31ad9a3639061469b780cb97d5b268462f0990d",
+      "path": "tests/NpcReadEntryExpiry/validate_portal_compatibility.py"
+    },
+    {
+      "git_blob": "2448997e0709e8139fc304912b8cbf2feb85dc01",
+      "path": "tests/NpcReadEntryExpiry/validate_source.py"
+    },
+    {
+      "git_blob": "6ab18c9385aae11a5d14e282fee09eabcfea902f",
+      "path": "tests/NpcReadKeyboard/NpcKeyboardHarness.csproj"
+    },
+    {
+      "git_blob": "8c975c1d66bb20077c013f971eca70ac61eaae6e",
+      "path": "tests/NpcReadTimeoutNotice/NpcReadTimeoutNotice.csproj"
+    },
+    {
+      "git_blob": "1695d7b16ee1e5faa315e1816772aa3f4278a1ee",
+      "path": "tests/NpcReadTimeoutNotice/README.md"
+    },
+    {
+      "git_blob": "cd5bfbe2644bcf76462148f49b45246e37045369",
+      "path": "tests/NpcReadTimeoutNotice/source-contract.json"
+    },
+    {
+      "git_blob": "2448a6f4fe2fee4883499c4602d9420b2d199253",
+      "path": "tests/NpcReadTimeoutNotice/validate_portal_compatibility.py"
+    },
+    {
+      "git_blob": "5c7ae1c7192302ac920d4e4c11bcbed053717c45",
+      "path": "tests/Npc1267DetachedMain/README.md"
+    },
+    {
+      "git_blob": "1e483ff28b25e293b053559b14d71f838d97564b",
+      "path": "tests/Npc1267DetachedMain/verify_log.py"
+    },
+    {
+      "git_blob": "784594842a81d7add974fe30e7b329a3f82c3261",
+      "path": "tests/Npc1267ScrollLateScene/README.md"
+    },
+    {
+      "git_blob": "fc0466c21d094ed130d86e538201429c83c34f43",
+      "path": "tests/Npc1267ScrollLateScene/prepare.py"
+    },
+    {
+      "git_blob": "e67b31e2374951137b872bd517213914791e3b5f",
+      "path": "tests/Npc1267ScrollLateScene/source-contract.json"
+    },
+    {
+      "git_blob": "10b5112561bfae821371fbfa092d7ebf66dc93b6",
+      "path": "tests/Npc1267ScrollLateScene/verify_terminal_log.py"
+    },
+    {
+      "git_blob": "c188f51671c92a74ba8706b9ffd7697d4b0bd525",
+      "path": "tests/Npc1267SnapshotScene/README.md"
+    },
+    {
+      "git_blob": "bdda338f7785219cf61987aed5023182513e7efa",
+      "path": "tests/Npc1267SnapshotScene/artifact_parser.py"
+    },
+    {
+      "git_blob": "43490e1de3b9a779a05c6dc4df491278249051a7",
+      "path": "tests/Npc1267SnapshotScene/bind_contract.py"
+    },
+    {
+      "git_blob": "fc0466c21d094ed130d86e538201429c83c34f43",
+      "path": "tests/Npc1267SnapshotScene/prepare.py"
+    },
+    {
+      "git_blob": "b4f6c81190e16a99ba523d0632875dff30b700a7",
+      "path": "tests/Npc1267SnapshotScene/source-contract.json"
+    },
+    {
+      "git_blob": "e8a0dddc79657976deb0200598bb1710930a29cc",
+      "path": "tests/Npc1267SnapshotScene/test_package.py"
+    },
+    {
+      "git_blob": "bb8f085206f3430bd97ef288b75baf86de13dc0f",
+      "path": "tests/Npc1267SnapshotScene/verify_snapshot_log.py"
+    }
+  ],
+  "scope": "Targeted NPC read/menu/keyboard/resource and frozen 1267 packages from the complete tests root index, then complete subtrees. Not an exhaustive all-repository code search.",
+  "scope_tree_count": 12,
+  "transport_failure": "One Snapshot source-contract read disconnected; a later read succeeded with the expected blob. No script from paused chains was executed."
+}

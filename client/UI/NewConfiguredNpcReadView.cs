@@ -17,7 +17,10 @@ public partial class NewConfiguredNpcReadView : Control
         scroll.IsInsideTree() && IsAncestorOf(scroll) && float.IsFinite(scroll.Offset) ? scroll.Offset : null;
     private readonly List<(Button Button, Func<bool> Current)> _testEntries = [];
     public override void _Process(double delta)
-    { foreach(var entry in _testEntries) if(GodotObject.IsInstanceValid(entry.Button)) entry.Button.Disabled=_model.Pending||!entry.Current(); }
+    {
+        bool hadFocus=GetViewport().GuiGetFocusOwner() is{} focused&&IsAncestorOf(focused);
+        if(RefreshTestEntryAvailability())UpdateKeyboardChoices(hadFocus);
+    }
     private readonly List<(Button Button, bool Enabled, bool Closes)> _buttons = [];
     public bool IsOpen => _model.IsOpen;
     public event Action? Closed;
@@ -155,11 +158,11 @@ public partial class NewConfiguredNpcReadView : Control
             if (optionsOffset is { } savedOptions) optionsScroll.SetOffset(savedOptions);
             if (!RenderCurrent()) return;
             _displayedResult = result; _textScroll = textScroll; _optionsScroll = optionsScroll;
-            foreach(var item in _buttons)
-                item.Button.FocusEntered+=()=>{if(_model.CanClose(generation))RevealKeyboardChoice(item.Button);};
+            foreach(var button in _buttons.Select(x=>x.Button).Concat(ReadOnlyKeyboardTestButtons()))
+                button.FocusEntered+=()=>{if(_model.CanClose(generation))RevealKeyboardChoice(button);};
             UpdateKeyboardChoices(false);
             if(!preserveScroll||hadFocus)
-                (_buttons.Select(x=>x.Button).FirstOrDefault(b=>preserveScroll&&b.Name.ToString()==focusName&&!b.Disabled)??_keyboardClose)?.GrabFocus();
+                (_buttons.Select(x=>x.Button).Concat(ReadOnlyKeyboardTestButtons()).FirstOrDefault(b=>preserveScroll&&b.Name.ToString()==focusName&&!b.Disabled)??_keyboardClose)?.GrabFocus();
         }
         catch (Exception error)
         {
@@ -218,6 +221,7 @@ public partial class NewConfiguredNpcReadView : Control
         _model.SetPending(pending);
         foreach (var item in _buttons)
             if (GodotObject.IsInstanceValid(item.Button)) item.Button.Disabled = !item.Enabled || pending && !item.Closes;
+        RefreshTestEntryAvailability();
         UpdateKeyboardChoices(hadFocus);
     }
     public void Close()

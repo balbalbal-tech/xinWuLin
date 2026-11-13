@@ -1,0 +1,138 @@
+{
+  "Main_ScriptPath_generated": false,
+  "Main_other_bridge_count": 5,
+  "artifacts": [
+    {
+      "bytes": 17008128,
+      "path": "Jianxia2.Client.dll",
+      "sha256": "24fa5b3a0676b77d8be5ca0421919c127b1b5842a4db745378ec46e5ecbb7178"
+    },
+    {
+      "bytes": 9281932,
+      "path": "Jianxia2.Client.pdb",
+      "sha256": "991c457eacb908bf597207ab609f66334000f3a7d4fdcb0bfbf49a1d15a22fd6"
+    }
+  ],
+  "base_files": 1841,
+  "commands": [
+    {
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "exit_code": 0,
+      "name": "client_compile_only",
+      "process_group_closed": true,
+      "seconds": 38.182,
+      "termination_reason": null
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "info": 12,
+    "warnings": 0
+  },
+  "final_known_files": 1841,
+  "fixed_source_base": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "full_inventory_canonical_json_sha256": "1ff0ee3a6f2659daab33d4954f31b6185dee4d4c86ecfaa0b3dcc3c15911051f",
+  "full_inventory_not_shipped": true,
+  "generated_evidence": [
+    {
+      "bytes": 15819,
+      "path": "tests/NpcReadOnlyFooterKeyboard/evidence/generated/Jianxia2.Client.UI.NewConfiguredNpcReadView_ScriptMethods.generated.cs",
+      "raw_generated_relative_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.NewConfiguredNpcReadView_ScriptMethods.generated.cs",
+      "role": "methods",
+      "sha256": "e428b353d1b1c30cf7a66108c0ae2728c78a192b4a71a9acb75ad394eef4409d"
+    },
+    {
+      "bytes": 156,
+      "path": "tests/NpcReadOnlyFooterKeyboard/evidence/generated/Jianxia2.Client.UI.NewConfiguredNpcReadView_ScriptPath.generated.cs",
+      "raw_generated_relative_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.UI.NewConfiguredNpcReadView_ScriptPath.generated.cs",
+      "role": "path",
+      "sha256": "9beb0863b007ff13f863909d9620760808d789f58be16abe430e0f077632c971"
+    },
+    {
+      "bytes": 4803,
+      "path": "tests/NpcReadOnlyFooterKeyboard/evidence/generated/Jianxia2.Client.UI.NewConfiguredNpcReadView_ScriptProperties.generated.cs",
+      "raw_generated_relative_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.UI.NewConfiguredNpcReadView_ScriptProperties.generated.cs",
+      "role": "properties",
+      "sha256": "28bb2bcf948c6324a1fc4723de1291812bce7936b7d9e438357d2aa64f9a82fe"
+    }
+  ],
+  "generated_files": 2480,
+  "generator_roles": {
+    "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+    "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+    "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+    "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+    "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+    "Godot.SourceGenerators.ScriptRegistrarGenerator": 0,
+    "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+    "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+  },
+  "global_usings": 1,
+  "historical_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS",
+  "known_client_sources": 1535,
+  "logs": [
+    {
+      "bytes": 2393,
+      "path": "tests/NpcReadOnlyFooterKeyboard/logs/api/client_compile_only.stdout.log",
+      "projection": "canonical source prefix replaced with validated-source",
+      "raw_bytes": 3785,
+      "raw_sha256": "5769909e9fd41f9c5dc78be676b0b6ffa56eeb87c6f35093c2c8425ac46d1f8e",
+      "sha256": "d75e5d65aedd1571fef4455eda41abd6a501da8d1ab4cc7b06eee032f0986f2c",
+      "stage": "client_compile_only",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "tests/NpcReadOnlyFooterKeyboard/logs/api/client_compile_only.stderr.log",
+      "projection": "byte-identical",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "client_compile_only",
+      "stream": "stderr"
+    }
+  ],
+  "pins": 4497,
+  "produced_DLL_or_native_or_Main_executed": false,
+  "provenance_boundary": "Official fixed HEAD/root read succeeded; recursive Client read disconnected. Known source graph used verified saved publication-chain blobs, not a claimed successful recursive read or resource-complete graph. First three accepted dependency-library stages were reused; historical donor overall failed later Client, not relabeled passed.",
+  "raw_evidence": {
+    "actual_check": {
+      "bytes": 727988,
+      "path": "ACTUAL-CHECK.json",
+      "sha256": "270664770488056abb16b4d0e90e9ecd939ff1e557f7db5131419ac75688eb63"
+    },
+    "independent_review": {
+      "bytes": 918,
+      "path": "NPC-FOOTER4A58-API-ACTUAL-REVIEW-20261113.json",
+      "sha256": "472dd2b88c4d6a28cbcfb1ccd8a05fbb6129c120de1cd0fb4c77f1a20d76f344"
+    },
+    "receipt": {
+      "bytes": 2538,
+      "path": "MANAGED-RECEIPT.json",
+      "sha256": "b4040c594bbcccb88ffd495414b8fb80cf79a56c3a1ebac50f8d63a8459fae75"
+    },
+    "tool_calls": {
+      "bytes": 5659,
+      "path": "ACTUAL-TOOL-CALLS.json",
+      "sha256": "f3454480115cb3d239da9b933b2d9467694af73a9e57015b3a32224623fd825e"
+    }
+  },
+  "references": 167,
+  "resource_complete_MSBuild_claim": false,
+  "script_path_role_byte_equal_to_donor": true,
+  "script_path_role_files": 389,
+  "seconds": 38.553,
+  "source_manifests": {
+    "BASE-MANIFEST.json": {
+      "bytes": 424539,
+      "path": "BASE-MANIFEST.json",
+      "sha256": "06dc6b83c0192ce2e8320504d964cd125ab4a72fde17e474b22b942f3533c07c"
+    },
+    "SOURCE-MANIFEST.json": {
+      "bytes": 424539,
+      "path": "SOURCE-MANIFEST.json",
+      "sha256": "48acb4cf0ba2a393fb8c32fbe1f63e1a2b6fb18fe3c80a88fd0542be8a679b93"
+    }
+  },
+  "status": "API_COMPILE_ONLY_PASSED_WITH_RECONCILED_CONSUMER"
+}
