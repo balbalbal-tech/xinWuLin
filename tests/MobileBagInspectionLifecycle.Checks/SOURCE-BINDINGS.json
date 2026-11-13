@@ -1,0 +1,116 @@
+{
+  "fixed_main": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "core_source_commit": "43599a7995ddea921df8632d53904b58f79f96aa",
+  "whole_sources": [
+    {
+      "repository_path": "client/UI/GameUi.MobileEquipmentInspection.cs",
+      "bytes": 10036,
+      "sha256": "ad148862c6e92cfe7a3d20c94169a6b7f93acab610027f5e13805af58b14318b",
+      "git_blob": "2daab8efedda9e636ffb3302bc8757014d2ac644",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/43599a7995ddea921df8632d53904b58f79f96aa/client/UI/GameUi.MobileEquipmentInspection.cs"
+    },
+    {
+      "repository_path": "client/UI/MobileBagInspectionDisplay.cs",
+      "bytes": 1699,
+      "sha256": "0d658ed6465bc08eb309a767d89c0f26bc5bd3297ded4140505b88f6f61a9209",
+      "git_blob": "aaa9f34116c344d2b7ca8c4697415144ff72f16e",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/43599a7995ddea921df8632d53904b58f79f96aa/client/UI/MobileBagInspectionDisplay.cs"
+    },
+    {
+      "repository_path": "client/Networking/MobileBootstrap/MobileBootstrapClient.EquipmentInspection.cs",
+      "bytes": 4646,
+      "sha256": "4559c22a011da09b78540bc980f3c043851870581535928041b03b1fafbe651a",
+      "git_blob": "77469c5868f31581da065fe74b22d1f72f92cef9",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/43599a7995ddea921df8632d53904b58f79f96aa/client/Networking/MobileBootstrap/MobileBootstrapClient.EquipmentInspection.cs"
+    },
+    {
+      "repository_path": "client/Business/BusinessMain.MobileEquipmentInspection.cs",
+      "bytes": 1101,
+      "sha256": "babd862c7de660b7864a6909417a77444a84743de8a7d0f788c0a9dd2f8a838a",
+      "git_blob": "100c96eac612e44c70aaa9a709d16b76578936ee",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/43599a7995ddea921df8632d53904b58f79f96aa/client/Business/BusinessMain.MobileEquipmentInspection.cs"
+    },
+    {
+      "repository_path": "shared/MobileEquipmentInspection.cs",
+      "bytes": 647,
+      "sha256": "088fe23e383b80ec0c3e5ac3b8c3c74986552ea58fba7413159255318131cf98",
+      "git_blob": "d6c9ba623f0891b1e7e5635e244b3e0db1fd82b7",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/43599a7995ddea921df8632d53904b58f79f96aa/shared/MobileEquipmentInspection.cs"
+    },
+    {
+      "repository_path": "client/UI/GameUi.MobileEquipment.cs",
+      "bytes": 11530,
+      "sha256": "ad0b7b3c0f3ea242d516e527aec0f95fa772cb176bb0e562d428c813f3a5ae0b",
+      "git_blob": "50a64a285d650eae716bff2411317d4cd9fa2dd7",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/4a58e6a3d03f4e07eba09ee023925611363aeff3/client/UI/GameUi.MobileEquipment.cs"
+    },
+    {
+      "repository_path": "client/UI/GameUi.SourcePanels.cs",
+      "bytes": 7460,
+      "sha256": "6b7872a7c8e1b4716c6f6c941f93a400af374d5ae0f83759dc69d33bcd116cbe",
+      "git_blob": "7a0dad9d389695de9417c9bea9b5f3a5c7a75d72",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/4a58e6a3d03f4e07eba09ee023925611363aeff3/client/UI/GameUi.SourcePanels.cs"
+    },
+    {
+      "repository_path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "bytes": 35051,
+      "sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+      "git_blob": "13b3ab05163911ef89758e5f9765fa4d834ff5ad",
+      "official_url": "https://github.com/balbalbal-tech/xinWuLin/blob/4a58e6a3d03f4e07eba09ee023925611363aeff3/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs"
+    }
+  ],
+  "slices": [
+    {
+      "start_byte": 3611,
+      "end_byte": 4646,
+      "bytes": 1035,
+      "sha256": "38815b42a7d3f993bc5ab87fcbce040b5b3af96f9230eab56d6166ff7d283f97",
+      "target": "Formatter.cs",
+      "mode": "wrapped",
+      "prefix": "using Jianxia2.Shared;\nnamespace Jianxia2.Client.Networking.MobileBootstrap;\n",
+      "suffix": "",
+      "repository_path": "client/Networking/MobileBootstrap/MobileBootstrapClient.EquipmentInspection.cs"
+    },
+    {
+      "start_byte": 219,
+      "end_byte": 293,
+      "bytes": 74,
+      "sha256": "43ebf1e81dc1cbd9b71557bea2af0c59b018acd4c2aac573409e71254277000a",
+      "target": "LoadState.cs",
+      "mode": "wrapped",
+      "prefix": "namespace Jianxia2.Client.Networking.MobileBootstrap;\n",
+      "suffix": "",
+      "repository_path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs"
+    },
+    {
+      "start_byte": 877,
+      "end_byte": 1070,
+      "bytes": 193,
+      "sha256": "be0979d668aaff155874d14ddfff6af5bbb313f33572e04b6e96fed5d3289fcd",
+      "target": "UiBoundary.cs",
+      "mode": "contained",
+      "repository_path": "client/UI/GameUi.MobileEquipment.cs",
+      "text": "    public bool MobileEquipmentOpen=>Page==\"adventure\"&&_section==\"mobile-equipment\"&&ModalOpen&&_mobileEquipmentPanel is {} p&&GodotObject.IsInstanceValid(p)&&ReferenceEquals(p,_sourcePanel);\n"
+    },
+    {
+      "start_byte": 239,
+      "end_byte": 355,
+      "bytes": 116,
+      "sha256": "49ffa102382d517e88574a73c0f330651810a9801590a1b21dc93c5e45487619",
+      "target": "UiBoundary.cs",
+      "mode": "contained",
+      "repository_path": "client/UI/GameUi.SourcePanels.cs",
+      "text": "    private static IEnumerable<Control> Tree(Control root)=>new[]{root}.Concat(SourcePrefabView.Descendants(root));\n"
+    },
+    {
+      "start_byte": 932,
+      "end_byte": 1167,
+      "bytes": 235,
+      "sha256": "665dc8c5af281e0021130a15d3be3c8aada01f207ed8730e3f4ccad47d3df156",
+      "target": "UiBoundary.cs",
+      "mode": "contained",
+      "repository_path": "client/UI/GameUi.SourcePanels.cs",
+      "text": "    private static Button? FirstButton(Control root){var button=root.GetChildren().OfType<Button>().FirstOrDefault()??Tree(root).OfType<Button>().FirstOrDefault();if(button!=null)button.MouseFilter=MouseFilterEnum.Stop;return button;}\n"
+    }
+  ]
+}

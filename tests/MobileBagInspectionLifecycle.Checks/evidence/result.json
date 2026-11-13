@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "READONLY_EQUIPMENT_UI_CONTRACT_PASSED",
+  "checks": [
+    "capability_and_single_open",
+    "stale_bag_entry_fences",
+    "reparented_description_reference",
+    "loading_never_reissues",
+    "confirmed_updates_retained_label_and_scroll",
+    "same_text_preserves_scroll",
+    "explicit_refresh_withdraws_old_display",
+    "local_refusal_can_retry",
+    "close_retires_current_tip",
+    "old_tip_callbacks_do_not_touch_replacement",
+    "authority_changes_withdraw_without_auto_read",
+    "tooltip_subscription_and_hidden_resize"
+  ],
+  "check_count": 12,
+  "observations": [
+    {
+      "Label": "capability_and_single_open",
+      "Assertions": 5
+    },
+    {
+      "Label": "stale_bag_entry_fences",
+      "Assertions": 6
+    },
+    {
+      "Label": "reparented_description_reference",
+      "Assertions": 5
+    },
+    {
+      "Label": "loading_never_reissues",
+      "Assertions": 4
+    },
+    {
+      "Label": "confirmed_updates_retained_label_and_scroll",
+      "Assertions": 4
+    },
+    {
+      "Label": "same_text_preserves_scroll",
+      "Assertions": 3
+    },
+    {
+      "Label": "explicit_refresh_withdraws_old_display",
+      "Assertions": 5
+    },
+    {
+      "Label": "local_refusal_can_retry",
+      "Assertions": 3
+    },
+    {
+      "Label": "close_retires_current_tip",
+      "Assertions": 4
+    },
+    {
+      "Label": "old_tip_callbacks_do_not_touch_replacement",
+      "Assertions": 3
+    },
+    {
+      "Label": "authority_changes_withdraw_without_auto_read",
+      "Assertions": 13
+    },
+    {
+      "Label": "tooltip_subscription_and_hidden_resize",
+      "Assertions": 6
+    }
+  ],
+  "error": null,
+  "native_executed": false,
+  "network_executed": false,
+  "production_changed": false,
+  "scope": "Whole production inspection UI/display/DTO plus exact formatter, enum and helpers. Explicit managed Godot/Prefab/equipment-state collaborators, no original constructor/GetImage, TCP/Auth/Store or server writes. Not native lifecycle, font layout, admission or full Client validation."
+}

@@ -1,0 +1,57 @@
+{
+  "status": "PASSED",
+  "scope": "Whole production inspection UI/display/DTO plus exact formatter, enum and helpers. Explicit managed Godot/Prefab/equipment-state collaborators, no original constructor/GetImage, TCP/Auth/Store or server writes. Not native lifecycle, font layout, admission or full Client validation.",
+  "started_utc": "2026-11-13T12:08:02Z",
+  "completed_utc": "2026-11-13T12:08:04Z",
+  "seconds": 1.843,
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "original_receipt_sha256": "e117fab9610badb6df43de1e87c5cb8d0709339afd79f8e3b703c53aa504711f",
+  "commands": [
+    {
+      "name": "fixture-csc",
+      "exit_code": 0,
+      "seconds": 1.357,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout": "fixture-csc.stdout.log",
+      "stderr": "fixture-csc.stderr.log"
+    },
+    {
+      "name": "fixture-run",
+      "exit_code": 0,
+      "seconds": 0.152,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "a82d144d294b9e13ceec2b44a3af2ff116c260e45040b8f658dc0aa7267aef80",
+      "stdout_sha256": "c2a3207be068773a3fa8a60e3e124c2c3874036e92c75a824fc0085faf39a5ea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 501,
+      "stderr_bytes": 0,
+      "stdout": "fixture-run.stdout.log",
+      "stderr": "fixture-run.stderr.log"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Fixture.dll",
+      "bytes": 54272,
+      "sha256": "a82d144d294b9e13ceec2b44a3af2ff116c260e45040b8f658dc0aa7267aef80"
+    },
+    {
+      "path": "Fixture.pdb",
+      "bytes": 21728,
+      "sha256": "a1812e967d5e00bdf71e6456686a531d5f4629cf7e0a5c1622639fd549568821"
+    },
+    {
+      "path": "result.json",
+      "bytes": 2043,
+      "sha256": "5186b237455a901d39eeed3ae57ab8e3d91fdd4f42c47071f2629a9961f77b0c"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "commands": [
+    {
+      "name": "fixture-csc",
+      "argv": [
+        "$DOTNET/dotnet",
+        "$DOTNET/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@$WINDOW/fixture.rsp"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "name": "fixture-run",
+      "argv": [
+        "$DOTNET/dotnet",
+        "$WINDOW/Fixture.dll",
+        "$WINDOW/result.json"
+      ],
+      "timeout_seconds": 15
+    }
+  ],
+  "environment": {
+    "PATH": "$DOTNET:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "DOTNET_ROOT": "$DOTNET",
+    "DOTNET_MULTILEVEL_LOOKUP": "0",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "1",
+    "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+    "MSBUILDDISABLENODEREUSE": "1",
+    "DOTNET_EnableDiagnostics": "0",
+    "COMPlus_EnableDiagnostics": "0",
+    "DOTNET_GCHeapHardLimit": "20000000",
+    "DOTNET_PROCESSOR_COUNT": "1",
+    "HOME": "$WINDOW/home",
+    "DOTNET_CLI_HOME": "$WINDOW/dotnet-home",
+    "XDG_CONFIG_HOME": "$WINDOW/xdg-config",
+    "XDG_DATA_HOME": "$WINDOW/xdg-data",
+    "XDG_CACHE_HOME": "$WINDOW/xdg-cache",
+    "XDG_RUNTIME_DIR": "$WINDOW/xdg-runtime",
+    "TMPDIR": "$WINDOW/tmp",
+    "TMP": "$WINDOW/tmp",
+    "TEMP": "$WINDOW/tmp",
+    "NUGET_PACKAGES": "$WINDOW/packages",
+    "NUGET_HTTP_CACHE_PATH": "$WINDOW/nuget-http"
+  },
+  "expected_outputs": [
+    "$WINDOW/Fixture.dll",
+    "$WINDOW/Fixture.pdb",
+    "$WINDOW/result.json"
+  ],
+  "whole_timeout_seconds": 60,
+  "scope": "Whole production inspection UI/display/DTO plus exact formatter, enum and helpers. Explicit managed Godot/Prefab/equipment-state collaborators, no original constructor/GetImage, TCP/Auth/Store or server writes. Not native lifecycle, font layout, admission or full Client validation.",
+  "original_plan_sha256": "832b0620fcf1188cc40c34e779d88d9bae726b72fd53da8ec11363f63cd15845",
+  "inputs_count": 392,
+  "projection": "Selected original PLAN fields with fixed $DOTNET/$WINDOW tokens. The original 392-pin full manifest is not reproduced here; source/toolchain/fixture identities are in the accompanying manifests. Not a byte-exact original plan."
+}

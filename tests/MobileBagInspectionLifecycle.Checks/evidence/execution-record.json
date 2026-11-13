@@ -1,0 +1,22 @@
+{
+  "original_calls_sha256": "539d1bbfa6ab3a25dbdf60dc47b5e114349714ccdfa29e173759a47a1810f936",
+  "projection": "Selected original launch and terminal fields. Fixed public tokens replace host paths; approval text, tool/session identifiers and unrelated preflight/reader calls are omitted. Not byte-exact original calls, not another execution.",
+  "launch": {
+    "command": "python3 -B $RUNNER $WINDOW/PLAN.json 832b0620fcf1188cc40c34e779d88d9bae726b72fd53da8ec11363f63cd15845",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000,
+    "result_state": "RUNNING_SESSION_RETURNED",
+    "stdout": "",
+    "wall_time_seconds": 1.001081917
+  },
+  "terminal": {
+    "exit_code": 0,
+    "wall_time_seconds": 1.5723e-05,
+    "summary": {
+      "status": "PASSED",
+      "receipt": "$WINDOW/MANAGED-RECEIPT.json",
+      "sha256": "e117fab9610badb6df43de1e87c5cb8d0709339afd79f8e3b703c53aa504711f",
+      "seconds": 1.843
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "scope": "Whole production inspection UI/display/DTO plus exact formatter, enum and helpers. Explicit managed Godot/Prefab/equipment-state collaborators, no original constructor/GetImage, TCP/Auth/Store or server writes. Not native lifecycle, font layout, admission or full Client validation.",
+  "production_changes": 0,
+  "checks": [
+    "capability_and_single_open",
+    "stale_bag_entry_fences",
+    "reparented_description_reference",
+    "loading_never_reissues",
+    "confirmed_updates_retained_label_and_scroll",
+    "same_text_preserves_scroll",
+    "explicit_refresh_withdraws_old_display",
+    "local_refusal_can_retry",
+    "close_retires_current_tip",
+    "old_tip_callbacks_do_not_touch_replacement",
+    "authority_changes_withdraw_without_auto_read",
+    "tooltip_subscription_and_hidden_resize"
+  ],
+  "assertion_counts": [
+    5,
+    6,
+    5,
+    4,
+    4,
+    3,
+    5,
+    3,
+    4,
+    3,
+    13,
+    6
+  ],
+  "whole_compiled_sources": [
+    "client/UI/GameUi.MobileEquipmentInspection.cs",
+    "client/UI/MobileBagInspectionDisplay.cs",
+    "shared/MobileEquipmentInspection.cs"
+  ],
+  "fixture_sources": [
+    {
+      "relative": "Formatter.cs",
+      "bytes": 1112,
+      "sha256": "8d0f581a14f6bd7e4527c14d57cc03b5da3befdbcd0432fde947317eff6537e8"
+    },
+    {
+      "relative": "LoadState.cs",
+      "bytes": 128,
+      "sha256": "76787a0b7047d0c47439602e23dac15e6817089f96d9d5af57ee3b8bf532ac09"
+    },
+    {
+      "relative": "GodotFixture.cs",
+      "bytes": 5558,
+      "sha256": "d95e008f8c77c6896e48341dd2202ebc36c383ab39abaf45f88238df3373c8dc"
+    },
+    {
+      "relative": "UiBoundary.cs",
+      "bytes": 8041,
+      "sha256": "c42c4ac082fb157085807608eca33606acdd072fcfd05482d9f5e4838a303474"
+    },
+    {
+      "relative": "Checks.cs",
+      "bytes": 11410,
+      "sha256": "ea57e45b50ad8eae631c6209f346615f1f422c8e23551e2ada892b87d4a12c6b"
+    },
+    {
+      "relative": "Program.cs",
+      "bytes": 1197,
+      "sha256": "36ea802653536296ad3662043b94b40b4a62192e3a7a1d23d00ccc8388713114"
+    },
+    {
+      "relative": "GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f"
+    }
+  ],
+  "runtimeconfig": {
+    "runtimeOptions": {
+      "tfm": "net8.0",
+      "framework": {
+        "name": "Microsoft.NETCore.App",
+        "version": "8.0.34"
+      },
+      "rollForward": "Disable"
+    }
+  }
+}
