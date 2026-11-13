@@ -9,3 +9,9 @@ Candidate production scope: one new pure NewInventoryOriginalSlotProjection help
 Only source metadata mapping is tested. Not native rendering, complete Main, TCP, original running client, current equip permission, or full client acceptance. Source readers from fixed jian2Code28a9 are not byte-identical to earlier Unity reader snapshot; fiveuint layout and table identities are explicit. No worlddb binary, image assets, credentials, runtime saves or random owner data included.
 
 AUDIT-AND-PURE-PLAN.md preserves the pre-run plan wording; current status is the actual first01 log above. No new native target and no paused40MiB refresh rerun.
+
+## Publication clarification (2026-11-13)
+
+The candidate/unapplied wording above records the package's earlier preparation state, not the current repository status. The production slot metadata helper and its narrow Details integration were published in [1f702be4](https://github.com/balbalbal-tech/xinWuLin/commit/1f702be4f343ec29b5db902e9781f8b1c2fba422). That commit is an ancestor of the checked main snapshot `ffe1a91db3f04ca39851a3eb9355c8dc447a3d0a`; the current [`NewInventoryOriginalSlotProjection.cs`](../../client/Business/Inventory/NewInventoryOriginalSlotProjection.cs) bytes equal that published version.
+
+This clarification does not rerun or expand the historical checks. Original metadata remains informational, not a current use/equip permission, original server admission result, or native/Main acceptance. All earlier preparation and test limitations above are retained.
