@@ -1,0 +1,78 @@
+{
+  "window_root": "@WINDOW@",
+  "sdk_dotnet": "@SDK@/dotnet",
+  "commands": [
+    {
+      "name": "before_compile",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@WINDOW@/before.rsp"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "name": "before_checks",
+      "argv": [
+        "@SDK@/dotnet",
+        "@WINDOW@/before.dll"
+      ],
+      "timeout_seconds": 15
+    },
+    {
+      "name": "candidate_compile",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@WINDOW@/candidate.rsp"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "name": "candidate_checks",
+      "argv": [
+        "@SDK@/dotnet",
+        "@WINDOW@/candidate.dll"
+      ],
+      "timeout_seconds": 15
+    }
+  ],
+  "environment": {
+    "PATH": "@SDK@:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "DOTNET_ROOT": "@SDK@",
+    "HOME": "@WINDOW@/home",
+    "DOTNET_CLI_HOME": "@WINDOW@/home",
+    "XDG_CONFIG_HOME": "@WINDOW@/xdg-config",
+    "XDG_DATA_HOME": "@WINDOW@/xdg-data",
+    "XDG_CACHE_HOME": "@WINDOW@/xdg-cache",
+    "XDG_RUNTIME_DIR": "@WINDOW@/xdg-runtime",
+    "TMPDIR": "@WINDOW@/tmp",
+    "TMP": "@WINDOW@/tmp",
+    "TEMP": "@WINDOW@/tmp",
+    "NUGET_PACKAGES": "@WINDOW@/packages",
+    "NUGET_HTTP_CACHE_PATH": "@WINDOW@/nuget-http",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_MULTILEVEL_LOOKUP": "0",
+    "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "1",
+    "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+    "MSBUILDDISABLENODEREUSE": "1",
+    "DOTNET_EnableDiagnostics": "0",
+    "DOTNET_GCHeapHardLimit": "10000000"
+  },
+  "expected_outputs": [
+    "@WINDOW@/before.dll",
+    "@WINDOW@/before.pdb",
+    "@WINDOW@/candidate.dll",
+    "@WINDOW@/candidate.pdb"
+  ],
+  "whole_timeout_seconds": 120,
+  "scope": "NEW explicit Prepared ignored-receipt feedback: 2 before gaps / 8 candidate checks, whole real partial/helper with exact Shared DTOs; explicit managed UI, reservation, transport and clock-value doubles. No fullMain/native/Host/network/701/Auth/Store/resources/Git; no OS-isolation claim.",
+  "historical_input_pins": 395,
+  "input_record": "INPUTS.json"
+}

@@ -1,0 +1,5 @@
+# Prepared ignored-reply feedback
+Only the actual Open/Enabled negotiation transitions may update the header when the unchanged helper returns null. Old cancel ACKs cannot overwrite a new Prepare wait, and repeated terminal replies cannot overwrite confirmed feedback. Real initial Open and server-disabled denial retain their messages.
+Evidence: 2 before expected gaps +8 candidate checks, four stages0/3.008s. Fixedf28 known API compile-only passed38.869s with1537+1sources,2480generated,12info/0warnings/errors. Actual source/helper, DTO validation, explicit doubles, raw hashes and exact logs are in tests/PreparedIgnoredFeedback.Checks.
+This is a NEW client feedback fix, not original parity, native input, network or real All31 settlement. The30,000ms response wait and300ms protocol preparation duration are unchanged.
+The same batch archives Timeout39's original candidate and minimally adjusts its default recorded-evidence reader; strict --repo still rejects the newer source. Historical4+17, Stop35 and native tests were not rerun. All old failures remain documented.

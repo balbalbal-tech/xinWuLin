@@ -1,0 +1,100 @@
+{
+  "fixed_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "official_reads": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4249,
+      "sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b",
+      "git_blob": "44f5764ab0b5baa6f85aacc4d5b2145d102b6ffd",
+      "official_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d"
+    },
+    {
+      "path": "client/Business/NewPreparedStrikeClientState.cs",
+      "bytes": 7405,
+      "sha256": "60bc74a03acad669e95617a960db8ec453214a494d6624b6e599883865c8d8cf",
+      "git_blob": "1ab2600e7ae9eb8e88aa0a9494a506c8c3c640bd",
+      "official_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeClient/Probe.cs",
+      "bytes": 9749,
+      "sha256": "1daf7684751bec2f43fbfb4bc02e7a988a75d778b3096670f3d417d9575cb619",
+      "git_blob": "06d84c8e8e6b78a8e9b8e7f02a7bb305e4d97bc4",
+      "official_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeClient/StaticAudit.cs",
+      "bytes": 2214,
+      "sha256": "24069feec16b39998649f0b2a13a15b3fd03923a1734b8b14768eec528bdbd26",
+      "git_blob": "17875f6f8edcc6de72ea7d6f12f6f16c2f1dc411",
+      "official_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/KeyDispatchProbe.cs",
+      "bytes": 5915,
+      "sha256": "7fdf5dad2363a7d009433e4a243cfa5f23382fc681a2f1bc18e5c8d84eb86d22",
+      "git_blob": "4ee05a15df533c755fc1d50740890d93726f6fa7",
+      "official_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/FixtureContext.cs",
+      "bytes": 6912,
+      "sha256": "a6824ec73e647b67f4b2c0a2370e4d7b04ae74db9f23257ac59a70aa5533d16a",
+      "git_blob": "6b2229da18f34e8c4835f7287268624eb1dfcc2a",
+      "official_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d"
+    }
+  ],
+  "compile_files": [
+    {
+      "file": "fixture/BeforePrepared.cs",
+      "historical_path": "@SOURCE@/reference/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4249,
+      "sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b"
+    },
+    {
+      "file": "../../client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "historical_path": "@SOURCE@/candidate/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4420,
+      "sha256": "1f7c5fa4006fbc5ca21cd133234254f2b81719f61fc52c8e5119895490ac5547"
+    },
+    {
+      "file": "fixture/PreparedState.cs",
+      "historical_path": "@SOURCE@/reference/client/Business/NewPreparedStrikeClientState.cs",
+      "bytes": 7405,
+      "sha256": "60bc74a03acad669e95617a960db8ec453214a494d6624b6e599883865c8d8cf"
+    },
+    {
+      "file": "fixture/Facade.cs",
+      "historical_path": "@SOURCE@/fixture/Facade.cs",
+      "bytes": 8008,
+      "sha256": "2ef3dd43a3d01f37441b40db69502e1128d10da90eafecdb471303d2af30d1a8"
+    },
+    {
+      "file": "fixture/Program.cs",
+      "historical_path": "@SOURCE@/fixture/Program.cs",
+      "bytes": 5634,
+      "sha256": "bce873dbdf54d595d62373e16199f5e9a1ff2864be624a45f2db2fd95b0a57e8"
+    },
+    {
+      "file": "fixture/GlobalUsings.cs",
+      "historical_path": "@SOURCE@/fixture/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    }
+  ],
+  "compile_sources_each": 5,
+  "before_labels": [
+    "before_old_cancel_ack_overwrites_new_prepare_wait_only",
+    "before_duplicate_terminal_overwrites_confirmed_terminal_only"
+  ],
+  "candidate_labels": [
+    "old_cancel_ack_preserves_new_prepare_wait_and_pending",
+    "current_prepare_reply_still_updates_feedback",
+    "duplicate_terminal_preserves_terminal_feedback_without_reimport",
+    "real_open_false_to_true_retains_negotiated_feedback",
+    "first_real_denial_true_to_false_retains_rejection",
+    "never_opened_false_state_ignores_uncorrelated_denial",
+    "retired_false_state_ignores_old_open_denial",
+    "duplicate_open_has_no_new_handshake_write"
+  ]
+}

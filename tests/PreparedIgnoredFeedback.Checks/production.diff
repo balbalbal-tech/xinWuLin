@@ -1,0 +1,18 @@
+--- a/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs
++++ b/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs
+@@ -60,8 +60,14 @@
+  {
+   if(options?.PreparedStrikeEnabled!=true)throw new InvalidDataException("prepared_reply_without_explicit_mode");
+   if(PreparedOwner is not{} current)return;
++  bool wasOpened=preparedClient.Opened,wasEnabled=preparedClient.Enabled;
+   var state=preparedClient.Accept(current,reply);
+-  if(state is null){status.Text=preparedClient.Opened?"NEW训练准备攻击已协商：2准备，3请求取消；非原版技能":preparedClient.Code;return;}
++  if(state is null)
++  {
++   if((!wasOpened&&preparedClient.Opened)||(wasEnabled&&!preparedClient.Enabled))
++    status.Text=preparedClient.Opened?"NEW训练准备攻击已协商：2准备，3请求取消；非原版技能":preparedClient.Code;
++   return;
++  }
+   if(state.Phase=="Cancelled")
+   {
+    if(all31Scope is null||!all31Client.CancelPreparedReservation(all31Scope,state.AttackSequence))throw new InvalidDataException("prepared_cancel_reservation");

@@ -1,0 +1,46 @@
+{
+  "status": "PASSED",
+  "scope": "Clean published f28 with sole Prepared null-feedback flag transition. Published pagination/Viewed/empty model/crafting hint retained. Known-source csc and official Godot generator compile-only, no DLL/native/Main/Host/network/Auth/Store/resources execution. Former library overall Client OOM remains failed.",
+  "plan_sha256": "b0d6b15d32835c5f2504201e44e07ad48a0f8b694e43a115649d7235d9e8da92",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T13:39:21Z",
+  "commands": [
+    {
+      "name": "client_compile_only",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@API_WINDOW@/client.rsp"
+      ],
+      "stdout": "@API_WINDOW@/client_compile_only.stdout.log",
+      "stderr": "@API_WINDOW@/client_compile_only.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 5,
+      "exit_code": 0,
+      "seconds": 38.533,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "d1ced2b9a5e36b4e5e5fa44eab7fb718e934c845cbd94f37f3bbfc5a357b2390",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3845,
+      "stderr_bytes": 0
+    }
+  ],
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "@API_WINDOW@/Jianxia2.Client.dll",
+      "bytes": 17017344,
+      "sha256": "065202294c4e193613c7004ca352af434172326a5c4bdbc18b44a98bde9a48b2"
+    },
+    {
+      "path": "@API_WINDOW@/Jianxia2.Client.pdb",
+      "bytes": 9288204,
+      "sha256": "59531fa4f64e714f9b817399a6e4cc556a652294a8ad0ba5e75782199cda9207"
+    }
+  ],
+  "seconds": 38.869,
+  "completed_utc": "2026-11-13T13:40:00Z"
+}

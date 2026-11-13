@@ -20,7 +20,7 @@ def check(repo=None,record=None):
  for row in b['compile_files']:
   p=T/row['file'];raw=p.read_bytes();assert len(raw)==row['bytes']and h(raw)==row['sha256'],row['file']
  before=(T/'fixture/BeforePrepared.cs').read_bytes()
- candidate=(T/'../../client/Business/New_ConfiguredWorldMain.PreparedStrike.cs').read_bytes()
+ candidate=(T/'fixture/RecordedPrepared.cs').read_bytes()
  assert before.count(b['old_line'].encode())==1
  assert before.replace(b['old_line'].encode(),b['new_line'].encode())==candidate
  assert len(b['compile_sources']['before'])==len(b['compile_sources']['candidate'])==7

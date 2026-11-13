@@ -1,0 +1,5 @@
+{
+  "path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+  "old": "  var state=preparedClient.Accept(current,reply);\n  if(state is null){status.Text=preparedClient.Opened?\"NEW训练准备攻击已协商：2准备，3请求取消；非原版技能\":preparedClient.Code;return;}",
+  "replacement": "  bool wasOpened=preparedClient.Opened,wasEnabled=preparedClient.Enabled;\n  var state=preparedClient.Accept(current,reply);\n  if(state is null)\n  {\n   if((!wasOpened&&preparedClient.Opened)||(wasEnabled&&!preparedClient.Enabled))\n    status.Text=preparedClient.Opened?\"NEW训练准备攻击已协商：2准备，3请求取消；非原版技能\":preparedClient.Code;\n   return;\n  }"
+}

@@ -1,0 +1,68 @@
+{
+  "raw_sha256": "8d76bb4d7c8948308e34de4c1ee10eaa77dd4ebc613327021a00156da25a61c4",
+  "projection": "path-token projection; execution-policy fields omitted; NOT byte-identical raw calls",
+  "calls": {
+    "exec": {
+      "arguments": {
+        "cmd": "python3 -B @RUNNER@ @API_WINDOW@/PLAN.json b0d6b15d32835c5f2504201e44e07ad48a0f8b694e43a115649d7235d9e8da92",
+        "workdir": "@API_WINDOW@",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "result": {
+        "chunk_id": "8707cf",
+        "wall_time_seconds": 1.00133554,
+        "session_id": 86265,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "polls": [
+      {
+        "arguments": {
+          "session_id": 86265,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 3000
+        },
+        "result": {
+          "chunk_id": "779b6c",
+          "wall_time_seconds": 5.00121474,
+          "session_id": 86265,
+          "original_token_count": 0,
+          "output": ""
+        }
+      },
+      {
+        "arguments": {
+          "session_id": 86265,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 3000
+        },
+        "result": {
+          "chunk_id": "4ea323",
+          "wall_time_seconds": 5.000413123,
+          "session_id": 86265,
+          "original_token_count": 0,
+          "output": ""
+        }
+      },
+      {
+        "arguments": {
+          "session_id": 86265,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 3000
+        },
+        "result": {
+          "chunk_id": "a45f76",
+          "wall_time_seconds": 1.6535e-05,
+          "exit_code": 0,
+          "original_token_count": 71,
+          "output": "{\"status\": \"PASSED\", \"receipt\": \"@API_WINDOW@/MANAGED-RECEIPT.json\", \"sha256\": \"eb37b1be419b2f99b934b4b8995b6c3719e0724c730c58dfce8409ea4583563c\", \"seconds\": 38.869}\n"
+        }
+      }
+    ]
+  }
+}

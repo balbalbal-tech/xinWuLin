@@ -1,0 +1,35 @@
+{
+  "original_actual_check_sha256": "e433d23c0cb49084535688252b110a5c4b921cadadccfcb086eb835a04a06b41",
+  "source_graph": {
+    "fixed_ref": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+    "known_files": 1843,
+    "Client_cs": 1537,
+    "Shared_cs": 302,
+    "candidate_delta": [
+      "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs"
+    ],
+    "current_base_manifest_sha256": "81b0116fb7b12fe1c96e977f6e4758e5167fdac896ea2424337f77218343b513",
+    "source_manifest_sha256": "5b478d7f60898de01249bdd16ba9a76c7d8e62dcce31bdf0b8596a2448f1926f",
+    "source_freeze_sha256": "f99e3fb5357360bb246383872b9af1750dcb93038f7af462e34543b5ad7f9d7c"
+  },
+  "generated_count": 2480,
+  "generated_inventory_sha256": "1c999eca87fdd40cac73de4af118bb501bc64d0629cbdf93a71f2d8d633ebe0a",
+  "generator_roles": {
+    "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+    "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+    "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+    "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+    "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+    "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+    "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+  },
+  "references": 167,
+  "wrapper_sources": 1,
+  "csc_seconds": 38.533,
+  "scope": {
+    "raw_PDB_binding": false,
+    "output_executed": false,
+    "native": false,
+    "full_resources": false
+  }
+}

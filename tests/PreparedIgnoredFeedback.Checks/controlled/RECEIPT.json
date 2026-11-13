@@ -1,0 +1,115 @@
+{
+  "status": "PASSED",
+  "scope": "NEW explicit Prepared ignored-receipt feedback: 2 before gaps / 8 candidate checks, whole real partial/helper with exact Shared DTOs; explicit managed UI, reservation, transport and clock-value doubles. No fullMain/native/Host/network/701/Auth/Store/resources/Git; no OS-isolation claim.",
+  "plan_sha256": "c89e05fe27871308833c59c6ded4f4e636e84189748338d21cd629bbab3da60b",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T13:27:05Z",
+  "commands": [
+    {
+      "name": "before_compile",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@WINDOW@/before.rsp"
+      ],
+      "stdout": "@WINDOW@/before_compile.stdout.log",
+      "stderr": "@WINDOW@/before_compile.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 5,
+      "exit_code": 0,
+      "seconds": 1.162,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "before_checks",
+      "argv": [
+        "@SDK@/dotnet",
+        "@WINDOW@/before.dll"
+      ],
+      "stdout": "@WINDOW@/before_checks.stdout.log",
+      "stderr": "@WINDOW@/before_checks.stderr.log",
+      "executed_input_sha256": "9caa6a7d86dc0fdcd0fc03b56434e1608506d552a8fd920362076341bae4142c",
+      "pid": 29,
+      "exit_code": 0,
+      "seconds": 0.202,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "df2dc0ae7a383caa7b922a31e612cea420246c89b6ff7c3f30fa930fd83282a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 159,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "candidate_compile",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@WINDOW@/candidate.rsp"
+      ],
+      "stdout": "@WINDOW@/candidate_compile.stdout.log",
+      "stderr": "@WINDOW@/candidate_compile.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 34,
+      "exit_code": 0,
+      "seconds": 0.955,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "candidate_checks",
+      "argv": [
+        "@SDK@/dotnet",
+        "@WINDOW@/candidate.dll"
+      ],
+      "stdout": "@WINDOW@/candidate_checks.stdout.log",
+      "stderr": "@WINDOW@/candidate_checks.stderr.log",
+      "executed_input_sha256": "21494d6e4ded058f12dc99d03599e373bf6439c5a26d91a3a0185714336114b1",
+      "pid": 57,
+      "exit_code": 0,
+      "seconds": 0.151,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "aff13f1c3267ed16ff3d3d2e2a256aefe98754be2ede3593a160e14c52a4d08a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 495,
+      "stderr_bytes": 0
+    }
+  ],
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "@WINDOW@/before.dll",
+      "bytes": 37376,
+      "sha256": "9caa6a7d86dc0fdcd0fc03b56434e1608506d552a8fd920362076341bae4142c"
+    },
+    {
+      "path": "@WINDOW@/before.pdb",
+      "bytes": 26568,
+      "sha256": "7f4389ba4d0ecce2bf843a8df4fd32d3e6e1ccd9eb0cc8a8da9bd5a3ce46d5c2"
+    },
+    {
+      "path": "@WINDOW@/candidate.dll",
+      "bytes": 39424,
+      "sha256": "21494d6e4ded058f12dc99d03599e373bf6439c5a26d91a3a0185714336114b1"
+    },
+    {
+      "path": "@WINDOW@/candidate.pdb",
+      "bytes": 26936,
+      "sha256": "288a4cff5b95e77380cf87fed8eff785ef0a93d6386e366e5d1a83776759bf31"
+    }
+  ],
+  "seconds": 3.008,
+  "completed_utc": "2026-11-13T13:27:08Z"
+}

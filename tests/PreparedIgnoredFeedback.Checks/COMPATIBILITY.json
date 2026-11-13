@@ -1,0 +1,67 @@
+{
+  "status": "BOUNDED_SOURCE_COMPATIBILITY",
+  "old_timeout_reader_sha256": "48a71045b03b0a10a713e51fda893160f4cfc2c40aff990e1d2e2486b87a479f",
+  "new_timeout_reader_sha256": "6811c66049c6ac674df358e8daeaf422db61a16f3838e0883b673fdccacabc6a",
+  "old_record_sha256": "e704c182744865deeed747bbf81cfb0b17eb9a4977d4c2bf6bb0cd45bfc04439",
+  "new_record_sha256": "33d1290432dc5845c652f79319a86b077e186b05e31e82b186909fa05b42a63a",
+  "historical_candidate": {
+    "bytes": 4249,
+    "sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b",
+    "git_blob": "44f5764ab0b5baa6f85aacc4d5b2145d102b6ffd"
+  },
+  "old_default_original": {
+    "exit_code": 0,
+    "result": {
+      "recorded": "PASS",
+      "fixed_source": "UNCHECKED",
+      "before_expected_gap": 4,
+      "candidate": 17,
+      "known_API_compile_only": true,
+      "production_changes": 1,
+      "native": false,
+      "real_Fail_cleanup": false,
+      "portable_execution": "NOT_RUN"
+    }
+  },
+  "old_default_new_candidate_expected_reject": {
+    "exit_code": 1,
+    "error": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 78, in callcheck\n  File \"@AUDIT@/combat-prepared-feedback-publish-0a72bd7f-20261113-a1/compatibility-worktree/tests/PreparedResponseTimeout.Checks/validate_recorded.py\", line 21, in check\n    p=T/row['file'];raw=p.read_bytes();assert len(raw)==row['bytes']and h(raw)==row['sha256'],row['file']\n                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ../../client/Business/New_ConfiguredWorldMain.PreparedStrike.cs\n"
+  },
+  "new_default_same_record": {
+    "exit_code": 0,
+    "result": {
+      "recorded": "PASS",
+      "fixed_source": "UNCHECKED",
+      "before_expected_gap": 4,
+      "candidate": 17,
+      "known_API_compile_only": true,
+      "production_changes": 1,
+      "native": false,
+      "real_Fail_cleanup": false,
+      "portable_execution": "NOT_RUN"
+    }
+  },
+  "new_explicit_repo_candidate_expected_reject": {
+    "exit_code": 1,
+    "error": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 78, in callcheck\n  File \"@AUDIT@/combat-prepared-feedback-publish-0a72bd7f-20261113-a1/compatibility-worktree/tests/PreparedResponseTimeout.Checks/validate_recorded.py\", line 83, in check\n    data=(repo/row['path']).read_bytes();assert len(data)==row['bytes']and h(data)==row['sha256'],row['path']\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: client/Business/New_ConfiguredWorldMain.PreparedStrike.cs\n"
+  },
+  "stop35": {
+    "status": "RECORDED_CONTROLLED_EVIDENCE_VERIFIED",
+    "production_changes": 0,
+    "groups": 3,
+    "behavior_assertions": 15,
+    "dto_checks": 18,
+    "warning_count": 11,
+    "historical_pins": 411,
+    "portable_pins": 374,
+    "portable_status": "PREPARED_NOT_RUN",
+    "repository_source_verified": true,
+    "source_bindings": 25,
+    "negative_models": 7
+  },
+  "original_Prepared_StaticAudit": "Reads Candidates historical files and their compiled source manifest; no live Prepared consumer identity check; C# audit was read, not executed.",
+  "original_native": "Fixture and Probe read only; no native rerun.",
+  "SDK_run": false
+}

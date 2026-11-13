@@ -30,3 +30,7 @@ python3 -B tests/PreparedResponseTimeout.Checks/prepare_reproduction.py --sdk /p
 ```
 
 This only checks inputs and writes a new plan. It never downloads or starts anything. Its smaller operational pin set is not the historical 387-pin audit window. Running it later requires separate authorization; no portable execution or API reproduction is claimed. SDK, PE/PDB binaries, full canonical graph and engine resources are not distributed here.
+
+## Historical archive after Prepared feedback fix
+
+The default reader and prepare-only recipe now bind fixture/RecordedPrepared.cs (4249 bytes, SHA-256 867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b, original production Git blob 44f5764ab0b5baa6f85aacc4d5b2145d102b6ffd). This is byte-for-byte the source originally compiled, not a claim that the historical compiler read this new archive path. SOURCE-BINDINGS retains historical_path and all original hashes. Program, assertions, logs and receipt are unchanged. The old reader rejects the newer null-feedback candidate; the updated default validates the archived same record. Explicit --repo still requires the historical exact production identities and is expected to reject that newer candidate. Use the default command without --repo to inspect or prepare the historical 4+17 reproduction. This migration does not rerun those C# tests or prove their behavior on the newer candidate.
