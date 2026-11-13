@@ -1,0 +1,158 @@
+{
+  "status": "FIXED_ORIGINAL_SOURCE_NOT_RUNTIME",
+  "sources": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AppTime.cs",
+      "bytes": 1954,
+      "sha256": "6fcba2d0ff4e1415a3222b71b963bbd6b0ef3c66669e45e6c558fe352e068eac",
+      "git_blob": "45191fb1c1fc6ef3a05da6d95fe0bd8e3afa0339",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AppTime.cs",
+      "whole_text": "using System;\r\nusing UnityEngine;\r\n\r\npublic class AppTime\r\n{\r\n\tprivate int m_lastFrameCount;\r\n\r\n\tprivate float m_lastFameTime;\r\n\r\n\tprivate float m_deltaTime;\r\n\r\n\tprivate long OffsetServerTime;\r\n\r\n\tprivate int OffsetServerTZ;\r\n\r\n\tprivate TimeSpan OffsetServerTS;\r\n\r\n\tpublic static AppTime Instance { get; } = new AppTime();\r\n\r\n\tpublic float deltaTime\r\n\t{\r\n\t\tget\r\n\t\t{\r\n\t\t\tif (m_lastFrameCount != Time.frameCount)\r\n\t\t\t{\r\n\t\t\t\tm_lastFrameCount = Time.frameCount;\r\n\t\t\t\tfloat realtimeSinceStartup = MonotonicTime.realtimeSinceStartup;\r\n\t\t\t\tm_deltaTime = realtimeSinceStartup - m_lastFameTime;\r\n\t\t\t\tm_lastFameTime = realtimeSinceStartup;\r\n\t\t\t}\r\n\t\t\treturn m_deltaTime;\r\n\t\t}\r\n\t}\r\n\r\n\tpublic float surplusTime => MonotonicTime.realtimeSinceStartup - m_lastFameTime;\r\n\r\n\tpublic int lastframeCount => m_lastFrameCount;\r\n\r\n\tpublic float lastFrameTime => m_lastFameTime;\r\n\r\n\tpublic float deltaTimeView => m_deltaTime;\r\n\r\n\tpublic long StartServerTime { get; private set; }\r\n\r\n\tpublic long StartServerDayTime { get; private set; }\r\n\r\n\tpublic long RealServerTime\r\n\t{\r\n\t\tget\r\n\t\t{\r\n\t\t\treturn (DateTimeOffset.Now.ToUnixTimeMilliseconds() + OffsetServerTime) / 1000;\r\n\t\t}\r\n\t\tset\r\n\t\t{\r\n\t\t\tOffsetServerTime = value - DateTimeOffset.Now.ToUnixTimeMilliseconds();\r\n\t\t}\r\n\t}\r\n\r\n\tpublic long RealServerDayTime => CalcServerDayTime(RealServerTime);\r\n\r\n\tpublic DateTimeOffset RealServerDateTime => DateTimeOffset.Now.ToOffset(OffsetServerTS).AddMilliseconds(OffsetServerTime);\r\n\r\n\tpublic long CalcServerDayTime(long st)\r\n\t{\r\n\t\treturn st - (st - OffsetServerTZ) % 86400;\r\n\t}\r\n\r\n\tpublic void SetOffsetServerTZ(int tz)\r\n\t{\r\n\t\tOffsetServerTZ = tz;\r\n\t\tOffsetServerTS = new TimeSpan((long)(-tz) * 10000000L);\r\n\t}\r\n\r\n\tpublic void SetStartServerTime(long startServerTime)\r\n\t{\r\n\t\tStartServerTime = startServerTime;\r\n\t\tStartServerDayTime = CalcServerDayTime(startServerTime);\r\n\t}\r\n\r\n\tpublic int GetStartServerDays()\r\n\t{\r\n\t\treturn (int)((RealServerTime - StartServerDayTime) / 86400) + 1;\r\n\t}\r\n}\r\n"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "bytes": 162975,
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "git_blob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs",
+      "excerpts": [
+        {
+          "first_line": 349,
+          "text": "\tprivate SessionHandleStatus HandlePong(NetPacket pck)\r\n\t{\r\n\t\tpck.Read(out long value);\r\n\t\tAppTime.Instance.RealServerTime = value;\r\n\t\tGameSession.Instance.RefreshLatencyTime();\r\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\r\n\t}"
+        },
+        {
+          "first_line": 357,
+          "text": "\tprivate SessionHandleStatus HandleSyncTime(NetPacket pck)\r\n\t{\r\n\t\tpck.Read(out int value);\r\n\t\tAppTime.Instance.SetOffsetServerTZ(value);\r\n\t\tpck.Read(out long value2);\r\n\t\tAppTime.Instance.SetStartServerTime(value2);\r\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\r\n\t}"
+        },
+        {
+          "first_line": 2700,
+          "text": "\tprivate SessionHandleStatus HandleLifeSkillCostPointChanged(NetPacket pck)\r\n\t{\r\n\t\tpck.Read(out uint value);\r\n\t\tpck.Read(out uint value2);\r\n\t\tpck.Read(out uint value3);\r\n\t\tpck.Read(out uint value4);\r\n\t\tpck.Read(out uint _);\r\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.LifeSkillRefreshJLandQIValue, 0uL, value, value2, value3, value4);\r\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\r\n\t}"
+        },
+        {
+          "first_line": 2711,
+          "text": "\tprivate SessionHandleStatus HandleLifeSkillManufactureUpgrade(NetPacket pck)\r\n\t{\r\n\t\tpck.Read(out uint value);\r\n\t\tpck.Read(out uint value2);\r\n\t\tif (DBMgr.Instance.tblLifeSkillIcon.GetEntry(value).type == 2)\r\n\t\t{\r\n\t\t\tforeach (LifeGatherSkill value3 in DBMgr.Instance.tblLifeGatherSkill.GetSortTable().Values)\r\n\t\t\t{\r\n\t\t\t\tif (value3.belong == value && value3.level == value2)\r\n\t\t\t\t{\r\n\t\t\t\t\tstring itemName = TextMgr.GetItemName(value3.produce);\r\n\t\t\t\t\tChatInfoManager.Instance.AddServerChatMessage(TextMgr.Format(Text4UI.LIFESKILL_VIEW_NEW, itemName));\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tforeach (LifeMakingSkill value4 in DBMgr.Instance.tblLifeMakingSkill.GetHashTable().Values)\r\n\t\t\t{\r\n\t\t\t\tif (value4.belong == value && value4.level == value2)\r\n\t\t\t\t{\r\n\t\t\t\t\tstring itemName2 = TextMgr.GetItemName(value4.produce[0]);\r\n\t\t\t\t\tChatInfoManager.Instance.AddServerChatMessage(TextMgr.Format(Text4UI.LIFESKILL_VIEW_NEW, itemName2));\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\r\n\t}"
+        }
+      ],
+      "registrations": [
+        {
+          "line": 4389,
+          "text": "\t\thandlers_[4] = HandlePong;"
+        },
+        {
+          "line": 4390,
+          "text": "\t\thandlers_[5] = HandleSyncTime;"
+        },
+        {
+          "line": 4685,
+          "text": "\t\thandlers_[607] = HandleLifeSkillCostPointChanged;"
+        },
+        {
+          "line": 4686,
+          "text": "\t\thandlers_[608] = HandleLifeSkillManufactureUpgrade;"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LifeSkillDataGroup.cs",
+      "bytes": 6848,
+      "sha256": "5125a6125de6ac7bc4067df85ef64314e33248ca97169ba4869dac5547bae73f",
+      "git_blob": "4a2f17ccfc8f30641f4113d9afc722eee0d852d0",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LifeSkillDataGroup.cs",
+      "excerpts": [
+        {
+          "first_line": 93,
+          "text": "\tpublic void QueryLifeSkillInfoByType(uint type, Action cb)\r\n\t{\r\n\t\tdic_LifeSkillInfo.Clear();\r\n\t\tNetPacket netPacket = NetPacket.New(603);\r\n\t\tnetPacket.Write(type);\r\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, delegate(NetBuffer packge, bool eof)\r\n\t\t{\r\n\t\t\tif (Utils.BIT_ISSET(type, 1))\r\n\t\t\t{\r\n\t\t\t\tpackge.Read(out m_dailyAdded_JingLi);\r\n\t\t\t\tpackge.Read(out m_dailyAdded_QiLi);\r\n\t\t\t\tpackge.Read(out m_itemAdded_JingLi);\r\n\t\t\t\tpackge.Read(out m_itemAdded_QiLi);\r\n\t\t\t\tpackge.Read(out m_nextRecoverTime);\r\n\t\t\t}\r\n\t\t\tif (Utils.BIT_ISSET(type, 2))\r\n\t\t\t{\r\n\t\t\t\tpackge.Read(out uint value);\r\n\t\t\t\tfor (int i = 0; i < value; i++)\r\n\t\t\t\t{\r\n\t\t\t\t\tpackge.Read(out uint value2);\r\n\t\t\t\t\tpackge.Read(out uint value3);\r\n\t\t\t\t\tpackge.Read(out uint value4);\r\n\t\t\t\t\tif (!dic_LifeSkillInfo.ContainsKey(value2))\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\tSkilldata value5 = new Skilldata\r\n\t\t\t\t\t\t{\r\n\t\t\t\t\t\t\tskillid = value2,\r\n\t\t\t\t\t\t\tskillexp = value3,\r\n\t\t\t\t\t\t\tskilllevel = value4\r\n\t\t\t\t\t\t};\r\n\t\t\t\t\t\tdic_LifeSkillInfo[value2] = value5;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tif (Utils.BIT_ISSET(type, 3))\r\n\t\t\t{\r\n\t\t\t\tpackge.Read(out uint value6);\r\n\t\t\t\tfor (int j = 0; j < value6; j++)\r\n\t\t\t\t{\r\n\t\t\t\t\tpackge.Read(out uint value7);\r\n\t\t\t\t\tlist_Manufacture.Add(value7);\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tif (Utils.BIT_ISSET(type, 4))\r\n\t\t\t{\r\n\t\t\t\tm_collectiondata = new collectiondata();\r\n\t\t\t\tpackge.Read(out m_collectiondata.m_collectionId);\r\n\t\t\t\tpackge.Read(out m_collectiondata.m_collectionCount);\r\n\t\t\t\tpackge.Read(out m_collectiondata.m_usedSpItemId);\r\n\t\t\t\tpackge.Read(out m_collectiondata.m_collectionFinishTime);\r\n\t\t\t}\r\n\t\t\tcb?.Invoke();\r\n\t\t});\r\n\t}"
+        },
+        {
+          "first_line": 149,
+          "text": "\tpublic void QueryLifeSkillInfo(Action cb = null)\r\n\t{\r\n\t\tQuerytype value = Querytype.SkillInfo;\r\n\t\tdic_LifeSkillInfo.Clear();\r\n\t\tNetPacket netPacket = NetPacket.New(603);\r\n\t\tnetPacket.Write((uint)value);\r\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, delegate(NetBuffer packge, bool eof)\r\n\t\t{\r\n\t\t\tpackge.Read(out uint value2);\r\n\t\t\tfor (int i = 0; i < value2; i++)\r\n\t\t\t{\r\n\t\t\t\tpackge.Read(out uint value3);\r\n\t\t\t\tpackge.Read(out uint value4);\r\n\t\t\t\tpackge.Read(out uint value5);\r\n\t\t\t\tif (!dic_LifeSkillInfo.ContainsKey(value3))\r\n\t\t\t\t{\r\n\t\t\t\t\tSkilldata value6 = new Skilldata\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\tskillid = value3,\r\n\t\t\t\t\t\tskillexp = value4,\r\n\t\t\t\t\t\tskilllevel = value5\r\n\t\t\t\t\t};\r\n\t\t\t\t\tdic_LifeSkillInfo[value3] = value6;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tcb?.Invoke();\r\n\t\t});\r\n\t}"
+        },
+        {
+          "first_line": 178,
+          "text": "\tpublic void QueryLifeSkillCostPointInfo(Action cb = null)\r\n\t{\r\n\t\tQuerytype value = Querytype.lCostPointInfo;\r\n\t\tNetPacket netPacket = NetPacket.New(603);\r\n\t\tnetPacket.Write((uint)value);\r\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, delegate(NetBuffer packge, bool eof)\r\n\t\t{\r\n\t\t\tpackge.Read(out m_dailyAdded_JingLi);\r\n\t\t\tpackge.Read(out m_dailyAdded_QiLi);\r\n\t\t\tpackge.Read(out m_itemAdded_JingLi);\r\n\t\t\tpackge.Read(out m_itemAdded_QiLi);\r\n\t\t\tpackge.Read(out m_nextRecoverTime);\r\n\t\t\tcb?.Invoke();\r\n\t\t});\r\n\t}"
+        },
+        {
+          "first_line": 194,
+          "text": "\tpublic void QueryLifeSkillManufactureInfo(Action cb = null)\r\n\t{\r\n\t\tQuerytype value = Querytype.ManufactureInfo;\r\n\t\tNetPacket netPacket = NetPacket.New(603);\r\n\t\tnetPacket.Write((uint)value);\r\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, delegate(NetBuffer packge, bool eof)\r\n\t\t{\r\n\t\t\tpackge.Read(out uint value2);\r\n\t\t\tfor (int i = 0; i < value2; i++)\r\n\t\t\t{\r\n\t\t\t\tpackge.Read(out uint value3);\r\n\t\t\t\tlist_Manufacture.Add(value3);\r\n\t\t\t}\r\n\t\t\tcb?.Invoke();\r\n\t\t});\r\n\t}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Querytype.cs",
+      "bytes": 115,
+      "sha256": "2d0f71723295492d5c5fb1f2221e58d9adf623b3c94ae482eb0abd89a29ff842",
+      "git_blob": "49c275cc83cf6ddf6038ecadb9fbc6d5a4e1d42d",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Querytype.cs",
+      "whole_text": "public enum Querytype\r\n{\r\n\tlCostPointInfo = 2,\r\n\tSkillInfo = 4,\r\n\tManufactureInfo = 8,\r\n\tCollectionInfo = 0x10\r\n}\r\n"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ShenghuoFUSkiiCaijiPage.cs",
+      "bytes": 11950,
+      "sha256": "3a339f355ed87da1e4c011fc74482e5caa23c4bac9b67190bf3bbb0d80abd599",
+      "git_blob": "076f1e1a7bfd1e13e694ba05e35a63d359da19e7",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ShenghuoFUSkiiCaijiPage.cs",
+      "excerpts": [
+        {
+          "first_line": 62,
+          "text": "\tprotected override void OnMPEventHandler(MPEventArgs args)\r\n\t{\r\n\t\tif (!((Object)(object)base.gameObject == (Object)null) && base.gameObject.activeSelf)\r\n\t\t{\r\n\t\t\tbase.OnMPEventHandler(args);\r\n\t\t\tswitch (args.Type)\r\n\t\t\t{\r\n\t\t\tcase MPETypes.ClickShengHuoSkillPeiFang:\r\n\t\t\t\tCurInfoData = (ShengHuoPeifangTableData)args.Params[0];\r\n\t\t\t\tSetCaijiInfo();\r\n\t\t\t\tCaijiCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\tcase MPETypes.LifeSkillRefreshValue:\r\n\t\t\t\tCurSeletSkilltype = (ShengHuoFuSkillSlotdata)args.Params[0];\r\n\t\t\t\tCaijiCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\tcase MPETypes.UPDATA_CHEQUE:\r\n\t\t\t\tCaijiCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\tcase MPETypes.LifeSkillRefreshJLandQIValue:\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_dailyAdded_JingLi = (uint)args.Params[0];\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_dailyAdded_QiLi = (uint)args.Params[1];\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_itemAdded_JingLi = (uint)args.Params[2];\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_itemAdded_QiLi = (uint)args.Params[3];\r\n\t\t\t\tCaijiCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t}\r\n\t}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ShenghuoFUSkiiShengcanPage.cs",
+      "bytes": 11055,
+      "sha256": "82a70dea14d03fd185125272ec23b2895d6b2ae7f3ca46492cd1987e15452843",
+      "git_blob": "a9c628116d87e7ec7f922a7ee8f30a7d50ff439a",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ShenghuoFUSkiiShengcanPage.cs",
+      "excerpts": [
+        {
+          "first_line": 65,
+          "text": "\tprotected override void OnMPEventHandler(MPEventArgs args)\r\n\t{\r\n\t\tif (!((Object)(object)base.gameObject == (Object)null) && base.gameObject.activeSelf)\r\n\t\t{\r\n\t\t\tbase.OnMPEventHandler(args);\r\n\t\t\tswitch (args.Type)\r\n\t\t\t{\r\n\t\t\tcase MPETypes.ClickShengHuoSkillPeiFang:\r\n\t\t\t\tCurInfoData = (ShengHuoPeifangTableData)args.Params[0];\r\n\t\t\t\tSetShengcanInfo();\r\n\t\t\t\tShengcanCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\tcase MPETypes.LifeSkillRefreshValue:\r\n\t\t\t\tCurSeletSkilltype = (ShengHuoFuSkillSlotdata)args.Params[0];\r\n\t\t\t\tShengcanCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\tcase MPETypes.UPDATA_CHEQUE:\r\n\t\t\t\tShengcanCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\tcase MPETypes.LifeSkillRefreshJLandQIValue:\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_dailyAdded_JingLi = (uint)args.Params[0];\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_dailyAdded_QiLi = (uint)args.Params[1];\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_itemAdded_JingLi = (uint)args.Params[2];\r\n\t\t\t\tLifeSkillDataGroup.Instace.m_itemAdded_QiLi = (uint)args.Params[3];\r\n\t\t\t\tShengcanCommonInfo();\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t}\r\n\t}"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "clock",
+      "claim": "Pong opcode4 reads Int64 into AppTime.RealServerTime setter. The setter subtracts local Unix milliseconds; the getter returns (local milliseconds+offset)/1000. SyncTime5 instead sets timezone and start time.",
+      "limit": "This identifies client expressions and scale, not captured server values or monotonic-clock guarantees."
+    },
+    {
+      "id": "resource607",
+      "claim": "607 reads five UInt32 values, discards the fifth and queues LifeSkillRefreshJLandQIValue with four counters. The active gathering and crafting page handlers copy those counters into shared daily/item-added JingLi/QiLi and refresh their own common display.",
+      "limit": "These two handlers neither set nextRecoverTime nor prove other subscribers or hidden-page behavior. The discarded UInt32 is not established as the UInt64 nextRecoverTime read by 603."
+    },
+    {
+      "id": "upgrade608",
+      "claim": "608 reads skill ID and level and emits chat messages for outputs in matching LifeGatherSkill or LifeMakingSkill table rows. The complete selected handler has no cache/inventory mutation.",
+      "limit": "Not a durable upgrade acknowledgement, not an item-settlement proof, and not an assertion about all other handlers. Actual table rows and IDs remain unavailable."
+    },
+    {
+      "id": "cache603",
+      "claim": "QueryLifeSkillInfoByType clears the skill dictionary before any request mask and adds manufacture IDs without clearing that list in the method. Both skill-list callbacks keep the first row for duplicate IDs. Standalone cost-point queries read four UInt32 counters plus UInt64 nextRecoverTime.",
+      "limit": "Observed source semantics only; no runtime duplicate packet, failure behavior or desired reconstruction parity is asserted."
+    }
+  ],
+  "design_implications_NEW_not_original": [
+    "Retain explicit request ownership and bounded timeout/retry for any future resource-query or gathering implementation.",
+    "Do not use notification607 as proof of next recovery time or use chat608 as proof of persisted upgrade/item settlement.",
+    "Treat all intended cache retirement, duplicate policy and clock synchronization rules as explicit NEW design choices with tests, not as accidental original parity."
+  ],
+  "excludes": [
+    "No original server or native runtime, no packet capture, no table-row/GS54 mapping, no account/auth/Store chain.",
+    "No production code changes or original FEATURE-GAPS index update."
+  ]
+}
