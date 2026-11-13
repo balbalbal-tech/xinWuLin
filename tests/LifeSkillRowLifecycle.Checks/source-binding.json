@@ -1,0 +1,136 @@
+{
+  "production_paths": [
+    "client/UI/GameUi.LifeSkillJournal.cs",
+    "client/UI/GameUi.OrdinaryCrafting.cs"
+  ],
+  "repo_sources": [
+    {
+      "path": "client/UI/GameUi.LifeSkillJournal.cs",
+      "bytes": 12971,
+      "sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryCrafting.cs",
+      "bytes": 14023,
+      "sha256": "8a4da2907aa463bf8d9d70ffb287fd62c86cea6a2a3594e57fb31f746d4afe5d"
+    },
+    {
+      "path": "client/Business/LifeSkillJournal.cs",
+      "bytes": 2846,
+      "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+    },
+    {
+      "path": "shared/BusinessProtocol.cs",
+      "bytes": 3360,
+      "sha256": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f"
+    },
+    {
+      "path": "client/UI/GameUi.SourcePanels.cs",
+      "bytes": 7460,
+      "sha256": "6b7872a7c8e1b4716c6f6c941f93a400af374d5ae0f83759dc69d33bcd116cbe"
+    }
+  ],
+  "package_sources": [
+    {
+      "path": "ApiGlobalUsings.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "common/GlobalUsings.cs",
+      "bytes": 143,
+      "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+    },
+    {
+      "path": "common/GodotApi.cs",
+      "bytes": 7714,
+      "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+    },
+    {
+      "path": "source-history/GameUi.LifeSkillJournal.published.cs",
+      "bytes": 7886,
+      "sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+    },
+    {
+      "path": "source-history/GameUi.LifeSkillJournal.tab.cs",
+      "bytes": 8328,
+      "sha256": "4b5cc750a9dd823366f36866d4883e324ec7a8a2c1567da59c345d67582dfd7c"
+    },
+    {
+      "path": "source-history/GameUi.OrdinaryCrafting.before.cs",
+      "bytes": 13565,
+      "sha256": "e338fd23695b5543638c2f85215ec8b29d1fc78311da3d11a2a9172a997770e0"
+    },
+    {
+      "path": "source-history/OrdinaryCrafting.before.Open.cs",
+      "bytes": 3632,
+      "sha256": "48c12f9203820756a8d0355370c5eab982a4346b316843ab054a7ffcedac68c2"
+    },
+    {
+      "path": "source-history/OrdinaryCrafting.fenced.Open.cs",
+      "bytes": 4090,
+      "sha256": "cafc93bbd09044ebc459f3df2cfdc313bc47ec37ff3cede06cbfc0a7cab92e48"
+    },
+    {
+      "path": "stages/fence/Checks.cs",
+      "bytes": 19928,
+      "sha256": "5db4ca52986747c8dce06abe6c907283c3a6fd25ffea41e979ee8905faa8dd92"
+    },
+    {
+      "path": "stages/fence/Program.cs",
+      "bytes": 1404,
+      "sha256": "e4c6f02e24929cab80428d9f550addc6a28766f034680d4eccf390c46035b4d3"
+    },
+    {
+      "path": "stages/fence/UiBoundary.cs",
+      "bytes": 6617,
+      "sha256": "4b3f877bfbe336c786f686134d0cc7eff44f15671ee36f6d5b23fd9cd7f623fd"
+    },
+    {
+      "path": "stages/pool/Checks.cs",
+      "bytes": 33823,
+      "sha256": "126b60f78e944f7276c196a66a842eaa69a233c163e0310899b70af5e2a33260"
+    },
+    {
+      "path": "stages/pool/Program.cs",
+      "bytes": 1370,
+      "sha256": "13d075778be1b0526ee6a636d1d79f7ae3ac0172e9779a17c1c40bf1db7d9b5b"
+    },
+    {
+      "path": "stages/pool/UiBoundary.cs",
+      "bytes": 7551,
+      "sha256": "75d29ef5dca30e053e54ae35bf7a6040d8bd052225395f050375f625c92dad24"
+    },
+    {
+      "path": "stages/tab/Checks.cs",
+      "bytes": 15835,
+      "sha256": "56852f2e63be6a3f1967b17cbf6af11138f18e4101e2d6f288a06a99e88de49f"
+    },
+    {
+      "path": "stages/tab/Program.cs",
+      "bytes": 1328,
+      "sha256": "1234434cec5afac76c13c4de23cefb05e822d74dcec5ad642c7a8e67303cc7af"
+    },
+    {
+      "path": "stages/tab/UiBoundary.cs",
+      "bytes": 5040,
+      "sha256": "d41c04d8b98dafdab626ebfe696fa533f201370cc7c06436cdb8e6d14d3946ee"
+    }
+  ],
+  "exact_Open_spans": {
+    "baseline": {
+      "start_byte": 1228,
+      "end_byte": 4762,
+      "bytes": 3534,
+      "sha256": "1ad6ba102c72a2b7901af2847c3d5b105937206513ca6134cb8903e421b91931"
+    },
+    "candidate": {
+      "start_byte": 1228,
+      "end_byte": 5220,
+      "bytes": 3992,
+      "sha256": "032680e0a4125061e914eec519d80fb213f75fac60dbdd318f132939a99e67aa"
+    }
+  },
+  "API_fixed_base": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+  "repo_hashes_are_exact_not_any_head": true
+}

@@ -1,5 +1,17 @@
 # Life-skill detail selection regression
 
+## Historical source-bound entry
+
+This directory preserves the Life30 stage, not the cumulative Tab/fence/row-pool implementation. The saved reader requires the exact repository files in `source-binding.json`, including Life UI SHA-256 `0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a`. After the cumulative changes, the `--repo .` example below rejects the different source identity before reading the saved behavioral results. That is not a rerun or failure of the thirteen C# cases.
+
+For current cumulative saved evidence:
+    python3 -B tests/LifeSkillRowLifecycle.Checks/verify_saved.py --selftest
+
+For this historical evidence, explicitly point to a source root matching every `source-binding.json` repository entry:
+    python3 -B tests/LifeSkillDetailSelection.Checks/verify_saved.py --repo /path/to/matching-historical-source-root --selftest
+
+The separate API preparation also requires every `compile-inputs.json` hash from fixed e61 plus the Life30 candidate. Do not assume a complete checkout of the Life30 publication commit matches that older compile graph.
+
 One complete before UI file and the candidate UI run against the unchanged real LifeSkillJournal admission model and real Shared DTO assembly, with explicit managed node/Prefab/recipe-opening doubles. Saved results: one baseline growth observation and thirteen candidate cases. The official GodotSharp known-Client compile also passed; its output was not executed.
 
 Repeated skill-3 clicks update the original details without rebuilding unchanged rows. Skill 1 keeps the existing crafting entry. Current panel/row revision, owner, tree validity/visibility and admitted record gates reject retired callbacks. Same-owner newer revisions with unchanged content do not force a rebuild.

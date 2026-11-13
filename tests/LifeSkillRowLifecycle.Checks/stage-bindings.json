@@ -1,0 +1,381 @@
+{
+  "tab": {
+    "baseline_checks": [
+      "baseline_tab_growth"
+    ],
+    "candidate_checks": [
+      "repeated_selection",
+      "detail_preserved",
+      "unchanged_snapshot",
+      "family1_navigation",
+      "owner_character",
+      "owner_generation",
+      "admission_and_unavailable",
+      "changed_snapshot_stale",
+      "close_reopen_late",
+      "reset",
+      "retired_button",
+      "pager_context",
+      "residual_snapshot_rebuild",
+      "repeat_tab_reset",
+      "snapshot_then_tab",
+      "tab_empty_unconfirmed"
+    ],
+    "baseline_status": "BASELINE_TAB_GROWTH_OBSERVED",
+    "baseline_sources": [
+      {
+        "root": "package",
+        "path": "source-history/GameUi.LifeSkillJournal.published.cs",
+        "bytes": 7886,
+        "sha256": "0fc92a03f5f25cf801fe0b7bf96508718be15ca5376bd92127a288efc3425c7a"
+      },
+      {
+        "root": "repo",
+        "path": "client/Business/LifeSkillJournal.cs",
+        "bytes": 2846,
+        "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+      },
+      {
+        "root": "package",
+        "path": "common/GodotApi.cs",
+        "bytes": 7714,
+        "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+      },
+      {
+        "root": "package",
+        "path": "stages/tab/UiBoundary.cs",
+        "bytes": 5040,
+        "sha256": "d41c04d8b98dafdab626ebfe696fa533f201370cc7c06436cdb8e6d14d3946ee"
+      },
+      {
+        "root": "package",
+        "path": "stages/tab/Checks.cs",
+        "bytes": 15835,
+        "sha256": "56852f2e63be6a3f1967b17cbf6af11138f18e4101e2d6f288a06a99e88de49f"
+      },
+      {
+        "root": "package",
+        "path": "stages/tab/Program.cs",
+        "bytes": 1328,
+        "sha256": "1234434cec5afac76c13c4de23cefb05e822d74dcec5ad642c7a8e67303cc7af"
+      },
+      {
+        "root": "package",
+        "path": "common/GlobalUsings.cs",
+        "bytes": 143,
+        "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+      }
+    ],
+    "candidate_status": "CANDIDATE_TAB_REUSE_PASSED",
+    "candidate_sources": [
+      {
+        "root": "package",
+        "path": "source-history/GameUi.LifeSkillJournal.tab.cs",
+        "bytes": 8328,
+        "sha256": "4b5cc750a9dd823366f36866d4883e324ec7a8a2c1567da59c345d67582dfd7c"
+      },
+      {
+        "root": "repo",
+        "path": "client/Business/LifeSkillJournal.cs",
+        "bytes": 2846,
+        "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+      },
+      {
+        "root": "package",
+        "path": "common/GodotApi.cs",
+        "bytes": 7714,
+        "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+      },
+      {
+        "root": "package",
+        "path": "stages/tab/UiBoundary.cs",
+        "bytes": 5040,
+        "sha256": "d41c04d8b98dafdab626ebfe696fa533f201370cc7c06436cdb8e6d14d3946ee"
+      },
+      {
+        "root": "package",
+        "path": "stages/tab/Checks.cs",
+        "bytes": 15835,
+        "sha256": "56852f2e63be6a3f1967b17cbf6af11138f18e4101e2d6f288a06a99e88de49f"
+      },
+      {
+        "root": "package",
+        "path": "stages/tab/Program.cs",
+        "bytes": 1328,
+        "sha256": "1234434cec5afac76c13c4de23cefb05e822d74dcec5ad642c7a8e67303cc7af"
+      },
+      {
+        "root": "package",
+        "path": "common/GlobalUsings.cs",
+        "bytes": 143,
+        "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+      }
+    ]
+  },
+  "fence": {
+    "baseline_checks": [
+      "baseline_old_tab_redirect"
+    ],
+    "candidate_checks": [
+      "repeated_selection",
+      "detail_preserved",
+      "unchanged_snapshot",
+      "family1_navigation",
+      "owner_character",
+      "owner_generation",
+      "admission_and_unavailable",
+      "changed_snapshot_stale",
+      "close_reopen_late",
+      "reset",
+      "retired_button",
+      "pager_context",
+      "residual_snapshot_rebuild",
+      "repeat_tab_reset",
+      "snapshot_then_tab",
+      "tab_empty_unconfirmed",
+      "late_bound_tab",
+      "first_recipe_to_list",
+      "tab_panel_fence_matrix"
+    ],
+    "baseline_status": "BASELINE_OLD_TAB_REDIRECT_OBSERVED",
+    "baseline_sources": [
+      {
+        "root": "package",
+        "path": "source-history/OrdinaryCrafting.before.Open.cs",
+        "bytes": 3632,
+        "sha256": "48c12f9203820756a8d0355370c5eab982a4346b316843ab054a7ffcedac68c2"
+      },
+      {
+        "root": "package",
+        "path": "source-history/GameUi.LifeSkillJournal.tab.cs",
+        "bytes": 8328,
+        "sha256": "4b5cc750a9dd823366f36866d4883e324ec7a8a2c1567da59c345d67582dfd7c"
+      },
+      {
+        "root": "repo",
+        "path": "client/Business/LifeSkillJournal.cs",
+        "bytes": 2846,
+        "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+      },
+      {
+        "root": "package",
+        "path": "common/GodotApi.cs",
+        "bytes": 7714,
+        "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+      },
+      {
+        "root": "package",
+        "path": "stages/fence/UiBoundary.cs",
+        "bytes": 6617,
+        "sha256": "4b3f877bfbe336c786f686134d0cc7eff44f15671ee36f6d5b23fd9cd7f623fd"
+      },
+      {
+        "root": "package",
+        "path": "stages/fence/Checks.cs",
+        "bytes": 19928,
+        "sha256": "5db4ca52986747c8dce06abe6c907283c3a6fd25ffea41e979ee8905faa8dd92"
+      },
+      {
+        "root": "package",
+        "path": "stages/fence/Program.cs",
+        "bytes": 1404,
+        "sha256": "e4c6f02e24929cab80428d9f550addc6a28766f034680d4eccf390c46035b4d3"
+      },
+      {
+        "root": "package",
+        "path": "common/GlobalUsings.cs",
+        "bytes": 143,
+        "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+      }
+    ],
+    "candidate_status": "CANDIDATE_TAB_PANEL_FENCE_PASSED",
+    "candidate_sources": [
+      {
+        "root": "package",
+        "path": "source-history/OrdinaryCrafting.fenced.Open.cs",
+        "bytes": 4090,
+        "sha256": "cafc93bbd09044ebc459f3df2cfdc313bc47ec37ff3cede06cbfc0a7cab92e48"
+      },
+      {
+        "root": "package",
+        "path": "source-history/GameUi.LifeSkillJournal.tab.cs",
+        "bytes": 8328,
+        "sha256": "4b5cc750a9dd823366f36866d4883e324ec7a8a2c1567da59c345d67582dfd7c"
+      },
+      {
+        "root": "repo",
+        "path": "client/Business/LifeSkillJournal.cs",
+        "bytes": 2846,
+        "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+      },
+      {
+        "root": "package",
+        "path": "common/GodotApi.cs",
+        "bytes": 7714,
+        "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+      },
+      {
+        "root": "package",
+        "path": "stages/fence/UiBoundary.cs",
+        "bytes": 6617,
+        "sha256": "4b3f877bfbe336c786f686134d0cc7eff44f15671ee36f6d5b23fd9cd7f623fd"
+      },
+      {
+        "root": "package",
+        "path": "stages/fence/Checks.cs",
+        "bytes": 19928,
+        "sha256": "5db4ca52986747c8dce06abe6c907283c3a6fd25ffea41e979ee8905faa8dd92"
+      },
+      {
+        "root": "package",
+        "path": "stages/fence/Program.cs",
+        "bytes": 1404,
+        "sha256": "e4c6f02e24929cab80428d9f550addc6a28766f034680d4eccf390c46035b4d3"
+      },
+      {
+        "root": "package",
+        "path": "common/GlobalUsings.cs",
+        "bytes": 143,
+        "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+      }
+    ]
+  },
+  "pool": {
+    "baseline_checks": [
+      "baseline_snapshot_growth"
+    ],
+    "candidate_checks": [
+      "repeated_selection",
+      "detail_preserved",
+      "unchanged_snapshot",
+      "family1_navigation",
+      "owner_character",
+      "owner_generation",
+      "admission_and_unavailable",
+      "changed_snapshot_stale",
+      "close_reopen_late",
+      "reset",
+      "retired_button",
+      "pager_context",
+      "bounded_snapshot_rebind",
+      "repeat_tab_reset",
+      "snapshot_then_tab",
+      "tab_empty_unconfirmed",
+      "late_bound_tab",
+      "first_recipe_to_list",
+      "tab_panel_fence_matrix",
+      "subset_pool_reuse",
+      "reset_live_allocation_ledger",
+      "late_old_tree_exit",
+      "held_retire_order",
+      "broken_pool_closes_owner",
+      "clone_failure_preserves_original",
+      "presentation_cleanup_failure",
+      "failure_never_closes_replacement",
+      "repeated_bind_keeps_ledger",
+      "root_button_row_supported"
+    ],
+    "baseline_status": "BASELINE_SNAPSHOT_GROWTH_OBSERVED",
+    "baseline_sources": [
+      {
+        "root": "package",
+        "path": "source-history/OrdinaryCrafting.fenced.Open.cs",
+        "bytes": 4090,
+        "sha256": "cafc93bbd09044ebc459f3df2cfdc313bc47ec37ff3cede06cbfc0a7cab92e48"
+      },
+      {
+        "root": "package",
+        "path": "source-history/GameUi.LifeSkillJournal.tab.cs",
+        "bytes": 8328,
+        "sha256": "4b5cc750a9dd823366f36866d4883e324ec7a8a2c1567da59c345d67582dfd7c"
+      },
+      {
+        "root": "repo",
+        "path": "client/Business/LifeSkillJournal.cs",
+        "bytes": 2846,
+        "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+      },
+      {
+        "root": "package",
+        "path": "common/GodotApi.cs",
+        "bytes": 7714,
+        "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+      },
+      {
+        "root": "package",
+        "path": "stages/pool/UiBoundary.cs",
+        "bytes": 7551,
+        "sha256": "75d29ef5dca30e053e54ae35bf7a6040d8bd052225395f050375f625c92dad24"
+      },
+      {
+        "root": "package",
+        "path": "stages/pool/Checks.cs",
+        "bytes": 33823,
+        "sha256": "126b60f78e944f7276c196a66a842eaa69a233c163e0310899b70af5e2a33260"
+      },
+      {
+        "root": "package",
+        "path": "stages/pool/Program.cs",
+        "bytes": 1370,
+        "sha256": "13d075778be1b0526ee6a636d1d79f7ae3ac0172e9779a17c1c40bf1db7d9b5b"
+      },
+      {
+        "root": "package",
+        "path": "common/GlobalUsings.cs",
+        "bytes": 143,
+        "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+      }
+    ],
+    "candidate_status": "CANDIDATE_LIFE_ROW_POOL_PASSED",
+    "candidate_sources": [
+      {
+        "root": "package",
+        "path": "source-history/OrdinaryCrafting.fenced.Open.cs",
+        "bytes": 4090,
+        "sha256": "cafc93bbd09044ebc459f3df2cfdc313bc47ec37ff3cede06cbfc0a7cab92e48"
+      },
+      {
+        "root": "repo",
+        "path": "client/UI/GameUi.LifeSkillJournal.cs",
+        "bytes": 12971,
+        "sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+      },
+      {
+        "root": "repo",
+        "path": "client/Business/LifeSkillJournal.cs",
+        "bytes": 2846,
+        "sha256": "0b1b0fd89bdccf70e82112ae473ff1fe73eb4fcf34c3139f4c057a26d341edf2"
+      },
+      {
+        "root": "package",
+        "path": "common/GodotApi.cs",
+        "bytes": 7714,
+        "sha256": "9ff2599f2455235b7baa5ac6b93f102a37ccea5fa09b7a52f091eee3bba051a3"
+      },
+      {
+        "root": "package",
+        "path": "stages/pool/UiBoundary.cs",
+        "bytes": 7551,
+        "sha256": "75d29ef5dca30e053e54ae35bf7a6040d8bd052225395f050375f625c92dad24"
+      },
+      {
+        "root": "package",
+        "path": "stages/pool/Checks.cs",
+        "bytes": 33823,
+        "sha256": "126b60f78e944f7276c196a66a842eaa69a233c163e0310899b70af5e2a33260"
+      },
+      {
+        "root": "package",
+        "path": "stages/pool/Program.cs",
+        "bytes": 1370,
+        "sha256": "13d075778be1b0526ee6a636d1d79f7ae3ac0172e9779a17c1c40bf1db7d9b5b"
+      },
+      {
+        "root": "package",
+        "path": "common/GlobalUsings.cs",
+        "bytes": 143,
+        "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+      }
+    ]
+  }
+}

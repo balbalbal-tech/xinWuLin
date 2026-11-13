@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "mode": "candidate",
+  "status": "CANDIDATE_TAB_PANEL_FENCE_PASSED",
+  "checks": [
+    "repeated_selection",
+    "detail_preserved",
+    "unchanged_snapshot",
+    "family1_navigation",
+    "owner_character",
+    "owner_generation",
+    "admission_and_unavailable",
+    "changed_snapshot_stale",
+    "close_reopen_late",
+    "reset",
+    "retired_button",
+    "pager_context",
+    "residual_snapshot_rebuild",
+    "repeat_tab_reset",
+    "snapshot_then_tab",
+    "tab_empty_unconfirmed",
+    "late_bound_tab",
+    "first_recipe_to_list",
+    "tab_panel_fence_matrix"
+  ],
+  "check_count": 19,
+  "observations": [
+    {
+      "label": "repeated_selection",
+      "assertions": 4
+    },
+    {
+      "label": "detail_preserved",
+      "assertions": 3
+    },
+    {
+      "label": "unchanged_snapshot",
+      "assertions": 2
+    },
+    {
+      "label": "family1_navigation",
+      "assertions": 32
+    },
+    {
+      "label": "owner_character",
+      "assertions": 3
+    },
+    {
+      "label": "owner_generation",
+      "assertions": 3
+    },
+    {
+      "label": "admission_and_unavailable",
+      "assertions": 5
+    },
+    {
+      "label": "changed_snapshot_stale",
+      "assertions": 4
+    },
+    {
+      "label": "close_reopen_late",
+      "assertions": 3
+    },
+    {
+      "label": "reset",
+      "assertions": 2
+    },
+    {
+      "label": "retired_button",
+      "assertions": 11
+    },
+    {
+      "label": "pager_context",
+      "assertions": 5
+    },
+    {
+      "label": "residual_snapshot_rebuild",
+      "assertions": 2
+    },
+    {
+      "label": "repeat_tab_reset",
+      "assertions": 258
+    },
+    {
+      "label": "snapshot_then_tab",
+      "assertions": 6
+    },
+    {
+      "label": "tab_empty_unconfirmed",
+      "assertions": 68
+    },
+    {
+      "label": "late_bound_tab",
+      "assertions": 5
+    },
+    {
+      "label": "first_recipe_to_list",
+      "assertions": 4
+    },
+    {
+      "label": "tab_panel_fence_matrix",
+      "assertions": 11
+    }
+  ],
+  "error": null,
+  "native_executed": false,
+  "scope": "Whole verified Tab LifeSkillJournal, exact complete before/candidate OpenOrdinaryCrafting method, real admission model/Shared DTO; managed Godot/Prefab/icon/queue boundaries. Manually invoked late delegate, not a native signal reproduction. No original construction/GetImage or crafting permission execution."
+}

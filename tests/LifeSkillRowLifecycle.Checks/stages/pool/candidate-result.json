@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "mode": "candidate",
+  "status": "CANDIDATE_LIFE_ROW_POOL_PASSED",
+  "checks": [
+    "repeated_selection",
+    "detail_preserved",
+    "unchanged_snapshot",
+    "family1_navigation",
+    "owner_character",
+    "owner_generation",
+    "admission_and_unavailable",
+    "changed_snapshot_stale",
+    "close_reopen_late",
+    "reset",
+    "retired_button",
+    "pager_context",
+    "bounded_snapshot_rebind",
+    "repeat_tab_reset",
+    "snapshot_then_tab",
+    "tab_empty_unconfirmed",
+    "late_bound_tab",
+    "first_recipe_to_list",
+    "tab_panel_fence_matrix",
+    "subset_pool_reuse",
+    "reset_live_allocation_ledger",
+    "late_old_tree_exit",
+    "held_retire_order",
+    "broken_pool_closes_owner",
+    "clone_failure_preserves_original",
+    "presentation_cleanup_failure",
+    "failure_never_closes_replacement",
+    "repeated_bind_keeps_ledger",
+    "root_button_row_supported"
+  ],
+  "check_count": 29,
+  "observations": [
+    {
+      "label": "repeated_selection",
+      "assertions": 4
+    },
+    {
+      "label": "detail_preserved",
+      "assertions": 3
+    },
+    {
+      "label": "unchanged_snapshot",
+      "assertions": 2
+    },
+    {
+      "label": "family1_navigation",
+      "assertions": 32
+    },
+    {
+      "label": "owner_character",
+      "assertions": 3
+    },
+    {
+      "label": "owner_generation",
+      "assertions": 3
+    },
+    {
+      "label": "admission_and_unavailable",
+      "assertions": 5
+    },
+    {
+      "label": "changed_snapshot_stale",
+      "assertions": 4
+    },
+    {
+      "label": "close_reopen_late",
+      "assertions": 3
+    },
+    {
+      "label": "reset",
+      "assertions": 2
+    },
+    {
+      "label": "retired_button",
+      "assertions": 11
+    },
+    {
+      "label": "pager_context",
+      "assertions": 5
+    },
+    {
+      "label": "bounded_snapshot_rebind",
+      "assertions": 2
+    },
+    {
+      "label": "repeat_tab_reset",
+      "assertions": 258
+    },
+    {
+      "label": "snapshot_then_tab",
+      "assertions": 6
+    },
+    {
+      "label": "tab_empty_unconfirmed",
+      "assertions": 68
+    },
+    {
+      "label": "late_bound_tab",
+      "assertions": 5
+    },
+    {
+      "label": "first_recipe_to_list",
+      "assertions": 4
+    },
+    {
+      "label": "tab_panel_fence_matrix",
+      "assertions": 20
+    },
+    {
+      "label": "subset_pool_reuse",
+      "assertions": 6
+    },
+    {
+      "label": "reset_live_allocation_ledger",
+      "assertions": 40
+    },
+    {
+      "label": "late_old_tree_exit",
+      "assertions": 5
+    },
+    {
+      "label": "held_retire_order",
+      "assertions": 5
+    },
+    {
+      "label": "broken_pool_closes_owner",
+      "assertions": 14
+    },
+    {
+      "label": "clone_failure_preserves_original",
+      "assertions": 6
+    },
+    {
+      "label": "presentation_cleanup_failure",
+      "assertions": 5
+    },
+    {
+      "label": "failure_never_closes_replacement",
+      "assertions": 3
+    },
+    {
+      "label": "repeated_bind_keeps_ledger",
+      "assertions": 2
+    },
+    {
+      "label": "root_button_row_supported",
+      "assertions": 8
+    }
+  ],
+  "error": null,
+  "native_executed": false,
+  "scope": "Whole before/candidate Life UI, unchanged complete fenced OpenOrdinaryCrafting method, real admission model/Shared DTO; explicit managed Godot/Prefab/icon/queue/exception boundaries. Allocation and callback semantics only, no native pointer timing or atlas/resource-leak proof."
+}

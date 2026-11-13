@@ -1,0 +1,46 @@
+[
+  {
+    "before": "var old=u.Row(3);var late=old.CapturePressed();\n                u.ObserveLifeSkillJournal(Actor(2),true);Check(p.CloneCalls==2&&!ReferenceEquals(old,u.Row(3)),\"same rows new character retire binding\");",
+    "after": "var old=u.Row(3);var late=old.CapturePressed();long prior=u._lifeSkillRowsRevision;\n                u.ObserveLifeSkillJournal(Actor(2),true);Check(p.CloneCalls==1&&ReferenceEquals(old,u.Row(3))&&u._lifeSkillRowsRevision>prior&&old.Subscribers==1,\"same ID new character retires binding without new allocation\");"
+  },
+  {
+    "before": "var old=u.Row(3);var late=old.CapturePressed();u.ObserveLifeSkillJournal(Actor(1,2),true);\n                Check(!ReferenceEquals(old,u.Row(3)),\"generation rebinding\");",
+    "after": "var old=u.Row(3);var late=old.CapturePressed();long prior=u._lifeSkillRowsRevision;u.ObserveLifeSkillJournal(Actor(1,2),true);\n                Check(ReferenceEquals(old,u.Row(3))&&u._lifeSkillRowsRevision>prior&&old.Subscribers==1,\"generation rebinding without new allocation\");"
+  },
+  {
+    "before": "Check(!ReferenceEquals(old,u.Row(3))&&u._craftingPanel!.CloneCalls==2,\"real values still rebuild\");",
+    "after": "Check(ReferenceEquals(old,u.Row(3))&&u._craftingPanel!.CloneCalls==1&&old.Subscribers==1,\"real values rebind existing row\");"
+  },
+  {
+    "before": "Case(\"residual_snapshot_rebuild\",()=>",
+    "after": "Case(\"bounded_snapshot_rebind\",()=>"
+  },
+  {
+    "before": "Check(p.CloneCalls==11&&p.RegisteredButtons.Count==11,\"real snapshot rebuild remains explicitly unfixed\");",
+    "after": "Check(p.CloneCalls==1&&p.RegisteredButtons.Count==1&&u.Row(3).Subscribers==1&&u.Row(3).TooltipText.Contains(\"1 / 89\"),\"real snapshot changes reuse one registration with final values\");"
+  },
+  {
+    "before": "Check(p.CloneCalls==2&&u.Detail().TooltipText==\"桑耕 · 2级 / 上限99\",\"real observed update still rebuilds\");",
+    "after": "Check(p.CloneCalls==1&&u.Detail().TooltipText==\"桑耕 · 2级 / 上限99\",\"real observed update rebinds existing allocation\");"
+  },
+  {
+    "before": "Check(p.CloneCalls==2&&ReferenceEquals(current,u.Row(3))&&u._lifeSkillSelected==0&&!p.Object(\"$ShengHuoFuskillPage?\")!.Visible,\"tab reuses freshly rebuilt rows and clears detail\");",
+    "after": "Check(p.CloneCalls==1&&ReferenceEquals(current,u.Row(3))&&u._lifeSkillSelected==0&&!p.Object(\"$ShengHuoFuskillPage?\")!.Visible,\"tab reuses freshly rebound rows and clears detail\");"
+  },
+  {
+    "before": "Check(p.CloneCalls==2,\"no render while modal boundary is closed\");",
+    "after": "Check(p.CloneCalls==1,\"no render while modal boundary is closed\");"
+  },
+  {
+    "before": "Check(p.CloneCalls==3&&!ReferenceEquals(current,u.Row(3))&&u._lifeSkillSelected==0,\"unrendered true update rebuilds on tab\");",
+    "after": "Check(p.CloneCalls==1&&ReferenceEquals(current,u.Row(3))&&u._lifeSkillSelected==0&&current.TooltipText.Contains(\"3 / 99\"),\"unrendered true update rebinds on tab\");"
+  },
+  {
+    "before": "Check(p.CloneCalls==3&&!p.Object(\"$ShengHuoFuskillPage?\")!.Visible,\"next identical tab reuses again\");",
+    "after": "Check(p.CloneCalls==1&&!p.Object(\"$ShengHuoFuskillPage?\")!.Visible,\"next identical tab reuses again\");"
+  },
+  {
+    "before": "                    late?.Invoke();\n                    Check(u._lifeSkillSelected==3&&u._lifeSkillRowsRevision==revision&&u._lifeSkillSignature==signature&&ReferenceEquals(row,u._lifeSkillRows.Single()),\"captured tab rejected \"+fault);",
+    "after": "                    var expectedRows=u._lifeSkillRows.ToArray();long expectedRevision=u._lifeSkillRowsRevision;int expectedSelected=u._lifeSkillSelected;string expectedSignature=u._lifeSkillSignature;\n                    if(fault==\"detached\")Check(u._lifeSkillPoolPanel is null&&expectedRows.Length==0&&expectedRevision>revision,\"owner TreeExiting retires detached pool\");\n                    else Check(expectedSelected==3&&expectedRevision==revision&&expectedSignature==signature&&ReferenceEquals(row,expectedRows.Single()),\"non-exit setup preserves existing state\");\n                    late?.Invoke();\n                    Check(u._lifeSkillSelected==expectedSelected&&u._lifeSkillRowsRevision==expectedRevision&&u._lifeSkillSignature==expectedSignature&&u._lifeSkillRows.SequenceEqual(expectedRows),\"captured tab rejected \"+fault);"
+  }
+]

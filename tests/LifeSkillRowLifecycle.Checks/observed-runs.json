@@ -1,0 +1,233 @@
+{
+  "tab": {
+    "status": "PASSED",
+    "seconds": 2.962,
+    "protected_inputs_unchanged": true,
+    "native_executed": false,
+    "original_receipt_sha256": "79ec6f2c0ff883cdb629103dbe459b93fcf0e18fb37d99cd3a8c4d2d30069b9d",
+    "commands": [
+      {
+        "name": "baseline-csc",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 1.105,
+        "stdout": {
+          "path": "stages/tab/logs/baseline-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "stages/tab/logs/baseline-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "baseline-run",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 0.101,
+        "stdout": {
+          "path": "stages/tab/logs/baseline-run.stdout.log",
+          "bytes": 63,
+          "sha256": "17d3ec8de9cc21f2168b8b9bc7cf00723c9ef2b71be4e1b869be30752827c4db"
+        },
+        "stderr": {
+          "path": "stages/tab/logs/baseline-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "candidate-csc",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 1.106,
+        "stdout": {
+          "path": "stages/tab/logs/candidate-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "stages/tab/logs/candidate-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "candidate-run",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 0.152,
+        "stdout": {
+          "path": "stages/tab/logs/candidate-run.stdout.log",
+          "bytes": 409,
+          "sha256": "751132650124ba13c0c9863494d2d8e1d5c7e71e2a89f3ac483976e0d9b28249"
+        },
+        "stderr": {
+          "path": "stages/tab/logs/candidate-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  "fence": {
+    "status": "PASSED",
+    "seconds": 2.963,
+    "protected_inputs_unchanged": true,
+    "native_executed": false,
+    "original_receipt_sha256": "9a9804e63045c973cb5eeb9ccbddee48095a988b24c1c1edbda78bd90316008d",
+    "commands": [
+      {
+        "name": "baseline-csc",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 1.206,
+        "stdout": {
+          "path": "stages/fence/logs/baseline-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "stages/fence/logs/baseline-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "baseline-run",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 0.101,
+        "stdout": {
+          "path": "stages/fence/logs/baseline-run.stdout.log",
+          "bytes": 75,
+          "sha256": "fe025f8228eed382075d8747aace01c47a9b3cff3310580b023b6f7eff333f72"
+        },
+        "stderr": {
+          "path": "stages/fence/logs/baseline-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "candidate-csc",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 1.005,
+        "stdout": {
+          "path": "stages/fence/logs/candidate-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "stages/fence/logs/candidate-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "candidate-run",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 0.152,
+        "stdout": {
+          "path": "stages/fence/logs/candidate-run.stdout.log",
+          "bytes": 489,
+          "sha256": "ca6942edf816623173971311dcac1c27e4d2e029045e7a3433e3eda79edd2932"
+        },
+        "stderr": {
+          "path": "stages/fence/logs/candidate-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  "pool": {
+    "status": "PASSED",
+    "seconds": 3.377,
+    "protected_inputs_unchanged": true,
+    "native_executed": false,
+    "original_receipt_sha256": "3ef5e090bd4c367e11fef48ee4ca804f71eaa4a217dd25aedab53122ddfa29f8",
+    "commands": [
+      {
+        "name": "baseline-csc",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 1.356,
+        "stdout": {
+          "path": "stages/pool/logs/baseline-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "stages/pool/logs/baseline-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "baseline-run",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 0.152,
+        "stdout": {
+          "path": "stages/pool/logs/baseline-run.stdout.log",
+          "bytes": 73,
+          "sha256": "bb674537f7a63a06b6b6f7ead9796e64bb4b549bb10b40ee30225b44f9fed27a"
+        },
+        "stderr": {
+          "path": "stages/pool/logs/baseline-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "candidate-csc",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 1.156,
+        "stdout": {
+          "path": "stages/pool/logs/candidate-csc.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "stages/pool/logs/candidate-csc.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "candidate-run",
+        "exit_code": 0,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "seconds": 0.151,
+        "stdout": {
+          "path": "stages/pool/logs/candidate-run.stdout.log",
+          "bytes": 792,
+          "sha256": "71a860db708eb25e970de08652b2c4616f5ac5f697d3786469a6b734431a394a"
+        },
+        "stderr": {
+          "path": "stages/pool/logs/candidate-run.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  }
+}

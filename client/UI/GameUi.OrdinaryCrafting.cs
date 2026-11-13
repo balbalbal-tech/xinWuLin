@@ -33,7 +33,15 @@ public partial class GameUi
         p.SetVisible("$shengHuoPage?",true); p.SetVisible("$ShengHuoFuskillPage?",true); p.SetVisible("$SkiiShengcanPage?",true); p.SetVisible("$SkiiCaijiPage?",false);
         p.SetVisible("$caijiDashi?",false); p.SetVisible("$shengchanDashi?",false);
         foreach (var close in p.Objects("$closeBtn")) if (FirstButton(close) is {} b) { b.Disabled=false; }
-        if (p.Bind("$shengHuoBtn",OpenLifeSkillJournal,"OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;}
+        if (p.Bind("$shengHuoBtn", () =>
+        {
+            // A retained old delegate must not reset a newer panel's selection.
+            // Entry from the recipe page is valid even before list mode starts.
+            if (OrdinaryCraftingOpen && ReferenceEquals(_craftingPanel, p) &&
+                ReferenceEquals(_sourcePanel, p) && GodotObject.IsInstanceValid(p) &&
+                !p.IsQueuedForDeletion() && p.IsInsideTree() && p.IsVisibleInTree())
+                OpenLifeSkillJournal();
+        }, "OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;}
         BindLifeSkillJournal(p);
         if(p.Bind("$jiBenBtn",()=>OrdinarySkillsOpenRequested?.Invoke(),"OrdinaryCombatBasicTab") is {} basic)basic.Disabled=false;
         var familyGrid=p.Object("$fuSkillGrid?");
