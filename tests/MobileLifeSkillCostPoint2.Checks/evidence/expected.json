@@ -1,0 +1,34 @@
+{
+  "groups": [
+    [
+      "query2_wire",
+      5
+    ],
+    [
+      "request_domain_and_shape",
+      26
+    ],
+    [
+      "fixed_body_fields_and_opaque_time",
+      7
+    ],
+    [
+      "body_shape_and_limits",
+      30
+    ],
+    [
+      "rpc_envelope_only",
+      6
+    ],
+    [
+      "existing_skill4_unchanged",
+      6
+    ]
+  ],
+  "assertions": 80,
+  "scope": [
+    "Pure in-memory request2 and fixed24-byte body codec only. No consumer registration, automatic sends, GS server extension, UI, crafting/gathering/claim or resource eligibility.",
+    "The little-endian supported-target profile follows existing Common.cs. NextRecoverTime is opaque; no original server unit or value equivalence.",
+    "Library contains existing authentication/create schema declarations but test entrypoint does not invoke them. No Host/Auth/Create/Store/Select/Serve, native, network or subprocess calls in fixture."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "normalization": "Only exact private directory prefixes replaced by named tokens; original receipt SHA256 retained.",
+  "original_sha256": "8a880f7b95052358bcf7c24c1f90a6eb005cc55a883862d1011c965909b7bdc1",
+  "record": {
+    "status": "PASSED",
+    "scope": "Pure cost-point2 codec, 6 groups/80 assertions. No UI, automatic request, network, Host/Auth/Create/Store/Select/Serve, native, game resources or DLL load other than this new in-memory fixture.",
+    "plan_sha256": "004801b35d416e2963f7bd7ec491339a273ad4087d46a48f1211a606978ddd6b",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T16:48:48Z",
+    "commands": [
+      {
+        "name": "compile",
+        "argv": [
+          "@WORKSPACE@/tools/dotnet-8.0.428/dotnet",
+          "@WORKSPACE@/tools/dotnet-8.0.428/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@@WINDOW@/checks.rsp"
+        ],
+        "stdout": "@WINDOW@/compile.stdout.log",
+        "stderr": "@WINDOW@/compile.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "pid": 5,
+        "exit_code": 0,
+        "seconds": 1.307,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "checks",
+        "argv": [
+          "@WORKSPACE@/tools/dotnet-8.0.428/dotnet",
+          "@WINDOW@/checks.dll"
+        ],
+        "stdout": "@WINDOW@/checks.stdout.log",
+        "stderr": "@WINDOW@/checks.stderr.log",
+        "executed_input_sha256": "0a7058f7b247233d5e25efc1ae8a78bbe9d30133cd6516dcefac577530d6ca88",
+        "pid": 29,
+        "exit_code": 0,
+        "seconds": 0.103,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "5291d8fa226719dc4391a9dbcb8876b48efdb28425a61185b8ee3075be1c4560",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 608,
+        "stderr_bytes": 0
+      }
+    ],
+    "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "@WINDOW@/checks.dll",
+        "bytes": 269312,
+        "sha256": "0a7058f7b247233d5e25efc1ae8a78bbe9d30133cd6516dcefac577530d6ca88"
+      },
+      {
+        "path": "@WINDOW@/checks.pdb",
+        "bytes": 85932,
+        "sha256": "dbaa2a550f15ad0f1345158a817a7d674c13e97be6fd8fe419b88faede19babf"
+      }
+    ],
+    "seconds": 1.698,
+    "completed_utc": "2026-11-13T16:48:50Z"
+  }
+}

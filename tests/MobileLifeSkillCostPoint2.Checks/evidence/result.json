@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "groups": [
+    {
+      "name": "query2_wire",
+      "assertions": 5
+    },
+    {
+      "name": "request_domain_and_shape",
+      "assertions": 26
+    },
+    {
+      "name": "fixed_body_fields_and_opaque_time",
+      "assertions": 7
+    },
+    {
+      "name": "body_shape_and_limits",
+      "assertions": 30
+    },
+    {
+      "name": "rpc_envelope_only",
+      "assertions": 6
+    },
+    {
+      "name": "existing_skill4_unchanged",
+      "assertions": 6
+    }
+  ],
+  "assertions": 80,
+  "network": false,
+  "host": false,
+  "authentication": false,
+  "store": false,
+  "native": false
+}
