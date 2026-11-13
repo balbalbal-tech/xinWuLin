@@ -1,0 +1,48 @@
+{
+  "constant_line": " public const int Version=1,LifetimeMilliseconds=10000,MaximumQuests=16,MaximumPages=16,MaximumTextChars=4096;",
+  "constant_provenance": {
+    "bytes": 7640,
+    "git_blob": "eb0fe1d2983fcb4ac5113e1ccc9f569361eb9653",
+    "path": "tests/NpcSourcePreviewModel/provenance/New_ConfiguredTalkFamilyProtocol.cs",
+    "repo_source_path": "shared/New_ConfiguredTalkFamilyProtocol.cs",
+    "sha256": "d1f15cccb76d1d4ca47ba33421324b5a0dee30742ea43cf151b6d4f777e379e8",
+    "url": "https://github.com/balbalbal-tech/xinWuLin/blob/de33811062d6742238868eb204fc007ee06fbf55/shared/New_ConfiguredTalkFamilyProtocol.cs"
+  },
+  "current_production_regression_claim": false,
+  "existing_coverage": "Close1/Footer8/Menu keyboard/catalog wire pagination remain separate historical evidence; not rerun or relabeled.",
+  "fixture_is_unmodified_whole_model": true,
+  "model": {
+    "bytes": 7842,
+    "path": "tests/NpcSourcePreviewModel/fixtures/NewConfiguredNpcReadModel.cs",
+    "sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8"
+  },
+  "negative_source_audit": "No new confirmed reachable defect; catalog validates exact Pages and read session consumes request/token. Test-only synthetic Model replacements are not accepted live replies.",
+  "production_changes": 0,
+  "source_base": "de33811062d6742238868eb204fc007ee06fbf55",
+  "whole_source_identities": [
+    {
+      "bytes": 7842,
+      "git_blob": "003df017b3c537963fdadfb6e58233debba69db2",
+      "path": "tests/NpcSourcePreviewModel/fixtures/NewConfiguredNpcReadModel.cs",
+      "repo_source_path": "client/UI/NewConfiguredNpcReadModel.cs",
+      "sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/de33811062d6742238868eb204fc007ee06fbf55/client/UI/NewConfiguredNpcReadModel.cs"
+    },
+    {
+      "bytes": 1436,
+      "git_blob": "1d6f163f25df4579f57419998e3aa6b082920695",
+      "path": "tests/NpcSourcePreviewModel/fixtures/New_ConfiguredNpcReadProtocol.cs",
+      "repo_source_path": "shared/New_ConfiguredNpcReadProtocol.cs",
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/de33811062d6742238868eb204fc007ee06fbf55/shared/New_ConfiguredNpcReadProtocol.cs"
+    },
+    {
+      "bytes": 7640,
+      "git_blob": "eb0fe1d2983fcb4ac5113e1ccc9f569361eb9653",
+      "path": "tests/NpcSourcePreviewModel/provenance/New_ConfiguredTalkFamilyProtocol.cs",
+      "repo_source_path": "shared/New_ConfiguredTalkFamilyProtocol.cs",
+      "sha256": "d1f15cccb76d1d4ca47ba33421324b5a0dee30742ea43cf151b6d4f777e379e8",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/de33811062d6742238868eb204fc007ee06fbf55/shared/New_ConfiguredTalkFamilyProtocol.cs"
+    }
+  ]
+}

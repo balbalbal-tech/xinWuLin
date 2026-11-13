@@ -1,0 +1,130 @@
+{
+  "BCL_refs": 163,
+  "artifacts": [
+    {
+      "bytes": 35328,
+      "path": "NpcSourcePreviewModelChecks.dll",
+      "sha256": "b54a3a6f302fbd072a27636e302cb73a2f86470de0ceaab2434a0973b0e2014c"
+    },
+    {
+      "bytes": 21240,
+      "path": "NpcSourcePreviewModelChecks.pdb",
+      "sha256": "3c6296c0426d5ff0d53b6d77462d3595a59f267c3c099cd6f35f49e110b7bad0"
+    }
+  ],
+  "commands": [
+    {
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "exit_code": 0,
+      "name": "compile",
+      "process_group_closed": true,
+      "seconds": 0.954,
+      "termination_reason": null
+    },
+    {
+      "executed_input_sha256": "b54a3a6f302fbd072a27636e302cb73a2f86470de0ceaab2434a0973b0e2014c",
+      "exit_code": 0,
+      "name": "model",
+      "process_group_closed": true,
+      "seconds": 0.101,
+      "termination_reason": null
+    }
+  ],
+  "expected_lines": [
+    "CHECK source_preview_page_edges_back_and_pending",
+    "CHECK source_preview_replacement_and_invalid_page_contract",
+    "PASS 2 SOURCE_PREVIEW_MODEL_CHECKS"
+  ],
+  "groups": 2,
+  "historical_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS",
+  "logs": [
+    {
+      "bytes": 129,
+      "path": "tests/NpcSourcePreviewModel/logs/compile.stdout.log",
+      "projection": "byte-identical",
+      "raw_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "stage": "compile",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "tests/NpcSourcePreviewModel/logs/compile.stderr.log",
+      "projection": "byte-identical",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "compile",
+      "stream": "stderr"
+    },
+    {
+      "bytes": 143,
+      "path": "tests/NpcSourcePreviewModel/logs/model.stdout.log",
+      "projection": "byte-identical",
+      "raw_sha256": "1ba7c333161b5c9070470e2c02156bed64aad54be2725fc32d6ec8e53ea57e32",
+      "sha256": "1ba7c333161b5c9070470e2c02156bed64aad54be2725fc32d6ec8e53ea57e32",
+      "stage": "model",
+      "stream": "stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "tests/NpcSourcePreviewModel/logs/model.stderr.log",
+      "projection": "byte-identical",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "model",
+      "stream": "stderr"
+    }
+  ],
+  "pins": 431,
+  "production_changes": 0,
+  "raw_identities": {
+    "actual_calls": "5430ef165d7a9f320f7415680d4fe932becca6cdd429222293cea0a6857b7221",
+    "actual_check": "881df6efea23f307d8f8991ccc09078459625b22756efe7ed363d48dff55ca05",
+    "actual_freeze": "f7481765f77c5a83c20fbac1097589b5fe0230f3e546ecc6d2dbc1965a3d5606",
+    "plan": "dbcf65468d52fd076ec5eee4602d6b347209db22d66f4ca76be8a62e30e622b0",
+    "receipt": "c8c3d7c5183ed8b5c0c764a33f76d0b973b9f175d7ac5d1253c8adff80882f9d",
+    "source_freeze": "2ad0741a1cf7d9048e9847c66d58de67ecb386abfe81e2e7847bd14920926d84",
+    "window_freeze": "f2f234281c246e61512894e5010e21a5151a4db7718d8e0bcdbb8da44277d268"
+  },
+  "same_model_verified_at": "24bd730a7c03a1e3bd8cf7e3c27404b26e698ad2",
+  "scope_flags": {
+    "Main": false,
+    "View": false,
+    "catalog": false,
+    "native": false,
+    "network": false,
+    "server_Pages_change_accepted": false
+  },
+  "seconds": 1.408,
+  "source_base": "de33811062d6742238868eb204fc007ee06fbf55",
+  "source_files": [
+    {
+      "bytes": 7842,
+      "path": "tests/NpcSourcePreviewModel/fixtures/NewConfiguredNpcReadModel.cs",
+      "sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8"
+    },
+    {
+      "bytes": 1436,
+      "path": "tests/NpcSourcePreviewModel/fixtures/New_ConfiguredNpcReadProtocol.cs",
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93"
+    },
+    {
+      "bytes": 280,
+      "path": "tests/NpcSourcePreviewModel/fixtures/TalkFamilyLimitSlice.cs",
+      "sha256": "bd0bfcec2f81716f8c27c7be2d28c7e5cbb9f3858948906e03316ac1ecf4af58"
+    },
+    {
+      "bytes": 112,
+      "path": "tests/NpcSourcePreviewModel/fixtures/GlobalUsings.cs",
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "bytes": 5288,
+      "path": "tests/NpcSourcePreviewModel/fixtures/Program.cs",
+      "sha256": "e8ce36e17cdfc7c0c734a444c69695c626579f6d882d6dc99b27e7eed21fa8e3"
+    }
+  ],
+  "sources": 5,
+  "status": "CONTROLLED_MODEL2_PASSED",
+  "supervision": "stage/whole wall clock and 8MiB logs, same-window process-group cleanup; not OS/RSS/global PID start proof"
+}
