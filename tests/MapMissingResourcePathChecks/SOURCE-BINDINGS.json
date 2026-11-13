@@ -1,0 +1,80 @@
+{
+  "fixed_ref": "65ea64faefd4e3bbc92e4ffab2fffa49e6905d8a",
+  "loader_blob": "520974edb6db737ff2141e5913320a1b76973961",
+  "baseline_loader_sha256": "81471e953fc4fcae4b621cbb0790c4ecba66fa88ff569837a413efc95c37407f",
+  "candidate_loader_sha256": "156e3a20f403777448c8425ddfe530cfb10aee20bcd184d1da50a233d6570a68",
+  "sites": [
+    {
+      "id": "asset",
+      "message": "Configured-world asset is missing",
+      "path_variable": "resourcePath",
+      "exception_type": "FileNotFoundException",
+      "filename": "terrain.png",
+      "old": "new FileNotFoundException(\"Configured-world asset is missing\",resourcePath)",
+      "new": "new FileNotFoundException(\"Configured-world asset is missing: \"+resourcePath,resourcePath)"
+    },
+    {
+      "id": "map",
+      "message": "Converted map is missing",
+      "path_variable": "mapPath",
+      "exception_type": "System.IO.FileNotFoundException",
+      "filename": "map.json",
+      "old": "new System.IO.FileNotFoundException(\"Converted map is missing\", mapPath)",
+      "new": "new System.IO.FileNotFoundException(\"Converted map is missing: \"+mapPath, mapPath)"
+    },
+    {
+      "id": "navigation",
+      "message": "Source-native navigation is missing",
+      "path_variable": "nativePath",
+      "exception_type": "FileNotFoundException",
+      "filename": "navigation.json.gz",
+      "old": "new FileNotFoundException(\"Source-native navigation is missing\",nativePath)",
+      "new": "new FileNotFoundException(\"Source-native navigation is missing: \"+nativePath,nativePath)"
+    },
+    {
+      "id": "ground",
+      "message": "Source ground colliders are missing",
+      "path_variable": "groundPath",
+      "exception_type": "FileNotFoundException",
+      "filename": "ground.json.gz",
+      "old": "new FileNotFoundException(\"Source ground colliders are missing\",groundPath)",
+      "new": "new FileNotFoundException(\"Source ground colliders are missing: \"+groundPath,groundPath)"
+    },
+    {
+      "id": "rendering",
+      "message": "Unflattened source renderer geometry is missing",
+      "path_variable": "renderingPath",
+      "exception_type": "FileNotFoundException",
+      "filename": "rendering.json.gz",
+      "old": "new FileNotFoundException(\"Unflattened source renderer geometry is missing\",renderingPath)",
+      "new": "new FileNotFoundException(\"Unflattened source renderer geometry is missing: \"+renderingPath,renderingPath)"
+    }
+  ],
+  "recovery_predicate": "    public static bool IsRecoverable(Exception error)=>error is IOException or UnauthorizedAccessException or\n        JsonException or InvalidDataException or ArgumentException or InvalidOperationException or\n        FormatException or KeyNotFoundException or IndexOutOfRangeException;",
+  "display_chain": {
+    "main_source_sha256": "b3c8c8b1c94778f0490685a83e2fa6f026712319bf2d6058584875f3175fc6ba",
+    "exact_fragments": [
+      "rejected:e=>Fail(\"数据被拒绝：\"+e.Message)",
+      "status.Text=\"NEW 世界未就绪：\"+reason",
+      "string text=status.Text;if(text!=headerTooltipText){headerTooltipText=text;status.TooltipText=text;}",
+      "var reconnect=new Button{Text=\"重新连接\"};actions.AddChild(reconnect);reconnect.Pressed+=Connect;",
+      "var inputs=NewConfiguredWorldClientInputs.Load(OS.GetCmdlineUserArgs());",
+      "catch{candidate.QueueFree();throw;}"
+    ],
+    "main_source_path": "client/Business/New_ConfiguredWorldMain.cs",
+    "inputs_source_sha256": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+    "inputs_source_path": "client/Business/New_ConfiguredWorldClientInputs.cs",
+    "interpretation": "Message flows through recoverable receive failure into status and full tooltip. Retry rereads inputs. These are source bindings, not UI/engine execution.",
+    "synchronous_load_files": [
+      {
+        "path": "client/World/MapLoader.ConfiguredRoad168.cs",
+        "sha256": "7bfe672e80c916489c18b2442a11a6986a6d4c98ba2c907e41011ba09f9daa2d"
+      },
+      {
+        "path": "client/World/SourceModelLoader.cs",
+        "sha256": "d997a37778aeab55159dc88903a6c68da6bd56a9d3c4ffdc9c3e11ab1fe5611e"
+      }
+    ],
+    "hash_scope": "Inspected source snapshot identities; fragment checks allow unrelated Main changes. These are not claims that Main was executed."
+  }
+}

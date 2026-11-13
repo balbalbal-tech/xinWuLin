@@ -1,0 +1,147 @@
+{
+  "status": "PASSED_CONTROLLED_BCL",
+  "runtime_scope": "exact throws and recovery predicate only",
+  "full_MapLoader_Main_Godot_resource_IO": false,
+  "started_utc": "2026-11-13T07:42:44Z",
+  "completed_utc": "2026-11-13T07:42:46Z",
+  "seconds": 2.065,
+  "sdk_version": "8.0.428",
+  "runtime_version": "8.0.34",
+  "receipt_sha256": "2348cb35bb21cde7f21b8035220e170f70bd544ed1e4bee4509d1daedd0b8b07",
+  "plan_sha256": "7119428b0930f2c89e1804359ecaa8f458a73fb962db7135d7a805af36b7b242",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "stages": [
+    {
+      "name": "baseline-csc",
+      "exit_code": 0,
+      "seconds": 0.804,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "stdout": {
+        "path": "recorded/baseline-csc.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "recorded/baseline-csc.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "baseline-run",
+      "exit_code": 0,
+      "seconds": 0.101,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "adf295c6daa9e1106b7565c8448b88e9943504230ffc9d72f0a01b8c2b5a1757",
+      "stdout": {
+        "path": "recorded/baseline-run.stdout.log",
+        "bytes": 4426,
+        "sha256": "beaeecb1ad48bdd3d1a81734ff4a84886662a722a5a32ad3dc6105176aad7e03"
+      },
+      "stderr": {
+        "path": "recorded/baseline-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "candidate-csc",
+      "exit_code": 0,
+      "seconds": 0.753,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "stdout": {
+        "path": "recorded/candidate-csc.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "recorded/candidate-csc.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "candidate-run",
+      "exit_code": 0,
+      "seconds": 0.101,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "020e1f03fb0244e40f8ebc14f029cfe3e4278528f1075a11b45a33e2e798d4ee",
+      "stdout": {
+        "path": "recorded/candidate-run.stdout.log",
+        "bytes": 5409,
+        "sha256": "259c1bd99463a37c73d92c2c46550175764e8ac3f7ffdf6477322af30ddd984e"
+      },
+      "stderr": {
+        "path": "recorded/candidate-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "MapMissingPath.Before.Checks.dll",
+      "bytes": 11776,
+      "sha256": "adf295c6daa9e1106b7565c8448b88e9943504230ffc9d72f0a01b8c2b5a1757"
+    },
+    {
+      "name": "MapMissingPath.Before.Checks.pdb",
+      "bytes": 12304,
+      "sha256": "f7d18ae2a808f221e50b79f45eec4be87fe7a053bbcb11c0a8167d6d22146a01"
+    },
+    {
+      "name": "MapMissingPath.Candidate.Checks.dll",
+      "bytes": 11776,
+      "sha256": "020e1f03fb0244e40f8ebc14f029cfe3e4278528f1075a11b45a33e2e798d4ee"
+    },
+    {
+      "name": "MapMissingPath.Candidate.Checks.pdb",
+      "bytes": 12320,
+      "sha256": "815cc64e9ac99078ec9c0be74696dde59ee2c1c96712e1f4bee2146646c10401"
+    }
+  ],
+  "fixture_inputs": [
+    {
+      "path": "Program.cs",
+      "bytes": 1415,
+      "sha256": "117dc2547fe4c19dbe359ec4546fcd626982bddecf9a0bec3454a1a5fd4b9461"
+    },
+    {
+      "path": "RecoveryFilter.cs",
+      "bytes": 486,
+      "sha256": "1d36b067faf6644978f906c2ba3432c1ee6b9cb9e555bf45c10443041ac278b8"
+    },
+    {
+      "path": "baseline/ControlledThrows.cs",
+      "bytes": 975,
+      "sha256": "1023af75206d92240b8c3885920ace552ecac0bfe950e6a00a5c80c6f0dd8137"
+    },
+    {
+      "path": "candidate/ControlledThrows.cs",
+      "bytes": 1042,
+      "sha256": "12aff953b313b381cf19a3c98a8560b0731cbf950c9fc7fae58efa527c59716a"
+    },
+    {
+      "path": "runtimeconfig.json",
+      "bytes": 171,
+      "sha256": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+    }
+  ],
+  "comparison": {
+    "status": "BCL_MISSING_PATH_MATRICES_MATCH",
+    "sites": 5,
+    "rows_each": 10,
+    "path_visible_messages": 10,
+    "changed_text_cells": 20,
+    "type_filename_hresult_recoverable_unchanged": true,
+    "Godot_or_Main_or_resource_IO": false,
+    "diagnostic_field": "source-bound concatenation, not actual UI"
+  }
+}
