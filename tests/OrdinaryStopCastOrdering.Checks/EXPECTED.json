@@ -1,0 +1,42 @@
+{
+  "groups": 3,
+  "behavior_assertions": 15,
+  "dto_gate": 1,
+  "dto_internal_requires": 18,
+  "behavior_labels": [
+    "g1_stop_only_no_skill_cancel",
+    "g1_stop_keeps_authority",
+    "g1_pending_position_blocks_cast_with_countdown",
+    "g1_equal_position_retains",
+    "g2_cast_then_stop_both_tracked",
+    "g2_valid_cast_admitted_advances_owner",
+    "g2_equal_current_owner_not_retired",
+    "g2_duplicate_sample_no_restart_or_effect",
+    "g2_greater_revision_retires_state_cooldown_hud",
+    "g2_no_retry_or_fabricated_cancel",
+    "g3_stop_first_retires_old_wait",
+    "g3_new_state_request_current_owner",
+    "g3_old_valid_cast_cannot_consume_new_state",
+    "g3_new_state_admitted_without_replaying_cast",
+    "g3_no_automatic_recast"
+  ],
+  "stdout_lines": [
+    "PASS STOP_CAST input_validity_real_envelopes",
+    "PASS STOP_CAST g1_stop_only_no_skill_cancel",
+    "PASS STOP_CAST g1_stop_keeps_authority",
+    "PASS STOP_CAST g1_pending_position_blocks_cast_with_countdown",
+    "PASS STOP_CAST g1_equal_position_retains",
+    "PASS STOP_CAST g2_cast_then_stop_both_tracked",
+    "PASS STOP_CAST g2_valid_cast_admitted_advances_owner",
+    "PASS STOP_CAST g2_equal_current_owner_not_retired",
+    "PASS STOP_CAST g2_duplicate_sample_no_restart_or_effect",
+    "PASS STOP_CAST g2_greater_revision_retires_state_cooldown_hud",
+    "PASS STOP_CAST g2_no_retry_or_fabricated_cancel",
+    "PASS STOP_CAST g3_stop_first_retires_old_wait",
+    "PASS STOP_CAST g3_new_state_request_current_owner",
+    "PASS STOP_CAST g3_old_valid_cast_cannot_consume_new_state",
+    "PASS STOP_CAST g3_new_state_admitted_without_replaying_cast",
+    "PASS STOP_CAST g3_no_automatic_recast",
+    "RESULT STOP_CAST groups=3 assertions=15 dto_gate=1 production_changes=0"
+  ]
+}

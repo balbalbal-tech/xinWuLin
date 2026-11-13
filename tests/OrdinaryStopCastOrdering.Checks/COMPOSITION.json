@@ -1,0 +1,583 @@
+[
+  {
+    "target": "ActiveSkillCooldown.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/ActiveSkillCooldown.cs",
+        "start": 0,
+        "end": 2517,
+        "bytes": 2517,
+        "sha256": "889c25b032618ba86d6dc01a0dbe3f97d64f7b2f6c9685db9489adc34c910f81"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "ActiveSkillEnvelope.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/ActiveSkillEnvelope.cs",
+        "start": 0,
+        "end": 20909,
+        "bytes": 20909,
+        "sha256": "4409c1071c319e019052fd41f2cf04dfb7a0e3bf01d6ce7d16835f0bd6c787c6"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "ActiveSkillEventReceipts.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/ActiveSkillEventReceipts.cs",
+        "start": 0,
+        "end": 5992,
+        "bytes": 5992,
+        "sha256": "8f5ed54f88ad93c2126015beda17d329027bcdb5b0aa366e34acc1ed0434819b"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "OrdinaryCombatEnvelope.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/OrdinaryCombatEnvelope.cs",
+        "start": 0,
+        "end": 5789,
+        "bytes": 5789,
+        "sha256": "b0dc1d6ee9d593777478568948d9fcefc5ab6eadc8eb83b26572f202b8f5ad30"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "OrdinaryCombatLifeFence.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/OrdinaryCombatLifeFence.cs",
+        "start": 0,
+        "end": 1506,
+        "bytes": 1506,
+        "sha256": "799e95816d99ea7cf3e15f0cc620c3ffe7f91dd43a2c203dc70042005ca81839"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "AdventureMapProfiles.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/AdventureMapProfiles.cs",
+        "start": 0,
+        "end": 3286,
+        "bytes": 3286,
+        "sha256": "3929bcc652996fab9551fe59c7418e509ce5e55b85e8e2d2d14332a8f1e99f07"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "BusinessMain.OrdinaryCombatFeedback.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombatFeedback.cs",
+        "start": 0,
+        "end": 3786,
+        "bytes": 3786,
+        "sha256": "a550dbc974f16fd6c46918d222737d8ba2fe865a3a72e55b4ad55c7ea33c693c"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "BusinessMain.OrdinaryCombatLife.cs",
+    "prefix": "",
+    "pieces": [
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombatLife.cs",
+        "start": 0,
+        "end": 1923,
+        "bytes": 1923,
+        "sha256": "e4bfd57750cf9aadfc4d11cf704f304852c05bb4efb8ae3ed365b25ee7a163c5"
+      }
+    ],
+    "suffix": ""
+  },
+  {
+    "target": "BusinessMethods.cs",
+    "prefix": "using Godot;\nusing Jianxia2.Shared;\nnamespace Jianxia2.Client.Business;\npublic partial class BusinessMain\n{\n",
+    "pieces": [
+      {
+        "path": "client/Business/AdventureMovementController.cs",
+        "start": 138,
+        "end": 615,
+        "bytes": 477,
+        "sha256": "734e6a23a18ce888acade7fd6d75919109189ed8064ad4645255508aa9876ef2"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 109,
+        "end": 962,
+        "bytes": 853,
+        "sha256": "2ffca6050f080d8d56a812fa266fdb5f448242b7cc40f3dc5fc0bb4cac38de65"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 138,
+        "end": 1255,
+        "bytes": 1117,
+        "sha256": "4c98e32a3f484c4807392a0648d68abdaac96a0420b76e817eae2692c601531f"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 275,
+        "end": 1208,
+        "bytes": 933,
+        "sha256": "687fbd8e40c8293837d8dc89de298b04b1f02d4d8a88a0c46bcc6feaec711940"
+      },
+      {
+        "path": "client/Business/BusinessMain.NoviceHunting.cs",
+        "start": 138,
+        "end": 192,
+        "bytes": 54,
+        "sha256": "ecd44d377a1cd3cd30aaeb558973e9aab3f479d496136935ca8cf246111ab885"
+      },
+      {
+        "path": "client/Business/BusinessMain.NoviceHunting.cs",
+        "start": 192,
+        "end": 249,
+        "bytes": 57,
+        "sha256": "48be9babada16799011ecfcae9bbcf064a6c9584142d0b86b265f98da89e4339"
+      },
+      {
+        "path": "client/Business/BusinessMain.NoviceHunting.cs",
+        "start": 602,
+        "end": 662,
+        "bytes": 60,
+        "sha256": "5474adade38d1709d9a72ae6ec258c813cf1312df7907cb93a83533a19eb3eb8"
+      },
+      {
+        "path": "client/Business/BusinessMain.NoviceHunting.cs",
+        "start": 662,
+        "end": 844,
+        "bytes": 182,
+        "sha256": "388b3fa5d1fcfdcc1a2c511935bdac73899119cb432bd65c36ac50cbe7218703"
+      },
+      {
+        "path": "client/Business/BusinessMain.NoviceHunting.cs",
+        "start": 912,
+        "end": 1143,
+        "bytes": 231,
+        "sha256": "8e6e8498d0949ff82543962281f3912faf034ceed2e9a0b18df0e482548ff370"
+      },
+      {
+        "path": "client/Business/AdventureMovementController.cs",
+        "start": 615,
+        "end": 784,
+        "bytes": 169,
+        "sha256": "6fd501559207d174296b61c91ee186feafe4b6c317a6643d6748947067851a1f"
+      },
+      {
+        "path": "client/Business/AdventureMovementController.cs",
+        "start": 1882,
+        "end": 2560,
+        "bytes": 678,
+        "sha256": "78006cc558598130b26ec79bed4c78c771bf56b035973d089a8c0c39cf7508b4"
+      },
+      {
+        "path": "client/Business/AdventureMovementController.cs",
+        "start": 2560,
+        "end": 3029,
+        "bytes": 469,
+        "sha256": "b503d7b1e16a61192231b2f21f0c2022f4261d9763de967cc855eef5c6d4359b"
+      },
+      {
+        "path": "client/Business/AdventureMovementController.cs",
+        "start": 4268,
+        "end": 5212,
+        "bytes": 944,
+        "sha256": "eb7556428fef1583eb3e821c828b5c98e22dc82b2947d37b439908ef7ba105ee"
+      },
+      {
+        "path": "client/Business/AdventureMovementController.cs",
+        "start": 5212,
+        "end": 8564,
+        "bytes": 3352,
+        "sha256": "1b0237550510182b2fa5a4abb0e9aa77800df139ecc1b29733684e148857a48c"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 962,
+        "end": 1075,
+        "bytes": 113,
+        "sha256": "faeb43be6c48f39573623ff290cc6164dbda8ef5eae112df380236409ebec210"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 1268,
+        "end": 1884,
+        "bytes": 616,
+        "sha256": "c836831d86bc147110b4a04defa0e3710ca7a1bb562fe5fa6c0cb47b87ed6133"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 2152,
+        "end": 3163,
+        "bytes": 1011,
+        "sha256": "0d013535449c16cc02948c4bd8cb5f6930bf1e35a8344b1d84f97f17327280aa"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 3839,
+        "end": 4635,
+        "bytes": 796,
+        "sha256": "6666a2e588fd95f87eb365cb2c90061e837370f5c0e7359d02bb87c169bd3b85"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 4635,
+        "end": 5459,
+        "bytes": 824,
+        "sha256": "dbe95013233b93b3c7be0e857538725fe26212b260509dc9dde2ceeec1768ca8"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 5459,
+        "end": 5771,
+        "bytes": 312,
+        "sha256": "d39dd357c17263bc242883e28914f4371576c9e9462a2959ac59f2be7c4fd836"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 5771,
+        "end": 14290,
+        "bytes": 8519,
+        "sha256": "d79967050b731e15d29ae9c89b053afc407d798b2bd8793f39c5da5176b54f33"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 14290,
+        "end": 14691,
+        "bytes": 401,
+        "sha256": "4aed175c87a185f65a221acde7eae18544f1b94446dd99d1954884c2586db1e4"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 14691,
+        "end": 15014,
+        "bytes": 323,
+        "sha256": "3c6449e7f98e7d5d50329fa2a23b9a666599163ee8df6d536a6c5c56c8c3a408"
+      },
+      {
+        "path": "client/Business/BusinessMain.ActiveSkills.cs",
+        "start": 15014,
+        "end": 15672,
+        "bytes": 658,
+        "sha256": "5d1291851ff09af62c9f73c28945e2f6c660508c3a0f2cd2b203a54dc0a48137"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 1255,
+        "end": 1403,
+        "bytes": 148,
+        "sha256": "d0779f9f1935dcef4fde88f567587ae10e8ec6cb75bbb09f0b47a21f1e480537"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 1403,
+        "end": 1565,
+        "bytes": 162,
+        "sha256": "f4ed83560361a92585fee3c214f0cf2cecc5c82e45b15cb145332eb41967dc10"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 1565,
+        "end": 1995,
+        "bytes": 430,
+        "sha256": "dbd102cab74e1d815c1f16008c513154b584953c0c3a87902fca56ff3edaffe1"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 2439,
+        "end": 3253,
+        "bytes": 814,
+        "sha256": "08101c67c9a68255113cd9787ae8eb897a7f612e5c6b0d38c87a0467cae4fba3"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 3253,
+        "end": 3875,
+        "bytes": 622,
+        "sha256": "203c19bbef0ebeb9b9daddc17633a71883ea561333232f12e23c153de1c62e33"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 4436,
+        "end": 4972,
+        "bytes": 536,
+        "sha256": "83ea20924c6aa7204b2af683b690f9dfeebcad7857adf4af354683599e4a80b0"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 4972,
+        "end": 6041,
+        "bytes": 1069,
+        "sha256": "d79cb1c42859a68ed0103c5ad12dbea4af58380f58fba275bb2847604aa70d0a"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 6041,
+        "end": 6315,
+        "bytes": 274,
+        "sha256": "d12e5c0a41bbce08eaa4279711761ddbff898c56ef48efe948b24a1d4d2eca94"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 11745,
+        "end": 12080,
+        "bytes": 335,
+        "sha256": "e1a56b68dc1a1b769a4d48fb4beceb4246a3d08bcc9d2d540bfc5cfdbdb98d90"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 12080,
+        "end": 12216,
+        "bytes": 136,
+        "sha256": "e0dd37b8f5964d2ea2126e64fcd5f564c5ce4f9964d7d69541f5bae6ca95eda9"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 12216,
+        "end": 12909,
+        "bytes": 693,
+        "sha256": "248acee185ed227962dcdc032124343f831f68d0af483de86d160f50278375f8"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 12909,
+        "end": 13969,
+        "bytes": 1060,
+        "sha256": "b3879f7c920ee367d466c2b71634cbe7bfd89c7b6dfd9b66c2eb82ed8fca17ba"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 13969,
+        "end": 14300,
+        "bytes": 331,
+        "sha256": "20ec3e8fc0f72c1da79b7c64837c7efc8c4022c759ae9b4beb6f67e643362b3f"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 15146,
+        "end": 16027,
+        "bytes": 881,
+        "sha256": "16f11f5bac8e10a6ad4ba59b96a4048f3d9f32ab30cfd1dc3cbbc0c16e00a448"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+        "start": 16027,
+        "end": 16202,
+        "bytes": 175,
+        "sha256": "1e6c50c9c9210cc68e0f09d6ef9c64dc7ff2d997531e82e49c7b37910abd1825"
+      },
+      {
+        "path": "client/Business/BusinessMain.cs",
+        "start": 819,
+        "end": 923,
+        "bytes": 104,
+        "sha256": "5ed871c5aedcf4e8571b16246bd80cf4a367c8bb0c78f11adcc226d0c925c0af"
+      },
+      {
+        "path": "client/Business/BusinessMain.cs",
+        "start": 10669,
+        "end": 11009,
+        "bytes": 340,
+        "sha256": "2bdd4999420cd0d586f272392a8cfce3325f9cc0e4bd8521ad2e3fcd24b0f3c8"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 1208,
+        "end": 1735,
+        "bytes": 527,
+        "sha256": "1f6c1b410b8ecc215937c190203374715eb482e84a61184ebe0b5270b237a2e7"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 2267,
+        "end": 2367,
+        "bytes": 100,
+        "sha256": "04b9fd198472de5f00efb8ff22446d978c56a46821455a04c4814d55111d455f"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 2367,
+        "end": 2619,
+        "bytes": 252,
+        "sha256": "8e7dc42a6c4a42bc4ab283641d3b5721b5595da9fd2b5c9a3e5911f9d7f4d296"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 2619,
+        "end": 2864,
+        "bytes": 245,
+        "sha256": "2b3ae9daceb0ab437b1d63d2cff32d92501426201bc47161844c45febc2f36cf"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 2864,
+        "end": 3135,
+        "bytes": 271,
+        "sha256": "b1d6054f3201aece705449c91c7177b9555c11ed3a68a5ad23eb7c1bc263eb2c"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 7911,
+        "end": 8195,
+        "bytes": 284,
+        "sha256": "21d1bc77ebf297bdaca147e6c98715ced65c503e706ca8f240a150bde240f53c"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 8750,
+        "end": 9025,
+        "bytes": 275,
+        "sha256": "8a8774b8685338f4a83e72de37bdcfcff6a1e2aac125e0c609cf00223d3064fc"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+        "start": 9025,
+        "end": 9711,
+        "bytes": 686,
+        "sha256": "e0e36b95fe62fc316f5f208e88f36c93122fec7bdc6854799e18e57b8d356b6c"
+      }
+    ],
+    "suffix": "\n}\n"
+  },
+  {
+    "target": "AdventureBoundary.cs",
+    "prefix": "using System.Text.Json;\nusing Jianxia2.Shared;\nnamespace Jianxia2.Client.Business;\ninternal static class AdventureEnvelope\n{\n",
+    "pieces": [
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 321,
+        "end": 683,
+        "bytes": 362,
+        "sha256": "5c2a35c28f0dc301d41ed326d8a0ea8a3085479518e0ecb492476ecb09d94650"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 683,
+        "end": 876,
+        "bytes": 193,
+        "sha256": "a7ab7483a95dae9f18a6688ce655c46a724392dca18354ded6bf50f86e5c79c3"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 876,
+        "end": 2354,
+        "bytes": 1478,
+        "sha256": "364155b9f280bae597f5f81d8f446c4beb6f5ff2b99f9c760cca85f51f620ddb"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 5937,
+        "end": 6080,
+        "bytes": 143,
+        "sha256": "8fd1261f6004bd0cc44a9f8e3cf8dc2289e12954b967f4603f21dcbf3f807b1d"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 6080,
+        "end": 6160,
+        "bytes": 80,
+        "sha256": "0bd76181457d57fe229f084d94ad3396a32ce46acdfe153c27ca23b28cce5823"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 6160,
+        "end": 6246,
+        "bytes": 86,
+        "sha256": "dc2daa0e47a452673d322f942826ecd260719da584124faf5376a1855f536428"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 6246,
+        "end": 6383,
+        "bytes": 137,
+        "sha256": "d1fed920e2cd87e43440cba4cf9f778fca0a891ba71c34793d264d8e0ec4f151"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 7089,
+        "end": 7324,
+        "bytes": 235,
+        "sha256": "4b355b16bc80d77aa6790ba3c78eb7894216e8c27d896e5d81e24e3d2069bee0"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 7793,
+        "end": 8256,
+        "bytes": 463,
+        "sha256": "34cc5fb3b0c9a018fb169aed01e0d1f853903e2f9ec12f9d1e6ce4a0479fe098"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 11900,
+        "end": 11979,
+        "bytes": 79,
+        "sha256": "514a9352900fee9e8baa3589b328ba3ff1a719ba11cbd5279deec80c93480d33"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 11979,
+        "end": 12090,
+        "bytes": 111,
+        "sha256": "dabdf8f6d699c94b72ff010f561bb3791f444044cf285486859fdd7c6a2fee22"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "start": 12090,
+        "end": 12921,
+        "bytes": 831,
+        "sha256": "9e3d01ffb239ea23984e356ecff66b4fe311108278a20a63cab46e06883dbe4b"
+      }
+    ],
+    "suffix": "\n}\n"
+  },
+  {
+    "target": "VisualContracts.cs",
+    "prefix": "namespace Jianxia2.Client.SkillVisual;\ninternal static class ActiveSkillVisualAdapter\n{\n",
+    "pieces": [
+      {
+        "path": "client/SkillVisual/ActiveSkillVisualAdapter.cs",
+        "start": 1199,
+        "end": 1278,
+        "bytes": 79,
+        "sha256": "22d1f044cebb281c0aff55867782ca1fc4caee5e5f23d424c685c7402094024c"
+      },
+      {
+        "path": "client/SkillVisual/ActiveSkillVisualAdapter.cs",
+        "start": 1278,
+        "end": 1350,
+        "bytes": 72,
+        "sha256": "5cb73334e8a0e3830956df22175cedfc905cd89acf3dabf57c4141b9dc5c2cd3"
+      },
+      {
+        "path": "client/SkillVisual/ActiveSkillVisualAdapter.cs",
+        "start": 1350,
+        "end": 1440,
+        "bytes": 90,
+        "sha256": "8d82726c74d61ad0db229ad1974826d5163eaa66c219d298f22134d8dfce891b"
+      }
+    ],
+    "suffix": "\n}\n"
+  }
+]

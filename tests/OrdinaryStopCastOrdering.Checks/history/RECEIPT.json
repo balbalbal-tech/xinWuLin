@@ -1,0 +1,65 @@
+{
+  "status": "PASSED",
+  "scope": "Test-only NEW ordinary movement Stop/cast processing ordering:3 groups/15 behavior assertions+real DTO gate18checks. Actual selected BusinessMain methods/pure helpers, explicit UI/view/clock/transport/other observer facades. No production change, network/Host/native/Main/Auth/Store/original701/1267/resources/Git.",
+  "plan_sha256": "cf7a7bab485f6f4f027f32a383a640d646c55444cf5b8c95e261a7019579f0fa",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T12:44:52Z",
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@WINDOW@/stop-cast.rsp"
+      ],
+      "stdout": "@WINDOW@/compile.stdout.log",
+      "stderr": "@WINDOW@/compile.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 5,
+      "exit_code": 0,
+      "seconds": 1.055,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "6c6a5ed3189ce61f6a37a030ff0913c399b08ad92d07d5cb04041c0dacc92f2f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2732,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "checks",
+      "argv": [
+        "@SDK@/dotnet",
+        "@WINDOW@/stop-cast.dll"
+      ],
+      "stdout": "@WINDOW@/checks.stdout.log",
+      "stderr": "@WINDOW@/checks.stderr.log",
+      "executed_input_sha256": "d82c16a13cdeaac869808a295fe239d0082f3e89f61a5a76932aabf3c1938650",
+      "pid": 30,
+      "exit_code": 0,
+      "seconds": 0.252,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "fb51e342da9b9e38ad4e68f89afb097926a30cb2bc01945408b22cfbfe34ccb7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 870,
+      "stderr_bytes": 0
+    }
+  ],
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "@WINDOW@/stop-cast.dll",
+      "bytes": 124416,
+      "sha256": "d82c16a13cdeaac869808a295fe239d0082f3e89f61a5a76932aabf3c1938650"
+    },
+    {
+      "path": "@WINDOW@/stop-cast.pdb",
+      "bytes": 35452,
+      "sha256": "90d79a0990ce7ed932c79ce90c8c6dc2605ac2253ffe30f7efc43a9df0778da8"
+    }
+  ],
+  "seconds": 1.583,
+  "completed_utc": "2026-11-13T12:44:54Z"
+}

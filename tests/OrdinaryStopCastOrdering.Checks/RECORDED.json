@@ -1,0 +1,238 @@
+{
+  "status": "CONTROLLED_ACTUAL_PASS",
+  "production_changes": 0,
+  "tested_ref": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "publication_comparison_ref": "80cbb1f5f4d79bb29203e0c0b8a7c24015ae287d",
+  "groups": 3,
+  "behavior_assertions": 15,
+  "dto_gate": 1,
+  "dto_checks": 18,
+  "seconds": 1.583,
+  "historical_pins": 411,
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "raw_files": {
+    "PLAN.json": "cf7a7bab485f6f4f027f32a383a640d646c55444cf5b8c95e261a7019579f0fa",
+    "MANAGED-RECEIPT.json": "855783803cc20c2febcecc14f23946a26bcaa80b5b81ca0d898b1271c220acdf",
+    "ACTUAL-TOOL-CALLS.json": "edfdbafdc1c4861fbc205ef56873932eaeaa10825d63d6f5a7e465e2100f5b4f",
+    "ACTUAL-READER-CALL.json": "78d89f200ba8b93f8422a6eb10f4fdf322862ed5ace8eb240ae647c9fcac9f0c",
+    "ACTUAL-CHECK.json": "e07c374fca043b68689daea3e7a747e8f79d1eaab37314682281fb39914c4537",
+    "ACTUAL-FREEZE.json": "558fa03ceb3eb46e3013ce5652485d13e46918a96919c3462a2d39a1fbafddb2"
+  },
+  "raw_source_freeze_sha256": "82499f1cf966ef742dbefab0ce953759e889bd0b3b0544949150cf417f28598d",
+  "independent_actual_review_sha256": "ab7225e8dee09b15c642000a5c70fd7108f570999afe34cd23b3a9de98266a2b",
+  "outputs": [
+    {
+      "path": "@WINDOW@/stop-cast.dll",
+      "bytes": 124416,
+      "sha256": "d82c16a13cdeaac869808a295fe239d0082f3e89f61a5a76932aabf3c1938650"
+    },
+    {
+      "path": "@WINDOW@/stop-cast.pdb",
+      "bytes": 35452,
+      "sha256": "90d79a0990ce7ed932c79ce90c8c6dc2605ac2253ffe30f7efc43a9df0778da8"
+    }
+  ],
+  "logs": {
+    "compile.stdout.log": {
+      "bytes": 1544,
+      "sha256": "37d4349eb3c3e438767e2c18ea5e672f7b38085a09b9e97b392bcaff9fd749ca",
+      "raw_bytes": 2732,
+      "raw_sha256": "6c6a5ed3189ce61f6a37a030ff0913c399b08ad92d07d5cb04041c0dacc92f2f"
+    },
+    "compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks.stdout.log": {
+      "bytes": 870,
+      "sha256": "fb51e342da9b9e38ad4e68f89afb097926a30cb2bc01945408b22cfbfe34ccb7",
+      "raw_bytes": 870,
+      "raw_sha256": "fb51e342da9b9e38ad4e68f89afb097926a30cb2bc01945408b22cfbfe34ccb7"
+    },
+    "checks.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "diagnostic_counts": {
+    "info": 0,
+    "warning": 11,
+    "error": 0
+  },
+  "dependency_history": {
+    "whole_status": "FAILED",
+    "stage_exit_codes": [
+      0,
+      0,
+      0,
+      -6
+    ],
+    "stage_names": [
+      "shared_compile_only",
+      "world_compile_only",
+      "attribute_compile_only",
+      "client_compile_only"
+    ],
+    "receipt_sha256": "ae7918e9b5533beadcdbe8a5803d302800a19282ab8d29f86cdb8bdb739ca912",
+    "client_failure_kind": "System.OutOfMemoryException",
+    "client_stderr": {
+      "bytes": 14532,
+      "sha256": "ecb743e7f28e15074b306378201182ba90cb00e278ef5b263d8a5852b2d492e7"
+    },
+    "client_first_line": "Process terminated. System.OutOfMemoryException: Exception of type 'System.OutOfMemoryException' was thrown.",
+    "shared_dll": {
+      "bytes": 3552256,
+      "sha256": "59ecd602a96ff1972c0d760218eaf903f3dc8f5856bcd9c62736efaccf067e83"
+    },
+    "shared_pdb": {
+      "bytes": 1087888,
+      "sha256": "f420878fcf9d6281052b775c1367e7ce7850875eb322c446043970f90f4b78a0"
+    },
+    "scope": "Reuse only the successful fixed Shared dependency. The historical fourth client compiler OOM is not a pass or this fixture failure; no whole-client result is inferred."
+  },
+  "portable": {
+    "status": "PREPARED_NOT_RUN",
+    "pins": 374,
+    "original_window": false,
+    "prepared_plan_sha256": "3d20860fd5eae4f8359283e441dac4e4f5fc527ee3bfa0de9609569c9a86ca05",
+    "compiler_or_fixture_executed": false
+  },
+  "documents": {
+    "BOUNDARIES.md": {
+      "bytes": 2696,
+      "sha256": "e9f68ac2aef3e68bba164b999c3551dc70fceac82df4d1fd1738d6127f3ba936"
+    },
+    "COMPOSITION.json": {
+      "bytes": 18248,
+      "sha256": "e5e9e7c8992ac716aa59e4fa3011c2c1e27ecc7ae781364fe6750baa417d7b6f"
+    },
+    "EXPECTED.json": {
+      "bytes": 1768,
+      "sha256": "a5833ff81a75002a66bb6c606e342cdaa0458af349e98d14cda92827bbdf27aa"
+    },
+    "README.md": {
+      "bytes": 3486,
+      "sha256": "b456020a12daba6015026d5ae30b8dc1e63a7173de94c4505e9ed63a9efb66fc"
+    },
+    "SOURCE-BINDINGS.json": {
+      "bytes": 9634,
+      "sha256": "78dce152dc51bbe76be6b77ebc0408e1112c9f377ff35d69a901cd4d7f4fcc05"
+    },
+    "SOURCE-RELATION.json": {
+      "bytes": 13863,
+      "sha256": "477e0f4c1b549ef52300a8b20dce36394ee29b4e158e7f7dcbdd0c1c7b654921"
+    },
+    "fixture/ActiveSkillCooldown.cs": {
+      "bytes": 2517,
+      "sha256": "889c25b032618ba86d6dc01a0dbe3f97d64f7b2f6c9685db9489adc34c910f81"
+    },
+    "fixture/ActiveSkillEnvelope.cs": {
+      "bytes": 20909,
+      "sha256": "4409c1071c319e019052fd41f2cf04dfb7a0e3bf01d6ce7d16835f0bd6c787c6"
+    },
+    "fixture/ActiveSkillEventReceipts.cs": {
+      "bytes": 5992,
+      "sha256": "8f5ed54f88ad93c2126015beda17d329027bcdb5b0aa366e34acc1ed0434819b"
+    },
+    "fixture/AdventureBoundary.cs": {
+      "bytes": 4326,
+      "sha256": "4fc351f4c9d86ddc5a2498640f581027c62f2074874d1e3f7d693f3bc105a503"
+    },
+    "fixture/AdventureMapProfiles.cs": {
+      "bytes": 3286,
+      "sha256": "3929bcc652996fab9551fe59c7418e509ce5e55b85e8e2d2d14332a8f1e99f07"
+    },
+    "fixture/BusinessMain.OrdinaryCombatFeedback.cs": {
+      "bytes": 3786,
+      "sha256": "a550dbc974f16fd6c46918d222737d8ba2fe865a3a72e55b4ad55c7ea33c693c"
+    },
+    "fixture/BusinessMain.OrdinaryCombatLife.cs": {
+      "bytes": 1923,
+      "sha256": "e4bfd57750cf9aadfc4d11cf704f304852c05bb4efb8ae3ed365b25ee7a163c5"
+    },
+    "fixture/BusinessMethods.cs": {
+      "bytes": 34010,
+      "sha256": "5ff20b5dd5a3703dde8fd5466636599a8af7823de5cb1ec1e4dbd097bd5e3870"
+    },
+    "fixture/Facade.cs": {
+      "bytes": 7858,
+      "sha256": "f74767d4598bf6a3535b53dec7144610ea3ab8bbcbbf6582f2386d7faa684388"
+    },
+    "fixture/GlobalUsings.cs": {
+      "bytes": 149,
+      "sha256": "66ee9acd4fa9f0adf5501a90db585de82d357e0ad7b5ce6a90cc2319706083be"
+    },
+    "fixture/OrdinaryCombatEnvelope.cs": {
+      "bytes": 5789,
+      "sha256": "b0dc1d6ee9d593777478568948d9fcefc5ab6eadc8eb83b26572f202b8f5ad30"
+    },
+    "fixture/OrdinaryCombatLifeFence.cs": {
+      "bytes": 1506,
+      "sha256": "799e95816d99ea7cf3e15f0cc620c3ffe7f91dd43a2c203dc70042005ca81839"
+    },
+    "fixture/Program.cs": {
+      "bytes": 8450,
+      "sha256": "1dba1425d5d52e73a483d47b3a1aa75b14d6ca62ffb43eb36269fed86713a6df"
+    },
+    "fixture/StopCastInput.cs": {
+      "bytes": 5185,
+      "sha256": "ede97d02875630d32fa6c021a7658d77cf0d0088492e7fe83561dee9f434f5b4"
+    },
+    "fixture/VisualContracts.cs": {
+      "bytes": 332,
+      "sha256": "3f0880624fae4dfe1d2cb5708f6cb6a87a3ff177c5e5e2d9733de27a5354abf6"
+    },
+    "fixture.rsp.template": {
+      "bytes": 15600,
+      "sha256": "97b0979ed49899455e130e968fa1216282705eb511ebe2f5c00e4a32a105952b"
+    },
+    "fixture.runtimeconfig.json": {
+      "bytes": 171,
+      "sha256": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+    },
+    "history/CALLS.json": {
+      "bytes": 1251,
+      "sha256": "76434f8b75869ee8e79b50f4c5fd66f8f9b52d9ada330e7e5c151f43e2bde920"
+    },
+    "history/PLAN.json": {
+      "bytes": 87260,
+      "sha256": "cae68c6a97e29ba466a07f2c3f37c0442897aed500beb0601ef6ad80cbf2c2d5"
+    },
+    "history/RECEIPT.json": {
+      "bytes": 2555,
+      "sha256": "8ad11ab9a58c00154bf363ed4f965bb485370fe546d1c54f869525153e316464"
+    },
+    "logs/checks.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/checks.stdout.log": {
+      "bytes": 870,
+      "sha256": "fb51e342da9b9e38ad4e68f89afb097926a30cb2bc01945408b22cfbfe34ccb7"
+    },
+    "logs/compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/compile.stdout.log": {
+      "bytes": 1544,
+      "sha256": "37d4349eb3c3e438767e2c18ea5e672f7b38085a09b9e97b392bcaff9fd749ca"
+    },
+    "minimal_managed_v3.py": {
+      "bytes": 6630,
+      "sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8"
+    },
+    "prepare_reproduction.py": {
+      "bytes": 3201,
+      "sha256": "b369f145ca1cbb41da354685935fd3f06884dd1dd6caf7b0152264537d1c5896"
+    },
+    "validate_recorded.py": {
+      "bytes": 7632,
+      "sha256": "e7ca7868b8ea988b7907e874e274876760f6b355180f9dd0ffd3fda3e010ca34"
+    }
+  }
+}

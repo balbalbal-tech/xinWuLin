@@ -1,0 +1,248 @@
+{
+  "tested_ref": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "canonical_manifest_sha256": "3d46486e4901c8a5ddd49eb227dddb7dffca98e47e15bfabd2c7c84f6b3f8a2d",
+  "sources": [
+    {
+      "path": "client/Business/ActiveSkillCooldown.cs",
+      "bytes": 2517,
+      "sha256": "889c25b032618ba86d6dc01a0dbe3f97d64f7b2f6c9685db9489adc34c910f81",
+      "git_blob": "cf3d27a8658f0ef94bab63f466a3ef6ff7a551b5"
+    },
+    {
+      "path": "client/Business/ActiveSkillEnvelope.cs",
+      "bytes": 20909,
+      "sha256": "4409c1071c319e019052fd41f2cf04dfb7a0e3bf01d6ce7d16835f0bd6c787c6",
+      "git_blob": "0a6ff6400f859a0cb5748fc8da2053c8806ce440"
+    },
+    {
+      "path": "client/Business/ActiveSkillEventReceipts.cs",
+      "bytes": 5992,
+      "sha256": "8f5ed54f88ad93c2126015beda17d329027bcdb5b0aa366e34acc1ed0434819b",
+      "git_blob": "25d2d2abf06fb40d3dbe8b7a2094f593bc089bdf"
+    },
+    {
+      "path": "client/Business/AdventureEnvelope.cs",
+      "bytes": 13905,
+      "sha256": "40153ba74b13b5126a3f03211dbf0f36f568a982c4e2cbd4bb5a6f0faf7aa597",
+      "git_blob": "2350c3b592ff207a690b413af319aa9ae720193f"
+    },
+    {
+      "path": "client/Business/AdventureMapProfiles.cs",
+      "bytes": 3286,
+      "sha256": "3929bcc652996fab9551fe59c7418e509ce5e55b85e8e2d2d14332a8f1e99f07",
+      "git_blob": "f5fcbf8f6a5e21e0d1a3abad253bf2450829c216"
+    },
+    {
+      "path": "client/Business/AdventureMovementController.cs",
+      "bytes": 10905,
+      "sha256": "f9a670140f4c58fbf1ed12d784e9ff82894f9d7e6c59328fa0d9f95cfb4020d0",
+      "git_blob": "edabf6e87d4d0ce77164d502a48d6eda43af78f3"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "bytes": 16090,
+      "sha256": "41d860a23ab3c24d86b2bb3532948101cc8232a44ac1db235dcd806252e4fad0",
+      "git_blob": "2dcf9555bf198c30811d81ea5136a3d5ddbaea08"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "bytes": 22788,
+      "sha256": "35594d58a817c2f20a367c51fefd4ae01f772c4ea6640777ccf3ef0be601228b",
+      "git_blob": "33c6e9c2967d0837f8cfc3a55bde99471e5d9ad9"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombatFeedback.cs",
+      "bytes": 3786,
+      "sha256": "a550dbc974f16fd6c46918d222737d8ba2fe865a3a72e55b4ad55c7ea33c693c",
+      "git_blob": "06a291fff1659dbc607f7255c4f7615e4705f06b"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombatLife.cs",
+      "bytes": 1923,
+      "sha256": "e4bfd57750cf9aadfc4d11cf704f304852c05bb4efb8ae3ed365b25ee7a163c5",
+      "git_blob": "be1984f544853b6d177f6b4fbebeb23da32f9060"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+      "bytes": 10056,
+      "sha256": "6ef1231e005c56fe2bc3bedd08dce3a797636c39b408805885617b1af5e122d3",
+      "git_blob": "3b9d1cfa2e3a2c79cdddc74424470102d4b546d9"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "bytes": 32929,
+      "sha256": "27bba695fe834be8e21b18fbe66ab3224d6185821a20b0947c1ae2f979db2758",
+      "git_blob": "28a407afaa0ce2fedad4097c37fbc84b56491837"
+    },
+    {
+      "path": "client/Business/OrdinaryCombatEnvelope.cs",
+      "bytes": 5789,
+      "sha256": "b0dc1d6ee9d593777478568948d9fcefc5ab6eadc8eb83b26572f202b8f5ad30",
+      "git_blob": "f9958bf652b8785344e5492421ce3034de575db6"
+    },
+    {
+      "path": "client/Business/OrdinaryCombatLifeFence.cs",
+      "bytes": 1506,
+      "sha256": "799e95816d99ea7cf3e15f0cc620c3ffe7f91dd43a2c203dc70042005ca81839",
+      "git_blob": "f1bc9473992a96f64b700ec1c3aa47005f012e1e"
+    },
+    {
+      "path": "client/QA/BusinessMain.OrdinaryCombatFeedbackProbe.cs",
+      "bytes": 25783,
+      "sha256": "298571e2be8e8e019833f2bde013a873c3b094acbb7eb48b9249775b595c9f42",
+      "git_blob": "c2dc0904b12cb7606a4d668609db5caf39afac47"
+    },
+    {
+      "path": "client/QA/BusinessMain.OrdinaryCombatLive.cs",
+      "bytes": 17974,
+      "sha256": "258be60c089f3252f71a6b692e8a359a580de55c3ea551ac61925e5615f4441c",
+      "git_blob": "caa52da41ce4201ecf4263de7c1924d54238eac3"
+    },
+    {
+      "path": "client/QA/BusinessMain.OrdinarySkillPendingRecoveryProbe.cs",
+      "bytes": 31885,
+      "sha256": "70c6fa080badb03f41166e97adc3ad730d2130a96c0f9e572bf47d385f13c38c",
+      "git_blob": "c3acc157f14221dac673ced28e5cc66be3eadda3"
+    },
+    {
+      "path": "client/SkillVisual/ActiveSkillVisualAdapter.cs",
+      "bytes": 18543,
+      "sha256": "08c5c2a7fd0c9874a232751faadb18426e40e6cf03538d31c6b6d672997a647c",
+      "git_blob": "3258482b4dc6f9077c52c41a8d6683461cf2e233"
+    },
+    {
+      "path": "shared/ActiveSkillProtocol.cs",
+      "bytes": 4776,
+      "sha256": "1f8e6cca994b017b205ab680c27f4802e0680fad399d52a7bf454f5a3dc95a38",
+      "git_blob": "3322244c28fea2bb59f741434aca2589caafe37b"
+    },
+    {
+      "path": "shared/AdventureMovementProtocol.cs",
+      "bytes": 1961,
+      "sha256": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88",
+      "git_blob": "57af5fd87deb246ebf2c4666cce5e8edf4b6a7a2"
+    },
+    {
+      "path": "shared/FrameCodec.cs",
+      "bytes": 1804,
+      "sha256": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc",
+      "git_blob": "567283b7a2cc3633406d818c50edefcf22442b77"
+    },
+    {
+      "path": "shared/OrdinaryCombatProtocol.cs",
+      "bytes": 5555,
+      "sha256": "caa875e0fe185c4e81c179db96f395d0b06aa7a36cecd7eaf2078d3be23eef20",
+      "git_blob": "7f798d002e9e8b6f2e69781813dc2f6fa1255b9b"
+    },
+    {
+      "path": "shared/Protocol.cs",
+      "bytes": 61706,
+      "sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3",
+      "git_blob": "50ed75bbf35657023e9c175338e3643703b3afce"
+    },
+    {
+      "path": "client/Business/BusinessMain.NoviceHunting.cs",
+      "bytes": 14746,
+      "sha256": "844cd5b7dd50bff621db3a814ba0547ff71f3c10e6ffeae8fc9a362eafae85b8",
+      "git_blob": "e9efcacabdd8fdbfe92648ad259df2f2a4001b98"
+    },
+    {
+      "path": "shared/AdventureProtocol.cs",
+      "bytes": 3523,
+      "sha256": "27363d09198fa617ba97b0a420cc0182b72741afab9a0be0e978038f57b29460",
+      "git_blob": "d976dcca2c6d850074463517f87d08806382e2c9"
+    }
+  ],
+  "compile_files": [
+    {
+      "file": "fixture/ActiveSkillCooldown.cs",
+      "historical_path": "@SOURCE@/fixture/ActiveSkillCooldown.cs",
+      "bytes": 2517,
+      "sha256": "889c25b032618ba86d6dc01a0dbe3f97d64f7b2f6c9685db9489adc34c910f81"
+    },
+    {
+      "file": "fixture/ActiveSkillEnvelope.cs",
+      "historical_path": "@SOURCE@/fixture/ActiveSkillEnvelope.cs",
+      "bytes": 20909,
+      "sha256": "4409c1071c319e019052fd41f2cf04dfb7a0e3bf01d6ce7d16835f0bd6c787c6"
+    },
+    {
+      "file": "fixture/ActiveSkillEventReceipts.cs",
+      "historical_path": "@SOURCE@/fixture/ActiveSkillEventReceipts.cs",
+      "bytes": 5992,
+      "sha256": "8f5ed54f88ad93c2126015beda17d329027bcdb5b0aa366e34acc1ed0434819b"
+    },
+    {
+      "file": "fixture/AdventureBoundary.cs",
+      "historical_path": "@SOURCE@/fixture/AdventureBoundary.cs",
+      "bytes": 4326,
+      "sha256": "4fc351f4c9d86ddc5a2498640f581027c62f2074874d1e3f7d693f3bc105a503"
+    },
+    {
+      "file": "fixture/AdventureMapProfiles.cs",
+      "historical_path": "@SOURCE@/fixture/AdventureMapProfiles.cs",
+      "bytes": 3286,
+      "sha256": "3929bcc652996fab9551fe59c7418e509ce5e55b85e8e2d2d14332a8f1e99f07"
+    },
+    {
+      "file": "fixture/BusinessMain.OrdinaryCombatFeedback.cs",
+      "historical_path": "@SOURCE@/fixture/BusinessMain.OrdinaryCombatFeedback.cs",
+      "bytes": 3786,
+      "sha256": "a550dbc974f16fd6c46918d222737d8ba2fe865a3a72e55b4ad55c7ea33c693c"
+    },
+    {
+      "file": "fixture/BusinessMain.OrdinaryCombatLife.cs",
+      "historical_path": "@SOURCE@/fixture/BusinessMain.OrdinaryCombatLife.cs",
+      "bytes": 1923,
+      "sha256": "e4bfd57750cf9aadfc4d11cf704f304852c05bb4efb8ae3ed365b25ee7a163c5"
+    },
+    {
+      "file": "fixture/BusinessMethods.cs",
+      "historical_path": "@SOURCE@/fixture/BusinessMethods.cs",
+      "bytes": 34010,
+      "sha256": "5ff20b5dd5a3703dde8fd5466636599a8af7823de5cb1ec1e4dbd097bd5e3870"
+    },
+    {
+      "file": "fixture/Facade.cs",
+      "historical_path": "@SOURCE@/fixture/Facade.cs",
+      "bytes": 7858,
+      "sha256": "f74767d4598bf6a3535b53dec7144610ea3ab8bbcbbf6582f2386d7faa684388"
+    },
+    {
+      "file": "fixture/GlobalUsings.cs",
+      "historical_path": "@SOURCE@/fixture/GlobalUsings.cs",
+      "bytes": 149,
+      "sha256": "66ee9acd4fa9f0adf5501a90db585de82d357e0ad7b5ce6a90cc2319706083be"
+    },
+    {
+      "file": "fixture/OrdinaryCombatEnvelope.cs",
+      "historical_path": "@SOURCE@/fixture/OrdinaryCombatEnvelope.cs",
+      "bytes": 5789,
+      "sha256": "b0dc1d6ee9d593777478568948d9fcefc5ab6eadc8eb83b26572f202b8f5ad30"
+    },
+    {
+      "file": "fixture/OrdinaryCombatLifeFence.cs",
+      "historical_path": "@SOURCE@/fixture/OrdinaryCombatLifeFence.cs",
+      "bytes": 1506,
+      "sha256": "799e95816d99ea7cf3e15f0cc620c3ffe7f91dd43a2c203dc70042005ca81839"
+    },
+    {
+      "file": "fixture/Program.cs",
+      "historical_path": "@SOURCE@/fixture/Program.cs",
+      "bytes": 8450,
+      "sha256": "1dba1425d5d52e73a483d47b3a1aa75b14d6ca62ffb43eb36269fed86713a6df"
+    },
+    {
+      "file": "fixture/StopCastInput.cs",
+      "historical_path": "@SOURCE@/fixture/StopCastInput.cs",
+      "bytes": 5185,
+      "sha256": "ede97d02875630d32fa6c021a7658d77cf0d0088492e7fe83561dee9f434f5b4"
+    },
+    {
+      "file": "fixture/VisualContracts.cs",
+      "historical_path": "@SOURCE@/fixture/VisualContracts.cs",
+      "bytes": 332,
+      "sha256": "3f0880624fae4dfe1d2cb5708f6cb6a87a3ff177c5e5e2d9733de27a5354abf6"
+    }
+  ]
+}
