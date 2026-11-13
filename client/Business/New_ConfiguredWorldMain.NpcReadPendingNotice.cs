@@ -9,6 +9,8 @@ public partial class NewConfiguredWorldMain
         GameConnection Transport,int ReceiveGeneration,HeaderStatusLabel Label,object Write,string PreviousText);
     private NpcReadPendingNotice? npcReadPendingNotice;
     private const string NpcReadPendingText="NEW NPC：正在等待只读资料；正文保留上次确认内容";
+    private const string NpcOpenPendingText="NEW NPC：正在等待服务端确认菜单；尚未取得本次菜单";
+    private static string NpcPendingText(NewConfiguredNpcReadRequest request)=>request.MenuToken.Length==0?NpcOpenPendingText:NpcReadPendingText;
 
     private bool NpcReadPendingScope(NewConfiguredNpcReadRequest request,int own,GameConnection transport,int receiveGeneration)=>
         !gracefulExitStarted&&!exiting&&ready&&generation==own&&ReferenceEquals(connection,transport)&&
@@ -16,7 +18,7 @@ public partial class NewConfiguredWorldMain
         position is{} p&&p.MapEpoch==request.MapEpoch&&p.ClientMapId==request.ClientMapId;
     private bool OwnsNpcReadPendingText(NpcReadPendingNotice notice)=>
         ReferenceEquals(status,notice.Label)&&GodotObject.IsInstanceValid(notice.Label)&&
-        !notice.Label.IsQueuedForDeletion()&&notice.Label.OwnsWrite(notice.Write)&&notice.Label.Text==NpcReadPendingText;
+        !notice.Label.IsQueuedForDeletion()&&notice.Label.OwnsWrite(notice.Write)&&notice.Label.Text==NpcPendingText(notice.Request);
 
     private void PresentNpcReadPending(NewConfiguredNpcReadRequest request,int own,GameConnection transport,int receiveGeneration)
     {
@@ -30,10 +32,10 @@ public partial class NewConfiguredWorldMain
             restore=NpcReadPendingScope(previous.Request,previous.Generation,previous.Transport,previous.ReceiveGeneration)?previous.PreviousText:"";
         // A reentrant read can begin while a prior setter is showing this provisional banner.
         // Never resurrect that banner as a finished request\'s fallback; ownership still uses the token.
-        if(restore==NpcReadPendingText)restore="";
+        if(restore==NpcReadPendingText||restore==NpcOpenPendingText)restore="";
         // Retire only the old presentation record before a setter can reenter.
         npcReadPendingNotice=null;
-        object write=label.WriteOwnedText(NpcReadPendingText);
+        object write=label.WriteOwnedText(NpcPendingText(request));
         var notice=new NpcReadPendingNotice(request,own,transport,receiveGeneration,label,write,restore);
         if(ReferenceEquals(npcClient.Pending,request)&&NpcReadPendingScope(request,own,transport,receiveGeneration)&&OwnsNpcReadPendingText(notice))
             npcReadPendingNotice=notice;

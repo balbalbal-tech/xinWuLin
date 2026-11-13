@@ -1,0 +1,169 @@
+{
+  "base": "26014e45bbe856b76bd253d3913765fdb12c9cea",
+  "status": "3 controlled groups passed; joint known-Client API compile accepted",
+  "production_before": {
+    "client/Business/New_ConfiguredWorldMain.cs": {
+      "bytes": 65208,
+      "sha256": "81fbd489fa4cc11f9e08ed50bd24ed20a7691736f951033807282b87a253a635",
+      "git_blob": "48e377c3d853e7cac73b3aaab30403b672b84e0b"
+    },
+    "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs": {
+      "bytes": 4164,
+      "sha256": "5c1fe531b07a5ec75e59a266441973d6ba87855a22cb3e2a256de963522deaac",
+      "git_blob": "e889331a9df2f773b0f7f2785ff1495cc6fbcd69"
+    }
+  },
+  "production_after": {
+    "client/Business/New_ConfiguredWorldMain.cs": {
+      "bytes": 65568,
+      "sha256": "8ec43d91178159c9651bf29d77513173bd721683fde100303ab6131fdd9d7f5d"
+    },
+    "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs": {
+      "bytes": 4474,
+      "sha256": "4ec55697beb24356c4536b47c648f558cb9a784f062b019e3a55fc70ac8eb2ae"
+    }
+  },
+  "compiled_sources": [
+    {
+      "path": "tests/NpcOpenPendingNotice/Facade.cs",
+      "bytes": 3235,
+      "sha256": "678405fbffc577bd81ecb83a4f4a19aef929273cb426c8d52a2774f6959c29d6"
+    },
+    {
+      "path": "tests/NpcOpenPendingNotice/Checks.cs",
+      "bytes": 6738,
+      "sha256": "8c1344455e74c8bff637fda22c25f19c4c7c3075606b4b830be487bb702d3e85"
+    },
+    {
+      "path": "tests/NpcOpenPendingNotice/OpenMethod.cs",
+      "bytes": 1834,
+      "sha256": "75a520952b82a7afae9d9c629231fc66215eebbb2f2096eb7e4c9796c02067fb"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs",
+      "bytes": 4474,
+      "sha256": "4ec55697beb24356c4536b47c648f558cb9a784f062b019e3a55fc70ac8eb2ae"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs",
+      "bytes": 593,
+      "sha256": "2d3988ef1423cdc370399257aae7aef8bd300e9980b8ff06da4bf62adb6bdde1"
+    },
+    {
+      "path": "shared/New_ConfiguredNpcReadProtocol.cs",
+      "bytes": 1436,
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93"
+    }
+  ],
+  "sdk": "8.0.428",
+  "bcl_reference_version": "8.0.34",
+  "bcl_reference_count": 163,
+  "original_hashes": {
+    "PLAN.json": "71eb0059eb121c748b48e0b60315797c5aeaa8e624a73bff8b0742ff43c702ed",
+    "REQUEST-PREVIEW.json": "11d6784e55bbb5c5cac70e55a042702f665e9c19cfef20607c3cc24d642a9b42",
+    "RECEIPT.json": "1f2b1c30cc3d5aeac472df31391c2f64f58f982ca3a998875341361ea1a7ef21",
+    "ACTUAL-TOOL-CALLS.json": "3e8ebd66a81fe9b709198b8d65009bcf1e4ccd88f95d3602963c6598c97ba5ac",
+    "ACTUAL-CHECK.json": "ad94079931ba48001125ee33af5cf0b8f61bf71d367866b29c457c5f472a51b8"
+  },
+  "receipt_elapsed_seconds": 2.023458,
+  "terminal_elapsed_seconds": 2.024913,
+  "status_recorded": "ACCEPTED",
+  "stages": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "group_closed": true,
+      "leader_reaped": true,
+      "nonleader_group_empty_samples": 3,
+      "elapsed_seconds": 1.114966
+    },
+    {
+      "name": "checks",
+      "exit_code": 0,
+      "group_closed": true,
+      "leader_reaped": true,
+      "nonleader_group_empty_samples": 3,
+      "elapsed_seconds": 0.202734
+    }
+  ],
+  "outputs": [
+    {
+      "file": "NpcOpenPendingChecks.dll",
+      "bytes": 41472,
+      "sha256": "18ab14439c117f3319c55181c4210522ac6b893a58fdaaf6e018c2268fa6a122"
+    },
+    {
+      "file": "NpcOpenPendingChecks.pdb",
+      "bytes": 17560,
+      "sha256": "8dd4aa06fe178f65ca45a26055c2a7213009ad057af6404f8f6e53120b6d529d"
+    }
+  ],
+  "logs": {
+    "tests/NpcOpenPendingNotice/compile.log": {
+      "bytes": 129,
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+    },
+    "tests/NpcOpenPendingNotice/checks.log": {
+      "bytes": 194,
+      "sha256": "72180aa6df13c576e51de69ea67ff5a36d832559381c9a2917169640ae3acae8"
+    }
+  },
+  "stderr_bytes": {
+    "compile": 0,
+    "checks": 0
+  },
+  "oracle": "CHECK open_and_read_wording_with_exact_request\nCHECK immediate_fault_cancel_throw_and_replaced_request\nCHECK asynchronous_retirement_same_text_and_reentrant_owner\nPASS 3 NPC_OPEN_PENDING_CHECKS\n",
+  "boundaries": [
+    "Exact OpenNpc method plus whole Notice/HeaderStatusOwnership and real protocol DTO; explicit peripheral UI/transport/NPC-state/Close doubles.",
+    "Read text test invokes presentation with a synthetic token-bearing pending request; not ReadNpc/catalog integration.",
+    "Asynchronous failure is followed by explicit fake retirement, not a new send observer. Same PID-namespace window cleanup only.",
+    "No full Main/native/real networking/catalog/permission execution. Public reader verifies saved source/log evidence, not absent PE/PDB independently."
+  ],
+  "joint_client_api": {
+    "status": "ACCEPTED compile-only",
+    "plan_sha256": "8e3d77777b0ddb9f8207784a81e7d174b57df1ed372271d44808e0626ecab80f",
+    "receipt_sha256": "89dfc431bebd39742c603da093c6487c264befc930f05b6a64dfd683aeb6279a",
+    "calls_sha256": "3087c5d6495d0022c4592ef82ac02211096867045035b1564c569df9858ff696",
+    "scope_sha256": "da8e615d1643367b825a46207dc9b2cc78ae68f9e03a31a5a1a0c74d1c595f90",
+    "receipt_elapsed_seconds": 35.007301,
+    "terminal_elapsed_seconds": 35.008679,
+    "exit_code": 0,
+    "group_closed": true,
+    "inputs_unchanged": true,
+    "diagnostics": {
+      "info_CS9258": 12,
+      "warnings": 0,
+      "errors": 0
+    },
+    "compiled_sources": 1543,
+    "references": 168,
+    "compiler_stdout": {
+      "bytes": 3041,
+      "sha256": "257297801f50581aa37b97ba83a32b7c2398f435472d47d95bbf2ea34c1457c9"
+    },
+    "compiler_stderr_bytes": 0,
+    "artifacts": [
+      {
+        "file": "Jianxia2.Client.dll",
+        "bytes": 17051648,
+        "sha256": "0ee556664686a3d54b1b5c20574987d1960689e8d6a8549b8d221b190bc39c68"
+      },
+      {
+        "file": "Jianxia2.Client.pdb",
+        "bytes": 5608872,
+        "sha256": "bb14521dac028e62a8ec7d8202c01499578ca8abff7c46bd2553235b21229ce8"
+      }
+    ],
+    "boundary": "Fixed26014 plus explicit combined candidates, not current published-main equivalence. API-only; no full MSBuild/ten embedded resources/runtime/native/DLL execution or script-registration completeness claim.",
+    "own_production_inputs": {
+      "client/Business/New_ConfiguredWorldMain.cs": {
+        "bytes": 65568,
+        "sha256": "8ec43d91178159c9651bf29d77513173bd721683fde100303ab6131fdd9d7f5d"
+      },
+      "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs": {
+        "bytes": 4474,
+        "sha256": "4ec55697beb24356c4536b47c648f558cb9a784f062b019e3a55fc70ac8eb2ae"
+      }
+    }
+  }
+}

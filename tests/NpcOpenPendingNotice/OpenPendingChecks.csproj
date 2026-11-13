@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>12.0</LangVersion>
+  <ImplicitUsings>disable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+ </PropertyGroup>
+ <ItemGroup>
+  <Compile Include="Checks.cs"/><Compile Include="Facade.cs"/><Compile Include="OpenMethod.cs"/>
+  <Compile Include="../../client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs"/>
+  <Compile Include="../../client/Business/New_ConfiguredWorldMain.HeaderStatusOwnership.cs"/>
+  <Compile Include="../../shared/New_ConfiguredNpcReadProtocol.cs"/>
+ </ItemGroup>
+</Project>
