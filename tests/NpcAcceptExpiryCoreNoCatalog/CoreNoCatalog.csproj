@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType>
+    <AssemblyName>NpcAcceptExpiryCoreNoCatalog</AssemblyName>
+    <Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="fixtures/CatalogBoundary.cs" />
+    <Compile Include="fixtures/GlobalUsings.cs" />
+    <Compile Include="fixtures/MainAcceptEntrySlice.cs" />
+    <Compile Include="fixtures/New_ConfiguredNpcReadClientState.cs" />
+    <Compile Include="fixtures/New_ConfiguredNpcReadExpiryNotice.cs" />
+    <Compile Include="fixtures/New_ConfiguredNpcReadProtocol.cs" />
+    <Compile Include="fixtures/New_ConfiguredPopulationContract.cs" />
+    <Compile Include="fixtures/Program.cs" />
+    <Compile Include="fixtures/WorldRecordSlices.cs" />
+  </ItemGroup>
+</Project>

@@ -519,8 +519,9 @@ public partial class NewConfiguredWorldMain:Node
     {
         // Full issued target/key/page correlation; late canceled/retired requests cannot reopen any panel.
         if(!ready||position is null||npcSource is null)return;
+        bool npcHadPending=npcClient.Pending is not null,npcHadMenu=npcClient.Menu is not null;
         if(!npcClient.Accept(value,position,roster,npcSource))
-        {if(npcClient.Pending is null&&npcClient.Menu is null)CloseReadOnlyNpc();return;}
+        {if(npcClient.Pending is null&&npcClient.Menu is null){CloseReadOnlyNpc();if(npcHadPending||npcHadMenu)status.Text=NewConfiguredNpcReadExpiryNotice.ForExpired(npcHadPending,npcHadMenu);}return;}
         worldMap.Close();if(!ShowNpcStatus(value,null))return;RequestNpcStatus(value);
         status.Text=value.NpcName+(defaultGenericNegotiated?" · 配置任务仅核验入口；接取/对白确认/提交须在原任务界面显式操作并获服务端准许":SourceTalkFamilyEnabled?" · 配置任务进入来源对白任务族核验；既有1201/1202/1203保留独立核验，其余未实现菜单只读":options?.All31CombatEnabled==true&&position?.ClientMapId!=1?" · 本图来源只读；1201/1202/1203仅源地图1执行":options?.GuideEnabled==true?" · 1201/1202/1203独立核验；1203仅NEW地点替代，未执行原剧情":options?.CombatEnabled==true?" · 来源菜单不执行；任务1201/1202可进入NEW服务端核验，其余任务/功能仍只读":options?.QuestPolicy is null?" · NEW 来源只读交互：任务条件/接取/完成/奖励未实现":" · 来源菜单只读；任务1201可进入NEW核验界面，其余任务/功能未实现");
     }

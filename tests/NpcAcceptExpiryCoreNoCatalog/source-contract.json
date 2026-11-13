@@ -1,0 +1,103 @@
+{
+  "UI_generation_count": "direct close double only, not real View.Close/Closed total",
+  "catalog_double": "IdentitySha256 getter and ValidateResultContent both always throw distinct sentinels",
+  "current_main_validation": "exact tested Accept prefix only; the whole historical Main hash is evidence identity, not a license to overwrite later changes",
+  "exact_world_record_slices": [
+    {
+      "char_end": 2566,
+      "char_start": 2437,
+      "name": "NewConfiguredWorldPosition",
+      "sha256": "332e63ccd23b15327665d7e6dd9f62f12f85302012639fb8d65459ff87544cc5"
+    },
+    {
+      "char_end": 10394,
+      "char_start": 10212,
+      "name": "NewConfiguredWorldRejected",
+      "sha256": "21bd6e7d15b4a948f982b45baaad7a3d51111f3afb0dad042690e47fcf6e1466"
+    }
+  ],
+  "fixture_files": [
+    {
+      "bytes": 776,
+      "path": "fixtures/CatalogBoundary.cs",
+      "sha256": "43968c70874d6ac019ee06743c9a0e3d08b9d6a1e866df993c362d790077d632"
+    },
+    {
+      "bytes": 112,
+      "path": "fixtures/GlobalUsings.cs",
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "bytes": 1801,
+      "path": "fixtures/MainAcceptEntrySlice.cs",
+      "sha256": "517089ced7c623ec29eb94787e0579bdd61a0ff9db1f8a153f62db60b5316c35"
+    },
+    {
+      "bytes": 4139,
+      "path": "fixtures/New_ConfiguredNpcReadClientState.cs",
+      "sha256": "af829e6ee0c32bbf2e3bfe4911c689ad89959d582e19b8d4f5c798a9ada33ac7"
+    },
+    {
+      "bytes": 811,
+      "path": "fixtures/New_ConfiguredNpcReadExpiryNotice.cs",
+      "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+    },
+    {
+      "bytes": 1436,
+      "path": "fixtures/New_ConfiguredNpcReadProtocol.cs",
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93"
+    },
+    {
+      "bytes": 2085,
+      "path": "fixtures/New_ConfiguredPopulationContract.cs",
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d"
+    },
+    {
+      "bytes": 8306,
+      "path": "fixtures/Program.cs",
+      "sha256": "58beaafd30ee78c61088f52757e0cfad12927b9b090718b7950deaead3a2c47c"
+    },
+    {
+      "bytes": 487,
+      "path": "fixtures/WorldRecordSlices.cs",
+      "sha256": "618fc3af2cab3ccc832e298f4d384c0ad27a89cb036d0b255e2a3ba7790e6dc7"
+    },
+    {
+      "bytes": 1018,
+      "path": "CoreNoCatalog.csproj",
+      "sha256": "4f6be75a84d5b4b8559af2ba7708c3ad3f4517379dafa392f184bea419056c46"
+    }
+  ],
+  "historical_base_commit": "eb348e1f6f01f8fd6da81e22ab2ed1efc28cba20",
+  "main_before_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+  "main_entry_prefix_sha256": "42eb6fd8f16a5a2b676d29e4a0f550cfa55d4f2471d3726e5649b0e8cd510a0e",
+  "main_prefix_character_count": 600,
+  "main_repo_path": "client/Business/New_ConfiguredWorldMain.cs",
+  "main_tested_candidate_sha256": "a96f9adbbb910314f4b21b18cca4407434b29b2f5648782ebdec205f78a676e2",
+  "no_Menu_injection_or_reflection": true,
+  "production_diff_sha256": "320ae0dc0739e1a30edcccf3c0974f910bf061f27cf035cbf3a6f5fc64f3326d",
+  "scope": "exact Main entry prefix plus complete State/helper/protocol, two source-bound record declarations; explicit catalog and UI boundary doubles",
+  "single_State_Accept_call": true,
+  "whole_production_source_snapshots": [
+    {
+      "repo_path": "client/Business/New_ConfiguredNpcReadClientState.cs",
+      "sha256": "af829e6ee0c32bbf2e3bfe4911c689ad89959d582e19b8d4f5c798a9ada33ac7"
+    },
+    {
+      "repo_path": "client/Business/New_ConfiguredNpcReadExpiryNotice.cs",
+      "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+    },
+    {
+      "repo_path": "shared/New_ConfiguredNpcReadProtocol.cs",
+      "sha256": "024f1bc409a7a554e319f46e616e078daaa98f657f4db7e111f5a52c41c71f93"
+    },
+    {
+      "repo_path": "shared/New_ConfiguredPopulationContract.cs",
+      "sha256": "211c088e55614869e8c3d05f10711579f0cdb72409d34eed91d2e96298c2a01d"
+    },
+    {
+      "repo_path": "shared/New_ConfiguredWorldContract.cs",
+      "sha256": "efd9f16d231fde7c03639bee6e2bbc6aa1836217cfde4ee361125f020d182b3c"
+    }
+  ]
+}
