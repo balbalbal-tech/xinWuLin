@@ -1,0 +1,178 @@
+{
+  "before": {
+    "bytes": 14986,
+    "sha256": "1bc1f04ca3c6ebcdac7a0099172684c8c8a294f3aa65f0e84dfa0db5aaa99470",
+    "git_blob": "ebcbde041e5cea9e50ce1466059276043f08fb72"
+  },
+  "candidate": {
+    "bytes": 15952,
+    "sha256": "6954b985a2cc14c9783065dcbd7ae9f2092c1a0e2bac294f0edfaee028f58098",
+    "git_blob": "105d6f152712f8a1b0223b3d462c913e276bbe1b"
+  },
+  "production_path": "client/UI/GameUi.OrdinaryCrafting.cs",
+  "fixed_before_commit": "14e22553f81473d1b220d4455043329393ad38f4",
+  "managed_repository_inputs": [
+    {
+      "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs",
+      "prepared_name": "GameUi.OrdinaryCrafting.cs",
+      "bytes": 15952,
+      "sha256": "6954b985a2cc14c9783065dcbd7ae9f2092c1a0e2bac294f0edfaee028f58098"
+    },
+    {
+      "repository_path": "shared/OrdinaryCraftingProtocol.cs",
+      "prepared_name": "OrdinaryCraftingProtocol.cs",
+      "bytes": 2113,
+      "sha256": "d774a49122768ac231373f2fe9d02fc3e39a488f7080639452fbb36352e1c10a"
+    },
+    {
+      "repository_path": "client/Business/OrdinaryCraftingQueue.cs",
+      "prepared_name": "OrdinaryCraftingQueue.cs",
+      "bytes": 4913,
+      "sha256": "88656ab78e06e4d0c753c5ed65995bfe0150bc22c71b8dc1e2142be23882f48e"
+    }
+  ],
+  "dependencies": [
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/Checks.cs",
+      "bytes": 13054,
+      "sha256": "edb2e96caf43b898769a5aa70c1085e06b3510a41a53342ea87c5c9fd3be7d0f"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/GodotApi.cs",
+      "bytes": 3312,
+      "sha256": "eb2b20aeb1a4ee56f3305c91513a271d36ec08db42b192cb2eb29bea7817e8bf"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/UiBoundary.cs",
+      "bytes": 5260,
+      "sha256": "96e7b2de4ed9a4a7504ae881ba57fb81b01b2b857869692bb4dcfebe10cb31c7"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/Versioned.cs",
+      "bytes": 129,
+      "sha256": "e22ee305f56feba5894f9d9fd0aaf9aab122a6f6e1237e649f3c3bc41cad4924"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/CONTRACT.json",
+      "bytes": 11583,
+      "sha256": "43950965254098b0f1bef74ab2ca012c47f19516160aa63bf9a0325249d2a234"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/verify_saved.py",
+      "bytes": 11318,
+      "sha256": "b12301a5226912fb34a806dbb0f2bc6ce20e98ff40b353a628563968d5ae057c"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/evidence/before.json",
+      "bytes": 45639,
+      "sha256": "e3a078168f6218647d4ffd3f32bddc0ca80664f366b3744c5ceda7aa00428f1b"
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingEligibilityHint.Checks/evidence/candidate.json",
+      "bytes": 49504,
+      "sha256": "7ba046574e89d08f5c9386beb35c2f91b487163cc17c1f31c829a973092c7c89"
+    }
+  ],
+  "api_selected_sources": [
+    {
+      "repository_path": "client/UI/GameUi.LifeSkillJournal.cs",
+      "bytes": 12971,
+      "sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80"
+    },
+    {
+      "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs",
+      "bytes": 15952,
+      "sha256": "6954b985a2cc14c9783065dcbd7ae9f2092c1a0e2bac294f0edfaee028f58098"
+    },
+    {
+      "repository_path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "bytes": 2058,
+      "sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a"
+    },
+    {
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 14190,
+      "sha256": "507ded63f7cd997d563f855a071848860234c843a521c19474401ef71225e0f6"
+    },
+    {
+      "repository_path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4249,
+      "sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b"
+    },
+    {
+      "repository_path": "client/UI/NewConfiguredNpcReadView.Keyboard.cs",
+      "bytes": 3875,
+      "sha256": "8d1cc8d2345e84e8070f1620682f11ff6203c4e6a3d7fd20246a041eb1b00124"
+    },
+    {
+      "repository_path": "client/UI/NewConfiguredNpcReadView.cs",
+      "bytes": 16590,
+      "sha256": "8cfd2d21e0d97e525f3ce1f9159d8a034e7e0eba69c5fc06cea5a4118cbaf746"
+    },
+    {
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63261,
+      "sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04"
+    },
+    {
+      "repository_path": "client/UI/WorldMapIncomingPortals.cs",
+      "bytes": 4974,
+      "sha256": "b89e673c385bc4a83cab87f5802aba9ac61121fd2a664bef627d69acae32384a"
+    },
+    {
+      "repository_path": "client/UI/ConfiguredWorldMapView.IncomingPages.cs",
+      "bytes": 3149,
+      "sha256": "f62032719f7fb71bfaf137a30637964c6973e2179f3c66cfbfc6de806a0dc575"
+    },
+    {
+      "repository_path": "client/UI/NewConfiguredNpcReadModel.cs",
+      "bytes": 7842,
+      "sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8"
+    },
+    {
+      "repository_path": "client/UI/WorldMapDirectoryLabel.cs",
+      "bytes": 522,
+      "sha256": "597b9d6787fcfca2cc68291a5cead4a8d72fc6af5d77ab58fe24ca77cf8d7de5"
+    }
+  ],
+  "versioned_span": {
+    "repository_path": "shared/Protocol.cs",
+    "bytes": 61706,
+    "sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3",
+    "start_byte": 2536,
+    "end_byte": 2637,
+    "span_sha256": "51ef73c9234a4e9a74ed5e98d21ef4ebf1a5ac39df20ed076f5e7af666e56196",
+    "prefix": "namespace Jianxia2.Shared;\n",
+    "suffix": "\n"
+  },
+  "original_result_reader": {
+    "bytes": 11482,
+    "sha256": "db5041849ebfdb1db9935a2f381b9ad60fadc0cb487833e7cb495c851a24ca54",
+    "functions": [
+      {
+        "function": "result_check",
+        "start_line": 9,
+        "end_line": 26,
+        "sha256": "86d03ab8d52157b0aa8a06e1cc5d3a68efbba6036507cd43203093f34f36901d"
+      },
+      {
+        "function": "pair_check",
+        "start_line": 27,
+        "end_line": 43,
+        "sha256": "a0f86491da609b952884d96af6368917d99b550b11c21874105c3d12ca9c0720"
+      },
+      {
+        "function": "selftest",
+        "start_line": 44,
+        "end_line": 72,
+        "sha256": "0a8b9090f9a939514f030bab60b6299e02006fa03a1f06d1c69fb027e69b992b"
+      }
+    ]
+  },
+  "scope": "Whole actual Show/UI before/candidate, real DTO/Queue and exact Versioned span. EligibilityChecks and its complete old oracle are unchanged; new tests call the actual methods with explicit doubles."
+}

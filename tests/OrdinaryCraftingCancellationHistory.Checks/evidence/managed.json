@@ -1,0 +1,148 @@
+{
+  "projection_kind": "selected_fields_and_public_tokens_not_original_bytes",
+  "receipt": {
+    "status": "PASSED",
+    "scope": "Whole actual Show/UI methods, real DTO and Queue.Known; explicit managed Godot/Prefab/icon/life doubles. Fresh is a supplied Show parameter, not new network Accepted validation. No original constructor/GetImage, server writes, refunds or native layout.",
+    "plan_sha256": "ea3d909618f1fb738b626144556ed4a05d2fd11f64d2015439ae2a2ed022be0e",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T13:32:04Z",
+    "completed_utc": "2026-11-13T13:32:08Z",
+    "seconds": 3.348,
+    "commands": [
+      {
+        "name": "before-csc",
+        "argv": [
+          "$SDK/dotnet",
+          "$SDK/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@$MANAGED_WINDOW/before.rsp"
+        ],
+        "stdout": "$MANAGED_WINDOW/before-csc.stdout.log",
+        "stderr": "$MANAGED_WINDOW/before-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "seconds": 1.306,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "before-run",
+        "argv": [
+          "$SDK/dotnet",
+          "$MANAGED_WINDOW/before.dll",
+          "before",
+          "$MANAGED_WINDOW/before.json",
+          "-",
+          "$FIXTURE/oracle/before.json",
+          "$FIXTURE/oracle/candidate.json"
+        ],
+        "stdout": "$MANAGED_WINDOW/before-run.stdout.log",
+        "stderr": "$MANAGED_WINDOW/before-run.stderr.log",
+        "executed_input_sha256": "01f42b31e38a0683086a7446d7615a76d5f97c7f4dfd2d2ccf79ef4438aaa799",
+        "exit_code": 0,
+        "seconds": 0.202,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "1849b3c7dd649e024b62443bafbf29612a246d2d475cb2109864e09aa336796d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 511,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "candidate-csc",
+        "argv": [
+          "$SDK/dotnet",
+          "$SDK/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@$MANAGED_WINDOW/candidate.rsp"
+        ],
+        "stdout": "$MANAGED_WINDOW/candidate-csc.stdout.log",
+        "stderr": "$MANAGED_WINDOW/candidate-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "seconds": 1.156,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "candidate-run",
+        "argv": [
+          "$SDK/dotnet",
+          "$MANAGED_WINDOW/candidate.dll",
+          "candidate",
+          "$MANAGED_WINDOW/candidate.json",
+          "$MANAGED_WINDOW/before.json",
+          "$FIXTURE/oracle/before.json",
+          "$FIXTURE/oracle/candidate.json"
+        ],
+        "stdout": "$MANAGED_WINDOW/candidate-run.stdout.log",
+        "stderr": "$MANAGED_WINDOW/candidate-run.stderr.log",
+        "executed_input_sha256": "d58baf70b693bc09e9c3c4bf2f0dd66a70d034e061235dec379f11e5cb29db39",
+        "exit_code": 0,
+        "seconds": 0.201,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "0aefb022e9f0bd88d003d772f18214c2d8bf7ed41c32bab35fda6c4232d26d22",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 941,
+        "stderr_bytes": 0
+      }
+    ],
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "$MANAGED_WINDOW/before.dll",
+        "bytes": 104448,
+        "sha256": "01f42b31e38a0683086a7446d7615a76d5f97c7f4dfd2d2ccf79ef4438aaa799"
+      },
+      {
+        "path": "$MANAGED_WINDOW/before.pdb",
+        "bytes": 28148,
+        "sha256": "362ef1681af800d946eff30f34da33d189f6d884fd4462b35b27529c8ff74675"
+      },
+      {
+        "path": "$MANAGED_WINDOW/before.json",
+        "bytes": 96508,
+        "sha256": "37b63394400fd4d5918e13c43a7cdc5feb7339000e55d518f4af2c15be12efcf"
+      },
+      {
+        "path": "$MANAGED_WINDOW/candidate.dll",
+        "bytes": 104960,
+        "sha256": "d58baf70b693bc09e9c3c4bf2f0dd66a70d034e061235dec379f11e5cb29db39"
+      },
+      {
+        "path": "$MANAGED_WINDOW/candidate.pdb",
+        "bytes": 28228,
+        "sha256": "c37de3197e3b07e2cfa1994b61364d46fec712bda90ea47d1c67ebfb708bc5e0"
+      },
+      {
+        "path": "$MANAGED_WINDOW/candidate.json",
+        "bytes": 102105,
+        "sha256": "f232de4f53264c73f39cca37e2ed71c88c325bdea65e2a8dfc800f164f5e95f4"
+      }
+    ]
+  },
+  "terminal": {
+    "chunk_id": "955757",
+    "wall_time_seconds": 1.7937e-05,
+    "exit_code": 0,
+    "original_token_count": 74,
+    "output": "{\"status\": \"PASSED\", \"receipt\": \"$MANAGED_WINDOW/MANAGED-RECEIPT.json\", \"sha256\": \"f3683b2fe72adc1b2447dcd61864880e2fe9d19c2b27e78173321282bb83113f\", \"seconds\": 3.348}\n"
+  },
+  "originals": {
+    "ACTUAL-CALLS.json": "395afb37024ad35c487d6d538358f2e127beb3892e0abe59cba02fe0cbe0edc9",
+    "ACTUAL-FREEZE.json": "1083a400b8743ba3b2d0e104ee7268ca05600552a40c7d29b14c40d42fa08c3c",
+    "CONTRACT.json": "5b55a295b3bc80f985b700b93b38227b7bf4f027740b22761a2c4f02f99d8cdc",
+    "verify.py": "db5041849ebfdb1db9935a2f381b9ad60fadc0cb487833e7cb495c851a24ca54",
+    "window/PLAN.json": "ea3d909618f1fb738b626144556ed4a05d2fd11f64d2015439ae2a2ed022be0e",
+    "window/MANAGED-RECEIPT.json": "f3683b2fe72adc1b2447dcd61864880e2fe9d19c2b27e78173321282bb83113f"
+  }
+}

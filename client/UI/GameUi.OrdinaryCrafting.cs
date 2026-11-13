@@ -100,6 +100,24 @@ public partial class GameUi
             displayStatus = unavailable + "\n" + displayStatus;
             status = unavailable + "\n" + status;
         }
+        // A terminal receipt is history, not a current availability decision.
+        // Preserve notice/queue text; do not infer a refund or interruption cause.
+        string? cancelled = !busy && fresh && state is { Pending: null,
+            LastReceipt: { Status: "cancelled", ItemInstanceId: 0 } receipt }
+            ? receipt.Code switch
+            {
+                "craft_cancelled" => "上次制造已取消",
+                "craft_interrupted" => "上次制造已取消：制造中断",
+                "craft_inventory_full" => "上次制造已取消：行囊已满",
+                "craft_weight_exceeded" => "上次制造已取消：行囊负重超限",
+                "craft_item_identity_exhausted" => "上次制造已取消：物品编号已达上限",
+                _ => null
+            } : null;
+        if (cancelled is not null)
+        {
+            displayStatus += "\n" + cancelled;
+            status += "\n" + cancelled;
+        }
         OrdinaryCraftingText=$"家传技艺 · 窝头\n精力 {state?.AvailableStamina.ToString()??"—"}/{state?.MaximumStamina.ToString()??"—"} · 消耗2\n{status}";
         if(!OrdinaryCraftingOpen || _craftingPanel is not {} p || !GodotObject.IsInstanceValid(p)) return;
         p.SetText("$JingliValue",state is null?"2 / —":$"2 / {state.AvailableStamina}");

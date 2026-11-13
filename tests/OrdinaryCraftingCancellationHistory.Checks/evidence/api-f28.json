@@ -1,0 +1,341 @@
+{
+  "projection_kind": "selected_fields_and_public_tokens_not_original_bytes",
+  "fixed_base": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+  "receipt": {
+    "status": "PASSED",
+    "scope": "Fixed-f28 cumulative known Client plus sole cancellation-history display; compile-only official API. No output DLL/native/Main/resource/network/server execution.",
+    "plan_sha256": "c236b9caccfa50232befda31e95de3c07d37d9df93a8409a046bdb4e65ad9441",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T13:41:53Z",
+    "completed_utc": "2026-11-13T13:42:34Z",
+    "seconds": 41.242,
+    "commands": [
+      {
+        "name": "client_compile_only",
+        "argv": [
+          "$SDK/dotnet",
+          "$SDK/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@$API_WINDOW/client.rsp"
+        ],
+        "stdout": "$API_WINDOW/client_compile_only.stdout.log",
+        "stderr": "$API_WINDOW/client_compile_only.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "exit_code": 0,
+        "seconds": 40.953,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "19a145f263736b7c5888659e343c5becff5629ba522d97e3857b559ffc1fee8e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 3941,
+        "stderr_bytes": 0
+      }
+    ],
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "$API_WINDOW/Jianxia2.Client.dll",
+        "bytes": 17017856,
+        "sha256": "4d146d96f83fec93378fcaf832e9e735025603253f8ad445f0dd8e7e9cdd9451"
+      },
+      {
+        "path": "$API_WINDOW/Jianxia2.Client.pdb",
+        "bytes": 9288424,
+        "sha256": "c719d6bab5183ea0bafd5fb87dbf2bff749fa5eaa318b335f50a0fa7e2efea12"
+      }
+    ]
+  },
+  "terminal": {
+    "chunk_id": "356491",
+    "wall_time_seconds": 1.4332e-05,
+    "exit_code": 0,
+    "original_token_count": 73,
+    "output": "{\"status\": \"PASSED\", \"receipt\": \"$API_WINDOW/MANAGED-RECEIPT.json\", \"sha256\": \"8ac8aeddeec0325756c572b4d90c20caf715b276f7a987999aa4ffbf886732aa\", \"seconds\": 41.242}\n"
+  },
+  "compile": {
+    "input_pins": 2289,
+    "known_source_files": 1843,
+    "Client_component_sources": 1537,
+    "support_sources": 1,
+    "references": 167,
+    "generated_sources": 2480,
+    "informational_diagnostics": 12,
+    "warnings": 0,
+    "errors": 0,
+    "newly_published_source_updates": [
+      "client/UI/NewConfiguredNpcReadModel.cs",
+      "client/UI/GameUi.OrdinaryCrafting.cs",
+      "client/UI/ConfiguredWorldMapView.cs",
+      "client/UI/WorldMapDirectoryLabel.cs"
+    ]
+  },
+  "raw": {
+    "CLR_or_native_executed": false,
+    "IL_semantics_proven": false,
+    "PDB_SHA256": "c719d6bab5183ea0bafd5fb87dbf2bff749fa5eaa318b335f50a0fa7e2efea12",
+    "PDB_deterministic_hash_scope": "PDB with declared 20-byte #Pdb content ID zeroed, not whole-file SHA",
+    "PDB_deterministic_sha256": "90078ae0b1f5487ad53e52137297ade5bf69b11699d542ea1a57003352431086",
+    "PDB_id": "90078ae0b1f5484a953e52137297ade5bf69b196",
+    "PE_CodeView": {
+      "age": 1,
+      "guid": "e08a0790-f5b1-4a48-953e-52137297ade5",
+      "path": "$API_WINDOW/Jianxia2.Client.pdb",
+      "size": 183,
+      "stamp": 2528209343,
+      "type": 2
+    },
+    "PE_SHA256": "4d146d96f83fec93378fcaf832e9e735025603253f8ad445f0dd8e7e9cdd9451",
+    "assembly_identity": {
+      "full_name": "Jianxia2.Client, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "c4821d09-f467-4d8a-92ef-2d3239465c16",
+      "name": "Jianxia2.Client",
+      "public_key_token": "null"
+    },
+    "crafting_and_retained_Life_bindings": 15,
+    "embedded_documents": 4018,
+    "fixed_base": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+    "generated_documents": 2480,
+    "loaded_memory_identity_or_hash": false,
+    "newly_published_source_bindings": 10,
+    "production_candidate_files": 1,
+    "published_f28_cumulative_source_included": true,
+    "selected_method_bindings": [
+      {
+        "RVA": 1204512,
+        "document_rid": 1274,
+        "method": "ObserveLifeSkillJournal",
+        "method_rid": 10902,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1204628,
+        "document_rid": 1274,
+        "method": "OpenLifeSkillJournal",
+        "method_rid": 10903,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1204752,
+        "document_rid": 1274,
+        "method": "RenderLifeSkillJournal",
+        "method_rid": 10904,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1207416,
+        "document_rid": 1274,
+        "method": "LifeSkillJournalPanelCurrent",
+        "method_rid": 10909,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1207496,
+        "document_rid": 1274,
+        "method": "SelectLifeSkillJournalRow",
+        "method_rid": 10910,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1207676,
+        "document_rid": 1274,
+        "method": "PresentLifeSkillJournalDetails",
+        "method_rid": 10911,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1208020,
+        "document_rid": 1274,
+        "method": "SetLifeSkillDetailTitle",
+        "method_rid": 10912,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1208224,
+        "document_rid": 1274,
+        "method": "BindLifeSkillJournal",
+        "method_rid": 10913,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1208464,
+        "document_rid": 1274,
+        "method": "ResetLifeSkillJournal",
+        "method_rid": 10914,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1206504,
+        "document_rid": 1274,
+        "method": "ValidateLifeSkillRowPool",
+        "method_rid": 10905,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1206744,
+        "document_rid": 1274,
+        "method": "RetireLifeSkillRows",
+        "method_rid": 10906,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1207032,
+        "document_rid": 1274,
+        "method": "FailLifeSkillRows",
+        "method_rid": 10907,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1207180,
+        "document_rid": 1274,
+        "method": "ClearLifeSkillPanelState",
+        "method_rid": 10908,
+        "source_sha256": "8fdf9cd82500e4c06603c41386d220371b497d8e35dfd29efe2b3e83f3f5fc80",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.LifeSkillJournal.cs"
+      },
+      {
+        "RVA": 1307528,
+        "document_rid": 1319,
+        "method": "OpenOrdinaryCrafting",
+        "method_rid": 11209,
+        "source_sha256": "6954b985a2cc14c9783065dcbd7ae9f2092c1a0e2bac294f0edfaee028f58098",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs"
+      },
+      {
+        "RVA": 1309112,
+        "document_rid": 1319,
+        "method": "ShowOrdinaryCrafting",
+        "method_rid": 11210,
+        "source_sha256": "6954b985a2cc14c9783065dcbd7ae9f2092c1a0e2bac294f0edfaee028f58098",
+        "type": "Jianxia2.Client.UI.GameUi",
+        "repository_path": "client/UI/GameUi.OrdinaryCrafting.cs"
+      },
+      {
+        "RVA": 4200780,
+        "document_rid": 284,
+        "method": "RecordOverview",
+        "method_rid": 27535,
+        "repository_path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+        "source_sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a",
+        "type": "Jianxia2.Client.Business.NewRecordedQuestJournalPresentation"
+      },
+      {
+        "RVA": 1917768,
+        "document_rid": 1407,
+        "method": "Present",
+        "method_rid": 14066,
+        "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+        "source_sha256": "507ded63f7cd997d563f855a071848860234c843a521c19474401ef71225e0f6",
+        "type": "Jianxia2.Client.UI.NewRecordedQuestJournalView"
+      },
+      {
+        "RVA": 4375896,
+        "document_rid": 361,
+        "method": "TickPreparedStrike",
+        "method_rid": 28950,
+        "repository_path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+        "source_sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b",
+        "type": "Jianxia2.Client.Business.NewConfiguredWorldMain"
+      },
+      {
+        "RVA": 1747424,
+        "document_rid": 1369,
+        "method": "UpdateKeyboardChoices",
+        "method_rid": 12643,
+        "repository_path": "client/UI/NewConfiguredNpcReadView.Keyboard.cs",
+        "source_sha256": "8d1cc8d2345e84e8070f1620682f11ff6203c4e6a3d7fd20246a041eb1b00124",
+        "type": "Jianxia2.Client.UI.NewConfiguredNpcReadView"
+      },
+      {
+        "RVA": 1748452,
+        "document_rid": 1370,
+        "method": "_Process",
+        "method_rid": 12648,
+        "repository_path": "client/UI/NewConfiguredNpcReadView.cs",
+        "source_sha256": "8cfd2d21e0d97e525f3ce1f9159d8a034e7e0eba69c5fc06cea5a4118cbaf746",
+        "type": "Jianxia2.Client.UI.NewConfiguredNpcReadView"
+      },
+      {
+        "RVA": 1647156,
+        "document_rid": 1241,
+        "method": "SelectDetail",
+        "method_rid": 11968,
+        "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+        "source_sha256": "71130201bf542a923bd780f5e0dfcca7a1ad246baeb23673a3e634408a7d7f04",
+        "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+      },
+      {
+        "RVA": 2102364,
+        "document_rid": 1444,
+        "method": "ReadPage",
+        "method_rid": 14822,
+        "repository_path": "client/UI/WorldMapIncomingPortals.cs",
+        "source_sha256": "b89e673c385bc4a83cab87f5802aba9ac61121fd2a664bef627d69acae32384a",
+        "type": "Jianxia2.Client.UI.WorldMapIncomingPortals"
+      },
+      {
+        "RVA": 1630776,
+        "document_rid": 1228,
+        "method": "AddIncomingPortalPages",
+        "method_rid": 11896,
+        "repository_path": "client/UI/ConfiguredWorldMapView.IncomingPages.cs",
+        "source_sha256": "f62032719f7fb71bfaf137a30637964c6973e2179f3c66cfbfc6de806a0dc575",
+        "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+      },
+      {
+        "RVA": 1744928,
+        "document_rid": 1368,
+        "method": "Show",
+        "method_rid": 12635,
+        "repository_path": "client/UI/NewConfiguredNpcReadModel.cs",
+        "source_sha256": "06d5325de7380307564e02dc0eb4e2fa912d88b8f6e3309d54f623fd08f13eb8",
+        "type": "Jianxia2.Client.UI.NewConfiguredNpcReadModel"
+      },
+      {
+        "RVA": 2101000,
+        "document_rid": 1441,
+        "method": "Format",
+        "method_rid": 14816,
+        "repository_path": "client/UI/WorldMapDirectoryLabel.cs",
+        "source_sha256": "597b9d6787fcfca2cc68291a5cead4a8d72fc6af5d77ab58fe24ca77cf8d7de5",
+        "type": "Jianxia2.Client.UI.WorldMapDirectoryLabel"
+      }
+    ],
+    "source_documents": 1538,
+    "status": "NEW_F28_CUMULATIVE_CANCELLATION_HINT_CLIENT_RAW_SOURCE_BINDING_ACCEPTED"
+  },
+  "originals": {
+    "COMPILE-RESULT.json": "87ba8be59cec9714d505c8cce219a6e763d240426dd5e1fcba51bdfb98b1bcfd",
+    "RAW-RESULT.json": "be17f8ed3ac6fed86807c15b5e64a457b80b1596978ad279857e2d106005b363",
+    "MANAGED-RECEIPT.json": "8ac8aeddeec0325756c572b4d90c20caf715b276f7a987999aa4ffbf886732aa",
+    "ACTUAL-CALLS.json": "2875a14c63f3fec908f0b1dc6ba5ba39a479d5c064c02cb2964fb5ba835e5323",
+    "ACTUAL-FREEZE.json": "9cae1b75acad405bc9f5fb87fb5f9c1f63c6fc1cc51f7fe806f4283619bb2b28",
+    "PLAN.json": "c236b9caccfa50232befda31e95de3c07d37d9df93a8409a046bdb4e65ad9441",
+    "client_compile_only.stdout.log": "19a145f263736b7c5888659e343c5becff5629ba522d97e3857b559ffc1fee8e"
+  }
+}

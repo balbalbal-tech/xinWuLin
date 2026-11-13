@@ -1,0 +1,40 @@
+{
+  "fixed_read_ref": "f28e203f0664256620ee78a577d3f13ee49a5d49",
+  "production_changes": 0,
+  "test_changes_proposed": 0,
+  "SDK_launched_for_audit": false,
+  "official_read_only_sources": [
+    {
+      "repository_path": "tests/OrdinaryCraftingHost/Program.cs",
+      "git_blob": "5461eae1941aaad01573b8362fbaae6ce0cdc3c2",
+      "sha256": "e0ba12f66912c89f833c16a78db6ab9023fcca1b4c37cc150818580e3cf89e53",
+      "classification": "Real authenticated TCP/server test definition; checks terminal status/stamina/item counts, not exact UI cancellation text. Read only, not executed."
+    },
+    {
+      "repository_path": "tests/OrdinaryCraftingHost/OrdinaryCraftingHost.Tests.csproj",
+      "git_blob": "daf06de36dc5d8bbf0e310f5088750c95fe72ec4",
+      "sha256": "b6ca98b34e5fe5b176d3fcab169b5c662e1bb1f424d5d02c5ec60d38e8b5f4c4",
+      "classification": "Server host project reference and existing TCP harness, no UI source compile."
+    }
+  ],
+  "findings": [
+    "Within the specifically read service/host/controller/live/layout tests, no exact current-UI text assertion on the five cancelled receipt codes was found. Existing service/host receipt-status and code assertions remain valid and unchanged.",
+    "Original Craft30 EligibilityChecks executes all twelve original groups unchanged on both new whole-UI variants. Its 27-row complete oracle is deeply equal. These original scenarios have no cancelled-receipt input.",
+    "Published Craft30 saved reader defaults to saved-only evidence and passes. Explicit --repo on the matched historical 80c source overlay passes. Explicit --repo on new f28 cancellation overlay rejects the exact Ordinary source identity at line128, as already documented. This is not a C# behavior regression or reason to weaken its hash gate.",
+    "Published Craft30 README already distinguishes cwd from source version and says later source can fail historical identity. No README migration is needed for this batch. Life66 identity caveat remains intact and was not re-edited."
+  ],
+  "search_limits": {
+    "tests_index": "Existing complete top-level fixed2c tests tree used only to identify relevant OrdinaryCrafting and OrdinaryCraftingHost subtrees, not as a current full-content search.",
+    "connector_search": "Two targeted connector queries returned no hits; REST ShowOrdinaryCrafting path:tests code search explicitly returned incomplete_results=true. No whole-repository absence claim follows from those results.",
+    "new_downloads": "Only two known official UTF-8 host test files fetched; no bulk tree contents/assets/binaries/SDK downloaded."
+  },
+  "conclusion": "No active exact-cancelled-text assertion requiring change was identified in this bounded affected-reference audit. Preserve all historical readers and results. New cancelled-state behavior belongs to the new controlled fixture.",
+  "original_report_sha256": "27059385f1d03f2da48eb9e44b19bd7b06e2b998536d7eca2dd14b7d0511a629",
+  "original_calls_sha256": "f6bb121ad2086eca4c11de03cc5fc889bab42c443c7d5c238ae6fed1a184720a",
+  "reader_outcomes": {
+    "saved_only_exit_code": 0,
+    "matched_historical_source_exit_code": 0,
+    "new_overlay_exit_code": 1,
+    "new_overlay_failure": "exact source identity, not C# behavior"
+  }
+}

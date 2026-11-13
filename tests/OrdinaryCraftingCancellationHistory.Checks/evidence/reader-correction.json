@@ -1,0 +1,70 @@
+{
+  "projection_kind": "selected_fields_and_public_tokens_not_original_bytes",
+  "original_failure": {
+    "status": "RUNTIME_PASSED_ORIGINAL_READER_FAILED",
+    "receipt_sha256": "f3683b2fe72adc1b2447dcd61864880e2fe9d19c2b27e78173321282bb83113f",
+    "runtime_exit_code": 0,
+    "original_reader_exit_code": 1,
+    "seconds": 3.348,
+    "actual_groups": {
+      "before": 2,
+      "candidate": 12,
+      "legacy_per_variant": 12
+    },
+    "planned_assertion_counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      12,
+      1,
+      6,
+      8,
+      30,
+      351,
+      56
+    ],
+    "actual_assertion_counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      12,
+      1,
+      6,
+      8,
+      61,
+      351,
+      83
+    ],
+    "cause": "Precomputed counts omitted real Check in reused Observe: 31 additional for repeats/transitions and 27 additional for immutable-input scenarios. No frozen source or runtime result modified.",
+    "later_reader_pending": true
+  },
+  "original_reader_terminal": {
+    "chunk_id": "b6f502",
+    "wall_time_seconds": 0.084890315,
+    "exit_code": 1,
+    "original_token_count": 408,
+    "output": "Traceback (most recent call last):\n  File \"$FIXTURE/verify.py\", line 138, in <module>\n    if __name__=='__main__':print(json.dumps(verify('--actual'in sys.argv,'--selftest'in sys.argv),indent=2))\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$FIXTURE/verify.py\", line 131, in verify\n    prior=json.loads((W/'before.json').read_text());new=json.loads((W/'candidate.json').read_text());pair_check(prior,new,c,olda)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$FIXTURE/verify.py\", line 28, in pair_check\n    result_check(before,c,'before',oracle);result_check(after,c,'candidate',oracle)\n                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$FIXTURE/verify.py\", line 13, in result_check\n    assert q['observations']==[dict(Label=x,Assertions=n)for x,n in zip(c['checks'][mode],c['assertions'][mode])]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "original_failure_sha256": "758efb71700ad23d0f62bb68e1c4f3cdd5f8c953db7870335aaee08e2f6ec905",
+  "successor_consumer": {
+    "status": "MANAGED_CANCELLATION_HISTORY_ACCEPTED",
+    "inputs": 405,
+    "planned_before": 2,
+    "planned_candidate": 12,
+    "legacy_groups_per_variant": 12,
+    "cancellation_rows": 27,
+    "legacy_rows": 27,
+    "sdk_executed": true,
+    "reader_negative_models": 22,
+    "actual_before": 2,
+    "actual_candidate": 12,
+    "seconds": 3.348
+  },
+  "successor_consumer_sha256": "e56f5cbe2775fd386ac8b0e43b7391985f4ba8c44a9c7c51635decfed1b5e027",
+  "successor_original_reader_sha256": "686237f5b45e5a688993e1eecc68cc37e6dfcacb31ac7a77703eef2489e9e06c",
+  "runtime_repeated": false
+}
