@@ -1,0 +1,69 @@
+{
+  "projection": "path-token projection; execution-policy fields omitted; NOT byte-identical raw calls",
+  "raw_sha256": "0ec7720561b711afece4bc35e3d980c8d9405d6655b32d22946605196a9dbbf0",
+  "calls": [
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "python3 -B @RUNNER@ @API_WINDOW@/PLAN.json 2ad647856e88ac52f7fca4305bc468adf9763f6f3f7ea681273ac13ae3c821b9",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "result": {
+        "chunk_id": "107b9f",
+        "wall_time_seconds": 1.001337137,
+        "session_id": 38554,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 38554,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "result": {
+        "chunk_id": "ea127e",
+        "wall_time_seconds": 5.001921897,
+        "session_id": 38554,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 38554,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "result": {
+        "chunk_id": "c4346e",
+        "wall_time_seconds": 5.000652472,
+        "session_id": 38554,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 38554,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3500
+      },
+      "result": {
+        "chunk_id": "3c78d9",
+        "wall_time_seconds": 4.5808e-05,
+        "exit_code": 0,
+        "original_token_count": 71,
+        "output": "{\"status\": \"PASSED\", \"receipt\": \"@API_WINDOW@/MANAGED-RECEIPT.json\", \"sha256\": \"862da2787c272cd2c1d463ab9f82446b1586def4e5595f5d473d4f837054a87e\", \"seconds\": 37.106}\n"
+      }
+    }
+  ]
+}

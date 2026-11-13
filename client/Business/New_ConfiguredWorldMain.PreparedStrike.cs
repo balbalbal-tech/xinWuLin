@@ -24,7 +24,7 @@ public partial class NewConfiguredWorldMain
   {preparedClient.MarkUnconfirmed();Fail("NEW准备攻击所属生命/连接已变化；请显式重连");return;}
   if(!preparedClient.Enabled&&preparedClient.Code=="retired"&&all31Client.Ready)
   {SendPrepared(preparedClient.Open(current,true),current);return;}
-  if(preparedClient.Busy&&FieldAiNow-preparedWaitAt>=30)
+  if(preparedClient.Busy&&FieldAiNow-preparedWaitAt>=30_000)
   {preparedClient.MarkUnconfirmed();Fail("NEW准备攻击响应未确认；不自动重试，请显式重连");}
  }
  private async void SendPrepared(NewPreparedStrikeRouteRequest request,NewPreparedStrikeClientOwner current)

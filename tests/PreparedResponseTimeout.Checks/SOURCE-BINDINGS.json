@@ -1,0 +1,158 @@
+{
+  "fixed_ref": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+  "controlled_source_ref": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+  "compile_files": [
+    {
+      "file": "fixture/GlobalUsings.cs",
+      "historical_path": "@SOURCE@/fixture/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "file": "fixture/MainMethods.cs",
+      "historical_path": "@SOURCE@/fixture/MainMethods.cs",
+      "bytes": 3619,
+      "sha256": "495b819aefb53e1105dd8e6e3204810c50c11a81b707ae8e77bb0b09c62dbadb"
+    },
+    {
+      "file": "fixture/Facade.cs",
+      "historical_path": "@SOURCE@/fixture/Facade.cs",
+      "bytes": 10034,
+      "sha256": "b0435ea9d375823aad7e4ac4e6704a9c01477c456caae24e942f04dd917d0ecb"
+    },
+    {
+      "file": "fixture/Program.cs",
+      "historical_path": "@SOURCE@/fixture/Program.cs",
+      "bytes": 3045,
+      "sha256": "03f5a0d1f512df056ce7a091e336bac384accc15117103a5d9505068758a29ff"
+    },
+    {
+      "file": "fixture/PreparedState.cs",
+      "historical_path": "@SOURCE@/reference/client/Business/NewPreparedStrikeClientState.cs",
+      "bytes": 7405,
+      "sha256": "60bc74a03acad669e95617a960db8ec453214a494d6624b6e599883865c8d8cf"
+    },
+    {
+      "file": "fixture/Dispatcher.cs",
+      "historical_path": "@SOURCE@/reference/client/Networking/ConnectionReceiveDispatcher.cs",
+      "bytes": 2826,
+      "sha256": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917"
+    },
+    {
+      "file": "fixture/BeforePrepared.cs",
+      "historical_path": "@SOURCE@/reference/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4245,
+      "sha256": "0324a30cb9b6c17b0d60798c960e99a1d4be53e23ab94737f035a886e1412ad2"
+    },
+    {
+      "file": "../../client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "historical_path": "@SOURCE@/candidate/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4249,
+      "sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b"
+    }
+  ],
+  "compile_sources": {
+    "before": [
+      "fixture/GlobalUsings.cs",
+      "fixture/MainMethods.cs",
+      "reference/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "reference/client/Business/NewPreparedStrikeClientState.cs",
+      "reference/client/Networking/ConnectionReceiveDispatcher.cs",
+      "fixture/Facade.cs",
+      "fixture/Program.cs"
+    ],
+    "candidate": [
+      "fixture/GlobalUsings.cs",
+      "fixture/MainMethods.cs",
+      "candidate/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "reference/client/Business/NewPreparedStrikeClientState.cs",
+      "reference/client/Networking/ConnectionReceiveDispatcher.cs",
+      "fixture/Facade.cs",
+      "fixture/Program.cs"
+    ]
+  },
+  "production_bindings": [
+    {
+      "path": "client/Business/NewObservedPreparedStrikeClientState.cs",
+      "bytes": 10697,
+      "sha256": "a25ff22fcdabb7879642338b88be4038221cec7b6751521f95cc2b0a103dfc52"
+    },
+    {
+      "path": "client/Business/NewPreparedStrikeClientState.cs",
+      "bytes": 7405,
+      "sha256": "60bc74a03acad669e95617a960db8ec453214a494d6624b6e599883865c8d8cf"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "bytes": 15163,
+      "sha256": "c77ee1240d84abb48b67ea414c50ed7e066f5984408e5141989aee19487fc7b7"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.FieldAi.cs",
+      "bytes": 9853,
+      "sha256": "a208fa7e52064bb21e451aff54fd63a8a9e847e9491ae8a2f7fd8ba23cdfb56d"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "bytes": 4249,
+      "sha256": "867f4d5fc81e57d41d2eca5a1fcc04a5b544e620b028e4a64440a128c976583b"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 64839,
+      "sha256": "0992e9ae9a1e2174d494d3cd4e157a4a943b96d4c5233a8e58e685075e78c63c"
+    },
+    {
+      "path": "client/Networking/ConnectionReceiveDispatcher.cs",
+      "bytes": 2826,
+      "sha256": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "bytes": 16972,
+      "sha256": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c"
+    },
+    {
+      "path": "shared/New_ConfiguredPreparedStrikeProtocol.cs",
+      "bytes": 4525,
+      "sha256": "d5f3249fc94c8dff014767237f4691778a0ee0d889f468584f6d164e6f43a6df"
+    }
+  ],
+  "process": {
+    "start": "    public override void _Process(double delta)\n",
+    "end": "    // Keep the existing post-frame admission",
+    "sha256": "6ecac79b36f573913f2450096522ad719a42522a054279305375cef6a99f048e",
+    "start_line": 136,
+    "end_line": 167
+  },
+  "clock_line": "    private double FieldAiNow=>combatClock.GetTimestamp()*1000d/combatClock.TimestampFrequency;\n",
+  "prefix": "// Exact complete _Process plus the exact production clock property. Other Main collaborators are explicitly doubled.\nusing Godot;\nusing Jianxia2.Client.Networking;\nnamespace Jianxia2.Client.Business;\npublic partial class NewConfiguredWorldMain\n{\n",
+  "suffix": "}\n",
+  "old_line": "if(preparedClient.Busy&&FieldAiNow-preparedWaitAt>=30)",
+  "new_line": "if(preparedClient.Busy&&FieldAiNow-preparedWaitAt>=30_000)",
+  "before_labels": [
+    "before_open_times_out_at_30ms",
+    "before_prepare_times_out_at_30ms",
+    "before_cancel_times_out_at_30ms",
+    "before_preparing_ack_still_times_out_at_30ms"
+  ],
+  "candidate_labels": [
+    "open_wait_29ms",
+    "open_wait_30ms",
+    "open_wait_29999ms",
+    "open_wait_30000ms",
+    "prepare_wait_29ms",
+    "prepare_wait_30ms",
+    "prepare_wait_29999ms",
+    "prepare_wait_30000ms",
+    "cancel_wait_29ms",
+    "cancel_wait_30ms",
+    "cancel_wait_29999ms",
+    "cancel_wait_30000ms",
+    "preparing_ack_at_30ms_remains_pending_without_timeout",
+    "queued_terminal_drained_before_30000ms_watchdog",
+    "owner_change_keeps_existing_fail_not_timeout",
+    "completed_operation_does_not_timeout_or_retry",
+    "default_disabled_does_not_open_or_timeout"
+  ]
+}

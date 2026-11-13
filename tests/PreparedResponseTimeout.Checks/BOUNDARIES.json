@@ -1,0 +1,90 @@
+{
+  "real": [
+    "whole _Process",
+    "FieldAiNow clock property",
+    "whole before/candidate PreparedStrike partial including actual PreparedOwner/SendPrepared/Tick/Accept/Retire",
+    "whole NewPreparedStrikeClientState incl.Decode/Busy/MarkUnconfirmed",
+    "whole ConnectionReceiveDispatcher",
+    "accepted Shared packet/protocol/DTO/hash/JSON assembly"
+  ],
+  "inert_methods": [
+    "CancelClickAttack",
+    "RefreshHeaderTooltip",
+    "RefreshExplorerStop",
+    "TickGracefulExit",
+    "RefreshDefault1267",
+    "TickObservedPreparedStrike",
+    "RefreshLobby",
+    "AdmitDefaultGuide1206Owner",
+    "RefreshTrainingEquipment",
+    "RefreshInventory",
+    "TickPlayerHealth",
+    "TickOrdinaryWarning",
+    "TickRecordedTaskNavigation",
+    "TickNpcApproach",
+    "TickFieldAi",
+    "TickOrdinaryPose",
+    "TickOrdinarySegmentReplay",
+    "TickOrdinaryMotion",
+    "TickGuideDestination",
+    "TickClickAttack",
+    "RefreshBasicAttackBar",
+    "RefreshSourceHud",
+    "RefreshMapFacing",
+    "RefreshExplorerMinimap",
+    "CloseNpc",
+    "TickPortalTravel"
+  ],
+  "clock": "TestClock 1000 ticks/sec starts1000ms. Real FieldAiNow computes timestamp*1000/frequency and actual SendPrepared captures it. Elapsed points29/30/29999/30000; no network arrival semantics.",
+  "transport": "Explicit in-memory stable queue/lease; SendAsync validates and records the real request, returns completedTask. No socket/writer/stream/async failure scheduling.",
+  "routing": "ReceiveDefault1267OrOther is an opcode-only facade calling real Prepared Decode and actual AcceptPreparedStrike. Real1267/lobby/etc routes disabled.",
+  "all31": "Explicit All31Boundary held Ready/no WaitingForHealth/no AttackPending to isolate Prepared watchdog; synthetic validated attack DTO is NOT evidence of a real ordinary reservation. CancelPreparedReservation returns true only sequence1 and records call; no real All31 release/HP effect claimed.",
+  "owner": "Ordinary life/action/context/position fields are fixed boundary values; real PreparedOwner getter and real Matches check them. ChangeOwner increments localgeneration; existing scope-loss Fail is preserved, not timeout.",
+  "Fail": "Records calls ONLY. No actual disconnect, world reset, transport disposal or cleanup.",
+  "UI": "Godot Node/Vector3/key/viewport/display are doubles. Native shortcut handler compiles as part of whole partial but is not invoked.",
+  "excluded": [
+    "Host/Core/Store/Auth/original701/native/real1267",
+    "ObservedPrepared path (different mode, unchanged)",
+    "resource loading/catalog initialization",
+    "scope acquisition/authentication",
+    "real request settlement/cancellation",
+    "rollback/NaN clock policy changes"
+  ],
+  "planned": [
+    {
+      "kind": "Open reply pending",
+      "boundaries_ms": [
+        29,
+        30,
+        29999,
+        30000
+      ]
+    },
+    {
+      "kind": "Prepare reply pending",
+      "boundaries_ms": [
+        29,
+        30,
+        29999,
+        30000
+      ]
+    },
+    {
+      "kind": "Cancel reply pending",
+      "boundaries_ms": [
+        29,
+        30,
+        29999,
+        30000
+      ]
+    }
+  ],
+  "extra": [
+    "Preparing progress reply at30ms remains Busy without premature timeout",
+    "queued terminal cancellation at30000 drained before real Tick",
+    "old owner change keeps existing MarkUnconfirmed + owner Fail, not timeout",
+    "already completed operation never reopens or times out",
+    "default disabled branch does not send/open"
+  ],
+  "production_delta": "Only threshold30 to30_000 in explicit older NEW Prepared response waiting.300ms preparation duration unchanged. No original parity claim."
+}

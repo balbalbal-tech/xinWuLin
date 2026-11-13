@@ -1,0 +1,89 @@
+{
+  "source_graph": {
+    "fixed_ref": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+    "fixed_tree": "62928d49afbe86403ba17b3aaf3fe9b6026a8868",
+    "known_files": 1841,
+    "Client_cs": 1535,
+    "Shared_cs": 302,
+    "project_files": 4,
+    "compiler_wrapper": 1,
+    "candidate_delta": [
+      "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs"
+    ],
+    "current_base_manifest_sha256": "3d46486e4901c8a5ddd49eb227dddb7dffca98e47e15bfabd2c7c84f6b3f8a2d",
+    "source_manifest_sha256": "3b86a2b4beb0cbbed1401489e62e67b035ba4854dbc464a140533bb289d64ec8",
+    "source_freeze_sha256": "f4d078e21a118ffde75a71ab10e759c7a5b36991890fbcc9964965b783d3e242",
+    "published_chain": [
+      {
+        "commit": "9a43c02a1bbefcf4c549430b8045edeb394a0a87",
+        "parent": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+        "tree": "0b2db760cc3cd80fe19c2d300920a0b26019c37c",
+        "production_paths": [],
+        "exact_diff_count": 25
+      },
+      {
+        "commit": "3df8c26aaf66b467c7da7d78c3eea54b2af4ee6f",
+        "parent": "9a43c02a1bbefcf4c549430b8045edeb394a0a87",
+        "tree": "32444e9c4ccac7d2dba23c7c56cf2352ab30e9dd",
+        "production_paths": [
+          "client/Business/NewRecordedQuestJournalFilter.cs",
+          "client/UI/NewRecordedQuestJournalView.cs"
+        ],
+        "exact_diff_count": 28
+      },
+      {
+        "commit": "43599a7995ddea921df8632d53904b58f79f96aa",
+        "parent": "3df8c26aaf66b467c7da7d78c3eea54b2af4ee6f",
+        "tree": "d5a6b225a098f31d1330e2b7881ea5b9c485c31f",
+        "production_paths": [
+          "client/UI/GameUi.LifeSkillJournal.cs",
+          "client/UI/GameUi.OrdinaryCrafting.cs"
+        ],
+        "exact_diff_count": 66
+      },
+      {
+        "commit": "4a58e6a3d03f4e07eba09ee023925611363aeff3",
+        "parent": "43599a7995ddea921df8632d53904b58f79f96aa",
+        "tree": "62928d49afbe86403ba17b3aaf3fe9b6026a8868",
+        "production_paths": [
+          "client/UI/ConfiguredWorldMapView.PortalFilter.cs",
+          "client/UI/WorldMapPortalFilter.cs"
+        ],
+        "exact_diff_count": 48
+      }
+    ],
+    "proof_sha256": [
+      "28e95d5e01265f3c7830ebb1c3fbcb7b1146a3e2e5e9d629c4cecf3d8dedeeb5",
+      "022ae662601f71b5d66715d6a80bf7486ae6baf3e5250b2f8d575f992a7d5b83",
+      "9a8033352ab4ecdf71ce175df2e8be81798f4845b6a189eaa8d9d1c69f12dbe0"
+    ]
+  },
+  "original_plan_sha256": "2ad647856e88ac52f7fca4305bc468adf9763f6f3f7ea681273ac13ae3c821b9",
+  "original_actual_check_sha256": "c80bb69c5cd330fa70355cbb2eda7e55b946bb9c98adad4a020bc12bae73426a",
+  "generated_inventory_count": 2480,
+  "generated_roles": {
+    "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+    "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+    "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+    "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+    "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+    "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+    "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+  },
+  "generator_inventory_sha256": "291483ae112f466c7030db26cc9d7536396c9909c466f4b4d4fcfb52fff27c68",
+  "scope": {
+    "output_DLL_executed": false,
+    "raw_PDB_binding_proof": false,
+    "all_assets_source_completeness": false,
+    "native": false,
+    "full_inventory_distributed": false
+  },
+  "prior_library_stage_status": [
+    0,
+    0,
+    0,
+    -6
+  ],
+  "prior_library_window_status": "FAILED; only its first three successful library artifacts reused",
+  "a1_history": "Python static empty-directory gate failed before any SDK execution; a1 unrun retained; a2 changed file-only check and output paths."
+}
