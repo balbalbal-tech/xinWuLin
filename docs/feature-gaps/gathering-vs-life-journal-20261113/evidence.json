@@ -1,0 +1,313 @@
+{
+  "status": "STATIC_SOURCE_COMPARISON_ONLY",
+  "source_count": 8,
+  "sources": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AppTime.cs",
+      "blob": "45191fb1c1fc6ef3a05da6d95fe0bd8e3afa0339",
+      "bytes": 1954,
+      "sha256": "6fcba2d0ff4e1415a3222b71b963bbd6b0ef3c66669e45e6c558fe352e068eac",
+      "excerpts": [
+        {
+          "anchor": "public long RealServerTime",
+          "first_line": 45,
+          "last_line": 61,
+          "text": "\tpublic long StartServerDayTime { get; private set; }\n\n\tpublic long RealServerTime\n\t{\n\t\tget\n\t\t{\n\t\t\treturn (DateTimeOffset.Now.ToUnixTimeMilliseconds() + OffsetServerTime) / 1000;\n\t\t}\n\t\tset\n\t\t{\n\t\t\tOffsetServerTime = value - DateTimeOffset.Now.ToUnixTimeMilliseconds();\n\t\t}\n\t}\n\n\tpublic long RealServerDayTime => CalcServerDayTime(RealServerTime);\n\n\tpublic DateTimeOffset RealServerDateTime => DateTimeOffset.Now.ToOffset(OffsetServerTS).AddMilliseconds(OffsetServerTime);"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LifeGatherSkill.cs",
+      "blob": "1268a294061448bfff2958e0303e00bdd9e4596f",
+      "bytes": 1621,
+      "sha256": "fd47c20310621fa4d83681012b278a41112839aa71aa361924933cb023c537b6",
+      "excerpts": [
+        {
+          "anchor": "makeTime",
+          "first_line": 13,
+          "last_line": 29,
+          "text": "\tpublic List<uint> produceNum;\n\n\tpublic uint makeTime;\n\n\tpublic uint costTool;\n\n\tpublic uint costEnergy;\n\n\tpublic uint expGain;\n\n\tpublic static TableDriverType GetTableDriverType()\n\t{\n\t\treturn TableDriverType.Sort;\n\t}\n\n\tpublic static string GetTableName()\n\t{"
+        },
+        {
+          "anchor": "makeTime",
+          "first_line": 43,
+          "last_line": 59,
+          "text": "\t\tBinaryHelper.ReadFromBuffer(out produce, buffer);\n\t\tBinaryHelper.SequenceReadFromBuffer(out produceNum, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out makeTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out costTool, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out costEnergy, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out expGain, buffer);\n\t}\n\n\tpublic virtual void SaveToBuffer(NetBuffer buffer)\n\t{\n\t\tBinaryHelper.WriteToBuffer(id, buffer);\n\t\tBinaryHelper.WriteToBuffer(belong, buffer);\n\t\tBinaryHelper.WriteToBuffer(level, buffer);\n\t\tBinaryHelper.WriteToBuffer(produce, buffer);\n\t\tBinaryHelper.SequenceWriteToBuffer(produceNum, buffer);\n\t\tBinaryHelper.WriteToBuffer(makeTime, buffer);\n\t\tBinaryHelper.WriteToBuffer(costTool, buffer);"
+        },
+        {
+          "anchor": "makeTime",
+          "first_line": 56,
+          "last_line": 63,
+          "text": "\t\tBinaryHelper.WriteToBuffer(produce, buffer);\n\t\tBinaryHelper.SequenceWriteToBuffer(produceNum, buffer);\n\t\tBinaryHelper.WriteToBuffer(makeTime, buffer);\n\t\tBinaryHelper.WriteToBuffer(costTool, buffer);\n\t\tBinaryHelper.WriteToBuffer(costEnergy, buffer);\n\t\tBinaryHelper.WriteToBuffer(expGain, buffer);\n\t}\n}"
+        },
+        {
+          "anchor": "produce",
+          "first_line": 9,
+          "last_line": 25,
+          "text": "\tpublic uint level;\n\n\tpublic uint produce;\n\n\tpublic List<uint> produceNum;\n\n\tpublic uint makeTime;\n\n\tpublic uint costTool;\n\n\tpublic uint costEnergy;\n\n\tpublic uint expGain;\n\n\tpublic static TableDriverType GetTableDriverType()\n\t{\n\t\treturn TableDriverType.Sort;"
+        },
+        {
+          "anchor": "produce",
+          "first_line": 11,
+          "last_line": 27,
+          "text": "\tpublic uint produce;\n\n\tpublic List<uint> produceNum;\n\n\tpublic uint makeTime;\n\n\tpublic uint costTool;\n\n\tpublic uint costEnergy;\n\n\tpublic uint expGain;\n\n\tpublic static TableDriverType GetTableDriverType()\n\t{\n\t\treturn TableDriverType.Sort;\n\t}\n"
+        },
+        {
+          "anchor": "produce",
+          "first_line": 41,
+          "last_line": 57,
+          "text": "\t\tBinaryHelper.ReadFromBuffer(out belong, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out level, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out produce, buffer);\n\t\tBinaryHelper.SequenceReadFromBuffer(out produceNum, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out makeTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out costTool, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out costEnergy, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out expGain, buffer);\n\t}\n\n\tpublic virtual void SaveToBuffer(NetBuffer buffer)\n\t{\n\t\tBinaryHelper.WriteToBuffer(id, buffer);\n\t\tBinaryHelper.WriteToBuffer(belong, buffer);\n\t\tBinaryHelper.WriteToBuffer(level, buffer);\n\t\tBinaryHelper.WriteToBuffer(produce, buffer);\n\t\tBinaryHelper.SequenceWriteToBuffer(produceNum, buffer);"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LifeSkillDataGroup.cs",
+      "blob": "4a2f17ccfc8f30641f4113d9afc722eee0d852d0",
+      "bytes": 6848,
+      "sha256": "5125a6125de6ac7bc4067df85ef64314e33248ca97169ba4869dac5547bae73f",
+      "excerpts": [
+        {
+          "anchor": "QueryLifeSkillInfoByType",
+          "first_line": 91,
+          "last_line": 107,
+          "text": "\t}\n\n\tpublic void QueryLifeSkillInfoByType(uint type, Action cb)\n\t{\n\t\tdic_LifeSkillInfo.Clear();\n\t\tNetPacket netPacket = NetPacket.New(603);\n\t\tnetPacket.Write(type);\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, delegate(NetBuffer packge, bool eof)\n\t\t{\n\t\t\tif (Utils.BIT_ISSET(type, 1))\n\t\t\t{\n\t\t\t\tpackge.Read(out m_dailyAdded_JingLi);\n\t\t\t\tpackge.Read(out m_dailyAdded_QiLi);\n\t\t\t\tpackge.Read(out m_itemAdded_JingLi);\n\t\t\t\tpackge.Read(out m_itemAdded_QiLi);\n\t\t\t\tpackge.Read(out m_nextRecoverTime);\n\t\t\t}"
+        },
+        {
+          "anchor": "QueryLifeSkillInfo(Action",
+          "first_line": 147,
+          "last_line": 163,
+          "text": "\t}\n\n\tpublic void QueryLifeSkillInfo(Action cb = null)\n\t{\n\t\tQuerytype value = Querytype.SkillInfo;\n\t\tdic_LifeSkillInfo.Clear();\n\t\tNetPacket netPacket = NetPacket.New(603);\n\t\tnetPacket.Write((uint)value);\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, delegate(NetBuffer packge, bool eof)\n\t\t{\n\t\t\tpackge.Read(out uint value2);\n\t\t\tfor (int i = 0; i < value2; i++)\n\t\t\t{\n\t\t\t\tpackge.Read(out uint value3);\n\t\t\t\tpackge.Read(out uint value4);\n\t\t\t\tpackge.Read(out uint value5);\n\t\t\t\tif (!dic_LifeSkillInfo.ContainsKey(value3))"
+        },
+        {
+          "anchor": "QueryLifeSkillCollectionInfo",
+          "first_line": 209,
+          "last_line": 225,
+          "text": "\t}\n\n\tpublic void QueryLifeSkillCollectionInfo(Action cb = null)\n\t{\n\t\tQuerytype value = Querytype.CollectionInfo;\n\t\tNetPacket netPacket = NetPacket.New(603);\n\t\tnetPacket.Write((uint)value);\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, delegate(NetBuffer packge, bool eof)\n\t\t{\n\t\t\tm_collectiondata = new collectiondata();\n\t\t\tpackge.Read(out m_collectiondata.m_collectionId);\n\t\t\tpackge.Read(out m_collectiondata.m_collectionCount);\n\t\t\tpackge.Read(out m_collectiondata.m_usedSpItemId);\n\t\t\tpackge.Read(out m_collectiondata.m_collectionFinishTime);\n\t\t\tcb?.Invoke();\n\t\t});\n\t}"
+        },
+        {
+          "anchor": "SendCaijiItem",
+          "first_line": 236,
+          "last_line": 252,
+          "text": "\t}\n\n\tpublic void SendCaijiItem(uint cfgid, uint count, uint itemid, Action cb = null)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(605);\n\t\tnetPacket.Write(cfgid);\n\t\tnetPacket.Write(count);\n\t\tnetPacket.Write(itemid);\n\t\tGameSession.Instance.AsyncRPCInvoke(netPacket, (Action<NetBuffer, bool>)delegate\n\t\t{\n\t\t\tcb?.Invoke();\n\t\t}, 5f);\n\t}\n\n\tpublic void GetCaiJiitem(Action cb = null)\n\t{\n\t\tNetPacket pck = NetPacket.New(606);"
+        },
+        {
+          "anchor": "GetCaiJiitem",
+          "first_line": 248,
+          "last_line": 258,
+          "text": "\t}\n\n\tpublic void GetCaiJiitem(Action cb = null)\n\t{\n\t\tNetPacket pck = NetPacket.New(606);\n\t\tGameSession.Instance.AsyncRPCInvoke(pck, (Action<NetBuffer, bool>)delegate\n\t\t{\n\t\t\tcb?.Invoke();\n\t\t}, 5f);\n\t}\n}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Querytype.cs",
+      "blob": "49c275cc83cf6ddf6038ecadb9fbc6d5a4e1d42d",
+      "bytes": 115,
+      "sha256": "2d0f71723295492d5c5fb1f2221e58d9adf623b3c94ae482eb0abd89a29ff842",
+      "excerpts": [
+        {
+          "anchor": "lCostPointInfo",
+          "first_line": 1,
+          "last_line": 7,
+          "text": "public enum Querytype\n{\n\tlCostPointInfo = 2,\n\tSkillInfo = 4,\n\tManufactureInfo = 8,\n\tCollectionInfo = 0x10\n}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ShenghuoFUSkiiCaijiPage.cs",
+      "blob": "076f1e1a7bfd1e13e694ba05e35a63d359da19e7",
+      "bytes": 11950,
+      "sha256": "3a339f355ed87da1e4c011fc74482e5caa23c4bac9b67190bf3bbb0d80abd599",
+      "excerpts": [
+        {
+          "anchor": "LifeSkillRefreshJLandQIValue",
+          "first_line": 79,
+          "last_line": 95,
+          "text": "\t\t\t\tCaijiCommonInfo();\n\t\t\t\tbreak;\n\t\t\tcase MPETypes.LifeSkillRefreshJLandQIValue:\n\t\t\t\tLifeSkillDataGroup.Instace.m_dailyAdded_JingLi = (uint)args.Params[0];\n\t\t\t\tLifeSkillDataGroup.Instace.m_dailyAdded_QiLi = (uint)args.Params[1];\n\t\t\t\tLifeSkillDataGroup.Instace.m_itemAdded_JingLi = (uint)args.Params[2];\n\t\t\t\tLifeSkillDataGroup.Instace.m_itemAdded_QiLi = (uint)args.Params[3];\n\t\t\t\tCaijiCommonInfo();\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\n\tprotected override void OnOpen()\n\t{\n\t\tbase.OnOpen();\n\t\tCurInfoData = null;"
+        },
+        {
+          "anchor": "protected override void Update",
+          "first_line": 107,
+          "last_line": 123,
+          "text": "\t}\n\n\tprotected override void Update()\n\t{\n\t\tbase.Update();\n\t\tif (!isupdatetime)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tif (AppTime.Instance.RealServerTime < f_totalTimecj)\n\t\t{\n\t\t\tTimeSpan timeSpan = TimeSpan.FromSeconds(f_totalTimecj - AppTime.Instance.RealServerTime);\n\t\t\tm_caijiTimeLable.text = CTimeZoneMgr.GetTimeDesByTimeSpan(timeSpan, -1, 12, uint.MaxValue, showZero: true);\n\t\t\treturn;\n\t\t}\n\t\tisupdatetime = false;\n\t\tm_caijiTimeLable.text = \"-\";"
+        },
+        {
+          "anchor": "m_collectionFinishTime",
+          "first_line": 160,
+          "last_line": 176,
+          "text": "\t\t{\n\t\t\tLifeGatherSkill entry = DBMgr.Instance.tblLifeGatherSkill.GetEntry(LifeSkillDataGroup.Instace.m_collectiondata.m_collectionId);\n\t\t\tf_totalTimecj = (long)LifeSkillDataGroup.Instace.m_collectiondata.m_collectionFinishTime;\n\t\t\tif (AppTime.Instance.RealServerTime > (long)LifeSkillDataGroup.Instace.m_collectiondata.m_collectionFinishTime)\n\t\t\t{\n\t\t\t\tm_caijiStateLable.text = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.LIFESKILL_VIEW_CJ_2), TextMgr.GetItemName(entry.produce));\n\t\t\t\tm_caijiTimeLable.text = \"-\";\n\t\t\t\t((Component)m_GuyongBtn).gameObject.SetActive(false);\n\t\t\t\t((Component)m_GetBtn).gameObject.SetActive(true);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tisupdatetime = true;\n\t\t\t\tm_caijiStateLable.text = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.LIFESKILL_VIEW_CJ_3), TextMgr.GetItemName(entry.produce));\n\t\t\t\t((Component)m_GuyongBtn).gameObject.SetActive(true);\n\t\t\t\t((Component)m_GetBtn).gameObject.SetActive(false);\n\t\t\t\tSetButtonState(enabled: false);"
+        },
+        {
+          "anchor": "m_collectionFinishTime",
+          "first_line": 161,
+          "last_line": 177,
+          "text": "\t\t\tLifeGatherSkill entry = DBMgr.Instance.tblLifeGatherSkill.GetEntry(LifeSkillDataGroup.Instace.m_collectiondata.m_collectionId);\n\t\t\tf_totalTimecj = (long)LifeSkillDataGroup.Instace.m_collectiondata.m_collectionFinishTime;\n\t\t\tif (AppTime.Instance.RealServerTime > (long)LifeSkillDataGroup.Instace.m_collectiondata.m_collectionFinishTime)\n\t\t\t{\n\t\t\t\tm_caijiStateLable.text = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.LIFESKILL_VIEW_CJ_2), TextMgr.GetItemName(entry.produce));\n\t\t\t\tm_caijiTimeLable.text = \"-\";\n\t\t\t\t((Component)m_GuyongBtn).gameObject.SetActive(false);\n\t\t\t\t((Component)m_GetBtn).gameObject.SetActive(true);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tisupdatetime = true;\n\t\t\t\tm_caijiStateLable.text = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.LIFESKILL_VIEW_CJ_3), TextMgr.GetItemName(entry.produce));\n\t\t\t\t((Component)m_GuyongBtn).gameObject.SetActive(true);\n\t\t\t\t((Component)m_GetBtn).gameObject.SetActive(false);\n\t\t\t\tSetButtonState(enabled: false);\n\t\t\t}"
+        },
+        {
+          "anchor": "OnClick",
+          "first_line": 335,
+          "last_line": 351,
+          "text": "\t}\n\n\tpublic void OnClick_GuyongBtn()\n\t{\n\t\tif (CheckItemIsItemEnough(inputCjCount.curValue))\n\t\t{\n\t\t\tif (selectGuyongData != null)\n\t\t\t{\n\t\t\t\tSendGuyong(inputCjCount.curValue, (uint)selectGuyongData.m_type);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tSendGuyong(inputCjCount.curValue, 0u);\n\t\t\t}\n\t\t}\n\t}\n"
+        },
+        {
+          "anchor": "OnClick",
+          "first_line": 350,
+          "last_line": 366,
+          "text": "\t}\n\n\tpublic void OnClick_GetBtn()\n\t{\n\t\tLifeSkillDataGroup.Instace.GetCaiJiitem(delegate\n\t\t{\n\t\t\tLifeSkillDataGroup.Instace.m_collectiondata = null;\n\t\t\tSetCaijiInfo();\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.LifeSkillRefreshLean);\n\t\t});\n\t}\n\n\tpublic void OnClick_CjTripbtn()\n\t{\n\t\t//IL_0021: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0027: Unknown result type (might be due to invalid IL or missing references)\n\t\tif (CurInfoData != null)"
+        },
+        {
+          "anchor": "OnClick",
+          "first_line": 360,
+          "last_line": 371,
+          "text": "\t}\n\n\tpublic void OnClick_CjTripbtn()\n\t{\n\t\t//IL_0021: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0027: Unknown result type (might be due to invalid IL or missing references)\n\t\tif (CurInfoData != null)\n\t\t{\n\t\t\tUIMainLayer.Instance.PushItemTipsByItemID(CurInfoData.Gatherdata.produce);\n\t\t}\n\t}\n}"
+        },
+        {
+          "anchor": "SendCaijiItem",
+          "first_line": 325,
+          "last_line": 341,
+          "text": "\tpublic void SendGuyong(uint count, uint type)\n\t{\n\t\tLifeSkillDataGroup.Instace.SendCaijiItem(CurInfoData.Gatherdata.id, count, type, delegate\n\t\t{\n\t\t\tLifeSkillDataGroup.Instace.QueryLifeSkillCollectionInfo(delegate\n\t\t\t{\n\t\t\t\tSetCaijiInfo();\n\t\t\t});\n\t\t\tSetButtonState(enabled: false);\n\t\t});\n\t}\n\n\tpublic void OnClick_GuyongBtn()\n\t{\n\t\tif (CheckItemIsItemEnough(inputCjCount.curValue))\n\t\t{\n\t\t\tif (selectGuyongData != null)"
+        },
+        {
+          "anchor": "Common_Minutes",
+          "first_line": 140,
+          "last_line": 156,
+          "text": "\t\t\tm_qiliLvalue.text = CurInfoData.Gatherdata.costEnergy.ToString();\n\t\t\tm_naijiuValue.text = CurInfoData.Gatherdata.costTool.ToString();\n\t\t\tm_xiaohaoValue.text = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.Common_Minutes), CurInfoData.Gatherdata.makeTime);\n\t\t\tCheckItemIsItemEnough(inputCjCount.curValue);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tm_shouyiNumlabel.text = string.Empty;\n\t\t\tm_CaijiExpValue.text = string.Empty;\n\t\t\tDataManager.GetItemIconPath(0u, m_Cjicon);\n\t\t\tm_qiliLvalue.text = string.Empty;\n\t\t\tm_naijiuValue.text = string.Empty;\n\t\t\tm_xiaohaoValue.text = string.Empty;\n\t\t\tinputCjCount.maxValue = 1u;\n\t\t\tinputCjCount.minValue = 0u;\n\t\t\tinputCjCount.curValue = 1u;\n\t\t\tSetButtonState(enabled: false);"
+        },
+        {
+          "anchor": "Common_Minutes",
+          "first_line": 217,
+          "last_line": 233,
+          "text": "\t\t\tm_qiliLvalue.text = (CurInfoData.Gatherdata.costEnergy * inputCjCount.curValue).ToString();\n\t\t\tm_naijiuValue.text = (CurInfoData.Gatherdata.costTool * inputCjCount.curValue).ToString();\n\t\t\tm_xiaohaoValue.text = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.Common_Minutes), CurInfoData.Gatherdata.makeTime * inputCjCount.curValue);\n\t\t}\n\t}\n\n\tprivate void OnToolsGridSelected(CodeShare.UIItemSlot slot)\n\t{\n\t\t//IL_006c: Unknown result type (might be due to invalid IL or missing references)\n\t\tif (slot != null)\n\t\t{\n\t\t\tslot.gameObject.GetComponent<UIToggle>().optionCanBeNone = true;\n\t\t\tslot.gameObject.GetComponent<UIToggle>().value = !slot.gameObject.GetComponent<UIToggle>().value;\n\t\t\tselectGuyongData = (slot.gameObject.GetComponent<UIToggle>().value ? slot.GetItemData<SelectionItemData>() : null);\n\t\t\tif (oldslot != null)\n\t\t\t{\n\t\t\t\t(oldslot as SelectionSlot).SetLabcolor(Color.white);"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+      "path": "shared/MobileWorldProtocol/MobileLifeSkillProtocol.cs",
+      "blob": "df9860b8e398f7e9c2a59b9a954bfbab777f5d47",
+      "bytes": 2981,
+      "sha256": "629c2d933ef019eebd5ca2ba671561a9e0b9e3d5771ca51846d6c05afc4673b3",
+      "excerpts": [
+        {
+          "anchor": "Original standalone",
+          "first_line": 7,
+          "last_line": 23,
+          "text": "public static partial class MobileWorldCodec\n{\n    // Original standalone QueryLifeSkillInfo, not the combined page query30.\n    public static Packet EncodeLifeSkillInfoRequest(LifeSkillInfoRequest value, ProtocolLimits? limits = null)\n    {\n        if(value.QueryType!=4)throw new ProtocolException(\"Life skill query is outside SkillInfo4 domain.\");\n        return Encode(603,w=>{w.U32(value.QueryType);w.U64(value.Sequence);},limits);\n    }\n    public static LifeSkillInfoRequest DecodeLifeSkillInfoRequest(Packet packet, ProtocolLimits? limits = null)\n    {\n        var value=Decode(packet,603,r=>new LifeSkillInfoRequest(r.U32(),r.U64()),limits);\n        if(value.QueryType!=4)throw new ProtocolException(\"Life skill query is outside SkillInfo4 domain.\");\n        return value;\n    }\n    public static IReadOnlyList<MobileLifeSkillRecord> DecodeLifeSkillInfoBody(byte[] body, ProtocolLimits? limits = null)\n    {\n        ArgumentNullException.ThrowIfNull(body);limits??=ProtocolLimits.Default;limits.Validate();"
+        },
+        {
+          "anchor": "value.QueryType!=4",
+          "first_line": 10,
+          "last_line": 26,
+          "text": "    public static Packet EncodeLifeSkillInfoRequest(LifeSkillInfoRequest value, ProtocolLimits? limits = null)\n    {\n        if(value.QueryType!=4)throw new ProtocolException(\"Life skill query is outside SkillInfo4 domain.\");\n        return Encode(603,w=>{w.U32(value.QueryType);w.U64(value.Sequence);},limits);\n    }\n    public static LifeSkillInfoRequest DecodeLifeSkillInfoRequest(Packet packet, ProtocolLimits? limits = null)\n    {\n        var value=Decode(packet,603,r=>new LifeSkillInfoRequest(r.U32(),r.U64()),limits);\n        if(value.QueryType!=4)throw new ProtocolException(\"Life skill query is outside SkillInfo4 domain.\");\n        return value;\n    }\n    public static IReadOnlyList<MobileLifeSkillRecord> DecodeLifeSkillInfoBody(byte[] body, ProtocolLimits? limits = null)\n    {\n        ArgumentNullException.ThrowIfNull(body);limits??=ProtocolLimits.Default;limits.Validate();\n        if(body.Length<4||body.Length+13L>limits.MaxPayloadBytes)throw new ProtocolException(\"Life skill body length.\");\n        uint count=BinaryPrimitives.ReadUInt32LittleEndian(body);\n        if(count>limits.MaxCollectionCount||(ulong)body.Length!=4UL+12UL*count)throw new ProtocolException(\"Life skill count or trailing bytes.\");"
+        },
+        {
+          "anchor": "value.QueryType!=4",
+          "first_line": 16,
+          "last_line": 32,
+          "text": "    {\n        var value=Decode(packet,603,r=>new LifeSkillInfoRequest(r.U32(),r.U64()),limits);\n        if(value.QueryType!=4)throw new ProtocolException(\"Life skill query is outside SkillInfo4 domain.\");\n        return value;\n    }\n    public static IReadOnlyList<MobileLifeSkillRecord> DecodeLifeSkillInfoBody(byte[] body, ProtocolLimits? limits = null)\n    {\n        ArgumentNullException.ThrowIfNull(body);limits??=ProtocolLimits.Default;limits.Validate();\n        if(body.Length<4||body.Length+13L>limits.MaxPayloadBytes)throw new ProtocolException(\"Life skill body length.\");\n        uint count=BinaryPrimitives.ReadUInt32LittleEndian(body);\n        if(count>limits.MaxCollectionCount||(ulong)body.Length!=4UL+12UL*count)throw new ProtocolException(\"Life skill count or trailing bytes.\");\n        var records=new MobileLifeSkillRecord[(int)count];\n        for(int i=0;i<records.Length;i++)\n        {\n            var row=body.AsSpan(4+i*12,12);\n            records[i]=new(BinaryPrimitives.ReadUInt32LittleEndian(row),BinaryPrimitives.ReadUInt32LittleEndian(row[4..]),BinaryPrimitives.ReadUInt32LittleEndian(row[8..]));\n        }"
+        },
+        {
+          "anchor": "count>limits.MaxCollectionCount",
+          "first_line": 24,
+          "last_line": 40,
+          "text": "        if(body.Length<4||body.Length+13L>limits.MaxPayloadBytes)throw new ProtocolException(\"Life skill body length.\");\n        uint count=BinaryPrimitives.ReadUInt32LittleEndian(body);\n        if(count>limits.MaxCollectionCount||(ulong)body.Length!=4UL+12UL*count)throw new ProtocolException(\"Life skill count or trailing bytes.\");\n        var records=new MobileLifeSkillRecord[(int)count];\n        for(int i=0;i<records.Length;i++)\n        {\n            var row=body.AsSpan(4+i*12,12);\n            records[i]=new(BinaryPrimitives.ReadUInt32LittleEndian(row),BinaryPrimitives.ReadUInt32LittleEndian(row[4..]),BinaryPrimitives.ReadUInt32LittleEndian(row[8..]));\n        }\n        return Array.AsReadOnly(records);\n    }\n    public static Packet EncodeLifeSkillInfoResponse(IReadOnlyList<MobileLifeSkillRecord> records,ulong sequence,ProtocolLimits? limits=null)\n    {\n        ArgumentNullException.ThrowIfNull(records);limits??=ProtocolLimits.Default;limits.Validate();\n        if(records.Count>limits.MaxCollectionCount||4L+12L*records.Count+13>limits.MaxPayloadBytes)throw new ProtocolException(\"Life skill response exceeds safety bound.\");\n        byte[] body=new byte[checked(4+12*records.Count)];BinaryPrimitives.WriteUInt32LittleEndian(body,(uint)records.Count);\n        for(int i=0;i<records.Count;i++)"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+      "path": "shared/MobileWorldProtocol/MobileGsLifeSkillJournal.cs",
+      "blob": "83e51ec60ed6cb4ed4bf5a682f15e6e3dfd1bf3f",
+      "bytes": 3921,
+      "sha256": "98afc5ad74abeb0665801fef32bd50b254185e74bce1f9484608a3daf769151b",
+      "excerpts": [
+        {
+          "anchor": "NEW read-only GS",
+          "first_line": 1,
+          "last_line": 17,
+          "text": "namespace Jianxia2.MobileWorldProtocol;\n\n// NEW read-only GS authority contract. Never encodes GS Level/Maximum into\n// original mobile 603 Experience/Grade. The server advertises version 1 in\n// authentication; a client without that advertisement continues using 603.\npublic static class MobileGsLifeSkillJournalContract\n{\n    public const int Version = 1;\n    public const ushort Request = 2985, Reply = 2986;\n    public const int Unavailable = 1;\n    public static bool Known(MobileGsLifeSkillRecord row) => row is\n        { SkillId: 3, Level: >= 1 and <= 99, Maximum: 79 or 99 } && row.Level <= row.Maximum;\n}\npublic sealed record MobileGsLifeSkillRecord(int SkillId, int Level, int Maximum);\npublic sealed record MobileGsLifeSkillRequest(uint CharacterId, ulong Sequence);\npublic sealed record MobileGsLifeSkillReply(uint CharacterId, int Generation, long ActorRevision,\n    ulong Sequence, int Error, IReadOnlyList<MobileGsLifeSkillRecord> Records);"
+        },
+        {
+          "anchor": "Request = 2985",
+          "first_line": 7,
+          "last_line": 23,
+          "text": "{\n    public const int Version = 1;\n    public const ushort Request = 2985, Reply = 2986;\n    public const int Unavailable = 1;\n    public static bool Known(MobileGsLifeSkillRecord row) => row is\n        { SkillId: 3, Level: >= 1 and <= 99, Maximum: 79 or 99 } && row.Level <= row.Maximum;\n}\npublic sealed record MobileGsLifeSkillRecord(int SkillId, int Level, int Maximum);\npublic sealed record MobileGsLifeSkillRequest(uint CharacterId, ulong Sequence);\npublic sealed record MobileGsLifeSkillReply(uint CharacterId, int Generation, long ActorRevision,\n    ulong Sequence, int Error, IReadOnlyList<MobileGsLifeSkillRecord> Records);\n\npublic static partial class MobileWorldCodec\n{\n    public static Packet EncodeGsLifeSkillJournalRequest(MobileGsLifeSkillRequest value) =>\n        Encode(MobileGsLifeSkillJournalContract.Request, w =>\n        {"
+        },
+        {
+          "anchor": "value.Error == 0",
+          "first_line": 37,
+          "last_line": 53,
+          "text": "        if (value.CharacterId == 0 || value.Sequence == 0 || value.Records is null ||\n            value.Error is not (0 or MobileGsLifeSkillJournalContract.Unavailable) ||\n            value.Error == 0 && (value.Generation < 1 || value.ActorRevision < 1 ||\n                value.Records.Count > 1 || value.Records.Any(r => r is null || !MobileGsLifeSkillJournalContract.Known(r))) ||\n            value.Error != 0 && (value.Generation != 0 || value.ActorRevision != 0 || value.Records.Count != 0))\n            throw new ProtocolException(\"gs_life_reply_domain\");\n    }\n    public static Packet EncodeGsLifeSkillJournalReply(MobileGsLifeSkillReply value) =>\n        Encode(MobileGsLifeSkillJournalContract.Reply, w =>\n        {\n            ValidateGsLifeSkillJournalReply(value);\n            w.I32(1); w.U32(value.CharacterId); w.I32(value.Generation); w.I64(value.ActorRevision);\n            w.U64(value.Sequence); w.I32(value.Error); w.U32((uint)value.Records.Count);\n            foreach (var row in value.Records) { w.I32(row.SkillId); w.I32(row.Level); w.I32(row.Maximum); }\n        }, null);\n    public static MobileGsLifeSkillReply DecodeGsLifeSkillJournalReply(Packet packet) =>\n        Decode(packet, MobileGsLifeSkillJournalContract.Reply, r =>"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.LifeSkills.cs",
+      "blob": "b7171709dde6daa68d5840b2a1173553f5c19886",
+      "bytes": 8285,
+      "sha256": "77a25e163fa83f4c0322a8399abb8694a0007ce6ab0db027991192c8e3c47687",
+      "excerpts": [
+        {
+          "anchor": "LifeSkillOwnerCurrent",
+          "first_line": 43,
+          "last_line": 59,
+          "text": "    private int? _lifeSkillError;\n    private CancellationTokenSource _lifeSkillSendScope=new();\n    private bool LifeSkillOwnerCurrent => Connection.Connected && _lifeSkillCharacter!=0 &&\n        _lifeSkillCharacter==_selectingCharacter && _lifeSkillConnection==ConnectionGeneration &&\n        _lifeSkillAuthentication==AuthenticationGeneration &&\n        Phase is MobileBootstrapPhase.InMap or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.AwaitingLoad;\n    public MobileLifeSkillSnapshot LifeSkills\n    {\n        get\n        {\n            if(_lifeSkillCharacter!=0&&!LifeSkillOwnerCurrent)RetireLifeSkills();\n            return new(_lifeSkillState,_lifeSkillRecords,_lifeSkillPending,_lifeSkillError,\n                _lifeSkillCharacter,_lifeSkillConnection,_lifeSkillAuthentication)\n            { GsRecords = _gsLifeSkillRecords, GsVersion = _lifeSkillResultVersion,\n                ActorGeneration = _lifeSkillActorGeneration, ActorRevision = _lifeSkillActorRevision };\n        }\n    }"
+        },
+        {
+          "anchor": "LifeSkillOwnerCurrent",
+          "first_line": 51,
+          "last_line": 67,
+          "text": "        get\n        {\n            if(_lifeSkillCharacter!=0&&!LifeSkillOwnerCurrent)RetireLifeSkills();\n            return new(_lifeSkillState,_lifeSkillRecords,_lifeSkillPending,_lifeSkillError,\n                _lifeSkillCharacter,_lifeSkillConnection,_lifeSkillAuthentication)\n            { GsRecords = _gsLifeSkillRecords, GsVersion = _lifeSkillResultVersion,\n                ActorGeneration = _lifeSkillActorGeneration, ActorRevision = _lifeSkillActorRevision };\n        }\n    }\n    public bool CanQueryLifeSkills => (EnableOnePath||EnableRepeatedPath||EnableOrdinaryCreature) &&\n        Phase==MobileBootstrapPhase.InMap && WorldOwnerCurrent && Connection.Connected && _selectingCharacter!=0;\n    public bool TryRequestLifeSkills(out ulong sequence)\n    {\n        sequence=0;TickLifeSkills();\n        if(_lifeSkillPending.HasValue)return false;\n        if(!CanQueryLifeSkills||\n           _rpcSequence==ulong.MaxValue||_lifeSkillOutstanding.Count>=64){RetireLifeSkills();return false;}"
+        },
+        {
+          "anchor": "LifeSkillOwnerCurrent",
+          "first_line": 88,
+          "last_line": 104,
+          "text": "        _lifeSkillOutstanding.Remove(reply.Sequence);\n        if(_lifeSkillPending!=reply.Sequence)return true;\n        if(!LifeSkillOwnerCurrent){RetireLifeSkills();return true;}\n        _lifeSkillPending=null;_lifeSkillCompleted=reply.Sequence;_lifeSkillError=reply.Error;\n        _lifeSkillState=reply.Error==0?MobileLifeSkillLoadState.Loaded:MobileLifeSkillLoadState.Error;\n        _lifeSkillRecords=records??Array.AsReadOnly(Array.Empty<MobileLifeSkillRecord>());\n        return true;\n    }\n    private bool TryHandleGsLifeSkillJournal(Packet packet)\n    {\n        // Always decode first, including stale packets, to reject malformed data.\n        var reply = MobileWorldCodec.DecodeGsLifeSkillJournalReply(packet);\n        if (!_gsLifeSkillOutstanding.Remove(reply.Sequence)) return true;\n        _lifeSkillOutstanding.Remove(reply.Sequence);\n        if (_lifeSkillPending != reply.Sequence) return true;\n        if (!LifeSkillOwnerCurrent || !GsLifeSkillJournalAccepted) { RetireLifeSkills(); return true; }\n        if (reply.CharacterId != _lifeSkillCharacter) throw new InvalidDataException(\"gs_life_reply_foreign_character\");"
+        },
+        {
+          "anchor": "EncodeLifeSkillInfoRequest(new(4,sequence))",
+          "first_line": 73,
+          "last_line": 89,
+          "text": "        if (gs) _gsLifeSkillOutstanding.Add(sequence);\n        var packet = gs ? MobileWorldCodec.EncodeGsLifeSkillJournalRequest(new(_lifeSkillCharacter, sequence))\n            : MobileWorldCodec.EncodeLifeSkillInfoRequest(new(4,sequence));\n        _=Connection.SendPacketAsync(new(packet.Opcode,packet.Payload),_lifeSkillSendScope.Token);\n        return true;\n    }\n    private bool TryHandleLifeSkillRpc(Packet packet)\n    {\n        var reply=MobileWorldCodec.DecodeRpcResponse(packet);\n        if(!_lifeSkillOutstanding.Contains(reply.Sequence)&&_lifeSkillCompleted!=reply.Sequence)return false;\n        if (_gsLifeSkillOutstanding.Contains(reply.Sequence)) throw new InvalidDataException(\"gs_life_reply_contract_mismatch\");\n        // Parse success bodies even if stale; malformed wire is never hidden.\n        IReadOnlyList<MobileLifeSkillRecord>? records=reply.Error==0?MobileWorldCodec.DecodeLifeSkillInfoBody(reply.Body):null;\n        if(!reply.EndOfResponse)throw new InvalidDataException(\"mobile_life_skill_multi_response_unavailable\");\n        if(reply.Error!=0&&reply.Body.Length!=0)throw new InvalidDataException(\"mobile_life_skill_error_body_unavailable\");\n        _lifeSkillOutstanding.Remove(reply.Sequence);\n        if(_lifeSkillPending!=reply.Sequence)return true;"
+        },
+        {
+          "anchor": "reply.EndOfResponse",
+          "first_line": 84,
+          "last_line": 100,
+          "text": "        // Parse success bodies even if stale; malformed wire is never hidden.\n        IReadOnlyList<MobileLifeSkillRecord>? records=reply.Error==0?MobileWorldCodec.DecodeLifeSkillInfoBody(reply.Body):null;\n        if(!reply.EndOfResponse)throw new InvalidDataException(\"mobile_life_skill_multi_response_unavailable\");\n        if(reply.Error!=0&&reply.Body.Length!=0)throw new InvalidDataException(\"mobile_life_skill_error_body_unavailable\");\n        _lifeSkillOutstanding.Remove(reply.Sequence);\n        if(_lifeSkillPending!=reply.Sequence)return true;\n        if(!LifeSkillOwnerCurrent){RetireLifeSkills();return true;}\n        _lifeSkillPending=null;_lifeSkillCompleted=reply.Sequence;_lifeSkillError=reply.Error;\n        _lifeSkillState=reply.Error==0?MobileLifeSkillLoadState.Loaded:MobileLifeSkillLoadState.Error;\n        _lifeSkillRecords=records??Array.AsReadOnly(Array.Empty<MobileLifeSkillRecord>());\n        return true;\n    }\n    private bool TryHandleGsLifeSkillJournal(Packet packet)\n    {\n        // Always decode first, including stale packets, to reject malformed data.\n        var reply = MobileWorldCodec.DecodeGsLifeSkillJournalReply(packet);\n        if (!_gsLifeSkillOutstanding.Remove(reply.Sequence)) return true;"
+        },
+        {
+          "anchor": "_lifeSkillRequestedAt>=5000",
+          "first_line": 116,
+          "last_line": 132,
+          "text": "    {\n        if(_lifeSkillCharacter!=0&&!LifeSkillOwnerCurrent){RetireLifeSkills();return;}\n        if(_lifeSkillPending.HasValue&&_milliseconds()-_lifeSkillRequestedAt>=5000)\n        {\n            _lifeSkillPending=null;_lifeSkillState=MobileLifeSkillLoadState.Error;_lifeSkillError=1;\n            ClearLifeSkillRows();\n        }\n    }\n    private void RetireLifeSkills()\n    {\n        _lifeSkillSendScope.Cancel();_lifeSkillSendScope.Dispose();_lifeSkillSendScope=new();\n        _lifeSkillPending=null;_lifeSkillState=MobileLifeSkillLoadState.Unknown;_lifeSkillError=null;\n        ClearLifeSkillRows();\n        _lifeSkillCharacter=0;_lifeSkillConnection=_lifeSkillAuthentication=-1;\n    }\n    private void ResetLifeSkillConnection()\n    { _lifeSkillOutstanding.Clear(); _gsLifeSkillOutstanding.Clear(); _lifeSkillCompleted=null;"
+        }
+      ]
+    }
+  ],
+  "runtime_executed": false,
+  "FEATURE_GAPS_index_changed": false,
+  "claims": [
+    "Original gathering uses605 cfgid/count/itemid, then a603 CollectionInfo16 query; collection result has ID/count/usedSpItemId/finishTime.",
+    "The page compares server-fed finishTime to AppTime.RealServerTime and requeries at the deadline;606 is an explicit claim operation, not automatic countdown settlement.",
+    "AppTime getter derives seconds from local Unix milliseconds plus an offset. Actual wire clock values and server behavior were not observed.",
+    "The selected current original-mobile codec accepts only603 query4, skill rows; its comment explicitly excludes combined original page query30.",
+    "The selected current GS journal uses2985/2986 and separateLevel/Maximum fields, not mobile Experience/Grade and not original gathering lifecycle.",
+    "Current selected client has character/connection/auth owner and sequence gates plus5000ms timeout. These are NEW safety controls, not evidence of original UI/server equivalence.",
+    "No actual original table rows, GS recipe identity,605/606 service implementation, costs/durability settlement, native UI or server acceptance verified."
+  ]
+}
