@@ -20,13 +20,30 @@ public static class SourceFonts
         ulong length=input.GetLength();if(length==0||length>16*1024*1024)throw new InvalidDataException("Font size limit: "+sourcePath);
         byte[] bytes=input.GetBuffer((long)length);if((ulong)bytes.Length!=length)throw new InvalidDataException("Incomplete font read: "+sourcePath);
         Jianxia2.Client.World.AssetFile.Validate(sourcePath,bytes);
-        var font=new FontFile{Data=bytes,AllowSystemFallback=false,ResourceName=System.IO.Path.GetFileName(sourcePath)};font.SetMeta("source_font_path",sourcePath);
-        string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();font.SetMeta("source_font_sha256",hash);
-        // An explicit migration adapter: original UTM metrics remain primary,
-        // missing characters use the pinned project's original SimHei bytes.
-        // The same SimHei under another path must never fall back to itself.
-        if(sourcePath!=CjkFallbackPath&&sourcePath!="res://assets/fonts/simhei.ttf")font.Fallbacks=new Godot.Collections.Array<Font>{Load(CjkFallbackPath)};
-        Cache[sourcePath]=font;
-        return font;
+        // Own only this new font until complete initialization publishes it.
+        // Cached fallback fonts remain borrowed, including on failure.
+        var font=new FontFile();
+        try
+        {
+            font.Data=bytes; font.AllowSystemFallback=false; font.ResourceName=System.IO.Path.GetFileName(sourcePath);font.SetMeta("source_font_path",sourcePath);
+            string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();font.SetMeta("source_font_sha256",hash);
+            // An explicit migration adapter: original UTM metrics remain primary,
+            // missing characters use the pinned project's original SimHei bytes.
+            // The same SimHei under another path must never fall back to itself.
+            if(sourcePath!=CjkFallbackPath&&sourcePath!="res://assets/fonts/simhei.ttf")font.Fallbacks=new Godot.Collections.Array<Font>{Load(CjkFallbackPath)};
+            Cache[sourcePath]=font;
+            return font;
+        }
+        catch(Exception initializationFailure)
+        {
+            try { font.Dispose(); }
+            catch(Exception cleanupFailure)
+            {
+                // Diagnostic failure must not replace the initialization error.
+                try { initializationFailure.Data["SourceFontInitializationCleanupFailure"]=cleanupFailure; }
+                catch { }
+            }
+            throw;
+        }
     }
 }

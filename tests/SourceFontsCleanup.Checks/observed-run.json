@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "started_utc": "2026-11-13T08:14:24Z",
+  "completed_utc": "2026-11-13T08:14:28Z",
+  "seconds": 4.012,
+  "projection": "Original terminal summary, command outcomes, log identities and output identities. Host paths/PIDs omitted. Binary artifacts are not distributed.",
+  "source_hashes": {
+    "candidate": "15d32ce9cf18d9e6bfab159960ae80f495b8bea09348087df1b52303d5d3aff0",
+    "baseline": "a477f5efc4b84acb906aab4e889fe9a1249e3ed274ff03dee7a86d08a2adef94",
+    "fixture_api": "5ef8c409c0d5bb92b745c79797461c46f291c58a7922ac1e56f429feec80fade",
+    "program": "e0f6bd841d9adc66afe0ef7535f98491b6e9ef19161c520eee7808ea0862a880",
+    "global_usings": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146",
+    "asset_validator": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31"
+  },
+  "commands": [
+    {
+      "name": "official-api-csc",
+      "exit_code": 0,
+      "seconds": 1.005,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "baseline-csc",
+      "exit_code": 0,
+      "seconds": 1.005,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "baseline-run",
+      "exit_code": 0,
+      "seconds": 0.151,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "96d14bfd8a34db4e79ddc16d42f9359541f296d86e50dc7697470a54f6b089fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 659,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "candidate-csc",
+      "exit_code": 0,
+      "seconds": 1.056,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "candidate-run",
+      "exit_code": 0,
+      "seconds": 0.152,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "23091b92eb6c44f45c146af73c431f2b21dd4da3d24373d1e95330fc60a5564a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 663,
+      "stderr_bytes": 0
+    }
+  ],
+  "outputs": [
+    {
+      "name": "OfficialApi.dll",
+      "bytes": 12288,
+      "sha256": "c01a5ed972fbc7a3e7580bd48cfa02744ef2d5b67d8d5d100b4dc81983c5b22b"
+    },
+    {
+      "name": "OfficialApi.pdb",
+      "bytes": 11816,
+      "sha256": "e079b90121b9755c1211271ce00dfba3ace4140b4b6bab961eebb1cc026889a7"
+    },
+    {
+      "name": "Baseline.dll",
+      "bytes": 33280,
+      "sha256": "9f93ecdc2b9bb1c04c0966743ad71a45c89df523e9d7d52f00e5155a1cc10a80"
+    },
+    {
+      "name": "Baseline.pdb",
+      "bytes": 14864,
+      "sha256": "5940d708fdc94ebe6070be7bec0f6a39a10529d68e49a6a8bea0fe600ee7f78b"
+    },
+    {
+      "name": "baseline-result.json",
+      "bytes": 3790,
+      "sha256": "c009592e5e5680f3a3f8cd88372111e3de44be105588f4f56f1a0486a9dba244"
+    },
+    {
+      "name": "Candidate.dll",
+      "bytes": 33280,
+      "sha256": "c34d66fda4075785a15dc9be2c7a4f050ab84d9bf0a6f9797dc2aaf509a67810"
+    },
+    {
+      "name": "Candidate.pdb",
+      "bytes": 15036,
+      "sha256": "02bd52e739a9e49fdc4e41c82581fb5af62d5c45dca11d6b6dbb884aa4adaaa1"
+    },
+    {
+      "name": "candidate-result.json",
+      "bytes": 3786,
+      "sha256": "ed2a4d7e715d465255dda38bdd923e07c2865b5c48aa9cc9419817d19e093709"
+    }
+  ],
+  "native_executed": false,
+  "binary_hash_note": "Identities of the original compile outputs, not a claim to reproduce bytes from different local paths."
+}

@@ -1,0 +1,83 @@
+{
+  "baseline_commit": "f247e84af4bbc7a625d116c2e4226058fbf7a888",
+  "baseline_SourceFonts_git_blob": "366d274c1d212fce16b2a359ad97ca8d702f6cf3",
+  "included_sources": [
+    {
+      "role": "candidate",
+      "relative": "../../client/UI/SourceFonts.cs",
+      "bytes": 3194,
+      "sha256": "15d32ce9cf18d9e6bfab159960ae80f495b8bea09348087df1b52303d5d3aff0"
+    },
+    {
+      "role": "baseline",
+      "relative": "before/SourceFonts.cs",
+      "bytes": 2543,
+      "sha256": "a477f5efc4b84acb906aab4e889fe9a1249e3ed274ff03dee7a86d08a2adef94"
+    },
+    {
+      "role": "fixture_api",
+      "relative": "FixtureApi.cs",
+      "bytes": 4372,
+      "sha256": "5ef8c409c0d5bb92b745c79797461c46f291c58a7922ac1e56f429feec80fade"
+    },
+    {
+      "role": "program",
+      "relative": "Program.cs",
+      "bytes": 12613,
+      "sha256": "e0f6bd841d9adc66afe0ef7535f98491b6e9ef19161c520eee7808ea0862a880"
+    },
+    {
+      "role": "global_usings",
+      "relative": "GlobalUsings.cs",
+      "bytes": 143,
+      "sha256": "e760f3f938db4b811f18e59969de2fa707424faf126582b02f92c98dc80e5146"
+    }
+  ],
+  "asset_validator": {
+    "repository_path": "client/World/AssetFile.cs",
+    "git_blob": "47a4e51297eb3eb8c8954cc82e36cd59d578e578",
+    "bytes": 5722,
+    "sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31"
+  },
+  "ordered_checks": [
+    "invalid_path",
+    "unsafe_path",
+    "missing_primary",
+    "empty_primary",
+    "invalid_font_header",
+    "truncated_read",
+    "constructor_throws_no_returned_object",
+    "data_setter_cleanup",
+    "allow_fallback_setter_cleanup",
+    "resource_name_setter_cleanup",
+    "path_metadata_cleanup",
+    "hash_metadata_cleanup",
+    "missing_fallback_primary_cleanup",
+    "nested_fallback_cleanup",
+    "fallback_published_primary_not",
+    "success_primary",
+    "cache_hit_identity",
+    "direct_fallback_and_alias",
+    "cleanup_error_preserves_original",
+    "diagnostic_storage_error_preserves_original",
+    "retry_does_not_return_failed_primary"
+  ],
+  "font_paths": [
+    "res://assets/ui/source/data_setter_cleanup.ttf",
+    "res://assets/ui/source/allow_fallback_setter_cleanup.ttf",
+    "res://assets/ui/source/resource_name_setter_cleanup.ttf",
+    "res://assets/ui/source/path_metadata_cleanup.ttf",
+    "res://assets/ui/source/hash_metadata_cleanup.ttf",
+    "res://assets/ui/source/missing_fallback_primary.ttf",
+    "res://assets/ui/source/nested.ttf",
+    "res://assets/ui/source/simhei_aa4560dd8f.ttf",
+    "res://assets/ui/source/fallback_setter.ttf",
+    "res://assets/ui/source/simhei_aa4560dd8f.ttf",
+    "res://assets/ui/source/success.ttf",
+    "res://assets/fonts/simhei.ttf",
+    "res://assets/ui/source/cleanup_error_preserves_original.ttf",
+    "res://assets/ui/source/diagnostic_storage_error_preserves_original.ttf",
+    "res://assets/ui/source/missing_fallback_primary.ttf"
+  ],
+  "scope": "Whole before/candidate SourceFonts and whole real AssetFile with managed-only API doubles; no native lifetime proof."
+}

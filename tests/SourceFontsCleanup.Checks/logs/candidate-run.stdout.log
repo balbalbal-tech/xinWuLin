@@ -1,0 +1,22 @@
+PASS invalid_path
+PASS unsafe_path
+PASS missing_primary
+PASS empty_primary
+PASS invalid_font_header
+PASS truncated_read
+PASS constructor_throws_no_returned_object
+PASS data_setter_cleanup
+PASS allow_fallback_setter_cleanup
+PASS resource_name_setter_cleanup
+PASS path_metadata_cleanup
+PASS hash_metadata_cleanup
+PASS missing_fallback_primary_cleanup
+PASS nested_fallback_cleanup
+PASS fallback_published_primary_not
+PASS success_primary
+PASS cache_hit_identity
+PASS direct_fallback_and_alias
+PASS cleanup_error_preserves_original
+PASS diagnostic_storage_error_preserves_original
+PASS retry_does_not_return_failed_primary
+RESULT CANDIDATE_MANAGED_CONTRACT_PASSED 21
