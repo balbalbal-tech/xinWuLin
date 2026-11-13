@@ -1,0 +1,163 @@
+{
+  "projection_kind": "selected_fields_and_public_tokens_not_original_bytes",
+  "source_ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+  "current_main_combined_test": false,
+  "originals": {
+    "plan_sha256": "6257b3eb22fe9522add340febb893d637beb17f15bdaba48acb99a5d1b533c84",
+    "receipt_sha256": "ee87226da4e8857cb0ad30a60660837d3d693d1a4ba2c6bba1234aef9e71c99a",
+    "calls_sha256": "e6ae5ee82cb800adb3baf89c7db196d4cdb085f385f8cea20f24b5ed0bb3d576",
+    "consumer_sha256": "abe9ea6b7d8dc371b2927614be1c9fde3f9b4ebf15472c69deb625ec5370731f",
+    "actual_freeze_sha256": "87c84f2a70cda412a95af3932143c13278e9109dfab63d809c923412ccab5d1a"
+  },
+  "plan": {
+    "commands": [
+      {
+        "name": "fixture-csc",
+        "argv": [
+          "@SDK@/dotnet",
+          "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@@FIXTURE@/window/fixture.rsp"
+        ],
+        "timeout_seconds": 30
+      },
+      {
+        "name": "fixture-run",
+        "argv": [
+          "@SDK@/dotnet",
+          "@FIXTURE@/window/Fixture.dll",
+          "@FIXTURE@/window/result.json"
+        ],
+        "timeout_seconds": 15
+      }
+    ],
+    "whole_timeout_seconds": 60,
+    "inputs_count": 388,
+    "gc_heap_limit_bytes": 536870912
+  },
+  "receipt": {
+    "status": "PASSED",
+    "scope": "Unchanged exact GameUi close/reset/keyboard-focus methods and selection-reset span with real State/Item DTOs; explicit managed Godot/Prefab/viewport/modal collaborators. No native construction, rendering, GetImage, item request or server execution.",
+    "plan_sha256": "6257b3eb22fe9522add340febb893d637beb17f15bdaba48acb99a5d1b533c84",
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "started_utc": "2026-11-13T16:06:39Z",
+    "commands": [
+      {
+        "name": "fixture-csc",
+        "argv": [
+          "@SDK@/dotnet",
+          "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "-noconfig",
+          "@@FIXTURE@/window/fixture.rsp"
+        ],
+        "stdout": "@FIXTURE@/window/fixture-csc.stdout.log",
+        "stderr": "@FIXTURE@/window/fixture-csc.stderr.log",
+        "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+        "pid": 5,
+        "exit_code": 0,
+        "seconds": 1.105,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "fixture-run",
+        "argv": [
+          "@SDK@/dotnet",
+          "@FIXTURE@/window/Fixture.dll",
+          "@FIXTURE@/window/result.json"
+        ],
+        "stdout": "@FIXTURE@/window/fixture-run.stdout.log",
+        "stderr": "@FIXTURE@/window/fixture-run.stderr.log",
+        "executed_input_sha256": "bcde422b00bd6758705a34004b1b4d1b6c6519a87d261a7b3ac35b4c436e6fed",
+        "pid": 12,
+        "exit_code": 0,
+        "seconds": 0.151,
+        "termination_reason": null,
+        "process_group_closed": true,
+        "stdout_sha256": "69ec50a38f3900fe68457730758d0bea30602435706637585fa10121610e7b25",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 268,
+        "stderr_bytes": 0
+      }
+    ],
+    "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+    "protected_inputs_unchanged": true,
+    "outputs": [
+      {
+        "path": "@FIXTURE@/window/Fixture.dll",
+        "bytes": 84992,
+        "sha256": "bcde422b00bd6758705a34004b1b4d1b6c6519a87d261a7b3ac35b4c436e6fed"
+      },
+      {
+        "path": "@FIXTURE@/window/Fixture.pdb",
+        "bytes": 24012,
+        "sha256": "2e66b314b2363ca1a75688b25ca94229777a826ab31d4e1a35386425857a349c"
+      },
+      {
+        "path": "@FIXTURE@/window/result.json",
+        "bytes": 3665,
+        "sha256": "54f5fe7fbce6b9db1be33130f2e1a030850b0ef9b4e2c6aa0415d7d0e3cc2edd"
+      }
+    ],
+    "seconds": 1.531,
+    "completed_utc": "2026-11-13T16:06:41Z"
+  },
+  "consumer": {
+    "status": "SAVED_CONTROLLED_FOCUS_LIFECYCLE_ACCEPTED",
+    "inputs": 388,
+    "compiled_sources": 10,
+    "bcl_references": 163,
+    "actual_source_spans": 12,
+    "planned_groups": 6,
+    "planned_assertions": 60,
+    "reader_negative_models": 16,
+    "SDK_executed_by_reader": false,
+    "actual_groups": 6,
+    "actual_assertions": 60,
+    "receipt": {
+      "path": "@FIXTURE@/window/MANAGED-RECEIPT.json",
+      "bytes": 4224,
+      "sha256": "ee87226da4e8857cb0ad30a60660837d3d693d1a4ba2c6bba1234aef9e71c99a"
+    },
+    "result": {
+      "path": "@FIXTURE@/window/result.json",
+      "bytes": 3665,
+      "sha256": "54f5fe7fbce6b9db1be33130f2e1a030850b0ef9b4e2c6aa0415d7d0e3cc2edd"
+    },
+    "artifacts": [
+      {
+        "path": "@FIXTURE@/window/Fixture.dll",
+        "bytes": 84992,
+        "sha256": "bcde422b00bd6758705a34004b1b4d1b6c6519a87d261a7b3ac35b4c436e6fed"
+      },
+      {
+        "path": "@FIXTURE@/window/Fixture.pdb",
+        "bytes": 24012,
+        "sha256": "2e66b314b2363ca1a75688b25ca94229777a826ab31d4e1a35386425857a349c"
+      },
+      {
+        "path": "@FIXTURE@/window/result.json",
+        "bytes": 3665,
+        "sha256": "54f5fe7fbce6b9db1be33130f2e1a030850b0ef9b4e2c6aa0415d7d0e3cc2edd"
+      }
+    ],
+    "native_focus_timing_proven": false
+  },
+  "launch": {
+    "state": "running_session_returned",
+    "original_request_count": 1
+  },
+  "terminal": {
+    "exit_code": 0,
+    "summary": {
+      "status": "PASSED",
+      "receipt": "@FIXTURE@/window/MANAGED-RECEIPT.json",
+      "sha256": "ee87226da4e8857cb0ad30a60660837d3d693d1a4ba2c6bba1234aef9e71c99a",
+      "seconds": 1.531
+    }
+  }
+}

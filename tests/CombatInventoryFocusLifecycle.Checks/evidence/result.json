@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "groups": [
+    {
+      "Label": "close_top_details_then_bag",
+      "Assertions": 6
+    },
+    {
+      "Label": "return_focus_eligibility_matrix",
+      "Assertions": 22
+    },
+    {
+      "Label": "unrelated_or_newer_focus_not_stolen",
+      "Assertions": 8
+    },
+    {
+      "Label": "late_tip_and_closed_ui_noop",
+      "Assertions": 6
+    },
+    {
+      "Label": "reset_retires_state_and_new_owner_is_independent",
+      "Assertions": 6
+    },
+    {
+      "Label": "keyboard_entry_is_current_synchronous_and_bounded",
+      "Assertions": 12
+    }
+  ],
+  "details": [
+    "first_close_keeps_current_bag_snapshot",
+    "first_close_retires_tip_return_state",
+    "first_close_restores_original_cell",
+    "first_close_retires_selection",
+    "second_close_retires_owned_bag",
+    "close_path_never_dispatches_item_action",
+    "eligible_exact_cell_restored",
+    "page_focus_modes_restore_with_disabled_boundary",
+    "reject_invalid_no_focus_grab",
+    "reject_invalid_still_retires_owned_tip",
+    "reject_queued_no_focus_grab",
+    "reject_queued_still_retires_owned_tip",
+    "reject_detached_no_focus_grab",
+    "reject_detached_still_retires_owned_tip",
+    "reject_hidden_no_focus_grab",
+    "reject_hidden_still_retires_owned_tip",
+    "reject_disabled_no_focus_grab",
+    "reject_disabled_still_retires_owned_tip",
+    "reject_wrong_panel_no_focus_grab",
+    "reject_wrong_panel_still_retires_owned_tip",
+    "reject_wrong_epoch_no_focus_grab",
+    "reject_wrong_epoch_still_retires_owned_tip",
+    "reject_removed_item_no_focus_grab",
+    "reject_removed_item_still_retires_owned_tip",
+    "reject_unregistered_no_focus_grab",
+    "reject_unregistered_still_retires_owned_tip",
+    "reject_busy_no_focus_grab",
+    "reject_busy_still_retires_owned_tip",
+    "no_existing_focus_returns_to_cell",
+    "retirement_precedes_tip_queue_and_focus",
+    "tip_root_focus_is_released_and_restored",
+    "tip_focus_release_precedes_retirement",
+    "unrelated_focus_is_not_displaced",
+    "unrelated_focus_does_not_block_tip_retirement",
+    "controlled_newer_focus_during_queue_is_not_stolen",
+    "controlled_queue_hook_order_is_explicit",
+    "late_old_tip_does_not_touch_new_tip",
+    "late_old_tip_preserves_new_owner_state",
+    "queued_tip_callback_is_noop",
+    "invalid_tip_callback_is_noop",
+    "close_top_does_not_close_other_modal",
+    "close_top_rejects_replaced_panel",
+    "reset_retires_snapshot_panel_epoch_return_state",
+    "reset_clears_button_and_item_registries",
+    "reset_order_and_modal_boundary_are_recorded",
+    "reset_preserves_page_field_and_retires_selection",
+    "old_tip_cannot_clear_manually_installed_new_owner",
+    "reset_without_owned_modal_only_retires_local_state",
+    "keyboard_skips_ineligible_entries_and_selects_current_cell",
+    "keyboard_never_grabs_rejected_entry",
+    "keyboard_reject_busy",
+    "keyboard_reject_text_focused",
+    "keyboard_reject_queued_panel",
+    "keyboard_reject_invalid_ui",
+    "keyboard_reject_closed_modal",
+    "keyboard_reject_replaced_source",
+    "keyboard_reject_detail_open",
+    "keyboard_reject_no_entry",
+    "keyboard_rejects_equal_but_not_identical_snapshot",
+    "keyboard_reports_actual_controlled_focus_failure"
+  ],
+  "group_count": 6,
+  "assertions": 60,
+  "error": null,
+  "production_changed": false,
+  "native_executed": false,
+  "request_executed": false,
+  "scope": "Unchanged exact GameUi close/reset/keyboard-focus methods and selection-reset span with real State/Item DTOs; explicit managed Godot/Prefab/viewport/modal collaborators. No native construction, rendering, GetImage, item request or server execution."
+}

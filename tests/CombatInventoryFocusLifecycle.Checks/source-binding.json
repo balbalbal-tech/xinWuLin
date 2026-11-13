@@ -1,0 +1,288 @@
+{
+  "actual_ref": "11a7272396c3af9a31af766ad5b3c8ca80c68a12",
+  "current_ref": "27fce537914559eeaecc7a1ee4baa3e0659f0e8a",
+  "shared_tree_unchanged": "235132f80807174e96585f35b2185d5d309b1e28",
+  "excluded_capacity_delta": "||old.InventoryMaximumWeight!=state.InventoryMaximumWeight",
+  "whole_sources": [
+    {
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual": {
+        "bytes": 26598,
+        "sha256": "0ed3fc685cb393227557b753d1d1638282e478debc90d2070b217a27d45a665b",
+        "git_blob": "c32c72ccc11186427d314fdeb1d967d69780e4e9"
+      },
+      "current": {
+        "bytes": 26656,
+        "sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699",
+        "git_blob": "d3cb96d967ee7030314307f958a88c6578dc6f88"
+      }
+    },
+    {
+      "repository_path": "client/UI/GameUi.CombatTestItemSelection.cs",
+      "actual": {
+        "bytes": 2354,
+        "sha256": "420836b48d9390cc5a8f325b78a454ff49596a0fb31e8677ed6cf8de23b9c156",
+        "git_blob": "1a970b26e8b8bde23a31b001849f4e6ff0f84b50"
+      },
+      "current": {
+        "bytes": 2354,
+        "sha256": "420836b48d9390cc5a8f325b78a454ff49596a0fb31e8677ed6cf8de23b9c156",
+        "git_blob": "1a970b26e8b8bde23a31b001849f4e6ff0f84b50"
+      }
+    },
+    {
+      "repository_path": "shared/CombatTestProtocol.cs",
+      "actual": {
+        "bytes": 7409,
+        "sha256": "247613373c908ce2cfc26a15edd8eddc197d5e9a551ad0c8d932aa8fc30b5950",
+        "git_blob": "918631f2d1596758bc3f36172a690e733acce59a"
+      },
+      "current": {
+        "bytes": 7409,
+        "sha256": "247613373c908ce2cfc26a15edd8eddc197d5e9a551ad0c8d932aa8fc30b5950",
+        "git_blob": "918631f2d1596758bc3f36172a690e733acce59a"
+      }
+    },
+    {
+      "repository_path": "shared/CombatTestItemProtocol.cs",
+      "actual": {
+        "bytes": 1046,
+        "sha256": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4",
+        "git_blob": "281199676e084e00439eee653c6f7e236c6fee51"
+      },
+      "current": {
+        "bytes": 1046,
+        "sha256": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4",
+        "git_blob": "281199676e084e00439eee653c6f7e236c6fee51"
+      }
+    },
+    {
+      "repository_path": "shared/Protocol.cs",
+      "actual": {
+        "bytes": 61706,
+        "sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3",
+        "git_blob": "50ed75bbf35657023e9c175338e3643703b3afce"
+      },
+      "current": {
+        "bytes": 61706,
+        "sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3",
+        "git_blob": "50ed75bbf35657023e9c175338e3643703b3afce"
+      }
+    },
+    {
+      "repository_path": "shared/CombatTestCombatProtocol.cs",
+      "actual": {
+        "bytes": 4216,
+        "sha256": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7",
+        "git_blob": "5b9c35596ec2626fb81620126462fd991f9c24d9"
+      },
+      "current": {
+        "bytes": 4216,
+        "sha256": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7",
+        "git_blob": "5b9c35596ec2626fb81620126462fd991f9c24d9"
+      }
+    }
+  ],
+  "spans": [
+    {
+      "name": "fields",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 129,
+      "actual_end": 1008,
+      "current_start": 129,
+      "current_end": 1008,
+      "target": "ActualUi.cs",
+      "bytes": 879,
+      "sha256": "e34d946a2fd86f836f730c2f623e02f2e2edb078c9220482ae85c653c24990bc"
+    },
+    {
+      "name": "CombatTestItemsOpen",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 1008,
+      "actual_end": 1401,
+      "current_start": 1008,
+      "current_end": 1401,
+      "target": "ActualUi.cs",
+      "bytes": 393,
+      "sha256": "259ffc9036fb00b70e2d71f83912435ef6c8a7d51e0c412369b5e6ec40de789d"
+    },
+    {
+      "name": "CloseCombatTestItemsTop",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 1401,
+      "actual_end": 1693,
+      "current_start": 1401,
+      "current_end": 1693,
+      "target": "ActualUi.cs",
+      "bytes": 292,
+      "sha256": "24d9e5c6d8d2e080fcf3a61393eaae7b060cfec3b6173414eb7a7521f9ab2f34"
+    },
+    {
+      "name": "RetireCombatItemReturnFocus",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 1693,
+      "actual_end": 1859,
+      "current_start": 1693,
+      "current_end": 1859,
+      "target": "ActualUi.cs",
+      "bytes": 166,
+      "sha256": "1cb361e7fe00caa7ced3579de604840958475e82f40113e76fc2bf40881d95f4"
+    },
+    {
+      "name": "CloseCombatTestItemDetails",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 1859,
+      "actual_end": 3699,
+      "current_start": 1859,
+      "current_end": 3699,
+      "target": "ActualUi.cs",
+      "bytes": 1840,
+      "sha256": "1aba9bd0e2ad6c54385edec60938e879c4f5209a0fd9e9c108ab683b20de5f29"
+    },
+    {
+      "name": "ResetCombatTestItems",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 3699,
+      "actual_end": 4225,
+      "current_start": 3699,
+      "current_end": 4225,
+      "target": "ActualUi.cs",
+      "bytes": 526,
+      "sha256": "7f0ba7da15a2909a09a2bb7e0119b12e753faa8b10b6831df3a1b622512195c8"
+    },
+    {
+      "name": "FocusCombatTestItemsForKeyboard",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 4720,
+      "actual_end": 5437,
+      "current_start": 4720,
+      "current_end": 5437,
+      "target": "ActualUi.cs",
+      "bytes": 717,
+      "sha256": "26763c52bf400fbaed1da963d97e442d14cc01136076500902bc3b0bcce87ec8"
+    },
+    {
+      "name": "CombatItemUiCurrent",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "actual_start": 8266,
+      "actual_end": 8428,
+      "current_start": 8324,
+      "current_end": 8486,
+      "target": "ActualUi.cs",
+      "bytes": 162,
+      "sha256": "e8e578b0741c1be8c33a5b41d8cb7fdb599e1908125bc02343cc69d11bccfa1f"
+    },
+    {
+      "name": "ResetCombatTestItemSelection",
+      "repository_path": "client/UI/GameUi.CombatTestItemSelection.cs",
+      "actual_start": 192,
+      "actual_end": 434,
+      "current_start": 192,
+      "current_end": 434,
+      "target": "ActualUi.cs",
+      "bytes": 242,
+      "sha256": "8a467c49da4bf8f52a3961b8da0bbb9be2c7af26c1867bfcd1288d71d169a4be"
+    },
+    {
+      "name": "selection_field",
+      "repository_path": "client/UI/GameUi.CombatTestItemSelection.cs",
+      "actual_start": 129,
+      "actual_end": 192,
+      "current_start": 129,
+      "current_end": 192,
+      "target": "ActualUi.cs",
+      "bytes": 63,
+      "sha256": "5fbb93c56cf95ab0e187ad855582f20b5079c3fb0a4d970f5abe3424dc058e5b"
+    },
+    {
+      "name": "Protocol.cs",
+      "repository_path": "shared/Protocol.cs",
+      "actual_start": 2536,
+      "actual_end": 2638,
+      "current_start": 2536,
+      "current_end": 2638,
+      "target": "SharedFragments.cs",
+      "bytes": 102,
+      "sha256": "136b3b447078b6814d38241c9cd49e82b3104d119cd85e3106e4adae02d16da0"
+    },
+    {
+      "name": "CombatTestCombatProtocol.cs",
+      "repository_path": "shared/CombatTestCombatProtocol.cs",
+      "actual_start": 222,
+      "actual_end": 2278,
+      "current_start": 222,
+      "current_end": 2278,
+      "target": "SharedFragments.cs",
+      "bytes": 2056,
+      "sha256": "4f5b19b004ca9fd047ef7246a3fd00339354875028a9c50998c6550d7fb04436"
+    }
+  ],
+  "compiled_fragments": {
+    "ActualUi.cs": {
+      "prefix": "using Godot;\nusing Jianxia2.Shared;\nnamespace Jianxia2.Client.UI;\npublic partial class GameUi\n{\n",
+      "suffix": "}\n"
+    },
+    "SharedFragments.cs": {
+      "prefix": "namespace Jianxia2.Shared;\n",
+      "suffix": ""
+    }
+  },
+  "compile_sources": [
+    {
+      "relative": "GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f"
+    },
+    {
+      "relative": "GodotBoundary.cs",
+      "bytes": 2159,
+      "sha256": "02ed6bc40bd2051d6531b995e66ba09ac93245378dde25907b153773710052eb"
+    },
+    {
+      "relative": "UiBoundary.cs",
+      "bytes": 1380,
+      "sha256": "8685b0050caac35a3cb7401a7b95cc0b287c6e6a6207e76bac2856bd095e282d"
+    },
+    {
+      "relative": "ActualUi.cs",
+      "bytes": 5378,
+      "sha256": "9e1f0c8ae8d521b29c47fd83538721630446abbee6c4697ec89ab1ae50965326"
+    },
+    {
+      "relative": "SharedFragments.cs",
+      "bytes": 2185,
+      "sha256": "9074d00e0a63acfb0203c4c6f2a6b1d1e41d24a784439c5baf80b0e216c31818"
+    },
+    {
+      "relative": "PeripheralDtoBoundary.cs",
+      "bytes": 555,
+      "sha256": "bf2bd4282c9c34f7aaa0757d764593137f5de4860a3d55cd7d4151c3762bfafb"
+    },
+    {
+      "relative": "production/shared/CombatTestProtocol.cs",
+      "bytes": 7409,
+      "sha256": "247613373c908ce2cfc26a15edd8eddc197d5e9a551ad0c8d932aa8fc30b5950"
+    },
+    {
+      "relative": "production/shared/CombatTestItemProtocol.cs",
+      "bytes": 1046,
+      "sha256": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4"
+    },
+    {
+      "relative": "Checks.cs",
+      "bytes": 12975,
+      "sha256": "a5e5f9ce0bac54b11b6f9df2df5dbac6d0e913bea123d95a698382d8f3a62034"
+    },
+    {
+      "relative": "Program.cs",
+      "bytes": 847,
+      "sha256": "19c0cfb8d0249ab57615114e67e2761bc2bf831997cd51531c4f7a3a67f16b62"
+    }
+  ],
+  "published_helper": {
+    "repository_path": "tests/CombatTestInventoryCapacityRefresh.Checks/GlobalUsings.cs",
+    "git_blob": "61cfca5f340910b16cf716b88121680520a6ccaa",
+    "bytes": 112,
+    "sha256": "22129fbc14583ac0e39a121c87bc7651051c0a05cb92a53409e83c9b7256772f"
+  }
+}
