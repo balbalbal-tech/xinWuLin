@@ -1,0 +1,36 @@
+{
+  "fixed_ref": "2c2812df9bf76f7223501eedb24ed5546d9828be",
+  "scope": "Bounded neighboring test read, not exhaustive repository absence proof",
+  "read": [
+    {
+      "path": "tests/All31PendingRebindRegression/Probe.cs",
+      "finding": "Historical304 state/rebind checks; real930 candidates,30pages. No processing clock or actual Main _Process. Not rerun.",
+      "sha256": "32b5e81c8431a552d9a640388cd9755f700ccc2b2216a922bd9f518ec1eac0f4",
+      "bytes": 5956
+    },
+    {
+      "path": "tests/ReceiveDeadline/Program.cs",
+      "finding": "Real TCP keepalive receive timing; no execution. Not a processing-time All31 scheduler oracle.",
+      "sha256": "fca95d62b57d65675a51fd8900cb426bb52ada9eb5d66cd9087c7f1657e9676a",
+      "bytes": 4537
+    },
+    {
+      "path": "tests/SourceStateDeadline/Program.cs",
+      "finding": "Original unsigned deadline arithmetic; different state/clock semantics, not rerun.",
+      "sha256": "e8b2ee7fcabad18bc9ebec31bb1545d951fff898df90424be21f779c6c03775f",
+      "bytes": 1111
+    },
+    {
+      "path": "tests/TrainingEquipmentReceiveDeadline/Program.cs",
+      "finding": "Explicit deadline on separate training-equipment state, not imported as All31 contract.",
+      "sha256": "c3303f7cab3fb867e4a6482cb5f18d8c0406c8937625e37f336ef7d0a23ecf9a",
+      "bytes": 9124
+    },
+    {
+      "path": "tests/WindupPresentationIntegration/FrameProbe.cs",
+      "finding": "Presentation frame/late/life ownership, not Main post-drain watchdog. Not rerun.",
+      "sha256": "70b1dd3fcff0e944e190e34ade681926437f4226cd614921b838962cbf80fc53",
+      "bytes": 5896
+    }
+  ]
+}

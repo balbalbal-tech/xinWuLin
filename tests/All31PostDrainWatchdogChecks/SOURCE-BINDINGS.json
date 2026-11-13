@@ -1,0 +1,132 @@
+{
+  "execution_ref": "2c2812df9bf76f7223501eedb24ed5546d9828be",
+  "publication_base": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+  "production_sources": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "0992e9ae9a1e2174d494d3cd4e157a4a943b96d4c5233a8e58e685075e78c63c",
+      "git_blob": "1184c1ec0070320727f225628404ca022c637c53",
+      "bytes": 64839,
+      "same_as_actual_2c": true
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.All31.cs",
+      "sha256": "e5df16dfae70b703615b790f8ef1288dc76f08b7f43cd39c9cad638d766277a7",
+      "git_blob": "3841181adde5f696c06d71bb524859977616a030",
+      "bytes": 6311,
+      "same_as_actual_2c": true
+    },
+    {
+      "path": "client/Business/All31/NewAll31CombatClientState.cs",
+      "sha256": "37818a5a55356538287d1fe235619a57492f73c53eb87f995d01e8fb32d388f5",
+      "git_blob": "d37592c5d48d60d720071491f9ebc2f52086fccd",
+      "bytes": 10944,
+      "same_as_actual_2c": true
+    },
+    {
+      "path": "client/Networking/ConnectionReceiveDispatcher.cs",
+      "sha256": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+      "git_blob": "4a2ffc9b11090f8ebca6640bde2d71185f9659a1",
+      "bytes": 2826,
+      "same_as_actual_2c": true
+    }
+  ],
+  "methods": [
+    {
+      "source": "client/Business/New_ConfiguredWorldMain.cs",
+      "start": "    public override void _Process(double delta)\n",
+      "end": "    // Keep the existing post-frame admission",
+      "sha256": "6ecac79b36f573913f2450096522ad719a42522a054279305375cef6a99f048e",
+      "bytes": 3274,
+      "start_line": 136,
+      "end_line": 167
+    },
+    {
+      "source": "client/Business/New_ConfiguredWorldMain.All31.cs",
+      "start": " private void AcceptAll31Health(",
+      "end": " private void AcceptAll31Result(",
+      "sha256": "1343ff5ec26b9f895d6b18e69f2e1ef39c21343d3da26a38b5683e220f5db7f8",
+      "bytes": 1322,
+      "start_line": 42,
+      "end_line": 49
+    },
+    {
+      "source": "client/Business/New_ConfiguredWorldMain.All31.cs",
+      "start": " private void AcceptAll31Result(",
+      "end": " private void ClearAll31Map(",
+      "sha256": "1a14283f30e8e695b1346ab8601a46254a8574d98f3238fc8442c67d937e6f1b",
+      "bytes": 578,
+      "start_line": 50,
+      "end_line": 54
+    },
+    {
+      "source": "client/Business/New_ConfiguredWorldMain.cs",
+      "start": "    private static T Decode<T>(",
+      "end": "    private partial class HeaderStatusLabel:Label",
+      "sha256": "f59058e40322072013b4a5574ecfacde7b965fd6117724ef716003e5c4cb0049",
+      "bytes": 190,
+      "start_line": 118,
+      "end_line": 118
+    }
+  ],
+  "slice_prefix": "// Exact complete methods extracted from fixed 2c reference files. Boundary fields/helpers are explicit fixture doubles.\nusing Godot;\nusing System.Text.Json;\nusing Jianxia2.Shared;\nusing Jianxia2.Shared.ConfiguredWorld;\nusing Jianxia2.Client.Networking;\nnamespace Jianxia2.Client.Business;\npublic partial class NewConfiguredWorldMain\n{\n",
+  "slice_suffix": "}\n",
+  "compile_sources": [
+    {
+      "file": "fixture/GlobalUsings.cs",
+      "historical_path": "@SOURCE@/fixture/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "file": "fixture/MainMethods.cs",
+      "historical_path": "@SOURCE@/fixture/MainMethods.cs",
+      "bytes": 5702,
+      "sha256": "00fd896710e7af1b52f3a612f5516984dbd78a39a9533e3962d912498c28d7d5"
+    },
+    {
+      "file": "fixture/All31State.cs",
+      "historical_path": "@SOURCE@/reference/client/Business/All31/NewAll31CombatClientState.cs",
+      "bytes": 10944,
+      "sha256": "37818a5a55356538287d1fe235619a57492f73c53eb87f995d01e8fb32d388f5"
+    },
+    {
+      "file": "fixture/Dispatcher.cs",
+      "historical_path": "@SOURCE@/reference/client/Networking/ConnectionReceiveDispatcher.cs",
+      "bytes": 2826,
+      "sha256": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917"
+    },
+    {
+      "file": "fixture/Facade.cs",
+      "historical_path": "@SOURCE@/fixture/Facade.cs",
+      "bytes": 9926,
+      "sha256": "1e029ae919fcabcccf7f468c8dd1138c8cb74fd3b6b37186b2d840e9a0afc2f8"
+    },
+    {
+      "file": "fixture/Program.cs",
+      "historical_path": "@SOURCE@/fixture/Program.cs",
+      "bytes": 1724,
+      "sha256": "84cd8a47907f41f8afaff2abca65cd6b7cd5d958071c32464439171fde7f00c6"
+    }
+  ],
+  "auxiliary_reference_only": [
+    {
+      "path": "reference/client/Business/All31/NewAll31ClientMapRegistry.cs",
+      "bytes": 8476,
+      "sha256": "690b596c3c651e9ae22d84808bb68b60be3053149ed135c80778976ac3bbf579",
+      "repo_path": "client/Business/All31/NewAll31ClientMapRegistry.cs",
+      "git_blob": "cb81212f22c4ae8efa6fa555e033ff36d884f229",
+      "fixed_ref": "2c2812df9bf76f7223501eedb24ed5546d9828be",
+      "origin": "Official GitHub connector contents response; only decoded text retained, no download credential URLs"
+    },
+    {
+      "path": "reference/client/Networking/GameConnection.cs",
+      "bytes": 16972,
+      "sha256": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+      "repo_path": "client/Networking/GameConnection.cs",
+      "git_blob": "039318b81e9f2a9710a84cc39f9c449596cccb36",
+      "fixed_ref": "2c2812df9bf76f7223501eedb24ed5546d9828be",
+      "origin": "Official GitHub connector contents response; only decoded text retained, no download credential URLs"
+    }
+  ]
+}

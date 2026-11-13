@@ -1,0 +1,97 @@
+{
+  "production_methods": [
+    "_Process(double delta)",
+    "AcceptAll31Health",
+    "AcceptAll31Result",
+    "Decode<T>"
+  ],
+  "whole_production_sources": [
+    "NewAll31CombatClientState.cs",
+    "ConnectionReceiveDispatcher.cs"
+  ],
+  "transport": {
+    "reference": "client/Networking/GameConnection.cs",
+    "real_declarations": [
+      "Incoming",
+      "Notices",
+      "CaptureReceiveLease",
+      "IsReceiveGeneration",
+      "TakeIncoming",
+      "ConnectionReceiveLease",
+      "ReceiveQueueStatus"
+    ],
+    "double": "Single-thread Queue<Packet>, ConcurrentQueue<string>, stable Connected=true/Generation=1 and simple lease. Production lifecycle locks, socket stream, receive timestamps, reader/writer tasks, queue budget, reconnect and disposal are NOT executed.",
+    "dispatcher": "ACTUAL: complete production dispatcher was invoked by full _Process. Queue methods call the explicit double; no concurrent generation race claim."
+  },
+  "registry": {
+    "reference": "client/Business/All31/NewAll31ClientMapRegistry.cs",
+    "double": "33 synthetic IDs 1001..1033, map36/runtime1000036, all Respawn=false, d*64 subset; chosen only to force 32+1 pages. NOT a real map36 registry, source classifier, subset hash or respawn policy. Historical pending/rebind fixture uses real930 rows/30pages, not copied or rerun."
+  },
+  "clock": "TestClock TimestampFrequency=1000, starts0, advances once to processing tick29999 or30000 after packets are enqueued. No network arrival time/provenance, no sleep or real-time timing claim.",
+  "setup": "Real Bind + initial AcceptHealth + TryAttack creates pending; fixture sets combatPendingAt=0. Actual AttackAll31Monster/send path is outside closure; no request is sent.",
+  "packet_route": "ReceiveDefault1267OrOther is a fixture opcode switch calling real Decode<T> and real AcceptAll31Health/Result. Real wrappers for Default1267, lobby, journal and generic dispatch are excluded. Packet/DTO/hash/JSON settings come from accepted fixed Shared dependency.",
+  "inert_methods": [
+    "RefreshHeaderTooltip",
+    "RefreshExplorerStop",
+    "TickGracefulExit",
+    "RefreshDefault1267",
+    "TickPreparedStrike",
+    "TickObservedPreparedStrike",
+    "RefreshLobby",
+    "AdmitDefaultGuide1206Owner",
+    "RefreshTrainingEquipment",
+    "RefreshInventory",
+    "TickPlayerHealth",
+    "TickOrdinaryWarning",
+    "TickRecordedTaskNavigation",
+    "TickNpcApproach",
+    "TickFieldAi",
+    "TickOrdinaryPose",
+    "TickOrdinarySegmentReplay",
+    "TickOrdinaryMotion",
+    "TickGuideDestination",
+    "RefreshBasicAttackBar",
+    "RefreshSourceHud",
+    "RefreshMapFacing",
+    "RefreshExplorerMinimap",
+    "CloseNpc",
+    "TickPortalTravel",
+    "ObserveAll31NumberHealth",
+    "ObservePlayerHealthWorld",
+    "ObserveFieldAiHealth",
+    "ObserveOrdinaryPoseHealth",
+    "ObserveAll31MotionHealth",
+    "ObserveAll31NumberResult",
+    "ObserveClickAttackResult",
+    "ObserveAll31MotionResult"
+  ],
+  "trace_only": [
+    "TickClickAttack (records readiness only)",
+    "Fail (records exact diagnostic and trace; DOES NOT disconnect, reset, clear state or mutate ownership)"
+  ],
+  "other_doubles": [
+    "Godot Node and Vector3",
+    "configuration/options/position/ready owner fields",
+    "Hero/Camera/Map rendering",
+    "WorldMap.RefreshPortalIntentNotice",
+    "Presentation.ApplyAll31CombatSnapshot counts publications; other display calls inert",
+    "Manual.Cancel/RequestRefresh",
+    "Status.Text",
+    "PlayerHealth state/flags (both optional health modes false)",
+    "FixedCombat WaitingForHealth/AttackPending false (mode disabled)",
+    "Npc expiry TryExpire alwaysfalse",
+    "NewConfiguredWorldClientInputs.IsRecoverable test-only predicate"
+  ],
+  "inactive_branches": [
+    "graceful exit",
+    "not configured/exiting",
+    "transport notice/closed/rejected",
+    "player health blocked",
+    "fixed Combat profile",
+    "NPC expiry",
+    "experimental point-road presentation",
+    "no-state interpolation with delta0"
+  ],
+  "resources": "Production registry source is reference-only, not compiled. No All31Registry.LoadFile, catalog.Current/Load/Parse, Godot native, original Host/factory or embedded resources are in the fixture entry closure. Shared assembly APIs used are DTOs, Packet, JSON options and pure hash; inclusion of DLL does not run every type initializer.",
+  "behavior": "Only post-drain readiness/pending/watchdog call at two processing ticks. No new production bug asserted and no 30-second policy change."
+}

@@ -1,0 +1,59 @@
+{
+  "status": "RECORDED_CONTROLLED_PASS",
+  "source_ref": "2c2812df9bf76f7223501eedb24ed5546d9828be",
+  "publication_base": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+  "groups": 6,
+  "production_changes": 0,
+  "input_pins": 381,
+  "seconds": 1.418,
+  "compiler_diagnostics": {
+    "warning": 0,
+    "error": 0,
+    "info": 0
+  },
+  "outputs": [
+    {
+      "path": "@WINDOW@/watchdog.dll",
+      "bytes": 46080,
+      "sha256": "3ab4e106f9f3d4f0bd256cf0815b1608b13619e5e0b558f02b13c6c0ccd463a3"
+    },
+    {
+      "path": "@WINDOW@/watchdog.pdb",
+      "bytes": 31972,
+      "sha256": "0d19968e50c2e514699e801100159da1f7247d3d768082edef1530d8391b59d3"
+    }
+  ],
+  "raw_files": {
+    "PLAN.json": "75f476d94b5227cc703243f5d38440f2b8961001fc52d934227dfee1e71eda5d",
+    "MANAGED-RECEIPT.json": "37b21e67cb9bd5108854d653e698309c6515f54e6474e54628ad83760e9d9e89",
+    "ACTUAL-TOOL-CALLS.json": "761d150074d8815270fae88286096062a420a0dddfe0ccd9d2252d6cab97a5ff",
+    "ACTUAL-READER-CALL.json": "60684ebdd9bc915423e1a0bc0e27f1c8e095a4c7f27d2ec144023b2c07201d87",
+    "ACTUAL-CHECK.json": "d7a6833e471faee781f6cb45f71127f7b2017c68404c83e1b486f1dd861581e8"
+  },
+  "documents": {
+    "BOUNDARIES.json": "47a1105ef0ccfab42d29ddb70656d366606cbdd568ed612a8a5bf02abcef24c6",
+    "CALLS-RECORDED.json": "aafdf1290b44032e105bec0e30976b96b90af34c8cd281f057d826183a0b794f",
+    "DEDUP.json": "d32205907e1e263d133adfd4c040b4bcc4cb9661390a15f9ae57a9b804b172e8",
+    "INPUTS-RECORDED.json": "4b4319285d23c633f7492911ec30aaa5448d4c424fe6d7ac6ec187bc6f2b1b0f",
+    "PLAN-RECORDED.json": "b78ed683bde9c62e7912878f6040e11f9cf023dab63921836954647e75a6a627",
+    "README.md": "971d5923c4272f1b7a67feb95b2a617b48396e7b8dfaa3fa743caf8d1a9e0c19",
+    "RECEIPT-RECORDED.json": "c3f663461a80cc758398d919f63a646a20ba2a485365cac4c2ff62c993ba44fc",
+    "SOURCE-BINDINGS.json": "5f3523a5d202e73355c0367cfd975f7b0d6dbf59c8ff0ee51fe55c08870578d8",
+    "fixture/All31State.cs": "37818a5a55356538287d1fe235619a57492f73c53eb87f995d01e8fb32d388f5",
+    "fixture/Dispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+    "fixture/Facade.cs": "1e029ae919fcabcccf7f468c8dd1138c8cb74fd3b6b37186b2d840e9a0afc2f8",
+    "fixture/GlobalUsings.cs": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195",
+    "fixture/MainMethods.cs": "00fd896710e7af1b52f3a612f5516984dbd78a39a9533e3962d912498c28d7d5",
+    "fixture/Program.cs": "84cd8a47907f41f8afaff2abca65cd6b7cd5d958071c32464439171fde7f00c6",
+    "logs/checks.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/checks.stdout.log": "2e284501193ad2bed2be42c48d085bd4b02bbd47fd77b5490c073550982d14ab",
+    "logs/compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimal_managed_v3.py": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "prepare_reproduction.py": "8f1274c97193bf35bf517cfa4f7a2665b62aafa67ab215222a82d5e7728c4038",
+    "validate_recorded.py": "8e4b3ca5a3a739699d0bf3d3d809a19b844086cf7b8ad7719a81f0e63ef186a2",
+    "watchdog.rsp.template": "1c92f403bfb987b6bd7b0f9a228c6b2e8bd4a8b5b96b3e69a2d1358497d5550b",
+    "watchdog.runtimeconfig.json": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+  },
+  "scope": "Existing processing-time contract. Explicit doubles. No production bug found, network-arrival deadline or real disconnect/cleanup proof."
+}

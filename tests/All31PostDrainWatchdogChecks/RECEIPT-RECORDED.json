@@ -1,0 +1,65 @@
+{
+  "status": "PASSED",
+  "scope": "Six controlled groups: fixed2c complete _Process + exact Decode/AcceptHealth/AcceptResult, whole real All31 state and dispatcher. Processing tick29999/30000 only; explicit transport/registry/UI/Fail doubles. No production change, Host, network, resources or native.",
+  "plan_sha256": "75f476d94b5227cc703243f5d38440f2b8961001fc52d934227dfee1e71eda5d",
+  "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+  "started_utc": "2026-11-13T11:09:04Z",
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "@SDK@/dotnet",
+        "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@@WINDOW@/watchdog.rsp"
+      ],
+      "stdout": "@WINDOW@/compile.stdout.log",
+      "stderr": "@WINDOW@/compile.stderr.log",
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+      "pid": 5,
+      "exit_code": 0,
+      "seconds": 0.905,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "checks",
+      "argv": [
+        "@SDK@/dotnet",
+        "@WINDOW@/watchdog.dll"
+      ],
+      "stdout": "@WINDOW@/checks.stdout.log",
+      "stderr": "@WINDOW@/checks.stderr.log",
+      "executed_input_sha256": "3ab4e106f9f3d4f0bd256cf0815b1608b13619e5e0b558f02b13c6c0ccd463a3",
+      "pid": 29,
+      "exit_code": 0,
+      "seconds": 0.151,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "stdout_sha256": "2e284501193ad2bed2be42c48d085bd4b02bbd47fd77b5490c073550982d14ab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 291,
+      "stderr_bytes": 0
+    }
+  ],
+  "limits": "wall-clock per-stage/whole timeout and 8 MiB log cap; no RSS/disk/cgroup quota claimed",
+  "protected_inputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "@WINDOW@/watchdog.dll",
+      "bytes": 46080,
+      "sha256": "3ab4e106f9f3d4f0bd256cf0815b1608b13619e5e0b558f02b13c6c0ccd463a3"
+    },
+    {
+      "path": "@WINDOW@/watchdog.pdb",
+      "bytes": 31972,
+      "sha256": "0d19968e50c2e514699e801100159da1f7247d3d768082edef1530d8391b59d3"
+    }
+  ],
+  "seconds": 1.418,
+  "completed_utc": "2026-11-13T11:09:05Z"
+}
