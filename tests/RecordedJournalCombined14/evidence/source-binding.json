@@ -1,0 +1,94 @@
+{
+  "fixed_dependency_ref": "db8584b2fc6b8f5dca9004b35c61d86536125c71",
+  "api_fixed_graph_base": "2c2812df9bf76f7223501eedb24ed5546d9828be",
+  "candidate_in_main": false,
+  "candidate_files": [
+    {
+      "path": "tests/RecordedJournalCombined14/candidate/client/Business/NewRecordedQuestJournalFilter.cs",
+      "bytes": 2169,
+      "sha256": "dd6badf240b1e14cc31bdabef8cbe69dba9b40dc8d55da3a3446c2c854c399fa"
+    },
+    {
+      "path": "tests/RecordedJournalCombined14/candidate/client/Business/NewRecordedQuestJournalPresentation.cs",
+      "bytes": 2058,
+      "sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a"
+    },
+    {
+      "path": "tests/RecordedJournalCombined14/candidate/client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 14190,
+      "sha256": "507ded63f7cd997d563f855a071848860234c843a521c19474401ef71225e0f6"
+    }
+  ],
+  "official_unchanged_dependencies": [
+    {
+      "repo_path": "client/UI/NewRecordedQuestJournalView.cs",
+      "sha256": "51dd9635d940f4c8983e80f5ad8f46740c806e2aff312764edb3949cfabee16b",
+      "git_blob": "d505aa15536becc5ab68d69e489d371ecff4c9b2"
+    },
+    {
+      "repo_path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "sha256": "7627a9391eb9ab87e7c642e2ec558642e146a2bb2bbcba6a5a6f8fae0b5009d8",
+      "git_blob": "e4163116b8da2e5d024514cf612d6abccc9f5f2c"
+    },
+    {
+      "repo_path": "client/Business/NewRecordedQuestJournalClientState.cs",
+      "sha256": "dd59f4584ca3e02bd63335398bdaf3cda3487d3b7c326527e3a01c15bab368a0",
+      "git_blob": "7df227ebfd19013c0c85b8ee5c025ad910693917"
+    },
+    {
+      "repo_path": "client/Business/NewRecordedQuestJournalSelection.cs",
+      "sha256": "33bfea884da569455783bedfab7a528018fbd5245f64455ea9da12b0aabc9501",
+      "git_blob": "5812be7b27ff828a054a5fcd581fee8f597d6510"
+    },
+    {
+      "repo_path": "shared/New_RecordedQuestLogProtocol.cs",
+      "sha256": "5d493a6b5cb7c14343e4373dc7a52ff329f53d2bd0888a9f50b44e861a7efad4",
+      "git_blob": "3a8467f6fb0817a1fd7041a5726928547684f867"
+    }
+  ],
+  "actual_source_binding_sha256": "f13ff07c7b305c29a0281292128835c608f3bb20eb3605dfca66a26518b048df",
+  "production_candidate_is_exact_same_in_API_and_managed": true,
+  "not_a_main_regression_claim": true,
+  "publication_base": "3df8c26aaf66b467c7da7d78c3eea54b2af4ee6f",
+  "publication_base_note": "Journal third filter is now published. Only RecordOverview helper and one RenderDetail call are new. Full API execution remains bound to fixed 2c plus the final three-source candidate.",
+  "production_payload": [
+    {
+      "path": "client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 14190,
+      "sha256": "507ded63f7cd997d563f855a071848860234c843a521c19474401ef71225e0f6"
+    },
+    {
+      "path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "bytes": 2058,
+      "sha256": "dfb7925437b846a3a25e5f81ae4281026f93641d2e7e850fcb124ddc1337de2a"
+    }
+  ],
+  "production_before": [
+    {
+      "path": "client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 14093,
+      "sha256": "bc036a817fcd4976edc9392c057cea80402183fe7608a407087a7a27b11d8605",
+      "git_blob": "0f6c0c1bff18330874e841f70c0301430b271f94"
+    },
+    {
+      "path": "client/Business/NewRecordedQuestJournalPresentation.cs",
+      "bytes": 1030,
+      "sha256": "7627a9391eb9ab87e7c642e2ec558642e146a2bb2bbcba6a5a6f8fae0b5009d8",
+      "git_blob": "e4163116b8da2e5d024514cf612d6abccc9f5f2c"
+    }
+  ],
+  "view_replacement": [
+    "source.SetText(\"$questDesc\",(blocked.Length>0?$\"暂不能前往：{blocked}\\n\":\"\")+$\"NEW只读记录；",
+    "source.SetText(\"$questDesc\",(blocked.Length>0?$\"暂不能前往：{blocked}\\n\":\"\")+NewRecordedQuestJournalPresentation.RecordOverview(shown?.Rows.Select(x=>x.Category),rows.Count)+$\"NEW只读记录；"
+  ],
+  "presentation_addition_after": "public static class NewRecordedQuestJournalPresentation\n{",
+  "presentation_addition": "\n    // Counts last-confirmed facts only, never current eligibility or viewport visibility.\n    public static string RecordOverview(IEnumerable<string>? categories, int displayedCount)\n    {\n        if (categories is null)\n        {\n            if (displayedCount != 0) throw new ArgumentOutOfRangeException(nameof(displayedCount));\n            return \"\";\n        }\n        var rows = categories.ToArray();\n        if (displayedCount < 0 || displayedCount > rows.Length)\n            throw new ArgumentOutOfRangeException(nameof(displayedCount));\n        int accepted = rows.Count(x => x == \"Accepted\");\n        int awaiting = rows.Count(x => x == \"AwaitingSubmit\");\n        int completed = rows.Count(x => x == \"Completed\");\n        int unknown = rows.Length - accepted - awaiting - completed;\n        return $\"上次确认 {rows.Length} 条，当前列表 {displayedCount} 条。\\n\"\n            + $\"已接取 {accepted} 条；待提交记录 {awaiting} 条；已完成 {completed} 条；状态未知 {unknown} 条。\\n\";\n    }\n",
+  "published_filter_dependency": {
+    "path": "client/Business/NewRecordedQuestJournalFilter.cs",
+    "sha256": "dd6badf240b1e14cc31bdabef8cbe69dba9b40dc8d55da3a3446c2c854c399fa",
+    "git_blob": "ae6ca2b756bc66b45ca5f06569c81ced3124bd6b",
+    "included_as_production_update": false
+  },
+  "fixture_snapshot_note": "candidate/Filter.cs is only a byte-exact fixed managed test input, not a production Filter update.",
+  "whole_final_candidate_in_main_at_preparation": false
+}

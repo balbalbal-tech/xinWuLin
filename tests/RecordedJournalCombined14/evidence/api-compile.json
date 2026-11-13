@@ -1,0 +1,105 @@
+{
+  "status": "API_COMPILE_ONLY_PASSED_WITH_RECONCILED_CONSUMER",
+  "fixed_source_base": "2c2812df9bf76f7223501eedb24ed5546d9828be",
+  "base_files": 1839,
+  "candidate_files": 1840,
+  "known_client_sources": 1534,
+  "global_usings": 1,
+  "references": 167,
+  "pins": 2363,
+  "generated_files": 2480,
+  "generator_roles": {
+    "Godot.SourceGenerators.GodotPluginsInitializerGenerator": 1,
+    "Godot.SourceGenerators.ScriptMethodsGenerator": 418,
+    "Godot.SourceGenerators.ScriptPathAttributeGenerator": 389,
+    "Godot.SourceGenerators.ScriptPropertiesGenerator": 418,
+    "Godot.SourceGenerators.ScriptPropertyDefValGenerator": 418,
+    "Godot.SourceGenerators.ScriptRegistrarGenerator": 0,
+    "Godot.SourceGenerators.ScriptSerializationGenerator": 418,
+    "Godot.SourceGenerators.ScriptSignalsGenerator": 418
+  },
+  "diagnostics": {
+    "info_count": 12,
+    "info_codes": [
+      "CS9258"
+    ],
+    "warnings": 0,
+    "errors": 0
+  },
+  "seconds": 37.262,
+  "commands": [
+    {
+      "name": "client_compile_only",
+      "exit_code": 0,
+      "seconds": 36.961,
+      "termination_reason": null,
+      "process_group_closed": true,
+      "executed_input_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293"
+    }
+  ],
+  "logs": [
+    {
+      "path": "tests/RecordedJournalCombined14/logs/api-client_compile_only.stdout.log",
+      "bytes": 2393,
+      "sha256": "7e82da5d83d913f1f7c07fb5a6acfc5da9b061cba1fc064776c01a8ae26fd447",
+      "stage": "client_compile_only",
+      "stream": "stdout",
+      "raw_sha256": "26f6c87c03683bad1813a664659062a343085f8709f822f0d65e283308bcc3cb",
+      "raw_bytes": 3773,
+      "projection": "physical source root -> candidate-source"
+    },
+    {
+      "path": "tests/RecordedJournalCombined14/logs/api-client_compile_only.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "client_compile_only",
+      "stream": "stderr",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "projection": "physical source root -> candidate-source"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "Jianxia2.Client.dll",
+      "bytes": 16996352,
+      "sha256": "ae31024bcc751ffd8ffdf3c074b86c177e525536a423bab77f3989f04dc41aab"
+    },
+    {
+      "file": "Jianxia2.Client.pdb",
+      "bytes": 9274940,
+      "sha256": "10ba326db566f3e29b1ec828619e79d017ebc69510284c688b2712434e9a134e"
+    }
+  ],
+  "generated_evidence": [
+    {
+      "path": "tests/RecordedJournalCombined14/evidence/generated/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptProperties.generated.cs",
+      "bytes": 14139,
+      "sha256": "1eaeb4e05a7fc632b7d8148e00f2fe9f2b726b782bfccdab9c26c41613328b55",
+      "role": "properties"
+    },
+    {
+      "path": "tests/RecordedJournalCombined14/evidence/generated/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptSerialization.generated.cs",
+      "bytes": 4948,
+      "sha256": "8774e19e0bcc3c903dca9f9ef982b71b8c699154c486df2a6a74aa4981f839f4",
+      "role": "serialization"
+    },
+    {
+      "path": "tests/RecordedJournalCombined14/evidence/generated/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptPath.generated.cs",
+      "bytes": 162,
+      "sha256": "59c68e3e2231feb94751b6ae9720ed2feb6f7031b1737da17d8791130fd8b170",
+      "role": "path"
+    }
+  ],
+  "Main_ScriptPath_generated": false,
+  "main_or_native_executed": false,
+  "equivalent_current_main_runtime_claim": false,
+  "full_resource_or_MSBuild_claim": false,
+  "receipt_sha256": "da0e24faa2e6dbb81d1d0dce4f1d4536575bd05c7692cc0eb52a32bc9e58c756",
+  "original_call_record_sha256": "49b50eee09e3af91b667f49ad31475954bf0637a372c75b2691b2eaedae76719",
+  "actual_check_sha256": "61b740bbf24ec91031b4a2533f305873e8ad678bc40ab9dd58e84ec414d6d01e",
+  "source_manifest_sha256": "250221a4675c51b3cda871d0d99e6507633d179af2a6185f514daa6f86b9baa5",
+  "source_freeze_sha256": "641eaab8316b873907a02903c46c276d01d0c7d8a1874e8fdd69b14659767eed",
+  "independent_review_sha256": "a8d827b8ba0209b8627d46dcb8de1eb23dd6f5d01ec90c4a411c51365e51cc0d",
+  "historical_89156": "UNKNOWN_AFTER_ENVIRONMENT_LOSS"
+}

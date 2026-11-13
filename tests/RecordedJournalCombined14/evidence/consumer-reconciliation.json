@@ -1,0 +1,60 @@
+{
+  "original_status": "FAILED",
+  "original_assertion": "Require a generated Main ScriptPath file",
+  "original_tool_chunk": "895a20",
+  "original_frozen_consumer_sha256": "79efb3a7ead21ac4b90464232bacc0d3ccc8553421d44e2e880b3e9550d3f895",
+  "original_failure_record_sha256": "d0141e1a545b6fa765350b6b172767bb442bdc0981a806804c961a3dbd19304e",
+  "original_frozen_consumer_unchanged": true,
+  "corrected_status": "PASSED_READONLY_RECONCILIATION",
+  "corrected_consumer_sha256": "06f2516772cec34793167849ae5c81b66b738f23eed4d4bd8033375aaf47735d",
+  "correction_diff_sha256": "9253f569747898b5bedd29ace643d0817eb9951624fb44c0d3b57d9c292008bb",
+  "new_SDK_execution_for_correction": false,
+  "reason": "Both prior accepted donor and current graph lack a generated Main ScriptPath. The requirement was a validator error, not a compile failure.",
+  "preserved_gates": [
+    "all input/freeze hashes",
+    "single csc0 and closed process group",
+    "all logs and artifact hashes",
+    "View enum/property/serialization and exact res path",
+    "Header Text and Main concrete status bridges"
+  ],
+  "added_gates": [
+    "all 389 ScriptPath-role files exactly equal prior donor",
+    "all 5 other Main generator roles exist",
+    "exact 2480 generated files, 8 roles, 12 CS9258 info, 0 warning/error"
+  ],
+  "Main_ScriptPath_generated": false,
+  "ScriptPath_role_files": 389,
+  "ScriptPath_role_byte_equal_to_donor": true,
+  "Main_other_bridges": [
+    {
+      "bytes": 203663,
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+      "role": "ScriptMethodsGenerator",
+      "sha256": "0ff0950520efd708b1438d92e7f253e23281014758e344336a55f5827266037b"
+    },
+    {
+      "bytes": 149592,
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptProperties.generated.cs",
+      "role": "ScriptPropertiesGenerator",
+      "sha256": "3fa9f8fb5dac34b6dd712eed8d32af933a30bb5a05441bbe5c7c1d817b953499"
+    },
+    {
+      "bytes": 1315,
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertyDefValGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptPropertyDefVal.generated.cs",
+      "role": "ScriptPropertyDefValGenerator",
+      "sha256": "5c1e5f4ff8d6b7f1595312e5762f9e772c87278acee6c5a6bc2d03c9dc3d0a3a"
+    },
+    {
+      "bytes": 42598,
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptSerialization.generated.cs",
+      "role": "ScriptSerializationGenerator",
+      "sha256": "5f55e03bd02699e5d7d973840717227654b24761fcbb02ef84e7b4aaa42a3c01"
+    },
+    {
+      "bytes": 431,
+      "path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSignalsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptSignals.generated.cs",
+      "role": "ScriptSignalsGenerator",
+      "sha256": "ea21444f7c90d300f23d9cf4353c6fd2e9cc9032c5bbaf73017e903e7c2fdb7d"
+    }
+  ]
+}
