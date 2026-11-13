@@ -1,0 +1,293 @@
+{
+  "method_fragments": [
+    {
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+      "method": "BuildWindow",
+      "arity": 0,
+      "call": "@BuildWindow();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 56022,
+        "sha256": "0e78d5c477c8173e01cadc902868686750f66c31b1658b9360af6c4f2ead3a57"
+      },
+      "declaration": {
+        "byte_start": 9206,
+        "byte_end": 9296,
+        "sha256": "d068e75b0a2340028a76969d7e8883ff321f4109badb067149f4647d9e866673",
+        "text": "        public new static readonly global::Godot.StringName @BuildWindow = \"BuildWindow\";\n"
+      },
+      "dispatch": {
+        "byte_start": 45797,
+        "byte_end": 45955,
+        "sha256": "a558a361a80370161a0b6fd43e4f0852b3d825e2307f33479e4d260dc1357bf9",
+        "text": "        if (method == MethodName.@BuildWindow && args.Count == 0) {\n            @BuildWindow();\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+      "method": "BuildDetail",
+      "arity": 0,
+      "call": "@BuildDetail();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 56022,
+        "sha256": "0e78d5c477c8173e01cadc902868686750f66c31b1658b9360af6c4f2ead3a57"
+      },
+      "declaration": {
+        "byte_start": 10136,
+        "byte_end": 10226,
+        "sha256": "d2eb64e709df60a4c74e98b500a9fb7bfc5968a25c288205dc204a107fa75bd7",
+        "text": "        public new static readonly global::Godot.StringName @BuildDetail = \"BuildDetail\";\n"
+      },
+      "dispatch": {
+        "byte_start": 46776,
+        "byte_end": 46934,
+        "sha256": "c1bd40e841023db91911e957ca47e1c753990fe9de820bc5be8a051c26424b89",
+        "text": "        if (method == MethodName.@BuildDetail && args.Count == 0) {\n            @BuildDetail();\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+      "method": "RefreshPortalIntentNotice",
+      "arity": 0,
+      "call": "@RefreshPortalIntentNotice();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 56022,
+        "sha256": "0e78d5c477c8173e01cadc902868686750f66c31b1658b9360af6c4f2ead3a57"
+      },
+      "declaration": {
+        "byte_start": 3562,
+        "byte_end": 3680,
+        "sha256": "48be93f4004068adeb091d2fa1f29fc89d810bfa1c8fac88728557c1ad8ebe44",
+        "text": "        public new static readonly global::Godot.StringName @RefreshPortalIntentNotice = \"RefreshPortalIntentNotice\";\n"
+      },
+      "dispatch": {
+        "byte_start": 40003,
+        "byte_end": 40189,
+        "sha256": "a2f166d2ff73ed4a2fefe056daccc7448accfb2f2eae52e30a4566c921b2f6df",
+        "text": "        if (method == MethodName.@RefreshPortalIntentNotice && args.Count == 0) {\n            @RefreshPortalIntentNotice();\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView",
+      "method": "RetireRouteFirstLocation",
+      "arity": 0,
+      "call": "@RetireRouteFirstLocation();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 56022,
+        "sha256": "0e78d5c477c8173e01cadc902868686750f66c31b1658b9360af6c4f2ead3a57"
+      },
+      "declaration": {
+        "byte_start": 3792,
+        "byte_end": 3908,
+        "sha256": "4a9f2f85d28aa74b0e747e98a1c9be1a64794940160aed7313bb6c12726680e0",
+        "text": "        public new static readonly global::Godot.StringName @RetireRouteFirstLocation = \"RetireRouteFirstLocation\";\n"
+      },
+      "dispatch": {
+        "byte_start": 40189,
+        "byte_end": 40373,
+        "sha256": "c71179e119fddf71cf47b17e14e8aec5ce74159f5f3d2b47c4884e2a502f23ab",
+        "text": "        if (method == MethodName.@RetireRouteFirstLocation && args.Count == 0) {\n            @RetireRouteFirstLocation();\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.Business.BusinessMain",
+      "method": "ResetIndependentSkillSync",
+      "arity": 0,
+      "call": "@ResetIndependentSkillSync();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 493174,
+        "sha256": "2a84491c2d7197b9987dd7a507cc32d18be826aa6d8a4aef4cfaefc107fdf43d"
+      },
+      "declaration": {
+        "byte_start": 15993,
+        "byte_end": 16111,
+        "sha256": "ab6263ed8aeceb1a3f76d4883022209091cceaa89d1b2f2c1e0373442bd7bc9f",
+        "text": "        public new static readonly global::Godot.StringName @ResetIndependentSkillSync = \"ResetIndependentSkillSync\";\n"
+      },
+      "dispatch": {
+        "byte_start": 335429,
+        "byte_end": 335615,
+        "sha256": "9a8a7b0711d52c622ac1a87979859c21dbb2e287ecace8784c45c591428329a0",
+        "text": "        if (method == MethodName.@ResetIndependentSkillSync && args.Count == 0) {\n            @ResetIndependentSkillSync();\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.Business.BusinessMain",
+      "method": "ProcessIndependentSkills",
+      "arity": 0,
+      "call": "@ProcessIndependentSkills();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 493174,
+        "sha256": "2a84491c2d7197b9987dd7a507cc32d18be826aa6d8a4aef4cfaefc107fdf43d"
+      },
+      "declaration": {
+        "byte_start": 17126,
+        "byte_end": 17242,
+        "sha256": "b801b9b791d1cc0ebbaa81277815fe2581c9d251266b23f718ba54e9ca87d9c6",
+        "text": "        public new static readonly global::Godot.StringName @ProcessIndependentSkills = \"ProcessIndependentSkills\";\n"
+      },
+      "dispatch": {
+        "byte_start": 336676,
+        "byte_end": 336860,
+        "sha256": "1f3a1c43aa0be2def76feb8067d64b02ef6e838f3157955475bd61a1bcb75583",
+        "text": "        if (method == MethodName.@ProcessIndependentSkills && args.Count == 0) {\n            @ProcessIndependentSkills();\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "RenderCombatTestItems",
+      "arity": 0,
+      "call": "@RenderCombatTestItems();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.GameUi_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 438627,
+        "sha256": "5eceb8fd4c180557786906a0ff1919f7d508d3026020b2d78c9df265dff2584f"
+      },
+      "declaration": {
+        "byte_start": 19205,
+        "byte_end": 19315,
+        "sha256": "3d961a4a79ff9f5fb04ee544dbf43d8bfec49d794e332317b32b9b9b608c5d33",
+        "text": "        public new static readonly global::Godot.StringName @RenderCombatTestItems = \"RenderCombatTestItems\";\n"
+      },
+      "dispatch": {
+        "byte_start": 308947,
+        "byte_end": 309125,
+        "sha256": "a583eb62fdbb4699fcf1672a1a32f9e8000b4b3246fded5fccda35029fdda051",
+        "text": "        if (method == MethodName.@RenderCombatTestItems && args.Count == 0) {\n            @RenderCombatTestItems();\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.UI.GameUi",
+      "method": "SetCombatTestItemsBusy",
+      "arity": 1,
+      "call": "@SetCombatTestItemsBusy(global::Godot.NativeInterop.VariantUtils.ConvertTo<bool>(args[0]));",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.GameUi_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 438627,
+        "sha256": "5eceb8fd4c180557786906a0ff1919f7d508d3026020b2d78c9df265dff2584f"
+      },
+      "declaration": {
+        "byte_start": 18771,
+        "byte_end": 18883,
+        "sha256": "19d583ec461c175b2f15263fa0f85daf58953d900c9666e5398550da51ba2fb7",
+        "text": "        public new static readonly global::Godot.StringName @SetCombatTestItemsBusy = \"SetCombatTestItemsBusy\";\n"
+      },
+      "dispatch": {
+        "byte_start": 308284,
+        "byte_end": 308529,
+        "sha256": "47eeabcf4bc684003d9b98831702007e507b58265656be06f531aa222ccdd544",
+        "text": "        if (method == MethodName.@SetCombatTestItemsBusy && args.Count == 1) {\n            @SetCombatTestItemsBusy(global::Godot.NativeInterop.VariantUtils.ConvertTo<bool>(args[0]));\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.UI.NewRecordedQuestJournalView",
+      "method": "_UnhandledKeyInput",
+      "arity": 1,
+      "call": "@_UnhandledKeyInput(global::Godot.NativeInterop.VariantUtils.ConvertTo<global::Godot.InputEvent>(args[0]));",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 7662,
+        "sha256": "1b95b8d4d1f3e42fb3f04831ab513dd70dcd6e8b0aa192e0a2bf6c5432c89794"
+      },
+      "declaration": {
+        "byte_start": 854,
+        "byte_end": 958,
+        "sha256": "59c26a1bd64668e5fe152c57c192fe1f7fb60e0a99b240e9d9d1ce2475dd0435",
+        "text": "        public new static readonly global::Godot.StringName @_UnhandledKeyInput = \"_UnhandledKeyInput\";\n"
+      },
+      "dispatch": {
+        "byte_start": 5706,
+        "byte_end": 5963,
+        "sha256": "f8eb04d4a2658b709ac3c09cc0095b769bf1a02c3963e06a6f508a33743028d1",
+        "text": "        if (method == MethodName.@_UnhandledKeyInput && args.Count == 1) {\n            @_UnhandledKeyInput(global::Godot.NativeInterop.VariantUtils.ConvertTo<global::Godot.InputEvent>(args[0]));\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+      "method": "ReadNpc",
+      "arity": 2,
+      "call": "@ReadNpc(global::Godot.NativeInterop.VariantUtils.ConvertTo<string>(args[0]), global::Godot.NativeInterop.VariantUtils.ConvertTo<int>(args[1]));",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 204517,
+        "sha256": "1ba93c915b1f199eb1df5d80a7d72766335046bce945d04b4a02b5618576c815"
+      },
+      "declaration": {
+        "byte_start": 47122,
+        "byte_end": 47204,
+        "sha256": "642845d7614fa585f831acd73c5b8a453d6a16842d206a846be525eedb0268f2",
+        "text": "        public new static readonly global::Godot.StringName @ReadNpc = \"ReadNpc\";\n"
+      },
+      "dispatch": {
+        "byte_start": 181555,
+        "byte_end": 181838,
+        "sha256": "eff43186f10833fe1f9cd088ca64ef1b0e7c8c64088a842f17bce16704a3eaf3",
+        "text": "        if (method == MethodName.@ReadNpc && args.Count == 2) {\n            @ReadNpc(global::Godot.NativeInterop.VariantUtils.ConvertTo<string>(args[0]), global::Godot.NativeInterop.VariantUtils.ConvertTo<int>(args[1]));\n            ret = default;\n            return true;\n        }\n"
+      }
+    },
+    {
+      "type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+      "method": "RefreshNpcReadPendingNotice",
+      "arity": 0,
+      "call": "@RefreshNpcReadPendingNotice();",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.NewConfiguredWorldMain_ScriptMethods.generated.cs",
+      "original_generated_file": {
+        "bytes": 204517,
+        "sha256": "1ba93c915b1f199eb1df5d80a7d72766335046bce945d04b4a02b5618576c815"
+      },
+      "declaration": {
+        "byte_start": 23196,
+        "byte_end": 23318,
+        "sha256": "991ab63f22282aff4d6c4a648436d58dcdf26f5bcbc898fae0b5052f0eff9e7c",
+        "text": "        public new static readonly global::Godot.StringName @RefreshNpcReadPendingNotice = \"RefreshNpcReadPendingNotice\";\n"
+      },
+      "dispatch": {
+        "byte_start": 158215,
+        "byte_end": 158405,
+        "sha256": "9744043a1480fd770a0c95dc937093852014188683e21949f9f012693870f57c",
+        "text": "        if (method == MethodName.@RefreshNpcReadPendingNotice && args.Count == 0) {\n            @RefreshNpcReadPendingNotice();\n            ret = default;\n            return true;\n        }\n"
+      }
+    }
+  ],
+  "script_paths": [
+    {
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.UI.ConfiguredWorldMapView_ScriptPath.generated.cs",
+      "original_generated_file": {
+        "bytes": 152,
+        "sha256": "258f0af4ab37f92b2577b705cf0277d20b7c4eddf267269bf5c78035b9747731"
+      },
+      "fragment": {
+        "byte_start": 48,
+        "byte_end": 108,
+        "sha256": "2322266bdc37551e6ed1c08257cd72c32623d0f713acfbe0e211cea1bfe6b5ba",
+        "text": "[ScriptPathAttribute(\"res://UI/ConfiguredWorldMapView.cs\")]\n"
+      }
+    },
+    {
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+      "generated_path": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.UI.NewRecordedQuestJournalView_ScriptPath.generated.cs",
+      "original_generated_file": {
+        "bytes": 162,
+        "sha256": "59c68e3e2231feb94751b6ae9720ed2feb6f7031b1737da17d8791130fd8b170"
+      },
+      "fragment": {
+        "byte_start": 48,
+        "byte_end": 113,
+        "sha256": "0769548ec881fd0769f1e21006816b97cb9334f40a7662c2998399c3e0c900c2",
+        "text": "[ScriptPathAttribute(\"res://UI/NewRecordedQuestJournalView.cs\")]\n"
+      }
+    }
+  ],
+  "ordinary_DTO_bridge_counts": {
+    "ObserveCombatTestItems": 0,
+    "HandleIndependentSkillPacket": 0
+  },
+  "full_generated_sources_included": false,
+  "scope": "Exact byte fragments of generated source, not runtime dispatch or UI behavior. Ordinary DTO method bodies are separately bound in raw evidence."
+}

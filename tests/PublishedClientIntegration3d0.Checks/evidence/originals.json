@@ -1,0 +1,57 @@
+{
+  "scope": "SHA256/byte identities of preserved full original artifacts. Public JSON files are selected-field/token projections, not byte-identical originals.",
+  "artifacts": [
+    {
+      "name": "PLAN.json",
+      "bytes": 712868,
+      "sha256": "578f60eedb9b28f0212b134e5f4facd350650d551983d415a141ac2284d09cbe"
+    },
+    {
+      "name": "REQUEST.json",
+      "bytes": 857,
+      "sha256": "77be2da45008f2a9d7b9bddab2a3e89727262bfca101ca0ab8edcf81705c94f6"
+    },
+    {
+      "name": "FREEZE.json",
+      "bytes": 2380,
+      "sha256": "d69e1749326f5bbc0c1324278f51531a536501f64d756319350df5eccdb2516c"
+    },
+    {
+      "name": "MANAGED-RECEIPT.json",
+      "bytes": 2520,
+      "sha256": "2130448b02cbfea9de651be13f96017c8bc25e8272f9e469d02010158196c2ee"
+    },
+    {
+      "name": "ACTUAL-CALLS.json",
+      "bytes": 9399,
+      "sha256": "41be4bc2e1f577f861c9050e2d72b9592b00fbe8dec14cff2620eec12037208c"
+    },
+    {
+      "name": "ACTUAL-COMPILE.json",
+      "bytes": 748776,
+      "sha256": "056450467722c9f53175a9ca0abe2323633019fc9c2fdd0b44d7592ff22484a1"
+    },
+    {
+      "name": "ACTUAL-RAW.json",
+      "bytes": 2117899,
+      "sha256": "708f655d1477c834a58395a12fc729539f85b2ee42b6c45d83826b38faeb3f27"
+    },
+    {
+      "name": "ACTUAL-READBACK.json",
+      "bytes": 288,
+      "sha256": "81cab166ad8c2af4922d45be1228b2dfe6d275604d9fd8099d0a416be5e9a8ce"
+    },
+    {
+      "name": "ACTUAL-SUMMARY.json",
+      "bytes": 1748,
+      "sha256": "c24b2fe05c0710717ccada635adf4844705e77471b94b0c3455a32245e188335"
+    },
+    {
+      "name": "ACTUAL-FREEZE.json",
+      "bytes": 699614,
+      "sha256": "b32b8136c0a578c8ffe9c96a4a06802a47f87d97d6354d34237d2e454936dad0"
+    }
+  ],
+  "actual_freeze_entries": 2508,
+  "logs": "stdout retains every diagnostic and only redacts the source-root prefix; stderr is byte-identical. No SDK, PE/PDB, all-source or all-generated archive is included."
+}

@@ -1,0 +1,90 @@
+{
+  "fixed_commit": "3d0b64e70b408e7a9dcf52c47544ed9ee8a8e3b9",
+  "fixed_tree": "d1d6864c36193ffb68ae9f37e86f71f3c33aff9a",
+  "production_candidate_files": 0,
+  "compile": {
+    "status": "PASSED",
+    "exit_code": 0,
+    "seconds": 39.184,
+    "csc_seconds": 38.679,
+    "started_utc": "2026-11-13T16:35:36Z",
+    "completed_utc": "2026-11-13T16:36:15Z",
+    "process_group_closed": true,
+    "termination_reason": null,
+    "diagnostics": {
+      "errors": 0,
+      "info": 12,
+      "warnings": 0
+    },
+    "protected_inputs_unchanged": true
+  },
+  "budgets": {
+    "csc_seconds": 60,
+    "whole_seconds": 90,
+    "managed_GC_heap_bytes": 3221225472,
+    "log_cap_bytes": 8388608,
+    "OS_RSS_or_disk_quota": false
+  },
+  "command": {
+    "argv_projection": [
+      "@SDK@/dotnet",
+      "@SDK@/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-noconfig",
+      "@@WINDOW@/client.rsp"
+    ],
+    "cwd": "@WINDOW@",
+    "compiler_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+    "PLAN": {
+      "bytes": 712868,
+      "sha256": "578f60eedb9b28f0212b134e5f4facd350650d551983d415a141ac2284d09cbe"
+    },
+    "RSP": {
+      "bytes": 315305,
+      "sha256": "8f7923b0a5fa9e40e52902e5a6b0c7e8b40ae16e042a3be31d6b57d37f70e0a0"
+    },
+    "globalconfig": {
+      "bytes": 563,
+      "sha256": "2f3fb6acb62736dfd98c49072371b500c454e154fbe1e09bd6987622e1667324"
+    },
+    "runner_sha256": "25177f4a3c9f38583732d2acb28dd7eec0fb6772e6dfe6c4220624e9ce59dad8",
+    "input_pins": 2277,
+    "not_executable_recipe": true
+  },
+  "logs": {
+    "stdout": {
+      "original": {
+        "bytes": 3809,
+        "sha256": "70a470a3fd9dcc278f339b1b11438095062ac95db0b70e3cea732c51de2045e3"
+      },
+      "public_bytes": 2297,
+      "public_sha256": "abd29c2a484a9c7eddd62c8188c7f745fecd7f2fbbf4f089a3bb4b96dedb6266",
+      "projection": "Replace only the declared compiler source-root prefix with @SOURCE@.",
+      "source_root_substitutions": 12
+    },
+    "stderr": {
+      "original": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection": "Byte-identical empty original.",
+      "source_root_substitutions": 0
+    }
+  },
+  "artifacts": [
+    {
+      "name": "Jianxia2.Client.dll",
+      "bytes": 17023488,
+      "sha256": "26afd2f04c0510afc6c1432558b2eb9c41612df90d31dd658073c896aab0a413"
+    },
+    {
+      "name": "Jianxia2.Client.pdb",
+      "bytes": 9292116,
+      "sha256": "98eaf965a9a3757ba08be6592a9dfef33354b6cb21939f2532d131daa61fe317"
+    }
+  ],
+  "DLL_loaded": false,
+  "native_Main_Host_Auth_Store_executed": false,
+  "not_full_repository_or_resource_build": true
+}

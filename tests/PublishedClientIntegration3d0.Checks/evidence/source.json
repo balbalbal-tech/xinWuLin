@@ -1,0 +1,184 @@
+{
+  "fixed_commit": "3d0b64e70b408e7a9dcf52c47544ed9ee8a8e3b9",
+  "fixed_tree": "d1d6864c36193ffb68ae9f37e86f71f3c33aff9a",
+  "production_candidate_files": 0,
+  "known_files": 1844,
+  "Client_component_cs": 1538,
+  "Shared_cs": 302,
+  "projects": 4,
+  "compiler_wrapper_sources": 1,
+  "full_source_manifest_included": false,
+  "original_source_manifest": {
+    "bytes": 425240,
+    "sha256": "0c543f3ab4bce4e9b2ffff23e7ed82bf6578b3c46ff115cce98f7c6246a927fd"
+  },
+  "original_source_freeze": {
+    "bytes": 331082,
+    "sha256": "6654d0e3e55f9a1fff0807400ba06f2672fbf4371b2c94eba1eb7cd6e20ab42d"
+  },
+  "selected_whole_source_identities": [
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "bytes": 8654,
+      "sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+      "git_blob": "2c3cdf950fbb7196be8a06791dd36c4334484cee"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs",
+      "bytes": 4164,
+      "sha256": "5c1fe531b07a5ec75e59a266441973d6ba87855a22cb3e2a256de963522deaac",
+      "git_blob": "e889331a9df2f773b0f7f2785ff1495cc6fbcd69"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 65208,
+      "sha256": "81fbd489fa4cc11f9e08ed50bd24ed20a7691736f951033807282b87a253a635",
+      "git_blob": "48e377c3d853e7cac73b3aaab30403b672b84e0b"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalIntent.cs",
+      "bytes": 1244,
+      "sha256": "9cf825fed6ae173341d99eb185462ec594e23ade1e58eea3d68017452ce3b3b5",
+      "git_blob": "7507a030cf942a502e6890b0eb7d42cea46c461d"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+      "bytes": 2327,
+      "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2",
+      "git_blob": "3bf7008e5a63d07e8c7f5ac8c6c6ed2fb17172dd"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "bytes": 3916,
+      "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703",
+      "git_blob": "0368169faef2d88cb9903781ac8cfc69e8a7b3cc"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "bytes": 63425,
+      "sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913",
+      "git_blob": "9a811ff121edb2a3cd066754a4dc79e1e2f4800f"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestItems.cs",
+      "bytes": 26656,
+      "sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699",
+      "git_blob": "d3cb96d967ee7030314307f958a88c6578dc6f88"
+    },
+    {
+      "path": "client/UI/NewRecordedQuestJournalView.cs",
+      "bytes": 15100,
+      "sha256": "d3538275f416605366fcde23070f126f0c4cf9b972823bb07fbd1a5fc90de542",
+      "git_blob": "fc55c53cc9a3b99277a05896d5834a84c37b896e"
+    }
+  ],
+  "publication_steps": [
+    {
+      "parent": "48bd3320c8618d1750d2b0df22069da374cd4103",
+      "commit": "1add38843af0d9e6b2f9b7b89c631f677a35228d",
+      "tree": "0f2ce3f4c6b8406cfe01d2b198c7ed708f5e979f",
+      "total_changed_paths": 33,
+      "production_delta": [
+        {
+          "path": "client/UI/GameUi.CombatTestItems.cs",
+          "before": "c32c72ccc11186427d314fdeb1d967d69780e4e9",
+          "after": "d3cb96d967ee7030314307f958a88c6578dc6f88",
+          "mode": "100644"
+        }
+      ],
+      "original_proof": {
+        "bytes": 33089,
+        "sha256": "2a99461d21c1f81a24a9998d12316484f7b05e7bd1b238b6c063df02fa1f6463"
+      }
+    },
+    {
+      "parent": "1add38843af0d9e6b2f9b7b89c631f677a35228d",
+      "commit": "27fce537914559eeaecc7a1ee4baa3e0659f0e8a",
+      "tree": "ffb44341cb6d7006398b18c47f73fba196055583",
+      "total_changed_paths": 38,
+      "production_delta": [
+        {
+          "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+          "before": "8380eaa1545575517b9f6e784c3145535dd803dd",
+          "after": "2c3cdf950fbb7196be8a06791dd36c4334484cee",
+          "mode": "100644"
+        }
+      ],
+      "original_proof": {
+        "bytes": 34159,
+        "sha256": "5dce872625a0d821ca9f13f30b503aeff05e7bf7be41b70bb9221e65216c3d97"
+      }
+    },
+    {
+      "parent": "27fce537914559eeaecc7a1ee4baa3e0659f0e8a",
+      "commit": "3690137f3046217743f41dee036fbed4881bd692",
+      "tree": "0830044956c3ef12dd7dc2ef90cdd66b416eab04",
+      "total_changed_paths": 68,
+      "production_delta": [
+        {
+          "path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+          "before": "d1c003cf21de7c721464bc781796d6ff32bbb743",
+          "after": "3bf7008e5a63d07e8c7f5ac8c6c6ed2fb17172dd",
+          "mode": "100644"
+        },
+        {
+          "path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+          "before": "e13b2f4e26084b5d5abfdb70e5df5191a1249d38",
+          "after": "0368169faef2d88cb9903781ac8cfc69e8a7b3cc",
+          "mode": "100644"
+        },
+        {
+          "path": "client/UI/ConfiguredWorldMapView.cs",
+          "before": "686a6f12de5357083caef11cd04d4d817e672404",
+          "after": "9a811ff121edb2a3cd066754a4dc79e1e2f4800f",
+          "mode": "100644"
+        }
+      ],
+      "original_proof": {
+        "bytes": 51665,
+        "sha256": "97382dfc1a055162c2f326e7fafb6496ef3feceafa78ab99cda724ce846a347a"
+      }
+    },
+    {
+      "parent": "3690137f3046217743f41dee036fbed4881bd692",
+      "commit": "959b30a9b945aa9c3c6aa60169a036722bbe248a",
+      "tree": "7bde2578c2b94fb4ec06b0a2caa45b75e7d88ff8",
+      "total_changed_paths": 2,
+      "production_delta": [],
+      "original_proof": {
+        "bytes": 17302,
+        "sha256": "93743f617205626193cbe91bbb2c2f0615b5965070ffb224383a716ad65971c7"
+      }
+    },
+    {
+      "parent": "959b30a9b945aa9c3c6aa60169a036722bbe248a",
+      "commit": "36c7ae20eb846a2e635dec47109fb449907b6d44",
+      "tree": "14634357d79e68a60159fae1f481411fbe08c720",
+      "total_changed_paths": 19,
+      "production_delta": [],
+      "original_proof": {
+        "bytes": 25578,
+        "sha256": "fad7aae56aa606c4b6b30800f3b144eb429904797cadf446761d02ea487902e2"
+      }
+    },
+    {
+      "parent": "36c7ae20eb846a2e635dec47109fb449907b6d44",
+      "commit": "3d0b64e70b408e7a9dcf52c47544ed9ee8a8e3b9",
+      "tree": "d1d6864c36193ffb68ae9f37e86f71f3c33aff9a",
+      "total_changed_paths": 28,
+      "production_delta": [
+        {
+          "path": "client/UI/NewRecordedQuestJournalView.cs",
+          "before": "e81a1495b7192ab6b3b43d0badf96429666bac84",
+          "after": "fc55c53cc9a3b99277a05896d5834a84c37b896e",
+          "mode": "100644"
+        }
+      ],
+      "original_proof": {
+        "bytes": 31636,
+        "sha256": "c21c47adb46c5e1b21bc31b10ed9cd8cdc1100bcad4e3d7b157471c283b26ffb"
+      }
+    }
+  ],
+  "scope": "Known Client source subset only; it excludes unpublished candidates and is not a complete asset/repository build."
+}

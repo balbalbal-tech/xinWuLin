@@ -1,0 +1,318 @@
+{
+  "assembly_identity": {
+    "full_name": "Jianxia2.Client, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "mvid": "758d2c98-be43-487c-96f6-2197a618c648",
+    "name": "Jianxia2.Client",
+    "public_key_token": "null"
+  },
+  "PE_SHA256": "26afd2f04c0510afc6c1432558b2eb9c41612df90d31dd658073c896aab0a413",
+  "PDB_SHA256": "98eaf965a9a3757ba08be6592a9dfef33354b6cb21939f2532d131daa61fe317",
+  "PDB_id": "bb23a735e15da6499d5ba55879cfb795c133be92",
+  "PDB_deterministic_sha256": "bb23a735e15da6695d5ba55879cfb795c133be9267821aaee365bb6b32452448",
+  "PDB_deterministic_hash_scope": "PDB with declared 20-byte #Pdb content ID zeroed, not whole-file SHA",
+  "source_documents": 1539,
+  "generated_documents": 2480,
+  "embedded_documents": 4019,
+  "selected_method_bindings": [
+    {
+      "RVA": 1171412,
+      "document_rid": 1261,
+      "method": "ObserveCombatTestItems",
+      "method_rid": 10800,
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "signature_blob": "2001011280c1",
+      "source_sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699",
+      "type": "Jianxia2.Client.UI.GameUi"
+    },
+    {
+      "RVA": 1172384,
+      "document_rid": 1261,
+      "method": "RenderCombatTestItems",
+      "method_rid": 10804,
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "signature_blob": "200001",
+      "source_sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699",
+      "type": "Jianxia2.Client.UI.GameUi"
+    },
+    {
+      "RVA": 1171672,
+      "document_rid": 1261,
+      "method": "SetCombatTestItemsBusy",
+      "method_rid": 10801,
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs",
+      "signature_blob": "20010102",
+      "source_sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699",
+      "type": "Jianxia2.Client.UI.GameUi"
+    },
+    {
+      "RVA": 3343764,
+      "document_rid": 62,
+      "method": "RequestIndependentSkills",
+      "method_rid": 23726,
+      "repository_path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "signature_blob": "20010102",
+      "source_sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+      "type": "Jianxia2.Client.Business.BusinessMain"
+    },
+    {
+      "RVA": 3344440,
+      "document_rid": 62,
+      "method": "ProcessIndependentSkills",
+      "method_rid": 23729,
+      "repository_path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "signature_blob": "200001",
+      "source_sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+      "type": "Jianxia2.Client.Business.BusinessMain"
+    },
+    {
+      "RVA": 3345456,
+      "document_rid": 62,
+      "method": "RejectIndependentSkills",
+      "method_rid": 23731,
+      "repository_path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "signature_blob": "2001010e",
+      "source_sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+      "type": "Jianxia2.Client.Business.BusinessMain"
+    },
+    {
+      "RVA": 3344676,
+      "document_rid": 62,
+      "method": "HandleIndependentSkillPacket",
+      "method_rid": 23730,
+      "repository_path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "signature_blob": "200101128105",
+      "source_sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+      "type": "Jianxia2.Client.Business.BusinessMain"
+    },
+    {
+      "RVA": 1644004,
+      "document_rid": 1242,
+      "method": "BuildWindow",
+      "method_rid": 11965,
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+      "signature_blob": "200001",
+      "source_sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 1644036,
+      "document_rid": 1242,
+      "method": "BuildWindow",
+      "method_rid": 11966,
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+      "signature_blob": "200101151180bd01118e98",
+      "source_sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 1648508,
+      "document_rid": 1242,
+      "method": "BuildDetail",
+      "method_rid": 11971,
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+      "signature_blob": "200001",
+      "source_sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 1648540,
+      "document_rid": 1242,
+      "method": "BuildDetail",
+      "method_rid": 11972,
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs",
+      "signature_blob": "200101151180bd01118e98",
+      "source_sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 1633716,
+      "document_rid": 1234,
+      "method": "RefreshPortalIntentNotice",
+      "method_rid": 11910,
+      "repository_path": "client/UI/ConfiguredWorldMapView.PortalIntent.cs",
+      "signature_blob": "200001",
+      "source_sha256": "9cf825fed6ae173341d99eb185462ec594e23ade1e58eea3d68017452ce3b3b5",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 1635436,
+      "document_rid": 1237,
+      "method": "RetireRouteFirstLocation",
+      "method_rid": 11914,
+      "repository_path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "signature_blob": "200001",
+      "source_sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 1635448,
+      "document_rid": 1237,
+      "method": "ShowRouteFirstEntry",
+      "method_rid": 11915,
+      "repository_path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs",
+      "signature_blob": "200401128e4c090a1281fd",
+      "source_sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 1635224,
+      "document_rid": 1236,
+      "method": "AddPortalPreview",
+      "method_rid": 11913,
+      "repository_path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs",
+      "signature_blob": "20040112859d128e380a1281fd",
+      "source_sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2",
+      "type": "Jianxia2.Client.UI.ConfiguredWorldMapView"
+    },
+    {
+      "RVA": 4421848,
+      "document_rid": 382,
+      "method": "ReadNpc",
+      "method_rid": 29106,
+      "repository_path": "client/Business/New_ConfiguredWorldMain.cs",
+      "signature_blob": "2002010e08",
+      "source_sha256": "81fbd489fa4cc11f9e08ed50bd24ed20a7691736f951033807282b87a253a635",
+      "type": "Jianxia2.Client.Business.NewConfiguredWorldMain"
+    },
+    {
+      "RVA": 4357956,
+      "document_rid": 349,
+      "method": "RefreshNpcReadPendingNotice",
+      "method_rid": 28844,
+      "repository_path": "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs",
+      "signature_blob": "200001",
+      "source_sha256": "5c1fe531b07a5ec75e59a266441973d6ba87855a22cb3e2a256de963522deaac",
+      "type": "Jianxia2.Client.Business.NewConfiguredWorldMain"
+    },
+    {
+      "RVA": 1917952,
+      "document_rid": 1408,
+      "method": "Present",
+      "method_rid": 14067,
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+      "signature_blob": "2003010e12867102",
+      "source_sha256": "d3538275f416605366fcde23070f126f0c4cf9b972823bb07fbd1a5fc90de542",
+      "type": "Jianxia2.Client.UI.NewRecordedQuestJournalView"
+    },
+    {
+      "RVA": 1919624,
+      "document_rid": 1408,
+      "method": "_UnhandledKeyInput",
+      "method_rid": 14068,
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+      "signature_blob": "200101128169",
+      "source_sha256": "d3538275f416605366fcde23070f126f0c4cf9b972823bb07fbd1a5fc90de542",
+      "type": "Jianxia2.Client.UI.NewRecordedQuestJournalView"
+    },
+    {
+      "RVA": 1921948,
+      "document_rid": 1408,
+      "method": "Retire",
+      "method_rid": 14071,
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs",
+      "signature_blob": "200001",
+      "source_sha256": "d3538275f416605366fcde23070f126f0c4cf9b972823bb07fbd1a5fc90de542",
+      "type": "Jianxia2.Client.UI.NewRecordedQuestJournalView"
+    }
+  ],
+  "loaded_memory_identity_or_hash": false,
+  "IL_semantics_proven": false,
+  "CLR_or_native_executed": false,
+  "fixed_commit": "3d0b64e70b408e7a9dcf52c47544ed9ee8a8e3b9",
+  "PE_CodeView": {
+    "age": 1,
+    "guid": "35a723bb-5de1-49a6-9d5b-a55879cfb795",
+    "path": "@WINDOW@/Jianxia2.Client.pdb",
+    "size": 172,
+    "stamp": 2461938625,
+    "type": 2
+  },
+  "selected_documents": [
+    {
+      "bytes": 8654,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 62,
+      "embedded": true,
+      "generated": false,
+      "sha256": "dec7fe0dab75edfb9165d49ffbe8cb0ea35592b1603b3df802beeda7c76f32b5",
+      "repository_path": "client/Business/BusinessMain.CombatTestSkillSync.cs"
+    },
+    {
+      "bytes": 4164,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 349,
+      "embedded": true,
+      "generated": false,
+      "sha256": "5c1fe531b07a5ec75e59a266441973d6ba87855a22cb3e2a256de963522deaac",
+      "repository_path": "client/Business/New_ConfiguredWorldMain.NpcReadPendingNotice.cs"
+    },
+    {
+      "bytes": 65208,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 382,
+      "embedded": true,
+      "generated": false,
+      "sha256": "81fbd489fa4cc11f9e08ed50bd24ed20a7691736f951033807282b87a253a635",
+      "repository_path": "client/Business/New_ConfiguredWorldMain.cs"
+    },
+    {
+      "bytes": 1244,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 1234,
+      "embedded": true,
+      "generated": false,
+      "sha256": "9cf825fed6ae173341d99eb185462ec594e23ade1e58eea3d68017452ce3b3b5",
+      "repository_path": "client/UI/ConfiguredWorldMapView.PortalIntent.cs"
+    },
+    {
+      "bytes": 2327,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 1236,
+      "embedded": true,
+      "generated": false,
+      "sha256": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2",
+      "repository_path": "client/UI/ConfiguredWorldMapView.PortalPreview.cs"
+    },
+    {
+      "bytes": 3916,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 1237,
+      "embedded": true,
+      "generated": false,
+      "sha256": "76ccc15e6f9c573598da42008a362143cb348571a038414394267136e5f68703",
+      "repository_path": "client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs"
+    },
+    {
+      "bytes": 63425,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 1242,
+      "embedded": true,
+      "generated": false,
+      "sha256": "552ed7470e12cb7c4bddf4a989203831890c65f5b6929971da9e22bb6d4b0913",
+      "repository_path": "client/UI/ConfiguredWorldMapView.cs"
+    },
+    {
+      "bytes": 26656,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 1261,
+      "embedded": true,
+      "generated": false,
+      "sha256": "155867431c291fd9c3b43733490d8c0bccad4e1012fae2a21e049b2cbdbbb699",
+      "repository_path": "client/UI/GameUi.CombatTestItems.cs"
+    },
+    {
+      "bytes": 15100,
+      "checksum_algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "document_rid": 1408,
+      "embedded": true,
+      "generated": false,
+      "sha256": "d3538275f416605366fcde23070f126f0c4cf9b972823bb07fbd1a5fc90de542",
+      "repository_path": "client/UI/NewRecordedQuestJournalView.cs"
+    }
+  ],
+  "complete_document_list_included": false,
+  "original_full_raw": {
+    "bytes": 2117899,
+    "sha256": "708f655d1477c834a58395a12fc729539f85b2ee42b6c45d83826b38faeb3f27"
+  }
+}
