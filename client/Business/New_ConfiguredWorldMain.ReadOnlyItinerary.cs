@@ -16,7 +16,12 @@ public partial class NewConfiguredWorldMain
     }
     ReadOnlyItineraryPosition? ReadOnlyItineraryAt(NewConfiguredWorldPosition? p)=>p is not null&&ReadOnlyItineraryOwnerNow() is{} owner
         ?new(owner,p.ClientMapId,p.MapEpoch,p.Revision):null;
-    void ConfigureReadOnlyItinerary()=>worldMap.ConfigureReadOnlyItinerary(()=>readOnlyItinerary.Describe(),StartReadOnlyItinerary,()=>readOnlyItinerary.Clear());
+    void ConfigureReadOnlyItinerary()=>worldMap.ConfigureReadOnlyItinerary(()=>readOnlyItinerary.Describe(),StartReadOnlyItinerary,()=>readOnlyItinerary.Clear(),ReadOnlyItineraryBrowseTarget);
+    (long Generation,uint Map)? ReadOnlyItineraryBrowseTarget()
+    {
+        var target=readOnlyItinerary.BrowseTarget(ReadOnlyItineraryOwnerNow());
+        return ready&&!taskNavigation.Active?target:null;
+    }
     void StartReadOnlyItinerary(WorldMapCatalog source,uint target,WorldMapCatalogNpc? npc)
     {
         if(taskNavigation.Active||!ready||!NpcApproachAdmitted||travelSent||commandRevision is not null||queuedMove is not null||

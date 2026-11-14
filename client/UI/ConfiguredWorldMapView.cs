@@ -195,6 +195,7 @@ public partial class ConfiguredWorldMapView : Control
             RemoveChild(window); window.QueueFree();
         }
         _coordinateInspectFill=null;
+        _itineraryBrowseRefresh=null;
         _coordinateInspectFocus=null;
         _window = null; _content = null; _mapRows = null; _search = null; _npcSearch = null;_npcKindControl=null;_npcPointPicker=null;
         _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero; _detailImageScroll = null; _detailEntityPreview = null; _detailEntityPointRatio = null;

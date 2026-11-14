@@ -6,12 +6,15 @@ public partial class ConfiguredWorldMapView
     private Action<WorldMapCatalog,uint,WorldMapCatalogNpc?>? _itineraryTrack;
     private Action? _itineraryClear;
     private Label? _itineraryLabel;
-    public void ConfigureReadOnlyItinerary(Func<string> read,Action<WorldMapCatalog,uint,WorldMapCatalogNpc?> track,Action clear)
-    {_itineraryRead=read;_itineraryTrack=track;_itineraryClear=clear;}
+    private Func<(long Generation,uint Map)?>? _itineraryTargetRead;
+    private Action? _itineraryBrowseRefresh;
+    public void ConfigureReadOnlyItinerary(Func<string> read,Action<WorldMapCatalog,uint,WorldMapCatalogNpc?> track,Action clear,Func<(long Generation,uint Map)?>? targetRead=null)
+    {_itineraryRead=read;_itineraryTrack=track;_itineraryClear=clear;_itineraryTargetRead=targetRead;}
     public void RefreshReadOnlyItinerary()
     {
         if(_itineraryLabel is{} label&&GodotObject.IsInstanceValid(label)&&!label.IsQueuedForDeletion()&&label.IsInsideTree())
             label.Text=_itineraryRead?.Invoke()??"";
+        _itineraryBrowseRefresh?.Invoke();
     }
     private void BuildReadOnlyItinerary(Container parent,long generation,WorldMapCatalog catalog)
     {
@@ -19,6 +22,35 @@ public partial class ConfiguredWorldMapView
         _itineraryLabel=Ui.Wrap(_itineraryRead(),14,Ui.Muted);_itineraryLabel.Name="WorldMapReadOnlyItineraryStatus";parent.AddChild(_itineraryLabel);
         var clear=Ui.Button("清除只读行程",()=>{if(Current(generation)){_itineraryClear?.Invoke();RefreshReadOnlyItinerary();}});
         clear.Name="WorldMapClearReadOnlyItinerary";parent.AddChild(clear);
+        uint currentMap=_state.CurrentMapId;long owner=_state.OwnerEpoch;
+        var row=new HFlowContainer{Name="WorldMapTrackedDestinationActions"};parent.AddChild(row);
+        Button? button=null;(long Generation,uint Map)? shown=null;
+        bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c);
+        bool Scope()=>Current(generation)&&ReferenceEquals(catalog,_state.Catalog)&&_state.CurrentMapId==currentMap&&
+            _state.OwnerEpoch==owner&&Live(parent)&&Live(row)&&ReferenceEquals(row.GetParent(),parent);
+        (long Generation,uint Map)? Target()
+        {
+            var value=_itineraryTargetRead?.Invoke();
+            return value is{} target&&target.Generation>0&&ExperimentalMapAllowed(target.Map)&&catalog.Find(target.Map) is not null?value:null;
+        }
+        _itineraryBrowseRefresh=()=>
+        {
+            if(!Scope())return;
+            var next=Target();if(next==shown)return;
+            if(button is{} old&&GodotObject.IsInstanceValid(old))
+            {old.Disabled=true;old.Visible=false;row.RemoveChild(old);old.QueueFree();}
+            button=null;shown=next;if(next is not{} expected)return;
+            var selected=new Button{Name="WorldMapBrowseTrackedDestination",Text="查看跟踪目标（只读）"};
+            selected.TooltipText="仅打开当前有效行程的目的地图；不恢复旧视野，不定位角色、不行走或传送。";
+            button=selected;row.AddChild(selected);
+            selected.Pressed+=()=>
+            {
+                if(!Scope()||!ReferenceEquals(button,selected)||!Live(selected)||selected.Disabled||
+                    !ReferenceEquals(selected.GetParent(),row)||Target()!=expected)return;
+                Select(expected.Map);
+            };
+        };
+        _itineraryBrowseRefresh();
     }
     private void AddReadOnlyItineraryTarget(Container parent,long generation,WorldMapCatalog catalog,uint target)
     {

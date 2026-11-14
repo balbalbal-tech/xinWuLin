@@ -19,13 +19,14 @@ public sealed class NewReadOnlyMapItinerary(TimeProvider? time=null)
     public Phase Stage {get;private set;}
     public string Reason {get;private set;}="";
     public uint Destination=>destination;
+    public long Generation {get;private set;}
     public bool Active=>Stage is Phase.WaitingForExplicitLeg or Phase.AwaitingPosition or Phase.AwaitingRoster;
     public static bool SameOwner(ReadOnlyItineraryOwner a,ReadOnlyItineraryOwner b)=>
         ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&
         a.Character==b.Character&&a.ConnectionGeneration==b.ConnectionGeneration&&a.LifeSequence==b.LifeSequence&&a.Deployment==b.Deployment;
     bool Tracking=>Active||Stage==Phase.TargetReady;
     public void Unavailable(string reason){Clear();Stage=Phase.Stopped;Reason=reason;}
-    public void Clear(){Stage=Phase.None;Reason="";current=null;catalog=null;targetNpc=null;destination=expectedMap=0;}
+    public void Clear(){Generation++;Stage=Phase.None;Reason="";current=null;catalog=null;targetNpc=null;destination=expectedMap=0;}
     public void Stop(string reason){if(Stage==Phase.None)return;Stage=Phase.Stopped;Reason=reason;}
     public bool Start(ReadOnlyItineraryPosition at,WorldMapCatalog source,uint target,WorldMapCatalogNpc? npc=null,IReadOnlyCollection<uint>? allowedMaps=null)
     {
@@ -83,6 +84,11 @@ public sealed class NewReadOnlyMapItinerary(TimeProvider? time=null)
         if(owner is null||current is null||!SameOwner(current.Owner,owner)){Stop("当前角色或连接未确认；已停止跟踪。");return;}
         double age=clock.GetElapsedTime(started,clock.GetTimestamp()).TotalSeconds;
         if(!double.IsFinite(age)||age<0||age>=120)Stop("路线跟踪已超时；不会自动重试或继续操作。");
+    }
+    public (long Generation,uint Map)? BrowseTarget(ReadOnlyItineraryOwner? owner)
+    {
+        Tick(owner);
+        return Tracking?(Generation,destination):null;
     }
     public string Describe()=>Stage switch
     {
