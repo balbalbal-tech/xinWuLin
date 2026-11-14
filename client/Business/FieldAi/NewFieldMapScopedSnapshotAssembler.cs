@@ -61,5 +61,8 @@ internal sealed class NewFieldMapScopedSnapshotAssembler
  {revision=0;if(generation!=local||scope!=value||!Clock(now)||!current.TryGetValue(entity,out var p)||!times.TryGetValue(entity,out var at)||now-at>500||p.Generation!=life||p.TargetRevision!=targetRevision||!lives.TryGetValue(entity,out var h)||!h.Alive)return false;revision=p.PoseRevision;return true;}
  internal bool TryPosition(long generation,NewFieldMapScopedScope value,uint entity,long life,long targetRevision,double now,out double x,out double z)
  {x=z=0;if(!TryPose(generation,value,entity,life,targetRevision,now,out _))return false;var p=current[entity];x=p.X;z=p.Z;return true;}
+ // Reuse exactly the existing pose freshness and life admission; no new authority.
+ internal bool TryMotion(long generation,NewFieldMapScopedScope value,uint entity,long life,long targetRevision,double now,out string? kind,out bool moving)
+ {kind=null;moving=false;if(!TryPose(generation,value,entity,life,targetRevision,now,out _))return false;var p=current[entity];kind=p.MotionKind;moving=p.Moving;return true;}
  internal void Clear(){windupPresentation=false;playerLife=0;scope=null;RetirePending();actors.Clear();lives.Clear();current.Clear();times.Clear();lastTime=-1;sentAt=0;}
 }

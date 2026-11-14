@@ -1,0 +1,77 @@
+{
+  "base": "5d5d32593a2492e5cf56be48d0fa45d91370e433",
+  "before": [
+    {
+      "path": "client/Business/NewConfiguredTargetHudProjection.cs",
+      "sha": "f1c5162b6de30de6b9a41c04298829ef106e1970"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TargetHud.cs",
+      "sha": "0150ce09274ae1f71e9598d87db133e05d70e07f"
+    },
+    {
+      "path": "client/Business/FieldAi/NewFieldMapScopedSnapshotAssembler.cs",
+      "sha": "5f0fb61d7a5dd24e367bfcb9628b437326f1e77a"
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceHudView.Target.cs",
+      "sha": "c23debab4d27561087b0cc12861e375928905712"
+    }
+  ],
+  "firstRun": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T05:02:35.905296+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:02:36.787154+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T05:02:36.787179+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:02:37.521028+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T05:02:37.521060+00:00",
+      "exit": -6,
+      "end": "2026-11-14T05:02:37.587312+00:00"
+    }
+  ],
+  "firstFailure": "Fixture attack reference was reversed (attack/act); actual codec rejected field_map_scoped_attack_reference. Only fixture corrected to act/attack; no production change.",
+  "run": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T05:03:28.570161+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:03:29.376050+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T05:03:29.376072+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:03:30.066347+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T05:03:30.066376+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:03:30.195737+00:00"
+    }
+  ],
+  "inputs": {
+    "candidate/client/Business/New_ConfiguredWorldMain.TargetHud.cs": "635fa34d7eeff3f93df4d2a275bb6750620e974551305b6ba0c82da94829d34e",
+    "candidate/client/Business/NewConfiguredTargetHudProjection.cs": "5725c4e415d8a3bf0644d0dd26e05c84ee6973ff5b31459d56ab05ddbfc3e074",
+    "candidate/client/UI/NewConfiguredSourceHudView.Target.cs": "5d687797f91b75721cbbeca2133c98484ed32ce7b84972a561ce9235f6dab661",
+    "candidate/client/Business/FieldAi/NewFieldMapScopedSnapshotAssembler.cs": "f1b7acf57398aee82c339949aaa6d2d6bb4bb86ba5651b69aba2b288402cb06a",
+    "checks/MainFacade.cs": "922755c331dbb5781651a318e59e99913b41f01b8745b4f2604ff3663d8a8150",
+    "checks/UiFacade.cs": "d542a2a05040c0f967d90d55d0c7230678ef4f9e16805af8f2ca336d6edb7306",
+    "checks/Checks.cs": "9ef1df8b178fa028307d071d6b646a31628348672c2a6e8dc4f6530e26e112d0",
+    "checks/Facades.cs": "ce6917dfd2b630b181894fd513292a288df1686b5f6299f25ba7e194467f2e09",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235",
+    "dependencies/shared/New_ConfiguredMapScopedFieldPresentation.cs": "069a6cd05e7c6a65c3f889e316cc7f27af19b6ab2a76fded7a61e1f76efaba6f",
+    "dependencies/shared/New_FieldWindupPresentation.cs": "2a0617bd729aa11b25140a2ee4fd0a66688027d5e91aae272614e0c5df0d8935"
+  },
+  "warnings": "Only explicit facade CS0649 unassigned fields; no production diagnostics.",
+  "boundary": "Core actual assembler+wire+projection; API actual Main partial/UI with outer facades. No native, real session or network. Portable run.py prepared after original passing window; not executed."
+}

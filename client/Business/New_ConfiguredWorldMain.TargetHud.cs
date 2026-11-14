@@ -22,6 +22,10 @@ public partial class NewConfiguredWorldMain
   }
   if(!all31MapRegistry.Candidates.ContainsKey(entity)||!all31Client.Published.TryGetValue(entity,out var hp))return null;
   var source=roster.SingleOrDefault(r=>r.Entity.EntityId==entity)?.Entity;
-  return NewConfiguredTargetHudProjection.FromConfirmed(owner,new(selectedOwner,entity,life),source,hp,true,all31Client.HasPublished,all31Client.AttackPending||all31Client.WaitingForHealth);
+  var result=NewConfiguredTargetHudProjection.FromConfirmed(owner,new(selectedOwner,entity,life),source,hp,true,all31Client.HasPublished,all31Client.AttackPending||all31Client.WaitingForHealth);
+  if(result is not null&&PlayerHealthAllowsAction&&CurrentFieldAiV4Scope is{} fieldScope&&fieldAiV4Scope==fieldScope&&
+   fieldAiV4.TryMotion(generation,fieldScope,entity,life,hp.TargetRevision,FieldAiNow,out var kind,out bool moving))
+   result=result with{ConfirmedMotion=NewConfiguredTargetHudProjection.DescribeConfirmedMotion(kind,moving)};
+  return result;
  }
 }
