@@ -515,6 +515,7 @@ public partial class ConfiguredWorldMapView : Control
                     !ExperimentalMapAllowed(selected.Id)||!ExperimentalMapAllowed(portal.TargetMapId)||
                     portal.TargetMapId==selected.Id||catalog.Find(portal.TargetMapId) is null)return;
                 SelectDetail(portal.TargetMapId,null,selected.Id);
+                FocusPortalReturnAfterBrowse(selected.Id,portal.TargetMapId);
             };
             row.AddChild(viewDestination);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
