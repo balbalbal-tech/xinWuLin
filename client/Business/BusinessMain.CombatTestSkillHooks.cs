@@ -8,5 +8,5 @@ public partial class BusinessMain
     partial void RetireCombatTestAdditionalUi(bool preserveSkills){ClearCombatTestSkillRecord();RetireCombatTestSkillSync(preserveSkills);if(CombatTestUiAlive)_ui.ResetCombatTestItems();}
     partial void ProcessCombatTestAdditionalUi(){RefreshCombatTestSkillRecord();ProcessCombatTestSkillUi();ProcessCombatTestItems();}
     partial void OpenCombatTestSkills(ref bool handled)=>handled=_ui.TryOpenCombatTestSkills();
-    partial void CombatTestAdditionalInput(InputEvent input,ref bool handled)=>handled=CombatTestItemsInput(input)||_ui.CombatTestSkillsInput(input);
+    partial void CombatTestAdditionalInput(InputEvent input,ref bool handled)=>handled=CombatTestTargetCycleInput(input)||CombatTestItemsInput(input)||_ui.CombatTestSkillsInput(input);
 }

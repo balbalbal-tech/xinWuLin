@@ -1,0 +1,2 @@
+using Jianxia2.Client.Business;
+class Checks {static void Main(){void C(bool v){if(!v)throw new Exception("cycle");} C(CombatTestTargetCycle.Next([],null,false)==null);C(CombatTestTargetCycle.Next([3,1,2,2,-1],null,false)==1);C(CombatTestTargetCycle.Next([1,2,3],null,true)==3);C(CombatTestTargetCycle.Next([1,2,3],3,false)==1);C(CombatTestTargetCycle.Next([1,2,3],1,true)==3);C(CombatTestTargetCycle.Next([2],2,false)==2);C(CombatTestTargetCycle.Next([1,3],2,false)==1);Console.WriteLine("PASS deterministic cycle, empty/single, reverse/wrap, removed selection");}}
