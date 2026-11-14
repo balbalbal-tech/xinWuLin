@@ -6,7 +6,7 @@ public partial class GameUi
     private SourcePrefabView? _starterBagPanel;
     private long _starterBagKeyboardEpoch;
     private readonly StarterBagEscapeGate _starterBagEscape=new();
-    private readonly List<Button> _starterBagNavigation=[];
+    private readonly List<Control> _starterBagNavigation=[];
     private Button? _starterBagDetailsReturn;
     private bool StarterBagDetailsOpen => _sourceItemTip is {} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion();
     private bool CurrentStarterBag(SourcePrefabView? panel,StarterStoryInventoryContext context,long epoch,bool allowDetails=false) =>
@@ -14,13 +14,16 @@ public partial class GameUi
         ReferenceEquals(panel,_starterBagPanel) && ReferenceEquals(panel,_sourcePanel) &&
         ReferenceEquals(context,_starterInventoryContext) && epoch==_starterBagKeyboardEpoch &&
         panel is not null && GodotObject.IsInstanceValid(panel) && !panel.IsQueuedForDeletion() && panel.IsInsideTree() && panel.IsVisibleInTree();
-    private void RegisterStarterBagNavigation(Button button)
+    private void RegisterStarterBagNavigation(Control button)
     { if(!_starterBagNavigation.Contains(button))_starterBagNavigation.Add(button); }
+    private static bool StarterBagCanFocus(Control control)=>control.IsVisibleInTree() && control is not BaseButton{Disabled:true} && control is not LineEdit{Editable:false};
     private void RefreshStarterBagKeyboard()
     {
         var all=_starterBagNavigation.Where(b=>GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()).ToArray();
         bool details=_sourceItemTip is {} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion();
-        var active=!_starterBusy&&!details?all.Where(b=>!b.Disabled&&b.IsVisibleInTree()).ToArray():[];
+        foreach(var input in all.OfType<LineEdit>())
+        { input.Editable=!_starterBusy&&!details;if(input.GetParent() is Control row&&row.Name=="StarterBagSearch")row.Visible=!details; }
+        var active=!_starterBusy&&!details?all.Where(StarterBagCanFocus).ToArray():[];
         foreach(var b in all)b.FocusMode=active.Contains(b)?FocusModeEnum.All:FocusModeEnum.None;
         for(int i=0;i<active.Length;i++)
         {active[i].FocusNext=active[(i+1)%active.Length].GetPath();active[i].FocusPrevious=active[(i+active.Length-1)%active.Length].GetPath();}
@@ -44,5 +47,5 @@ public partial class GameUi
         return decision!=StarterBagEscapeGate.Decision.Pass;
     }
     private void RetireStarterBagKeyboard()
-    { _starterBagKeyboardEpoch++;_starterBagPanel=null;_starterBagNavigation.Clear();_starterBagDetailsReturn=null;_starterBagEscape.Reset(); }
+    { _starterBagKeyboardEpoch++;_starterBagPanel=null;_starterBagNavigation.Clear();_starterBagDetailsReturn=null;_starterBagEscape.Reset();ResetStarterBagSearch(); }
 }

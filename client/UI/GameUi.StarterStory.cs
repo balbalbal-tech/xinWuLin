@@ -185,7 +185,7 @@ public partial class GameUi
                     if(StarterVerifiedIcon(item) is {} icon){VisibleIn(slot,"$icon",true);SpriteIn(slot,"$icon",SourceIcons.Get(icon));}
                     BindStarterItemButton(button, item, context, "StarterBagItem_"); TextIn(slot, "$num", item.Quantity.ToString());
                     if(item.InstanceId==located?.InstanceId)
-                    { VisibleIn(slot,"select",true);button.TooltipText="上次制作成品 · "+button.TooltipText;button.FocusMode=FocusModeEnum.All;button.GrabFocus(); }
+                    { VisibleIn(slot,"select",true);button.TooltipText="已定位物品 · "+button.TooltipText;button.FocusMode=FocusModeEnum.All;button.GrabFocus(); }
                     VisibleIn(slot, "$num", item.Quantity > 1);
                 }
             }
@@ -208,8 +208,9 @@ public partial class GameUi
                     BindStarterItemButton(button, item, context, "StarterEquippedItem_");
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
+            BindStarterBagSearch(panel,state,context);
             RefreshStarterBagKeyboard();
-            if(located is null&&!_starterBusy)_starterBagNavigation.FirstOrDefault(b=>!b.Disabled&&b.IsVisibleInTree())?.GrabFocus();
+            if(located is null&&!_starterBusy)_starterBagNavigation.FirstOrDefault(StarterBagCanFocus)?.GrabFocus();
         }
         finally { _starterRendering = false; }
     }
