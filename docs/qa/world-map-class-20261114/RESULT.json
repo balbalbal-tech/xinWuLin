@@ -1,0 +1,68 @@
+{
+  "real_view_sources": 26,
+  "real_map_helpers": 20,
+  "real_external_helpers": [
+    "Ui.cs",
+    "SourceIcons.cs",
+    "SourceFonts.cs",
+    "NewConfiguredPortalFeedback.cs",
+    "AssetFile.cs"
+  ],
+  "sole_facade": "external SourcePrefabView.Descendants(Control), throwing body; no View/member/helper facade",
+  "attempt1": {
+    "elapsed_seconds": 1.172864149999441,
+    "stages": [
+      {
+        "stage": "api_compile",
+        "exit_code": 1,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "full 26-partial real WorldMapView class plus actual map helpers/UI resources signatures; external prefab traversal facade only; compile-only",
+    "stdout": {
+      "bytes": 267,
+      "sha256": "1715658728a5c8bd54b64bf69bb99ffad59e1a39a643f4efb08b686983e9289e",
+      "text": "external-source/client/UI/SourceFonts.cs(22,9): error CS0234: The type or namespace name 'World' does not exist in the namespace 'Jianxia2.Client' (are you missing an assembly reference?)\n"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  },
+  "attempt1_reason": "missing external AssetFile; no production source changed",
+  "attempt2": {
+    "elapsed_seconds": 1.4260866469994653,
+    "stages": [
+      {
+        "stage": "api_compile",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "full 26-partial real WorldMapView class plus actual map helpers/UI resources signatures; external prefab traversal facade only; compile-only",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  },
+  "attempt2_stdout_bytes": 0,
+  "attempt2_stderr_bytes": 0,
+  "frozen_inputs_rechecked": 52,
+  "executed_library": false,
+  "native_acceptance": false,
+  "git_write": false,
+  "baseline": "56bc7b0d89dcb95dcd186927a199333bda4482bd",
+  "portable_recipe_executed": false,
+  "diagnostic_text_path_prefix_normalized": true
+}
