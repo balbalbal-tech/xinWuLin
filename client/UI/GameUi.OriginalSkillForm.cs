@@ -43,6 +43,7 @@ public partial class GameUi
         _originalSkillState = new Label { Name = "OriginalSkillServiceStatus", MouseFilter = MouseFilterEnum.Ignore };
         helper.AddChild(_originalSkillState);
         AddCombatTestSkillRangeControls(helper,panel);
+        AddCombatTestSlotManager(helper,panel);
         careerPicker.ItemSelected += index =>
         {
             if (!CombatTestPanelCurrent(panel) || _combatTestSkillBook.Snapshot is not { CareerIdentityKnown: true, Faction: 0 }) return;

@@ -102,6 +102,13 @@ public sealed class CombatTestSkillBook
         // stays shared by skill ID, so a second shortcut cannot bypass pending.
         _bindings[slot] = new(s.SkillId, SelectedLevel); return true;
     }
+    // NEW session-local slot operation, not an unlearn/equipment/network mutation.
+    public bool Unbind(int slot,long expectedEpoch,CombatTestSkillBinding expected)
+    {
+        if(!Ready || Epoch!=expectedEpoch || slot<0 || slot>=SlotCount || expected is null ||
+            !ReferenceEquals(_bindings[slot],expected))return false;
+        _bindings[slot]=null;return true;
+    }
     public CombatTestSkillGate Gate(int id, int level, long nowMs)
     {
         if (!Ready) return new(id, false, "等待服务器已学技能同步");

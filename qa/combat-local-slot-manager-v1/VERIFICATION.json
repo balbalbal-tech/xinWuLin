@@ -1,0 +1,45 @@
+{
+  "base": "7027d290",
+  "before": {
+    "client/Business/CombatTestSkillBook.cs": "ccc99e0703fcaedac62a094f7469b33d357459a0",
+    "client/UI/GameUi.OriginalSkillForm.cs": "aa6e30937d126762e10fb57d3752f53d7833b635",
+    "client/UI/GameUi.CombatTestSkillHud.cs": "0bc8970d86ed40fcb2b4533319194b740a7da3bd"
+  },
+  "runs": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T06:14:38.837734+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:14:39.627254+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T06:14:39.627278+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:14:40.462143+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T06:14:40.462172+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:14:40.515161+00:00"
+    }
+  ],
+  "inputs": {
+    "candidate/client/Business/CombatTestSkillBook.cs": "40ec7893e376582a8d00237620759f7fe3164bc101571aa97636cda1a53ac3ae",
+    "candidate/client/UI/GameUi.CombatTestSlotManager.cs": "9bd4c479106ae8abb015200d11c8ccf616852e72cfc367ab138c0717fe2a5026",
+    "candidate/client/UI/GameUi.OriginalSkillForm.cs": "b4a4f22b43f3a61bd8ab23dd09ee9e7e4518655c7d19417ec0d1a2871f827444",
+    "candidate/client/UI/GameUi.CombatTestSkillHud.cs": "c6d70efae5629c8f8983f40284fa64c216abd75b07d083a023c1aac0b63fd84a",
+    "checks/UiFacade.cs": "2f49d0309c9c14342ca9d824c38c4e574fa4dd1bd1d8d2e9f865c02cab2c25f0",
+    "checks/Checks.cs": "507a927b3ccd0b5e8ffc599e11372973266c7efa7e9cf9e11897a91a5df6e82d",
+    "checks/SharedDtos.cs": "0c00247eefaac84611886a06fb1796a05d7631d3d3d23b7cea2b53dd49c29d13",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235"
+  },
+  "apiArtifactExecuted": false,
+  "portableRunner": "syntax checked only",
+  "limitations": [
+    "OriginalSkillForm single mount call static review only",
+    "outer API facades",
+    "no full client/native/live run"
+  ]
+}
