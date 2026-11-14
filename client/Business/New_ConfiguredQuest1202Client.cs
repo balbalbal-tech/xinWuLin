@@ -7,6 +7,8 @@ namespace Jianxia2.Client.Business;
 public partial class NewConfiguredQuest1202Client:Control
 {
     private NewQuest1202UnifiedView view=null!;
+    private readonly NewQuest1202ConfirmedProgress confirmedProgress=new();
+    private NewQuest1202ConfirmedProgressView progressView=null!;
     private Func<NewConfiguredQuest1202Action,Task>? send;
     private Func<NewConfiguredWorldPosition?>? current;
     private Func<NewConfiguredCombatClientContext?>? context;
@@ -18,14 +20,15 @@ public partial class NewConfiguredQuest1202Client:Control
     private string aggregate="";private bool suppress;
     private readonly TimeProvider clock=TimeProvider.System;
     public bool IsOpen=>pending is not null||view?.IsOpen==true;
-    public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;view=new();AddChild(view);view.Closed+=()=>{if(!suppress)Invalidate();};view.PresentationUnavailable+=message=>status?.Invoke(message);}
+    public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;view=new();AddChild(view);view.Closed+=()=>{if(!suppress)Invalidate();};view.PresentationUnavailable+=message=>status?.Invoke(message);progressView=new();AddChild(progressView);}
     public void Configure(Func<NewConfiguredQuest1202Action,Task> sender,Func<NewConfiguredWorldPosition?> position,Func<NewConfiguredCombatClientContext?> scope,Func<string?> combatInstance,Action<string> message)
     {send=sender;current=position;context=scope;instance=combatInstance;status=message;}
-    public void ResetSession(){Invalidate();view?.ResetSession();storeRevision=-1;aggregate="";}
+    public void ResetSession(){confirmedProgress.Clear();progressView?.Present(null);Invalidate();view?.ResetSession();storeRevision=-1;aggregate="";}
     public void Invalidate(){pending=last=null;snapshot=null;suppress=true;try{view?.Close();}finally{suppress=false;}}
     public override void _Notification(int what){if(what==NotificationApplicationFocusOut)Invalidate();}
     public override void _Process(double delta)
     {
+        ObserveProgressOwner();
         if(!IsOpen)return;
         var p=current?.Invoke();var c=context?.Invoke();
         if(p is null||c is null||last is null||last.MapEpoch!=p.MapEpoch||last.WorldRevision!=p.Revision||c.MapEpoch!=p.MapEpoch||
@@ -45,6 +48,7 @@ public partial class NewConfiguredQuest1202Client:Control
         if(r.Kind=="Progress")
         {
             NewConfiguredQuest1202Projection.ValidateProgress(r,c,instance?.Invoke()??"",storeRevision,aggregate);
+            RecordConfirmedProgress(r);
             storeRevision=r.StoreRevision;aggregate=r.AggregateSha256;
             if(snapshot is not null&&(snapshot.Scope.StoreRevision!=r.StoreRevision||snapshot.Scope.AggregateSha256!=r.AggregateSha256))Invalidate();
             status?.Invoke($"NEW1202：服务器进度 {r.KillCount}/3 · {r.Phase} · 总经验 {r.TotalExperience}；不是本次奖励凭证");return;
@@ -55,10 +59,25 @@ public partial class NewConfiguredQuest1202Client:Control
         if(r.Code=="CommitOutcomeUnknown"){Invalidate();throw new InvalidDataException("quest1202_commit_outcome_unknown_reconnect_no_retry");}
         if(r.Code.StartsWith("Rejected:",StringComparison.Ordinal)){Invalidate();status?.Invoke("NEW1202未获准："+r.Code);return;}
         snapshot=NewConfiguredQuest1202Projection.Project(r,q,c,instance?.Invoke()??"",storeRevision,aggregate);
+        RecordConfirmedProgress(r);
         if(q.Action is "Accept" or "Submit")view.ConfirmOutcome(q.Capability,Enum.Parse<NewQuest1202ViewAction>(q.Action));
         storeRevision=r.StoreRevision;aggregate=r.AggregateSha256;shownAt=clock.GetTimestamp();view.Show(snapshot,Execute);if(!view.IsOpen)return;
         status?.Invoke($"NEW1202：服务器 {r.Phase}，进度 {r.KillCount}/3；{(snapshot.Receipt is null?"无本次奖励凭证":"已核对本次持久化奖励凭证")}");
     }
+    private NewQuest1202ProgressOwner? ProgressOwner()
+    {
+        var c=context?.Invoke();var p=current?.Invoke();var id=instance?.Invoke();
+        return c is not null&&p is not null&&c.MapId==1&&p.ClientMapId==1&&c.MapEpoch==p.MapEpoch&&!string.IsNullOrEmpty(id)
+            ?new(c.ConnectionGeneration,c.Mode,c.MapId,c.MapEpoch,id):null;
+    }
+    private void ObserveProgressOwner(){confirmedProgress.Observe(ProgressOwner());progressView?.Present(view?.IsOpen==true?null:confirmedProgress.Current);}
+    private void RecordConfirmedProgress(NewConfiguredQuest1202Result result)
+    {
+        var owner=ProgressOwner();confirmedProgress.Observe(owner);
+        if(owner is not null)confirmedProgress.RecordAdmitted(owner,result.StoreRevision,result.AggregateSha256,Enum.Parse<NewQuest1202ViewPhase>(result.Phase),result.KillCount);
+        progressView?.Present(view?.IsOpen==true?null:confirmedProgress.Current);
+    }
+    public override void _ExitTree(){confirmedProgress.Clear();progressView?.Present(null);}
     private void Execute(NewQuest1202ViewIntent i)
     {
         var p=current?.Invoke();var c=context?.Invoke();
