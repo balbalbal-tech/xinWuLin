@@ -41,7 +41,7 @@ public partial class GameUi
                 ReferenceEquals(_sourcePanel, p) && GodotObject.IsInstanceValid(p) &&
                 !p.IsQueuedForDeletion() && p.IsInsideTree() && p.IsVisibleInTree())
                 OpenLifeSkillJournal();
-        }, "OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;}
+        }, "OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;life.FocusMode=FocusModeEnum.All;}
         BindLifeSkillJournal(p);
         if(p.Bind("$jiBenBtn", () =>
         {
@@ -50,7 +50,7 @@ public partial class GameUi
                 ReferenceEquals(_sourcePanel, p) && GodotObject.IsInstanceValid(p) &&
                 !p.IsQueuedForDeletion() && p.IsInsideTree() && p.IsVisibleInTree())
                 OrdinarySkillsOpenRequested?.Invoke();
-        }, "OrdinaryCombatBasicTab") is {} basic) basic.Disabled=false;
+        }, "OrdinaryCombatBasicTab") is {} basic) {basic.Disabled=false;basic.FocusMode=FocusModeEnum.All;}
         var familyGrid=p.Object("$fuSkillGrid?");
         if(familyGrid is not null && p.GridTemplate(familyGrid) is {} family)
         {
@@ -153,6 +153,8 @@ public partial class GameUi
         _craftingAdd=_craftingSubtract=null;
         _craftingStart=p.Bind("$MakeBtn",()=>{if(CurrentCraftingPanel(p))OrdinaryCraftingStartRequested?.Invoke();},"OrdinaryCraftingStart");
         _craftingCancel=p.Bind("$MakeAllBtn",()=>{if(CurrentCraftingPanel(p))OrdinaryCraftingCancelRequested?.Invoke();},"OrdinaryCraftingCancel");
+        if(_craftingStart is not null)_craftingStart.FocusMode=FocusModeEnum.All;
+        if(_craftingCancel is not null)_craftingCancel.FocusMode=FocusModeEnum.All;
         p.SetVisible("$InputCountObj?",true);
         if (p.Object("$InputCountObj?") is not {} count) return;
         // Retain original +/- geometry. No arbitrary numeric editing is enabled.

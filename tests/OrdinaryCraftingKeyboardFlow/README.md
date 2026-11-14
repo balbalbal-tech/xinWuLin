@@ -1,0 +1,7 @@
+# Existing crafting controls: keyboard reachability
+
+The existing Basic/Life tabs and Make/Cancel-or-stop-remaining buttons now use Godot FocusMode.All. This completes the related controls alongside the already-published quantity +/- focus change; it does not add arbitrary quantity input or new operations. Existing current-panel checks, disabled states, event handlers and business permission checks remain byte-for-byte unchanged. Nothing is activated automatically.
+
+Baseline: `b5297dc2e14a91d2646ce7752876c924fb34d3a0`, original crafting blob `c86d721b1a0882a6097c63b1659ca16366d5c8b0`. Run `python3 tests/OrdinaryCraftingKeyboardFlow/check.py` from the repository root for a reverse-diff hash check proving only these four focus policies changed.
+
+On 2026-11-14 the complete changed partial compiled with direct Roslyn `/noconfig`, .NET 8 references and real GodotSharp 4.6.3, with a narrow external business/SourcePrefab facade. Exit 0; the sole CS0067 warning is the existing OrdinaryCraftingOpenRequested event unused in this isolated graph. The output DLL was not executed. Native Tab/Enter/Space behavior, visual focus order and full-client integration remain for user acceptance; API compilation is not native input validation. The first static-preparation invocation used the wrong working directory and failed before writing its check; the corrected absolute-path preparation and source check passed.
