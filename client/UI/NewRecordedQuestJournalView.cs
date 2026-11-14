@@ -49,13 +49,21 @@ public partial class NewRecordedQuestJournalView:Control
      search=new LineEdit{Name="SourceQuestJournalSearch",PlaceholderText="标题 / #ID",MaxLength=80,ClearButtonEnabled=true,
       Position=groupLabel.Position+new Vector2(filterWidth+gap,0),Size=new Vector2(headingWidth-filterWidth-gap,groupLabel.Size.Y),
       FocusMode=FocusModeEnum.All,MouseFilter=MouseFilterEnum.Stop};
-     search.TooltipText="只搜索本次已确认记录；标题包含匹配，纯数字或 #ID 精确匹配。与状态筛选同时生效，不发送请求，也不表示任务资格。";
+     search.TooltipText="只搜索本次已确认记录；标题包含匹配，纯数字或 #ID 精确匹配。与状态筛选同时生效；Enter仅将焦点移到首条结果，不选中或执行。无匹配时保留搜索焦点。不发送请求，也不表示任务资格。";
      groupLabel.GetParent().AddChild(search);
      var ownedSearch=search;
      search.TextChanged+=value=>
      {
       if(own!=generation||!IsOpen||!current()||!ReferenceEquals(search,ownedSearch))return;
       searchText=value;filterChanged=true;Present(lastStatus,shown,lastCanRead);
+     };
+     // NEW local focus transfer only; Enter does not activate a result or navigate.
+     search.TextSubmitted+=_=>
+     {
+      if(own!=generation||!IsOpen||!current()||!ReferenceEquals(search,ownedSearch)||
+       !GodotObject.IsInstanceValid(ownedSearch)||ownedSearch.IsQueuedForDeletion()||
+       GetViewport().GuiGetFocusOwner()!=ownedSearch)return;
+      FocusFirstSearchResult();
      };
      filterButton.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||shown is null||filterButton.Disabled)return;filterMode=NewRecordedQuestJournalFilter.Next(filterMode);filterChanged=true;Present(lastStatus,shown,lastCanRead);};
     }
@@ -142,6 +150,12 @@ public partial class NewRecordedQuestJournalView:Control
   if(!IsOpen||!current()||!ReferenceEquals(detailScroll,scroll)||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion())return;
   float page=Math.Max(1,scroll.Size.Y*.8f);
   scroll.SetOffset(key.Keycode switch{Key.Home=>0,Key.End=>scroll.Maximum,Key.Pageup=>scroll.Offset-page,_=>scroll.Offset+page});
+ }
+ void FocusFirstSearchResult()
+ {
+  var first=rowButtons.FirstOrDefault(button=>GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&
+   !button.Disabled&&button.IsVisibleInTree()&&IsAncestorOf(button));
+  first?.GrabFocus();
  }
  // Only reveals the focused row; it does not select, navigate or issue a request.
  void RevealListControl(Control row)
