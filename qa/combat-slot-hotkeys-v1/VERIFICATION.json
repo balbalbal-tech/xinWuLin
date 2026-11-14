@@ -1,0 +1,146 @@
+{
+  "base": "f9b65521",
+  "before": {
+    "client/UI/GameUi.CombatTestSkillHud.cs": "12bd9be073157c29190cb30ad0da3bb40e0f275d",
+    "client/UI/GameUi.CombatTestSkillInput.cs": "2e7ba1de2d43a6d974f5220dc0263eb6308a8854"
+  },
+  "runs": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T05:58:32.000987+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:58:32.847543+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T05:58:32.847565+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:58:33.747992+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T05:58:33.748013+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:58:33.813672+00:00"
+    }
+  ],
+  "inputs": {
+    "candidate/client/UI/GameUi.CombatTestSkillHud.cs": "76e942b9cfcc99aa6b321f44adfd941953e28b9e29679b95f6af1993e269ef97",
+    "candidate/client/UI/GameUi.CombatTestSkillInput.cs": "2f4696965c70501723848c6d26406d48ac80ce0a7852c0417b88125c5845553c",
+    "checks/UiFacade.cs": "1bf5c9aa31d42f555c10bd0ea145d606afcd91ac17e0396c1be2ecdb9d2181d6",
+    "checks/Checks.cs": "8d027c3e7f2dac42738ee52cda51a96a526928fcbda740d1a1e37e3b20cc7c2d",
+    "checks/PureFacade.cs": "50f3d89f3adad30eab52112aef33284818306c508fd42f6ff29725eb4d93888c",
+    "checks/Dispatch.cs": "2d619dde9101af2a2851fb128731f8af643cc06b7a4aedb8c4b782b2389aad68",
+    "checks/SharedDtos.cs": "0c00247eefaac84611886a06fb1796a05d7631d3d3d23b7cea2b53dd49c29d13",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235",
+    "before/client/Business/CombatTestSkillBook.cs": "44fb19fb242bbd035ab9c6f312635d5d59bf6fe695053de924c7e46bdcc71443"
+  },
+  "inputAudit": [
+    {
+      "path": "client/Main.cs",
+      "gitBlob": "b55716a1576cbc741027443d41bcbcd52540aece"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "gitBlob": "2dcf9555bf198c30811d81ea5136a3d5ddbaea08"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatSkills.cs",
+      "gitBlob": "fdb683bc49253d143ad2e302e1769f90078359ef"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTest.cs",
+      "gitBlob": "3f0066229d838cae859c2f8a8dcebeff1b6b6752"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestCancelInput.cs",
+      "gitBlob": "e67dfee6495bcc2e00986c5b2f49565ac202f740"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestItems.cs",
+      "gitBlob": "7968be5f6eb6887d856ccb8b9806a759e3a3c852"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "gitBlob": "a5cad6d74ec6d53c814b4c638e357df6164551a9"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileCombat.cs",
+      "gitBlob": "7623884d0813922b787a94899b86f1eb6657bdcf"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileCombatRebuild.cs",
+      "gitBlob": "01073b0da44210d46653b2dc62e9edb707124178"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileCombatShortcuts.cs",
+      "gitBlob": "68b94ec64dc9dcaa5205dd4c734a7d65a864da55"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileCombatTarget.cs",
+      "gitBlob": "412d89b431fcb8ce8f89f75f95a627216bcac476"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileEquipment.cs",
+      "gitBlob": "ebb038871e4e57cb0286e2a3eb2df049b761aa67"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileHeroLife.cs",
+      "gitBlob": "be63914e6c1b2ff405bad9eea10c86ac119545ff"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileLifeSkillJournal.cs",
+      "gitBlob": "bcb2b368c05b350df654d4b800a551ac45f95197"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileNpcInput.cs",
+      "gitBlob": "4d90cb3d3e58b865c62590b4b41a57beecb1b171"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileRemotePlayerSelection.cs",
+      "gitBlob": "9b67fc5bde28372a95eff511999de5dae89e4e4d"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileTaskJournal.cs",
+      "gitBlob": "53f7ce618ad05a82fb734b52a754dde8e080c580"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileTumoDemo.cs",
+      "gitBlob": "a96b139dc043df42cb97a9d8f0bb114042c366e1"
+    },
+    {
+      "path": "client/Business/BusinessMain.MobileTumoKeyboardInput.cs",
+      "gitBlob": "10623f841ac9995cb9abf25c2d12edbd47ac12f0"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "gitBlob": "33c6e9c2967d0837f8cfc3a55bde99471e5d9ad9"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCrafting.cs",
+      "gitBlob": "a70bc5582d369ae8726bc3552d10da4dedc6baf6"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryStorage.cs",
+      "gitBlob": "3de8149aff5bfdb30590b37b48579d3d5f3d49ae"
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "gitBlob": "c25f4921028faccecffa7d7fe5f821e88a50d6c8"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "gitBlob": "6aeecdb0e51832b42ca67f813ec20ec0887c8dde"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestItems.cs",
+      "gitBlob": "d3cb96d967ee7030314307f958a88c6578dc6f88"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillInput.cs",
+      "gitBlob": "2e7ba1de2d43a6d974f5220dc0263eb6308a8854"
+    }
+  ],
+  "godotApiExecuted": false,
+  "portableRunner": "syntax checked only"
+}

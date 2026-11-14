@@ -45,7 +45,7 @@ public partial class GameUi
             var gate = binding is null ? null : _combatTestSkillBook.Gate(binding.SkillId,binding.Level,CombatTestUiNow);
             bool enabled = CombatTestSkillsAvailable && gate?.CanCast == true && !ModalOpen;
             string text = skill is null ? $"快捷槽{i+1}：未绑定。点原技能按钮选择已学技能。" :
-                $"快捷槽{i+1} · {skill.Name} {binding!.Level}级\n{CombatTestExecutionText(skill)}\n武器：{skill.WeaponRequirement}\n"+
+                $"快捷槽{i+1}（主键盘{i+1}，无修饰键） · {skill.Name} {binding!.Level}级\n{CombatTestExecutionText(skill)}\n武器：{skill.WeaponRequirement}\n"+
                 (_combatTestSkillSuspended ? "等待服务器同步" : gate!.Reason)+"\n"+CombatTestIconDescription(skill);
             slot.TooltipText = text;
             foreach (var button in Tree(slot).OfType<Button>()) { button.Disabled = !enabled; button.TooltipText = text; }
@@ -69,6 +69,23 @@ public partial class GameUi
             if (SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$SpellCD") is {} cd)
             { cd.Fill=gate is {DurationMs:>0} ? (float)Math.Clamp(remaining/(double)gate.DurationMs,0,1) : 0; cd.QueueRedraw(); }
         }
+    }
+    // NEW desktop number shortcuts and original mouse senders share this exact gate.
+    private bool CurrentCombatTestHudSlot(int index,long epoch,SourcePrefabView source,Control slot)
+        => index>=0 && index<_combatTestSlots.Length && epoch==_combatTestHudEpoch &&
+           ReferenceEquals(source,_combatTestHudOwner) && ReferenceEquals(source,_ordinarySkillBar) &&
+           ReferenceEquals(slot,_combatTestSlots[index]) && GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion() &&
+           GodotObject.IsInstanceValid(source) && !source.IsQueuedForDeletion() &&
+           GodotObject.IsInstanceValid(slot) && !slot.IsQueuedForDeletion() && slot.IsVisibleInTree() &&
+           _combatTestHudGroup is{} group && GodotObject.IsInstanceValid(group) && group.IsVisibleInTree() &&
+           Page=="adventure" && !ModalOpen && CombatTestSkillsAvailable;
+    private void DispatchCombatTestHudSlot(int index,long epoch,SourcePrefabView source,Control slot)
+    {
+        if(!CurrentCombatTestHudSlot(index,epoch,source,slot) ||
+            !Tree(slot).OfType<Button>().Any(b=>GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&b.IsVisibleInTree()&&!b.Disabled))return;
+        if(!_combatTestSkillBook.TryCast(index,CombatTestUiNow,out var cast) || cast is null)return;
+        RefreshCombatTestSkillsHud();
+        CombatTestSkillCastRequested?.Invoke(cast.SkillId,cast.Level);
     }
     private void EnsureCombatTestSkillHud()
     {
@@ -109,9 +126,7 @@ public partial class GameUi
                 {
                     if(token!=_combatTestHudEpoch || !ReferenceEquals(source,_combatTestHudOwner) || !ReferenceEquals(slot,_combatTestSlots[slotIndex]) ||
                         !GodotObject.IsInstanceValid(slot) || !slot.IsVisibleInTree() || !button.IsVisibleInTree() || button.Disabled || !CombatTestSkillsAvailable || ModalOpen || Page!="adventure") return;
-                    if(!_combatTestSkillBook.TryCast(slotIndex,CombatTestUiNow,out var cast) || cast is null) return;
-                    RefreshCombatTestSkillsHud();
-                    CombatTestSkillCastRequested?.Invoke(cast.SkillId,cast.Level);
+                    DispatchCombatTestHudSlot(slotIndex,token,source,slot);
                 };
                 button.Name=alias++==0?"CombatTestCastSlot"+(i+1):"CombatTestCastSlot"+(i+1)+"Alias"+alias;
                 button.MouseFilter=MouseFilterEnum.Stop; button.FocusMode=FocusModeEnum.None; button.Pressed+=click;

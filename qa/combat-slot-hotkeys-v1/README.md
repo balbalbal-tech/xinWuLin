@@ -1,0 +1,13 @@
+# NEW legacy CombatTest desktop slot shortcuts
+
+Main keyboard logical 1–9 activates the currently bound slot through the same `DispatchCombatTestHudSlot` as its original mouse sender. `CombatTestSkillBook.TryCast` remains the single pending/learned/executable/cooldown gate and sets pending before the unchanged event. The existing controller approach/reply chain revalidates authority. No network operation, capability, cost, backend flag or CostPoint behavior is added.
+
+Only a pressed, non-echo, unmodified key is handled; text focus, modal/non-adventure, hidden/retired/queued HUD, stale epoch/source/slot and unavailable sender fail closed. Empty or rejected active slots consume the number without issuing an event. A new press reads the current binding, not a captured prior skill/level. No keypad mapping, hold-to-repeat, movement automation or default attack is added. Slot tooltips identify the number shortcut. Existing Escape handling remains.
+
+Conflict audit at f9b65521: directory-enumerated 187 BusinessMain.* / GameUi.* files all read with exact blob matches, plus Main.cs/project.godot. 26 contained keyboard-related input. The ordinary Main world 1–4 controls require page `world`; Mobile shortcuts use 1–6 but BusinessMain routes Mobile early and returns before legacy CombatTest. The existing CombatTest hook runs only under CombatTestOwner and routes item shortcuts first; these use I/F3/F4/Escape, not numbers. TextFocused checks LineEdit/TextEdit (including chat). project.godot contains no custom InputMap. Code search returned empty and was not used to prove absence. This is a scoped entry-path audit, not a claim that all project modes have no numeric keys.
+
+This independent candidate is based on actual f9b65521 HUD and input; it contains neither the separately blocked range HUD tooltip insertion nor its range wording change.
+
+Verification: actual Input partial + extracted actual current/dispatch methods + real SkillBook ran against controlled fake Godot input/visibility facades. Verified 1–9, shared mouse/key pending, modifier/echo/focus/modal/lifetime rejection, unavailable sender, stale gates and current binding. Complete actual HUD+Input compiled against official GodotSharp 4.6.3 with explicit outer prefab/GameUi fixtures. Only unused-fixture-field warnings. No actual Godot artifact executed, native keyboard acceptance/full client/live server not tested.
+
+Run `python qa/combat-slot-hotkeys-v1/run.py SDK_ROOT GODOTSHARP_DLL` (SDK 8.0.428 and net8 ref/runtime 8.0.34). Reuses committed combat-skill-record-v1 Global/SharedDtos. Portable runner is syntax-checked only; recorded execution used the equivalent local frozen response files. Do not equate these controlled checks with native input acceptance.

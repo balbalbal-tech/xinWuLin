@@ -14,9 +14,19 @@ public partial class GameUi
     }
     public bool CombatTestSkillsInput(InputEvent input)
     {
-        if(Page!="adventure"||TextFocused||input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}||!CombatTestSkillsOpen)return false;
-        if(_combatTestChoice is{} choice&&GodotObject.IsInstanceValid(choice)&&choice.Visible)choice.Visible=false;
-        else CloseModal();
-        return true;
+        if(Page!="adventure"||TextFocused||input is not InputEventKey{Pressed:true,Echo:false} key)return false;
+        if(key.Keycode==Key.Escape&&CombatTestSkillsOpen)
+        {
+            if(_combatTestChoice is{} choice&&GodotObject.IsInstanceValid(choice)&&choice.Visible)choice.Visible=false;
+            else CloseModal();
+            return true;
+        }
+        if(key.CtrlPressed||key.AltPressed||key.ShiftPressed||key.MetaPressed)return false;
+        int index=key.Keycode switch
+        {Key.Key1=>0,Key.Key2=>1,Key.Key3=>2,Key.Key4=>3,Key.Key5=>4,Key.Key6=>5,Key.Key7=>6,Key.Key8=>7,Key.Key9=>8,_=>-1};
+        if(index<0 || _combatTestHudOwner is not{} owner || _combatTestSlots[index] is not{} slot ||
+            !CurrentCombatTestHudSlot(index,_combatTestHudEpoch,owner,slot))return false;
+        DispatchCombatTestHudSlot(index,_combatTestHudEpoch,owner,slot);
+        return true; // The current HUD owns this key even if its existing cast gate rejects it.
     }
 }
