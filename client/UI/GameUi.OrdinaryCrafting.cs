@@ -125,7 +125,7 @@ public partial class GameUi
             displayStatus += "\n" + cancelled;
             status += "\n" + cancelled;
         }
-        OrdinaryCraftingText=$"家传技艺 · 窝头\n精力 {state?.AvailableStamina.ToString()??"—"}/{state?.MaximumStamina.ToString()??"—"} · 消耗2\n{status}";
+        OrdinaryCraftingText=$"家传技艺 · 窝头\n精力 {state?.AvailableStamina.ToString()??"—"}/{state?.MaximumStamina.ToString()??"—"} · 消耗2\n{status}"+"\n"+OrdinaryCraftingRecipeInfo(state,busy,fresh);
         if(!OrdinaryCraftingOpen || _craftingPanel is not {} p || !GodotObject.IsInstanceValid(p)) return;
         p.SetText("$JingliValue",state is null?"2 / —":$"2 / {state.AvailableStamina}");
         p.SetText("getexp","经验 +"+(state?.Recipe.ExperienceGain.ToString()??"—"));
@@ -145,6 +145,22 @@ public partial class GameUi
             if(p.Object(action) is {} owner && p.Component<Button>(action) is {} button) owner.Modulate=button.Disabled?new Color(.48f,.48f,.48f,1):Colors.White;
         if(p.Object("$JingliAndjingduSlider") is {} slider) slider.TooltipText=OrdinaryCraftingText;
         p.SetFill("$JingliAndjingduSlider/shulian",state is null||state.MaximumStamina<=0?0:state.AvailableStamina/(double)state.MaximumStamina);
+    }
+    // NEW read-only detail: the existing exact policy/recipe gate supplies identity.
+    // Fresh is the controller's saved/current view; never show old values while a request is pending.
+    private static string OrdinaryCraftingRecipeInfo(OrdinaryCraftingState? state,bool busy,bool fresh)
+    {
+        if(busy||!fresh||!Business.OrdinaryCraftingQueue.Known(state))
+            return "配方详情待确认；不显示旧配方数值。";
+        var recipe=state!.Recipe;
+        return $"已确认配方：{recipe.Name} · {recipe.FamilyName}\n"+
+            $"已学等级 {recipe.KnownLevel} / 配方要求 {recipe.RequiredLevel}\n"+
+            $"每件消耗精力 {recipe.StaminaCost} · 经验增加 {recipe.ExperienceGain}\n"+
+            $"当前耗时 {recipe.DurationMs} 毫秒（NEW规则）\n"+
+            $"原表 MakeTime {recipe.SourceMakeTime}：单位未知，不换算为秒\n"+
+            $"产物重量 {recipe.OutputWeight} · 原表最大叠加 {recipe.OutputMaximumStack}\n"+
+            "当前NEW规则逐件入包，不合并堆叠；原表上限不代表当前堆叠能力。\n"+
+            "材料明细未随当前合同提供；说明不改变制造资格，以服务器确认为准。";
     }
     private bool CurrentCraftingPanel(SourcePrefabView panel) => OrdinaryCraftingQueueView && ReferenceEquals(_craftingPanel,panel) &&
         GodotObject.IsInstanceValid(panel) && !panel.IsQueuedForDeletion();
