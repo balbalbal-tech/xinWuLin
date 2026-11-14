@@ -15,6 +15,10 @@ public partial class BusinessMain
     private void InitializeCombatTestSkillUi()
     {
         _ui.CombatTestPrepareDirectoryCast = PrepareCombatTestDirectoryCast;
+        _ui.CombatTestClickPreferenceContext = () =>
+            _authenticated&&!_leaving&&CombatTestOwner&&_adventure is{} adventure&&_combatTestState is { Enabled:true,Combat:{} combat } state&&_adventureMovement is{} movement
+            ? $"{_authenticationGeneration}:{adventure.LoadEpoch}:{_combatTestStateMapEpoch}:{combat.Epoch}:{state.CharacterId}:{state.Generation}:{movement.Session}"
+            : "";
         _ui.CombatTestSkillRangeRequested += RequestCombatTestSkillRange;
         _ui.CombatTestSkillRangeView = DescribeCombatTestSkillRange;
         _ui.CombatTestSkillCastRequested += (skill, level) =>

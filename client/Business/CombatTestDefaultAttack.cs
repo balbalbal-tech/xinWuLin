@@ -12,7 +12,7 @@ internal static class CombatTestDefaultAttack
 
     internal static bool TryChoose(IReadOnlyList<CombatTestSkillView>? completeSkills,
         IReadOnlyList<CombatTestSkillBinding?> bindings, int weaponType,
-        out CombatTestAttackChoice? choice, out string reason)
+        out CombatTestAttackChoice? choice, out string reason, CombatTestSkillBinding? preferred = null)
     {
         choice = null;
         reason = "等待服务器完整已学技能同步";
@@ -24,6 +24,12 @@ internal static class CombatTestDefaultAttack
             CombatTestSkillBook.IsSingleImpact(s.SkillId,s.ExecutionKind) && CombatTestSkillBook.SupportsLevel(s.SkillId,s.ExecutionKind,level) && level >= 1 && level <= s.Level &&
             level <= s.MaximumExecutableLevel && WeaponAllowed(s.WeaponRequirementMask, weaponType);
         var byId = completeSkills.ToDictionary(s => s.SkillId);
+        if(preferred is{} selected)
+        {
+            if(!byId.TryGetValue(selected.SkillId,out var skill)||!Eligible(skill,selected.Level))
+            {reason="选定的点击攻击技能当前不可执行或武器不符；不会自动换技能。请重新选择或恢复自动选择。";return false;}
+            choice=new(skill.SkillId,selected.Level,skill.Name,"explicit_session_click_preference");reason="";return true;
+        }
         foreach (var binding in bindings)
             if (binding is { } b && byId.TryGetValue(b.SkillId, out var skill) && Eligible(skill, b.Level))
             { choice = new(skill.SkillId, b.Level, skill.Name, "compatible_player_binding"); reason = ""; return true; }

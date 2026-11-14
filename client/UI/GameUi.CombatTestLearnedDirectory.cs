@@ -39,6 +39,7 @@ public partial class GameUi
         _combatTestDirectoryPanel=panel;_combatTestDirectoryBody=body;_combatTestDirectorySearch=search;_combatTestDirectorySkills=skills;
         _combatTestDirectoryLevel=level;_combatTestDirectorySlot=slot;_combatTestDirectoryText=text;_combatTestDirectoryBind=bind;
         _combatTestDirectoryCast=cast;
+        AddCombatTestClickPreference(body,panel);
         _combatTestDirectoryFilter=filter;_combatTestDirectoryCount=count;
         _combatTestDirectoryEpoch=-1;_combatTestDirectorySkillId=0;slot.Select(0);
         bool Current()=>ReferenceEquals(_combatTestDirectoryPanel,panel)&&CombatTestPanelCurrent(panel);
@@ -96,8 +97,9 @@ public partial class GameUi
             level.MaxValue=Math.Max(1,skill?.Level??1);
             if(changed)level.Value=Math.Min(skill?.Level??1,skill?.MaximumExecutableLevel??1);
             skills.Disabled=!available||skills.ItemCount==0;level.Editable=available&&skill is not null;slot.Disabled=!available;
-            if(skill is null){text.Text=available?"没有匹配的已确认技能；不会从原版目录补造已学项。":"等待当前角色技能同步；目录不可操作。";return;}
+            if(skill is null){RefreshCombatTestClickPreference(panel,null,0,_combatTestSkillBook.Epoch,view);text.Text=available?"没有匹配的已确认技能；不会从原版目录补造已学项。":"等待当前角色技能同步；目录不可操作。";return;}
             int selectedLevel=(int)level.Value,selectedSlot=slot.Selected;long epoch=_combatTestSkillBook.Epoch;
+            RefreshCombatTestClickPreference(panel,skill,selectedLevel,epoch,view);
             var previousBinding=selectedSlot>=0&&selectedSlot<CombatTestSkillBook.SlotCount?_combatTestSkillBook.Bindings[selectedSlot]:null;
             text.Text="服务器已学："+skill.Name+"（GS"+id+"）\n"+CombatTestExecutionText(skill)+"\n"+CombatTestIconDescription(skill)+
                 "\n文字目录不是原版技能槽；绑定仅本会话，不等于当前可施放，不取消已发操作。";

@@ -1,0 +1,45 @@
+{
+  "base": "04fe27af26e769c0c00774b4de747d090c6daa35",
+  "pure": {
+    "stages": [
+      {
+        "stage": "pure-compile",
+        "start": "2026-11-14T12:05:33.357498+00:00",
+        "end": "2026-11-14T12:05:34.174826+00:00",
+        "code": 0,
+        "pid": 7
+      },
+      {
+        "stage": "pure-run",
+        "start": "2026-11-14T12:05:34.174936+00:00",
+        "end": "2026-11-14T12:05:34.289674+00:00",
+        "code": 0,
+        "pid": 32
+      }
+    ],
+    "pinsUnchanged": true
+  },
+  "purePins": 170,
+  "pureScope": "actual four local domain sources and Shared; no application/native execution",
+  "fullClient": {
+    "stages": [
+      {
+        "stage": "Client",
+        "start": "2026-11-14T12:05:34.393181+00:00",
+        "end": "2026-11-14T12:06:31.911552+00:00",
+        "code": 0,
+        "pid": 39
+      }
+    ],
+    "changed_inputs": [],
+    "outputs": {
+      "Jianxia2.Client.dll": "7542f1c2aead418ff049952fff12536f42efe07c3c5104fa0bf7b5548c079eaa"
+    }
+  },
+  "sourceEntries": 1616,
+  "realSources": 1614,
+  "auxiliarySources": 2,
+  "inputPins": 1786,
+  "nativeExecuted": false,
+  "scope": "published04fe + six production sources; no held slot/Fuhu/staged/NPC dependencies"
+}

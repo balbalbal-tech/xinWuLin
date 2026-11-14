@@ -38,7 +38,7 @@ public partial class BusinessMain
             ? CombatTestLegacySkillSync ? _combatTestSkillPages.Complete
                 : IndependentSkillSyncReady ? _combatTestLearnedById.Values.ToArray() : null
             : null;
-        if (!CombatTestDefaultAttack.TryChoose(complete, _ui.CombatTestSkillBindings, state.EquippedWeaponType, out var choice, out reason))
+        if (!CombatTestDefaultAttack.TryChoose(complete, _ui.CombatTestSkillBindings, state.EquippedWeaponType, out var choice, out reason, _ui.CombatTestClickPreference))
         { _ui.SetAdventureNotice(reason, true); return; }
         if (!CombatTestSkillResourcesReady(state, out reason))
         { _ui.SetAdventureNotice(reason, true); return; }
