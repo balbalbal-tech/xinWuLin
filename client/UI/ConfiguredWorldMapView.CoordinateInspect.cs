@@ -71,13 +71,28 @@ public partial class ConfiguredWorldMapView
             hint.Text=$"已填入地图 {mapId} 静态目录：{entity?.Name??portal!.Name} [{entity?.SpawnId??portal!.SpawnId}]。仅草稿，尚未定位；不代表玩家或实体的实时位置，不移动或传送。";
             return true;
         };
-        _coordinateInspectFocus=()=>Current(generation)&&Live(x)&&Live(z)&&(x.HasFocus()||z.HasFocus());
+        (double X,double Z)? confirmedNote=null;
+        var noteRow=new HFlowContainer();content.AddChild(noteRow);
+        var noteName=new LineEdit{Name="WorldMapPlaceNoteName",PlaceholderText="地点便签名称（1–24字）",MaxLength=24,CustomMinimumSize=new(160,0)};noteRow.AddChild(noteName);
+        var saveNote=new Button{Text="保存已定位坐标为便签",Disabled=true,FocusMode=FocusModeEnum.All};noteRow.AddChild(saveNote);
+        saveNote.TooltipText="先成功仅定位底图，再保存该次校准坐标；不会采用之后尚未定位的输入。最多8项，关闭清空。";
+        saveNote.Pressed+=()=>
+        {
+            if(!CurrentInputs()||!Live(noteName)||!Live(saveNote)||saveNote.Disabled||confirmedNote is not{} value)return;
+            _placeNotes.Bind(catalog,owner,currentMap);
+            if(!_placeNotes.TryAdd(catalog,owner,currentMap,projection.MapId,noteName.Text,value.X,value.Z,out string reason)){hint.Text=reason;return;}
+            BuildWindow();
+        };
+        _coordinateInspectFocus=()=>Current(generation)&&Live(x)&&Live(z)&&((x.HasFocus()||z.HasFocus())||(Live(noteName)&&noteName.HasFocus()));
+        noteName.FocusExited+=()=>QueuePendingResize(generation);
         x.FocusExited+=()=>QueuePendingResize(generation);z.FocusExited+=()=>QueuePendingResize(generation);
         locate.Pressed+=()=>
         {
             if(!CurrentInputs())return;
             if(!WorldMapCoordinateInspect.TryLocate(projection,x.Text,z.Text,size.X,size.Y,scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target,out string reason))
             {hint.Text=$"地图 {projection.MapId}：{reason} 未更新现有标记。";return;}
+            confirmedNote=(double.Parse(x.Text,System.Globalization.CultureInfo.InvariantCulture),double.Parse(z.Text,System.Globalization.CultureInfo.InvariantCulture));
+            saveNote.Disabled=false;
             RetireRouteFirstLocation();ClearRuntimeMonsterSelection();
             scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
             marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;marker.Visible=true;

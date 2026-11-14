@@ -1,0 +1,71 @@
+{
+  "base": "04fe27af26e769c0c00774b4de747d090c6daa35",
+  "production": [
+    {
+      "path": "client/UI/ConfiguredWorldMapView.CoordinateInspect.cs",
+      "sha256": "ebd566dde234d95d8ba11ee7e736f32bcc99c8796070dc51583755f398a3a46b",
+      "blob": "31421f69a4ed70b6c6eb695e9a235fa43d0c9792",
+      "before_blob": "3586eb1ad8723460849ad778c046238852e9c443"
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.PlaceNotes.cs",
+      "sha256": "3aca006859060a80c74f85d95a35b5b0c19d5e818c7b46c4d71d3376bed89d6d",
+      "blob": "2bcfc9b3267c938a9880282a08fc937948082e41",
+      "before_blob": null
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "sha256": "9f76ecb79517ac5beeb8b60d40da81acc1a30af5f52c4c4e99b2da03ca3095a8",
+      "blob": "2c6d8c52fe36544150c9cf08b154c03979bdd6b1",
+      "before_blob": "83ae836342cc713b0c902c58cd036b94956fed47"
+    },
+    {
+      "path": "client/UI/WorldMapPlaceNotes.cs",
+      "sha256": "89b57f68cf5b8cf245cefb15ec7492cb0eafaa618d692e9a2125ee41fae01126",
+      "blob": "16befd934ad4b07fb851e851a62fb55c2da9fa4a",
+      "before_blob": null
+    }
+  ],
+  "result": {
+    "started_utc": "2026-11-14T12:02:42.740106+00:00",
+    "elapsed_seconds": 2.3168602910009213,
+    "assemblies": [
+      {
+        "assembly": "PureCompile",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "PureRun",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "MapClass",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true,
+    "API_artifact_executed": false,
+    "pure_model_executed": true
+  },
+  "map_type_inputs": 55,
+  "real_view_partials": 28,
+  "external_boundary": "SourcePrefabView.Descendants only; throws if executed",
+  "pins": 223,
+  "input_manifest_sha256": "738c57b913ceab84eb5dfab1f392e40646f507dc4437c8d476ce13a07a01f4b0",
+  "compile_diagnostics": {
+    "warnings": 0,
+    "errors": 0,
+    "info": 0
+  },
+  "pure_stdout": "PASS bounded window notes: validation, dedup, capacity, identity deletion, scope and clear; no Godot execution\n",
+  "native_run": false
+}

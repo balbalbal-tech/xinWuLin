@@ -125,9 +125,10 @@ public partial class ConfiguredWorldMapView : Control
             BuildWindow();
         }).CallDeferred();
     }
-    public override void _ExitTree() { ClearCoordinateInspectDraft(); _portalIntentRead=null; _currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
+    public override void _ExitTree() { ClearPlaceNotes(); ClearCoordinateInspectDraft(); _portalIntentRead=null; _currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
+        if(!ReferenceEquals(catalog,_state.Catalog))ClearPlaceNotes();
         ClearCoordinateInspectDraft();
         ResetNpcMarkerLayer();BeginSourcePointCatalogBinding();
         bool wasOpen = IsOpen;
@@ -139,7 +140,7 @@ public partial class ConfiguredWorldMapView : Control
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
     {
         bool wasOpen = IsOpen;
-        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){ClearCoordinateInspectDraft();ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;RetireMapFacingOwner();}
+        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){ClearPlaceNotes();ClearCoordinateInspectDraft();ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;RetireMapFacingOwner();}
         if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch)ChangeSourcePointLocationOwner();
         RetireInvalidPointLocation(mapId, x, z, ownerEpoch);
         _state.SetLocation(mapId, x, z, ownerEpoch);
@@ -151,11 +152,13 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
+        ClearPlaceNotes();
         ClearCoordinateInspectDraft();
         ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;_detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
+        ClearPlaceNotes();
         ClearCoordinateInspectDraft();
         RetireSourcePointIntents();
         bool wasOpen = IsOpen; ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
@@ -255,6 +258,7 @@ public partial class ConfiguredWorldMapView : Control
             returnRow.AddChild(returnCurrent);
         }
         BuildBrowseHistory(column,generation,catalog);
+        BuildPlaceNotes(column,generation,catalog);
         CreatePortalIntentNotice(column);
         BuildReadOnlyItinerary(column,generation,catalog);
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);
