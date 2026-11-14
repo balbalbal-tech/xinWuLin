@@ -1,0 +1,44 @@
+{
+  "base": "c438df3931f6e1997a5f9830beac3b79bca80eb7",
+  "before": [
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "sha": "63c9f6b1791ec8b3aa0866288dbedc0afbf72275"
+    }
+  ],
+  "run": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T05:27:06.052001+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:27:06.749596+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T05:27:06.749620+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:27:06.802912+00:00"
+    }
+  ],
+  "inputs": {
+    "candidate/server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "52b0b52933dd167b2e9f5aa4497edf0675b1bae98caa18e662d9ea196e739fff",
+    "candidate/server-business/Online/FieldAi/NewFieldPathCornerStep.cs": "7bc3e04e31e079713d98de104a20d6e0adc3e03482e74d1d06ef1b33621a44fb",
+    "checks/BeforeMover.cs": "7c77c15fa1dfffa0977af1a5ed952f52c16ffd0f73f936e6f58e2a21c1f29de5",
+    "checks/Checks.cs": "cb3a5c22418a8da9c18c8e4a945f0a7901cdb30c1454efe0a485f9ca45ab8210",
+    "checks/Facade.cs": "524b048645e0709da3295abe63d6c6edb478c8522fd2eb72bb03df8994acf727",
+    "checks/AfterMover.cs": "89e49aadb7dfa6655bae13c4a177b2df04b24542ab799071ad37ed4c9c10f66b",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235"
+  },
+  "methods": {
+    "before": {
+      "sourceSha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db",
+      "methodSha256": "14b5e8958e64f68552a74cbffaffa43f402defcfe436911ab450fc1c3f8d42a1"
+    },
+    "candidate": {
+      "sourceSha256": "52b0b52933dd167b2e9f5aa4497edf0675b1bae98caa18e662d9ea196e739fff",
+      "methodSha256": "aec23f6452309c5dea6fa9308499cf894288a25882d7d5ec11ff9aa4119896f9"
+    }
+  },
+  "scope": "Production helper + exact before/after TryMove method extraction, access modifier private->internal only. Outer slot/nav/bump facades. No full controller/server compile, real map, Core, Host, Auth, Store, Godot or networking executed.",
+  "reproduction": "New portable runner syntax checked only; source/test inputs copied from passing fresh window."
+}

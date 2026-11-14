@@ -202,12 +202,11 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             length+=Distance(x,z,p.X,p.Z);if(length>settings.Leash*4)return false;x=p.X;z=p.Z;
         }
         if(Distance(x,z,tx,tz)>0.001)return false;
-        x=slot.X;z=slot.Z;
-        foreach(var p in route)
-        {
-            double d=Distance(x,z,p.X,p.Z);if(d<=budget){x=p.X;z=p.Z;budget-=d;}
-            else {if(d>0){x+=(p.X-x)*budget/d;z+=(p.Z-z)*budget/d;}break;}
-        }
+        // Do not consume across a corner and then reject the whole safe route because
+        // its start-to-end chord cuts an obstacle. Keep the last directly reachable
+        // waypoint; straight paths keep their budget and unused corner budget is discarded.
+        if(!NewFieldPathCornerStep.TryStep(slot.X,slot.Z,route.Select(p=>(p.X,p.Z)),budget,
+            (nextX,nextZ)=>navigation.ContainsSegment(mapId,slot.X,slot.Z,nextX,nextZ),out x,out z))return false;
         if(!navigation.ContainsSegment(mapId,slot.X,slot.Z,x,z))return false;
         if(x!=slot.X||z!=slot.Z){slot.X=x;slot.Z=z;Bump(slot);}return true;
     }
