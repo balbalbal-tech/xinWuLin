@@ -17,15 +17,18 @@ public partial class NewRecordedQuestJournalView:Control
  uint? selected=>selection.Selected;
  Func<bool> current=()=>false;Func<uint,string> title=_=>"";Action read=()=>{},dismiss=()=>{};
  Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool> canNavigate=(_,_)=>false;
+ Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool> canPreviewMap=(_,_)=>false;
+ Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow> previewMap=(_,_)=>{};Button? mapPreview;
+ NewRecordedQuestLogReply? mapProof;NewRecordedQuestLogRow? mapRow;
  Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow> navigate=(_,_)=>{};Button? destination;
  Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string> unavailableReason=(_,_)=>"";string navigationHelp="";
  Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string> rewardDescription=(_,_)=>"";
  Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string> destinationDescription=(_,_)=>"";
  public bool IsOpen=>source is not null&&Visible;
  public override void _Ready(){SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);MouseFilter=MouseFilterEnum.Stop;Hide();}
- public void Open(Func<bool> valid,Func<uint,string> name,Action reload,Action close,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool>? allowed=null,Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow>? go=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string>? blockedReason=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string>? describeDestination=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string>? describeReward=null)
+ public void Open(Func<bool> valid,Func<uint,string> name,Action reload,Action close,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool>? allowed=null,Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow>? go=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string>? blockedReason=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string>? describeDestination=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string>? describeReward=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool>? mapAllowed=null,Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow>? showMap=null)
  {
-  Retire();current=valid;title=name;read=reload;dismiss=close;canNavigate=allowed??((_,_)=>false);navigate=go??((_,_)=>{});unavailableReason=blockedReason??((_,_)=>"");destinationDescription=describeDestination??((_,_)=>"");rewardDescription=describeReward??((_,_)=>"");long own=generation;
+  Retire();current=valid;title=name;read=reload;dismiss=close;canNavigate=allowed??((_,_)=>false);navigate=go??((_,_)=>{});unavailableReason=blockedReason??((_,_)=>"");destinationDescription=describeDestination??((_,_)=>"");rewardDescription=describeReward??((_,_)=>"");canPreviewMap=mapAllowed??((_,_)=>false);previewMap=showMap??((_,_)=>{});long own=generation;
   try
   {
    source=SourcePrefabView.Create(this,"LegacyQuestListForm",exclusiveTextureLifetime:true);source.ShowRoot();source.SetLegacyLayerOffset(1500);
@@ -72,6 +75,17 @@ public partial class NewRecordedQuestJournalView:Control
    }
    grid=source.Object("$Grid?")??throw new InvalidDataException("journal_source_grid");template=source.GridTemplate(grid)??throw new InvalidDataException("journal_source_template");template.Hide();
    source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.FocusMode=FocusModeEnum.All;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。日志持有键盘焦点时，PageUp/PageDown滚动详情，Home/End到详情首尾；不导航或执行任务。";
+   // Share the retained refresh footer region, without creating another task action.
+   var footerOwner=(Control)(source.Object("$giveUpBtn")?.GetParent()??refresh.GetParent());
+   var footerBounds=SourcePrefabView.BoundsIn(refresh,footerOwner);
+   source.Object("$giveUpBtn")?.Hide();refresh.Hide();
+   var footer=new HBoxContainer{Name="SourceQuestJournalReadFooter",Position=footerBounds.Position,Size=footerBounds.Size};footerOwner.AddChild(footer);
+   refresh=new Button{Text="刷新记录",FocusMode=FocusModeEnum.All,SizeFlagsHorizontal=SizeFlags.ExpandFill,ClipText=true,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis};footer.AddChild(refresh);
+   refresh.TooltipText="显式只读刷新，不放弃、接取或提交任务。";
+   refresh.Pressed+=()=>{if(own==generation&&IsOpen&&current()&&!refresh.Disabled)read();};
+   mapPreview=new Button{Name="SourceQuestJournalMapPreview",Text="地图查看",FocusMode=FocusModeEnum.All,SizeFlagsHorizontal=SizeFlags.ExpandFill,ClipText=true,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,Disabled=true};footer.AddChild(mapPreview);
+   mapPreview.TooltipText="仅查看当前记录对应的来源NPC配置点，不走路、传送、接取或提交。已接取的击杀/地点目标暂不支持此入口。";
+
    closeButton=source.Bind("$closeBtn",()=>{if(own==generation&&IsOpen)dismiss();},"SourceQuestJournalClose")??throw new InvalidDataException("journal_source_close");closeButton.Disabled=false;closeButton.FocusMode=FocusModeEnum.All;
    if(source.Object("Scroll View") is{} left)listScroll=source.MakePanelScroll(left,"SourceQuestJournalListScroll",true);
    if(source.Object("$rightScrollView") is{} right)detailScroll=source.MakePanelScroll(right,"SourceQuestJournalDetailScroll",true);
@@ -177,7 +191,7 @@ public partial class NewRecordedQuestJournalView:Control
  }
  void UpdateKeyboardFocus(bool hadFocus)
  {
-  var buttons=new[]{filterButton}.OfType<Button>().Concat(rowButtons).Concat(new[]{destination,refresh,closeButton}.OfType<Button>()).Where(b=>!b.Disabled&&b.IsVisibleInTree()).Cast<Control>().Concat(search is{} input&&input.IsVisibleInTree()?new Control[]{input}:Array.Empty<Control>()).ToArray();
+  var buttons=new[]{filterButton}.OfType<Button>().Concat(rowButtons).Concat(new[]{destination,mapPreview,refresh,closeButton}.OfType<Button>()).Where(b=>!b.Disabled&&b.IsVisibleInTree()).Cast<Control>().Concat(search is{} input&&input.IsVisibleInTree()?new Control[]{input}:Array.Empty<Control>()).ToArray();
   for(int i=0;i<buttons.Length;i++)
   {
    // NEW keyboard-only focus outline; retained source sprites are unchanged.
@@ -193,6 +207,20 @@ public partial class NewRecordedQuestJournalView:Control
   double amount=Math.Floor(seconds<60?seconds:seconds/60);
   return "本次显示已持续 "+amount.ToString("0",System.Globalization.CultureInfo.InvariantCulture)+(seconds<60?" 秒":" 分钟")+"；非实时状态。\n";
  }
+ void BindMapPreview(NewRecordedQuestLogReply? proof,NewRecordedQuestLogRow? row)
+ {
+  if(mapPreview is null||ReferenceEquals(mapProof,proof)&&ReferenceEquals(mapRow,row))return;
+  mapProof=proof;mapRow=row;
+  var button=mapPreview;long own=generation;
+  foreach(var link in button.GetSignalConnectionList(Button.SignalName.Pressed))button.Disconnect(Button.SignalName.Pressed,(Callable)link["callable"]);
+  if(proof is null||row is null)return;
+  button.Pressed+=()=>
+  {
+   if(own!=generation||!IsOpen||!ReferenceEquals(mapPreview,button)||button.Disabled||!current()||
+    !ReferenceEquals(shown,proof)||!ReferenceEquals(mapProof,proof)||!ReferenceEquals(mapRow,row)||selected!=row.QuestId||!canPreviewMap(proof,row))return;
+   previewMap(proof,row);
+  };
+ }
  void RenderDetail(string status)
  {
   if(source is null)return;var item=shown?.Rows.SingleOrDefault(x=>x.QuestId==selected);
@@ -200,6 +228,8 @@ public partial class NewRecordedQuestJournalView:Control
   // The retained row's authored selection marker starts active. Match it to
   // the same selected task that supplies the details, including after refresh.
   foreach(var entry in selectionMarkers)entry.Marker.Visible=entry.QuestId==selected;
+  BindMapPreview(shown,item);
+  if(mapPreview is not null)mapPreview.Disabled=shown is null||item is null||!canPreviewMap(shown,item);
   bool navigable=shown is not null&&item is not null&&canNavigate(shown,item);if(destination is not null)destination.Disabled=!navigable;
   string blocked=!navigable&&shown is not null&&item is not null?unavailableReason(shown,item):"";
   if(destination is not null)destination.TooltipText=blocked.Length>0?"暂不能前往："+blocked:navigationHelp;
@@ -219,6 +249,6 @@ public partial class NewRecordedQuestJournalView:Control
    if(changedTask&&IsOpen&&ReferenceEquals(detailScroll,scroll))scroll.SetOffset(0);
   }
  }
- public void Retire(){generation++;shown=null;shownSince=null;selection.Clear();ClearRows();listScroll=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;filterButton=null;search=null;searchText="";filterMode=NewRecordedQuestJournalFilterMode.All;filterChanged=false;lastStatus="Unknown";lastCanRead=false;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";rewardDescription=(_,_)=>"";navigationHelp="";if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
- public override void _ExitTree(){search=null;searchText="";generation++;shownSince=null;selection.Clear();source=null;listScroll=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";rewardDescription=(_,_)=>"";navigationHelp="";}
+ public void Retire(){generation++;shown=null;shownSince=null;selection.Clear();ClearRows();listScroll=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;filterButton=null;search=null;searchText="";filterMode=NewRecordedQuestJournalFilterMode.All;filterChanged=false;lastStatus="Unknown";lastCanRead=false;destination=null;mapPreview=null;mapProof=null;mapRow=null;canPreviewMap=(_,_)=>false;previewMap=(_,_)=>{};canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";rewardDescription=(_,_)=>"";navigationHelp="";if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
+ public override void _ExitTree(){search=null;searchText="";generation++;shownSince=null;selection.Clear();source=null;listScroll=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;mapPreview=null;mapProof=null;mapRow=null;canPreviewMap=(_,_)=>false;previewMap=(_,_)=>{};shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";rewardDescription=(_,_)=>"";navigationHelp="";}
 }

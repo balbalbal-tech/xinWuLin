@@ -1,0 +1,13 @@
+# Journal NPC target map preview
+
+Adds a separate “地图查看” button beside the journal's read-only refresh control. The existing “前往” action remains unchanged. The new action only opens the existing published SourcePoint map display for the exact compiled NPC target of the selected confirmed row: Accepted Talk1204/1207, or AwaitingSubmit1204–1209. Completed/unknown rows, accepted kill targets and accepted Guide landmarks are not admitted by this NPC-only entry.
+
+The adapter reuses the existing conservative navigation readiness and exact source-verifier resolver, but never calls StartRecordedTaskNavigation, approach planning, Move, portal selection, attack, task Inspect, Accept or Submit. It requires the current exact journal reply/row and compiled binding, then captures the map's existing view-issued SourcePoint intent. No coordinates or executable capability are fabricated. A successful TryOpenSourcePoint means an accepted UI flow, not proof that deferred positioning or native rendering succeeded.
+
+Before handoff, the reply must still be displayed by the same journal generation. After closing, exactly that one retired journal generation is allowed; reopening or replacing the journal invalidates the deferred callback. Current transport/local/receive generation, character/server generation, map/epoch/life, non-regressing world revision and identical map catalog/task binding remain required. A new preview token supersedes the previous one. UI handlers are rebound to exact reply/row objects and reject changed selection, retired controls and generation changes. The new entry participates in the existing keyboard focus cycle.
+
+Verification scope is the complete changed journal View, complete new preview partial, and the exact modified existing Open callsite, using real journal protocol/filter/selection/presentation/search and official GodotSharp. Surrounding Main, prefab rendering and SourcePoint transport are explicit facades. Pure checks invoke only the new adapter logic with counting map fakes to check handoff and invalidation. They do not execute the real Main loop, SourcePoint view, native UI, server, authentication or store. The original footer's two-button native layout still requires visual acceptance.
+
+## Verification 2026-11-14 UTC
+
+181 fixed inputs, manifest SHA256 `df4f1c14103fe7d15814ebfad8f105a6d9a83693f062ffd6b909f55f0902aca8`. API compile, pure compile and pure adapter check exited 0 in 1.658 seconds; no diagnostics or timeout; all groups empty and inputs unchanged. Source review of the actual WorldMapNpc OpenChanged handler confirms it only snapshots NPC approach owner/roster, and does not close the already-retired journal again. This does not replace native handoff/layout acceptance.
