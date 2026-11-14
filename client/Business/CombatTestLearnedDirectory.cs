@@ -21,6 +21,10 @@ public static class CombatTestLearnedDirectory
     public static bool CanBind(CombatTestSkillView? skill,int level)=>skill is{Supported:true,Passive:false}&&
         level>=1&&level<=skill.Level&&level<=skill.MaximumExecutableLevel&&
         CombatTestSkillBook.SupportsLevel(skill.SkillId,skill.ExecutionKind,level);
+    // Current-enemy shortcut only. Area/ground/self and unknown execution kinds
+    // are not inferred from the existence of a learned row.
+    public static bool CanCastAtCurrentTarget(CombatTestSkillView? skill,int level)=>
+        CanBind(skill,level)&&CombatTestSkillBook.IsSingleImpact(skill!.SkillId,skill.ExecutionKind);
     public static bool Bind(CombatTestSkillBook book,long epoch,int skillId,int level,int slot,CombatTestSkillBinding? previous)
     {
         if(!book.Ready||book.Epoch!=epoch||slot<0||slot>=CombatTestSkillBook.SlotCount||

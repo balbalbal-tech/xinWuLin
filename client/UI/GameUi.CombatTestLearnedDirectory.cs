@@ -4,6 +4,9 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
+    public Func<int,int,Action?>? CombatTestPrepareDirectoryCast { get; set; }
+    private Button? _combatTestDirectoryCast;
+    private Action? _combatTestDirectoryCastAction;
     private SourcePrefabView? _combatTestDirectoryPanel;
     private VBoxContainer? _combatTestDirectoryBody;
     private LineEdit? _combatTestDirectorySearch;
@@ -31,9 +34,11 @@ public partial class GameUi
         for(int i=0;i<CombatTestSkillBook.SlotCount;i++)slot.AddItem("绑定到快捷槽"+(i+1),i);
         var text=new Label{Name="CombatTestConfirmedSkillState",CustomMinimumSize=new Vector2(320,0),AutowrapMode=TextServer.AutowrapMode.WordSmart,MouseFilter=MouseFilterEnum.Ignore};
         var bind=new Button{Name="CombatTestConfirmedSkillBind",Text="绑定本地快捷槽",Disabled=true};
-        parent.AddChild(toggle);parent.AddChild(body);body.AddChild(search);body.AddChild(filter);body.AddChild(count);body.AddChild(skills);body.AddChild(level);body.AddChild(slot);body.AddChild(text);body.AddChild(bind);
+        var cast=new Button{Name="CombatTestConfirmedDirectCast",Text="对当前目标施放一次",Disabled=true};
+        parent.AddChild(toggle);parent.AddChild(body);body.AddChild(search);body.AddChild(filter);body.AddChild(count);body.AddChild(skills);body.AddChild(level);body.AddChild(slot);body.AddChild(text);body.AddChild(bind);body.AddChild(cast);
         _combatTestDirectoryPanel=panel;_combatTestDirectoryBody=body;_combatTestDirectorySearch=search;_combatTestDirectorySkills=skills;
         _combatTestDirectoryLevel=level;_combatTestDirectorySlot=slot;_combatTestDirectoryText=text;_combatTestDirectoryBind=bind;
+        _combatTestDirectoryCast=cast;
         _combatTestDirectoryFilter=filter;_combatTestDirectoryCount=count;
         _combatTestDirectoryEpoch=-1;_combatTestDirectorySkillId=0;slot.Select(0);
         bool Current()=>ReferenceEquals(_combatTestDirectoryPanel,panel)&&CombatTestPanelCurrent(panel);
@@ -46,6 +51,8 @@ public partial class GameUi
         panel.TreeExiting+=()=>
         {
             if(!ReferenceEquals(_combatTestDirectoryPanel,panel))return;
+            if(_combatTestDirectoryCastAction is{} castAction)cast.Pressed-=castAction;
+            _combatTestDirectoryCast=null;_combatTestDirectoryCastAction=null;
             if(_combatTestDirectoryBindAction is{} action)bind.Pressed-=action;
             _combatTestDirectoryPanel=null;_combatTestDirectoryBody=null;_combatTestDirectorySearch=null;_combatTestDirectorySkills=null;
             _combatTestDirectoryLevel=null;_combatTestDirectorySlot=null;_combatTestDirectoryText=null;_combatTestDirectoryBind=null;_combatTestDirectoryBindAction=null;
@@ -61,8 +68,10 @@ public partial class GameUi
             _combatTestDirectoryFilter is not{} filter||_combatTestDirectoryCount is not{} count||
             _combatTestDirectorySearch is not{} search||_combatTestDirectorySkills is not{} skills||
             _combatTestDirectoryLevel is not{} level||_combatTestDirectorySlot is not{} slot||
+            _combatTestDirectoryCast is not{} cast||
             _combatTestDirectoryText is not{} text||_combatTestDirectoryBind is not{} button)return;
         if(_combatTestDirectoryBindAction is{} old)button.Pressed-=old;_combatTestDirectoryBindAction=null;button.Disabled=true;
+        if(_combatTestDirectoryCastAction is{} oldCast)cast.Pressed-=oldCast;_combatTestDirectoryCastAction=null;cast.Disabled=true;
         long view=++_combatTestDirectoryView;
         _combatTestDirectoryRendering=true;
         try
@@ -94,6 +103,24 @@ public partial class GameUi
                 "\n文字目录不是原版技能槽；绑定仅本会话，不等于当前可施放，不取消已发操作。";
             button.Text=previousBinding is null?"绑定到本地槽"+(selectedSlot+1):"替换本地槽"+(selectedSlot+1)+"（原GS"+previousBinding.SkillId+" / "+previousBinding.Level+"级）";
             button.Disabled=selectedSlot<0||level.Value!=selectedLevel||!CombatTestLearnedDirectory.CanBind(skill,selectedLevel);
+            cast.Disabled=CombatTestPrepareDirectoryCast is null||_combatTestSkillBook.Pending||
+                level.Value!=selectedLevel||!CombatTestLearnedDirectory.CanCastAtCurrentTarget(skill,selectedLevel);
+            if(!cast.Disabled)
+            {
+                Action direct=()=>
+                {
+                    if(view!=_combatTestDirectoryView||!ReferenceEquals(_combatTestDirectoryPanel,panel)||
+                        !CombatTestPanelEpoch(panel,epoch)||!ReferenceEquals(_combatTestDirectoryCast,cast)||
+                        !body.IsVisibleInTree()||!cast.IsVisibleInTree()||cast.Disabled||_combatTestSkillBook.Pending||
+                        skills.Selected<0||skills.GetItemId(skills.Selected)!=id||level.Value!=selectedLevel)return;
+                    var dispatch=CombatTestPrepareDirectoryCast?.Invoke(id,selectedLevel);
+                    if(dispatch is null)return;
+                    CloseModal();
+                    if(view==_combatTestDirectoryView&&epoch==_combatTestSkillBook.Epoch&&!ModalOpen&&
+                        _combatTestSkillBook.Ready&&!_combatTestSkillBook.Pending)dispatch();
+                };
+                _combatTestDirectoryCastAction=direct;cast.Pressed+=direct;
+            }
             if(button.Disabled)return;
             Action bind=()=>
             {

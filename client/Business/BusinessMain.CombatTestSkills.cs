@@ -14,6 +14,7 @@ public partial class BusinessMain
     private bool _combatTestSkillSaved, _combatTestSkillIntentResolved;
     private void InitializeCombatTestSkillUi()
     {
+        _ui.CombatTestPrepareDirectoryCast = PrepareCombatTestDirectoryCast;
         _ui.CombatTestSkillRangeRequested += RequestCombatTestSkillRange;
         _ui.CombatTestSkillRangeView = DescribeCombatTestSkillRange;
         _ui.CombatTestSkillCastRequested += (skill, level) =>
