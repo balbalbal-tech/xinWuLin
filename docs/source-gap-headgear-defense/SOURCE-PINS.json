@@ -1,0 +1,41 @@
+{
+  "scope": "Read-only fixed-byte comparison; restored implementations are not original runtime execution or current-main proof. Candidate is uncommitted snapshot.",
+  "files": [
+    {
+      "path": "original/settings/item/cap.txt",
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "git_blob": "1921fb4c1e72ff2c5547baa30a69057840f4518c",
+      "evidence_kind": "original source table, fixed bytes"
+    },
+    {
+      "path": "server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs",
+      "sha256": "ad31bf183ae2eccbe04b1010603733fa6322c78efe603a4abcc4003155c6b63d",
+      "git_blob": "87fd4bd5a2c3134597cf3dce1be74add0855f332",
+      "evidence_kind": "historical restored implementation, fixed blob; not proof of current-main behavior or original execution"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemPolicy.cs",
+      "sha256": "d19690e7d105d857bc949c8f09c3ec218498a11a42607742d82b20f918b5e3e3",
+      "git_blob": "8bc0cdba26de9c8a99b0901390fc1aee757bf4f5",
+      "evidence_kind": "historical restored implementation, fixed blob; not proof of current-main behavior or original execution"
+    },
+    {
+      "path": "server-business/Online/CombatTestItems/CombatTestItemCatalog.cs",
+      "sha256": "fe435ba0631279c83c3f6b5dd1e2ee4c18043bf5e88b42d452f211e17aa7d3c1",
+      "git_blob": "a35728e5633214416abd7414fb482fd4e05af16a",
+      "evidence_kind": "historical restored implementation, fixed blob; not proof of current-main behavior or original execution"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs",
+      "sha256": "331f95e12cc58bbc39e6f15a249488e72cb77db4be95d2e73c5ccafc3b94e089",
+      "git_blob": "5a95c9cbdc2091ecd8000dc3496287964546be6f",
+      "evidence_kind": "historical restored implementation, fixed blob; not proof of current-main behavior or original execution"
+    },
+    {
+      "path": "candidate/server-business/Online/ActiveSkills/OrdinaryHeadgearDamage.cs",
+      "sha256": "d6e59afc0e5631e6c4ae910616c0d2d2f7fe2c31715212c47fbb98d6d840f6a5",
+      "git_blob": "6460bfe0fcb91b61cfaad218984593e6f896766b",
+      "evidence_kind": "unpublished candidate snapshot, not current-main behavior"
+    }
+  ]
+}
