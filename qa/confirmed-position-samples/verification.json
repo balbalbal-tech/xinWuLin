@@ -1,0 +1,79 @@
+{
+  "base": "0e76e231dfb6e522b435aa43a22f6c24bed4e519",
+  "production_sources": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.ConfirmedSamples.cs",
+      "beforeBlob": null,
+      "blob": "8c01762a2e3574b1c4c84508bff261f9f76c24ea",
+      "sha256": "e4fc00fef79bcc82d796b0b2bc02ccbee925cb4d98d456f852b1d5b1947b4ce4"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.OrdinaryMotion.cs",
+      "beforeBlob": "34756ddd907d8cf8d39365fb2cd9c9cc54c424d9",
+      "blob": "c91864410496f49db660cac282e2bb214967d297",
+      "sha256": "6d0b07a3cbbeb288cfa509b173abcec1441b51f4f8becb5c8326f834c73c6541"
+    },
+    {
+      "path": "client/World/ActorView.ConfirmedSamples.cs",
+      "beforeBlob": null,
+      "blob": "4eaed1e58cbe556a22ed863b07dbee379cc0569c",
+      "sha256": "9cb7ce1abe7e2403f82ce2ddf1c915fc3447d113ad5d1bb19c438de89de8a11f"
+    },
+    {
+      "path": "client/World/NewConfirmedPositionSampleView.cs",
+      "beforeBlob": null,
+      "blob": "e7d10ba2ce508d8b118c19ce0e9df95145695eeb",
+      "sha256": "cad931084e74da9969d9deee3709eac2763d05eddc43d4633c4bbf881f34188e"
+    },
+    {
+      "path": "client/World/NewConfirmedPositionSamples.cs",
+      "beforeBlob": null,
+      "blob": "2dbb2656f65804857941172b904e899a5e7cc2d3",
+      "sha256": "afcd524d88b6196c4ab074f216059a2d8e80148ed3b4e9b0766a8d2cf4ce1311"
+    }
+  ],
+  "pure": {
+    "started_utc": "2026-11-14T09:01:16.069760+00:00",
+    "elapsed_seconds": 0.8364770690022851,
+    "assemblies": [
+      {
+        "assembly": "PureCompile",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "PureRun",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true,
+    "API_artifact_executed": false,
+    "pure_model_executed": true
+  },
+  "client": {
+    "started_utc": "2026-11-14T09:02:19.022758+00:00",
+    "inputs_unchanged": true,
+    "elapsed_seconds": 58.84386082400306,
+    "stages": [
+      {
+        "stage": "Client",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "complete recovered client type graph including published Travel and 5 confirmed-sample candidates and published NPC confirmed-record-map3 and actual official Godot generator/API; 1597 real CSharp sources plus 2 auxiliary sources incl linked item directory and all QA, using previously compiled actual 32/2 mobile protocol dependencies (not rerun); metadata-correct Shared; no facades; asset-subtree CSharp absence not established, no embedded resources/copy target, no Godot/Main/Store/native/output execution"
+  },
+  "actual_csharp_inputs": 1599,
+  "real_client_sources": 1597,
+  "auxiliary_sources": 2,
+  "frozen_input_manifest_sha256": "c6030b5dd57228b89b3e09de969df6dfbb9dfe1641a0962fd754b956188963e6",
+  "compiled_client_sha256": "96751f428cc2a36f8788af6256d9d265821fe243e8fe42137ad5de95088d71a1",
+  "native_visual_accepted": false
+}

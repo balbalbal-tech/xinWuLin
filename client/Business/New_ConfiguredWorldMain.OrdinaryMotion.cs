@@ -54,10 +54,11 @@ public partial class NewConfiguredWorldMain
  {
   if(!connection.Connected||exiting||ordinaryMotionWire.Negotiated&&!ordinaryMotionWire.Matches(MotionReceiveLease())){RetireOrdinaryMotionSession();return;}
   if(OrdinaryPlayerLifeHeroDead){RetireOrdinaryMotionEntry();return;}
-  EnsureOrdinaryMotionActor();
+  EnsureOrdinaryMotionActor();TickConfirmedSamples();
  }
  private void RetireOrdinaryMotionEntry()
  {
+  RetireConfirmedSamples();
   if(ordinaryMotionActor is{} old&&GodotObject.IsInstanceValid(old)&&!old.IsQueuedForDeletion())old.RetireAuthoritativeMotion();
   ordinaryMotionActor=null;ordinaryMotionWire.RetireEntry();
  }
