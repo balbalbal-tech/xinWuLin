@@ -18,6 +18,7 @@ public partial class BusinessMain
     {
         _ui.StarterJournalRequested += OpenTaskJournal;
         _ui.StarterJournalNavigateRequested += NavigateTaskJournal;
+        _ui.StarterJournalTalkRequested += TalkTaskJournal;
         _ui.StarterStoryInventoryRequested += OpenStarterInventory;
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
         _ui.StarterStoryTaskRequested += CommitStarterTask;

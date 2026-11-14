@@ -18,6 +18,20 @@ public partial class BusinessMain
         CloseActiveSkills(); CloseCombatSkills(); CloseStarterStory();
         _starterStoryView = "journal"; RequestStarterStoryState();
     }
+    private void TalkTaskJournal(StarterStoryState displayed,int taskId,string npcKey)
+    {
+        // An explicit current-row action, never a deferred navigation arrival.
+        if(_starterStoryView!="journal"||!TaskJournalReadAvailable||_ui.TaskJournalSelection!=taskId||
+            !ReferenceEquals(displayed,_starterStoryReply?.State)||!CanSendStarterStory(StarterStoryOp.StateRequest)||
+            _adventureWorld is not{Saved:true} world||world.CharacterId!=displayed.CharacterId||
+            world.CharacterGeneration!=displayed.Generation||world.Self.Revision!=displayed.Revision)return;
+        var task=displayed.Tasks.SingleOrDefault(t=>t.TaskId==taskId);
+        var contact=task is null?null:TaskJournalModel.Contact(task,world.Npcs);
+        // If the displayed talk action has become stale, do NOT fall back to
+        // movement or remember an automatic conversation for a later reply.
+        if(contact is null||contact.Key!=npcKey||!contact.CanContact)return;
+        OpenStarterNpc(contact.Key); // Existing live contact/session/admission path.
+    }
     private void NavigateTaskJournal(StarterStoryState displayed, int taskId)
     {
         // Retired row callbacks and cross-character displays cannot navigate.

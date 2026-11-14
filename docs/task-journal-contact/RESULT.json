@@ -1,0 +1,27 @@
+{
+  "elapsed_seconds": 1.5082795769994846,
+  "stages": [
+    {
+      "stage": "compile",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    },
+    {
+      "stage": "pure_compile",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    },
+    {
+      "stage": "run",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    }
+  ],
+  "scope": "actual new Main method and UI binding callback API compile with explicit outer facades; actual TaskJournalModel pure checks; no actual Main/Store/Auth/Godot execution"
+}

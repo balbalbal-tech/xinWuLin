@@ -7,6 +7,7 @@ public partial class GameUi
 {
     public event Action? StarterJournalRequested;
     public event Action<StarterStoryState, int>? StarterJournalNavigateRequested;
+    public event Action<StarterStoryState,int,string>? StarterJournalTalkRequested;
     private uint _journalOwner;
     private int _journalGeneration, _journalSelected;
     private long _journalRenderEpoch;
@@ -67,10 +68,17 @@ public partial class GameUi
                 p.SetText("$questName", selected.Name); p.SetText("$questStatus", TaskJournalModel.Detail(selected, npcs));
                 p.SetText("$questDesc", TaskJournalSource.Description(selected, actorName, gender));
                 p.SetText("$chequeReward", TaskJournalModel.EarnedRewards(state, selected));
-                if (p.Bind("$questStatus", () => { if (epoch == _journalRenderEpoch && _section == "starter-journal" && !_starterBusy) StarterJournalNavigateRequested?.Invoke(state, selected.TaskId); }, "TaskJournalNavigate") is { } navigate)
+                var shownContact=TaskJournalModel.Contact(selected,npcs);
+                bool talk=shownContact?.CanContact==true;
+                if (p.Bind("$questStatus", () => {
+                    if(epoch!=_journalRenderEpoch||_section!="starter-journal"||_starterBusy||
+                        _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||_journalSelected!=selected.TaskId)return;
+                    if(talk)StarterJournalTalkRequested?.Invoke(state,selected.TaskId,shownContact!.Key);
+                    else StarterJournalNavigateRequested?.Invoke(state,selected.TaskId);
+                }, "TaskJournalNavigate") is { } navigate)
                 {
                     navigate.Disabled = !TaskJournalModel.UsesPracticeTargets(selected) && TaskJournalModel.Contact(selected, npcs) is null;
-                    navigate.TooltipText = TaskJournalModel.UsesPracticeTargets(selected) ? "前往尚未击倒的木桩；只走路，不会自动攻击" : "前往当前泉州场景中的任务人物";
+                    navigate.TooltipText = TaskJournalModel.UsesPracticeTargets(selected) ? "前往尚未击倒的木桩；只走路，不会自动攻击" : talk ? "与当前身旁的任务人物交谈（不自动接取或提交）" : "前往当前泉州场景中的任务人物";
                     if (p.Component<Label>("$questStatus") is { } status)
                     {
                         // NEW retained-label hitbox repair: follow only the

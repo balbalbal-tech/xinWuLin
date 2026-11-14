@@ -35,7 +35,7 @@ public static class TaskJournalModel
         if (UsesPracticeTargets(task)) return status + "\n任务目标：击败3个新手练功木桩。\n点击前往尚未击倒的木桩；到达后仍需自行点击攻击。\n状态同步中时，请稍后再次点击；不会自动攻击或交付任务。";
         var contact = Contact(task, npcs);
         return status + "\n" + (task.Accepted ? "交付人物：" : "接取人物：") + (contact?.Name ?? "当前场景未提供") +
-            (contact is null ? "" : "\n点击此处前往人物身旁；到达后按 E 交谈。") +
+            (contact is null ? "" : contact.CanContact ? "\n点击此处与任务人物交谈；接取与交付仍须在菜单中明确选择。" : "\n点击此处前往人物身旁；到达后按 E 交谈。") +
             (task.Accepted && !task.ObjectiveMet ? "\n前往交付人物不会自动完成任务目标。" : "");
     }
 }
