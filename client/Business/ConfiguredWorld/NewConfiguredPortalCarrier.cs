@@ -10,16 +10,18 @@ public partial class NewConfiguredPortalCarrier : Node3D
 {
     private readonly List<MeshInstance3D> _rings = new();
     private double _time;
+    private bool _stagedResourceOwnership;
+    internal bool OwnsStagedResources=>_stagedResourceOwnership;
     private NewConfiguredPortalPresentation? _row;
     private Label3D? _destination;
     public bool CanConfirm { get; private set; }
     public string OriginalEffectBindingStatus => NewConfiguredPortalFeedback.OriginalEffectStatus;
     public string EffectClassification => NewConfiguredPresentationPolicy.PortalEffectClassification;
     public string OriginalEffectStatus => NewConfiguredPresentationPolicy.OriginalPortalEffectStatus;
-    public void Initialize(NewConfiguredPortalPresentation row, Vector3 position, Font font, bool multipleDestinations = false, NewConfiguredPortalFeedbackView? initialFeedback = null)
+    public void Initialize(NewConfiguredPortalPresentation row, Vector3 position, Font font, bool multipleDestinations = false, NewConfiguredPortalFeedbackView? initialFeedback = null, bool stagedResourceOwnership = false)
     {
         if (_rings.Count != 0 || !position.IsFinite()) throw new InvalidDataException("configured_portal_carrier");
-        Position = position; _row = row;
+        Position = position; _row = row; _stagedResourceOwnership=stagedResourceOwnership;
         // An NPC interaction carrier with no mandatory human/body mesh.
         AddToGroup("ConfiguredPortalNpcPresentation");
         Color color = row.TravelAvailable ? new Color("72dfff") : new Color("e1b36b");
@@ -41,6 +43,14 @@ public partial class NewConfiguredPortalCarrier : Node3D
         AddChild(_destination);
         SetFeedback(true, initialFeedback ?? NewConfiguredPortalFeedback.Read(true, row.TravelAvailable, row.BlockedReason, false, false, multipleDestinations));
     }
+    internal void ReleaseStagedResources()
+    {
+        if(!_stagedResourceOwnership)return;_stagedResourceOwnership=false;
+        foreach(var ring in _rings)if(GodotObject.IsInstanceValid(ring))
+        {var mesh=ring.Mesh;var material=ring.MaterialOverride;ring.Mesh=null;ring.MaterialOverride=null;mesh?.Dispose();material?.Dispose();}
+        _rings.Clear();
+    }
+    public override void _ExitTree()=>ReleaseStagedResources();
     public void SetFeedback(bool current, NewConfiguredPortalFeedbackView feedback)
     {
         if (_row is null || _destination is null) return;

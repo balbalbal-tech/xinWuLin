@@ -6,15 +6,16 @@ public partial class NewConfiguredWorldMain
 {
  // Opt-in until native entry/timeout/exit acceptance is performed.
  // The explicit validated client launch flag is the only switch; no Inspector bypass.
- private sealed record NativeMapLoadTicket(long Serial,object Transport,int LocalGeneration,int ReceiveGeneration,object Configuration,object Population,string CatalogHash,string PopulationHash,string SnapshotIdentity,string ExpectedNavigationIdentity,string Character,long? LifeSequence,object? LifeScope,NewConfiguredWorldPosition Position,NewConfiguredWorldRosterPage FinalPage,NewMapPreparationAttempt Attempt,Action<NewPreparedNativeMap> Install,Action<MapLoader.NewStagedNativeInstallation> InstallStaged);
+ private sealed record NativeMapLoadTicket(long Serial,object Transport,int LocalGeneration,int ReceiveGeneration,object Configuration,object Population,string CatalogHash,string PopulationHash,string SnapshotIdentity,string ExpectedNavigationIdentity,string Character,long? LifeSequence,object? LifeScope,NewConfiguredWorldPosition Position,NewConfiguredWorldRosterPage FinalPage,NewMapPreparationAttempt Attempt,Action<NewPreparedNativeMap> Install,Action<MapLoader.NewStagedNativeInstallation,NativeMapActors> InstallStaged);
  private MapLoader.NewStagedNativeInstallation? nativeMapInstallation;
+ private NativeMapActors? nativeMapActors;
  private long nativeMapLoadSerial;private NativeMapLoadTicket? nativeMapLoad;
  private void RetireNativeMapLoading()
  {
-  nativeMapLoadSerial++;var old=nativeMapLoad;nativeMapLoad=null;var install=nativeMapInstallation;nativeMapInstallation=null;try{install?.Dispose();}finally{old?.Attempt.Retire();}
+  nativeMapLoadSerial++;var old=nativeMapLoad;nativeMapLoad=null;var install=nativeMapInstallation;nativeMapInstallation=null;var actors=nativeMapActors;nativeMapActors=null;try{actors?.Dispose();}finally{try{install?.Dispose();}finally{old?.Attempt.Retire();}}
  }
  // Called only after final-page identity/duplicates validation, before any ACK.
- private bool TryStartNativeMapLoading(NewConfiguredWorldRosterPage page,Action<NewPreparedNativeMap> install,Action<MapLoader.NewStagedNativeInstallation> installStaged)
+ private bool TryStartNativeMapLoading(NewConfiguredWorldRosterPage page,Action<NewPreparedNativeMap> install,Action<MapLoader.NewStagedNativeInstallation,NativeMapActors> installStaged)
  {
   // A mode without ordinary-life negotiation stays on its existing synchronous path.
   // Active protocol with no admitted new life is distinct: capture nullable prior state, never mint life 0.
@@ -78,10 +79,15 @@ public partial class NewConfiguredWorldMain
    bool complete=install.Step();
    if(!NativeMapLoadCurrent(t)||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("staged_map_scope_or_timeout");
    if(!complete)return true;
-   nativeMapInstallation=null;nativeMapLoad=null;
+   if(nativeMapActors is null){nativeMapActors=new NativeMapActors(this,t,install);return true;}
+   bool actorsComplete=nativeMapActors.Step();
+   if(!NativeMapLoadCurrent(t)||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("staged_actor_scope_or_timeout");
+   if(!actorsComplete)return true;
+   var actors=nativeMapActors;nativeMapActors=null;nativeMapInstallation=null;nativeMapLoad=null;
    using(install)
+   using(actors)
    {
-    t.InstallStaged(install);
+    t.InstallStaged(install,actors);
     if(!NativeMapLoadCurrent(t)||!ready||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("staged_map_mount_retired_or_timeout");
    }
    _=AcknowledgeRoster(t.FinalPage);return false;

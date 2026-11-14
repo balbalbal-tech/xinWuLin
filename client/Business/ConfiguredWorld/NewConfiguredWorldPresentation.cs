@@ -157,9 +157,9 @@ public partial class NewConfiguredWorldPresentation : Node3D
     }
 
     private ActorView CreateActorWithSourceBody(NewConfiguredEntityPresentation row, NewConfiguredMeshChoice choice,
-        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? parent = null)
+        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? parent = null, bool prepareDetached = false)
     {
-        var actor = new ActorView(); (parent ?? this).AddChild(actor);
+        var actor = new ActorView(); if(prepareDetached)actor.BeginDetachedPreparation(); (parent ?? this).AddChild(actor);
         try
         {
             var color = row.Role is "monster" or "Monster" or "CombatMonster" ? new Color("ffd29c") : new Color("b6f5b9");
@@ -198,6 +198,15 @@ public partial class NewConfiguredWorldPresentation : Node3D
                     SourceProp(npcBinding.RightPropModelId, npcBinding.RightPropPath));
             }
             MobileBootstrapAssets.VerifyLoaded(actor, closure);
+            if (prepareDetached) _preparedBindings.Add(new(row,choice,closure,font,actor,parent??this));
+            else BindPreparedSourceBody(actor,row,choice,closure);
+            return actor;
+        }
+        catch { Release(actor); throw; }
+    }
+
+    private void BindPreparedSourceBody(ActorView actor,NewConfiguredEntityPresentation row,NewConfiguredMeshChoice choice,IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure)
+    {
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row))
             {
                 long ownerEpoch = Epoch;
@@ -229,9 +238,6 @@ public partial class NewConfiguredWorldPresentation : Node3D
                 actor.SetMeta("configured_static_animation_binding", "none-original-cover-absent");
             }
             if (ConfiguredIdleAnimationEnabled) actor.ConfigureConfiguredIdleAnimation(_idleAnimationBudget);
-            return actor;
-        }
-        catch { Release(actor); throw; }
     }
 
     private static bool IsAssetFailure(Exception e) => e is InvalidDataException or IOException or UnauthorizedAccessException or ArgumentException;
@@ -298,6 +304,10 @@ public partial class NewConfiguredWorldPresentation : Node3D
     private static void Release(Node node)
     {
         if (!GodotObject.IsInstanceValid(node)) return;
+        if (!node.IsInsideTree() && (node is ActorView { OwnsDetachedPreparation:true } || node is NewConfiguredPortalCarrier { OwnsStagedResources:true }))
+        {
+            ReleaseDetachedResources(node);node.GetParent()?.RemoveChild(node);node.Free();return;
+        }
         if (node is ActorView actor) actor.ReleaseConfiguredNpcIdleBody();
         if (node is Node3D display) display.Visible = false;
         node.GetParent()?.RemoveChild(node); node.QueueFree();

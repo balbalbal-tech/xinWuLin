@@ -229,7 +229,7 @@ public partial class ActorView : Node3D
                         var material = SourceMaterials.Create(texture, "alpha", true, source.AlphaScissorThreshold, source.AlbedoColor, false, textureRepeat:source.TextureRepeat);
                         materials.Add(material); mesh.SetSurfaceOverrideMaterial(surface, material);
                     }
-            SourceRenderOrder.Track(mesh, 8, 0, 3000, -GlobalPosition.Z, this);
+            if (!_deferPreparedOrder) SourceRenderOrder.Track(mesh, 8, 0, 3000, -GlobalPosition.Z, this);
         }
         foreach (Node child in node.GetChildren()) RegisterSourceModel(child);
     }
@@ -240,6 +240,7 @@ public partial class ActorView : Node3D
         foreach(var mesh in _sourceMeshes.Values)if(GodotObject.IsInstanceValid(mesh)){SourceRenderOrder.Forget(mesh);ClearOverrides(mesh);}
         foreach (var materials in _sourceMaterials.Values)foreach(var material in materials)material.Dispose();
         _sourceMaterials.Clear(); _sourceMeshes.Clear();
+        ReleaseDetachedPreparationResources();
     }
     private void RemoveSourceNode(Node node)
     {
@@ -296,6 +297,7 @@ public partial class ActorView : Node3D
     }
     private void Play(string name)
     {
+        if (_deferPreparedOrder) { _preparedAnimation=name; return; }
         if (TryPlayConfiguredNpcIdle(name)) return;
         if (name != "idle") WakeConfiguredIdleAnimation();
         if(_mounted&&_mountAnim is not null){string horse=_moving?"run":"idle";if(_mountAnim.CurrentAnimation!=horse)_mountAnim.Play(horse,.1);if(name=="idle"||name=="run")name="ride_"+name;}

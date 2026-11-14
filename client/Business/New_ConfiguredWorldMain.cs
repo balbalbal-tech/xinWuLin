@@ -295,7 +295,7 @@ public partial class NewConfiguredWorldMain:Node
         if(nextPage==pages)
         {
             if(roster.Count>NewConfiguredPopulationContract.MaximumEntitiesPerMap||roster.Select(e=>e.Entity.EntityId).Distinct().Count()!=roster.Count||portals.Select(p=>p.Portal.Key).Distinct().Count()!=portals.Length)throw new InvalidDataException("configured_world_roster_duplicate");
-            if(TryStartNativeMapLoading(page,prepared=>Mount(prepared),staged=>Mount(staged:staged)))return;
+            if(TryStartNativeMapLoading(page,prepared=>Mount(prepared),(staged,actors)=>Mount(staged:staged,stagedActors:actors)))return;
             Mount();
         }
         _ =AcknowledgeRoster(page);
@@ -332,14 +332,14 @@ public partial class NewConfiguredWorldMain:Node
   catch(Exception gracefulError)
   {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_AcknowledgeRoster_failed:"+gracefulError.GetType().Name);throw;}
  }
-    private void Mount(NewPreparedNativeMap? prepared=null,MapLoader.NewStagedNativeInstallation? staged=null)
+    private void Mount(NewPreparedNativeMap? prepared=null,MapLoader.NewStagedNativeInstallation? staged=null,NativeMapActors? stagedActors=null)
     {
         if(position is null||!playable.Contains(position.ClientMapId))throw new InvalidDataException("configured_world_assets_not_admitted");
         var row=configuration!.Maps.Single(m=>m.ClientMapId==position.ClientMapId);
         NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,options!.NavigationUse);
-        if(prepared is not null&&staged is not null)throw new InvalidDataException("map_install_duplicate_source");
+        if(prepared is not null&&staged is not null||staged is null&&stagedActors is not null||staged is not null&&stagedActors is null)throw new InvalidDataException("map_install_duplicate_or_missing_source");
         var candidate=staged?.TakeRoot()??new Node3D{Name="ConfiguredWorld_"+row.ClientMapId,Visible=false};
-        try{AddChild(candidate);}catch{try{if(staged is not null)staged.Loader.UnloadMap();}finally{candidate.Free();}throw;}
+        try{AddChild(candidate);}catch{try{stagedActors?.Dispose();if(staged is not null)staged.Loader.UnloadMap();}finally{candidate.Free();}throw;}
         try
         {
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
@@ -354,15 +354,19 @@ public partial class NewConfiguredWorldMain:Node
             else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
             loader.ResetConfiguredRoadPresentation(position.X,position.Z);
             if(staged is not null)loader.ActivateStagedRenderOrder();
-            var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,OrdinaryHeroDisplayName,Colors.White);else avatar.Initialize(1,OrdinaryHeroDisplayName,TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,true);
-            var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);
+            var avatar=stagedActors?.Hero??new ActorView();
+            if(stagedActors is null){candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,OrdinaryHeroDisplayName,Colors.White);else avatar.Initialize(1,OrdinaryHeroDisplayName,TrainingAssets.Model,Colors.White);}
+            else{stagedActors.RequireMount(candidate,loader,position);avatar.ActivatePreparedSourceOrder();}
+            ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,true);
+            var view=stagedActors?.View??new NewConfiguredWorldPresentation();if(stagedActors is null)candidate.AddChild(view);
             long epoch=position.MapEpoch;
-            view.Mount(loader,row.ClientMapId,epoch,
+            if(stagedActors is not null)view.ActivatePreparedActors();
+            else view.Mount(loader,row.ClientMapId,epoch,
                 roster.Where(e=>!e.Entity.IsPortal).Select(s=>{var e=s.Entity;var resource=NewConfiguredPresentationPolicy.KnownResource(e.PrototypeId,e.ModelId);return new NewConfiguredEntityPresentation(e.EntityId,e.ClientMapId,e.PrototypeId,e.ModelId,e.Name,e.Role,e.X,e.Y,e.Z,e.Heading,resource??"",resource is not null,false,e.SourceId,s.Generation,s.Alive);}),
                 portals.Select(s=>{var p=s.Portal;var source=roster.FirstOrDefault(e=>e.Entity.IsPortal&&e.Entity.SourceId==p.SpawnId)?.Entity;return new NewConfiguredPortalPresentation(p.Key,p.SourceClientMapId,p.SpawnId,p.PrototypeId,p.Name,p.X,source?.Y??0,p.Z,source?.Heading??0,p.TargetClientMapId,s.Available,s.Code);}),
                 expected=>!exiting&&position?.MapEpoch==expected);
             var cam=new Camera3D{Name="ConfiguredWorldCamera",Projection=Camera3D.ProjectionType.Orthogonal,Size=loader.CameraSize,Near=.001f,Far=20.001f,RotationDegrees=new Vector3(-90,0,0),Current=true,Position=avatar.Position+new Vector3(0,14.001f,0)};candidate.AddChild(cam);
-            if(staged is not null)candidate.ProcessMode=ProcessModeEnum.Inherit;
+            if(staged is not null){stagedActors!.MarkTransferred();candidate.ProcessMode=ProcessModeEnum.Inherit;}
             world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;mapFacingMountedMap=row.ClientMapId;candidate.Visible=true;ready=true;
             if(options.All31CombatEnabled)BindAll31Map();
             if(options.CombatEnabled){if(CombatContext is not { } context||combatRegistry is null)throw new InvalidDataException("combat_mount_inputs");combatClient.Bind(context,combatRegistry,roster);view.AdmitNewCombatTargets(combatRegistry.Rows.Keys.ToArray());combatPendingAt=combatClock.GetTimestamp();}

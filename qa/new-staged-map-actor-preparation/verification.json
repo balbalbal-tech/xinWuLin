@@ -1,0 +1,82 @@
+{
+  "base": "1fc837055fe7eebaf8bb2eb58ecb2dd2256bf3da",
+  "production": [
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredPortalCarrier.cs",
+      "sha256": "43bb2e8af745e34052b06a5505400bfdabb6267a068d4011911270beee6093f1",
+      "git_blob": "e9bb9fe9eb99c47c269a6c00f0ffc97ec341fd98"
+    },
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.ActorVisualFallback.cs",
+      "sha256": "ff7f7a76d7b37733a1d6fece972cc7112bad7a651bc10dc723579e73f5c8760a",
+      "git_blob": "6700e2b5a2ee14e07f3de7f6da34445b7465bdc0"
+    },
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.StagedPreparation.cs",
+      "sha256": "cc6a4622f3bb3fd6751031fdfdaeb90bc71b54f7a4320c9a420548d3fb00197c",
+      "git_blob": "18363727718e93784a43d97be778f3b08d7e0d59"
+    },
+    {
+      "path": "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+      "sha256": "1fc49942549b1cf53e3fa487c5c467bc4499d9fb8c690910af203f6a0e00f245",
+      "git_blob": "01a4185d9e2547069a694b7ca7eee4542316e342"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.MapLoading.cs",
+      "sha256": "a0a7ed1662764625341dcc5580389af9845c41f057f92d81996dd0d8bda92d4a",
+      "git_blob": "c6126aefd4fb0498b5f47f912740b8e69863ec6e"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.StagedActors.cs",
+      "sha256": "2f0fc2f6b26ae025b400ed0b0c0b01a6af9509185b016688bfbea7945cb192b5",
+      "git_blob": "61209276e9475c88efdbe33526d539946bd0165f"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "85c4414e1a87df6a679b08fb15899030d03fc690f2366e7916e1f20aa83b4800",
+      "git_blob": "0d5f8681e46d84855fd6ee679bc753e2b683533c"
+    },
+    {
+      "path": "client/World/ActorView.StagedPreparation.cs",
+      "sha256": "89af74dd6ab31eac1fde9adcba5dc2b6a7a3be7f2cca2e2ab1e808e3f209b090",
+      "git_blob": "754c9ee29aa6a8b05a5ed43a42d191432901657a"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "sha256": "64f00da42fd2165c056d1904ce8f857167f21dc771f1b33f547d195d2de8d1df",
+      "git_blob": "7df33bf4e23292e6fe157bc946aa2aacc95f2c16"
+    }
+  ],
+  "source_checks": {
+    "scope": "source invariants only, not Godot execution",
+    "checks": {
+      "ordinary_mount_byte_identical": true,
+      "map_hero_entity_activation_order": true,
+      "actor_step_recheck_before_return": true,
+      "explicit_native_final_bind": true
+    }
+  },
+  "compile": {
+    "started_utc": "2026-11-14T22:37:31.804210+00:00",
+    "scope": "Full actual Client type graph, published1fc83705 production plus nine staged actor preparation candidate files; original QA and official Godot generator retained. Compile-only, no Store/Host/Main/engine or output execution.",
+    "elapsed_seconds": 55.9935852120002,
+    "exit_code": 0,
+    "timeout": false,
+    "group_remaining": [],
+    "leader_reaped": true,
+    "inputs_unchanged": true,
+    "stdout_bytes": 2885,
+    "stderr_bytes": 0,
+    "output_sha256": "714e226f32630ef6826cc4c76ff7c51a8be9125d0989e0e5896119e2e04b17f9"
+  },
+  "sources": 1632,
+  "pins": 1806,
+  "input_manifest_sha256": "7ef0da8ab29b7009f4ffbc7c410a2c7900f76b40f7f47ea15d9cf41e83441378",
+  "diagnostics": {
+    "error": 0,
+    "warning": 0,
+    "info": 12
+  },
+  "native_execution": false,
+  "runtime_fixed_hash_or_length_gates_added": false
+}

@@ -22,18 +22,18 @@ public partial class NewConfiguredWorldPresentation
         actor.SetMeta("configured_visual_similarity", "unknown_not_inferred_from_structure");
     }
     private ActorView CreateActor(NewConfiguredEntityPresentation row, NewConfiguredMeshChoice choice,
-        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? parent = null)
+        IReadOnlyList<MobileBootstrapAssets.ModelClosure> closure, Font font, Node? parent = null, bool prepareDetached = false)
     {
         try
         {
             if (closure.Count == 0) throw new InvalidDataException("canonical_wulai_closure_missing");
-            return CreateActorWithSourceBody(row, choice, closure, font, parent);
+            return CreateActorWithSourceBody(row, choice, closure, font, parent, prepareDetached);
         }
         catch (Exception error) when (choice.IsFallback && IsAssetFailure(error))
         {
             // Failed source candidate is already retired by CreateActorWithSourceBody.
             // Canonical failure is terminal: same source identity, no recursion or synthetic Finished.
-            var actor = new ActorView(); (parent ?? this).AddChild(actor);
+            var actor = new ActorView(); if(prepareDetached)actor.BeginDetachedPreparation(); (parent ?? this).AddChild(actor);
             try
             {
                 actor.InitializeConfiguredMissingBody(row.EntityId, choice.ModelPath);
@@ -45,6 +45,7 @@ public partial class NewConfiguredWorldPresentation
                     Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
                     RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 2,
                     Modulate = color, Position = ActorOverheadHealthBar.NameAnchor });
+                if(prepareDetached)_preparedBindings.Add(new(row,choice,closure,font,actor,parent??this));
                 return actor;
             }
             catch { Release(actor); throw; }
