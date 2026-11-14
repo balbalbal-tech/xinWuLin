@@ -1,0 +1,46 @@
+{
+  "base": "ec8be967",
+  "before": {
+    "client/UI/GameUi.OriginalSkillForm.cs": "cb39812585e9787f057481a561bd8b7b4067bcda",
+    "client/UI/GameUi.CombatTestSkillHud.cs": "1d584ef43cd868af396f80d07ed24081a28fc99f"
+  },
+  "runs": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T06:22:04.143877+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:22:04.999833+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T06:22:04.999858+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:22:05.896820+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T06:22:05.896848+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:22:05.972995+00:00"
+    }
+  ],
+  "inputs": {
+    "learned-directory-v1/candidate/client/Business/CombatTestLearnedDirectory.cs": "3ea75fff4ce57b4b8071a8a9ea51d8565ca2e102be08a43cf32f7a911008792e",
+    "learned-directory-v1/candidate/client/UI/GameUi.OriginalSkillForm.cs": "30bde2acee067e333001bf0d2c8b9531e79373f88f0a55308fa47adeeeb2c56f",
+    "learned-directory-v1/candidate/client/UI/GameUi.CombatTestSkillHud.cs": "b06e1da099c574ce8c31dee623b115af906b3b8c117692b622da69aa62592998",
+    "learned-directory-v1/candidate/client/UI/GameUi.CombatTestLearnedDirectory.cs": "1ea25fea9b42b51f4ffc699708c2f930141c27992dd4eae853aabc6313faa80d",
+    "learned-directory-v1/checks/UiFacade.cs": "2f49d0309c9c14342ca9d824c38c4e574fa4dd1bd1d8d2e9f865c02cab2c25f0",
+    "learned-directory-v1/checks/Checks.cs": "f65e46cf66c34ed6fba150e5cab9a371db6e2b9ab8ef36cf9da7070dd4c4a982",
+    "learned-directory-v1/checks/SharedDtos.cs": "0c00247eefaac84611886a06fb1796a05d7631d3d3d23b7cea2b53dd49c29d13",
+    "learned-directory-v1/checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235",
+    "slot-management-v1/candidate/client/Business/CombatTestSkillBook.cs": "40ec7893e376582a8d00237620759f7fe3164bc101571aa97636cda1a53ac3ae",
+    "slot-management-v1/candidate/client/UI/GameUi.CombatTestSlotManager.cs": "9bd4c479106ae8abb015200d11c8ccf616852e72cfc367ab138c0717fe2a5026"
+  },
+  "apiArtifactExecuted": false,
+  "portableRunner": "syntax checked only",
+  "limitations": [
+    "OriginalSkillForm one mount call static-only",
+    "outer GameUi/prefab API facades",
+    "not full client/native/live"
+  ]
+}

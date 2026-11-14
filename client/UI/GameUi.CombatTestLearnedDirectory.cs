@@ -1,0 +1,96 @@
+using Godot;
+using Jianxia2.Client.Business;
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    private SourcePrefabView? _combatTestDirectoryPanel;
+    private VBoxContainer? _combatTestDirectoryBody;
+    private LineEdit? _combatTestDirectorySearch;
+    private OptionButton? _combatTestDirectorySkills,_combatTestDirectorySlot;
+    private SpinBox? _combatTestDirectoryLevel;
+    private Label? _combatTestDirectoryText;
+    private Button? _combatTestDirectoryBind;
+    private Action? _combatTestDirectoryBindAction;
+    private long _combatTestDirectoryEpoch=-1;
+    private bool _combatTestDirectoryRendering;
+    private int _combatTestDirectorySkillId;
+    private void AddCombatTestLearnedDirectory(Control parent,SourcePrefabView panel)
+    {
+        var toggle=new Button{Name="CombatTestConfirmedDirectoryToggle",Text="服务器已确认技能目录",ToggleMode=true};
+        var body=new VBoxContainer{Name="CombatTestConfirmedDirectory",Visible=false,CustomMinimumSize=new Vector2(320,0)};
+        var search=new LineEdit{Name="CombatTestConfirmedSkillSearch",PlaceholderText="按技能名或GS ID筛选",MaxLength=64};
+        var skills=new OptionButton{Name="CombatTestConfirmedSkillPicker"};
+        var level=new SpinBox{Name="CombatTestConfirmedSkillLevel",MinValue=1,MaxValue=1,Step=1,Prefix="等级 "};
+        var slot=new OptionButton{Name="CombatTestConfirmedSkillSlot"};
+        for(int i=0;i<CombatTestSkillBook.SlotCount;i++)slot.AddItem("绑定到快捷槽"+(i+1),i);
+        var text=new Label{Name="CombatTestConfirmedSkillState",CustomMinimumSize=new Vector2(320,0),AutowrapMode=TextServer.AutowrapMode.WordSmart,MouseFilter=MouseFilterEnum.Ignore};
+        var bind=new Button{Name="CombatTestConfirmedSkillBind",Text="绑定本地快捷槽",Disabled=true};
+        parent.AddChild(toggle);parent.AddChild(body);body.AddChild(search);body.AddChild(skills);body.AddChild(level);body.AddChild(slot);body.AddChild(text);body.AddChild(bind);
+        _combatTestDirectoryPanel=panel;_combatTestDirectoryBody=body;_combatTestDirectorySearch=search;_combatTestDirectorySkills=skills;
+        _combatTestDirectoryLevel=level;_combatTestDirectorySlot=slot;_combatTestDirectoryText=text;_combatTestDirectoryBind=bind;
+        _combatTestDirectoryEpoch=-1;_combatTestDirectorySkillId=0;slot.Select(0);
+        bool Current()=>ReferenceEquals(_combatTestDirectoryPanel,panel)&&CombatTestPanelCurrent(panel);
+        toggle.Toggled+=open=>{if(!Current())return;body.Visible=open;RefreshCombatTestLearnedDirectory();};
+        search.TextChanged+=_=>{if(!Current())return;_combatTestDirectoryEpoch=-1;RefreshCombatTestLearnedDirectory();};
+        skills.ItemSelected+=_=>{if(Current()&&!_combatTestDirectoryRendering)RefreshCombatTestLearnedDirectory();};
+        level.ValueChanged+=_=>{if(Current()&&!_combatTestDirectoryRendering)RefreshCombatTestLearnedDirectory();};
+        slot.ItemSelected+=_=>{if(Current())RefreshCombatTestLearnedDirectory();};
+        panel.TreeExiting+=()=>
+        {
+            if(!ReferenceEquals(_combatTestDirectoryPanel,panel))return;
+            if(_combatTestDirectoryBindAction is{} action)bind.Pressed-=action;
+            _combatTestDirectoryPanel=null;_combatTestDirectoryBody=null;_combatTestDirectorySearch=null;_combatTestDirectorySkills=null;
+            _combatTestDirectoryLevel=null;_combatTestDirectorySlot=null;_combatTestDirectoryText=null;_combatTestDirectoryBind=null;_combatTestDirectoryBindAction=null;
+            _combatTestDirectoryEpoch=-1;_combatTestDirectorySkillId=0;
+        };
+        RefreshCombatTestLearnedDirectory();
+    }
+    private void RefreshCombatTestLearnedDirectory()
+    {
+        if(_combatTestDirectoryRendering||_combatTestDirectoryPanel is not{} panel||!CombatTestPanelCurrent(panel)||
+            _combatTestDirectoryBody is not{} body||!GodotObject.IsInstanceValid(body)||
+            _combatTestDirectorySearch is not{} search||_combatTestDirectorySkills is not{} skills||
+            _combatTestDirectoryLevel is not{} level||_combatTestDirectorySlot is not{} slot||
+            _combatTestDirectoryText is not{} text||_combatTestDirectoryBind is not{} button)return;
+        if(_combatTestDirectoryBindAction is{} old)button.Pressed-=old;_combatTestDirectoryBindAction=null;button.Disabled=true;
+        _combatTestDirectoryRendering=true;
+        try
+        {
+            bool available=CombatTestSkillsAvailable;
+            if(!available){skills.Clear();_combatTestDirectoryEpoch=-1;_combatTestDirectorySkillId=0;}
+            else if(_combatTestDirectoryEpoch!=_combatTestSkillBook.Epoch)
+            {
+                int previous=_combatTestDirectorySkillId;skills.Clear();
+                foreach(var row in CombatTestLearnedDirectory.Rows(_combatTestSkillBook.Snapshot,search.Text))
+                    skills.AddItem("GS"+row.SkillId+" · "+row.Name+" · 已学"+row.Level+"级",row.SkillId);
+                int selected=skills.GetItemIndex(previous);skills.Select(selected>=0?selected:skills.ItemCount>0?0:-1);
+                _combatTestDirectoryEpoch=_combatTestSkillBook.Epoch;
+            }
+            int id=skills.Selected>=0?skills.GetItemId(skills.Selected):0;
+            var skill=available?_combatTestSkillBook.Skill(id):null;
+            bool changed=id!=_combatTestDirectorySkillId;_combatTestDirectorySkillId=id;
+            level.MaxValue=Math.Max(1,skill?.Level??1);
+            if(changed)level.Value=Math.Min(skill?.Level??1,skill?.MaximumExecutableLevel??1);
+            skills.Disabled=!available||skills.ItemCount==0;level.Editable=available&&skill is not null;slot.Disabled=!available;
+            if(skill is null){text.Text=available?"没有匹配的已确认技能；不会从原版目录补造已学项。":"等待当前角色技能同步；目录不可操作。";return;}
+            int selectedLevel=(int)level.Value,selectedSlot=slot.Selected;long epoch=_combatTestSkillBook.Epoch;
+            var previousBinding=selectedSlot>=0&&selectedSlot<CombatTestSkillBook.SlotCount?_combatTestSkillBook.Bindings[selectedSlot]:null;
+            text.Text="服务器已学："+skill.Name+"（GS"+id+"）\n"+CombatTestExecutionText(skill)+"\n"+CombatTestIconDescription(skill)+
+                "\n文字目录不是原版技能槽；绑定仅本会话，不等于当前可施放，不取消已发操作。";
+            button.Text=previousBinding is null?"绑定到本地槽"+(selectedSlot+1):"替换本地槽"+(selectedSlot+1)+"（原GS"+previousBinding.SkillId+" / "+previousBinding.Level+"级）";
+            button.Disabled=selectedSlot<0||level.Value!=selectedLevel||!CombatTestLearnedDirectory.CanBind(skill,selectedLevel);
+            if(button.Disabled)return;
+            Action bind=()=>
+            {
+                if(!ReferenceEquals(_combatTestDirectoryPanel,panel)||!CombatTestPanelEpoch(panel,epoch)||
+                    !ReferenceEquals(_combatTestDirectoryBind,button)||!body.IsVisibleInTree()||!button.IsVisibleInTree()||button.Disabled||
+                    skills.Selected<0||skills.GetItemId(skills.Selected)!=id||level.Value!=selectedLevel||slot.Selected!=selectedSlot||
+                    !CombatTestLearnedDirectory.Bind(_combatTestSkillBook,epoch,id,selectedLevel,selectedSlot,previousBinding))return;
+                RefreshCombatTestSkillsHud();
+            };
+            _combatTestDirectoryBindAction=bind;button.Pressed+=bind;
+        }
+        finally{_combatTestDirectoryRendering=false;}
+    }
+}

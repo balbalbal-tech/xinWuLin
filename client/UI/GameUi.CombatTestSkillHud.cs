@@ -33,6 +33,7 @@ public partial class GameUi
     public void RefreshCombatTestSkillsHud()
     {
         RefreshCombatTestSlotManager();
+        RefreshCombatTestLearnedDirectory();
         if (Page != "adventure") return;
         if (_combatTestSkillBook.Ready) EnsureCombatTestSkillHud();
         if (_combatTestHudGroup is {} group && GodotObject.IsInstanceValid(group)) group.Visible = !ModalOpen;

@@ -44,6 +44,7 @@ public partial class GameUi
         helper.AddChild(_originalSkillState);
         AddCombatTestSkillRangeControls(helper,panel);
         AddCombatTestSlotManager(helper,panel);
+        AddCombatTestLearnedDirectory(helper,panel);
         careerPicker.ItemSelected += index =>
         {
             if (!CombatTestPanelCurrent(panel) || _combatTestSkillBook.Snapshot is not { CareerIdentityKnown: true, Faction: 0 }) return;

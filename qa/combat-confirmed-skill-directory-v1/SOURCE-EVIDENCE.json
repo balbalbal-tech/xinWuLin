@@ -1,0 +1,216 @@
+{
+  "base": "7027d290",
+  "scope": "Deterministic implemented learn-all-skills path; not a live user learned-state observation",
+  "rows": 1245,
+  "executable": 136,
+  "missing": [
+    {
+      "id": 99,
+      "name": "焚琴煮鹤诀"
+    },
+    {
+      "id": 131,
+      "name": "奔雷剑诀"
+    },
+    {
+      "id": 171,
+      "name": "达摩武经(棍)"
+    },
+    {
+      "id": 192,
+      "name": "龙爪手"
+    },
+    {
+      "id": 309,
+      "name": "醉拳废弃"
+    },
+    {
+      "id": 406,
+      "name": "碧海潮生曲"
+    },
+    {
+      "id": 408,
+      "name": "揆天大阖棍"
+    },
+    {
+      "id": 988,
+      "name": "碧海绝音曲"
+    },
+    {
+      "id": 996,
+      "name": "揆天游龙棍"
+    },
+    {
+      "id": 1245,
+      "name": "百蝶迎香诀(貂)"
+    },
+    {
+      "id": 1246,
+      "name": "百蝶迎香诀(貂招)"
+    },
+    {
+      "id": 1260,
+      "name": "威慑"
+    },
+    {
+      "id": 1436,
+      "name": "无双碧海绝音曲"
+    },
+    {
+      "id": 1440,
+      "name": "无双揆天游龙棍"
+    },
+    {
+      "id": 2107,
+      "name": "苍火"
+    },
+    {
+      "id": 2109,
+      "name": "冰环伤害"
+    },
+    {
+      "id": 2115,
+      "name": "浴火重生"
+    },
+    {
+      "id": 2118,
+      "name": "瞬步"
+    },
+    {
+      "id": 2124,
+      "name": "处决"
+    },
+    {
+      "id": 2148,
+      "name": "燃木刀法(招新)"
+    },
+    {
+      "id": 2149,
+      "name": "封魔刀法(招新)"
+    },
+    {
+      "id": 2150,
+      "name": "斩魔刀法(招新)"
+    },
+    {
+      "id": 2334,
+      "name": "御龙掌法(招4)废弃"
+    },
+    {
+      "id": 2339,
+      "name": "棍扫六合EX"
+    },
+    {
+      "id": 2373,
+      "name": "大悲咒(招废弃)"
+    },
+    {
+      "id": 2385,
+      "name": "折花令(貂)"
+    },
+    {
+      "id": 2386,
+      "name": "折花令(貂招)"
+    },
+    {
+      "id": 2389,
+      "name": "雨霖铃(貂)"
+    },
+    {
+      "id": 2390,
+      "name": "雨霖铃(貂招)"
+    },
+    {
+      "id": 2393,
+      "name": "玲珑四犯(貂)"
+    },
+    {
+      "id": 2394,
+      "name": "玲珑四犯(貂招)"
+    },
+    {
+      "id": 2466,
+      "name": "蜘蛛攻击"
+    },
+    {
+      "id": 2467,
+      "name": "蛤蟆攻击"
+    },
+    {
+      "id": 2468,
+      "name": "蜈蚣攻击"
+    },
+    {
+      "id": 2469,
+      "name": "毒蛇攻击"
+    },
+    {
+      "id": 2471,
+      "name": "蝎子攻击"
+    },
+    {
+      "id": 2472,
+      "name": "真阳剑气效果子弹"
+    },
+    {
+      "id": 2473,
+      "name": "真阳剑气观赏子弹"
+    },
+    {
+      "id": 2474,
+      "name": "玄阴剑气效果子弹"
+    },
+    {
+      "id": 2475,
+      "name": "玄阴剑气观赏子弹"
+    },
+    {
+      "id": 2482,
+      "name": "幻杀回风"
+    },
+    {
+      "id": 2606,
+      "name": "追心箭(招)"
+    },
+    {
+      "id": 2717,
+      "name": "无双碧海绝音曲(子)"
+    },
+    {
+      "id": 2718,
+      "name": "无双碧海绝音曲(招)"
+    },
+    {
+      "id": 2721,
+      "name": "无双揆天游龙棍(招)"
+    },
+    {
+      "id": 30150,
+      "name": "上清无极功(招1子)"
+    },
+    {
+      "id": 30151,
+      "name": "上清无极功(招2子)"
+    },
+    {
+      "id": 30152,
+      "name": "七星诀(招子)"
+    },
+    {
+      "id": 30208,
+      "name": "斩魔刀法（新诀要驱散）"
+    },
+    {
+      "id": 30211,
+      "name": "燃木刀法（新诀要驱散）"
+    }
+  ],
+  "evidencePaths": [
+    "server-business/Online/CombatTest/CombatTestService.cs",
+    "server-business/Online/CombatTest/CombatTestCatalog.Generated.cs",
+    "server-business/Online/CombatTest/CombatTestCombatService.cs",
+    "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+    "client/Business/OriginalSkillUiProjection.cs",
+    "client/assets/config/source-skill-presentation-v1.json"
+  ]
+}
