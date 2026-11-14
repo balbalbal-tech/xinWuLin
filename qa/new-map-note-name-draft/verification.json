@@ -1,0 +1,30 @@
+{
+  "fixed_source_base": "1fd4153db4ac338fa267ed3fe2a130929643b1d0",
+  "production": {
+    "path": "client/UI/ConfiguredWorldMapView.CoordinateInspect.cs",
+    "before_blob": "31421f69a4ed70b6c6eb695e9a235fa43d0c9792",
+    "after_blob": "b6bb943e40f759cbe9738465d7cb6c0e99857ca9",
+    "sha256": "4fcaae1d2bf97c6e06c0c0b98f91e23eddd36290f0dfd749c791d7109160d7ae"
+  },
+  "source_checks": "Guarded capture/restore of name only; existing retirement, confirmed-coordinate and Save handlers byte unchanged. Initial naive substring-count assertion was corrected to count draft.NoteName, with no production change.",
+  "compile": {
+    "started_utc": "2026-11-14T22:22:21.325878+00:00",
+    "scope": "Compile-only whole ConfiguredWorldMapView: 28 real partials, 54 real source files plus one explicit throw-only SourcePrefabView.Descendants boundary; no application, Store, engine or compiled output execution.",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_seconds": 2.282867693000071,
+    "leader_reaped": true,
+    "group_remaining": false,
+    "inputs_unchanged": true,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "output_sha256": "eb60e31457c2d64edfa18a6056894f46c15cd85e680ebc8cc60953c2e1821187"
+  },
+  "source_count": 55,
+  "real_view_partials": 28,
+  "pins": 223,
+  "input_manifest_sha256": "17b960ce2b667b987f9c8b88221039bc0b0d2c928dd9cd63b250f3cecee68c4c",
+  "godotsharp_nupkg_sha256": "c33a441122499b69cc884f79fdefffb3c4e6e1d1ecd6fe0822909f61a94d0c8b",
+  "native_ui_executed": false,
+  "compiled_output_executed": false
+}

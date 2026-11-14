@@ -8,7 +8,7 @@ public partial class ConfiguredWorldMapView
         internal readonly WorldMapCatalog Catalog=catalog;
         internal readonly uint Map=map,CurrentMap=currentMap;
         internal readonly long Owner=owner;
-        internal string X="",Z="";
+        internal string X="",Z="",NoteName="";
     }
     private CoordinateInspectDraft? _coordinateInspectDraft;
     private void ClearCoordinateInspectDraft()=>_coordinateInspectDraft=null;
@@ -74,6 +74,8 @@ public partial class ConfiguredWorldMapView
         (double X,double Z)? confirmedNote=null;
         var noteRow=new HFlowContainer();content.AddChild(noteRow);
         var noteName=new LineEdit{Name="WorldMapPlaceNoteName",PlaceholderText="地点便签名称（1–24字）",MaxLength=24,CustomMinimumSize=new(160,0)};noteRow.AddChild(noteName);
+        noteName.Text=draft.NoteName;
+        noteName.TextChanged+=text=>{if(CurrentInputs()&&Live(noteName)&&ReferenceEquals(draft,_coordinateInspectDraft))draft.NoteName=text;};
         var saveNote=new Button{Text="保存已定位坐标为便签",Disabled=true,FocusMode=FocusModeEnum.All};noteRow.AddChild(saveNote);
         saveNote.TooltipText="先成功仅定位底图，再保存该次校准坐标；不会采用之后尚未定位的输入。最多8项，关闭清空。";
         saveNote.Pressed+=()=>
