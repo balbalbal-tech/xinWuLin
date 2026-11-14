@@ -1,0 +1,81 @@
+{
+  "started_utc": "2026-11-14T22:19:15.701100+00:00",
+  "scope": "isolated complete StarterStoryEnvelope + actual DTOs/receipt helpers; extracted exact WireJson/Versioned/Vec3/DTOs/Object. Uncalled PlayerValid and source-world target constructor throw. No service, Store, Main, engine or compiled game/API output executed.",
+  "stages": [
+    {
+      "name": "before-compile",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_seconds": 1.2342993079998905,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "before-pure",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.12946960199997193,
+      "stdout": "PASS before full StarterStoryEnvelope.TryReply controlled payload; 11 malformed variants; old loaf/bag gear/equipped gear. No real save or service execution.\n",
+      "stderr": ""
+    },
+    {
+      "name": "after-compile",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_seconds": 1.068721179999784,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "after-pure",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.13805597500004296,
+      "stdout": "PASS after full StarterStoryEnvelope.TryReply controlled payload; 11 malformed variants; old loaf/bag gear/equipped gear. No real save or service execution.\n",
+      "stderr": ""
+    }
+  ],
+  "elapsed_seconds": 2.5718863390000024,
+  "inputs_unchanged": true,
+  "prior_attempt": {
+    "started_utc": "2026-11-14T22:18:53.636070+00:00",
+    "scope": "isolated complete StarterStoryEnvelope + actual DTOs/receipt helpers; extracted exact WireJson/Versioned/Vec3/DTOs/Object. Uncalled PlayerValid and source-world target constructor throw. No service, Store, Main, engine or compiled game/API output executed.",
+    "stages": [
+      {
+        "name": "before-compile",
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 1.3299840199999835,
+        "stdout": "warning CS2023: Ignoring /noconfig option because it was specified in a response file\n",
+        "stderr": ""
+      },
+      {
+        "name": "before-pure",
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 0.14677986100014095,
+        "stdout": "PASS before full StarterStoryEnvelope.TryReply controlled payload; 11 malformed variants; old loaf/bag gear/equipped gear. No real save or service execution.\n",
+        "stderr": ""
+      },
+      {
+        "name": "after-compile",
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 1.2744650760000695,
+        "stdout": "warning CS2023: Ignoring /noconfig option because it was specified in a response file\n",
+        "stderr": ""
+      },
+      {
+        "name": "after-pure",
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 0.1561905419998766,
+        "stdout": "PASS after full StarterStoryEnvelope.TryReply controlled payload; 11 malformed variants; old loaf/bag gear/equipped gear. No real save or service execution.\n",
+        "stderr": ""
+      }
+    ],
+    "elapsed_seconds": 2.908849261000114,
+    "inputs_unchanged": true
+  },
+  "process_check": "After final run, ps found no dotnet/csc process; the shell exit 1 was grep-no-match, not a compiler/check failure."
+}
