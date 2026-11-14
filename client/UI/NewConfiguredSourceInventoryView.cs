@@ -17,6 +17,7 @@ public partial class NewConfiguredSourceInventoryView : Control
  private Func<NewTrainingEquipmentSnapshot?> trainingSnapshot=()=>null;
  // Independent already-admitted owner context, never inferred from reply contents.
  private Func<NewDefault1267Agreement?> trainingAgreement=()=>null;
+ private Func<NewKillExperienceAgreement?> trainingKillExperience=()=>null;
  private Action? trainingOpen;
  private Func<string> trainingAcquisitionGuide=()=>"";
  public void ConfigureTrainingAcquisitionGuide(Func<string> guide)=>trainingAcquisitionGuide=guide;
@@ -53,7 +54,7 @@ public partial class NewConfiguredSourceInventoryView : Control
    }
   }
  }
- public void ConfigureTraining(Func<bool> enabled,Func<NewTrainingEquipmentSnapshot?> snapshot,Action open,Func<bool>? outcomeUnknown=null,Func<NewDefault1267Agreement?>? agreement=null){trainingEnabled=enabled;trainingSnapshot=snapshot;trainingOpen=open;trainingOutcomeUnknown=outcomeUnknown??(()=>false);trainingAgreement=agreement??(()=>null);}
+ public void ConfigureTraining(Func<bool> enabled,Func<NewTrainingEquipmentSnapshot?> snapshot,Action open,Func<bool>? outcomeUnknown=null,Func<NewDefault1267Agreement?>? agreement=null,Func<NewKillExperienceAgreement?>? killExperience=null){trainingEnabled=enabled;trainingSnapshot=snapshot;trainingOpen=open;trainingOutcomeUnknown=outcomeUnknown??(()=>false);trainingAgreement=agreement??(()=>null);trainingKillExperience=killExperience??(()=>null);}
  private static bool EquipmentMatches(NewInventoryReadSnapshot bag,NewTrainingEquipmentSnapshot equipment)=>bag.Scope.CharacterId==equipment.Owner.CharacterId&&bag.Scope.ConnectionGeneration==equipment.Owner.Connection&&bag.Scope.MapId==equipment.Owner.Map&&bag.Scope.MapEpoch==equipment.Owner.Epoch&&bag.Scope.WorldRevision==equipment.Owner.WorldRevision&&bag.Scope.StoreRevision==equipment.StoreRevision&&bag.Scope.AggregateSha256==equipment.AggregateSha256&&bag.Scope.InventorySha256==equipment.InventorySha256;
 
  private readonly List<NewConfiguredInventorySourceIcon> rowIcons=[];

@@ -1,0 +1,255 @@
+{
+  "base": "284fcbe428be7b6f68a1114522341d82bb2f4366",
+  "initial": {
+    "stages": [
+      {
+        "stage": "Root",
+        "start": "2026-11-14T09:26:10.243165+00:00",
+        "end": "2026-11-14T09:26:12.614409+00:00",
+        "code": 0,
+        "pid": 6
+      },
+      {
+        "stage": "Shared",
+        "start": "2026-11-14T09:26:12.614700+00:00",
+        "end": "2026-11-14T09:26:15.093274+00:00",
+        "code": 0,
+        "pid": 33
+      },
+      {
+        "stage": "Online",
+        "start": "2026-11-14T09:26:15.093474+00:00",
+        "end": "2026-11-14T09:26:24.928016+00:00",
+        "code": 0,
+        "pid": 60
+      },
+      {
+        "stage": "Client",
+        "start": "2026-11-14T09:26:24.928223+00:00",
+        "end": "2026-11-14T09:27:22.120853+00:00",
+        "code": 0,
+        "pid": 115
+      }
+    ],
+    "changed_inputs": [],
+    "outputs": {
+      "All31ManualLevelAggregate.dll": "47b6d7d79ee0d850fcf64a0a0fb5737f520b2cabf7844c4ac5abe424b93dc654",
+      "Jianxia2.Shared.dll": "6d27dd01d692f984f858d05392316ade1d422389b93c624457b2f8cb54ceba42",
+      "Client.dll": "4433b3a35d9c880681ac07f98a99c8e0f8c9af5b98e484ce346d8be2f288958f",
+      "Jianxia2.BusinessHost.dll": "411307230fec6e4b90c3675152540fe0351996d8a66643f4dfc7e12adbeae363"
+    }
+  },
+  "final": {
+    "stages": [
+      {
+        "stage": "Pure",
+        "start": "2026-11-14T09:30:05.017363+00:00",
+        "end": "2026-11-14T09:30:05.787966+00:00",
+        "code": 0,
+        "pid": 6
+      },
+      {
+        "stage": "PureRun",
+        "code": 0,
+        "pid": 32
+      },
+      {
+        "stage": "Online",
+        "start": "2026-11-14T09:30:05.952744+00:00",
+        "end": "2026-11-14T09:30:17.085572+00:00",
+        "code": 0,
+        "pid": 39
+      },
+      {
+        "stage": "Client",
+        "start": "2026-11-14T09:30:17.085776+00:00",
+        "end": "2026-11-14T09:31:13.178863+00:00",
+        "code": 0,
+        "pid": 94
+      }
+    ],
+    "changed_inputs": [],
+    "outputs": {
+      "Jianxia2.Shared.dll": "6d27dd01d692f984f858d05392316ade1d422389b93c624457b2f8cb54ceba42",
+      "Pure.runtimeconfig.json": "5d3ee85feb62eb515c54d476e9bb479c849b99a0897bca9898c5efe40d647361",
+      "Client.dll": "69e0f36fe1cd008e1da6f476ef651707dd541c04ae03528ca24308020b7a906f",
+      "Jianxia2.BusinessHost.dll": "e60937165a558e430b74d7f275f0f33a5c3457f367a92a2e9de4d0d7187eb932",
+      "Pure.dll": "a3db18ad5f4abb5d39961dcc90867edc3e9bfe2fa1456e64c8bdd08435a354e6"
+    }
+  },
+  "pureResult": "PASS 7 focused contract/ledger groups; no Store/Host/Client app loaded",
+  "static": {
+    "actual_successful_join_assigns_agreement": true,
+    "paired_shared_QuestArguments": true,
+    "powershell_parser": false,
+    "launcher_executed": false
+  },
+  "candidateSources": [
+    {
+      "path": "client/Business/Inventory/NewTrainingInventoryRootReadout.cs",
+      "sha256": "38f9b52fda0682f9f08758bf8c95caf61496a1d030dc6af65b1e4559d23f32df",
+      "blob": "e105cd0fb890f36b4bbf701611f7c2f15e1257d4",
+      "beforeBlob": "5f26e3627f15d4a48d9088530d2b95ae0e7d3b3e"
+    },
+    {
+      "path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+      "sha256": "b8a090f7d20322c54ebab02fa0a8222eee09fec14486664a72a65b9d3f7d7768",
+      "blob": "93625ab4195f998f6f23c38cf45591f9537cb536",
+      "beforeBlob": "32ff8f36bf436d268123bc4e8ebedbf643c221a2"
+    },
+    {
+      "path": "client/Business/NewTrainingEquipmentClientState.cs",
+      "sha256": "f73d7915d3383bba539a707e0144c384a000b5f0c2919873d5cc2c70733fbaf2",
+      "blob": "798500b056adaf014a9e234f7e1555257f6736eb",
+      "beforeBlob": "d9f7286962ee6d5c0fe1511cdd50ce2b0abff785"
+    },
+    {
+      "path": "client/Business/New_ConfiguredManualLevelClient.cs",
+      "sha256": "a67bbdc6f183174bb970da5cf04f170c5118b0bcb757efc1b94e524ebc2690ca",
+      "blob": "50660ac55ea369afbff7966debb4bc9539bc2639",
+      "beforeBlob": "7a02bdc0ac360601398ff0402d9c1de8d6ac1bf0"
+    },
+    {
+      "path": "client/Business/New_ConfiguredManualLevelClientState.cs",
+      "sha256": "7529bca71dc47182992cd20840566b6ee0f7897c30354edeb20afbe5f132a907",
+      "blob": "f15f45bce8649874f46d4da3a73136bb13675373",
+      "beforeBlob": "422ade8e9456ab2d904dc63592ac0a762c57c477"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "sha256": "af458a56c1254fe1541dbb27b301847d89fb8547a5d2232659c8a039de942dc2",
+      "blob": "d8e77e817db90915dad5c43f85e8cffae06d5bf0",
+      "beforeBlob": "e2bfa9764bf5b478449f6f1be8bfc147eda29c09"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+      "sha256": "b8e41100dbde6fd16fb19cbaa6860cb5272b695f3019597258ce92b81db76959",
+      "blob": "07a5cd4d0a6350639f12e56f9cac4512719c2614",
+      "beforeBlob": "68e6cc916f85b4c9d0c7090d7d7fe0177204f878"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Lobby.cs",
+      "sha256": "087b306659afee63f0c095d0f5f15f62e52e80bea624fdff8a2f1d71654067e3",
+      "blob": "78b584bafe50df70612ea98bb5c279b3bc38a0df",
+      "beforeBlob": "9fbf29ec3c01b04c502c5e692f4ff0519320f733"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "sha256": "2e0420e0eac914bff9cede7cf4a6d4c68573e10c2f026113ed130da7cd28825d",
+      "blob": "283dd49f85c665b2270e8e30433a45fcc0724043",
+      "beforeBlob": "b7f728c45e0fb9602e49a7ffb799fa1860e95450"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "672bda5c6c31b111487471c4d900955aafbe342736de742d13a7322a95a1fc82",
+      "blob": "341c31cbfb89a1376226e50206e44b3b71674809",
+      "beforeBlob": "1227e39468b0c4fbf69314404d97e1fdb897f207"
+    },
+    {
+      "path": "client/Business/New_Default1267LaunchIntent.cs",
+      "sha256": "bc29b652ac2949c1fdae6e6c304c0c7130b69de478a0795d9f56b73dc9dc14ed",
+      "blob": "b01a100230aa68fd7964a2ab70d909b7722b7d50",
+      "beforeBlob": "6221d44582f087c682b2f9d8b45285e964b27d3e"
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "sha256": "3db289600f7abf31daaf43744b36f7e6589bfe5b244fffb6096382afeee209ac",
+      "blob": "faaf40123cf5638adf08ac081aecc4192240b764",
+      "beforeBlob": "63cab8780da8ba44e5ff82561eabec6ff59a934d"
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+      "sha256": "1f337a9344f0e436af086a4bfac1a533177073fc5ed8bcd72b5c40d319e62b49",
+      "blob": "c7a31da826907634d6bdb5f0a6d480da224c26ca",
+      "beforeBlob": "9eb864b63949269b6f68ddc0727716a202da13b6"
+    },
+    {
+      "path": "client/UI/NewManualLevelView.cs",
+      "sha256": "a05d14696b19c38ea62f56de98f4aba771d476d5d5e66de139ef44fc78046b1d",
+      "blob": "4211fa0bcaa48b866269097025f6e3ef75cfb0d0",
+      "beforeBlob": "92574511456b1dc935ee9de27149b59f48504e56"
+    },
+    {
+      "path": "client/UI/NewManualLevelViewModel.cs",
+      "sha256": "e4ee32d9f6468233ec9eb27ce32d00985d344c889f9bb35abe1550055ef7ba1a",
+      "blob": "40d8304568ed33c7f658665e4c561617b2f4360d",
+      "beforeBlob": "af4e65c0030d0cb08cb454f7fabcd1dcdfe3cd4f"
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "sha256": "881ffff273a4b059925df517ede228fd8c831bc1225ff52e5ab339c251025608",
+      "blob": "ec6517f7817687c95d7fe1732d6360bd1b11e708",
+      "beforeBlob": "c265b4c028fb516db7bff7ec593264905510612f"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperienceRoot.cs",
+      "sha256": "95bcf6af357be6df38ae9e80063540649da069bb82051b7f9e70d98623a962cf",
+      "blob": "8d089402fc9913da8d9637ecce53b53a684c2788",
+      "beforeBlob": "a067aa278fc96b8b23ae80cbe5b8e04cc2db96ca"
+    },
+    {
+      "path": "server-business/Online/CharacterDirectory/NewKillExperienceCharacterWorldRootFactory.cs",
+      "sha256": "45b51b532183220330440a4a3bc1990c1208d0c7c61d84e6265dcfb4d48a1476",
+      "blob": "77509d06ebe088b034c1606d2023a8e2b2b92882",
+      "beforeBlob": null
+    },
+    {
+      "path": "server-business/Online/ManualLevelSessionOnline.cs",
+      "sha256": "4b769d048d95f6caec3bd08e03330ac9f6f36614031d689e4cc2f3069f59770f",
+      "blob": "922a77f09f95561eaab7fb5264d40867bf7b45f8",
+      "beforeBlob": "3a5a1f021b4daaa575beca6643de3df0749e7b4c"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "sha256": "fdf0ef46c6ced2ebdf9a8d23b7e8323c52e6381713b3cc3d3986f176ba63c1cd",
+      "blob": "1f278007ef75abe456752c717194d46a09ea410a",
+      "beforeBlob": "a92cb31cb4f4c2ae96273c737e9f75b0a7bbc103"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "sha256": "88cdb40f3fb8d0fb8127e54cc151428edbfae5f60cf1e6741fe24c913517357e",
+      "blob": "209a29c2311776982d16fefb5568fe24248de2bd",
+      "beforeBlob": "583e79ec4421cb8ec2fe9bb9d4207a9a35c4b8ae"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "d1a095d6b203112250b55205efdd5969179ee410bdddfe67cfa00f5429ea6603",
+      "blob": "7e872160b0d168e0819039596108ae72251e7205",
+      "beforeBlob": "870b344bf865cbf36cbdb47d38a6b138adf44ac7"
+    },
+    {
+      "path": "server-business/Online/TrainingEquipment/NewTrainingEquipmentSession.cs",
+      "sha256": "d8faa6a0064d4025177a3bfb38f3fc5c3fce61c0c2d9ef843cc7b6c1e0656bc2",
+      "blob": "b059a20bd4318cf811141502610e54f042d35c9b",
+      "beforeBlob": "99d147957720f4cf277bdcc21020dcb92dd790e5"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "sha256": "ff45195cd00e0c901e6317e0d31838dd9215e67fb6c103689e706a216c30a244",
+      "blob": "efeb49773852df18ff131e62760dd9639b714957",
+      "beforeBlob": "419cde27bbb1c52ae99f3f55eec24006f92743e3"
+    },
+    {
+      "path": "shared/New_KillExperienceAgreement.cs",
+      "sha256": "f384fb3e273a20bfacc659d855712679df9afab73959f37c99b432aecf673218",
+      "blob": "9dc721c0928ed278da9916363e1f1c0312ff3a27",
+      "beforeBlob": null
+    },
+    {
+      "path": "shared/New_TrainingEquipmentProtocol.cs",
+      "sha256": "4b26fd416450f25bc570bc5111dabb3caa603d87eacecf4b81478d8ea0b20035",
+      "blob": "cae8304e77581434fc62b13c4f48409cf003e69b",
+      "beforeBlob": "2254540d29d0335fb724725cf2431def68d69ea3"
+    }
+  ],
+  "sdkProcessGroupCheck": "empty after final completion",
+  "notRun": [
+    "Store constructors/methods",
+    "Host/Main/Auth",
+    "Windows launcher",
+    "native engine",
+    "live network",
+    "persistence/reopen/fault injection"
+  ],
+  "inputManifestSha256": "d1e9fc43f52f2310b3cf32fb6adab1f4d151b7af66997368e21f9094c5a91fd9"
+}

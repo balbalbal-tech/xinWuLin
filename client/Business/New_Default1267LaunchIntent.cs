@@ -24,6 +24,7 @@ public sealed record NewDefault1267LaunchIntent(NewConfiguredWorldClientOptions 
         // Delegate all existing options, paths, mode checks and dependencies unchanged.
         var options=NewConfiguredWorldClientOptions.ParseLegacy(ordinary.ToArray());
         if(intent.Count==0)return new(options,null);
+        if(options.KillExperience is not null)throw new InvalidDataException("kill_experience_default1267_exclusive");
         if(intent.Count!=3)throw new InvalidDataException("default1267_client_complete_intent_required");
         var agreement=new NewDefault1267Agreement(NewDefault1267Protocol.Version,intent[NewDefault1267Launch.ModeOption],NewDefault1267Protocol.Schema,NewDefault1267Protocol.Profile,intent[NewDefault1267Launch.ManifestOption],intent[NewDefault1267Launch.BindingOption]);
         if(!NewDefault1267Agreement.Shape(agreement))throw new InvalidDataException("default1267_client_agreement_shape");

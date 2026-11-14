@@ -16,6 +16,7 @@ param(
     [switch]$CharacterDirectory,
     [switch]$RootEntry,
     [switch]$TravelResult,
+    [switch]$KillExperience25,
     [switch]$PreparedStrike,
     [switch]$DisableOrdinaryProximity,
     [switch]$InventoryRead,
@@ -59,6 +60,8 @@ if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '
 # Internal paired-client validation opt-in. The two BAT defaults are not changed here.
 if ($CharacterDirectory -and (-not $ManualLevel -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $PlayerHealth)) { throw '-CharacterDirectory requires the ordinary ManualLevel/All31 source closure, not an explicit legacy test profile.' }
 # NEW paired ordinary travel result is explicit opt-in, not implied by RootEntry.
+# Independent NEW schema24 directory; never adopts or modifies the schema14 namespace.
+if ($KillExperience25 -and (-not $CharacterDirectory -or -not $ManualLevel -or -not $All31Combat -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $TravelResult -or $PreparedStrike)) { throw '-KillExperience25 requires isolated paired CharacterDirectory/ManualLevel/All31 mode; other experimental gameplay profiles are not combined.' }
 # Source-contract/default1267 modes have no pass-through in this launcher.
 if ($TravelResult -and (-not $CharacterDirectory -or -not $ManualLevel -or -not $All31Combat -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask)) { throw '-TravelResult requires the paired ordinary CharacterDirectory/ManualLevel/All31 mode; field, health, legacy combat and generic modes are not supported.' }
 # NEW temporary map3/1183 proximity is selected only by the normal server entry.
@@ -72,7 +75,7 @@ if ($PreparedStrike) {
     Write-Host 'NEW prepared attack enabled for explicit client Open negotiation; not an original learned skill.'
 }
 $OrdinaryProximityServerArguments = @()
-if ($Target -eq 'Server' -and $CharacterDirectory -and $ManualLevel -and -not $DisableOrdinaryProximity) {
+if ($Target -eq 'Server' -and $CharacterDirectory -and $ManualLevel -and -not $DisableOrdinaryProximity -and -not $KillExperience25) {
     $OrdinaryProximityServerArguments = @('--configured-world-ordinary-proximity','NEW-ordinary-map3-prototype1183-proximity-pilot-v1')
     Write-Host 'NEW map3/1183 proximity enabled: original hostility unknown; source spawns, damage and skills unchanged. Disable with server.bat -DisableOrdinaryProximity.'
 }
@@ -358,7 +361,7 @@ if ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map
 # NativeOnly retains the prior 29-map catalog and save without migration.
 $MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }
 $Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }
-$DefaultSave = if ($CharacterDirectory) { 'runtime/characters-ordinary-instance-damage-fresh-v3' } elseif ($GenericTalk1204) { 'runtime/saves-new-world-talk1204-career2-schema8-v1' } elseif ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map-bundle-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map-bundle-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-ordinary-generic-talk-kill-schema12-v2' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
+$DefaultSave = if ($KillExperience25) { 'runtime/characters-kill-experience25-schema24-v1' } elseif ($CharacterDirectory) { 'runtime/characters-ordinary-instance-damage-fresh-v3' } elseif ($GenericTalk1204) { 'runtime/saves-new-world-talk1204-career2-schema8-v1' } elseif ($FieldAiV4 -and $PlayerHealth) { 'runtime/saves-new-world-map-bundle-player-health-schema5-v2' } elseif ($FieldAiV4) { 'runtime/saves-new-world-map-bundle-v4-schema5' } elseif ($FieldAiV3 -and $PlayerHealth) { 'runtime/saves-new-world-map3-full-roster-v3-player-health-schema5' } elseif ($FieldAiV3) { 'runtime/saves-new-world-map3-full-roster-v3-schema5' } elseif ($FieldAiV2 -and $PlayerHealth) { 'runtime/saves-new-world-map3-prototype-field-v2-player-health-schema5' } elseif ($FieldAiV2) { 'runtime/saves-new-world-map3-prototype-field-v2-schema5' } elseif ($PlayerHealth) { 'runtime/saves-new-world-map3-player-health-schema5-v1' } elseif ($FieldAi) { 'runtime/saves-new-world-map3-field-runtime-schema5-v1' } elseif ($ManualLevel) { 'runtime/saves-new-world-ordinary-generic-talk-kill-schema12-v2' } elseif ($All31Combat) { 'runtime/saves-new-world-all31-combat-v1' } elseif ($Guide1203) { 'runtime/saves-new-world-guide1203-v1' } elseif ($Combat1202) { 'runtime/saves-new-world-combat1202-v1' } elseif ($Quest1201) { 'runtime/new-world-quest1201-fresh-v1-save' } elseif ($NativeOnly) { 'runtime/new-configured-world-v1-save' } else { 'runtime/new-configured-world-road168-170-v1-save' }
 $Maps = Join-Path $Root $MapsRelative
 $Population = Join-Path $Root 'config/new-configured-world/population.packed.v1.json'
 $NpcSource = Join-Path $Root 'config/new-configured-world/npc-readonly-source.v1.json.gz'
@@ -382,6 +385,7 @@ if ($All31Combat) {
 if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
 $QuestArguments += $GenericArguments
 if ($CharacterDirectory) { $QuestArguments += @('--configured-world-character-directory','NEW-ordinary-training-careers-lobby-v2') }
+if ($KillExperience25) { $QuestArguments += @('--configured-world-kill-experience','NEW-ordinary-kill-experience25-fresh-v1') }
 if ($TravelResult) { $QuestArguments += @('--new-travel-result','NEW-ordinary-travel-result-v1') }
 if ($InventoryRead) { $QuestArguments += @('--configured-world-inventory-read','NEW-configured-root-inventory-readonly-v1') }
 if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-source-npc-status-schema5-v1') }
@@ -420,7 +424,7 @@ if (-not (Test-Path -LiteralPath $NpcSource -PathType Leaf)) { throw "NPC source
 Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
-if ($CharacterDirectory) { Write-Host "Local training character directory: $(Join-Path $SaveDirectory 'ordinary-training-damage-careers-v3-guides1206-1209')"; Write-Host "Schema14 NEW reviewed six-task guides1206/1209 careers 1/2/3 training (fixed model1011, NEW unarmed attack25 with source-formula hit/miss, equipped source-instance range plus NEW25; not original player attributes or career skills) requires a NEW character in this separate namespace. Old characters are not listed; old files are preserved unchanged, with no migration, reset, deletion or fallback." } else { Write-Host "Separate local character save: $SaveDirectory" }
+if ($KillExperience25) { Write-Host "NEW schema24 kill-XP directory: $(Join-Path $SaveDirectory 'ordinary-kill-experience25-schema24-v1'); map1/prototype1087 finite210 only, 25 per confirmed lethal commit; no original XP claim or old-root import." } elseif ($CharacterDirectory) { Write-Host "Local training character directory: $(Join-Path $SaveDirectory 'ordinary-training-damage-careers-v3-guides1206-1209')"; Write-Host "Schema14 NEW reviewed six-task guides1206/1209 careers 1/2/3 training (fixed model1011, NEW unarmed attack25 with source-formula hit/miss, equipped source-instance range plus NEW25; not original player attributes or career skills) requires a NEW character in this separate namespace. Old characters are not listed; old files are preserved unchanged, with no migration, reset, deletion or fallback." } else { Write-Host "Separate local character save: $SaveDirectory" }
 if ($FieldProactive) { Write-Host "NEW OWNER PROACTIVE (not original GS): map93/2009 only; map9/39 retain hit-only response. Explicit config: $FieldProactiveConfiguration" }
 if ($FieldAi) {
     if (-not $PlayerHealth) { Write-Host 'NEW map3 FIELD TEST:40 prototype1183 retaliating/chasing monsters;164 source health rows. Other travel is disabled. Current test has NO monster-to-player damage or player hurt.' }
@@ -514,7 +518,7 @@ if ($Target -eq 'Server') {
     exit $LASTEXITCODE
 }
 $TokenName = if ($CharacterDirectory) { 'ordinary-character-directory.access-token' } elseif ($ManualLevel) { 'all31manuallevel.access-token' } elseif ($All31Combat) { 'all31combat.access-token' } elseif ($Guide1203) { 'guide1203.access-token' } elseif ($Combat1202) { 'combat1202.access-token' } elseif ($Quest1201) { 'quest1201.access-token' } else { 'new-configured-world.access-token' }
-$TokenDirectory = if ($CharacterDirectory) { Join-Path $SaveDirectory 'ordinary-training-damage-careers-v3-guides1206-1209' } else { $SaveDirectory }
+$TokenDirectory = if ($KillExperience25) { Join-Path $SaveDirectory 'ordinary-kill-experience25-schema24-v1' } elseif ($CharacterDirectory) { Join-Path $SaveDirectory 'ordinary-training-damage-careers-v3-guides1206-1209' } else { $SaveDirectory }
 $token = Join-Path $TokenDirectory $TokenName
 if ($FieldProactive) {
     $proactiveMarker = Join-Path $SaveDirectory 'all31manuallevel-world.profile.json'

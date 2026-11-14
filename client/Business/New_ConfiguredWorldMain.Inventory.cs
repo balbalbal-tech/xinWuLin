@@ -18,7 +18,7 @@ public partial class NewConfiguredWorldMain
   get
   {
    if(!OrdinaryPlayerLifeAllowsAction||!inventoryNegotiated||options?.InventoryReadEnabled!=true||!connection.Connected||!ready||!combatJoined||guideServerGeneration<=0||position is not{} p||mountedEpoch!=p.MapEpoch||travelSent||!all31Client.HasPublished||manualLevel.DisplayState?.Scope.CharacterId is not{} character)return null;
-   if(options.Default1267 is not null&&(!LobbyCurrent||lobbyWire?.EnteredWorld!=true||character!=lobbyAdmittedCharacter?.CharacterId))return null;
+   if((options.Default1267 is not null||options.KillExperience is not null)&&(!LobbyCurrent||lobbyWire?.EnteredWorld!=true||character!=lobbyAdmittedCharacter?.CharacterId))return null;
    var lease=connection.CaptureReceiveLease();if(!lease.CanDrain)return null;
    // Character comes from same-owner validated Manual state, not this read reply.
    return new(connection,generation,lease.Generation,new(character,guideServerGeneration,p.ClientMapId,p.MapEpoch,p.Revision));
@@ -30,7 +30,7 @@ public partial class NewConfiguredWorldMain
   if(inventoryView is not null)return;
   inventoryView=new(){Name="ConfiguredSourceInventory",ZIndex=3900};inventoryCanvas.AddChild(inventoryView);
   inventoryView.Configure(inventoryState,()=>InventoryOwner,()=>{_ = RefreshInventoryRequest();},()=>{inventoryWindowGeneration=checked(inventoryWindowGeneration+1);status.Text="已关闭只读背包；不会恢复先前追击意图。";});
-  inventoryView.ConfigureTraining(()=>trainingEquipmentNegotiated,()=>trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||trainingEquipment.MutationPending?null:trainingEquipment.Display(TrainingEquipmentContext),OpenTrainingEquipmentFromInventory,()=>trainingEquipment.OutcomeUnknown,()=>TrainingEquipmentContext?.Default1267);
+  inventoryView.ConfigureTraining(()=>trainingEquipmentNegotiated,()=>trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||trainingEquipment.MutationPending?null:trainingEquipment.Display(TrainingEquipmentContext),OpenTrainingEquipmentFromInventory,()=>trainingEquipment.OutcomeUnknown,()=>TrainingEquipmentContext?.Default1267,()=>TrainingEquipmentContext?.KillExperience);
   inventoryView.ConfigureTrainingAcquisitionGuide(TrainingInventoryAcquisitionGuide);
   inventoryView.ConfigureTrainingReadRefresh(TrainingInventoryReadBlock,RefreshTrainingInventoryExplicit);
   inventoryView.ConfigureLevelReadout((owner,key)=>NewInventoryLevelReadout.Describe(owner,CurrentCharacterSnapshot,key));

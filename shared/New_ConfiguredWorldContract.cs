@@ -40,6 +40,7 @@ public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,st
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? TravelResultMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewDefault1267Agreement? Default1267 { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewKillExperienceAgreement? KillExperience { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ObservedPreparedStrikeMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupFeedbackMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupPresentationMode { get; init; }
@@ -62,6 +63,7 @@ public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,stri
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewTravelAgreement? TravelResultAgreement { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewDefault1267RootScope? Default1267 { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewKillExperienceAgreement? KillExperience { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ObservedPreparedStrikeMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryPoseMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryReactionMode { get; init; }

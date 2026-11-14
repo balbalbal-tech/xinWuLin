@@ -145,7 +145,7 @@ public partial class NewConfiguredSourceInventoryView
    {
     var actual=current();var shown=state.Display(actual);
     if(!IsVisibleInTree()||TrainingOutcomeBlocked||!state.IsOpen||own!=detailGeneration||detail is null||!detail.IsVisibleInTree()||actual is null||detailOwner is null||!SameIconOwner(detailOwner,actual)||page!=detailPage||!ReferenceEquals(shown,detailSnapshot)||!ReferenceEquals(shown,snapshot)||!trainingEnabled()||!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,shown,key))return;
-    if(NewTrainingInventoryRootReadout.Join(state.Status,shown,trainingSnapshot(),key,TrainingOutcomeBlocked,false,false,trainingAgreement()) is null&&trainingReadRefresh is not null)
+    if(NewTrainingInventoryRootReadout.Join(state.Status,shown,trainingSnapshot(),key,TrainingOutcomeBlocked,false,false,trainingAgreement(),trainingKillExperience()) is null&&trainingReadRefresh is not null)
     {
      if(trainingReadBlock().Length!=0)return;
      // Retire this exact detail generation before the callback; old signals cannot replay it.
@@ -169,7 +169,7 @@ public partial class NewConfiguredSourceInventoryView
   var actual=current();var bag=state.Display(actual);
   bool currentDetail=actual is not null&&detailOwner is not null&&SameIconOwner(actual,detailOwner)&&ReferenceEquals(bag,detailSnapshot)&&page==detailPage&&IsVisibleInTree()&&detail.IsVisibleInTree();
   // Main's supplier withholds snapshots while unknown/faulted/mutation-pending.
-  var read=currentDetail?NewTrainingInventoryRootReadout.Join(state.Status,bag,trainingSnapshot(),detailReadKey,TrainingOutcomeBlocked,false,false,trainingAgreement()):null;
+  var read=currentDetail?NewTrainingInventoryRootReadout.Join(state.Status,bag,trainingSnapshot(),detailReadKey,TrainingOutcomeBlocked,false,false,trainingAgreement(),trainingKillExperience()):null;
   string value=detailDescriptionBase+"\n"+(read?.Text??"NEW 训练登记尚未与该库存根核验；暂不显示装备及攻击输入数值。");
   if(read is null&&trainingReadRefresh is not null)
   {

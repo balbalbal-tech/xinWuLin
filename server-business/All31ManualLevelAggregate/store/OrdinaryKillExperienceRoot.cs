@@ -17,12 +17,13 @@ public sealed partial class FreshCombatQuestStore
         Source=OrdinaryKillExperienceSource.Identity,Atomicity="same-root-lethal-mutation-v1",
         Identity="character/combat-instance/entity/monster-life",Base=TrainingDamageCombatPolicySha256});
 
-    // Deliberately not wired to a Host/directory selector. No existing factory changes profile.
-    internal static FreshCombatQuestStore CreateKillExperienceFresh(string directory,PinnedPolicy policy,
+    // Dedicated fresh-profile entry only; no existing factory changes profile.
+    public bool IsKillExperienceProfile=>marker.Profile==KillExperienceProfile;
+    public static FreshCombatQuestStore CreateKillExperienceFresh(string directory,PinnedPolicy policy,
         QuestWorldPosition position,All31Registry registry,G.Deployment deployment,
         OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
     {ArgumentNullException.ThrowIfNull(creation);RequireGenericRootDeployment(deployment);return CreateInternal(directory,policy,position,registry,clock,false,deployment:deployment,ordinaryLife:true,ordinaryCreation:creation,trainingEquipment:true,trainingDamage:true,killExperience:true);}
-    internal static FreshCombatQuestStore OpenKillExperienceFresh(string directory,PinnedPolicy policy,
+    public static FreshCombatQuestStore OpenKillExperienceFresh(string directory,PinnedPolicy policy,
         All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,
         IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)
     {ArgumentNullException.ThrowIfNull(creation);RequireGenericRootDeployment(deployment);return OpenInternal(directory,policy,registry,faults,clock,false,deployment:deployment,ordinaryLife:true,ordinaryCreation:creation,trainingEquipment:true,trainingDamage:true,killExperience:true);}
