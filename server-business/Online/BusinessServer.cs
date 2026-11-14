@@ -264,7 +264,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(_quest293Enabled)
             {
                 var source293=Quest293Planning.Quest293SourceCatalog.Load(Path.Combine(options.StarterStoryRoot!,"original"));
-                Quest293Transactions.Quest293Validation.RequireFixedSource(source293);
+                Quest293Transactions.Quest293Validation.RequireLoadedSource(source293);
                 _quest293=new(_store,source293,(caller,full)=>_peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?Quest293Authority(owner,caller.CharacterId,full):"not_selected",(caller,action)=>Quest293Contact(caller.CharacterId,action),TravelSourcesSaved,_time);
                 if(_adventureCreation is null)throw new InvalidDataException("quest293_creation_required");
                 _adventureCreation.Quest293Enabled=true;

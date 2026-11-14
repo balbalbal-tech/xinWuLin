@@ -1,0 +1,79 @@
+{
+  "scope": "Independent removal of a reintroduced fixed-byte resource admission gate; does not relax protocol, owner, receipt, save/CAS or source-version identities.",
+  "baseline": "1fc837055fe7eebaf8bb2eb58ecb2dd2256bf3da",
+  "production": [
+    {
+      "path": "server-business/Online/Quest293Transactions/Validation.cs",
+      "before_blob": "3b437679ad9b2b98eb3aeca01c318f734393a100",
+      "git_blob": "52c3340af16bb035813bcaf3339cf1a19147e4a5",
+      "sha256": "584aca7dc5fe510d9af7ec1a2f58057dc1c2a32cb5b75f79bbc4805d1b7ea6df"
+    },
+    {
+      "path": "server-business/Online/Quest293Transactions/Transaction.cs",
+      "before_blob": "d27c0276cf2b9224f6941e5c97475db8cf3cefcc",
+      "git_blob": "2b60114a057ed0b4f773d6f0dfb91a3d242eb128",
+      "sha256": "46013be58012e0642562be21bd215cb0c8b74b4020baa4f2d4a3c76591de1e57"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "before_blob": "f5a7e134ae4df92a5d97144ca43c8c000d04201e",
+      "git_blob": "7e37591d345a3977160195dd9d4f2a11f29b265f",
+      "sha256": "620bf12ad0a8fc98913707426a0eefebbced7a7d3e3525c050c148b890e50809"
+    }
+  ],
+  "new_local_check": {
+    "started_utc": "2026-11-14T22:40:00.513843+00:00",
+    "elapsed_seconds": 0.9380170489998818,
+    "stages": [
+      {
+        "stage": "compile",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": [],
+        "leader_reaped": true
+      },
+      {
+        "stage": "pure",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": [],
+        "leader_reaped": true
+      }
+    ],
+    "inputs_unchanged": true,
+    "scope": "Actual full293 SourceCatalog and ResourceAssetBytes; exact extracted before/after source admission methods; LF/comment variants and required semantics/file/budget rejection only. No receipt, transaction, Store, Host, Lua, Main, Godot or game/API artifact execution."
+  },
+  "input_manifest_sha256": "3b9009872032bae4a7964ce5338a20182b3111a0cb1ce1a6019032159b50156b",
+  "input_count": 181,
+  "stdout": "PASS original and LF/comment variants; historical identity stable and audit digests changed; old gate rejects variants; required-row, missing-file and budget rejects. No transaction, Store, Host or Lua execution.\n",
+  "diagnostics": {
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "pure_stderr": ""
+  },
+  "coverage": [
+    "full actual Quest293SourceCatalog and ResourceAssetBytes",
+    "exact before/after method extraction, only method names changed in comparison fixture",
+    "original bytes accepted by both",
+    "LF/newline and irrelevant Lua comment changes rejected before, accepted after",
+    "historical SourceDigest stable while ActualFileDigests retain changed-byte evidence",
+    "required row mismatch, missing file and 2MiB budget remain rejected"
+  ],
+  "not_run": [
+    "complete Online/server type graph after this patch",
+    "transaction or persistent Store",
+    "Host/Main/application",
+    "original Lua/GS",
+    "native client or live server integration"
+  ],
+  "remaining_boundary": "The existing required row lookup still uses its fixed line positions; arbitrary row reorder is not claimed.",
+  "packaged_check_source_compile": {
+    "started_utc": "2026-11-14T22:44:55.541942+00:00",
+    "elapsed_seconds": 0.7494325289999324,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "source_sha256": "99fcd3b20cb6f324cbc5e161521643b48f23503f23e0caa39e8f403689b127fd",
+    "scope": "Compilation only of the concatenated exact earlier check/gate source with actual Catalog and ResourceAssetBytes; no generated artifact executed."
+  }
+}

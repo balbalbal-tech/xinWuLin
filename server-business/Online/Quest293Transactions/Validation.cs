@@ -9,11 +9,14 @@ namespace Jianxia2.BusinessHost.Quest293Transactions;
 
 internal static class Quest293Validation
 {
-    internal static void RequireFixedSource(Quest293SourceCatalog source)
+    internal static void RequireLoadedSource(Quest293SourceCatalog source)
     {
+        // Loaded file digests are provenance diagnostics, not a resource admission gate.
+        // Parsing and bounded reads are enforced by the catalog; receipt/source-version
+        // identities remain independently validated below.
         if(source.ActualFileDigests.Count!=Quest293SourceCatalog.Files.Length||
-            Quest293SourceCatalog.Files.Any(f=>!source.ActualFileDigests.TryGetValue(f.Path,out var hash)||hash!=f.Sha256))
-            throw new InvalidDataException("quest293_fixed_source_required");
+            Quest293SourceCatalog.Files.Any(f=>!source.ActualFileDigests.ContainsKey(f.Path)))
+            throw new InvalidDataException("quest293_source_files_not_loaded");
     }
 
     // Called by the whole-root validator. The established 283 validator still

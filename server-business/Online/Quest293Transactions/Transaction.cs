@@ -29,7 +29,7 @@ internal sealed class Quest293Transaction(BusinessStore store,Quest293SourceCata
         try
         {
             if(Faulted)return Reject("quest293_cold_reload_required",false);
-            Quest293Validation.RequireFixedSource(source);
+            Quest293Validation.RequireLoadedSource(source);
             Quest283Admission.RequireStoreAvailable(store);
             if(action is not (OrdinaryQuest293Action.Accept or OrdinaryQuest293Action.Finish)||request is null||
                 !OrdinaryGrowth.OrdinaryGrowthPolicy.RequestValid(request.RequestId)||
