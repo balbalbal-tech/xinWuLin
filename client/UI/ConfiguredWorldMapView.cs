@@ -70,8 +70,11 @@ public partial class ConfiguredWorldMapView : Control
         var owned=allowedMaps?.Take(32).ToArray();
         if(owned is not null&&(owned.Length is <1 or >31||owned.Any(id=>id is <1 or >65535)||owned.Distinct().Count()!=owned.Length))throw new InvalidDataException("world_map_experimental_scope_set");
         if(reason is null||reason.Length>256||owned is not null&&string.IsNullOrWhiteSpace(reason))throw new InvalidDataException("world_map_experimental_reason");
+        bool browseScopeChanged=(_experimentalMapSet is null)!=(owned is null)||
+            _experimentalMapSet is{} oldMaps&&owned is not null&&!oldMaps.SetEquals(owned)||
+            _experimentalPortalWalk!=(owned is null||allowPortalWalk);
         ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;ClearPointWalkFeedback();_experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
-        if(IsOpen){if(_experimentalMapSet is{} maps&&!maps.Contains(_state.SelectedMapId)){_state.Select(maps.Contains(_state.CurrentMapId)?_state.CurrentMapId:maps.Min());_detail=false;}BuildWindow();}
+        if(IsOpen){if(_experimentalMapSet is{} maps&&!maps.Contains(_state.SelectedMapId)){_state.Select(maps.Contains(_state.CurrentMapId)?_state.CurrentMapId:maps.Min());_detail=false;}if(browseScopeChanged)_state.ResetBrowseHistory();BuildWindow();}
     }
     private bool ExperimentalMapAllowed(uint id)=>_experimentalMapSet is null||_experimentalMapSet.Contains(id);
     private bool ExperimentalPortalAllowed(WorldMapCatalogPortal portal)=>_experimentalPortalWalk&&ExperimentalMapAllowed(portal.SourceMapId)&&ExperimentalMapAllowed(portal.TargetMapId);
@@ -250,6 +253,7 @@ public partial class ConfiguredWorldMapView : Control
             returnCurrent.TooltipText="NEW：恢复本次窗口内当前地图的查看视野、缩放和实体筛选，不是定位自己；不移动或传送。角色、目录或范围变化后不恢复旧视图。";
             returnRow.AddChild(returnCurrent);
         }
+        BuildBrowseHistory(column,generation,catalog);
         CreatePortalIntentNotice(column);
         BuildReadOnlyItinerary(column,generation,catalog);
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);

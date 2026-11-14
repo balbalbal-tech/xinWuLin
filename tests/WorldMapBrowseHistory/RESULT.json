@@ -1,0 +1,124 @@
+{
+  "elapsed_seconds": 2.366411667000648,
+  "stages": [
+    {
+      "stage": "pure_compile",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    },
+    {
+      "stage": "pure_run",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    },
+    {
+      "stage": "api_compile",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    }
+  ],
+  "scope": "27 real View partials, history overlay and published confirmed-coordinate source; pure state executed, API library not executed",
+  "finished_utc_from_result_mtime": "2026-11-14T06:49:09.308183+00:00",
+  "inputs_sha256": "5b541b0ddb477a244475a8d09f3c78fd8e2ac9ca7925d5ebe4a2356c35995f39",
+  "source_pins": {
+    "../map-class-integration/base/client/UI/WorldMapCoordinateDraft.cs": "c6af9700b02b64fabda06f520f642c4d0ad10109795e0aec805b5c50c4fdb4b3",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs": "a4b6055e550edf4403d48550747e133ae6c33f8be783dbdc72eababf28a8ae87",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.Facing.cs": "a2ee13727feed0de7c01903df12cb0b5f73bb6f078ec6b8d6bf27f67a147d83a",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.RouteDestinationReturn.cs": "2dbb5dd74b1d7475ee93720145607202b7f1f384af4ee5ee47db4225f7843eac",
+    "../map-confirmed-coordinate/candidate/client/UI/ConfiguredWorldMapView.CoordinateInspect.cs": "9249657680b7d6bb206f068d7f149df7694dbe7688c77094a05b15e0129c836b",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.CoordinateWalk.cs": "7e8f0ccdbe64af8f97788d773fbcb8bf008066b7939380fca09103cb7cc2f80f",
+    "../map-class-integration/base/client/UI/WorldMapCuratedSourceIndex.g.cs": "22f79e2098f1fc62c5c174a641c0954074f0fa58144edef417f73afe5cc3711f",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.CurrentContext.cs": "c67683b35e65f353632744e969abd3f1d4a9bb96598ecaa62e47afd2370ee023",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.RouteLegs.cs": "6f2a1de15fd71dffbd23732ef02d75b7369169e8befa1f8a31721ea049f8f3d3",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.SourcePoint.cs": "c53a5c1200c1527d696d55af733d410c9e407521d03c36f4a9f19a1b89de13a6",
+    "../map-class-integration/base/client/UI/WorldMapPortalIntentFeedback.cs": "65a3da7ed14c8836d2ea43c57b39060b79343d2e421393d62ded8ae939f66860",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.WalkFeedback.cs": "3cca3eaf49094e9cea7bd43e33573c3aa520deae6d1ae9cbee0654f20ac389e2",
+    "../map-class-integration/base/client/UI/WorldMapPortalPreview.cs": "6dd276a6c94ffea95b7933aef362feeff0e207f88e09f7d1a5eb68050e211779",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.PointWalk.cs": "b15692e5e594671198e6658abbee87e0fb76c39bc28d21d9f71e0404f70c802b",
+    "../map-class-integration/base/client/UI/WorldMapEntityDistance.cs": "a32719c4f9289dfe0822ca2e4f86db158130bbd21118cb6682bfa5c8b9bf8648",
+    "candidate/client/UI/WorldMapCatalog.cs": "d96229208a0971594b9f7f6b7f809dd6a2161ecacb0e0b919310e1b45f708d85",
+    "../map-class-integration/base/client/UI/WorldMapCoordinateInspect.cs": "47c046d98afd3a44d2a22b3eb783d4624e129fde6a54981c164d3c9d19b9db3e",
+    "../map-class-integration/base/client/UI/WorldMapLocalZoom.cs": "3ca9bc042584d91063f9c552308a4e5f2ce6915ac1465c55ee7c6b2766680ae9",
+    "../map-class-integration/base/client/UI/WorldMapRuntimeMonsterPosition.cs": "77a012d073156e5162c28953eda533c6c136ee4595b98cf03b3b5a3f028edbb1",
+    "../map-class-integration/base/client/UI/WorldMapCuratedNpc.cs": "ac532fddb6f0ff19a3e40dd19afb81a7cdefafb511679cc49fbc2f4c126c3bb0",
+    "../map-class-integration/base/client/UI/WorldMapPortalFilterDraft.cs": "3db4678aa0c6a14c228fb49f46af6c254a5c13b07f1362704fc5855bacda4b3d",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.RouteFirstPreview.cs": "730f546eaeb1bd5a59006d845b10b79a12fe78a7fc3bdd2e9082b312c9210af4",
+    "candidate/client/UI/ConfiguredWorldMapView.cs": "1193c6383d977a35b0e702f6b4eb9976cc9d68ec83f48a4ee6d7dcbf31f33c21",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.EntityPageEdges.cs": "a99264f7e0ee2cf0a65a56cb88e37d4788c1273542da9ed8bf55921d84c96293",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.PortalBrowseFocus.cs": "b3652ca1879639ee4b29153285d32d2d57b45eb33ee960e8e7a80d58ec72ae57",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.ReadOnlyItinerary.cs": "9ce1939dabc7a53cd0329a3684942638be01834bf9fc31a45bc54caf4dc8c384",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.PortalPreview.cs": "4c4f8368f0ea3601d1de2e3f175bf8896d80f2e809825dcf9f030020955b14d2",
+    "../map-class-integration/base/client/UI/WorldMapRouteButton.cs": "f2dd99559e12750e539733efaa23a053634b27e2c1daf885f6b57a741617253c",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.EntityPreview.cs": "c193a270c037b4a68d1928b19b021f1608beee574181c2d04d6cfd78094cd2c3",
+    "../map-class-integration/base/client/UI/OriginalWorldMapRegions.cs": "49c931ed4861efff248d54eb1e1f62db2f2ee0ecff4712323587f1e6533db778",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.IncomingPages.cs": "ccd0526c33a5c33cfe094d4f122c7385443ae1bc24a161a017b1dcea0053926c",
+    "../map-class-integration/base/client/UI/OriginalWorldMapLocalMap.cs": "49a09f2a992793f45fb2fb591f235d7b39013573f3e78c00f3c4b05f91cd9992",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.PortalLabels.cs": "d93114429e6e1ebe463c50f4ae64dff371facb794f0ec6b2ecf58b4f48d50b25",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.RuntimeSnapshotPoint.cs": "5ec2f3a2dcc8cc8789f91415501c0b2fb2288d7e584b3ac889aa74a4e9ce357c",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.PortalFilter.cs": "be8a1f52511c7d15b3f9a82f130fe03d1c32df9c0fc5cb9ab0e279be82afa68c",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.PortalIntent.cs": "9cf825fed6ae173341d99eb185462ec594e23ade1e58eea3d68017452ce3b3b5",
+    "../map-class-integration/base/client/UI/WorldMapNpcMarkerQualification.cs": "532233dd0bd2ee4f8d8b48c3279f8b6954dd91ec47803dd9fc2cbe9fec196a79",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.MapPan.cs": "50cffee0bc0a5c37b82fd844a25dc146480b47d089642bd3d2bad8206b176625",
+    "../map-class-integration/base/client/UI/WorldMapDirectoryLabel.cs": "597b9d6787fcfca2cc68291a5cead4a8d72fc6af5d77ab58fe24ca77cf8d7de5",
+    "../map-class-integration/base/client/UI/WorldMapIncomingPortals.cs": "b89e673c385bc4a83cab87f5802aba9ac61121fd2a664bef627d69acae32384a",
+    "../map-class-integration/base/client/UI/WorldMapCoordinateBounds.cs": "0432adf2357f7d8c2430ef0e57d97caaf22d8187b37c11bf615f9069a2055d34",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.RuntimeMonster.cs": "fed269e54185f32d855ed04bd5d5bb6209c2c6b88f3aa9bc49c827b083db7536",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.NpcMarkerLayer.cs": "f1fc70ddcc854ab2342909f6ba576cbf163965ffbfd06bbc28c481490f5b9684",
+    "../map-class-integration/base/client/UI/WorldMapEntitySearch.cs": "289d30e306868f4574eedd6dbc8e0972ed570f7ee71da1d5855a054da83c0056",
+    "../map-class-integration/base/client/UI/WorldMapPortalFilter.cs": "a1e64a6e661b744dd04a90ee0d40da8e1ba6dc437852a28900790a1c3b22b82e",
+    "../map-class-integration/base/client/UI/ConfiguredWorldMapView.CoordinateSource.cs": "daa3f41c455f99bde6e5f85c88b063d4587470e632ff64c16ea13a096c39f2b3",
+    "candidate/client/UI/ConfiguredWorldMapView.BrowseHistory.cs": "4f8c0c24f8739e68a4100c65addc82b337cfdbe46e5ffd9ad5d87b9713b2d4e5",
+    "../map-class-integration/external-source/client/UI/Ui.cs": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05",
+    "../map-class-integration/external-source/client/UI/SourceIcons.cs": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+    "../map-class-integration/external-source/client/UI/SourceFonts.cs": "15d32ce9cf18d9e6bfab159960ae80f495b8bea09348087df1b52303d5d3aff0",
+    "../map-class-integration/external-source/client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs": "b8ac1c1f6f5eaadee871f5f7221cd9920f835a91cea18c71a26ed4826b5a250c",
+    "../map-class-integration/checks2/ExternalBoundary.cs": "08b6da6249c739c6656ee63221d7a1618e1df23a9b2cd3ebf44cd46e25f0d63d",
+    "../map-class-integration/external-source/client/World/AssetFile.cs": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+    "checks/Program.cs": "be5d5420dd85885633c9c27841ccbb4cc418ff12515c8286f161c5ad492e0b31"
+  },
+  "source_counts": {
+    "api_total": 53,
+    "candidate_production": 3,
+    "published_production": 49,
+    "external_facade": 1,
+    "real_view_partials": 27
+  },
+  "logs": {
+    "pure_compile.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "pure_compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "api_compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "pure_run.stdout.log": {
+      "bytes": 59,
+      "sha256": "7e944a90d0b7b49001d7c16763c802c49cf729e7a13af622f869caa1245eb54a",
+      "text": "PASS history 55 assertions (36 are bounded insertion loop)\n"
+    },
+    "api_compile.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "pure_run.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  }
+}

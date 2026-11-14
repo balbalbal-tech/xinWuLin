@@ -226,6 +226,32 @@ public sealed class WorldMapCatalog
 // cannot become commands after close, replacement, reconnect or map transition.
 public sealed class WorldMapWindowState
 {
+    // NEW window-local map IDs only; never stores rows, permissions or view snapshots.
+    private readonly List<uint> _browseHistory=new();
+    private int _browseIndex=-1;
+    public uint? BrowseHistoryTarget(int step)
+    {
+        int index=_browseIndex+step;
+        return IsOpen&&step is -1 or 1&&index>=0&&index<_browseHistory.Count?_browseHistory[index]:null;
+    }
+    public void ResetBrowseHistory()
+    {
+        _browseHistory.Clear();_browseIndex=-1;
+        if(IsOpen&&Catalog?.Find(SelectedMapId) is not null)Select(SelectedMapId);
+    }
+    public bool MoveBrowseHistory(int step)
+    {
+        if(BrowseHistoryTarget(step) is not uint id||Catalog?.Find(id) is null)return false;
+        _browseIndex+=step;SelectedMapId=id;ViewGeneration++;return true;
+    }
+    private void RecordBrowseSelection(uint id)
+    {
+        if(_browseIndex+1<_browseHistory.Count)_browseHistory.RemoveRange(_browseIndex+1,_browseHistory.Count-_browseIndex-1);
+        if(_browseIndex>=0&&_browseHistory[_browseIndex]==id)return;
+        _browseHistory.Add(id);
+        if(_browseHistory.Count>32)_browseHistory.RemoveAt(0);
+        _browseIndex=_browseHistory.Count-1;
+    }
     public WorldMapCatalog? Catalog { get; private set; }
     public bool IsOpen { get; private set; }
     public long ViewGeneration { get; private set; }
@@ -241,6 +267,7 @@ public sealed class WorldMapWindowState
         // Retire queued callbacks before selecting any read-only fallback entry.
         if (IsOpen && catalog.Find(CurrentMapId) is null) Close();
         if (catalog.Find(SelectedMapId) is null) SelectedMapId = catalog.Find(CurrentMapId) is null ? catalog.Maps[0].Id : CurrentMapId;
+        ResetBrowseHistory();
     }
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
     {
@@ -252,14 +279,14 @@ public sealed class WorldMapWindowState
     public bool Open()
     {
         if (Catalog?.Find(CurrentMapId) is null) return false;
-        IsOpen = true; ViewGeneration++; SelectedMapId = CurrentMapId; return true;
+        _browseHistory.Clear();_browseIndex=-1;IsOpen = true;return Select(CurrentMapId);
     }
-    public void Close() { IsOpen = false; ViewGeneration++; }
+    public void Close() { IsOpen = false; ViewGeneration++;_browseHistory.Clear();_browseIndex=-1; }
     public void RefreshView() { ViewGeneration++; }
     public bool Select(uint mapId)
     {
         if (!IsOpen || Catalog?.Find(mapId) is null) return false;
-        SelectedMapId = mapId; ViewGeneration++; return true;
+        SelectedMapId = mapId; ViewGeneration++;RecordBrowseSelection(mapId);return true;
     }
     public WorldMapNpcWalkSelection? RequestNpc(WorldMapCatalogNpc row,long viewGeneration)
     {
