@@ -1,0 +1,60 @@
+{
+  "productionFiles": 4,
+  "sourceManifestSha256": "337a7b401e36ed4fafda708d0cac029f6d5ec24f9b33975411e4deac6ee0e371",
+  "fullClient": {
+    "started_utc": "2026-11-14T10:10:57.138398+00:00",
+    "elapsed_seconds": 58.55262701000174,
+    "stages": [
+      {
+        "stage": "Client",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": [],
+        "leader_reaped": true
+      }
+    ],
+    "inputs_unchanged": true,
+    "scope": "Client compile 1607 CSharp inputs: published cba702f3 final C including strict Attempt88e38bf6 plus only four rest-craft-chain sources; no held Map/NPC/NEW25; official Godot API/generator; compile only, no application/Store/native execution"
+  },
+  "pureActualScope": "Checks/GlobalUsings + actual OrdinaryRestCraftIntent + published OrdinaryCraftingQueue against published Shared DTO. Three other production files are frozen audit inputs, not pure executed.",
+  "pureRunnerScopeCorrection": "The original pure RESULT scope label was reused from a preceding harness; actual source list is stated above, not RestModel/two earlier Attempts.",
+  "pureActualResult": {
+    "started_utc": "2026-11-14T10:07:49.748275+00:00",
+    "elapsed_seconds": 0.8871424970020598,
+    "stages": [
+      {
+        "stage": "compile",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": []
+      },
+      {
+        "stage": "pure",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true
+  },
+  "pureLog": "PASS local elapsed time cannot complete rest\nPASS unsaved or stale projection cannot release\nPASS exact saved final receipt releases at most one craft\nPASS other receipt cannot release\nPASS wrong terminal revision cannot release\nPASS fresh actual recipe refusal stops follow-up\nPASS cancelled local intent never resurrects on later completion\nPASS bounded wait stops without restarting rest\n",
+  "pureCompilerLog": "",
+  "sourceDiagnostics": [],
+  "existingClientInfo": {
+    "CS9258": 12
+  },
+  "fullClientInputPins": 1786,
+  "purePins": 176,
+  "sha256": {
+    "fullInputs": "ef9ed397f6a24b5e226dc97b02a96c195da1903006ff3fde4bd572f7f8b342f7",
+    "pureInputs": "906bb7fea5ba6057a4c0ed540d12c900c4b07988acaa67beb2fcd9c76e191e0e",
+    "clientDll": "f86b2a52bf233e46c9e9d833944d7d88ae16a5c579f5b31ddb45de63f3587f89",
+    "pureLog": "0907d6b04bf72aa64c33f05400fbadbb02f9ed045634b0ca7d12483f3990325d"
+  },
+  "notRun": [
+    "native UI/input",
+    "Store/Main/Auth/GS",
+    "real network or persistence",
+    "application outputs"
+  ]
+}

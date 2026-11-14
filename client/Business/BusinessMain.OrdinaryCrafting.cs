@@ -15,11 +15,13 @@ public partial class BusinessMain
     {
         _ui.OrdinaryCraftingOpenRequested += OpenOrdinaryCrafting;
         _ui.OrdinaryCraftingProductRequested += OpenOrdinaryCraftingProduct;
-        _ui.OrdinaryCraftingStartRequested += StartOrdinaryCraftingSelection;
+        _ui.OrdinaryCraftingStartRequested += ()=>{StopRestThenCraft("改为手动制作，原后续意图已撤销");StartOrdinaryCraftingSelection();};
         _ui.OrdinaryCraftingCancelRequested += CancelOrdinaryCraftingSelection;
-        _ui.OrdinaryRestStartRequested+=()=>SendOrdinaryCrafting(OrdinaryRestOp.Start);
-        _ui.OrdinaryRestCancelRequested+=()=>SendOrdinaryCrafting(OrdinaryRestOp.Cancel);
-        _ui.OrdinaryRestRetryRequested+=RetryOrdinaryRest;
+        _ui.OrdinaryRestStartRequested+=()=>{StopRestThenCraft("改为单独休息，未发制作已撤销");SendOrdinaryCrafting(OrdinaryRestOp.Start);};
+        _ui.OrdinaryRestCancelRequested+=()=>{StopRestThenCraft("已选择取消休息；未发制作已撤销");SendOrdinaryCrafting(OrdinaryRestOp.Cancel);};
+        _ui.OrdinaryRestRetryRequested+=()=>{StopRestThenCraft("只核对原休息请求；后续制作已撤销，不自动恢复");RetryOrdinaryRest();};
+        _ui.OrdinaryRestCraftRequested+=StartRestThenOneCraft;
+        _ui.OrdinaryRestCraftStopRequested+=()=>{StopRestThenCraft("只撤销未发制作；已发休息仍由服务器处理");RefreshOrdinaryCrafting();};
     }
     private bool CraftingOwner => QuanzhouGameplayReady && OrdinaryGrowthOwnerCurrent && _inAdventure && _ui.Page == "adventure";
     private bool CraftingCurrent(CraftingPending p) => CraftingOwner && p.Connection == _connectionGeneration && p.Authentication == _authenticationGeneration && p.Character == _selected && p.Generation == _cachedBusinessState?.Generation;
@@ -27,6 +29,7 @@ public partial class BusinessMain
     private OrdinaryCraftingState? SelectedCraftingState => OrdinaryCraftingDefinitions.Select(_ordinaryCraftingState,_ui.OrdinaryCraftingRecipeId);
     private void RetireOrdinaryCrafting()
     {
+        StopRestThenCraft("角色或连接已退休；未发制作已撤销");
         _craftingQueue.Reset(); _craftingQueueOwner=null;
         if (_pendingOrdinaryCrafting is {} p) _pending.Remove(p.Id);
         _pendingOrdinaryCrafting = null; _ordinaryCraftingState = null; _craftingNextRefresh = 0; _craftingNotice = ""; _craftingConfirmed = false; _craftingUnavailable=false;
@@ -87,6 +90,8 @@ public partial class BusinessMain
         if (s is not null && (s.CharacterId != _selected || s.Generation != _cachedBusinessState?.Generation)) return;
         if (s is {} same && _ordinaryCraftingState is {} prior && same.ActorRevision == prior.ActorRevision && same.PlayerRevision == prior.PlayerRevision &&
             (same.Adopted != prior.Adopted || same.Stamina != prior.Stamina || same.ReservedStamina != prior.ReservedStamina || same.Pending != prior.Pending || same.LastReceipt != prior.LastReceipt || same.Recipe != prior.Recipe || !OrdinaryRestDefinitions.SameDurableState(same.Rest,prior.Rest))) return;
+        if(_restCraftIntent.Active&&(!reply.Saved||!reply.Accepted))
+            StopRestThenCraft("服务器结果或保存未确认；未发制作已撤销，已发休息不因此取消");
         if(!changed&&(pending!.Opcode is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel))
         {
             bool settled=_restMutation.Settle(reply,_adventureAccount,_selected,_cachedBusinessState!.Generation);
@@ -112,10 +117,12 @@ public partial class BusinessMain
         _ui.ObserveOrdinaryCraftingQueue(_craftingQueue.Active,_craftingQueue.Completed,_craftingQueue.Requested,_craftingQueue.Status,_craftingQueue.RecipeId);
         _ui.ShowOrdinaryCrafting(SelectedCraftingState,_pendingOrdinaryCrafting is not null||_restMutation.Blocked,CraftingFresh,_craftingNotice);
         _ui.ShowOrdinaryRest(_ordinaryCraftingState?.Rest,CraftingFresh,_pendingOrdinaryCrafting is not null,_craftingQueue.Active,_restMutation.Blocked,RestRetryAvailable);
+        _ui.ShowRestCraftIntent(CanPlanRestCraft,_restCraftIntent.Active,_restCraftIntent.Status);
     }
     private void ProcessOrdinaryCrafting()
     {
         ProcessOrdinaryRestCreation();
+        ProcessRestThenCraft(Time.GetTicksMsec());
         CheckOrdinaryCraftingQueueOwner();
         if (!LegacyGameplayEnabled) return;
         if (!CraftingOwner) return;
