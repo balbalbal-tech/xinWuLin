@@ -1,0 +1,57 @@
+{
+  "base": "04fe27af26e769c0c00774b4de747d090c6daa35",
+  "production_files": 3,
+  "result": {
+    "elapsed_seconds": 1.9604451299965149,
+    "stages": [
+      {
+        "stage": "compile-api",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "stage": "compile-controlled",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "stage": "run",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "complete actual Storage UI/selection/search with reused Bag/SourcePrefab compile-only closure and explicit outer facade; pure current-state search+selection; no API load/Main/Auth/Store/native"
+  },
+  "input_count": 201,
+  "inputs_sha256": "b8ef05d60ef0a030dde6b8b56b7251ba9599e7812e7fc93b5d56aa18bf3fca50",
+  "inputs_and_sources_unchanged_after_run": true,
+  "pure_checks": [
+    "PASS empty and no match",
+    "PASS actual bag references and real slot order, warehouse after bag",
+    "PASS exact ID and page",
+    "PASS malformed or overflow ID",
+    "PASS no new admission",
+    "PASS cross-location duplicate rejected",
+    "PASS new state and render epoch retire selected result"
+  ],
+  "api_warnings": {
+    "outer_UiFacade_only": 6,
+    "CS0649": 3,
+    "CS0169": 2,
+    "CS0067": 1
+  },
+  "pre_sdk_attempt": "Initial wrapper lacked required deadline environment variable and stopped with KeyError before spawning SDK; empty-stage result retained locally. Same source/runner retried once with a 45-second monotonic deadline environment value. No compiler failure was hidden.",
+  "not_run": [
+    "API output",
+    "full Client",
+    "Store/Main/Auth/GS",
+    "native UI/layout",
+    "live storage transfer"
+  ]
+}

@@ -1,0 +1,9 @@
+# NEW ordinary warehouse lookup
+
+Search by name or exact `#instanceId` among the current confirmed, already-admitted bag and warehouse items. Explicit Locate cycles in real bag-slot order, followed by real warehouse-slot order, opens the relevant existing bag page, and selects that precise current item for the existing preview. The original confirmation button is still required for deposit/withdrawal. Enter in the search input only locates. No additional request, automatic transfer, capacity, quantity or item permission is introduced.
+
+The lookup starts from actual BagItems objects and filters by the current Depositable whitelist, rather than selecting a value-equal whitelist copy. It rejects duplicate instance locations. Selection retains the existing state-reference, character/generation, page and render-epoch checks. New state, busy/not-fresh state, closing and reopening clear the query; editing the query clears the previous selection. Retired panel/control callbacks cannot act on a replacement panel.
+
+The controls occupy the remaining bottom row of the existing local selection area over disabled source warehouse cells25–34. Those source cells remain unavailable and do not increase the 24-cell warehouse capacity. Name matching and cycle order are NEW local UI behavior, not recovered original server semantics.
+
+Validation: seven small pure groups and compile-only complete actual Storage UI/Selection/Search with the reused Bag/SourcePrefab source closure, official Godot API and explicit outer-domain facade. All three compiler/run stages succeeded; the six warnings belong only to that external facade. No API assembly, application, Store/Main/Auth, live server or native UI was run. Native layout/input acceptance remains pending. The check's Versioned declaration is an explicit pure serialization-independent outer type, not a replacement production protocol.

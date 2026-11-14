@@ -26,7 +26,7 @@ public partial class GameUi
         _storageRendering=true;
         try
         {
-            _storageBagPage=0;_storageCells.Clear();ClearStorageSelection();
+            _storageBagPage=0;_storageCells.Clear();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;
             if(WantedEnvelopeProbeOnly){CloseModal();_section="ordinary-storage";return;}
             var p=OpenRetainedPanel("LegacyWarehouseForm","ordinary-storage");_storagePanel=p;p.SetLegacyLayerOffset(1500);
             // All unsupported source actions remain inert, including original currency in/out.
@@ -77,7 +77,7 @@ public partial class GameUi
             _storageBagNext=p.Bind("$pageNext",()=>ChangeOrdinaryStorageBagPage(1),"OrdinaryStorageBagNext");
             _storageBagPrevious=p.Bind("$pagePervious",()=>ChangeOrdinaryStorageBagPage(-1),"OrdinaryStorageBagPrevious");
             foreach(var button in new[]{_storageBagNext,_storageBagPrevious})if(button?.GetParent() is Control owner)owner.Modulate=Colors.White;
-            BindStorageSelection(p);
+            BindStorageSelection(p);BindStorageSearch(p);
             ShowOrdinaryStorage(null,false,false,"");
         }
         finally{_storageRendering=false;}
@@ -109,6 +109,7 @@ public partial class GameUi
     }
     public void ShowOrdinaryStorage(OrdinaryStorageState? state,bool busy,bool fresh,string notice)
     {
+        if(!ReferenceEquals(_storageUiState,state)||busy||!fresh)ResetStorageSearch();
         bool rebind=!ReferenceEquals(_storageUiState,state)||_storageRenderedPage!=_storageBagPage;
         if(rebind){_storageRenderEpoch++;_storageRenderedPage=_storageBagPage;}
         if(rebind||busy||!fresh)ClearStorageSelection();
@@ -146,7 +147,7 @@ public partial class GameUi
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
                 TextIn(cell.Root,"$num",item.Quantity.ToString());VisibleIn(cell.Root,"$num",item.Quantity>1);}
         }
-        RefreshStorageSelection();
+        RefreshStorageSelection();RefreshStorageSearch();
     }
     private static string? StorageVerifiedIcon(OrdinaryStorageItem item)=>(item.Genre,item.Detail,item.Particular,item.SourceCatalogSha256) switch
     {
@@ -167,7 +168,7 @@ public partial class GameUi
     public void ResetOrdinaryStorage()
     {
         bool previous=_storageRendering;_storageRendering=true;
-        try{ClearStorageSelection();_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
+        try{ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
         finally{_storageRendering=previous;}
     }
 }
