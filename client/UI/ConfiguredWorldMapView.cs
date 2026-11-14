@@ -245,6 +245,7 @@ public partial class ConfiguredWorldMapView : Control
             returnRow.AddChild(returnCurrent);
         }
         CreatePortalIntentNotice(column);
+        BuildReadOnlyItinerary(column,generation,catalog);
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);
         var left = new VBoxContainer {Name="WorldMapDirectoryColumn",CustomMinimumSize=new(compact?0:224,0),
             SizeFlagsHorizontal=compact?SizeFlags.ExpandFill:SizeFlags.Fill,Visible=!compact||!_detail};body.AddChild(left);
@@ -405,6 +406,7 @@ public partial class ConfiguredWorldMapView : Control
         }
         if(selected.Id!=_state.CurrentMapId)
         {
+            AddReadOnlyItineraryTarget(_content,generation,catalog,selected.Id);
             // NEW explicit touch-accessible snapshot; never a travel command.
             var routeText=Ui.Wrap("",14,Ui.Muted);routeText.Name="WorldMapRoutePreviewText";
             var preview=Ui.Button("查看路线参考",()=>

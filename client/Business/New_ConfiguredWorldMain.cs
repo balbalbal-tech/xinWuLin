@@ -66,7 +66,7 @@ public partial class NewConfiguredWorldMain:Node
             worldMapRuntimeCatalog is { } intentCatalog && pendingPortal is { } intentKey
                 ? new WorldMapPortalIntentSnapshot(intentCatalog, intentPosition.ClientMapId,
                     intentPosition.MapEpoch, intentKey, travelSent)
-                : null);worldMap.PortalWalkRequested+=SelectPortal;ConfigureWorldMapNpcEntry();ConfigureWorldMapPointEntry();
+                : null);worldMap.PortalWalkRequested+=SelectPortal;ConfigureWorldMapNpcEntry();ConfigureWorldMapPointEntry();ConfigureReadOnlyItinerary();
         npcView=new NewConfiguredNpcReadView();canvas.AddChild(npcView);npcView.Closed+=()=>{CancelNpcApproach();npcClient.Cancel();CloseNpcStatus();};
         questClient=new();canvas.AddChild(questClient);questClient.Configure((opcode,request)=>GuardBusinessSend(()=>connection.SendAsync(opcode,request)),()=>position,message=>status.Text=message);
         quest1202=new();canvas.AddChild(quest1202);quest1202.Configure(request=>GuardBusinessSend(()=>connection.SendAsync(NewConfiguredCombatProtocol.Quest1202Action,request)),()=>position,()=>CombatContext,()=>CurrentCombatInstance,message=>status.Text=message);
@@ -137,7 +137,7 @@ public partial class NewConfiguredWorldMain:Node
     {
         RefreshNpcReadPendingNotice();
         if(gracefulExitStarted){worldMap?.RefreshPortalIntentNotice();TickGracefulExit();return;}
-        RefreshHeaderTooltip();RefreshExplorerStop(delta);
+        TickReadOnlyItinerary();RefreshHeaderTooltip();RefreshExplorerStop(delta);
         if(exiting||configuration is null){worldMap?.RefreshPortalIntentNotice();return;}
         if(connection.Notices.TryDequeue(out var notice)){while(connection.Notices.TryDequeue(out _)){}Fail("连接已断开："+notice);return;}
         if(connection.Connected)
@@ -266,6 +266,7 @@ public partial class NewConfiguredWorldMain:Node
         bool moving=position is{ } previous&&(Math.Abs(previous.X-next.X)+Math.Abs(previous.Z-next.Z)>.00001);
         bool npcStatusScopeChanged=position is not null&&(position.MapEpoch!=next.MapEpoch||position.Revision!=next.Revision||position.X!=next.X||position.Z!=next.Z);
         bool preserveTaskNavigation=changed&&ObserveTaskNavigationPosition(next);
+        ObserveReadOnlyItineraryPosition(next);
         position=next;noStateSeconds=0;ObservePlayerHealthPosition(next);
         if(npcStatusScopeChanged&&SourceTalkFamilyEnabled){talkFamilyView.Invalidate(false);ClearKillTaskContact(false);manualLevel.RequestRefresh();}
         if(npcStatusScopeChanged){CloseNpcStatus();if(npcView.IsOpen&&npcClient.Pending is null&&npcClient.Menu is{} currentMenu)ShowNpcStatus(currentMenu,null);}
