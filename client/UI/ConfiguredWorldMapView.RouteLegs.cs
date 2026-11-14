@@ -27,7 +27,7 @@ public partial class ConfiguredWorldMapView
                 {
                     if(!CurrentList()||version!=revision||!catalog.Portals.Any(p=>ReferenceEquals(p,leg))||
                         !ExperimentalMapAllowed(leg.SourceMapId)||!ExperimentalMapAllowed(leg.TargetMapId))return;
-                    BrowseRouteLeg(catalog,leg,source,owner);
+                    BrowseRouteLeg(catalog,leg,source,owner,destination);
                 });
                 button.Name="WorldMapRouteLeg_"+index;
                 button.TooltipText="仅查看这段入口的来源地图与静态坐标，不表示到达或具备传送资格。";
@@ -36,7 +36,7 @@ public partial class ConfiguredWorldMapView
         });
         show.Name="WorldMapShowRouteLegs";parent.AddChild(show);parent.AddChild(rows);
     }
-    private void BrowseRouteLeg(WorldMapCatalog catalog,WorldMapCatalogPortal leg,uint source,long owner)
+    private void BrowseRouteLeg(WorldMapCatalog catalog,WorldMapCatalogPortal leg,uint source,long owner,uint destination)
     {
         Select(leg.SourceMapId);
         long generation=_state.ViewGeneration;
@@ -44,6 +44,22 @@ public partial class ConfiguredWorldMapView
             _state.CurrentMapId!=source||_state.OwnerEpoch!=owner||_content is not{} content)return;
         var notice=Ui.Wrap($"NEW只读路线入口：{leg.Name} [{leg.SpawnId}] · 地图{leg.SourceMapId} → {leg.TargetMapId}。仅查看静态目录，不移动或传送。",14,Ui.Muted);
         content.AddChild(notice);content.MoveChild(notice,0);
+        // One-view ID-only return; no old route, filtering, viewport or permission is restored.
+        var back=new Button{Name="WorldMapRouteLegReturnDestination",Text=$"返回本次路线目的地：{catalog.Find(destination)?.Name} [{destination}]"};
+        bool used=false;
+        back.Pressed+=()=>
+        {
+            if(used||!Current(generation)||!_detail||!ReferenceEquals(catalog,_state.Catalog)||
+                _state.CurrentMapId!=source||_state.OwnerEpoch!=owner||_state.SelectedMapId!=leg.SourceMapId||
+                !ReferenceEquals(content,_content)||!ExperimentalMapAllowed(destination)||catalog.Find(destination) is null||
+                !GodotObject.IsInstanceValid(content)||content.IsQueuedForDeletion()||!content.IsInsideTree()||!content.IsVisibleInTree()||!IsAncestorOf(content)||
+                !GodotObject.IsInstanceValid(notice)||notice.IsQueuedForDeletion()||!notice.IsInsideTree()||!notice.IsVisibleInTree()||!ReferenceEquals(notice.GetParent(),content)||
+                !GodotObject.IsInstanceValid(back)||back.IsQueuedForDeletion()||back.Disabled||!back.IsInsideTree()||!back.IsVisibleInTree()||
+                !ReferenceEquals(back.GetParent(),content))return;
+            used=true;Select(destination);
+        };
+        back.TooltipText="NEW：仅按地图ID重新打开原路线目的地；不恢复旧筛选、路线或视野，不移动或传送。关闭或重建后失效。";
+        content.AddChild(back);content.MoveChild(back,1);
         var scroll=_detailImageScroll;var marker=_detailEntityPreview;var projection=_detailImageMap;var size=_detailImageSize;
         if(scroll is null||marker is null||projection is null){notice.Text+="\n没有匹配底图；仍可浏览来源地图的连接与实体目录。";return;}
         var token=new object();_routeFirstLocationOwner=token;
