@@ -216,6 +216,15 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  private static bool Mutating(NewTalkFamilyRequest r)=>r.Operation is NewTalkFamilyOperation.Execute or NewTalkFamilyOperation.Acknowledge;
  private void Send(NewTalkFamilyRequest request)
  {try{send(request);}catch{SendFailed(request.RequestId);throw;}}
+ private static string SourceConditionComparison(NewTalkFamilyDisplayDefinition definition,NewTalkFamilySnapshot? confirmed)
+ {
+  string maximum=definition.MaximumLevel==0?"0（NEW规则不设上限）":definition.MaximumLevel.ToString(System.Globalization.CultureInfo.InvariantCulture);
+  string source=FormattableString.Invariant($"已绑定来源条件（任务 {definition.QuestId}）：\n等级下限原值：{definition.MinimumLevel}；等级上限原值：{maximum}。\n职业原始位掩码：{definition.CareerMask}（不解释为原版职业脚本）。");
+  string observed=confirmed is not null
+   ?FormattableString.Invariant($"上次服务端确认角色：等级 {confirmed.Level}；职业编号 {confirmed.Career}。不是实时角色状态。")
+   :"尚无本次核验确认的角色等级/职业；正在读取，不使用旧窗口的角色值。";
+  return source+"\n"+observed+"\n仅作来源与已确认记录对照，不判断现在是否能接取、确认对白或提交；仍需当前服务端能力。";
+ }
  private void Refresh()
  {
   Current=null;Dialogue=null;continuationSnapshot=null;
@@ -229,6 +238,7 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   bool waiting=state.Pending is{} pending&&Mutating(pending);
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,"Talk"=>NewSourceTaskFormAction.BeginTalk,_=>null};
   string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源条件对白：{d.Pages.Length}页；资格仍由服务端核验。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；当前条件进度 {s.Progress}/1":"正在读取真实角色与NPC的任务状态；尚未执行。");
+  condition+="\n\n"+SourceConditionComparison(d,state.Snapshot);
   if(state.Pending is{Operation:NewTalkFamilyOperation.Execute,Action:"Submit"})
    condition="正在等待提交结果：任务完成和奖励入账尚未确认。\n下方经验为上次确认值；不会自动重试。\n\n"+condition;
   if(sourcePreludes.TryGetValue(d.QuestId,out string? prelude))condition+="\n\n"+prelude;
