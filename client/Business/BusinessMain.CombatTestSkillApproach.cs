@@ -11,11 +11,15 @@ public partial class BusinessMain
     private CombatTestAttackChoice? _combatTestSkillApproachChoice;
     private long _combatTestSkillApproachLocalSequence;
     private object? _combatTestSkillApproachNotice;
+    private long _combatTestSkillApproachRecord;
 
     private void CancelCombatTestSkillApproach(string reason)
     {
         var notice = _combatTestSkillApproachNotice; _combatTestSkillApproachNotice = null;
         string detail = reason == "skill_approach_retired" ? _combatTestSkillApproach.RetirementReason : reason;
+        if(reason is not("skill_approach_dispatch" or "explicit_skill_dispatch"))
+            LocalCombatTestSkillRecord(_combatTestSkillApproachRecord,"not-sent",CombatTestSkillApproachFeedback(detail));
+        _combatTestSkillApproachRecord=0;
         _combatTestSkillApproach.Cancel(reason);
         _combatTestSkillApproachOwner = null; _combatTestSkillApproachChoice = null;
         _combatTestSkillApproachLocalSequence = 0;
@@ -40,18 +44,20 @@ public partial class BusinessMain
     {
         CancelCombatTestClickAttack("explicit_skill_request");
         if (!CombatTestSkillApproachUiCurrent) return;
+        long record=BeginCombatTestSkillRecord(skillId,level);
         if (!CanCastCombatTestSkill(skillId, level, out string reason))
-        { _ui.SetAdventureNotice(reason, true); return; }
+        { LocalCombatTestSkillRecord(record,"not-sent",reason+"；本次施放未发出");_ui.SetAdventureNotice(reason, true); return; }
         var target = _adventure.SelectedCombatTestTarget;
         if (target is null || !CombatTestTargetCurrent(target, out var monster) ||
-            _adventureMovement is not { Saved: true, Moving: false } movement) return;
+            _adventureMovement is not { Saved: true, Moving: false } movement)
+        {LocalCombatTestSkillRecord(record,"not-sent","目标或位置已变化，本次施放未发出");return;}
         var state = _combatTestState!;
         if (CombatTestAttackPlanner.InRange(movement.Position, monster.Position, state.CombatApproachReach))
-        { CastCombatTestSkill(skillId, level); return; }
+        { CastCombatTestSkill(skillId, level,record); return; }
         var skill = FindCombatTestLearnedSkill(skillId);
-        if (skill is null) return;
+        if (skill is null){LocalCombatTestSkillRecord(record,"not-sent","技能资料已变化，本次施放未发出");return;}
         var choice = new CombatTestAttackChoice(skillId, level, skill.Name, "explicit_player_skill_request");
-        var owner = new object(); _combatTestSkillApproachOwner = owner;
+        var owner = new object(); _combatTestSkillApproachOwner = owner;_combatTestSkillApproachRecord=record;
         bool Current() => ReferenceEquals(_combatTestSkillApproachOwner, owner) && CombatTestSkillApproachUiCurrent &&
             CombatTestTargetCurrent(target, out var current) && current.Position == monster.Position &&
             _adventure.SelectedCombatTestTarget == target;
@@ -64,6 +70,7 @@ public partial class BusinessMain
         {
             if (!ReferenceEquals(_combatTestSkillApproachOwner, owner)) return;
             CancelCombatTestSkillApproach("skill_approach_not_started");
+            LocalCombatTestSkillRecord(record,"not-sent",text+"；本次施放未发出");
             if (CombatTestSkillApproachUiCurrent) _ui.SetAdventureNotice(text, true);
         }
         if (!CombatTestAttackPlanner.CanPlan(state.CombatApproachReach) || _adventure.Map is not { } map ||
@@ -78,6 +85,7 @@ public partial class BusinessMain
         if (!_combatTestSkillApproach.BeginExplicit(target, monster.Position, destination, choice, state.EquippedWeaponType,
             _adventureSequence, movement.PositionRevision, true, checked((long)Time.GetTicksMsec()), state.CombatApproachReach))
         { Decline("目标或所选技能已变化，请重新操作。"); return; }
+        LocalCombatTestSkillRecord(record,"approaching","已请求靠近；等待位置停止确认，施放尚未发出");
         _combatTestSkillApproachChoice = choice; _combatTestSkillApproachLocalSequence = _adventureSequence;
         var notice = _ui.WriteOwnedAdventureNotice("已请求靠近以施放" + choice.Name + " " + choice.Level + "级一次；等待停止及位置确认，改换操作会放弃尚未发出的施放。");
         if (ReferenceEquals(_combatTestSkillApproachOwner, owner))
@@ -118,8 +126,9 @@ public partial class BusinessMain
         {
             // Retire locally before the unchanged sender rechecks. Never re-arm
             // on an unknown outcome; never cancel an accepted server action.
+            long record=_combatTestSkillApproachRecord;
             CancelCombatTestSkillApproach("skill_approach_dispatch");
-            CastCombatTestSkill(dispatch.Choice.SkillId, dispatch.Choice.Level);
+            CastCombatTestSkill(dispatch.Choice.SkillId, dispatch.Choice.Level,record);
         }
     }
 }

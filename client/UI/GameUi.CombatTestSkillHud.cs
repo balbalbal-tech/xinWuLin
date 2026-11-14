@@ -15,7 +15,13 @@ public partial class GameUi
     private Control? _combatTestHudGroup;
     private readonly Control?[] _combatTestHudExplain = new Control?[CombatTestSkillBook.SlotCount];
     private readonly bool[] _combatTestHudExplainDown = new bool[CombatTestSkillBook.SlotCount];
-    private Label? _combatTestHudFeedback;
+    private Label? _combatTestHudFeedback,_combatTestHudRecord;
+    private string? _combatTestSkillRecordText;
+    public void SetCombatTestSkillRecord(string? text)
+    {
+        _combatTestSkillRecordText=text;
+        if(_combatTestHudRecord is{} label&&GodotObject.IsInstanceValid(label)){label.Text=text??"";label.Visible=!string.IsNullOrEmpty(text);}
+    }
     private int _combatTestHudFeedbackSlot = -1;
     private Action? _combatTestHudFit, _combatTestHudModalVisibility;
     private Control? _combatTestHudModalOwner;
@@ -140,6 +146,11 @@ public partial class GameUi
         _combatTestHudFeedback.AddThemeColorOverride("font_outline_color",Colors.Black);
         _combatTestHudFeedback.AddThemeConstantOverride("outline_size",3);
         _combatTestHudGroup.AddChild(_combatTestHudFeedback);
+        _combatTestHudRecord=new Label{Name="CombatTestSkillActionRecord",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,AutowrapMode=TextServer.AutowrapMode.WordSmart,ClipText=true,Visible=false};
+        _combatTestHudRecord.AddThemeFontOverride("font",fontLabel.GetThemeFont("font"));
+        _combatTestHudRecord.AddThemeColorOverride("font_outline_color",Colors.Black);
+        _combatTestHudRecord.AddThemeConstantOverride("outline_size",3);
+        _combatTestHudGroup.AddChild(_combatTestHudRecord);SetCombatTestSkillRecord(_combatTestSkillRecordText);
         void Fit()
         {
             if(token!=_combatTestHudEpoch || _combatTestHudGroup is not {} group || !GodotObject.IsInstanceValid(group) ||
@@ -177,6 +188,12 @@ public partial class GameUi
                 float extent=Math.Max(collider.Size.X*sourceTransform.X.Length(),collider.Size.Y*sourceTransform.Y.Length());
                 float scale=diameter/Math.Max(.001f,extent);
                 cell.Scale=Vector2.One*scale;cell.Position=inverse*new Vector2(firstX+i*(diameter+gap),centerY)-collider.GetRect().GetCenter()*scale;
+            }
+            if(_combatTestHudRecord is{} record&&GodotObject.IsInstanceValid(record))
+            {
+                record.Position=inverse*new Vector2(firstX-diameter/2,centerY-diameter/2-98);
+                record.Size=new Vector2(total/sourceScale,46/sourceScale);
+                record.AddThemeFontSizeOverride("font_size",Math.Max(12,(int)Math.Round(15/sourceScale)));
             }
             if(_combatTestHudFeedback is{} feedback&&GodotObject.IsInstanceValid(feedback))
             {
@@ -219,7 +236,7 @@ public partial class GameUi
         foreach(var explain in _combatTestHudExplain)if(explain is not null&&GodotObject.IsInstanceValid(explain))
         {explain.Visible=false;explain.MouseFilter=MouseFilterEnum.Ignore;explain.QueueFree();}
         Array.Clear(_combatTestHudExplain);Array.Clear(_combatTestHudExplainDown);
-        _combatTestHudFeedback=null;_combatTestHudFeedbackSlot=-1;
+        _combatTestHudFeedback=null;_combatTestHudRecord=null;_combatTestHudFeedbackSlot=-1;
         foreach(var item in _combatTestHudClicks)
             if(GodotObject.IsInstanceValid(item.Button))
             { item.Button.Pressed-=item.Action; item.Button.Name=item.Name; item.Button.TooltipText=item.Tooltip; item.Button.Disabled=item.Disabled; item.Button.MouseFilter=item.Mouse; item.Button.FocusMode=item.Focus; }

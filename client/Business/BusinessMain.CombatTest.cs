@@ -236,6 +236,7 @@ public partial class BusinessMain
             _ui.ShowCombatTestNpcMenu(state,_cachedBusinessState!.Name,false,notice,AdventureMapProfiles.Find(105,10008) is not null);
             _combatTestNpcNavigation=_ui.CombatTestNavigationRevision;
         }
+        ConfirmCombatTestSkillRecord(pending,reply);
         if(!reply.Accepted)_ui.SetAdventureNotice("测试操作未完成："+ExplainCombatTestRejection(reply.Code,state),true);
         else if(pending.Opcode==CombatTestOp.Command)_ui.SetAdventureNotice("测试操作已确认 · 已保存");
     }
@@ -250,6 +251,7 @@ public partial class BusinessMain
         if(result.Success||result.Error is "business_cold_reload_required" or "combat_test_recovery_required")
         {ConnectionLost("测试操作结果需要重新登录核对存档");return true;}
         if(_combatTestRequest!.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
+        RejectCombatTestSkillRecord(_combatTestRequest!,result.Error);
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;_combatTestNextRead=0;
         _ui.SetCombatTestNpcBusy(true);_ui.SetCombatTestNpcNotice("操作未完成："+ExplainCombatTestRejection(result.Error,null));_ui.SetAdventureNotice("测试操作未完成："+ExplainCombatTestRejection(result.Error,null),true);return true;
     }
@@ -262,7 +264,7 @@ public partial class BusinessMain
         if(_combatTestRequest is{} pending&&Time.GetTicksMsec()-pending.Sent>=5000)
         {
             if(_combatTestWorldSync.Recovering){ConnectionLost("世界同步完整恢复超时，请重新登录");return;}
-            if(pending.Opcode==CombatTestOp.Command){ConnectionLost("未收到测试操作确认，请重新登录核对服务器存档");return;}
+            if(pending.Opcode==CombatTestOp.Command){UnknownCombatTestSkillRecord(pending.Id);ConnectionLost("未收到测试操作确认，请重新登录核对服务器存档");return;}
             _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;
             if(pending.Request is CombatTestStateRequest{EquipmentDirectory:not null}){_equipmentDirectoryOwner=null;_ui.ResetEquipmentDirectory();}
             if(pending.Opcode==CombatTestOp.Open)CancelCombatTestNpc();

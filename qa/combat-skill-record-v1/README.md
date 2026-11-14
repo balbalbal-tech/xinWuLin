@@ -1,0 +1,17 @@
+# NEW current explicit-HUD skill action record
+
+This is a display-only completion of **BusinessMain legacy CombatTest** skill-bar feedback, not ConfiguredWorld PreparedStrike and not original GS skill restoration. Existing selection -> level binding -> approach -> cast -> validated reply already exists and remains authoritative. No new opcode, receive admission, cast/damage permission, cancellation RPC, retry, or pending sequence is introduced.
+
+A separate read-only HUD label shows the explicit chosen skill/level and target life with local preparation/approach, not-sent cancellation, queued/unconfirmed, saved confirmation or rejection. “Queued” means handed to the existing sender; it is NOT proof of successful network write or server acceptance. Accepted+Saved is NOT labelled hit or damage. No damage is inferred from event tails. Timeout stays unconfirmed and uses the existing disconnect/recovery path; retiring/changing owner clears the record, so this is not persistent history.
+
+## Wiring and lifecycle
+- Owner binds connection/authentication generation, character/generation, movement session, map epoch, view epoch and combat epoch. A monotonic local token identifies one explicit HUD action; stale approach callbacks cannot update a newer token.
+- Only explicit RequestCombatTestSkillApproach supplies a display token to CastCombatTestSkill. Existing ordinary click-attack callers retain token=0 and are not reclassified as explicit HUD actions.
+- The actual existing pending RequestId and OperationId are captured only after SendCombatTestAction reports its local dispatch. Skill/level/target/life must still equal the display intent. Once queued, local cancellation cannot mark it not-sent.
+- Reply confirmation hook follows all existing pending/owner/world-sync/shape/revision/inventory checks in HandleCombatTestPacket. Generic ActionResult refusal likewise follows existing action matching. Old/foreign/duplicate replies cannot change a newer record. A later global notice is not overwritten by this independent label.
+- Session retirement clears the record; per-frame additional-UI processing reconciles owner. The UI group inherits existing modal/adventure visibility; a new mouse-ignoring label is positioned above the existing reason label without changing send buttons.
+
+## Evidence and limits
+Fresh direct-csc core compile and 10 focused lifecycle checks pass. Actual complete GameUi.CombatTestSkillHud partial and new BusinessMain.CombatTestSkillRecord adapter compile against official GodotSharp 4.6.3 with explicit outer facades and real existing SkillBook. One facade CS0414 warning, no production diagnostics. The four existing integration partials (approach, cast, main reply handler and hooks) are statically reviewed only, NOT compiled as a full Client. Real receiver/transport/Store, native HUD layout and live networking were not executed. Native label clipping/placement remains to be accepted. Current records do not claim original per-level range; the separate range query still reports NEW server rules.
+
+`python3 qa/combat-skill-record-v1/run.py --dotnet-root /path/to/dotnet --godotsharp /path/to/GodotSharp.dll` uses SDK8.0.428 / refs+runtime8.0.34, direct csc /noconfig, 512MiB GC and bounded steps. No restore/network, no Godot assembly execution. This portable runner was prepared after the recorded run and only syntax checked; test/source bytes are copies of the passing window. VERIFICATION.json contains frozen hashes and timestamps.

@@ -1,0 +1,63 @@
+{
+  "base": "ca57f9022fd29cebfbf48f2f81d83c2e7cf3c62e",
+  "before": [
+    {
+      "path": "client/Business/BusinessMain.CombatTest.cs",
+      "sha": "75146fca1265d92efe6cd2cc30769f380ee46ce6"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestCast.cs",
+      "sha": "21ed3d4558bc8930b8ae7ddc92b1aa38c9c20743"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkillApproach.cs",
+      "sha": "37e4a1f6daab2048269207be5fa91562f1620db5"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkillHooks.cs",
+      "sha": "aebc0fe2092faa76b8b0d5e5484c823091ced9b9"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillHud.cs",
+      "sha": "ab7f6a9032c18420f19f5b4a72efcbee74502e68"
+    }
+  ],
+  "run": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T05:14:04.616071+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:14:05.438703+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T05:14:05.438726+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:14:06.247598+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T05:14:06.247618+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:14:06.289486+00:00"
+    }
+  ],
+  "inputs": {
+    "candidate/client/Business/BusinessMain.CombatTestSkillApproach.cs": "7050e51f2a944692221d447f6babdea063baf558a18144188485d0cc11b955c7",
+    "candidate/client/Business/CombatTestSkillActionRecord.cs": "8c47f9eadbe003d879a5cb0ade52b08123c12d0d2a7301b5a6bd59042d0a99e2",
+    "candidate/client/Business/BusinessMain.CombatTestCast.cs": "e7fe3207db7d038e2611340384c7d9a4a5134f8db6f69798315e439c5a7a566b",
+    "candidate/client/Business/BusinessMain.CombatTestSkillHooks.cs": "5a888a93506fe513ea8f8dad4f6573e68e2520b8df8cafe2e556ef519a1d9eef",
+    "candidate/client/Business/BusinessMain.CombatTest.cs": "a5274568a0a89acbce944a8c567574056586423831d4358270e83adfa0311920",
+    "candidate/client/Business/BusinessMain.CombatTestSkillRecord.cs": "3b9a8e3e757f8c1a08bdda95ac15264014a5e26749f68ce2371a12029d86aa73",
+    "candidate/client/UI/GameUi.CombatTestSkillHud.cs": "ce74cc495dceee8f38a433159fb6911d06683fb1567c12938c9569e434dea84a",
+    "checks/UiFacade.cs": "daed595200a973e83f962de3d49927a8fb65a53e47df67b4f2c9c88345ad32f5",
+    "checks/AdapterFacade.cs": "51838f9988491bd7857b380ab05a57ecb0187bd8e86a459feb881633436fe4b8",
+    "checks/Checks.cs": "a78d4aec2554f3487e26986ccf0a766efcfa8a390abc56f663fab05f0c7205e4",
+    "checks/SharedDtos.cs": "0c00247eefaac84611886a06fb1796a05d7631d3d3d23b7cea2b53dd49c29d13",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235",
+    "dependencies/CombatTestSkillBook.cs": "44fb19fb242bbd035ab9c6f312635d5d59bf6fe695053de924c7e46bdcc71443"
+  },
+  "compileScope": "Actual display model, full GameUi.CombatTestSkillHud partial, new BusinessMain.CombatTestSkillRecord adapter and existing SkillBook; explicit outer facades. Approach/Cast/CombatTest reply/SkillHooks integration diffs statically reviewed only.",
+  "warnings": "One UiFacade CS0414 unused ordinaryJiayeCanCast; no production diagnostics.",
+  "reproduction": "Portable runner newly prepared after recorded run, syntax checked but not executed; inputs copied from passed run."
+}

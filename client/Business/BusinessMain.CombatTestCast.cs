@@ -107,14 +107,14 @@ public partial class BusinessMain
         monster=combat.Monsters.SingleOrDefault(m=>m.EntityId==target.EntityId&&m.Generation==target.TargetGeneration&&m.Revision==target.TargetRevision)!;
         return monster is{Hp:>0,Lifecycle:"alive"};
     }
-    private void CastCombatTestSkill(int skillId,int level)
+    private void CastCombatTestSkill(int skillId,int level,long record=0)
     {
         CancelCombatTestClickAttack("explicit_skill_dispatch");
-        if(!CanCastCombatTestSkill(skillId,level,out string reason)){_ui.SetAdventureNotice(reason,true);return;}
+        if(!CanCastCombatTestSkill(skillId,level,out string reason)){LocalCombatTestSkillRecord(record,"not-sent",reason+"；本次施放未发出");_ui.SetAdventureNotice(reason,true);return;}
         var target=_adventure.SelectedCombatTestTarget!;
         var intent=new CombatTestActionRequest{Action="cast-skill",SkillId=skillId,SkillLevel=level,TargetId=target.EntityId,
             TargetGeneration=target.TargetGeneration,ExpectedTargetRevision=target.TargetRevision,CombatEpoch=target.CombatEpoch};
-        if(!SendCombatTestAction(intent))_ui.SetAdventureNotice("技能尚未发出，请等待服务器状态同步",true);
-        else if(skillId==2439)_ui.SetAdventureNotice("NEW麒麟蛊范围测试：主目标中心、半径6地图单位、最多3个目标、一次脉冲；原范围/链未还原。",false);
+        if(!SendCombatTestAction(intent)){LocalCombatTestSkillRecord(record,"not-sent","技能尚未发出，请等待服务器状态同步");_ui.SetAdventureNotice("技能尚未发出，请等待服务器状态同步",true);}
+        else { QueueCombatTestSkillRecord(record);if(skillId==2439)_ui.SetAdventureNotice("NEW麒麟蛊范围测试：主目标中心、半径6地图单位、最多3个目标、一次脉冲；原范围/链未还原。",false); }
     }
 }
