@@ -8,12 +8,14 @@ public partial class GameUi
     public event Action? StarterJournalRequested;
     public event Action<StarterStoryState, int>? StarterJournalNavigateRequested;
     public event Action<StarterStoryState,int,string>? StarterJournalTalkRequested;
+    private readonly OrdinaryTaskJournalFilter _journalFilter=new();
+    private OptionButton? _journalFilterChoice;
     private uint _journalOwner;
     private int _journalGeneration, _journalSelected;
     private long _journalRenderEpoch;
     public int TaskJournalSelection => _journalSelected;
     public int TaskJournalRowCount { get; private set; }
-    private void ResetTaskJournal() { _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0; ++_journalRenderEpoch; }
+    private void ResetTaskJournal() { _journalFilter.Reset(); _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0; ++_journalRenderEpoch; }
     public void ShowTaskJournalNavigationPending()
     {
         if (Page != "adventure" || _section != "starter-journal" || _sourcePanel is not { } panel) return;
@@ -25,8 +27,8 @@ public partial class GameUi
         if (Page != "adventure") return;
         if (_journalOwner != state.CharacterId || _journalGeneration != state.Generation) ResetTaskJournal();
         _journalOwner = state.CharacterId; _journalGeneration = state.Generation;
-        _journalSelected = TaskJournalModel.Select(state, _journalSelected);
-        var tasks = TaskJournalModel.Ordered(state); TaskJournalRowCount = tasks.Count;
+        _journalSelected = _journalFilter.Select(state);
+        var tasks = _journalFilter.Rows(state); TaskJournalRowCount = tasks.Count;
         long epoch = ++_journalRenderEpoch;
         if (WantedEnvelopeProbeOnly) return;
         float Offset(string name) => _section == "starter-journal" && _sourcePanel is not null ? SourcePrefabView.Descendants(_sourcePanel).OfType<SourceScrollRegion>().FirstOrDefault(s => s.Name == name)?.Offset ?? 0 : 0;
@@ -35,7 +37,17 @@ public partial class GameUi
         try
         {
             var p = OpenRetainedPanel("LegacyQuestListForm", "starter-journal");
-            p.SetVisible("$recommendQuest", false); p.SetVisible("$questInfo", tasks.Count > 0);
+            if(_journalFilterChoice is{} previousFilter&&GodotObject.IsInstanceValid(previousFilter)){previousFilter.Visible=false;previousFilter.QueueFree();}
+            var filter=new OptionButton{Name="TaskJournalStatusFilter",Position=new Vector2(16,8),CustomMinimumSize=new Vector2(240,32),ZIndex=10,
+                TooltipText="仅按上次确认记录筛选；未接取不代表当前可接"};
+            foreach(string label in new[]{"全部记录","进行中","未接取（非可接判断）","已完成"})filter.AddItem(label);
+            filter.Select((int)_journalFilter.Mode);p.AddChild(filter);_journalFilterChoice=filter;
+            filter.ItemSelected+=index=>{
+                if(epoch!=_journalRenderEpoch||_section!="starter-journal"||_starterBusy||
+                    _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||!ReferenceEquals(filter,_journalFilterChoice))return;
+                if(_journalFilter.SetMode((int)index)){ShowTaskJournal(state,npcs,true,actorName,gender);_journalFilterChoice?.GrabFocus();}
+            };
+            p.SetVisible("$recommendQuest", false); p.SetVisible("$questInfo", _journalSelected != 0);
             p.SetVisible("$giveUpBtn", false); p.SetVisible("$questRewardGrid?", false);
             if (p.Object("$questListTable?") is { } table && p.GridTemplate(table) is { } group)
             { TextIn(group, "$name", "任务记录"); VisibleIn(group, "$showBtn", false); VisibleIn(group, "$hideBtn", true); }
@@ -49,10 +61,10 @@ public partial class GameUi
                 if (FirstButton(slot) is { } button)
                 {
                     button.Name = "TaskJournalRow_" + task.TaskId; button.TooltipText = TaskJournalModel.Status(task);
-                    button.Pressed += () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; _journalSelected = task.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender); };
+                    button.Pressed += () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; if(!_journalFilter.Choose(state,task.TaskId))return; _journalSelected = task.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender); };
                 }
             }
-            if (_quest283Ui is { } quest && quest.CharacterId == state.CharacterId && quest.Generation == state.Generation && quest.PlayerRevision == state.Revision)
+            if (_quest283Ui is { } quest && quest.CharacterId == state.CharacterId && quest.Generation == state.Generation && quest.PlayerRevision == state.Revision && _journalFilter.Includes(quest.Task))
             {
                 var row = p.CloneSubtree(template, grid); row.Position = template.Position + new Vector2(0, i * cell.Y);
                 TextIn(row, "$name", quest.Task.Name); VisibleIn(row, "$SelectOnObj", false); TaskJournalRowCount++;
