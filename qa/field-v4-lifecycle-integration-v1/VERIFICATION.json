@@ -1,0 +1,70 @@
+{
+  "sourcePins": {
+    "base": "c9bb27c9",
+    "files": [
+      {
+        "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+        "sha": "e399beddba6528d27dd9e66ca160d888b3a24471"
+      },
+      {
+        "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs",
+        "sha": "a74b73bea9a280aef40d012314bf262fa1331438"
+      },
+      {
+        "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs",
+        "sha": "92feec1303a1219a465fd889ac86caf4545cfda3"
+      },
+      {
+        "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupPresentation.cs",
+        "sha": "3a91e1d57a83d475eb4e8a0ed38dc33f92e38002"
+      },
+      {
+        "path": "server-business/Online/FieldAi/NewFieldPathCornerStep.cs",
+        "sha": "e148c6271e0799a26527aa2ec4ca936481494674"
+      },
+      {
+        "path": "server-business/Online/FieldAi/NewFieldWindupImpactWindow.cs",
+        "sha": "cd9a11df59f4df637449ef22770ae83d4f449264"
+      }
+    ]
+  },
+  "commonContractsSource": {
+    "path": "server-business/Online/FieldAi/NewFieldAiController.cs",
+    "gitBlob": "da40910f6df9fc699e73fce61be9aa27e6d975bf",
+    "extraction": "prefix before // No Host/wire hook; complete type declarations, not V4 method bodies",
+    "sha256": "efbc477d0db2c17ff62ea78e1737e792b4ed1d5aa318cf4dc399a3151dc0e6a7"
+  },
+  "runs": [
+    {
+      "name": "compile",
+      "start": "2026-11-14T06:46:48.666401+00:00",
+      "end": "2026-11-14T06:46:49.626179+00:00",
+      "exit": 0
+    },
+    {
+      "name": "run",
+      "start": "2026-11-14T06:46:49.626205+00:00",
+      "end": "2026-11-14T06:46:49.705659+00:00",
+      "exit": 0
+    }
+  ],
+  "inputs": {
+    "source/server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs": "7d576bcdd9d18ea3272b1f26aa141b08733b5e0ffb3d55afa11606adca416230",
+    "source/server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "409f99f58fa8c820be9437f479281ce32b747cc7dcd2294c7dc19b353a25b74d",
+    "source/server-business/Online/FieldAi/NewFieldPathCornerStep.cs": "7bc3e04e31e079713d98de104a20d6e0adc3e03482e74d1d06ef1b33621a44fb",
+    "source/server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupPresentation.cs": "30e53a15c5d0ed6a8a121f500b0cf87735594175ad0d681fd0b66aee76fce179",
+    "source/server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs": "56c6fa842c16cbd3190ab493cd0ad1a0509da9cbdcc392c8d1397c6c1fa69354",
+    "source/server-business/Online/FieldAi/NewFieldWindupImpactWindow.cs": "6a7a7a6f32c69685ee0565a3a2c79bf60a8709b2777586e6426a58b660fdf9c6",
+    "checks/Checks.cs": "d533b3dc274199f66d1917d41a5a426f4e2dd2164a3c9b2c107c0616dc5c1535",
+    "checks/Exterior.cs": "884d2dde2cf2375e91222ddfb28ec229d01f93b409216c7fd742644996483aa5",
+    "checks/CommonContracts.cs": "efbc477d0db2c17ff62ea78e1737e792b4ed1d5aa318cf4dc399a3151dc0e6a7",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235"
+  },
+  "diagnostics": {
+    "compile": "",
+    "run": "PASS actual V4 cross-partial lifecycle: death, invalid owner/target, monster life, leash/cooldown and expired impact. Exterior core/nav are controlled substitutes.\n"
+  },
+  "productionChanges": false,
+  "portableRunner": "syntax checked only",
+  "boundary": "Actual V4 controller orchestration; exterior core/nav/policy/source DTO controlled substitutes; no Host/Auth/Store/native/network"
+}
