@@ -1,0 +1,12 @@
+# V4 returned-home endpoint contract
+
+A controlled valid-interface counterexample exposed two conflicting conditions: TryMove already accepts authoritative route endpoints within 0.001 map units of its requested destination, but Tick previously ended Returning only on exact double equality with source home. The existing non-experimental navigation path converts requested doubles to float points and promotes them back. Example: home double0.1 -> endpoint0.10000000149011612, error1.49e-9. The endpoint passes TryMove but the old Idle condition remains false. This is NOT a claimed reproduction on a particular game map.
+
+TryMove now initializes `reachedDestination=false` and sets it true only after successful full-route and final-segment validation, when actual runtime coordinates exactly equal THIS route's admitted endpoint. That endpoint still must meet the original <=0.001 destination tolerance. Tick transitions to Idle only for a non-chasing successful step with this flag. Merely being close to home while partway through the route is not sufficient. Runtime coordinates are not snapped or teleported; failure state, chase/range rules, navigation/leash, source spawn identity, cooldown, aggro, permissions and network remain unchanged.
+
+## Verification
+Actual pre/post TryMove bodies and actual Idle conditions were extracted, changing only method access for the wrapper. Fresh pure compile/run passes the float mismatch, no-snap arrival, non-chase guard, tiny partial step near home, >0.001 rejection, navigation failure false, and zero-budget already-at-endpoint cases. The prior corner suite was freshly compiled and run against the same new method to protect integration; four AfterMover calls add `out _`, while its BeforeMover remains unchanged. No compiler diagnostics.
+
+Navigation/Slot/Bump are explicit synthetic facades. Whole Tick scheduling, full controller/server compilation, real map assets, Core, Host, Auth, Store and networking were NOT run. No claim of original GS equivalence or end-to-end AI acceptance.
+
+Reproduce both suites with `python3 qa/field-ai-arrival-v1/run.py --dotnet-root /path/to/dotnet`. Uses SDK8.0.428/reference+runtime8.0.34, direct csc /noconfig, 512MiB GC, bounded compile/run, no restore/network. Portable runner was prepared after the recorded run and only syntax checked; frozen inputs and fresh run timestamps are in VERIFICATION.json. The existing corner runner remains compatible after its four call-site updates.

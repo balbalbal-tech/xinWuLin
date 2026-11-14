@@ -173,9 +173,9 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                     // budget around obstructions; direct visible chase must not step into the player.
                     if(chase&&navigation.ContainsSegment(mapId,slot.X,slot.Z,destinationX,destinationZ))
                         step=ContactLimitedStep(step,Distance(slot.X,slot.Z,destinationX,destinationZ),settings.Range);
-                    if(!TryMove(slot,destinationX,destinationZ,step))
+                    if(!TryMove(slot,destinationX,destinationZ,step,out bool reachedDestination))
                     {ClearAggro(slot);SetMode(slot,NewFieldAiMode.Blocked);}
-                    else if(slot.X==homeX&&slot.Z==homeZ&&!chase)SetMode(slot,NewFieldAiMode.Idle);
+                    else if(reachedDestination&&!chase)SetMode(slot,NewFieldAiMode.Idle);
                     else SetMode(slot,chase?NewFieldAiMode.Chasing:NewFieldAiMode.Returning);
                 }
                 if(Pose(slot)!=before)changed++;
@@ -187,8 +187,9 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
     // Callers supply the already validated finite policy and bounded movement/owner values.
     internal static double ContactLimitedStep(double budget,double distance,double range)=>
         Math.Min(budget,Math.Max(0,distance-(range-Math.Min(0.000001,range/2))));
-    private bool TryMove(Slot slot,double tx,double tz,double budget)
+    private bool TryMove(Slot slot,double tx,double tz,double budget,out bool reachedDestination)
     {
+        reachedDestination=false;
         if(slot.Settings is not {} settings)return false;
         var route=navigation.FindAuthoritativePath(mapId,slot.X,slot.Z,tx,tz);
         if(route is null||route.Count is <1 or >256)return false;
@@ -202,13 +203,18 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             length+=Distance(x,z,p.X,p.Z);if(length>settings.Leash*4)return false;x=p.X;z=p.Z;
         }
         if(Distance(x,z,tx,tz)>0.001)return false;
+        double routeEndX=x,routeEndZ=z;
         // Do not consume across a corner and then reject the whole safe route because
         // its start-to-end chord cuts an obstacle. Keep the last directly reachable
         // waypoint; straight paths keep their budget and unused corner budget is discarded.
         if(!NewFieldPathCornerStep.TryStep(slot.X,slot.Z,route.Select(p=>(p.X,p.Z)),budget,
             (nextX,nextZ)=>navigation.ContainsSegment(mapId,slot.X,slot.Z,nextX,nextZ),out x,out z))return false;
         if(!navigation.ContainsSegment(mapId,slot.X,slot.Z,x,z))return false;
-        if(x!=slot.X||z!=slot.Z){slot.X=x;slot.Z=z;Bump(slot);}return true;
+        if(x!=slot.X||z!=slot.Z){slot.X=x;slot.Z=z;Bump(slot);}
+        // The admitted nav endpoint may be a float-quantized version of the
+        // double source home. Never snap: settle only after reaching THIS full-route
+        // endpoint, whose existing <=0.001 requested-destination check already passed.
+        reachedDestination=x==routeEndX&&z==routeEndZ;return true;
     }
     // A helper may rebind only this exact immutable policy object. All cooldown lives
     // on controller slots and is measured at consumption, never on dispatcher lifetime.

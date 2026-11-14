@@ -1,0 +1,71 @@
+{
+  "pins": {
+    "base": "e0d9cf82d6e0f3c14cd7db80747e2cd4f9ddc45b",
+    "files": [
+      {
+        "path": "server-business/Online/FieldAi/NewFieldPathCornerStep.cs",
+        "sha": "e148c6271e0799a26527aa2ec4ca936481494674"
+      },
+      {
+        "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+        "sha": "caf4576f3b64c90ecb496eddef30ae0b87bbfb4e"
+      },
+      {
+        "path": "qa/field-ai-corner-v1/Checks.cs",
+        "sha": "f8d9351f7dae3607aa3170e66d1c4ec3bd791ffa"
+      }
+    ]
+  },
+  "run": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T05:36:40.933760+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:36:41.688645+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T05:36:41.688672+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:36:41.739798+00:00"
+    },
+    {
+      "name": "corner-compile",
+      "start": "2026-11-14T05:36:41.739872+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:36:42.357192+00:00"
+    },
+    {
+      "name": "corner-run",
+      "start": "2026-11-14T05:36:42.357213+00:00",
+      "exit": 0,
+      "end": "2026-11-14T05:36:42.428929+00:00"
+    }
+  ],
+  "inputs": {
+    "candidate/server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "409f99f58fa8c820be9437f479281ce32b747cc7dcd2294c7dc19b353a25b74d",
+    "candidate/qa/field-ai-corner-v1/Checks.cs": "35697ae2c943f2e2f06421fcea8346371eb24341c85c3816edfe1fc91aedac61",
+    "checks/BeforeMover.cs": "4fa60914f12c4de5f22f8d47f35841efa16addfd2d7dbde4d32a615ac20016d8",
+    "checks/Checks.cs": "1fb17b58425a8b96f395f4e261807c8d4ad0e085a0f5f5adda43248553d9346a",
+    "checks/Facade.cs": "524b048645e0709da3295abe63d6c6edb478c8522fd2eb72bb03df8994acf727",
+    "checks/AfterMover.cs": "1f7653ec27df4ac5bbed0545d43b26d844008fc9bb16f6331ca6b10f0b8e9fdf",
+    "checks/CornerBeforeMover.cs": "7c77c15fa1dfffa0977af1a5ed952f52c16ffd0f73f936e6f58e2a21c1f29de5",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235",
+    "dependencies/NewFieldPathCornerStep.cs": "7bc3e04e31e079713d98de104a20d6e0adc3e03482e74d1d06ef1b33621a44fb"
+  },
+  "methods": {
+    "before": {
+      "sourceSha256": "52b0b52933dd167b2e9f5aa4497edf0675b1bae98caa18e662d9ea196e739fff",
+      "methodSha256": "aec23f6452309c5dea6fa9308499cf894288a25882d7d5ec11ff9aa4119896f9",
+      "returnCondition": "slot.X==homeX&&slot.Z==homeZ&&!chase"
+    },
+    "candidate": {
+      "sourceSha256": "409f99f58fa8c820be9437f479281ce32b747cc7dcd2294c7dc19b353a25b74d",
+      "methodSha256": "59e9e3ef40020affa364c88b601d2eb0d9cc50546980146cfd92d2700a4aecdf",
+      "returnCondition": "reachedDestination&&!chase"
+    }
+  },
+  "scope": "Exact before/after TryMove method and Idle condition extraction; private->internal only. Slot/navigation/Bump outer facades; no full Tick/controller/Host/Core/Auth/Store/network.",
+  "compatibility": "Four AfterMover calls in published corner Checks.cs add out _; BeforeMover unchanged. Both old corner and new arrival assemblies freshly recompiled/run against same candidate.",
+  "reproduction": "Portable runner prepared after recorded run, syntax checked only."
+}
