@@ -1,0 +1,1 @@
+namespace Jianxia2.Client.Business; internal static class AdventureEnvelope { internal static bool Object(System.Text.Json.JsonElement value, string[] fields) => throw new System.InvalidOperationException("pure_probe_does_not_cover_AdventureEnvelope_Object"); }

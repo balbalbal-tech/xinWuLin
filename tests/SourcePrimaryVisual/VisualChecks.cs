@@ -10,7 +10,7 @@ internal static class VisualChecks
  {
   var binding=new CombatTestViewBinding(1,1,before.CharacterId,before.Generation,command.MovementSession,"visual-map",105,10008);
   CombatTestVisualReceipts Fresh(){var r=new CombatTestVisualReceipts();Need(r.Bind(binding),"bind");Need(r.ObserveSnapshot(binding,before),"baseline "+r.Diagnostic);return r;}
-  var receipt=Fresh();bool expected=command.SkillId!=46;
+  var receipt=Fresh();bool expected=true;
   Need((context is not null)==expected,"context "+command.SkillId);
   Need(receipt.TryConsume(binding,reply,command,context,out var batch)==expected,"consume "+command.SkillId+" "+receipt.Diagnostic);
   if(expected){Need(batch.ExecutionKind==skills.Single(x=>x.SkillId==command.SkillId).ExecutionKind,"preserve kind");Need(CombatTestVisualReceipts.AdmittedSingleImpact(batch),"admission");if(command.SkillId!=2376){Need(!CombatTestVisualReceipts.AdmittedSingleImpact(batch with{ExecutionKind="test-proxy-single-impact"}),"source downgrade rejected");Need(!CombatTestVisualReceipts.AdmittedSingleImpact(batch with{}),"copied source proof rejected");Need(!CombatTestVisualReceipts.AdmittedSingleImpact(batch with{TargetId=batch.TargetId+1}),"target proof rejected");Need(!CombatTestVisualReceipts.AdmittedSingleImpact(batch with{SourceClientSkillId=11069}),"identity clone rejected");}}

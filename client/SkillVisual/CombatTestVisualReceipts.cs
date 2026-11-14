@@ -93,8 +93,8 @@ internal sealed partial class CombatTestVisualReceipts
     // source-kind batches, even when all visible strings happen to match.
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<CombatTestVisualBatch, object> SourceAdmissions = new();
     internal static bool SourcePrimaryMapping(int id, int source, int level, int maximum, string kind) =>
-        kind == "new-level60-source-type1-primary" && id is (35 or 36 or 38 or 39 or 41) && level == 1 && maximum == 1 &&
-        source == (id switch { 35 => 11069, 36 => 11070, 38 => 11072, 39 => 11073, 41 => 11075, _ => -1 });
+        kind == "new-level60-source-type1-primary" && id is (35 or 36 or 38 or 39 or 41 or 46) && level == 1 && maximum == 1 &&
+        source == (id switch { 35 => 11069, 36 => 11070, 38 => 11072, 39 => 11073, 41 => 11075, 46 => 11046, _ => -1 });
     internal static bool AdmittedSingleImpact(CombatTestVisualBatch batch) =>
         batch.ExecutionKind == "test-proxy-single-impact" && !batch.SourcePrimaryOrigin ||
         SourcePrimaryMapping(batch.SkillId,batch.SourceClientSkillId,batch.SkillLevel,1,batch.ExecutionKind) &&

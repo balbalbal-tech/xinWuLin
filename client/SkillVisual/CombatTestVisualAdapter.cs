@@ -58,6 +58,7 @@ internal partial class CombatTestVisualAdapter : Node
         skillId == 39 ? WenshuImpactTargets.Supports(modelPath) :
         KnownImpactTarget(modelPath) || (skillId is 35 or 36) && modelPath == HumanoidImpactTargets.Model;
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
+        skillId == 46 ? (casterModel == TrainingAssets.Model ? "NEW_saved_fuhu_caster_only_original_stages_unresolved" : "original_caster_unbound") :
         SourceSingleCoverage(skillId, casterModel) is { } sourceCoverage ? sourceCoverage :
         skillId == 38 ? (Weituo.WeituoUnityVisuals.Supports(casterModel) ? WeituoCoverage : "original_caster_unbound") :
         skillId == 2328 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2328) ? Yulong.YulongPresentationProfile.Coverage : "original_caster_unbound") :
@@ -162,7 +163,8 @@ internal partial class CombatTestVisualAdapter : Node
             return Finish(false, false, false, false, none, "same_generation_actor_replaced");
         _caster = caster; _targets[(batch.TargetId, targetGeneration)] = target;
         admitted = true; // common identity/once gates passed before any skill-specific capability
-        FlushPendingZhanmo(); FlushWeituo();
+        FlushFuhuSavedCaster(); FlushPendingZhanmo(); FlushWeituo();
+        if (batch.SkillId == 46) return PlayFuhuSavedCaster(batch, caster, target, targetGeneration);
         if (SourceSingle.SourceSinglePresentationRegistry.TryGet(batch.SkillId, batch.SourceClientSkillId, out _)) return PlaySourceSingle(batch, caster, target, targetGeneration);
         // Routing is configuration; each backend still validates its own mechanism and source identity.
         switch (SourceSkillVisualRouting.BackendFor(batch.SkillId))
@@ -269,7 +271,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void RetireTarget(long id, int generation)
     {
-        RetireSourceSingleTarget(id, generation); RetireWubuHitTarget(id, generation); RetireZhanmoTarget(id, generation); RetireWeituoTarget(id, generation); RetireAreaTarget(id, generation);
+        RetireFuhuSavedTarget(id, generation); RetireSourceSingleTarget(id, generation); RetireWubuHitTarget(id, generation); RetireZhanmoTarget(id, generation); RetireWeituoTarget(id, generation); RetireAreaTarget(id, generation);
         _targetFeedback?.RetireTarget(id, generation);
         if (!_targets.Remove((id, generation), out var target)) return;
         _luohan?.Despawn(target); _jiaye?.Despawn(target);
@@ -278,7 +280,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void Invalidate()
     {
-        FlushSourceSingle(); FlushWubuHit(); _pendingArea = null; _pendingZhanmo = null; _pendingWeituo = null; FlushWeituo(); _weituoTarget = null;
+        FlushFuhuSavedCaster(); FlushSourceSingle(); FlushWubuHit(); _pendingArea = null; _pendingZhanmo = null; _pendingWeituo = null; FlushWeituo(); _weituoTarget = null;
         if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
         _targetFeedback?.Invalidate();
         _luohan?.Invalidate(); _jiaye?.Invalidate(); _binding = null; _combatEpoch = "";
@@ -303,7 +305,7 @@ internal partial class CombatTestVisualAdapter : Node
             if (_wenshu is not null && GodotObject.IsInstanceValid(_wenshu)) _wenshu.Retire(_wenshuOrdinal);
             _wenshuOrdinal=0; _wenshuTarget=null;
             if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
-            FlushSourceSingle(); FlushWeituo(); FlushWubuHit();
+            FlushFuhuSavedCaster(); FlushSourceSingle(); FlushWeituo(); FlushWubuHit();
             Diagnostic = "original_visual_tick_retired:" + error.GetType().Name + ":" + error.Message;
         }
     }

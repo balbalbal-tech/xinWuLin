@@ -1,0 +1,103 @@
+{
+  "base": "04fe27af26e769c0c00774b4de747d090c6daa35",
+  "pure": {
+    "stages": [
+      {
+        "stage": "pure-compile",
+        "start": "2026-11-14T11:49:17.502184+00:00",
+        "end": "2026-11-14T11:49:18.369977+00:00",
+        "code": 0,
+        "pid": 6
+      },
+      {
+        "stage": "pure-run",
+        "start": "2026-11-14T11:49:18.370047+00:00",
+        "end": "2026-11-14T11:49:18.434522+00:00",
+        "code": 0,
+        "pid": 32
+      }
+    ],
+    "pinsUnchanged": true
+  },
+  "initialPureFailures": [
+    {
+      "code": 1,
+      "reason": "missing AdventureEnvelope dependency"
+    },
+    {
+      "code": 1,
+      "reason": "actual AdventureEnvelope pulls unrelated map/NPC asset types"
+    }
+  ],
+  "pureScope": "actual Mapping/Capture/forged-batch rejection only; AdventureEnvelope.Object exterior throws if reached",
+  "fullClient": {
+    "stages": [
+      {
+        "stage": "Client",
+        "start": "2026-11-14T11:49:18.528463+00:00",
+        "end": "2026-11-14T11:50:16.344870+00:00",
+        "code": 0,
+        "pid": 39
+      }
+    ],
+    "changed_inputs": [],
+    "outputs": {
+      "Jianxia2.Client.dll": "fb451737051b2b07924a7fbe762564ecdd5c4a9f8efe32b5477fd618832de224"
+    }
+  },
+  "fullClientEntries": 1615,
+  "actualClientSources": 1613,
+  "helperSources": 2,
+  "fullClientPins": 1785,
+  "assets": {
+    "assets": [
+      {
+        "path": "client/SkillVisual/Fuhu/Source/fuhu-source.json",
+        "bytes": 201894,
+        "sha256": "7be59374ac8f1882fe12021e3d3b4e5e8bcfd583ccf6371a076641acaf25bc30"
+      },
+      {
+        "path": "client/SkillVisual/Fuhu/Source/bwqC.ogg",
+        "bytes": 8474,
+        "sha256": "62c3a0ecc787b01e9216c5ef40c5d65798450c585bcffb77c0822e8d70410617"
+      },
+      {
+        "path": "client/assets/characters/player_unity_1011.gltf",
+        "bytes": 736301,
+        "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa"
+      },
+      {
+        "path": "client/assets/characters/player_unity_1011.bin",
+        "bytes": 1460480,
+        "sha256": "3d57ea19a3288ce744286461160d80d743d0f563b20b6056abcbfe0ddbda2fa9"
+      },
+      {
+        "path": "client/assets/characters/textures/af1faf2ca7b9174e.png",
+        "bytes": 8323,
+        "sha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce"
+      },
+      {
+        "path": "client/assets/characters/textures/4f4ab5e83064641f.png",
+        "bytes": 10499,
+        "sha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d"
+      },
+      {
+        "path": "client/assets/characters/textures/4b84bbe1fba37b93.png",
+        "bytes": 34050,
+        "sha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e"
+      },
+      {
+        "path": "client/assets/characters/textures/3ed8a31e4e6956c4.png",
+        "bytes": 23511,
+        "sha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95"
+      }
+    ],
+    "tracks": 123,
+    "uniqueBoneNames": 41,
+    "gltfNodeNameMismatches": {},
+    "runtimeGodotBinding": "not run; unchanged ActorView.BeginFuhuAnimation requires full123 successful binding before actor animation takeover",
+    "audioUsedByNewConsumer": false
+  },
+  "oldStoreLinkedTestsRun": false,
+  "nativeOrApplicationExecuted": false
+}

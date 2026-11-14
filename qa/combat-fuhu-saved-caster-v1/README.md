@@ -1,0 +1,11 @@
+# NEW GS46 Saved-result caster presentation
+
+The exact legacy source-primary GS46 / client11046 level1 learned/receipt mapping now reaches existing male1011 Fuhu caster curves. The same Saved/current-command/owner/target/operation/revision/event/weak-object gates remain mandatory. No forged or copied source batch receives admission. This adds a previously absent presentation capability, not a fix claiming original game equivalence.
+
+The new wrapper starts only after the confirmed Saved result. Existing Fuhu actor leases bind all123 original tracks before modifying actor animation. It retires on new admitted cast, exact target retirement, view retirement or same-result caster death. Five older family visual implementations remain unchanged. Generic confirmed target feedback stays independent of caster rendering failure.
+
+No PlayImpact, audio, Shape19/null-Sprite particle, new damage, learning, cost, permission, automatic retry or persistence is introduced. Original11046 L1 ProgressStage/UiSpecial and native stage timing remain unknown. No 633/0/433 inference. The curve endpoint1.0666667s is existing NEW presentation policy, not original phase proof.
+
+Dependency audit used already-present fuhu-source.json (SHA2567be59374ac8f1882fe12021e3d3b4e5e8bcfd583ccf6371a076641acaf25bc30) and male1011 closure. Static123 tracks/41 bone names match unique glTF nodes. Current editable model bytes differ from historical TrainingAssets hashes; the current loader uses its actual loaded-path/nonempty-closure contract, which is unchanged. This is not native imported-skeleton binding acceptance. Runtime real binding still fails closed.
+
+Pure checks exercise actual Mapping/Capture and forged-batch rejection only. AdventureExterior.Object throws if reached: no pure JSON/full-Saved-receipt test is claimed. Two initial dependency-resolution compile failures are retained, then the bounded explicit exterior version passed. Full actual Client compilation is recorded separately; its output is never executed. Old tests/SourcePrimaryVisual/VisualChecks.cs changes only the intended exact46 expectation; its Store-linked runner was NOT executed. Native layout, animation continuity and full runtime material/bone import remain for later acceptance.
