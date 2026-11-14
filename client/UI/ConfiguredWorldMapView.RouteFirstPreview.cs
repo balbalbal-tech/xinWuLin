@@ -22,11 +22,14 @@ public partial class ConfiguredWorldMapView
         if(!WorldMapPortalPreview.TryLocate(catalog,source,first,OriginalWorldMapLocalMap.Resolve(source),
             1,1,1,1,_experimentalMapSet,out _))
         {oldNotice.Text+="\n首段入口底图校准或坐标不可定位；没有移动或传送。";return;}
+        string returnQuery=_npcSearch?.Text??_npcQuery;
+        var returnKind=_npcKind;int returnPage=returnQuery==_npcQuery?_npcPage:0;
         Select(source);
         long next=_state.ViewGeneration;
         if(!Current(next)||!_detail||_state.SelectedMapId!=source||_content is null)return;
         var notice=Ui.Wrap(description+"\n仅查看首段入口底图，不走近或传送。",14,Ui.Muted);
         notice.Name="WorldMapRouteFirstNotice";_content.AddChild(notice);_content.MoveChild(notice,0);
+        AddRouteDestinationReturn(catalog,destination,source,owner,next,returnQuery,returnKind,returnPage);
         var scroll=_detailImageScroll;var marker=_detailEntityPreview;var projection=_detailImageMap;var size=_detailImageSize;
         if(scroll is null||marker is null||projection is null)
         {notice.Text+="\n当前资源缺少底图；未定位。";return;}
