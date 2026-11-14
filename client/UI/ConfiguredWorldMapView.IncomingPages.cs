@@ -17,7 +17,16 @@ public partial class ConfiguredWorldMapView
         var previous=new Button{Name="WorldMapIncomingPrevious",Text="上一页",Disabled=true};
         var next=new Button{Name="WorldMapIncomingNext",Text="下一页",Disabled=false};
         previous.TooltipText=next.TooltipText="NEW：只翻阅进入此图的目录入口参考，不切换地图、不步行、不传送。";
+        Button? first=null,last=null;
+        if(initial.PageCount>2)
+        {
+            first=new Button{Name="WorldMapIncomingFirst",Text="首页",Disabled=true};
+            last=new Button{Name="WorldMapIncomingLast",Text="末页",Disabled=false};
+            first.TooltipText=last.TooltipText=previous.TooltipText;
+            controls.AddChild(first);
+        }
         controls.AddChild(previous);controls.AddChild(next);
+        if(last is not null)controls.AddChild(last);
         int page=initial.PageIndex;
         bool CurrentPage()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
             selectedMapId==_state.SelectedMapId&&ownerEpoch==_state.OwnerEpoch&&
@@ -36,8 +45,12 @@ public partial class ConfiguredWorldMapView
             if(result.Text.Length==0)return;
             page=result.PageIndex;label.Text=result.Text;
             previous.Disabled=page==0;next.Disabled=page+1>=result.PageCount;
+            if(first is not null)first.Disabled=previous.Disabled;
+            if(last is not null)last.Disabled=next.Disabled;
         }
         previous.Pressed+=()=>Shift(-1,previous);
         next.Pressed+=()=>Shift(1,next);
+        if(first is not null)first.Pressed+=()=>Shift(-page,first);
+        if(last is not null)last.Pressed+=()=>Shift(initial.PageCount-1-page,last);
     }
 }
