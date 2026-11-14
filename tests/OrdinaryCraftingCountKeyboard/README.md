@@ -1,0 +1,5 @@
+# Crafting count keyboard access
+
+Only existing increment/decrement controls gain `FocusMode.All` for native focus navigation. The same current-panel, disabled-state and 1–10 quantity bounds remain. No arbitrary numeric entry, global shortcut, automatic crafting, new server request or mutation permission is added. Start/cancel controls are unchanged.
+
+Base: `e714e2b86577eaa48b12078d5759bfc6a14eb6e2`, crafting blob `60f92b88f25166cf7f7dacd5284a28a90f9077f3`. Run `python3 tests/OrdinaryCraftingCountKeyboard/check.py` for exact two-change verification. The complete modified partial compiled against real GodotSharp 4.6.3 and .NET 8 reference assemblies with narrow business/SourcePrefab facades. Direct-csc `/noconfig` exited 0; the only warning was CS0067 for the existing event unused by the isolated facade graph. No output DLL or engine was executed. Native Tab/Enter/Space acceptance remains pending: check disabled controls during pending/queue operations and boundaries 1/10; closing/replacing the panel must retain the owner rejection.

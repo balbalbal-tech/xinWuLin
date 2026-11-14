@@ -159,9 +159,9 @@ public partial class GameUi
         foreach(var input in count.FindChildren("*","LineEdit",true,false).OfType<LineEdit>())
         {input.Editable=false;input.FocusMode=Control.FocusModeEnum.None;input.MouseFilter=Control.MouseFilterEnum.Ignore;}
         if(SourcePrefabView.ChildNamed(count,"$addBtn") is {} add && FirstButton(add) is {} plus)
-        { _craftingAdd=plus;plus.Name="OrdinaryCraftingCountAdd";plus.Pressed+=()=>{if(CurrentCraftingPanel(p)&&!plus.Disabled){_craftingCount=Math.Min(Business.OrdinaryCraftingQueue.MaximumCount,_craftingCount+1);UpdateCraftingCount(p,false);}}; }
+        { _craftingAdd=plus;plus.FocusMode=FocusModeEnum.All;plus.Name="OrdinaryCraftingCountAdd";plus.Pressed+=()=>{if(CurrentCraftingPanel(p)&&!plus.Disabled){_craftingCount=Math.Min(Business.OrdinaryCraftingQueue.MaximumCount,_craftingCount+1);UpdateCraftingCount(p,false);}}; }
         if(SourcePrefabView.ChildNamed(count,"$subBtn") is {} sub && FirstButton(sub) is {} minus)
-        { _craftingSubtract=minus;minus.Name="OrdinaryCraftingCountSubtract";minus.Pressed+=()=>{if(CurrentCraftingPanel(p)&&!minus.Disabled){_craftingCount=Math.Max(1,_craftingCount-1);UpdateCraftingCount(p,false);}}; }
+        { _craftingSubtract=minus;minus.FocusMode=FocusModeEnum.All;minus.Name="OrdinaryCraftingCountSubtract";minus.Pressed+=()=>{if(CurrentCraftingPanel(p)&&!minus.Disabled){_craftingCount=Math.Max(1,_craftingCount-1);UpdateCraftingCount(p,false);}}; }
         count.TooltipText="NEW 顺序制造：明确选择1至10件，默认1。每件收到已保存完成回执后才提交下一件；关闭、失焦、移动或结果待确认会停止后续。并非一次批量事务。";
         if(_craftingAdd is not null)_craftingAdd.TooltipText=count.TooltipText;
         if(_craftingSubtract is not null)_craftingSubtract.TooltipText=count.TooltipText;
