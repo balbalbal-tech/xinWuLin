@@ -144,8 +144,8 @@ public partial class GameUi
     {
         if (Page != "adventure") return;
         _starterInventory = state; _starterInventoryContext = context; _starterMenu = null;
-        var located=locateInstanceId>0?state.Items.SingleOrDefault(i=>i.InstanceId==locateInstanceId&&i.BagCell>=0):null;
-        if(located is not null)_starterBagPage=OrdinaryCraftingProductLocation.Page(located.BagCell);
+        var located=locateInstanceId>0?state.Items.SingleOrDefault(i=>i.InstanceId==locateInstanceId&&(i.BagCell>=0||StarterCanEquip(i)&&i.EquipmentSlot==2)):null;
+        if(located is {BagCell:>=0})_starterBagPage=OrdinaryCraftingProductLocation.Page(located.BagCell);
         if (WantedEnvelopeProbeOnly) return;
         _starterRendering = true;
         try
@@ -203,9 +203,11 @@ public partial class GameUi
                     // The prefab's bg_0038 is an inactive green cover, not an
                     // empty socket. Keep it inactive and do not substitute an
                     // unproven Unity item image for this GS-owned item.
-                    VisibleIn(slot, "$icon", false); VisibleIn(slot, "$bgCover", false);
+                    VisibleIn(slot, "$icon", false); VisibleIn(slot, "$bgCover", false); VisibleIn(slot,"select",false);
                     if (slot.GetMeta("unity_name").AsString() != "wuqi" || state.Items.SingleOrDefault(i => i.EquipmentSlot == 2) is not { } item || FirstButton(slot) is not { } button) continue;
                     BindStarterItemButton(button, item, context, "StarterEquippedItem_");
+                    if(item.InstanceId==located?.InstanceId)
+                    {VisibleIn(slot,"select",true);button.TooltipText="已定位刚确认的装备 · "+button.TooltipText;button.FocusMode=FocusModeEnum.All;button.GrabFocus();}
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
             BindStarterBagSearch(panel,state,context);
@@ -253,7 +255,8 @@ public partial class GameUi
         var back=tip.Bind("$closeBg",()=>{if(!TipCurrent())return;CloseStarterBagDetails(tip,context,epoch,origin);},"StarterItemDetailsBack")
             ??throw new InvalidDataException("starter_source_item_close");
         back.Disabled=false;back.TooltipText="返回背包 · Esc（不使用或变更物品）";
-        // Only return gains keyboard access; existing use/equip actions retain their old modes.
+        // Return owns initial focus. Only the already-authorized training-weapon
+        // action below joins its modal keyboard cycle; use/other gear stays unchanged.
         foreach(var (_,b) in tip.Buttons())b.FocusMode=FocusModeEnum.None;
         back.FocusMode=FocusModeEnum.All;back.FocusNext=back.GetPath();back.FocusPrevious=back.GetPath();
         RefreshStarterBagKeyboard();back.GrabFocus();
@@ -278,6 +281,10 @@ public partial class GameUi
         var action = tip.CloneSubtree(template, grid); bool equip = item.EquipmentSlot == 0; TextIn(action, "$name", equip ? "装备" : "卸下");
         var button = FirstButton(action) ?? throw new InvalidDataException("starter_source_item_button"); button.Name = "StarterEquipItem_" + item.InstanceId;
         button.Pressed += () => { if (_starterBusy || !TipCurrent()) return; StarterStoryEquipmentRequested?.Invoke(context, item, equip); tip.QueueFree(); _sourceItemTip = null; };
+        button.FocusMode=FocusModeEnum.All;
+        button.FocusNext=back.GetPath();button.FocusPrevious=back.GetPath();
+        back.FocusNext=button.GetPath();back.FocusPrevious=button.GetPath();
+        button.TooltipText=(equip?"装备":"卸下")+"当前训练武器 · Tab切换，Enter/Space确认";
         _starterButtons.Add(button); SetStarterStoryBusy(_starterBusy);
     }
     private void StarterStoryModalClosing()
