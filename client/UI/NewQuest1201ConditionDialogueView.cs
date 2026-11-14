@@ -7,7 +7,7 @@ public partial class NewQuest1201ConditionDialogueView : Control
     private readonly NewQuest1201ConditionModel model = new();
     private Action<NewQuest1201TalkAckIntent>? ackSink;
     private Action<NewQuest1201TalkCancelIntent>? cancelSink;
-    private Button? complete;
+    private Button? complete, keyboardClose;
     private RichTextLabel? body;
     private ulong mountedFrame;
     public bool IsOpen => model.IsOpen;
@@ -70,9 +70,12 @@ public partial class NewQuest1201ConditionDialogueView : Control
             var close = panel.Bind("$closeBtn", () => { if (generation == model.Generation) Dismiss(NewQuest1201DialogueDismissal.Close); }, "NewQuest1201ConditionClose")
                 ?? throw Missing("closeBtn");
             close.TooltipText = "取消此条件对白；不发送完成确认";
+            keyboardClose = close;
+            ConfigureKeyboardButton(close);
             complete = panel.Component<Button>("$clicksBtn") ?? throw Missing("clicksBtn");
             complete.Name = "NewQuest1201ConditionConfirm";
             complete.MouseFilter = MouseFilterEnum.Stop;
+            ConfigureKeyboardButton(complete);
             // NEW explicit small confirmation target inside the authored page-click region; original artwork unchanged.
             // This deliberately avoids treating an arbitrary click on source text as task completion.
             var original = new Rect2(complete.Position, complete.Size);
@@ -107,7 +110,9 @@ public partial class NewQuest1201ConditionDialogueView : Control
                 Refresh(); ackSink(ack!);
                 // No local Talk progress / receipt / reward update. Even a transport exception keeps this nonce spent.
             };
-            mountedFrame = Engine.GetProcessFrames(); Refresh(); return true;
+            mountedFrame = Engine.GetProcessFrames(); Refresh();
+            // Start on cancel, never implicitly acknowledge the newly mounted page.
+            close.GrabFocus(); return true;
         }
         catch (Exception e)
         {
@@ -136,12 +141,32 @@ public partial class NewQuest1201ConditionDialogueView : Control
     private void Refresh()
     {
         if (complete is null || !GodotObject.IsInstanceValid(complete)) return;
-        string blocked = model.BlockReason; complete.Disabled = blocked != "";
+        string blocked = model.BlockReason;
+        bool hadConfirmFocus = complete.HasFocus();
+        complete.Disabled = blocked != "";
+        complete.FocusMode = complete.Disabled ? FocusModeEnum.None : FocusModeEnum.All;
+        if (keyboardClose is { } close && GodotObject.IsInstanceValid(close))
+        {
+            var next = complete.Disabled ? close : complete;
+            close.FocusNext = close.GetPathTo(next); close.FocusPrevious = close.FocusNext;
+            complete.FocusNext = complete.GetPathTo(close); complete.FocusPrevious = complete.FocusNext;
+            // Pending/expiry never leaves keyboard focus on a disabled confirmation.
+            if (hadConfirmFocus && complete.Disabled && close.IsVisibleInTree()) close.GrabFocus();
+        }
         complete.TooltipText = blocked == "" ? "发送本页一次确认；不直接发奖励" : blocked;
+    }
+    private static void ConfigureKeyboardButton(Button button)
+    {
+        button.FocusMode = FocusModeEnum.All;
+        // Retained prefab buttons normally suppress the focus style. Make this explicit target visible.
+        using var focus = new StyleBoxFlat { BgColor = new Color(0, 0, 0, 0),
+            BorderColor = new Color(1, .85f, .25f, 1), BorderWidthLeft = 2, BorderWidthRight = 2,
+            BorderWidthTop = 2, BorderWidthBottom = 2 };
+        button.AddThemeStyleboxOverride("focus", focus);
     }
     private void ClearPanel()
     {
-        complete = null; body = null;
+        complete = null; keyboardClose = null; body = null;
         foreach (var panel in GetChildren().OfType<SourcePrefabView>().ToArray())
         { panel.Hide(); RemoveChild(panel); panel.QueueFree(); }
     }

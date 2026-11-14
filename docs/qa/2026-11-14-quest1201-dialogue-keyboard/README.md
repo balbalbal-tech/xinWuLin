@@ -1,0 +1,9 @@
+# 1201 condition dialogue keyboard entry (NEW presentation)
+
+The retained prefab builder initializes buttons with FocusMode.None and an empty focus style. This dialogue previously never opted its explicit confirmation into keyboard focus. NPC menu keyboard browsing and Escape dismissal already exist; neither is replaced.
+
+This single-source change focuses the existing cancel control when a validated page is mounted. Tab/Shift+Tab stays between cancel and the enabled explicit confirmation. Disabled confirmation leaves only cancel; if it had focus, focus returns to cancel. Focus borders identify keyboard targets. The page shield remains nonfocusable. ClearPanel retires both references; no deferred focus callbacks or background polling restores old panels.
+
+Enter/Space uses the existing Button.Pressed callback, original TryAcknowledge, visible-frame, scope, timeout, Pending and nonce gates. No new ACK, navigation, page skip, Back, NPC reinspection, auto continuation or capability. Initial focus does not acknowledge anything. Close/cancel remains existing behavior, not proof of mutation failure.
+
+Validation: complete changed View plus true ConditionModel/ViewModel and existing SourceDepthButton source compiled against official GodotSharp 4.6.3, direct Roslyn, 512 MiB, bounded compile-only; exit 0, no diagnostics, process group empty. Resource construction uses an explicit facade. Fresh 553fc465 model sources equal the compiled snapshots. Source review confirmed sole TryAcknowledge and ACK sink are unchanged, confirmation remains disabled until original model permits, shield remains FocusMode.None and ClearPanel clears keyboardClose. No runtime Godot, native keyboard/layout acceptance, full client/Main or network run. Final native validation must cover Tab/Shift+Tab, Enter/Space once, pending, timeout, replacement and owner invalidation.
