@@ -95,6 +95,12 @@ public partial class MapLoader : Node3D
         // Actual consumer of the pure CPU preparation boundary; still synchronous.
         // Future off-thread scheduling must carry its own caller/owner retirement ticket.
         var cpu=NewMapCpuPreparation.Prepare(groundDocument.RootElement,nav);
+        InstallPreparedNative(root,rendering.RootElement,cpu,new NewNativeMapHeader(preparedMapId,preparedMapName,preparedDisplayName,preparedCameraSize,preparedSourceSpriteCount,preparedSourceTileCellCount,preparedVisibleTileCellCount,preparedTilemapCount),configuredWorld);
+    }
+    private void InstallPreparedNative(JsonElement root,JsonElement renderingRoot,NewMapCpuPreparation cpu,NewNativeMapHeader h,bool configuredWorld)
+    {
+        int preparedMapId=h.Id;string preparedMapName=h.Name,preparedDisplayName=h.DisplayName;float preparedCameraSize=h.CameraSize;
+        int preparedSourceSpriteCount=h.Sprites,preparedSourceTileCellCount=h.SourceCells,preparedVisibleTileCellCount=h.VisibleCells,preparedTilemapCount=h.Tilemaps;
         var preparedGround=cpu.Ground;var preparedNavigation=cpu.Navigation;
         var preparedSpawn=new Vector2(cpu.SpawnX,cpu.SpawnZ);
         Rect2 preparedBounds=cpu.Bounds is{} b?new Rect2(b[0],b[1],b[2]-b[0],b[3]-b[1]):default;
@@ -138,7 +144,7 @@ public partial class MapLoader : Node3D
         }
         // Consume the already validated snapshot; do not reread or recheck the file.
         {
-            AddSourceRenderers(rendering.RootElement);
+            AddSourceRenderers(renderingRoot);
             AddNativeNavigationCollision();
             GD.Print($"MAP_LOADED id={MapId} sprites={SourceSpriteCount} batches={BatchCount} textures={_textures.Count} native_polygons={_navigation.PolygonCount} exact_source_geometry=true");
             return;

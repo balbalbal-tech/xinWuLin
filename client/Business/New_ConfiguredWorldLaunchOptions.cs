@@ -11,6 +11,9 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
     public bool PreparedStrikeEnabled { get; init; }
     public bool ObservedPreparedStrikeEnabled { get; init; }
     public const string ObservedPreparedStrikeOption="--configured-world-observed-prepared-strike";
+    public bool BackgroundNativeMapPreparationEnabled { get; init; }
+    public const string BackgroundNativeMapPreparationOption="--new-background-native-map";
+    public bool BackgroundNativeMapPreparationModeAllowed=>KillExperience is null&&Default1267 is null&&OrdinaryLobbyEnabled&&ManualLevelEnabled&&All31CombatEnabled&&!FieldAiEnabled&&!PlayerHealthEnabled&&!CombatEnabled&&GenericDeployment is null&&SourceContracts is null;
     public bool TravelResultEnabled { get; init; }
     public bool OrdinaryWarningEnabled { get; init; }
     public const string OrdinaryWarningOption="--new-ordinary-warning";
@@ -39,9 +42,18 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
     public const string SourceMotionOption="--configured-world-source-motion";
     public const string SourceMotionMode="new-server-receipt-source-v1";
     public static bool Requested(string[] args)=>args.Any(a=>a.StartsWith("--configured-world",StringComparison.Ordinal));
-    public static NewConfiguredWorldClientOptions Parse(string[] args)=>NewDefault1267LaunchIntent.Parse(args).Options;
+    public static NewConfiguredWorldClientOptions Parse(string[] args)
+    {
+        var parsed=NewDefault1267LaunchIntent.Parse(args).Options;
+        if(parsed.BackgroundNativeMapPreparationEnabled&&!parsed.BackgroundNativeMapPreparationModeAllowed)throw new InvalidDataException("background_native_map_explicit_ordinary_required");
+        return parsed;
+    }
     internal static NewConfiguredWorldClientOptions ParseLegacy(string[] args)
     {
+        int backgroundFlags=args.Count(a=>a==BackgroundNativeMapPreparationOption);
+        if(backgroundFlags>1)throw new InvalidDataException("background_native_map_duplicate_option");
+        bool backgroundNativeMap=backgroundFlags==1;
+        args=args.Where(a=>a!=BackgroundNativeMapPreparationOption).ToArray();
         int warningFlags=args.Count(a=>a==OrdinaryWarningOption);
         if(warningFlags>1)throw new InvalidDataException("ordinary_warning_duplicate_option");
         bool ordinaryWarning=warningFlags==1;
@@ -99,6 +111,7 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
         else if(killSource is not null)throw new InvalidDataException("kill_task_source_requires_explicit_mode");
         if(lobby&&(!manual||!all31||generic||Required(OrdinaryLobbyOption)!=NewOrdinaryCharacterLobbyProtocol.Mode))throw new InvalidDataException("ordinary_lobby_normal_all31_required");
         if(ordinaryWarning&&(!manual||!all31||fieldAi||generic||playerHealth))throw new InvalidDataException("ordinary_warning_normal_all31_required");
+        if(backgroundNativeMap&&(!lobby||!manual||!all31||fieldAi||playerHealth||combat||generic||sourceContracts is not null))throw new InvalidDataException("background_native_map_explicit_ordinary_required");
         bool travelResult=values.TryGetValue(NewConfiguredTravelResultProtocol.Option,out var travelMode);
         if(travelResult&&(travelMode!=NewConfiguredTravelResultProtocol.Mode||!lobby||!manual||!all31||fieldAi||playerHealth||combat||generic||sourceContracts is not null))throw new InvalidDataException("travel_result_explicit_ordinary_required");
         bool preparedStrike=values.TryGetValue("--configured-world-prepared-strike",out var preparedMode);
@@ -106,7 +119,7 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
         bool observedPreparedStrike=values.TryGetValue(ObservedPreparedStrikeOption,out var observedMode);
         if(observedPreparedStrike&&(preparedStrike||observedMode!=NewConfiguredObservedPreparedStrikeProtocol.Mode||!lobby||!manual||!all31||fieldAi||playerHealth||generic))throw new InvalidDataException("observed_prepared_client_explicit_ordinary_mode");
         bool killExperience=values.ContainsKey(NewKillExperienceLaunch.Option);
-        if(killExperience&&(!lobby||!manual||!all31||fieldAi||generic||playerHealth||combat||sourceContracts is not null||preparedStrike||observedPreparedStrike||travelResult||ordinaryWarning||Required(NewKillExperienceLaunch.Option)!=NewKillExperienceLaunch.Mode))throw new InvalidDataException("kill_experience_explicit_isolated_fresh_directory_only");
-        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){KillExperience=killExperience?NewKillExperienceAgreement.Current:null,TravelResultEnabled=travelResult,ObservedPreparedStrikeEnabled=observedPreparedStrike,PreparedStrikeEnabled=preparedStrike,SourceContracts=sourceContracts,WindupPresentationEnabled=windupPresentation,WindupFeedbackEnabled=windupFeedback,OrdinaryWarningEnabled=ordinaryWarning,DirectoryTokenFile=directoryToken,OrdinaryLobbyEnabled=lobby,InventoryReadEnabled=inventoryRead,KillSource=killSource,GenericTalkMode=genericMode,GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
+        if(killExperience&&(backgroundNativeMap||!lobby||!manual||!all31||fieldAi||generic||playerHealth||combat||sourceContracts is not null||preparedStrike||observedPreparedStrike||travelResult||ordinaryWarning||Required(NewKillExperienceLaunch.Option)!=NewKillExperienceLaunch.Mode))throw new InvalidDataException("kill_experience_explicit_isolated_fresh_directory_only");
+        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){BackgroundNativeMapPreparationEnabled=backgroundNativeMap,KillExperience=killExperience?NewKillExperienceAgreement.Current:null,TravelResultEnabled=travelResult,ObservedPreparedStrikeEnabled=observedPreparedStrike,PreparedStrikeEnabled=preparedStrike,SourceContracts=sourceContracts,WindupPresentationEnabled=windupPresentation,WindupFeedbackEnabled=windupFeedback,OrdinaryWarningEnabled=ordinaryWarning,DirectoryTokenFile=directoryToken,OrdinaryLobbyEnabled=lobby,InventoryReadEnabled=inventoryRead,KillSource=killSource,GenericTalkMode=genericMode,GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
     }
 }

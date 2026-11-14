@@ -1,0 +1,321 @@
+{
+  "base": "212dc3c31842e2eab2906829626b4266a9846fc1",
+  "new_feature_default_off": true,
+  "production_sources": [
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "before_blob": "d8e77e817db90915dad5c43f85e8cffae06d5bf0",
+      "blob": "b5f385ebb127a5656601332783bf440c29af6cbe",
+      "sha256": "9a736ce870058336d5e62cafd7de77a0a701afbdb765eec4ad9048dc9d908873"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.MapLoading.cs",
+      "before_blob": null,
+      "blob": "ad7f43636474bc20ed330ed84f1ef8e059eb570e",
+      "sha256": "f55fb5101fe6d03ebb9865960ad615913a98bda212c767c480455159cab44838"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "before_blob": "341c31cbfb89a1376226e50206e44b3b71674809",
+      "blob": "7f9c9b09166b58723cde1935a8665a06b0dfd596",
+      "sha256": "e22fa71a4dcea6405f45d7736fcf4c4c107f80a8b71b375516c95bf797cffb4d"
+    },
+    {
+      "path": "client/World/MapLoader.PreparedNative.cs",
+      "before_blob": null,
+      "blob": "f8813fecf3ddfa52e4da86424296c19b660a1675",
+      "sha256": "a2e93d942bc29d76aeaeb1242dbd075162bfb9f00b351b75784542062d6d7a04"
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "before_blob": "5fbc6298806edacae6b3305dff51f6eb57613f1d",
+      "blob": "1cab7d35acda99c83ff57cdfb14624fb9dd4003e",
+      "sha256": "f796c9cd63e3e37fd297a14614a8f3bae4381e51c9faa5e92fc317eeffb82a82"
+    },
+    {
+      "path": "client/World/NewMapPreparationAttempt.cs",
+      "before_blob": null,
+      "blob": "1061cb64a931627f9db5af35de80ec5359d3ee66",
+      "sha256": "def1b4af2ea6664b0210cd4f9dbaa916b9ab7101f739df885195e4f38f3e7d30"
+    },
+    {
+      "path": "client/World/NewOwnedMapPreparation.cs",
+      "before_blob": null,
+      "blob": "701b8ec199897a44c4fd8622d4a825d268a74738",
+      "sha256": "58a73d8f19fa3e0f297e30228f4ff6003dccdbf32b20061967f7915f5b5553b2"
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "before_blob": "ec6517f7817687c95d7fe1732d6360bd1b11e708",
+      "blob": "9203e83b290f6c9648f72c8cedc5f85f141bc8c5",
+      "sha256": "7337bdd5ccf66accd6e457204cb30e4fbc89180919c5e47988d2d0d1dffb6526"
+    }
+  ],
+  "results": {
+    "pure_initial": {
+      "started_utc": "2026-11-14T09:56:35.435428+00:00",
+      "elapsed_seconds": 0.5201104640000267,
+      "assemblies": [
+        {
+          "assembly": "PureCompile",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false,
+      "correction": "Original runner hard-coded true; stage records prove compile failed and no PureRun ran. Original local result retained."
+    },
+    "pure_corrected": {
+      "started_utc": "2026-11-14T09:57:08.288002+00:00",
+      "elapsed_seconds": 0.8892207930002769,
+      "assemblies": [
+        {
+          "assembly": "PureCompile",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "PureRun",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": true
+    },
+    "client_initial": {
+      "started_utc": "2026-11-14T09:59:41.459452+00:00",
+      "inputs_unchanged": true,
+      "elapsed_seconds": 55.80855778100158,
+      "stages": [
+        {
+          "stage": "Client",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "scope": "publishedcba702f3 recovered Client type graph with seven background-loading CSharp candidates; complete actual Main and Loader, official Godot generator, all QA; no facade; no output execution or resource/native acceptance"
+    },
+    "client_corrected": {
+      "started_utc": "2026-11-14T10:01:49.829118+00:00",
+      "inputs_unchanged": true,
+      "elapsed_seconds": 58.388089174000925,
+      "stages": [
+        {
+          "stage": "Client",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "scope": "publishedcba702f3 recovered Client type graph with seven background-loading CSharp candidates; complete actual Main and Loader, official Godot generator, all QA; no facade; no output execution or resource/native acceptance"
+    }
+  },
+  "diagnostics": {
+    "pure_initial": [
+      "CS0246 missing System.Threading/Tasks auxiliary globals; production unchanged"
+    ],
+    "client_initial": [
+      "Three CS0104 Environment ambiguities in new MapLoading/PreparedNative; qualified System.Environment only"
+    ],
+    "client_corrected": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "client_graph": {
+    "status": "prepared_not_run",
+    "source_count": 1609,
+    "auxiliary_sources": 2,
+    "real_sources": 1607,
+    "candidate_sources": 7,
+    "inputs": 1780,
+    "input_manifest_sha256": "f183b43311d26575b935758bcb0c28a60d4cd42da00e543448c29674845aba7f",
+    "overlays": [
+      {
+        "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+        "kind": "replace",
+        "before_blob": "e2bfa9764bf5b478449f6f1be8bfc147eda29c09"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.MapLoading.cs",
+        "kind": "add"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.cs",
+        "kind": "replace",
+        "before_blob": "1227e39468b0c4fbf69314404d97e1fdb897f207"
+      },
+      {
+        "path": "client/World/MapLoader.PreparedNative.cs",
+        "kind": "add"
+      },
+      {
+        "path": "client/World/MapLoader.cs",
+        "kind": "replace",
+        "before_blob": "5fbc6298806edacae6b3305dff51f6eb57613f1d"
+      },
+      {
+        "path": "client/World/NewMapPreparationAttempt.cs",
+        "kind": "add"
+      },
+      {
+        "path": "client/World/NewOwnedMapPreparation.cs",
+        "kind": "add"
+      }
+    ],
+    "scope": "publishedcba702f3 RestC graph; final actual C sources and Shared275; all modified before blobs matched; no heldNEW25"
+  },
+  "critical_dependencies": {
+    "shared_c275_sha256": "ded57ebccff7679803c00e5ec84035198538e0d53a4b8c8f28931436474bddcb",
+    "final_published_rest_attempt_sha256": "88e38bf61bd743a1e73d60d4d62914c8ffd5051af78bcff90b8732e9586d168e"
+  },
+  "static_launch": {
+    "utc": "2026-11-14T10:01:24.470088+00:00",
+    "result": "passed",
+    "checks": [
+      "client-only presentation argument",
+      "no shared QuestArguments flag",
+      "explicit server switch rejection",
+      "duplicate no-value flag rejection",
+      "outer parse mode gate",
+      "runtime mode gate and no Export bypass",
+      "no held KillExperience in Main"
+    ],
+    "powershell_executed": false,
+    "input_sha256": {
+      "scripts/Start-ConfiguredWorld.ps1": "4a2778230aed81d9012702355ac01a94d5c9e19d9835846de7860a26b0d0fec2",
+      "client/Business/New_ConfiguredWorldLaunchOptions.cs": "2b8df56b05f2d8f8e948689a10323a62427a47480d18296b87453f2868350cc5",
+      "client/Business/New_ConfiguredWorldMain.MapLoading.cs": "f55fb5101fe6d03ebb9865960ad615913a98bda212c767c480455159cab44838"
+    }
+  },
+  "boundary": [
+    "constructed pure sidecars only",
+    "actual Main and Loader all recovered Client source type graph, no facades",
+    "official Godot API/generator and existing QA retained",
+    "no Godot/Main/Host/Auth/Store or generated output execution",
+    "no true asset decode or native timing/performance acceptance",
+    "100-second preparation wait budget is not a hard 120-second ACK guarantee; installation remains synchronous",
+    "Approved NEW25 source preserved on the published base; combination with background flag remains disabled. No restricted resources retrieved."
+  ],
+  "logs": {
+    "pure/PureCompile.stdout.log": {
+      "sha256": "356d7055b429d2c9d69c24e3914e7e103a251905f6e154dc272ac930ff737657",
+      "bytes": 1120
+    },
+    "pure2/PureRun.stdout.log": {
+      "sha256": "f214383f11a7f2d701480a69a85548b5fa857ed4ef73a525d9254f74dc6715b6",
+      "bytes": 186
+    },
+    "type-check/Client.stdout.log": {
+      "sha256": "d9875e05a0f99378fd448c8eefb199dda0209b0a4b5b404c50e29447c9172b5a",
+      "bytes": 4113
+    },
+    "type-check2/Client.stdout.log": {
+      "sha256": "0547553aa63597d35eab3b5594da0e8cca37108a46db64155b9323918246f34e",
+      "bytes": 3353
+    },
+    "type-check2/Client.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "original_base": "cba702f374121cabc01d664a54f5cb8648647490",
+  "approved_rebase": {
+    "result": {
+      "started_utc": "2026-11-14T10:20:04.468278+00:00",
+      "inputs_unchanged": true,
+      "elapsed_seconds": 59.625104692000605,
+      "stages": [
+        {
+          "stage": "Client",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "scope": "published212dc3c3 NEW25+C+NPC7 actual Client source graph plus approved Map7 CSharp narrow merge; 1609 inputs; all QA/official generators; no outputs executed; NEW25/background mode mutually exclusive"
+    },
+    "graph": {
+      "base": "212dc3c31842e2eab2906829626b4266a9846fc1",
+      "status": "compile_completed",
+      "source_count": 1609,
+      "real_sources": 1607,
+      "auxiliary_sources": 2,
+      "input_pins": 1780,
+      "input_manifest_sha256": "b55b9a519d630936d2cfa0829f6d61ccb18eb3ec2ee2961adf660b3999ccc607",
+      "overlays": [
+        {
+          "path": "client/Business/BusinessMain.StarterStory.cs",
+          "published_blob": "7ad223cac32e4b2bed65b94ae6c2019eec61a29e"
+        },
+        {
+          "path": "client/Business/BusinessMain.TaskJournal.cs",
+          "published_blob": "6c0ee653304408f404f5e8ae03e1cb20556cbfdd"
+        },
+        {
+          "path": "client/Business/TaskJournalModel.cs",
+          "published_blob": "d4ef631809033a220272f4331ee07818270a1dd9"
+        },
+        {
+          "path": "client/UI/GameUi.TaskJournal.cs",
+          "published_blob": "ec82d73428d749e274bb0d8142a45a9e9b89c91b"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+          "before_blob": "d8e77e817db90915dad5c43f85e8cffae06d5bf0",
+          "candidate_blob": "b5f385ebb127a5656601332783bf440c29af6cbe"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.MapLoading.cs",
+          "before_blob": null,
+          "candidate_blob": "ad7f43636474bc20ed330ed84f1ef8e059eb570e"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.cs",
+          "before_blob": "341c31cbfb89a1376226e50206e44b3b71674809",
+          "candidate_blob": "7f9c9b09166b58723cde1935a8665a06b0dfd596"
+        },
+        {
+          "path": "client/World/MapLoader.PreparedNative.cs",
+          "before_blob": null,
+          "candidate_blob": "f8813fecf3ddfa52e4da86424296c19b660a1675"
+        },
+        {
+          "path": "client/World/MapLoader.cs",
+          "before_blob": "5fbc6298806edacae6b3305dff51f6eb57613f1d",
+          "candidate_blob": "1cab7d35acda99c83ff57cdfb14624fb9dd4003e"
+        },
+        {
+          "path": "client/World/NewMapPreparationAttempt.cs",
+          "before_blob": null,
+          "candidate_blob": "1061cb64a931627f9db5af35de80ec5359d3ee66"
+        },
+        {
+          "path": "client/World/NewOwnedMapPreparation.cs",
+          "before_blob": null,
+          "candidate_blob": "701b8ec199897a44c4fd8622d4a825d268a74738"
+        }
+      ],
+      "prepared_plan_status": "not_run"
+    },
+    "shared_276_sha256": "b9dd99614d440c99fb682c96914fc3baafb5b422ef3f4e5beedcbcf8d551d25c",
+    "mutual_exclusion": "NEW25 KillExperience and background preparation explicitly rejected together in parser/runtime and PS1; no permission expansion",
+    "original_pure_checks_reused": "Worker/ownership types unchanged; pure checks not rerun",
+    "log_sha256": "0547553aa63597d35eab3b5594da0e8cca37108a46db64155b9323918246f34e",
+    "dll_sha256": "c79b7c8cef93a4c2ca8ef015b6609081de7ac4801c6c403b33a32aad811eec06"
+  }
+}

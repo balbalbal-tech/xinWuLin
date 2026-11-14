@@ -137,7 +137,7 @@ public partial class NewConfiguredWorldMain:Node
     public override void _Process(double delta)
     {
         TickTravelResult();RefreshNpcReadPendingNotice();
-        if(gracefulExitStarted){worldMap?.RefreshPortalIntentNotice();TickGracefulExit();return;}
+        if(gracefulExitStarted){RetireNativeMapLoading();worldMap?.RefreshPortalIntentNotice();TickGracefulExit();return;}
         TickReadOnlyItinerary();RefreshHeaderTooltip();RefreshExplorerStop(delta);
         if(exiting||configuration is null){worldMap?.RefreshPortalIntentNotice();return;}
         if(connection.Notices.TryDequeue(out var notice)){while(connection.Notices.TryDequeue(out _)){}Fail("连接已断开："+notice);return;}
@@ -148,6 +148,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
+        if(PumpNativeMapLoading())return;
         RefreshDefault1267();TickPreparedStrike();TickObservedPreparedStrike();RefreshLobby();AdmitDefaultGuide1206Owner();RefreshTrainingEquipment();RefreshInventory();TickPlayerHealth();TickOrdinaryWarning();TickRecordedTaskNavigation();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);RefreshMapFacing();RefreshExplorerMinimap();worldMap.RefreshPortalIntentNotice();
         if(!ready||position is null||hero is null||camera is null||map is null)return;
@@ -283,6 +284,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void AcceptRoster(NewConfiguredWorldRosterPage page)
     {
+        if(nativeMapLoad is not null)throw new InvalidDataException("map_preparation_roster_while_pending");
         if(position is null||page.MapEpoch!=position.MapEpoch||page.Page!=nextPage||page.Pages is <1 or >NewConfiguredWorldEntryProtocol.MaximumRosterPages||
             page.Page>=page.Pages||page.Entities is null||page.Entities.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.Portals is null||page.Portals.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.PlayableMapIds is null)throw new InvalidDataException("configured_world_roster_scope");
         ValidateFieldRosterScope(page);ValidateTalkFamilyRoster(page);
@@ -293,6 +295,7 @@ public partial class NewConfiguredWorldMain:Node
         if(nextPage==pages)
         {
             if(roster.Count>NewConfiguredPopulationContract.MaximumEntitiesPerMap||roster.Select(e=>e.Entity.EntityId).Distinct().Count()!=roster.Count||portals.Select(p=>p.Portal.Key).Distinct().Count()!=portals.Length)throw new InvalidDataException("configured_world_roster_duplicate");
+            if(TryStartNativeMapLoading(page,prepared=>Mount(prepared)))return;
             Mount();
         }
         _ =AcknowledgeRoster(page);
@@ -329,7 +332,7 @@ public partial class NewConfiguredWorldMain:Node
   catch(Exception gracefulError)
   {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_AcknowledgeRoster_failed:"+gracefulError.GetType().Name);throw;}
  }
-    private void Mount()
+    private void Mount(NewPreparedNativeMap? prepared=null)
     {
         if(position is null||!playable.Contains(position.ClientMapId))throw new InvalidDataException("configured_world_assets_not_admitted");
         var row=configuration!.Maps.Single(m=>m.ClientMapId==position.ClientMapId);
@@ -340,7 +343,11 @@ public partial class NewConfiguredWorldMain:Node
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
             string? expectedNavigationIdentity=null;
             if((options.All31CombatEnabled||options.SourceContracts is not null)&&!navigationIdentities.TryGetValue(row.ClientMapId,out expectedNavigationIdentity))throw new InvalidDataException("configured_world_navigation_identity_missing");
-            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
+            var loader=new MapLoader();candidate.AddChild(loader);
+            if(row.ExperimentalNavigation is not null)
+            {if(prepared is not null)throw new InvalidDataException("map_preparation_native_only");loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);}
+            else if(prepared is not null)loader.InstallConfiguredNative(prepared,row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
+            else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
             loader.ResetConfiguredRoadPresentation(position.X,position.Z);
             var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,OrdinaryHeroDisplayName,Colors.White);else avatar.Initialize(1,OrdinaryHeroDisplayName,TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,true);
             var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);
@@ -549,6 +556,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void ClearWorld(bool preserveTaskNavigation=false)
     {
+        RetireNativeMapLoading();
         ClearDefault1267World();worldMap?.RetireSourcePointOwner();
         ClearCombatNumbers();
         if(!preserveTaskNavigation)CancelRecordedTaskNavigation();
@@ -579,7 +587,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void Fail(string reason)
     {if(gracefulExitStarted){RecordGracefulApplicationFault(reason);return;}travelResults.Retire();RetireDefault1267Session();RetireExplorerStop();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);RetirePlayerHealthSession();npcStatusClient.Invalidate();manualLevel?.Invalidate();guide1203?.Invalidate();guideServerGeneration=0;combatJoined=false;generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
-    public override void _ExitTree(){travelResults.Retire();npcReadPendingNotice=null;if(gracefulExitStarted){ExitGracefulTree();return;}RetireDefault1267Session();RetireRecordedQuestJournalSession();RetireTrainingEquipmentSession();RetireOrdinaryWarningSession();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);CancelNpcApproach();genericTalk?.Invalidate(false);talkFamilyView?.Invalidate(false);ClearKillTaskContact(false);ClearTalkFamilyEntry();playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
+    public override void _ExitTree(){RetireNativeMapLoading();travelResults.Retire();npcReadPendingNotice=null;if(gracefulExitStarted){ExitGracefulTree();return;}RetireDefault1267Session();RetireRecordedQuestJournalSession();RetireTrainingEquipmentSession();RetireOrdinaryWarningSession();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);CancelNpcApproach();genericTalk?.Invalidate(false);talkFamilyView?.Invalidate(false);ClearKillTaskContact(false);ClearTalkFamilyEntry();playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
 }
 
 

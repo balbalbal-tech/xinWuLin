@@ -16,6 +16,7 @@ param(
     [switch]$CharacterDirectory,
     [switch]$RootEntry,
     [switch]$TravelResult,
+    [switch]$BackgroundNativeMap,
     [switch]$KillExperience25,
     [switch]$PreparedStrike,
     [switch]$DisableOrdinaryProximity,
@@ -63,6 +64,9 @@ if ($CharacterDirectory -and (-not $ManualLevel -or $FieldAi -or $FieldAiV2 -or 
 # Independent NEW schema24 directory; never adopts or modifies the schema14 namespace.
 if ($KillExperience25 -and (-not $CharacterDirectory -or -not $ManualLevel -or -not $All31Combat -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $TravelResult -or $PreparedStrike)) { throw '-KillExperience25 requires isolated paired CharacterDirectory/ManualLevel/All31 mode; other experimental gameplay profiles are not combined.' }
 # Source-contract/default1267 modes have no pass-through in this launcher.
+if ($BackgroundNativeMap -and $KillExperience25) { throw '-BackgroundNativeMap and -KillExperience25 are not a supported combined mode.' }
+if ($PSBoundParameters.ContainsKey('BackgroundNativeMap') -and $Target -ne 'Client') { throw '-BackgroundNativeMap is client-only; the server does not accept this switch.' }
+if ($BackgroundNativeMap -and (-not $CharacterDirectory -or -not $ManualLevel -or -not $All31Combat -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask)) { throw '-BackgroundNativeMap requires ordinary CharacterDirectory/ManualLevel/All31 client mode; unsupported modes are not enabled.' }
 if ($TravelResult -and (-not $CharacterDirectory -or -not $ManualLevel -or -not $All31Combat -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask)) { throw '-TravelResult requires the paired ordinary CharacterDirectory/ManualLevel/All31 mode; field, health, legacy combat and generic modes are not supported.' }
 # NEW temporary map3/1183 proximity is selected only by the normal server entry.
 # server.bat -DisableOrdinaryProximity retains the previous hit-only behavior.
@@ -574,6 +578,7 @@ if (-not $NoBuild) {
 # full-library editor import on every launch or create duplicate import caches.
 if (-not (Test-Path -LiteralPath (Join-Path $ClientRoot '.godot/mono/temp/bin/Debug/Jianxia2.Client.dll') -PathType Leaf)) { throw 'Built client missing. Run without -NoBuild after pulling changes.' }
 $ClientPresentationArguments = @()
+if ($BackgroundNativeMap) { $ClientPresentationArguments += @('--new-background-native-map') }
 $ClientPresentationArguments += $FieldAiClientArguments
 $ClientPresentationArguments += $PlayerHealthClientArguments
 if ($SourceMotion) {
