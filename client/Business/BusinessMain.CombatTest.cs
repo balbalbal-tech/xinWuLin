@@ -280,6 +280,7 @@ public partial class BusinessMain
         {CancelCombatTestNpc();GetViewport().SetInputAsHandled();return true;}
         bool handled=false;CombatTestAdditionalInput(input,ref handled);
         if(handled){_combatTestNpcWanted=false;GetViewport().SetInputAsHandled();return true;}
+        if (CancelPendingCombatTestAttackInput(input)) return true;
         return CombatTestTargetInput(input);
     }
     // A saved test view can predate a completed movement tick. Cover every

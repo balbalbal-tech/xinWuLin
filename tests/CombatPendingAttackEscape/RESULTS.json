@@ -1,0 +1,46 @@
+{
+  "base": "fd565cb52c926a388e45db8056653a6bcf654d1d",
+  "feature": "NEW pending attack first-Escape cancellation; no pending preserves existing leave-character path",
+  "sdk": "8.0.428",
+  "runtime": "8.0.34",
+  "godot_api": "4.6.3",
+  "first_attempt": {
+    "controlled_compile": 0,
+    "api_compile": 1,
+    "errors": "Test fixture Key.Other and abstract InputEvent construction; production unchanged",
+    "controlled_run": "NOT_RUN"
+  },
+  "final_attempt": {
+    "steps": [
+      {
+        "step": "compile-controlled",
+        "exit": 0,
+        "remaining_group": false
+      },
+      {
+        "step": "compile-godot-api",
+        "exit": 0,
+        "remaining_group": false
+      },
+      {
+        "step": "controlled",
+        "exit": 0,
+        "remaining_group": false
+      }
+    ],
+    "elapsed": 1.502803361000133,
+    "real_godot_assembly_executed": false,
+    "native_or_network": false
+  },
+  "api_warnings": "Two CS0649 unassigned fake Ui fields only",
+  "controlled_output": "PASS: real Escape helper; idle/repeated/continuation/key/context cases. UI/cancel chain are doubles; no native or server acceptance.",
+  "not_verified": [
+    "full client build",
+    "native Godot input dispatch",
+    "live server integration"
+  ],
+  "production_sha256": {
+    "client/Business/BusinessMain.CombatTest.cs": "00776f25bddc69506ebf8c665b53ad096f442c22d483d55ea238c295f5e5412f",
+    "client/Business/BusinessMain.CombatTestCancelInput.cs": "3b3680d0301883dea7f91e42db2dfed8ac5c00b06cf41f767fe468e7493abe27"
+  }
+}
