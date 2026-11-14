@@ -93,9 +93,10 @@ public sealed partial class FreshCombatQuestStore
    var t=p.After.Targets.Single(x=>x.Identity.EntityId==p.EntityId);if(progress.Deaths.Any(x=>x.DeathId==p.DeathId))throw Conflict("death_replay");bool eligible=p.After.MapId==1&&t.Identity.PrototypeId==1087&&progress.Phase==KillQuestPhase.Active&&progress.Count<3&&progress.AcceptedAtStoreRevision is long accepted&&accepted<=current.StoreRevision&&current.Quest.Phase==QuestPhase.Completed;
    var d=new ConsumedDeath(p.DeathId,p.After.MapId,p.After.InstanceId,t.Identity.EntityId,t.Identity.SpawnId,t.Generation,t.Identity.BinarySpawnRowSha256,t.Identity.CanonicalDecodedSpawnSha256,p.MutationSha256,p.After.Revision,current.StoreRevision+1,eligible,eligible?progress.AcceptedAtStoreRevision!.Value:-1);int count=progress.Count+(eligible?1:0);progress=progress with{Deaths=progress.Deaths.Add(d),Count=count,Phase=eligible&&count==3?KillQuestPhase.Ready:progress.Phase};
   }
+  var killExperience=KillExperienceAfterCombat(p); // Reject candidate/capacity before consuming observed authority.
   var ground=GroundAfterCombat(p,progress); // Capacity must reject before observed authority is consumed or Core gets an ACK.
   if(observedInvocation is not null)ValidateAndConsumeObservedCommit(observedInvocation,j,p);
-  Commit(context.Position,current.Inventory,current.Quest,p.After,progress,maps:current.Maps.SetItem(p.After.MapId,p),connectionGeneration:context.ConnectionGeneration,allowDead:p.Kind is "Genesis" or "Resume" or "Respawn",ordinaryPoses:OrdinaryPosesAfterCombat(p),ground:ground);leaseConnectionGeneration=context.ConnectionGeneration;
+  Commit(context.Position,current.Inventory,current.Quest,p.After,progress,maps:current.Maps.SetItem(p.After.MapId,p),connectionGeneration:context.ConnectionGeneration,allowDead:p.Kind is "Genesis" or "Resume" or "Respawn",ordinaryPoses:OrdinaryPosesAfterCombat(p),ground:ground,killExperience:killExperience);leaseConnectionGeneration=context.ConnectionGeneration;
   if(activeMapJournal is not null&&!ReferenceEquals(activeMapJournal,j)){RetireOrdinaryTargetWatch();activeMapJournal.Retired=true;}activeMapJournal=j;j.Entered=true;
   return new(JournalStatus.Committed,p.MutationSha256,p.AfterCheckpoint);
  }

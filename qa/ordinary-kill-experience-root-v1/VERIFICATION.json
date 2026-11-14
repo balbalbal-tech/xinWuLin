@@ -1,0 +1,776 @@
+{
+  "base": "2381a7bbd48120f2d020a4e72d31d4e87c84d4c7",
+  "sourcePins": [
+    {
+      "path": "server-business/GenericQuestCore/core/GuideVisitEngine.cs",
+      "sha256": "d80d80294312f475494b063e974c937e7f955390ceb20bc41952b371b7f9979a",
+      "gitBlob": "84338d82e3c9b945c17dca72fc8fa42be4a006f4"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideRootRecovery.cs",
+      "sha256": "f5b3811de9c325f9ce48abe9d5c430849eaf3bca1eb8e91b9540666a5439719c",
+      "gitBlob": "3747a54da36fc7b330a10c9a2668dae1c4e51dc2"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267AcceptRecovery.cs",
+      "sha256": "24d9c565e726b1d02f9f794bf2f038be93174e218a57349978566d7ded409525",
+      "gitBlob": "b194892ef9fa8c1725a1159024024fbbc6763a7d"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/QuestEngine.cs",
+      "sha256": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421",
+      "gitBlob": "a813b8343c8d601e1c9f21aefd7792d1d030e973"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/RootRecovery.cs",
+      "sha256": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db",
+      "gitBlob": "fbca9e9a5e0c80349b7d7199c6083ee87ef28dfe"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267Resume.cs",
+      "sha256": "54882570fe03b80b9a6fde12bfc145f362c986fdfe1f560de0744fa42b37784f",
+      "gitBlob": "7f7cdfb3af6357a5894bea1d900bb8b75bb80a82"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Recovery.cs",
+      "sha256": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219",
+      "gitBlob": "f190e6020612fe90d07623b9552796199111538c"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideRootProof.cs",
+      "sha256": "ec5dc1b47ee3cea6955fa77860ada66605bb0dbf4f414d73525a1cd783e95c38",
+      "gitBlob": "0c4693989fc8d5733c00cc306282bc43a31cc7f9"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267GenesisRecovery.cs",
+      "sha256": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d",
+      "gitBlob": "67272745b4ab12deb95f8556c8c8481c7c72d80a"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/KillRootRecoveryRules.cs",
+      "sha256": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8",
+      "gitBlob": "b84dce1463c9100b909054dab01c17a3968f9d4d"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs",
+      "sha256": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d",
+      "gitBlob": "ca01c0a68ad3a64bbc2c85318917146a723e46a9"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/ReviewedGuideBoundResume.cs",
+      "sha256": "09e7d33002dde26abd37e1a75b5d7becf5860edbe4d4283806ea92ff3bc0efc1",
+      "gitBlob": "928efcf0416d4bda23581f5391cf35b464b23fb1"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Contracts.cs",
+      "sha256": "24d8eae8c7f38a6f044f0d59be5746e934c720c5eeb4f9d2da3ace397bc99739",
+      "gitBlob": "b6afd4957622185ee6a90ef6caff9cfbc6f9a69b"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/RootDeathCredit.cs",
+      "sha256": "db5ba7cdaca1cc18826718141ee40018652b3c6a2eed7d2cb7921e95726578da",
+      "gitBlob": "237ea6127263414ae61d70d6b871c02e8346296b"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267VisitRecovery.cs",
+      "sha256": "f9b6ab51163c499db03b38733e9df0908e376f99b644bc51e3bf2ac5c02cab53",
+      "gitBlob": "e07109f70af864e7ff9575513306677f343770f8"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Deployment.cs",
+      "sha256": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c",
+      "gitBlob": "aaf34f6752d3e0b299e9341cca1cf3303a177790"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/ReviewedGuideDeployment.cs",
+      "sha256": "7c14bfccd36d70cee9f6edb1f9b63949a44a2653f027cb2cd4b15c79fb9c6332",
+      "gitBlob": "28a6fd904e683b1164f30f490a9a22eba4dff5f3"
+    },
+    {
+      "path": "server-business/All31MonsterRegistry/src/Contracts.cs",
+      "sha256": "d3be32e0f73b212b86e58cf35e29bba2dbce40164b7c3804701d7408efb1073d",
+      "gitBlob": "a3d6d8ec70ec896cb6a3bacba6fb407580139e89"
+    },
+    {
+      "path": "server-business/All31MonsterRegistry/src/Registry.cs",
+      "sha256": "3b20049d2da7330cf45f9f95350b68dd7d2e4e196e43a1a9694df5cc5bd55a3e",
+      "gitBlob": "d7cc00ba6316251cd97ba9c65c7f6b6be1a11cd7"
+    },
+    {
+      "path": "server-business/Quest1201/model/QuestModel.cs",
+      "sha256": "d74e7b1d9cf5d1cdd2963315df4c192218f9ec0ae272bc7bd10995f233d4d824",
+      "gitBlob": "e2f77134994caf848aa06a40d60f88af573f93fb"
+    },
+    {
+      "path": "server-business/Quest1201/durability/QuestStoreDurability.cs",
+      "sha256": "7255e9a38dc41bfe34218d4bbe036595016725ae36acd58ddc072b94ed61c26e",
+      "gitBlob": "3cf8f90c28f76c8e70d576ecb3f479424ba17991"
+    },
+    {
+      "path": "server-business/Quest1201/storage/QuestStoreContracts.cs",
+      "sha256": "68703e28de94b68ee5ddcacbaa3f4e14494816180864311437712e5fd686e333",
+      "gitBlob": "c98b2fbd957d70d604755f00b058bfe775b895ae"
+    },
+    {
+      "path": "server-business/Quest1201/storage/FreshQuestStateStore.cs",
+      "sha256": "3c00187c4a94a2478f7a04105cdb37bc6c0647fc97e7599606cf962a275adc97",
+      "gitBlob": "dff0972aad2359df7fa44dd96a78b4ed426c2f33"
+    },
+    {
+      "path": "server-business/Quest1201/authority/QuestAuthority.cs",
+      "sha256": "d4edb696acade6b95dbef0ebbd1fe023cd5ba67421373599dee9395c07ff04cf",
+      "gitBlob": "df2e70026244223097a68bfd0da4babc1a8f4540"
+    },
+    {
+      "path": "server-business/ManualLevelLedger/core/ManualLevelEngine.cs",
+      "sha256": "ac3d96e4a95454ec19b51b7c2d3265cd9c826485cbdeb0e03de7a9d5113c1cec",
+      "gitBlob": "295306a4a28de86e16056817c9742e61c83e5247"
+    },
+    {
+      "path": "server-business/ManualLevelLedger/core/LevelTable.cs",
+      "sha256": "1260903e24a6190ccd79bab6eebcace16bf3e2637b98a239b8f66600f3c03ba7",
+      "gitBlob": "5a7f4ea21d3aba7b8024ed2cfa7ec6720bfad223"
+    },
+    {
+      "path": "server-business/ManualLevelLedger/core/Contracts.cs",
+      "sha256": "1d37c96f7ca8a284eac6206c34fc765546a87d2a24f14aa4aba8c4409e765ed3",
+      "gitBlob": "51c06dff0e8e23e478160af162fc589abde0b510"
+    },
+    {
+      "path": "server-business/All31Combat/core/MapScopedRuntimePolicySet.cs",
+      "sha256": "b29a19965db71fda217ecb8689d6b23dfedc60ba81a0da8535cbe86a8ba6af83",
+      "gitBlob": "ae214a07b4b520a66441f0ef69f37f35aa10fe80"
+    },
+    {
+      "path": "server-business/All31Combat/core/TrainingDamagePolicy.cs",
+      "sha256": "52747d2a5de81ce8a21ce97470f6ff7be7943361c8fece20721bdf147bf9d697",
+      "gitBlob": "da32425239c72ca98c0557e67eb675420b2aae68"
+    },
+    {
+      "path": "server-business/All31Combat/core/SourceAligned.PhysicalDamageResolver.cs",
+      "sha256": "aff2fa7ec448d02a0a951a715bdbcb2339d02c16a496048e85599621f7f6d920",
+      "gitBlob": "98899589acba02168791e92512df09612aea0c6b"
+    },
+    {
+      "path": "server-business/All31Combat/core/GlobalUsings.cs",
+      "sha256": "554eb4d6b3d5ab3d8d9a8c15895cd324a4ab7b70f971abeccd7018c69d586abd",
+      "gitBlob": "ea56fbeec04a312166c9abc58de7bd2c72e31923"
+    },
+    {
+      "path": "server-business/All31Combat/core/FullRosterRuntimePolicy.cs",
+      "sha256": "18990574f7dd8ddd7f564a59ae793219d4a6a23e991a050c6bfc56a162a27f60",
+      "gitBlob": "a393c4dbda9a9e2e7a7f896cbea1d9ca401abcf5"
+    },
+    {
+      "path": "server-business/All31Combat/core/SourceDamagePolicy.cs",
+      "sha256": "82e928e8807f504d6b055bd7ca7d25d15fb50dda6c7ac6da6b40351d3e4d9a48",
+      "gitBlob": "42be4b0a1bec5e18e00467c2f480d23245b454ba"
+    },
+    {
+      "path": "server-business/All31Combat/core/MapScopedRuntimePolicy.cs",
+      "sha256": "dee39e081d39b7a81238a7eee54ce362095309ed10c13d9eb4f97cb8dbfe7081",
+      "gitBlob": "b7d8fb38df8b4b2abc8dd163509600cb776ced63"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.cs",
+      "sha256": "19c15dfb5eb2f5c07491811735b30837b88cb7e15ee19171d34cc3009e79b978",
+      "gitBlob": "a5532c8765fb2e2e057bb1cc54ee558f2a515097"
+    },
+    {
+      "path": "server-business/All31Combat/core/PrototypeRuntimePolicy.cs",
+      "sha256": "b9b19ca8437120516dda3b923f4ecf16b981e320e37e1d39ab62fb3011bfd32c",
+      "gitBlob": "e14b16baa70904f9b2f4a4787b99e275a22f1945"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.Restore.cs",
+      "sha256": "d7638c39d6823c7ed3243827ac5aaab06479f964987d8fadad251975c3384ec1",
+      "gitBlob": "1058369fd349be82617810ab226caf5e821380d0"
+    },
+    {
+      "path": "server-business/All31Combat/core/CombatMapRegistry.cs",
+      "sha256": "4ef72ecaec43bca2a79c1f56ec6b6eb99d59ac7c3eed108cacc85c205693e099",
+      "gitBlob": "50aa433e11c8502052184be1dd33e1407803df31"
+    },
+    {
+      "path": "server-business/All31Combat/core/OwnedTrainingWeapon.cs",
+      "sha256": "6cde9035a658e094f06a207ee732558af4cdefa7dbdacd85190886732f999e61",
+      "gitBlob": "49b49696670513772c73f70af149c3ecf718b9f8"
+    },
+    {
+      "path": "server-business/All31Combat/core/SourceAligned.Contracts.cs",
+      "sha256": "e5268d356c11ea682cd4c9626c003a98741cae88a7317820f295bbc18e708346",
+      "gitBlob": "3538e4a970ed076085d627f402f9655739df08d8"
+    },
+    {
+      "path": "server-business/All31Combat/core/Contracts.cs",
+      "sha256": "5090cf253577f69fefbdd7e3df16999814203432113db4104f4377458fdc5e93",
+      "gitBlob": "f69cf411f9ee512ad46dcbb929809f3227ef039e"
+    },
+    {
+      "path": "server-business/All31Combat/core/ObservedAttackContracts.cs",
+      "sha256": "a9bf9d3df217d0b8a948f85bcf6e845147a1f65010bb98205baebffa4506a272",
+      "gitBlob": "e257e677f03fdf9a793bbb7e9e8f5af061e5b46e"
+    },
+    {
+      "path": "server-business/All31Combat/core/Recovered_EquipmentAttackSource.cs",
+      "sha256": "85332c1f9e338cd67dca07e47e3c872fc08abbb405d4d1838911e50dffaf94a4",
+      "gitBlob": "373dd60d7f30313f311c0d9c7af35bb36337878f"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs",
+      "sha256": "523f6b4bf729883c599991f53437260587e28dda7740ac548c8c01556ed65fef",
+      "gitBlob": "67b40e43a07c682a9079bbb2fb99bc9dc298291a"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs",
+      "sha256": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a",
+      "gitBlob": "1ac293fdb5e72fdbc19841367babf84f6c08ca1d"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs",
+      "sha256": "015d619925d8dd201621b72ad9a685700619ed255dcf079b0056c45742f77cd2",
+      "gitBlob": "a6b2930a7f74f5d390cea41603ec9f65f109e0fb"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "sha256": "f12dca6589042537aa3f820899c484c76f6d069dad4eb16de99211f369023e27",
+      "gitBlob": "14be31357606277f9e5870e755cc2e35f74c52ae"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1203Contracts.cs",
+      "sha256": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565",
+      "gitBlob": "cd8ae0307dc76783c60b01960630ffda56464d09"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs",
+      "sha256": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b",
+      "gitBlob": "35e3578f0f143c3a0043647b7ad0844307e0b485"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuideOwnerRebind.cs",
+      "sha256": "9b73778005181a4a2998538b3c5c9692fbdb75e5bd410e419713a6f9b718cc66",
+      "gitBlob": "b8a739dbde5edc9436105b08b35259073cb70150"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs",
+      "sha256": "05b8003753606b4014d457ff5fee2d53421c5ce0b188f76e6f61075c8d4c240a",
+      "gitBlob": "621c24d1609315ab739c941932ff4dc43bccc69d"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+      "sha256": "5bccdac2a83577ae2054ebfd3374d820de4768b8ff4a9cf48177c872f515b2d6",
+      "gitBlob": "366ae4a4c3918672111861851783da1e6923ae83"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs",
+      "sha256": "1c5cf0ada658e9ace596b819d8e6d0474568a5ad13b26431abc4cb1ba30473f7",
+      "gitBlob": "cb430eb8e61aafd4c3d62b24fd2eab758b25c4a2"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/ObservedCommitContext.cs",
+      "sha256": "1518c458322a8caea6a72196280cb85b8b897d580a8d85d0f3242fe8c9f15c32",
+      "gitBlob": "3cb40b4c922f089aa6ccd0a8aecdbf2f5bc03ef6"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MapJournal.cs",
+      "sha256": "8148e3284fb9ab0aaea3a45c6bf261c9fd03ed9ea053b139ccffed29e96aa0e8",
+      "gitBlob": "8a67803710d38b099519ba119c1997ba93bdd2a9"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1202Submit.cs",
+      "sha256": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73",
+      "gitBlob": "e8139cf9509385938a876cc48e237dda05196ed2"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/StorageIdentity.cs",
+      "sha256": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8",
+      "gitBlob": "534fcd07cff80af3c7aff36ec12744703be1e5d7"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+      "sha256": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb",
+      "gitBlob": "3ddd434ac210712212b48d65a54807e347528d24"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundFresh.cs",
+      "sha256": "6ab1fe76a40da22adb0f98faa4abd8e288e921bc92ca44d6611feb290badf9bd",
+      "gitBlob": "fdca81494722b54398cca762d9fe210666894216"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "sha256": "64b5070dc71deab49a6409a9b7073585613a3e569efee19c1c4db9803f0ad796",
+      "gitBlob": "4d085bc95e5eeef10f2d818093573c922ca9aa73"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs",
+      "sha256": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402",
+      "gitBlob": "9dd5da0433f370e99484a6e5b1424755b52cbe52"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GsFreshBootstrapProfile.cs",
+      "sha256": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32",
+      "gitBlob": "6380e1c33714e4cd4f7a70759ca9275f7523b7e2"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundContracts.cs",
+      "sha256": "d813d5954d8e7004a01363658eec27f9cb444fa916974ba33ba69f71bdc8d4eb",
+      "gitBlob": "36978db81519927c4ef6bba6ffe3971561680055"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundPickupObservation.cs",
+      "sha256": "9f415fd3fee5780ca1ce0ecf13d073e6f238964519096f180d9c1c5f0f248dbe",
+      "gitBlob": "b79473e845e94e57ed50e95330c289a0ca28384e"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MapPolicySet.cs",
+      "sha256": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45",
+      "gitBlob": "293d43ca2636cfad7353f190c407a7aa27df3a8b"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "sha256": "572b284d939e5eb87b4efafdbaed88cdc8f3b500aeaa1eb2b859f1cdad70e545",
+      "gitBlob": "9bb9fdae8541b8187d83f3fe7d03ad1d5fa4572e"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MultiPartEquipment.cs",
+      "sha256": "7f6ae335dd55514907970abd9dea882658da7778cda20966d3f0560a7aa4ee4f",
+      "gitBlob": "7981970cc2b6a4945e9ac30b6bd2de6bbbc19d84"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Contracts.cs",
+      "sha256": "278671e6e1e44c46c99d936731fe103ef9b899d5566f7c37131e00b4d348724e",
+      "gitBlob": "8f08cc868465c90ec93c9f9f33b640e3ae951258"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs",
+      "sha256": "fb698387a064e388d4cf61a6eb670703f7394d3fa64978810e18158910d19728",
+      "gitBlob": "33aa261dc71be6ae246c8fff26b8a60656fc9f63"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CommittedHistoryReader.cs",
+      "sha256": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e",
+      "gitBlob": "4fba5de0a34bdc23b5481f4b8e5942a121e0edb9"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundPickupFlight.cs",
+      "sha256": "06970732d1e446fa0cf480934ece4f8cf20f056737d2b7c1b19f5ff0dc8ac28c",
+      "gitBlob": "74d0ae90b7d0e807166462733e885113b0c5f45d"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericCareer2TestProfile.cs",
+      "sha256": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516",
+      "gitBlob": "a8cfd79ee258a1df2952b736e00998a012db6a31"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundTransactions.cs",
+      "sha256": "76dbf9a0416a235612b614927bc0e64195b5b4cca8021d8ed98b02c4a4e5e640",
+      "gitBlob": "c71e8781f84ed14b0d6af71469ff41ed9815b97f"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs",
+      "sha256": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+      "gitBlob": "f5a64c20aa71374cde53f5a103f3844e8ba889fb"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryTargetWatch.cs",
+      "sha256": "ab2aad0601072ef1a9bd93a95b15dfa90c3f74a117be59ad27b4059284718870",
+      "gitBlob": "e5f61bec58426bcfd22d7a67228506daa37f5cc3"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericTalkFamilyFreshProfile.cs",
+      "sha256": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac",
+      "gitBlob": "79ffd1141e7d669a3aaaa4f88605a2ce409e8325"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1203Transactions.cs",
+      "sha256": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6",
+      "gitBlob": "c5a4cb0a820cf14464fe56fa0cd2f783b23128ce"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "sha256": "f3e495512158e7eb8bd1ee08af4989c0890b961fc2d72d107234dfb25377ed94",
+      "gitBlob": "224bb6c35c55478226a9ca3d2c1c6c29ac67287b"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs",
+      "sha256": "b498646b9bae4ec62eff65d585bea124e33251d8fc501a446fe0bffb10577a3b",
+      "gitBlob": "48a6ad6bb7adcabf68164c13684971266ba7c7e8"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperienceProjection.cs",
+      "sha256": "cb7a7f64f2a90568d1b7f58dbb711d52f3ad95528eb65ec1339c5cd5d531cf2a",
+      "gitBlob": "5c812f1785005b1dfdf17b026a11affb4a5dca25"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperienceRoot.cs",
+      "sha256": "48c1dbccbfa95fbe59afa872ea976650bf72121ca3af0c223bc9d48b99df58d3",
+      "gitBlob": "a067aa278fc96b8b23ae80cbe5b8e04cc2db96ca"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperience.cs",
+      "sha256": "52a9194c736734fdc82aa22d11355e105d3783ee1fae40996e1fd90a751a7869",
+      "gitBlob": "8339bd398e735838043a96b9061afdfdf8fe2d34"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperienceSource.cs",
+      "sha256": "e1166f163904fba0922cc0e1585ed8bfdc8bcc1ca08e43787e8c19d8853c85c5",
+      "gitBlob": "8b61e23c85bc30ca15f4e8ac8a862fe1c642c2a6"
+    }
+  ],
+  "currentCompile": {
+    "start": "2026-11-14T07:23:52.006899+00:00",
+    "artifactExecuted": false,
+    "resourcesEmbedded": false,
+    "assemblies": [
+      {
+        "name": "GenericNewQuestCore",
+        "exit": 0
+      },
+      {
+        "name": "All31MonsterRegistry",
+        "exit": 0
+      },
+      {
+        "name": "Quest1201FrozenModel",
+        "exit": 0
+      },
+      {
+        "name": "QuestStoreDurability",
+        "exit": 0
+      },
+      {
+        "name": "QuestStore",
+        "exit": 0
+      },
+      {
+        "name": "QuestAuthority",
+        "exit": 0
+      },
+      {
+        "name": "NewManualLevelLedger",
+        "exit": 0
+      },
+      {
+        "name": "All31Combat",
+        "exit": 0
+      },
+      {
+        "name": "All31ManualLevelAggregate",
+        "exit": 0
+      }
+    ],
+    "end": "2026-11-14T07:23:59.891904+00:00",
+    "pinsUnchanged": true
+  },
+  "currentPure": {
+    "start": "2026-11-14T07:23:59.933530+00:00",
+    "storeReferenced": false,
+    "storeExecuted": false,
+    "projection-compile": 0,
+    "projection-run": 0,
+    "end": "2026-11-14T07:24:00.764036+00:00",
+    "pinsUnchanged": true
+  },
+  "initial82Compile": {
+    "start": "2026-11-14T07:20:30.385519+00:00",
+    "artifactExecuted": false,
+    "resourcesEmbedded": false,
+    "assemblies": [
+      {
+        "name": "GenericNewQuestCore",
+        "exit": 0
+      },
+      {
+        "name": "All31MonsterRegistry",
+        "exit": 0
+      },
+      {
+        "name": "Quest1201FrozenModel",
+        "exit": 0
+      },
+      {
+        "name": "QuestStoreDurability",
+        "exit": 0
+      },
+      {
+        "name": "QuestStore",
+        "exit": 0
+      },
+      {
+        "name": "QuestAuthority",
+        "exit": 0
+      },
+      {
+        "name": "NewManualLevelLedger",
+        "exit": 0
+      },
+      {
+        "name": "All31Combat",
+        "exit": 0
+      },
+      {
+        "name": "All31ManualLevelAggregate",
+        "exit": 0
+      }
+    ],
+    "end": "2026-11-14T07:20:38.762641+00:00",
+    "pinsUnchanged": true
+  },
+  "rootDiagnostic": "xinwulin-resume-20261114/combat/kill-experience-root-v1/source/server-business/All31ManualLevelAggregate/store/CombatTransactions.cs(95,184): info CS9236: Compiling requires binding the lambda expression at least 100 times. Consider declaring the lambda expression with explicit parameter types, or if the containing method call is generic, consider using explicit type arguments.\n",
+  "pureOutput": "PASS actual combat DTO pure projection + finite source gate + candidate replay/JSON. No Store/Main/Auth or durability operation executed.\n",
+  "schemaAudit": {
+    "scope": "All31ManualLevelAggregate 36 C# inputs; owning csproj has no external Compile links",
+    "declaredSchemas": [
+      5,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      22,
+      23
+    ],
+    "newSchema": 24
+  },
+  "scope": "fresh internal root only; Host/directory not wired; no Store/Auth/Main/durability execution",
+  "sourceRegistryBlob": "0c3c2c95ea945c1a85c02aa7d2305fddf7b855bc",
+  "noLootExp": "not inferred from SourceLossless; original NoLootExp value not established in this package",
+  "before": {
+    "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs": "51dd3a961cd7e50bb8933a761a56e585402272b6",
+    "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs": "5ebacd5732fdf1e1f3c46c0213fd366b83f1f154",
+    "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs": "6c35ff33820910b6dd42f77c59316a301fa61d8c",
+    "server-business/All31ManualLevelAggregate/store/MapJournal.cs": "5747ba243f501b5c86282ce759900913297c8294",
+    "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs": "31cb0f9c28e1cae88245548b7795adfce4d98a0d",
+    "server-business/All31ManualLevelAggregate/store/Contracts.cs": "b5ec75cf530e7154d6be02aa258be46f76f99c46",
+    "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs": "cabefb68c44bdeced22f3cdb43540dbc2645640e",
+    "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs": "8a5f89ad606f07c9156c8238e05557a7dd0ac2a7"
+  },
+  "sourceGateEvidence": {
+    "registryPath": "server-business/All31MonsterRegistry/config/registry.v1.json",
+    "registryGitBlob": "0c3c2c95ea945c1a85c02aa7d2305fddf7b855bc",
+    "ref": "2381a7bbd48120f2d020a4e72d31d4e87c84d4c7",
+    "count": 210,
+    "entityIds": [
+      100013155,
+      100013156,
+      100013157,
+      100013158,
+      100013159,
+      100013160,
+      100013161,
+      100013162,
+      100013163,
+      100013164,
+      100013165,
+      100013166,
+      100013167,
+      100013168,
+      100013169,
+      100013170,
+      100013171,
+      100013172,
+      100013173,
+      100013174,
+      100013175,
+      100013176,
+      100013177,
+      100013178,
+      100013179,
+      100013185,
+      100013186,
+      100013187,
+      100013188,
+      100013189,
+      100013190,
+      100013192,
+      100013193,
+      100013194,
+      100013195,
+      100013196,
+      100013197,
+      100013198,
+      100013199,
+      100013200,
+      100013201,
+      100013202,
+      100013203,
+      100013204,
+      100013205,
+      100013206,
+      100013207,
+      100013208,
+      100013209,
+      100013210,
+      100013211,
+      100013212,
+      100013213,
+      100013214,
+      100013215,
+      100013216,
+      100013217,
+      100013219,
+      100013220,
+      100013221,
+      100013222,
+      100013223,
+      100013224,
+      100013225,
+      100013226,
+      100013227,
+      100013228,
+      100013229,
+      100013230,
+      100013231,
+      100013234,
+      100013235,
+      100013236,
+      100013237,
+      100013238,
+      100013239,
+      100013240,
+      100013241,
+      100013243,
+      100013244,
+      100013245,
+      100013246,
+      100013249,
+      100013250,
+      100013251,
+      100013253,
+      100013254,
+      100013255,
+      100013256,
+      100013257,
+      100013258,
+      100013259,
+      100013260,
+      100013261,
+      100013262,
+      100013266,
+      100013270,
+      100013271,
+      100013272,
+      100013273,
+      100013274,
+      100013275,
+      100013277,
+      100013280,
+      100013286,
+      100013293,
+      100013294,
+      100013295,
+      100013296,
+      100013297,
+      100013298,
+      100013299,
+      100013300,
+      100013301,
+      100013302,
+      100013303,
+      100013304,
+      100013305,
+      100013306,
+      100013307,
+      100013308,
+      100013309,
+      100013310,
+      100013311,
+      100013312,
+      100013313,
+      100013314,
+      100013315,
+      100013316,
+      100013317,
+      100013318,
+      100013319,
+      100013320,
+      100013321,
+      100013322,
+      100013323,
+      100013324,
+      100013325,
+      100013326,
+      100013327,
+      100013328,
+      100013329,
+      100013330,
+      100013331,
+      100013332,
+      100013333,
+      100013334,
+      100013335,
+      100013336,
+      100013337,
+      100013338,
+      100013339,
+      100013340,
+      100013341,
+      100013342,
+      100013343,
+      100013344,
+      100013345,
+      100013346,
+      100013347,
+      100013348,
+      100013349,
+      100013353,
+      100013354,
+      100013355,
+      100013356,
+      100013357,
+      100013358,
+      100013359,
+      100013361,
+      100013371,
+      100013373,
+      100013379,
+      100013380,
+      100013381,
+      100013382,
+      100013383,
+      100013384,
+      100013385,
+      100013386,
+      100013387,
+      100013388,
+      100013389,
+      100013390,
+      100013391,
+      100013392,
+      100013393,
+      100015349,
+      100015350,
+      100015351,
+      100015352,
+      100015354,
+      100015355,
+      100015357,
+      100015358,
+      100015359,
+      100015361,
+      100015362,
+      100015364,
+      100015365,
+      100015366,
+      100046383,
+      100046387,
+      100046389,
+      100046391,
+      100046399,
+      100046409,
+      100046413,
+      100046417,
+      100046423
+    ],
+    "allEntitySpawnRelation": true,
+    "allHaveExpectedFlags": true,
+    "prototypeHashes": [
+      "6d13625aea564aea244fde58955adf1273337a643ce910db412b85ec3c1f8732:6fc1979559d213dee2d92138a91d0d70be9809f4999253fe004a8bb17c50dcb2"
+    ],
+    "note": "NoLootExp value not read; SourceLossless explicitly separate. Scope is NEW finite source identity, not original reward eligibility."
+  }
+}
