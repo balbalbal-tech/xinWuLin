@@ -330,6 +330,8 @@ public partial class ConfiguredWorldMapView : Control
         _portalDetailOrigin=portalOrigin is uint source&&source==previousMap&&source!=id&&
             _state.Catalog is{} sourceCatalog&&sourceCatalog.Find(source) is not null&&ExperimentalMapAllowed(source)
             ?(sourceCatalog,source,id,_state.CurrentMapId,_state.OwnerEpoch):null;
+        // Ordinary selection starts a new detail view, not a stale distance-sort snapshot.
+        _portalNearOrigin=null;
         ResetNpcMarkerLayer();
         _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = detailQuery ?? ""; _npcKind = WorldMapEntityKind.All; BuildWindow();
     }
