@@ -1,0 +1,9 @@
+# NEW confirmed-stamina quantity ceiling
+
+The unsent selection is bounded by min(10, confirmed available stamina / exact selected recipe cost). This is a conservative client intent rule, not a server reservation, a prediction of later recovery, or a guarantee of bag capacity or completion. Unknown policy, pending requests and stale views never supply a new selectable budget.
+
+The current UI narrows only a fresh, idle selection and displays the old/new quantity. Recipe changes keep their existing reset-to-one behavior. An active queue is not resized; each already-existing request/receipt and per-item server gate remains unchanged. No healing, stacking, storage admission or server permission is added.
+
+Validation on 2026-11-14: SDK 8.0.428 direct csc /noconfig, 512 MiB heap, bounded 45-second window. Full changed crafting UI partial + actual queue/protocol compiled against official GodotSharp 4.6.3 with explicit inert outer facades. API output was not loaded. A separate pure executable ran the attached Program against the actual queue/protocol: budget flooring, two recipe costs, maximum ten, insufficient/unknown rejection, over-budget Begin refusal and complete two-bandage receipt chain without shrinking the running request count all passed. Three process leaders exited 0, groups empty, elapsed 1.558 seconds; 175 frozen inputs unchanged. API warnings: 13 unused/unassigned facade fields and one pre-existing unused UI event. Pure compile: 10 unused/unassigned facade fields. No production warnings introduced.
+
+Program is a controlled harness, not a standalone project; compilation supplies System/Collections/Linq global imports and a minimal Versioned record with RequestId. The UI compilation additionally used explicit SourcePrefabView/GameUi outer facades, not a full client build. UI adjustment rendering/focus, native layout and real server/transaction behavior are not runtime-verified. No Main/Auth/Store/native/network execution occurred.

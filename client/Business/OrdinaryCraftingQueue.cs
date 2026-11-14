@@ -25,9 +25,12 @@ internal sealed class OrdinaryCraftingQueue
     internal static bool Known(OrdinaryCraftingState? s) => s is {PolicyId:Policy,PolicyVersion:OrdinaryCraftingDefinitions.Version,MaximumStamina:100} &&
         s.Stamina is >=0 and <=100 && s.AvailableStamina == s.Stamina && OrdinaryCraftingDefinitions.Known(s.Recipe) && OrdinaryCraftingDefinitions.KnownOffers(s) &&
         s.ReservedStamina == (s.Pending is null ? 0 : OrdinaryCraftingDefinitions.KnownId(s.Pending.RecipeId) ? OrdinaryCraftingDefinitions.Recipe(s.Pending.RecipeId).StaminaCost : -1);
+    // NEW intent ceiling from confirmed stamina only, not a reservation or bag-capacity promise.
+    internal static int SelectionLimit(OrdinaryCraftingState? s) => Known(s) && s!.CanStart && s.Code.Length == 0 && s.Pending is null
+        ? Math.Min(MaximumCount, s.AvailableStamina / s.Recipe.StaminaCost) : 0;
     internal bool Begin(int count, OrdinaryCraftingState s, ulong now)
     {
-        if (Active || count < 2 || count > MaximumCount || !Known(s) || !s.CanStart || s.Code.Length != 0 || s.Pending is not null ||
+        if (Active || count < 2 || count > SelectionLimit(s) || !Known(s) || !s.CanStart || s.Code.Length != 0 || s.Pending is not null ||
             s.AvailableStamina < s.Recipe.StaminaCost || s.ActorRevision < 0 || s.PlayerRevision < 0 || s.CharacterId == 0 || s.Generation < 1) return false;
         RecipeId=s.Recipe.Id; Requested=count; Completed=0; InitialPlayerRevision=s.PlayerRevision; _character=s.CharacterId; _generation=s.Generation;
         _request=""; _requests.Clear(); _items.Clear(); _submitted=_clock=now; Active=true; Status="等待逐件提交"; return true;
