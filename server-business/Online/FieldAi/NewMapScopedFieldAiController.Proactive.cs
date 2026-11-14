@@ -1,10 +1,10 @@
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
 // NEW modern single-owner experiment, not restored GS AI. No production registration.
-internal enum NewFieldAggroSource { None, PlayerHit, NewProactiveAcquisition }
-internal sealed record NewFieldProactiveOptions(bool Enabled=false,double Vision=6,int IntervalMilliseconds=250,bool EnrageAtQuarterHealth=false,bool IdlePatrol=false,bool HitDisplacement=false)
+internal enum NewFieldAggroSource { None, PlayerHit, NewProactiveAcquisition, NewCompanionHit }
+internal sealed record NewFieldProactiveOptions(bool Enabled=false,double Vision=6,int IntervalMilliseconds=250,bool EnrageAtQuarterHealth=false,bool IdlePatrol=false,bool HitDisplacement=false,bool CompanionAssist=false)
 {
     internal void Validate()
-    {if(HitDisplacement&&(!Enabled||IdlePatrol||EnrageAtQuarterHealth))throw new InvalidDataException("NEW_hit_displacement_distinct_profile");if(IdlePatrol&&!Enabled)throw new InvalidDataException("NEW_patrol_requires_proactive");if(!double.IsFinite(Vision)||Vision<=0||Vision>6||IntervalMilliseconds is <1 or >60_000)throw new InvalidDataException("NEW_proactive_options");}
+    {if(CompanionAssist&&(!Enabled||!IdlePatrol||EnrageAtQuarterHealth||HitDisplacement))throw new InvalidDataException("NEW_assist_distinct_patrol_profile");if(HitDisplacement&&(!Enabled||IdlePatrol||EnrageAtQuarterHealth))throw new InvalidDataException("NEW_hit_displacement_distinct_profile");if(IdlePatrol&&!Enabled)throw new InvalidDataException("NEW_patrol_requires_proactive");if(!double.IsFinite(Vision)||Vision<=0||Vision>6||IntervalMilliseconds is <1 or >60_000)throw new InvalidDataException("NEW_proactive_options");}
 }
 internal sealed partial class NewMapScopedFieldAiController
 {
@@ -34,9 +34,9 @@ internal sealed partial class NewMapScopedFieldAiController
     static void ClearAggro(Slot s){s.ProtectNextWindup=false;s.LastHit=-1;s.AcquiredAt=-1;s.AggroLife=-1;s.AggroSource=NewFieldAggroSource.None;}
     bool HasAggro(Slot s,long now)
     {
-        long at=s.AggroSource==NewFieldAggroSource.PlayerHit?s.LastHit:s.AggroSource==NewFieldAggroSource.NewProactiveAcquisition?s.AcquiredAt:-1;
+        long at=s.AggroSource==NewFieldAggroSource.PlayerHit?s.LastHit:s.AggroSource is NewFieldAggroSource.NewProactiveAcquisition or NewFieldAggroSource.NewCompanionHit?s.AcquiredAt:-1;
         long expectedLife=s.AggroLife;
-        if(s.AggroSource==NewFieldAggroSource.NewProactiveAcquisition&&(ReadProactiveLife()!=expectedLife||retired))return false;
+        if((s.AggroSource is NewFieldAggroSource.NewProactiveAcquisition or NewFieldAggroSource.NewCompanionHit)&&(ReadProactiveLife()!=expectedLife||retired))return false;
         return s.Settings is {} settings&&at>=0&&now>=at&&now-at<settings.AggroMilliseconds;
     }
     long ReadProactiveLife()

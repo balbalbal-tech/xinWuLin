@@ -1,0 +1,85 @@
+{
+  "pure": {
+    "start": "2026-11-14T09:55:06.489893+00:00",
+    "compile": 0,
+    "run": 0,
+    "pinsUnchanged": true,
+    "end": "2026-11-14T09:55:07.728760+00:00"
+  },
+  "onlineCompileOnly": {
+    "start": "2026-11-14T09:55:57.535399+00:00",
+    "compile": 0,
+    "pinsUnchanged": true,
+    "end": "2026-11-14T09:56:07.259885+00:00"
+  },
+  "onlineSourceEntries": 902,
+  "onlineDllSha256": "6a82e57b6ca5fa9d5c9caf48437a39a7944fd9ed6302674ec7c20d01fba9aece",
+  "scriptStatic": {
+    "utc": "2026-11-14T10:07:49.858366+00:00",
+    "exitCode": 0,
+    "publishedBefore": "c265b4c028fb516db7bff7ec593264905510612f",
+    "powerShellParsedOrExecuted": false,
+    "backgroundAndNew25Excluded": true,
+    "scope": "Historical standalone pre-approval static check; excluded NEW25/background then. Superseded for final PS1 by approvedRebase staticExit and exact published base."
+  },
+  "productionPins": [
+    {
+      "path": "config/field-ai/NEW-map93-patrol-assist-example.json",
+      "sha256": "efba820889deb00f3c601d9e140922ec6aa91e11734310e09e38fc4d1018c445",
+      "blob": "ea5dd886d6f81b5b2401668169459201058b22b1",
+      "beforeBlob": null
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldProactiveConfiguration.cs",
+      "sha256": "e71cf436be68d2561f83e189cdbb0d9213ed02a96ec9bacf94de4499c36105cb",
+      "blob": "7dacee866501023ede9416a5410ef64080fa1fab",
+      "beforeBlob": "1532794bd5f761f0c3f959f20f1469e5eb93f3f6"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.CompanionAssist.cs",
+      "sha256": "728b47660ffc21ad1fb3c66fd6f638598ccacfde72193ba284664af0c0e6f35c",
+      "blob": "eb7e607deab00e181f30ab8210d2f654ed5253e9",
+      "beforeBlob": null
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs",
+      "sha256": "4c23da43aba8932e3bca5f30e6fb1743422bc6766c6b221b0206c8e52174b041",
+      "blob": "8f55df9220576595d83eb9194b0cffbb470863c0",
+      "beforeBlob": "a330a00ae5d605bb2686828be6e0e3ac1e7fb927"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "sha256": "a8a87afb537f2324021ff59e47f0dfe9cf2f167ac17220dc53e0ef0634f39214",
+      "blob": "c7d0b92179d57fd1424d8b603a8d21d32866f144",
+      "beforeBlob": "9f347557ed0235f4b5c7dfa297b1512fe87fd391"
+    }
+  ],
+  "scope": "pure doubles and compile-only; no startup/native/persistence",
+  "approvedRebase": {
+    "expectedPs1Before": "9203e83b290f6c9648f72c8cedc5f85f141bc8c5",
+    "staticExit": 0,
+    "preservesNew25BackgroundTravel": true,
+    "onlineUnionCompile": {
+      "stages": [
+        {
+          "stage": "Online",
+          "start": "2026-11-14T10:21:26.491473+00:00",
+          "end": "2026-11-14T10:21:37.170650+00:00",
+          "code": 0,
+          "pid": 6
+        }
+      ],
+      "changed_inputs": [],
+      "outputs": {
+        "Jianxia2.BusinessHost.dll": "cd0c65491d53fe408b2e212f9b48f5dd67b5c8a3827857c122c1dcbacf28b754"
+      }
+    },
+    "sourceEntries": 904,
+    "inputPins": 1152,
+    "sharedSha256": "b9dd99614d440c99fb682c96914fc3baafb5b422ef3f4e5beedcbcf8d551d25c",
+    "rootSha256": "47b6d7d79ee0d850fcf64a0a0fb5737f520b2cabf7844c4ac5abe424b93dc654",
+    "base": "f7a5a7135faa7d21937a0b0e655e391c53b52b62",
+    "existingBeforeFilesVerified": 5,
+    "status": "compiled_and_static_checked"
+  }
+}
