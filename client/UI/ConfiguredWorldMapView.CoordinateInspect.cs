@@ -33,6 +33,7 @@ public partial class ConfiguredWorldMapView
         x.Text=draft.X;z.Text=draft.Z;
         row.AddChild(Ui.Label("X",16));row.AddChild(x);row.AddChild(Ui.Label("Z",16));row.AddChild(z);
         string bounds=WorldMapCoordinateBounds.Describe(projection);
+        string pending=$"地图 {projection.MapId}：输入已更改，尚未定位；现有标记未更新。只读范围：{bounds}";
         x.TooltipText=z.TooltipText="NEW只读输入；Enter不移动也不定位。范围："+bounds;
         var locate=new Button{Name="WorldMapInspectCoordinates",Text="仅定位底图",FocusMode=FocusModeEnum.All};row.AddChild(locate);
         var hint=Ui.Wrap("NEW只读范围："+bounds+"。填写后显式点击仅定位底图；不会发送操作。",14,Ui.Muted);hint.Name="WorldMapCoordinateInspectHint";content.AddChild(hint);
@@ -41,15 +42,15 @@ public partial class ConfiguredWorldMapView
             _state.CurrentMapId==currentMap&&_state.OwnerEpoch==owner&&_state.SelectedMapId==projection.MapId&&ExperimentalMapAllowed(projection.MapId)&&
             ReferenceEquals(content,_content)&&ReferenceEquals(projection,_detailImageMap)&&ReferenceEquals(scroll,_detailImageScroll)&&ReferenceEquals(marker,_detailEntityPreview)&&
             Live(content)&&Live(row)&&Live(x)&&Live(z)&&Live(locate)&&Live(hint)&&Live(scroll)&&GodotObject.IsInstanceValid(marker)&&!marker.IsQueuedForDeletion()&&marker.IsInsideTree()&&IsAncestorOf(marker)&&!locate.Disabled;
-        x.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft))draft.X=text;};
-        z.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft))draft.Z=text;};
+        x.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.X=text;hint.Text=pending;}};
+        z.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.Z=text;hint.Text=pending;}};
         _coordinateInspectFocus=()=>Current(generation)&&Live(x)&&Live(z)&&(x.HasFocus()||z.HasFocus());
         x.FocusExited+=()=>QueuePendingResize(generation);z.FocusExited+=()=>QueuePendingResize(generation);
         locate.Pressed+=()=>
         {
             if(!CurrentInputs())return;
             if(!WorldMapCoordinateInspect.TryLocate(projection,x.Text,z.Text,size.X,size.Y,scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target,out string reason))
-            {hint.Text=reason;return;}
+            {hint.Text=$"地图 {projection.MapId}：{reason} 未更新现有标记。";return;}
             RetireRouteFirstLocation();ClearRuntimeMonsterSelection();
             scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
             marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;marker.Visible=true;
