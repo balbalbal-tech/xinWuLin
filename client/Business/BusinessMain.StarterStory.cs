@@ -37,6 +37,7 @@ public partial class BusinessMain
         if (notify) CancelNpcApproach();
         if (_starterStoryView.Length > 0 || _pendingStarterStory is not null) InvalidateOrdinaryGrowthConditions();
         string token = _starterStoryReply?.Menu?.Session ?? "";
+        _craftProductIntent=null;
         _starterStoryEpoch++;
         if (_pendingStarterStory is { } pending) _pending.Remove(pending.Id);
         _pendingStarterStory = null; _starterStoryView = _starterNpcIntent = _starterPressedNpc = ""; _starterNpcClick.Cancel();
@@ -198,7 +199,7 @@ public partial class BusinessMain
         else if (_starterStoryView == "journal" && reply.State is { } journal)
             _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male");
         else if (_starterStoryView == "inventory" && reply.State is { } inventory && reply.InventoryContext is { } context)
-            _ui.ShowStarterInventory(inventory, context);
+            _ui.ShowStarterInventory(inventory, context, TakeOrdinaryCraftingProduct(reply,pending));
         if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear)
         {
             string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", StarterStoryOp.TeacherOther => "已与武师交谈", StarterStoryOp.TeamCreate => "队伍已建立", StarterStoryOp.TeamDisband => "队伍已解散", StarterStoryOp.UseHeadgear => "NEW固定基础头饰已领取（未装备）", _ => "装备已卸下" };

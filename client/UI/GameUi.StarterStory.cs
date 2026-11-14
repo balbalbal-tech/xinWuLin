@@ -139,10 +139,12 @@ public partial class GameUi
         }
         finally { _starterRendering = false; }
     }
-    public void ShowStarterInventory(StarterStoryState state, StarterStoryInventoryContext context)
+    public void ShowStarterInventory(StarterStoryState state, StarterStoryInventoryContext context,long locateInstanceId=0)
     {
         if (Page != "adventure") return;
         _starterInventory = state; _starterInventoryContext = context; _starterMenu = null;
+        var located=locateInstanceId>0?state.Items.SingleOrDefault(i=>i.InstanceId==locateInstanceId&&i.BagCell>=0):null;
+        if(located is not null)_starterBagPage=OrdinaryCraftingProductLocation.Page(located.BagCell);
         if (WantedEnvelopeProbeOnly) return;
         _starterRendering = true;
         try
@@ -179,6 +181,8 @@ public partial class GameUi
                     if (item is null) continue;
                     if(StarterVerifiedIcon(item) is {} icon){VisibleIn(slot,"$icon",true);SpriteIn(slot,"$icon",SourceIcons.Get(icon));}
                     BindStarterItemButton(button, item, context, "StarterBagItem_"); TextIn(slot, "$num", item.Quantity.ToString());
+                    if(item.InstanceId==located?.InstanceId)
+                    { VisibleIn(slot,"select",true);button.TooltipText="上次制作成品 · "+button.TooltipText;button.FocusMode=FocusModeEnum.All;button.GrabFocus(); }
                     VisibleIn(slot, "$num", item.Quantity > 1);
                 }
             }

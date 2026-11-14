@@ -14,6 +14,7 @@ public partial class BusinessMain
     private void InitializeOrdinaryCrafting()
     {
         _ui.OrdinaryCraftingOpenRequested += OpenOrdinaryCrafting;
+        _ui.OrdinaryCraftingProductRequested += OpenOrdinaryCraftingProduct;
         _ui.OrdinaryCraftingStartRequested += StartOrdinaryCraftingSelection;
         _ui.OrdinaryCraftingCancelRequested += CancelOrdinaryCraftingSelection;
     }
