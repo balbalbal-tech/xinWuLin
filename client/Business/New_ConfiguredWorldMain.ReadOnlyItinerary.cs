@@ -16,7 +16,7 @@ public partial class NewConfiguredWorldMain
     }
     ReadOnlyItineraryPosition? ReadOnlyItineraryAt(NewConfiguredWorldPosition? p)=>p is not null&&ReadOnlyItineraryOwnerNow() is{} owner
         ?new(owner,p.ClientMapId,p.MapEpoch,p.Revision):null;
-    void ConfigureReadOnlyItinerary()=>worldMap.ConfigureReadOnlyItinerary(()=>readOnlyItinerary.Describe(),StartReadOnlyItinerary,()=>readOnlyItinerary.Clear(),ReadOnlyItineraryBrowseTarget);
+    void ConfigureReadOnlyItinerary()=>worldMap.ConfigureReadOnlyItinerary(()=>readOnlyItinerary.Describe()+(TravelResultNotice.Length==0?"":"\n"+TravelResultNotice),StartReadOnlyItinerary,()=>readOnlyItinerary.Clear(),ReadOnlyItineraryBrowseTarget);
     (long Generation,uint Map)? ReadOnlyItineraryBrowseTarget()
     {
         var target=readOnlyItinerary.BrowseTarget(ReadOnlyItineraryOwnerNow());

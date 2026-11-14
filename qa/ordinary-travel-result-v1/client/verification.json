@@ -1,0 +1,69 @@
+{
+  "full-client-types.RESULT.json": {
+    "elapsed_seconds": 58.17510675400263,
+    "stages": [
+      {
+        "stage": "Client",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "complete recovered client type graph with 7 travel candidates and actual official Godot generator/API; 1592 CSharp sources incl linked item directory and all QA, plus actual 32/2 mobile protocol projects; metadata-correct Shared; no facades; asset-subtree CSharp absence not established, no embedded resources/copy target, no Godot/Main/Store/native/output execution"
+  },
+  "initial-memory-limit.RESULT.json": {
+    "elapsed_seconds": 17.456928515999607,
+    "stages": [
+      {
+        "stage": "MobileWorldProtocol",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "stage": "MobileAttributeProtocol",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "stage": "Client",
+        "exit_code": -6,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "complete recovered client type graph with 7 travel candidates and actual official Godot generator/API; 1592 CSharp sources incl linked item directory and all QA, plus actual 32/2 mobile protocol projects; metadata-correct Shared; no facades; asset-subtree CSharp absence not established, no embedded resources/copy target, no Godot/Main/Store/native/output execution"
+  },
+  "pure-and-narrow-api.RESULT.json": {
+    "elapsed_seconds": 1.6580885739967925,
+    "stages": [
+      {
+        "stage": "compile",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "stage": "purecompile",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "stage": "run",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "actual new TravelResult Main partial, Options, exact modified full Warning send method and state model; explicit outer Main/network/launch facade; API compile only; pure client state and actual Shared protocol only; no Main/Store/Auth/Godot/native/network execution"
+  }
+}

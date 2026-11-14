@@ -15,6 +15,7 @@ param(
     [switch]$ManualLevel,
     [switch]$CharacterDirectory,
     [switch]$RootEntry,
+    [switch]$TravelResult,
     [switch]$PreparedStrike,
     [switch]$DisableOrdinaryProximity,
     [switch]$InventoryRead,
@@ -57,6 +58,9 @@ if ($NpcStatus -and -not $ManualLevel) { throw '-NpcStatus requires explicit sch
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
 # Internal paired-client validation opt-in. The two BAT defaults are not changed here.
 if ($CharacterDirectory -and (-not $ManualLevel -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $PlayerHealth)) { throw '-CharacterDirectory requires the ordinary ManualLevel/All31 source closure, not an explicit legacy test profile.' }
+# NEW paired ordinary travel result is explicit opt-in, not implied by RootEntry.
+# Source-contract/default1267 modes have no pass-through in this launcher.
+if ($TravelResult -and (-not $CharacterDirectory -or -not $ManualLevel -or -not $All31Combat -or $NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask)) { throw '-TravelResult requires the paired ordinary CharacterDirectory/ManualLevel/All31 mode; field, health, legacy combat and generic modes are not supported.' }
 # NEW temporary map3/1183 proximity is selected only by the normal server entry.
 # server.bat -DisableOrdinaryProximity retains the previous hit-only behavior.
 if ($PSBoundParameters.ContainsKey('DisableOrdinaryProximity') -and ($Target -ne 'Server' -or -not $CharacterDirectory -or -not $ManualLevel -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $PlayerHealth)) { throw '-DisableOrdinaryProximity is only valid for the normal CharacterDirectory/ManualLevel server.' }
@@ -376,6 +380,7 @@ if ($All31Combat) {
 if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
 $QuestArguments += $GenericArguments
 if ($CharacterDirectory) { $QuestArguments += @('--configured-world-character-directory','NEW-ordinary-training-careers-lobby-v2') }
+if ($TravelResult) { $QuestArguments += @('--new-travel-result','NEW-ordinary-travel-result-v1') }
 if ($InventoryRead) { $QuestArguments += @('--configured-world-inventory-read','NEW-configured-root-inventory-readonly-v1') }
 if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-source-npc-status-schema5-v1') }
 # Only the absent default changes. Never rewrite an explicit user SaveDirectory.

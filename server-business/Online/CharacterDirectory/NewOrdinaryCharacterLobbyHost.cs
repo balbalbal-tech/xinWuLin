@@ -11,7 +11,7 @@ internal static class NewOrdinaryCharacterLobbyHost
 {
  internal static async Task RunAsync(int port,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop)
  {await RunOwnedAsync(port,directory,catalog,population,travel,npcSource,stop);}
- internal static async Task<bool> RunOwnedAsync(int port,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled=false,bool inventoryReadEnabled=false,bool preparedStrikeEnabled=false,bool observedPreparedStrikeEnabled=false)
+ internal static async Task<bool> RunOwnedAsync(int port,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled=false,bool inventoryReadEnabled=false,bool preparedStrikeEnabled=false,bool observedPreparedStrikeEnabled=false,bool travelResultEnabled=false)
  {bool healthy=true;var retirements=new NewOrdinaryCharacterSelectionRetirements();
   var listener=new TcpListener(IPAddress.Loopback,port);listener.Start(1);
   try
@@ -19,7 +19,7 @@ internal static class NewOrdinaryCharacterLobbyHost
    while(!stop.IsCancellationRequested)
    {
     using var socket=await listener.AcceptTcpClientAsync(stop);socket.NoDelay=true;
-    try{if(!await Serve(socket.GetStream(),directory,catalog,population,travel,npcSource,stop,npcStatusEnabled,inventoryReadEnabled,retirements,preparedStrikeEnabled,observedPreparedStrikeEnabled)){healthy=false;break;}}
+    try{if(!await Serve(socket.GetStream(),directory,catalog,population,travel,npcSource,stop,npcStatusEnabled,inventoryReadEnabled,retirements,preparedStrikeEnabled,observedPreparedStrikeEnabled,travelResultEnabled)){healthy=false;break;}}
     catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or InvalidDataException or InvalidOperationException or JsonException)
     {if(stop.IsCancellationRequested)break;/* Credentials, request bodies and exception details are never logged. */}
    }
@@ -28,7 +28,7 @@ internal static class NewOrdinaryCharacterLobbyHost
   finally{listener.Stop();}
   return healthy;
  }
- static async Task<bool> Serve(Stream stream,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled,bool inventoryReadEnabled,NewOrdinaryCharacterSelectionRetirements retirements,bool preparedStrikeEnabled,bool observedPreparedStrikeEnabled)
+ static async Task<bool> Serve(Stream stream,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled,bool inventoryReadEnabled,NewOrdinaryCharacterSelectionRetirements retirements,bool preparedStrikeEnabled,bool observedPreparedStrikeEnabled,bool travelResultEnabled)
  {
   NewCharacterManagementLease? owner=null;string? sessionId=null;long lastRequest=0;
   async Task Reply(NewCharacterLobbyRequest r,bool accepted,string code,NewCharacterDirectoryListing? listing=null,NewCharacterCreationOutcome? creation=null,NewCharacterLobbySelectionResult? selection=null,NewCharacterSelectionRetirementProof? retired=null)
@@ -92,7 +92,7 @@ internal static class NewOrdinaryCharacterLobbyHost
      try
      {
       await Reply(request,true,"selected_awaiting_gameplay_join",selection:handoff.Result);
-      await NewConfiguredWorldHost.ServeSelected(stream,catalog,population,travel,game.WorldSave,handoff,stop,npcSource,npcStatusEnabled,inventoryReadEnabled,preparedStrikeEnabled:preparedStrikeEnabled,observedPreparedStrikeEnabled:observedPreparedStrikeEnabled);
+      await NewConfiguredWorldHost.ServeSelected(stream,catalog,population,travel,game.WorldSave,handoff,stop,npcSource,npcStatusEnabled,inventoryReadEnabled,preparedStrikeEnabled:preparedStrikeEnabled,observedPreparedStrikeEnabled:observedPreparedStrikeEnabled,travelResultEnabled:travelResultEnabled);
      }
      finally
      {

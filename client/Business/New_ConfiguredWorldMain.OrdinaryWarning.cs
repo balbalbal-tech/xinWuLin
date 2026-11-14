@@ -146,7 +146,7 @@ public partial class NewConfiguredWorldMain
   // SendAsync completion is NOT a socket-write receipt. Only the exact new
   // admitted Position/epoch can advance this continuation; no resend is scheduled.
   ObserveReadOnlyItineraryDispatch(request); // Observation only: the original send is unchanged.
-  try{await transport.SendAsync(NewConfiguredWorldContract.TravelRequest,request);}
+  try{await SendTravelResultOrLegacy(transport,own,receive,request,RetireNavigation);}
   catch{RetireNavigation();throw;}
    }
   catch(Exception gracefulError)

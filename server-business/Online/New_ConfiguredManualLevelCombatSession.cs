@@ -26,12 +26,15 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  internal string OrdinaryLifeCheckpoint{get{lock(gate)return core.Checkpoint;}}
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,bool ordinaryWarningEnabled=false)
+  :this(gate,save,catalog,population,position,entry,ordinaryWarningEnabled,null){}
+ internal NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,bool ordinaryWarningEnabled,NewConfiguredTravelAttempt? travelAttempt)
  {
   this.ordinaryWarningEnabled=ordinaryWarningEnabled;this.gate=gate;this.catalog=catalog;this.save=save;this.position=position;bool entering=true;
   NewConfiguredWorldPosition Current()=>entering?entry:position();
   var previous=save.Aggregate.Read();var scoped=CombatMapRegistry.ForMap(save.Registry,entry.ClientMapId);
   var geometry=new Geometry(catalog,Current);
   journal=save.Aggregate.PrepareMapEntry(save.OwnerLease!,previous,()=>new(previous.CharacterId,save.ConnectionGeneration,NewConfiguredQuest1201Save.Stored(Current()),OwnerAlive),geometry);
+  travelAttempt?.Attach(journal,previous.Maps.ContainsKey(entry.ClientMapId)?"Resume":"Genesis",entry);
   try{
    if(previous.Maps.ContainsKey(entry.ClientMapId))core=WorldCombatCore.RestoreCommitted(scoped,previous.CharacterId,entry.MapEpoch,journal,geometry);
    else{

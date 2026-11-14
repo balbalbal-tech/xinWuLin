@@ -1,0 +1,475 @@
+{
+  "state": "final server RestB union success; awaiting independent final review",
+  "baseline": "59603fbfd91e0b80200c461d9a7572d2a0c82d06",
+  "runtime_executed": false,
+  "compile_history": {
+    "shared-check": {
+      "started_utc": "2026-11-14T08:08:14.811077+00:00",
+      "elapsed_seconds": 1.27576491599757,
+      "assemblies": [
+        {
+          "assembly": "Shared",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "shared-check2": {
+      "started_utc": "2026-11-14T08:08:29.215107+00:00",
+      "elapsed_seconds": 2.6440520269970875,
+      "assemblies": [
+        {
+          "assembly": "Shared",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-check": {
+      "started_utc": "2026-11-14T08:14:44.641359+00:00",
+      "elapsed_seconds": 2.128176138001436,
+      "assemblies": [
+        {
+          "assembly": "WorldCombatCore",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "CombatHealthReplication",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "New.GsSourceSpawnCatalog",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-check2": {
+      "started_utc": "2026-11-14T08:15:27.321447+00:00",
+      "elapsed_seconds": 7.951727842002583,
+      "assemblies": [
+        {
+          "assembly": "Recovered.GsFiles",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "New.GsSourceSpawnCatalog",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "Jianxia2.SourceMapDefinitions",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "CombatQuestAggregate",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "CombatQuestAggregate1203",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "GuideAuthority1203",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "All31CombatAggregate",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "Jianxia2.BusinessHost",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-check3": {
+      "started_utc": "2026-11-14T08:18:40.725408+00:00",
+      "elapsed_seconds": 1.8956735659994592,
+      "assemblies": [
+        {
+          "assembly": "MobileWorldProtocol",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "Jianxia2.MobileWorldRegions",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-check4": {
+      "started_utc": "2026-11-14T08:19:07.004816+00:00",
+      "elapsed_seconds": 3.9894583350032917,
+      "assemblies": [
+        {
+          "assembly": "Shared",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "Jianxia2.MobileWorldRegions",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "GsFoundation.WalkStep",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-check5": {
+      "started_utc": "2026-11-14T08:21:41.400505+00:00",
+      "elapsed_seconds": 2.7536409349995665,
+      "assemblies": [
+        {
+          "assembly": "GsFoundation.NpcFreshConstruction",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "GsFoundation.WalkStep",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-check6": {
+      "started_utc": "2026-11-14T08:22:21.450921+00:00",
+      "elapsed_seconds": 9.58870513399961,
+      "assemblies": [
+        {
+          "assembly": "Metric",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "GsFoundation.WalkStep",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "Jianxia2.BusinessHost",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-check7": {
+      "started_utc": "2026-11-14T08:24:39.252281+00:00",
+      "elapsed_seconds": 12.34002799299924,
+      "assemblies": [
+        {
+          "assembly": "Jianxia2.BusinessScripts",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "GsFoundation.MobileRegionSampling",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "Jianxia2.BusinessHost",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-final": {
+      "started_utc": "2026-11-14T08:33:19.214572+00:00",
+      "elapsed_seconds": 14.13757096900008,
+      "assemblies": [
+        {
+          "assembly": "Jianxia2.BusinessHost",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "host-final-replay": {
+      "started_utc": "2026-11-14T08:42:08.677218+00:00",
+      "elapsed_seconds": 10.515816866998648,
+      "assemblies": [
+        {
+          "assembly": "Jianxia2.BusinessHost",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    },
+    "pure-check": {
+      "started_utc": "2026-11-14T08:27:05.522509+00:00",
+      "elapsed_seconds": 0.9867875119998644,
+      "assemblies": [
+        {
+          "assembly": "Pure",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "PureRun",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": true
+    },
+    "host-rest-union": {
+      "started_utc": "2026-11-14T08:51:17.879804+00:00",
+      "elapsed_seconds": 11.047282438001275,
+      "assemblies": [
+        {
+          "assembly": "Jianxia2.BusinessHost",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false
+    }
+  },
+  "production_and_launcher_pins": [
+    {
+      "path": "shared/New_ConfiguredTravelResultProtocol.cs",
+      "blob": "9e816ff045d7e516d685567196c6c4d9161e2ab7",
+      "sha256": "93923af8f273dd576be6162107e7b056e86fc7ac7ecf2453424188f666e71347",
+      "beforeBlob": null
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "blob": "419cde27bbb1c52ae99f3f55eec24006f92743e3",
+      "sha256": "3b41fc3ed47eec16b62a4c4705be459e423c003bc9a40ad4deed2fbe04c63fa4",
+      "beforeBlob": "825fc7d522f7f3b9ad843c4805f30462223c3854"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredTravelAttempt.cs",
+      "blob": "4fd36bef6a6ba1ceb6e3ee6cc242f36f6297eaf4",
+      "sha256": "3d6832ac7559ab8dd2e72186b96c84ec8749eb9a393e94733079564bc51c5f8e",
+      "beforeBlob": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "blob": "97458d05058b6a517df20e561584a14002c6dfb5",
+      "sha256": "b8ff3c4e39743b3c8142c6bae51ed566cf67300bf29c9fc24175d332cfa6f491",
+      "beforeBlob": "2e1be877a1929c867acaaf83cbda6b2d66f0cd03"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "blob": "870b344bf865cbf36cbdb47d38a6b138adf44ac7",
+      "sha256": "5c3adbb579fc5cf1ecb73860672def280654e6cc798e975d7bc6957ddffb85b8",
+      "beforeBlob": "466cfb8643c0921a1f718683cfd163dd138e5cd1"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "blob": "583e79ec4421cb8ec2fe9bb9d4207a9a35c4b8ae",
+      "sha256": "83641d93d98ee24d5e66d4f3c683ab231ac4c80144de4584c3b55b57403bfd07",
+      "beforeBlob": "0557141c1ef7175f55de7f0edf1c44b412bdccaf"
+    },
+    {
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterLobbyHost.cs",
+      "blob": "e07c99b232df5d36e111c40342e39def87436098",
+      "sha256": "ffba0040fc966789c85fc47b9f0644448c2e11715b2a70504f18e2c1f8807819",
+      "beforeBlob": "5e0f9bbb07bcfcfc2e5a04b5954bba8f7fbb3d80"
+    },
+    {
+      "path": "qa/travel-launch-v1/README.md",
+      "sha256": "cfbb64039746d4dff630533507a18d5559cb00efa604a66ac917cb0d41acfea2",
+      "blob": "e8cea8dce44ee3776e18a1fea662b81f70295b7a",
+      "beforeBlob": null
+    },
+    {
+      "path": "qa/travel-launch-v1/check_static.py",
+      "sha256": "c4e1bec707abbd65bc298ab3d206d1d1b115d42ae6b0768931d07fec84814145",
+      "blob": "d92bfd4fc50cf79f84d56e25b6b5713ea2e53252",
+      "beforeBlob": null
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "sha256": "6923f7638ad2d3969241a17935ebee21404364d50a28a0bafb02d4268242ce4c",
+      "blob": "2a61a33da2726d879bf6621471ce610d2892b7aa",
+      "beforeBlob": "5a9ae7ec83c66346a6d0dce26ef983a5065d8fbf"
+    }
+  ],
+  "fresh_base": "999744aa360ba780d5395a7ce742c4777c9b96f5",
+  "server_final_source_count": 900,
+  "fresh_before_checks": [
+    {
+      "path": "shared/New_ConfiguredTravelResultProtocol.cs",
+      "beforeBlob": null
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "beforeBlob": "825fc7d522f7f3b9ad843c4805f30462223c3854"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredTravelAttempt.cs",
+      "beforeBlob": null
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "beforeBlob": "2e1be877a1929c867acaaf83cbda6b2d66f0cd03"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "beforeBlob": "466cfb8643c0921a1f718683cfd163dd138e5cd1"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "beforeBlob": "0557141c1ef7175f55de7f0edf1c44b412bdccaf"
+    },
+    {
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterLobbyHost.cs",
+      "beforeBlob": "5e0f9bbb07bcfcfc2e5a04b5954bba8f7fbb3d80"
+    },
+    {
+      "path": "qa/travel-launch-v1/README.md",
+      "beforeBlob": null
+    },
+    {
+      "path": "qa/travel-launch-v1/check_static.py",
+      "beforeBlob": null
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "beforeBlob": "5a9ae7ec83c66346a6d0dce26ef983a5065d8fbf"
+    },
+    {
+      "path": "client/Business/NewTravelResultClientState.cs",
+      "beforeBlob": null
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "beforeBlob": "32449b6c1351f76b1f1788a807e62922232672d4"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Lobby.cs",
+      "beforeBlob": "caa1ab377e813e3787bdad746a9eec3766f3f60c"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.OrdinaryWarning.cs",
+      "beforeBlob": "15c85b9191ffc63a6869eb8f51cdc96fc51fdac4"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.ReadOnlyItinerary.cs",
+      "beforeBlob": "63c43947723f3ccd5a763d75a9ab9f8f0aa15508"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TravelResult.cs",
+      "beforeBlob": null
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "beforeBlob": "4c14902e5c8558eddd8b7ca292c133c00262a1ef"
+    }
+  ]
+}
