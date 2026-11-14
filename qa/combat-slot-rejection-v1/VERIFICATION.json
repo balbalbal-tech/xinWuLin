@@ -1,0 +1,46 @@
+{
+  "base": "a9599bf2",
+  "before": {
+    "client/UI/GameUi.CombatTestSkillHud.cs": "d7b823d45d237efabb172d9691eb2f041b4a3917",
+    "client/UI/GameUi.CombatTestSkillInput.cs": "18e41fede1ec29b96d7dde2ad86925354723db81"
+  },
+  "runs": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T06:05:39.500168+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:05:40.287098+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T06:05:40.287123+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:05:41.176447+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T06:05:41.176465+00:00",
+      "exit": 0,
+      "end": "2026-11-14T06:05:41.233306+00:00"
+    }
+  ],
+  "inputs": {
+    "hotkey-feedback-v1/candidate/client/UI/GameUi.CombatTestSkillHud.cs": "124e942c962d0cbd33879f0fafb8aa826b730c9db3cf4de51cddb6a4e7820ee9",
+    "hotkey-feedback-v1/candidate/client/UI/GameUi.CombatTestSkillInput.cs": "8ca2ea915cb36315d683f1ba1661fafdbc1e26961ee349ca6692545848098423",
+    "hotkey-feedback-v1/checks/UiFacade.cs": "1bf5c9aa31d42f555c10bd0ea145d606afcd91ac17e0396c1be2ecdb9d2181d6",
+    "hotkey-feedback-v1/checks/Checks.cs": "365e3d6366fa2907181d6c99930f29e0285b5a0bb389a796238953958a0f1ab8",
+    "hotkey-feedback-v1/checks/PureFacade.cs": "ccbf126c89fc54013e4235a5052c9296d163a9e5bc2582054740b486761b50c0",
+    "hotkey-feedback-v1/checks/Dispatch.cs": "6960ab20b7fc54982e2102ed2f791e879bc80761bf28628fdf9f62d738beb56e",
+    "hotkey-feedback-v1/checks/SharedDtos.cs": "0c00247eefaac84611886a06fb1796a05d7631d3d3d23b7cea2b53dd49c29d13",
+    "hotkey-feedback-v1/checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235",
+    "hotkeys-v1/before/client/Business/CombatTestSkillBook.cs": "44fb19fb242bbd035ab9c6f312635d5d59bf6fe695053de924c7e46bdcc71443"
+  },
+  "apiArtifactExecuted": false,
+  "portableRunner": "syntax checked only",
+  "protectiveChange": "Absent event subscriber returns false before TryCast and leaves pending unset",
+  "limitations": [
+    "Pure fake Godot input/visibility and ShowReason recording facade",
+    "Official full HUD/Input API compile only",
+    "No full Client/native/live test"
+  ]
+}

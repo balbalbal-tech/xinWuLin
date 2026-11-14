@@ -79,13 +79,16 @@ public partial class GameUi
            GodotObject.IsInstanceValid(slot) && !slot.IsQueuedForDeletion() && slot.IsVisibleInTree() &&
            _combatTestHudGroup is{} group && GodotObject.IsInstanceValid(group) && group.IsVisibleInTree() &&
            Page=="adventure" && !ModalOpen && CombatTestSkillsAvailable;
-    private void DispatchCombatTestHudSlot(int index,long epoch,SourcePrefabView source,Control slot)
+    private bool DispatchCombatTestHudSlot(int index,long epoch,SourcePrefabView source,Control slot)
     {
         if(!CurrentCombatTestHudSlot(index,epoch,source,slot) ||
-            !Tree(slot).OfType<Button>().Any(b=>GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&b.IsVisibleInTree()&&!b.Disabled))return;
-        if(!_combatTestSkillBook.TryCast(index,CombatTestUiNow,out var cast) || cast is null)return;
+            !Tree(slot).OfType<Button>().Any(b=>GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&b.IsVisibleInTree()&&!b.Disabled))return false;
+        // No subscriber means no dispatched intent. Do not set the one-shot latch.
+        var requested=CombatTestSkillCastRequested;if(requested is null)return false;
+        if(!_combatTestSkillBook.TryCast(index,CombatTestUiNow,out var cast) || cast is null)return false;
         RefreshCombatTestSkillsHud();
-        CombatTestSkillCastRequested?.Invoke(cast.SkillId,cast.Level);
+        requested.Invoke(cast.SkillId,cast.Level);
+        return true; // An event was actually dispatched, not a server acceptance.
     }
     private void EnsureCombatTestSkillHud()
     {
