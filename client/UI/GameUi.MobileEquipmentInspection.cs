@@ -57,7 +57,7 @@ public partial class GameUi
             OpenMobileBagInspection(state, panel, bagEpoch);
         }, "MobileBagInspectionOpen") is { } button)
         {
-            button.Disabled = state.Busy; button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
+            button.Disabled = state.Busy; button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.All;
             BindMobileBagInspectionTooltip(button, panel, state, bagEpoch);
         }
     }
@@ -103,7 +103,8 @@ public partial class GameUi
         _sourceItemTip = _mobileBagInspectionTip = tip; long epoch = _mobileBagInspectionTipEpoch;
         tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
         foreach (var (_, button) in tip.Buttons()) button.Disabled = true;
-        if (tip.Bind("$closeBg", () => CloseMobileBagInspectionFromTip(tip, epoch), "MobileBagInspectionClose") is { } close) close.Disabled = false;
+        if (tip.Bind("$closeBg", () => CloseMobileBagInspectionFromTip(tip, epoch), "MobileBagInspectionClose") is { } close)
+        { close.Disabled = false; close.FocusMode = FocusModeEnum.All; }
         tip.SetText("$itemName", "测试属性 · 只读"); tip.SetText("$itemClass", "NEW");
         foreach (string name in new[] { "$itemDurable", "$itemCount_Bag", "$itemCount_Bank", "$itemStack", "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
         foreach (string name in new[] { "$miJiAttr", "$LinshiEquipInfo", "$itemIcon" }) tip.SetVisible(name, false);
@@ -123,7 +124,7 @@ public partial class GameUi
         var row = tip.CloneSubtree(template, grid); TextIn(row, "$name", "手动刷新属性");
         var refresh = FirstButton(row) ?? throw new InvalidDataException("mobile_bag_inspection_source_refresh_missing");
         _mobileBagInspectionRefresh = refresh; refresh.Name = "MobileBagInspectionRefresh";
-        refresh.MouseFilter = MouseFilterEnum.Stop; refresh.FocusMode = FocusModeEnum.None;
+        refresh.MouseFilter = MouseFilterEnum.Stop; refresh.FocusMode = FocusModeEnum.All;
         bool Current() => MobileBagInspectionOpen && epoch == _mobileBagInspectionTipEpoch &&
             ReferenceEquals(bag, _mobileEquipmentPanel) && bagEpoch == _mobileEquipmentEpoch &&
             ReferenceEquals(state, _mobileEquipment) && state.Active && !state.Busy && _mobileBagInspectionEnabled;
