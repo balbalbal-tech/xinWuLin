@@ -1,0 +1,134 @@
+{
+  "files": [
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "git_blob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "actual_sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926"
+    },
+    {
+      "path": "settings/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "git_blob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "actual_sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025"
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "git_blob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "actual_sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "git_blob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "actual_sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "git_blob": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+      "actual_sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9"
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "git_blob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "actual_sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    }
+  ],
+  "rows": {
+    "task295": {
+      "line_for_audit_only": 250,
+      "fields": {
+        "Task_Name": "少林派入门任务",
+        "Task_ID": "295",
+        "Task_Flag": "0",
+        "From_NPC": "伙工头",
+        "To_NPC": "玄明",
+        "Ex_Condition": "1",
+        "Finish_Condition": "",
+        "Task_Action": "257",
+        "Task_Prize": "246",
+        "Action_Room_Weight": "3;50",
+        "Prize_Room_Weight": "3;50",
+        "Cancel_Task": "-1",
+        "Skip_Task": "-1",
+        "Cancel_Action": ""
+      }
+    },
+    "condition1": {
+      "line_for_audit_only": 3,
+      "fields": {
+        "Condition_ID": "1",
+        "Type": "ExTask",
+        "Value_1": "",
+        "Value_2": "",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "Lv（等级检测，填70表示大于等于70级）",
+        "": ""
+      }
+    },
+    "accept257": {
+      "line_for_audit_only": 188,
+      "fields": {
+        "Prize_ID": "257",
+        "Type": "Tv",
+        "Value_1": "3360",
+        "Value_2": "1",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "",
+        "": ""
+      }
+    },
+    "finish246": {
+      "line_for_audit_only": 177,
+      "fields": {
+        "Prize_ID": "246",
+        "Type": "Exp",
+        "Value_1": "20",
+        "Value_2": "",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "",
+        "": ""
+      }
+    }
+  },
+  "note": "Fresh read of existing authorized six-file sources; hashes and line locations audit only, not runtime admission gates.",
+  "references": [
+    {
+      "file": "script/task/global_task/gtask_head.lua",
+      "lines": [
+        23,
+        24
+      ],
+      "meaning": "task-ID bit table entry10 is3017"
+    },
+    {
+      "file": "script/task/global_task/gtask_head.lua",
+      "lines": [
+        1163,
+        1175
+      ],
+      "meaning": "ceil(task/31) and mod(task,31), zero remainder31"
+    },
+    {
+      "file": "script/task/global_task/gtask_head.lua",
+      "lines": [
+        1237,
+        1248
+      ],
+      "meaning": "ExTask checks current task minus one"
+    }
+  ],
+  "implementation_base_manifest_sha256": "f00d5f4edf9d40a17644829401265413575b7ae90fa3e698b29f9de2c0e5d940"
+}
