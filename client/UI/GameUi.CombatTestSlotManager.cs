@@ -50,7 +50,17 @@ public partial class GameUi
         for(int i=0;i<CombatTestSkillBook.SlotCount;i++)
         {
             var b=_combatTestSkillBook.Bindings[i];var skill=b is null?null:_combatTestSkillBook.Skill(b.SkillId);
-            picker.SetItemText(i,"快捷槽"+(i+1)+" · "+(b is null?"未绑定":(skill?.Name??("技能#"+b.SkillId))+" "+b.Level+"级"));
+            string content=b is null?"未绑定":(skill?.Name??("技能#"+b.SkillId))+" "+b.Level+"级";
+            picker.SetItemText(i,"快捷槽"+(i+1)+" · "+content);
+            // Show the existing local destination binding before moving/swapping;
+            // this label does not query skills or alter the captured Transfer gate.
+            if(_combatTestSlotsDestination is{} targetPicker&&GodotObject.IsInstanceValid(targetPicker))
+            {
+                var elements=new System.Globalization.StringInfo(content);
+                string visible=elements.LengthInTextElements>32?elements.SubstringByTextElements(0,32)+"…":content;
+                targetPicker.SetItemText(i,"移至/互换快捷槽"+(i+1)+" · "+visible);
+                targetPicker.GetPopup().SetItemTooltip(i,content);
+            }
         }
         int index=picker.Selected;long epoch=_combatTestSkillBook.Epoch;
         var binding=index>=0&&index<CombatTestSkillBook.SlotCount?_combatTestSkillBook.Bindings[index]:null;
