@@ -10,9 +10,12 @@ internal sealed partial class BusinessStore
     // The live owner must hold the BusinessServer serialization gate. Unlike
     // stopped imports this never replaces OnlineState or LearningState references.
     internal uint CreateAdventurePlayer(string account, string key, string nonceHash, string requestHash, string name, uint appearanceId, string gender,
-        DateTimeOffset now, Func<long, int, Action> prepareMembership)
+        DateTimeOffset now, Func<long, int, Action> prepareMembership, OrdinaryRestCreationIntent? restIntent = null)
     {
         if (PendingWantedMapEntry is not null) throw new InvalidOperationException("adventure_existing_map_entry_pending");
+        // Stage A deliberately cannot create an opted-in live profile.
+        // B must close every history/profile consumer before this guard is removed.
+        if (restIntent is not null) throw new InvalidDataException("adventure_rest_creation_not_enabled");
         Validate(State);
         if(MobileTumoDemoEnabled&&(appearanceId!=1011||gender!="male"))throw new InvalidDataException("mobile_tumo_creation_identity_required");
         if(MobileFemaleProfileEnabled && (appearanceId!=AdventureInitialPolicy.FemaleAppearanceId||gender!="female"))throw new InvalidDataException("mobile_female_creation_identity_required");
@@ -32,6 +35,7 @@ internal sealed partial class BusinessStore
         var receipt = new StoredAdventureCreation { Account = account, NonceSha256 = nonceHash, RequestSha256 = requestHash, Name = name,
             CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
             PolicySha256 = player.PolicySha256, CreatedUtc = now };
+        if (restIntent is not null) OrdinaryRestCreationPolicy.BindFresh(player, receipt, restIntent);
         next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
         if(MobileFemaleEquipmentEnabled){next.MobileFemaleEquipments!.Add(id,MobileFemaleEquipmentPolicy.Create(id,player.CharacterGeneration));State.MobileFemaleEquipments!.EnsureCapacity(State.MobileFemaleEquipments.Count+1);}
         if(MobileTumoDemoEnabled)

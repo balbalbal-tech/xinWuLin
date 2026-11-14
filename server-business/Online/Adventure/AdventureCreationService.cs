@@ -19,17 +19,22 @@ internal sealed class AdventureCreationService
             if (!_validPosition(player.Position)) throw new InvalidDataException("adventure_loaded_position_not_on_navigation");
     }
     internal AdventureCreationResult Create(string account, string creationId, string name, uint appearanceId, string gender, string policyId = AdventureInitialPolicy.Id, int policyVersion = AdventureInitialPolicy.Version)
+        => CreateCore(account, creationId, name, appearanceId, gender, policyId, policyVersion, null);
+
+    // No caller supplies a new intent until the complete v3 service/history contract is enabled.
+    private AdventureCreationResult CreateCore(string account, string creationId, string name, uint appearanceId, string gender, string policyId, int policyVersion, OrdinaryRestCreationIntent? restIntent)
     {
         if (_executing) throw new InvalidOperationException("adventure_creation_reentry");
         if (account is null || !BusinessStore.AccountNameValid(account) || !_store.State.Accounts.ContainsKey(account)) return new(false, true, "adventure_account_unknown");
         if (creationId is not { Length: 32 } || !creationId.All(char.IsAsciiHexDigit))
             return new(false, true, "adventure_creation_nonce_invalid");
         if (name is null) return new(false, true, "adventure_character_name_invalid");
-        string nonce = AdventureInitialPolicy.Digest(creationId.ToLowerInvariant()), request = AdventureInitialPolicy.RequestDigest(name, appearanceId, gender);
+        if (restIntent is not null) return new(false, _npc.IsSaved, "adventure_rest_creation_not_enabled");
+        string nonce = AdventureInitialPolicy.Digest(creationId.ToLowerInvariant()), request = OrdinaryRestCreationPolicy.RequestDigest(name, appearanceId, gender, policyId, policyVersion, restIntent);
         string key = AdventureInitialPolicy.CreationKey(account, nonce);
         if (_store.State.AdventureCreations.TryGetValue(key, out var prior))
         {
-            if (prior.RequestSha256 != request) return new(false, _npc.IsSaved, "adventure_creation_nonce_conflict");
+            if (!OrdinaryRestCreationPolicy.ReplayMatches(prior, request, restIntent)) return new(false, _npc.IsSaved, "adventure_creation_nonce_conflict");
             return AdventureInitialPolicy.RequestPolicyValid(policyId, policyVersion, gender)
                 ? new(true, _npc.IsSaved, "", prior.CharacterId, true) : new(false, _npc.IsSaved, "adventure_policy_mismatch");
         }
@@ -50,7 +55,7 @@ internal sealed class AdventureCreationService
         try
         {
             uint id = _store.CreateAdventurePlayer(account, key, nonce, request, name, appearanceId, gender, now,
-                (actorId, map) => _npc.PrepareNewActorMembership(actorId, map));
+                (actorId, map) => _npc.PrepareNewActorMembership(actorId, map), restIntent);
             return new(true, true, "", id);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -114,7 +119,8 @@ internal sealed class AdventureCreationService
                 !state.AdventurePlayers.TryGetValue(r.CharacterId, out var player) || !state.Characters.TryGetValue(r.CharacterId, out var owned) ||
                 r.Account != owned.Account || r.Name != owned.Name || r.CharacterGeneration != player.CharacterGeneration ||
                 r.AppearanceId != player.AppearanceId || r.Gender != player.Gender || r.PolicyId != player.PolicyId || r.PolicySha256 != player.PolicySha256 ||
-                r.CreatedUtc != player.CreatedUtc || r.RequestSha256 != AdventureInitialPolicy.RequestDigest(r.Name, r.AppearanceId, r.Gender))
+                r.CreatedUtc != player.CreatedUtc || !OrdinaryRestCreationPolicy.PairValid(player, r) ||
+                r.RequestSha256 != OrdinaryRestCreationPolicy.RequestDigest(r.Name, r.AppearanceId, r.Gender, player.PolicyId, player.PolicyVersion, r.RestCreation?.Intent))
                 throw new InvalidDataException("adventure_creation_receipt_schema");
         }
         if (SectionBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");

@@ -26,6 +26,8 @@ internal sealed class StoredAdventurePlayer
     [JsonRequired] public int PolicyVersion { get; set; }
     [JsonRequired] public string PolicySha256 { get; set; } = "";
     [JsonRequired] public DateTimeOffset CreatedUtc { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryRestCreationManifest? RestCreation { get; set; }
     [JsonRequired] public uint AppearanceId { get; set; }
     [JsonRequired] public string Gender { get; set; } = "";
     [JsonRequired] public long Experience { get; set; }
@@ -118,5 +120,7 @@ internal sealed class StoredAdventureCreation
     [JsonRequired] public string PolicyId { get; set; } = "";
     [JsonRequired] public string PolicySha256 { get; set; } = "";
     [JsonRequired] public DateTimeOffset CreatedUtc { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryRestCreationManifest? RestCreation { get; set; }
 }
 internal sealed record AdventureCreationResult(bool Accepted, bool Saved, string Code, uint CharacterId = 0, bool WasReplay = false);
