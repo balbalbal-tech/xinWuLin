@@ -6,7 +6,7 @@ namespace Jianxia2.Client.Business;
 // Honest client correlation only. Server owns source eligibility, progress, capability and persistence.
 public partial class NewConfiguredQuest1202Client:Control
 {
-    private NewQuest1202View view=null!;
+    private NewQuest1202UnifiedView view=null!;
     private Func<NewConfiguredQuest1202Action,Task>? send;
     private Func<NewConfiguredWorldPosition?>? current;
     private Func<NewConfiguredCombatClientContext?>? context;
@@ -18,7 +18,7 @@ public partial class NewConfiguredQuest1202Client:Control
     private string aggregate="";private bool suppress;
     private readonly TimeProvider clock=TimeProvider.System;
     public bool IsOpen=>pending is not null||view?.IsOpen==true;
-    public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;view=new();AddChild(view);view.Closed+=()=>{if(!suppress)Invalidate();};}
+    public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;view=new();AddChild(view);view.Closed+=()=>{if(!suppress)Invalidate();};view.PresentationUnavailable+=message=>status?.Invoke(message);}
     public void Configure(Func<NewConfiguredQuest1202Action,Task> sender,Func<NewConfiguredWorldPosition?> position,Func<NewConfiguredCombatClientContext?> scope,Func<string?> combatInstance,Action<string> message)
     {send=sender;current=position;context=scope;instance=combatInstance;status=message;}
     public void ResetSession(){Invalidate();view?.ResetSession();storeRevision=-1;aggregate="";}
@@ -55,7 +55,8 @@ public partial class NewConfiguredQuest1202Client:Control
         if(r.Code=="CommitOutcomeUnknown"){Invalidate();throw new InvalidDataException("quest1202_commit_outcome_unknown_reconnect_no_retry");}
         if(r.Code.StartsWith("Rejected:",StringComparison.Ordinal)){Invalidate();status?.Invoke("NEW1202未获准："+r.Code);return;}
         snapshot=NewConfiguredQuest1202Projection.Project(r,q,c,instance?.Invoke()??"",storeRevision,aggregate);
-        storeRevision=r.StoreRevision;aggregate=r.AggregateSha256;shownAt=clock.GetTimestamp();view.Show(snapshot,Execute);
+        if(q.Action is "Accept" or "Submit")view.ConfirmOutcome(q.Capability,Enum.Parse<NewQuest1202ViewAction>(q.Action));
+        storeRevision=r.StoreRevision;aggregate=r.AggregateSha256;shownAt=clock.GetTimestamp();view.Show(snapshot,Execute);if(!view.IsOpen)return;
         status?.Invoke($"NEW1202：服务器 {r.Phase}，进度 {r.KillCount}/3；{(snapshot.Receipt is null?"无本次奖励凭证":"已核对本次持久化奖励凭证")}");
     }
     private void Execute(NewQuest1202ViewIntent i)
