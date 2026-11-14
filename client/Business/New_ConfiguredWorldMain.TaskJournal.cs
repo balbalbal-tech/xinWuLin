@@ -39,7 +39,7 @@ public partial class NewConfiguredWorldMain
   {
    if(recordedQuestLogView is null){recordedQuestLogView=new(){Name="ConfiguredRecordedQuestJournal",ZIndex=3900};characterCanvas!.AddChild(recordedQuestLogView);}
    long view=recordedQuestLog.ViewGeneration;
-   recordedQuestLogView.Open(()=>recordedQuestLog.IsOpen&&view==recordedQuestLog.ViewGeneration&&recordedQuestLog.Observe(RecordedQuestJournalContext),recordedQuestLog.Title,ReadRecordedQuestJournal,()=>CloseRecordedQuestJournal(),CanNavigateRecordedTask,StartRecordedTaskNavigation,RecordedTaskNavigationUnavailableReason);
+   recordedQuestLogView.Open(()=>recordedQuestLog.IsOpen&&view==recordedQuestLog.ViewGeneration&&recordedQuestLog.Observe(RecordedQuestJournalContext),recordedQuestLog.Title,ReadRecordedQuestJournal,()=>CloseRecordedQuestJournal(),CanNavigateRecordedTask,StartRecordedTaskNavigation,RecordedTaskNavigationUnavailableReason,RecordedTaskNavigationDestinationDescription);
   }
   catch(Exception e)when(e is IOException or InvalidDataException or System.Text.Json.JsonException){CloseRecordedQuestJournal();status.Text="任务日志资源未就绪，世界保留："+e.Message;return;}
   ReadRecordedQuestJournal();
