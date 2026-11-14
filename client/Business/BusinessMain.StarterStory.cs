@@ -239,6 +239,7 @@ public partial class BusinessMain
     private bool StarterStoryInput(InputEvent input)
     {
         if (!_inAdventure || _ui.Page != "adventure") return false;
+        if (_ui.StarterBagKeyboardInput(input)) { GetViewport().SetInputAsHandled(); return true; }
         if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
         {
             if (key.Keycode == Key.Escape && _npcApproach is not null) { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }

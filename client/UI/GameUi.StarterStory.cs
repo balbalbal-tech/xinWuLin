@@ -35,6 +35,7 @@ public partial class GameUi
         _starterBusy = busy;
         foreach (var button in _starterButtons.Where(GodotObject.IsInstanceValid)) button.Disabled = busy || button.HasMeta("starter_unavailable");
         RefreshOrdinaryGrowthHud();
+        if(_section=="starter-inventory")RefreshStarterBagKeyboard();
     }
     public void ShowStarterStoryMenu(StarterStoryMenu menu, string actor, StarterTownStoryState? town = null)
     {
@@ -150,8 +151,10 @@ public partial class GameUi
         try
         {
             var panel = OpenRetainedPanel("LegacyRoleBagForm", "starter-inventory"); _starterButtons.Clear();
+            _starterBagPanel=panel;_starterBagKeyboardEpoch++;_starterBagNavigation.Clear();_starterBagDetailsReturn=null;
+            long keyboardEpoch=_starterBagKeyboardEpoch;
             foreach (var (_, button) in panel.Buttons()) { button.Disabled = true; button.TooltipText = "此入口尚未开放"; }
-            foreach (string name in new[] { "$CloseBtn", "$closeBtn" }) foreach (var close in panel.Objects(name)) if (FirstButton(close) is { } button) { button.Disabled = false; button.Name = "StarterBagClose"; button.TooltipText = "关闭背包"; }
+            foreach (string name in new[] { "$CloseBtn", "$closeBtn" }) foreach (var close in panel.Objects(name)) if (FirstButton(close) is { } button) { button.Disabled = false; button.Name = "StarterBagClose"; button.TooltipText = "关闭背包 · Esc";RegisterStarterBagNavigation(button); }
             foreach (string name in new[] { "$MaIntensify", "$ma", "$hideFashion?", "$RoleModel", "$sfx", "$moneyPageObj?", "$moneyPageTgt" }) panel.SetVisible(name, false);
             foreach (var label in SourcePrefabView.Descendants(panel).OfType<Label>())
                 if (label.GetParent() is Control owner && owner.HasMeta("unity_name") && owner.GetMeta("unity_name").AsString().StartsWith('$')) SourcePrefabView.SetSourceText(label, "—");
@@ -187,10 +190,10 @@ public partial class GameUi
                 }
             }
             panel.SetText("$pageLbl", (_starterBagPage + 1).ToString());
-            var next = panel.Bind("$pageNext", () => { if (!_starterBusy && 60 + _starterBagPage * 30 < capacity) { _starterBagPage++; ShowStarterInventory(state, context); } }, "StarterBagNext");
-            var previous = panel.Bind("$pagePervious", () => { if (!_starterBusy && _starterBagPage > 0) { _starterBagPage--; ShowStarterInventory(state, context); } }, "StarterBagPrevious");
-            if (next is not null) next.Disabled = 60 + _starterBagPage * 30 >= capacity;
-            if (previous is not null) previous.Disabled = _starterBagPage == 0;
+            var next = panel.Bind("$pageNext", () => { if (!_starterBusy && CurrentStarterBag(panel,context,keyboardEpoch) && 60 + _starterBagPage * 30 < capacity) { _starterBagPage++; ShowStarterInventory(state, context); } }, "StarterBagNext");
+            var previous = panel.Bind("$pagePervious", () => { if (!_starterBusy && CurrentStarterBag(panel,context,keyboardEpoch) && _starterBagPage > 0) { _starterBagPage--; ShowStarterInventory(state, context); } }, "StarterBagPrevious");
+            if (next is not null){ next.Disabled = 60 + _starterBagPage * 30 >= capacity;RegisterStarterBagNavigation(next);}
+            if (previous is not null){ previous.Disabled = _starterBagPage == 0;RegisterStarterBagNavigation(previous);}
             // Use the retained equipment grid as a container. A text-only owned
             // item occupies the original weapon control; no Unity item icon or
             // weapon model is asserted to represent the GS 0/0/10015 reward.
@@ -205,6 +208,8 @@ public partial class GameUi
                     BindStarterItemButton(button, item, context, "StarterEquippedItem_");
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
+            RefreshStarterBagKeyboard();
+            if(located is null&&!_starterBusy)_starterBagNavigation.FirstOrDefault(b=>!b.Disabled&&b.IsVisibleInTree())?.GrabFocus();
         }
         finally { _starterRendering = false; }
     }
@@ -223,6 +228,7 @@ public partial class GameUi
     };
     private void BindStarterItemButton(Button button, StarterStoryItemState item, StarterStoryInventoryContext context, string prefix)
     {
+        var panel=_starterBagPanel;long epoch=_starterBagKeyboardEpoch;RegisterStarterBagNavigation(button);
         button.Name = prefix + item.InstanceId; button.Disabled = false; button.TooltipText = item.Name + (item.EquipmentSlot > 0 ? " · 已装备" : StarterCanEquip(item) ? " · 点击查看，右键装备" : " · 点击查看");
         int slotDepth = button.GetParent() is Control owner
             ? SourcePrefabView.Descendants(owner).OfType<CanvasItem>().Select(c => c.ZIndex).DefaultIfEmpty(button.ZIndex).Max() : button.ZIndex;
@@ -232,19 +238,24 @@ public partial class GameUi
         label.AddThemeFontSizeOverride("font_size", 28); label.AddThemeColorOverride("font_color", Ui.Gold);
         label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 4);
         button.AddChild(label); Ui.Fill(label); if(StarterVerifiedIcon(item) is not null)label.Visible=false;
-        button.Pressed += () => { if (!_starterBusy && ReferenceEquals(context, _starterInventoryContext)) OpenStarterItem(item, context); };
-        button.GuiInput += input => { if (StarterCanEquip(item) && input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && ReferenceEquals(context, _starterInventoryContext)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
+        button.Pressed += () => { if (!_starterBusy && CurrentStarterBag(panel,context,epoch)) { _starterBagDetailsReturn=button;OpenStarterItem(item, context); } };
+        button.GuiInput += input => { if (StarterCanEquip(item) && input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && CurrentStarterBag(panel,context,epoch)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
         _starterButtons.Add(button);
     }
     private void OpenStarterItem(StarterStoryItemState item, StarterStoryInventoryContext context)
     {
         if (_sourceItemTip is not null && GodotObject.IsInstanceValid(_sourceItemTip)) _sourceItemTip.QueueFree();
         var tip = SourcePrefabView.Create(_modal, "LegacyItemTips"); _sourceItemTip = tip; tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
-        bool TipCurrent() => _section=="starter-inventory"&&ModalOpen&&ReferenceEquals(context,_starterInventoryContext)&&
+        long epoch=_starterBagKeyboardEpoch;var origin=_starterBagDetailsReturn;
+        bool TipCurrent() => CurrentStarterBag(_starterBagPanel,context,epoch,true)&&
             ReferenceEquals(tip,_sourceItemTip)&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion()&&tip.IsVisibleInTree();
-        var back=tip.Bind("$closeBg",()=>{if(!TipCurrent())return;_sourceItemTip=null;tip.QueueFree();},"StarterItemDetailsBack")
+        var back=tip.Bind("$closeBg",()=>{if(!TipCurrent())return;CloseStarterBagDetails(tip,context,epoch,origin);},"StarterItemDetailsBack")
             ??throw new InvalidDataException("starter_source_item_close");
-        back.Disabled=false;back.TooltipText="返回背包（不使用或变更物品）";
+        back.Disabled=false;back.TooltipText="返回背包 · Esc（不使用或变更物品）";
+        // Only return gains keyboard access; existing use/equip actions retain their old modes.
+        foreach(var (_,b) in tip.Buttons())b.FocusMode=FocusModeEnum.None;
+        back.FocusMode=FocusModeEnum.All;back.FocusNext=back.GetPath();back.FocusPrevious=back.GetPath();
+        RefreshStarterBagKeyboard();back.GrabFocus();
         tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", item.Genre == 0 ? "装备" : item.Genre == 1 ? "药品" : "物品"); tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", (item.BagCell >= 0 ? item.Quantity : 0).ToString()); tip.SetText("$itemCount_Bank", "—");
         tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", item.Genre == 0 ? $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}" : $"数量 {item.Quantity}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
         foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
@@ -274,7 +285,7 @@ public partial class GameUi
         // Clear the local identity before notifying the controller; its local
         // close may reenter CloseModal without recursively requesting a close.
         _starterRendering = true;
-        try { _starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
+        try { RetireStarterBagKeyboard();_starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
         finally { _starterRendering = false; }
     }
     public void CloseStarterStoryLocally()
@@ -283,7 +294,7 @@ public partial class GameUi
         try
         {
             if (_section is "starter-npc" or "starter-inventory" or "starter-journal") CloseModal();
-            _starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryText = ""; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
+            RetireStarterBagKeyboard();_starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryText = ""; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
         }
         finally { _starterRendering = wasRendering; }
     }
