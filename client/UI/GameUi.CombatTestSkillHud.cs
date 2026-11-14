@@ -49,6 +49,12 @@ public partial class GameUi
             string text = skill is null ? $"快捷槽{i+1}：未绑定。点原技能按钮选择已学技能。" :
                 $"快捷槽{i+1}（主键盘{i+1}，无修饰键） · {skill.Name} {binding!.Level}级\n{CombatTestExecutionText(skill)}\n武器：{skill.WeaponRequirement}\n"+
                 (_combatTestSkillSuspended ? "等待服务器同步" : gate!.Reason)+"\n"+CombatTestIconDescription(skill);
+            // Read the existing owner/stream/rules-scoped cache only. Hovering or
+            // refreshing a slot never sends a range query and never affects Gate.
+            if (skill is not null && binding is not null)
+                text += "\n" + (CombatTestSkillsAvailable
+                    ? CombatTestSkillRangeView?.Invoke(binding.SkillId,binding.Level).Text ?? "技能范围未确认；可在技能详情查看。"
+                    : "等待当前角色技能同步；范围未确认。");
             slot.TooltipText = text;
             foreach (var button in Tree(slot).OfType<Button>()) { button.Disabled = !enabled; button.TooltipText = text; }
             var icon = CombatTestDisplayIcon(skill); SpriteIn(slot,"$Icon",icon); VisibleIn(slot,"$Icon",icon is not null);

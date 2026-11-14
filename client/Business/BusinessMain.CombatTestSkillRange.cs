@@ -32,7 +32,7 @@ public partial class BusinessMain
             return ("当前技能或等级的执行资料未确认，范围不可查询。",false);
         if(_combatTestSkillRange.Read(skillId,level) is {} entry)
         {
-            if(entry.Range is double range)return ($"{level}级：当前服务端规则范围 {range.ToString("0.###",CultureInfo.InvariantCulture)}（地图投影单位）。只读距离上限，不代表视线、路线可达或可以施放。",false);
+            if(entry.Range is double range)return ($"所选{level}级：NEW同技能规则距离上限 {range.ToString("0.###",CultureInfo.InvariantCulture)}（地图投影单位；非原版分级距离）。只读上限，不代表视线、路线可达或可以施放。",false);
             return (entry.Code=="waiting"?"正在查询当前技能范围；不是施放请求。":"本次范围查询不可用（"+entry.Code+"）；不自动重试，技能状态更新后可重新查询。",false);
         }
         bool ready=_combatTestSkillRange.CanQuery(skillId,level);
