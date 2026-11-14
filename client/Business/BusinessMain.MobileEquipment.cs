@@ -44,12 +44,24 @@ public partial class BusinessMain
         { _ui.ResetMobileEquipment(); return; }
         RefreshMobileEquipmentPresentation(owner, state);
     }
+    private bool _mobileInspectionEscapeHeld;
     private bool MobileEquipmentInput(InputEvent input)
     {
+        // Do not let a repeat of the same Escape close the bag after closing its tip.
+        if (input is InputEventKey { Keycode: Key.Escape } escape)
+        {
+            if (!escape.Pressed || !escape.Echo) _mobileInspectionEscapeHeld = false;
+            else if (_mobileInspectionEscapeHeld)
+            { GetViewport().SetInputAsHandled(); return true; }
+        }
         if (_mobile is not { EquipmentInventoryEnabled: true } ||
             input is not InputEventKey { Pressed: true, Echo: false } key || _ui.TextFocused) return false;
         if (key.Keycode == Key.Escape && _ui.MobileEquipmentOpen)
-        { _ui.ResetMobileEquipment(); GetViewport().SetInputAsHandled(); return true; }
+        {
+            if (_ui.TryCloseMobileBagInspection()) _mobileInspectionEscapeHeld = true;
+            else _ui.ResetMobileEquipment();
+            GetViewport().SetInputAsHandled(); return true;
+        }
         if (key.Keycode is not (Key.I or Key.F4)) return false;
         if (!ToggleMobileEquipment()) return false;
         GetViewport().SetInputAsHandled(); return true;

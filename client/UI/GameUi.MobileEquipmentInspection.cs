@@ -32,6 +32,14 @@ public partial class GameUi
         _mobileBagInspectionTip = null;
     }
 
+    // NEW layered Escape: use the same retirement path as the tip close button.
+    internal bool TryCloseMobileBagInspection()
+    {
+        if (!MobileBagInspectionOpen) return false;
+        CloseMobileBagInspection();
+        return true;
+    }
+
     private void CloseMobileBagInspectionFromTip(SourcePrefabView tip, long epoch)
     {
         // A late close from an older tip must not clear a replacement query or tip.
