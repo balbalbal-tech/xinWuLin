@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "kind": "compile-only integration evidence",
+  "date_utc": "2026-11-14",
+  "repository": "balbalbal-tech/xinWuLin",
+  "toolchain": {
+    "sdk": "8.0.428",
+    "target": "net8.0",
+    "reference_pack": "8.0.34",
+    "godotsharp": "4.6.3",
+    "compiler": "direct csc /noconfig",
+    "managed_heap_limit_mib": 512
+  },
+  "verification": "Independent read-only review rehashed fixed source blobs and final input manifests; did not rerun compiler or execute artifacts. Original logs and failed rounds remain retained; only hashes and sanitized outcomes are published here.",
+  "not_verified": [
+    "full Client build",
+    "native UI/layout/focus/input",
+    "resource loading",
+    "startup",
+    "network or server transactions",
+    "Main/Auth/Store runtime"
+  ],
+  "domains": [
+    {
+      "domain": "legacy skill UI",
+      "base": "7e435230",
+      "complete_production_files": 15,
+      "sources": [
+        {
+          "path": "client/Business/CombatTestSkillBook.cs",
+          "git_blob": "011ac26d2f6e18abe94d51e1c8af124531aeeb8b",
+          "sha256": "40ec7893e376582a8d00237620759f7fe3164bc101571aa97636cda1a53ac3ae"
+        },
+        {
+          "path": "client/Business/CombatTestLearnedDirectory.cs",
+          "git_blob": "6136c13b71dff50d2267a3d80e7c514dec641feb",
+          "sha256": "3ea75fff4ce57b4b8071a8a9ea51d8565ca2e102be08a43cf32f7a911008792e"
+        },
+        {
+          "path": "client/Business/OriginalSkillUiCatalog.cs",
+          "git_blob": "c5c7c6576c57d19c17619a71d4a84260d06a7179",
+          "sha256": "ba8db58621a87c3a4d8b680ce387aaca83e3abd4b0ee60bbae03e5bb29e1e620"
+        },
+        {
+          "path": "client/Business/OriginalSkillUiProjection.cs",
+          "git_blob": "095a7be4185078d2c58ff42d1baf79e195966a01",
+          "sha256": "78cf0985918ced06a886ceae930373b73205cb525d585470c5a85a1df2b76de6"
+        },
+        {
+          "path": "client/Business/SourceSkillPresentationCatalog.cs",
+          "git_blob": "fdf7ac7daa164f5b2878e992a637e43c45c5d923",
+          "sha256": "ea4bb980d9ca9038af84c7ab55c930ebb32abec862e5345b3b5e9748abd299de"
+        },
+        {
+          "path": "client/Business/CombatTestSkillIconCatalog.cs",
+          "git_blob": "0e00c7be8391065e33e3d9abf7621068beafa400",
+          "sha256": "90cff5b0d13ad6264017584e8b44c7dcc567e15b4ef202bfd498e0aad15f9fe8"
+        },
+        {
+          "path": "client/UI/GameUi.CombatTestSkills.cs",
+          "git_blob": "78872f903e7f3ed1ad51ed4a33883cc7a9488f2d",
+          "sha256": "f9a43321357ea3bcc8a8d6aecffd4c055f97d4b5bd9242aa37e9bd0464376f2f"
+        },
+        {
+          "path": "client/UI/GameUi.OriginalSkillForm.cs",
+          "git_blob": "872dc0d7ffab7c303a6a773ce54745fb61f83851",
+          "sha256": "30bde2acee067e333001bf0d2c8b9531e79373f88f0a55308fa47adeeeb2c56f"
+        },
+        {
+          "path": "client/UI/GameUi.CombatTestSkillHud.cs",
+          "git_blob": "3a2445d1e5706df680c599cb73e43f707437cc48",
+          "sha256": "b06e1da099c574ce8c31dee623b115af906b3b8c117692b622da69aa62592998"
+        },
+        {
+          "path": "client/UI/GameUi.CombatTestSkillInput.cs",
+          "git_blob": "70a9e014d768a99e24d30a280472c80e0dd72793",
+          "sha256": "8ca2ea915cb36315d683f1ba1661fafdbc1e26961ee349ca6692545848098423"
+        },
+        {
+          "path": "client/UI/GameUi.CombatTestSkillLayout.cs",
+          "git_blob": "8969e62e31847b1d1d01128bf64b576c5961bf09",
+          "sha256": "7b4726f86f73bbe63bd4207d6eb18d92aa32bc928e93e8b62f8e30460482b925"
+        },
+        {
+          "path": "client/UI/GameUi.CombatTestSkillRange.cs",
+          "git_blob": "38fe3e23edcd46eb9feb067f2e51dc0ade9a67eb",
+          "sha256": "3d49d810815162196b79c6527f9dbb3240a0b5f9192011a414a8442e32615731"
+        },
+        {
+          "path": "client/UI/GameUi.CombatTestSlotManager.cs",
+          "git_blob": "3ee8c8147e1742be3914f1157362cf5ba9c1c927",
+          "sha256": "9bd4c479106ae8abb015200d11c8ccf616852e72cfc367ab138c0717fe2a5026"
+        },
+        {
+          "path": "client/UI/GameUi.CombatTestLearnedDirectory.cs",
+          "git_blob": "c04394750a9a97f11d27cc2287da31b6871754f1",
+          "sha256": "1ea25fea9b42b51f4ffc699708c2f930141c27992dd4eae853aabc6313faa80d"
+        },
+        {
+          "path": "client/UI/CombatTestSkillIcons.cs",
+          "git_blob": "783ac1629f6f45c4eb71038f068c42e2606f52f6",
+          "sha256": "313b32ed562ddaa895c3ce481f82a52d8c050673fe84ee74a5e828f3f1a40c60"
+        }
+      ],
+      "final_input_hash_count": 18,
+      "input_hash_scope": "production and C# fixtures only; not SDK/reference binaries",
+      "final_inputs_manifest_sha256": "1f94b0d1719eccb940a918319a962d93167b60fe97d3a06d141cb723a5c7c5bf",
+      "rounds": [
+        {
+          "round": "checks",
+          "result": {
+            "start": "2026-11-14T06:34:14.610235+00:00",
+            "end": "2026-11-14T06:34:15.787436+00:00",
+            "exit": 0,
+            "artifactExecuted": false
+          },
+          "result_sha256": "733b4f7f8fece52ffe18e8d6afd4dbe4d7c25bf35fab91b28d6c0fb7d90935cc",
+          "logs_sha256": {
+            "integration.log": "b1c6a401250fc719a4133ac9192838837699fb6874f9ceca4f8ce20ca9ef7e56"
+          },
+          "note": "exit 0; two warnings in OuterFacade (CS0067, CS0414). No process-group census was recorded in this runner."
+        }
+      ],
+      "facades": "SourcePrefabView, SourceScrollRegion, SourceIcons/image, unrelated GameUi owner/drawing/panel state and narrow shared snapshot DTOs. Actual catalog code compiled; no resources loaded."
+    },
+    {
+      "domain": "ordinary bag UI",
+      "base": "6d0c5ec0",
+      "complete_production_files": 22,
+      "sources": [
+        {
+          "path": "client/Business/OrdinaryCraftingProductLocator.cs",
+          "git_blob": "51e60a1a398bfe16213feb1f04240d51f44854c4",
+          "sha256": "bdf32ce8ced81e442b6b7b3f8d22d0549230b30a38042c5f828e7f6f173b87ab",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/Business/OrdinaryCraftingQueue.cs",
+          "git_blob": "4db3cd2d1e7fef79aca8d4c169a297e9f2255f4e",
+          "sha256": "08fe1750241b90080264444dc878520138018600aed82cf0fa2490bd371b5511",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/GameUi.StarterBagKeyboard.cs",
+          "git_blob": "32088e8cd8b84a4cce58ea4b489dd1ebdf598aa2",
+          "sha256": "fabb79163eea58f0c5f21dc729349c8a52eb9269546fbf20ba3e9e0b2227035d",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/GameUi.StarterBagSearch.cs",
+          "git_blob": "45654b86813b53a068d0d695418c1c59042c4a29",
+          "sha256": "b2a2c923a4b1616f445ee4f9ee71068b6322b329d463a1e6984d4fdacff94518",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/GameUi.StarterStory.cs",
+          "git_blob": "0539220395a15ea9a5dadd5c53cef8cc44eb9dd4",
+          "sha256": "b9268af334cb5f82025bdbbbaf7a3d1c8a7a59bf31c06dddaf6014a32d58be39",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourceFonts.cs",
+          "git_blob": "b11de0f770e8007ba8cba73e529e014ec504edab",
+          "sha256": "15d32ce9cf18d9e6bfab159960ae80f495b8bea09348087df1b52303d5d3aff0",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourceIcons.cs",
+          "git_blob": "6c36d8ba8ab1d3c4d30a364a114c0c025b3be4c5",
+          "sha256": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourcePrefabView.Construction.cs",
+          "git_blob": "a5cf15ba7318d049a66fba10c9dde78853385c0a",
+          "sha256": "e4b072c9c95ab5ab3fa2bac8a2757752ca6f4021b6fed3607c215f72f4a4ff8e",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourcePrefabView.Layout.cs",
+          "git_blob": "2054e9b26c255c79d9e4da8346dd32b017468aef",
+          "sha256": "1fa289fe1cef307517dc4a40ea0edd5460e7bf53b775ee206469cb1e6a573779",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourcePrefabView.cs",
+          "git_blob": "3b2a7dce47c611e0862291c92b90563c3f936f33",
+          "sha256": "fa7c618280706853db0427ad877e7949f69f79fbcaec886d961f23772471145b",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourceScrollRegion.ButtonDrag.cs",
+          "git_blob": "e4dd7bf2394656013a9690d09da69fb7d0cc9e56",
+          "sha256": "bba0bc1caf489f4f8ad4a23a6976cadca7d3db0dfd5821fe4ac269fd0198b4aa",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourceUiPngInput.cs",
+          "git_blob": "607fcf8814235e0ad0c1984d77d06f5a27c397c2",
+          "sha256": "9907e5254db7f281c4cd21fb5fea62d830cfd16d8ff423a8eb2d372f9497ef53",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/SourceUiResourceAssets.cs",
+          "git_blob": "b777f420184de098c48fcc77be3c9cce8e4af00f",
+          "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/StarterBagEscapeGate.cs",
+          "git_blob": "8c5db8675bbc18b5f8cfcd796afefcbeca3f1df5",
+          "sha256": "66d3e71113d86f33e794684cc44a249fb7f2b826f339380eb0d11c7ccdac0519",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/StarterBagSearch.cs",
+          "git_blob": "5de7510af1fe96bb4ceaad1cf6bc22d6ccd8ebde",
+          "sha256": "cabd4e36a8c5056017a78b64a619f80bffb6187e2ae1e738d0b29b3f0065cde4",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "client/UI/Ui.cs",
+          "git_blob": "3f8aea031721c85f9cdb727eab2deaadceeed18b",
+          "sha256": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "shared/OrdinaryCraftingProtocol.cs",
+          "git_blob": "1c09e05133de8431c6cd696073bd9773e84cfac3",
+          "sha256": "6c041f8c8098d1026a2dd4bac070fe64e9775f8cba5589d5335f6c1a76e9a96a",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "shared/OrdinaryStorageNpcIdentity.cs",
+          "git_blob": "93a46b95a333518c1c934cec28cf4dd5bb16387f",
+          "sha256": "ef578c1b44456dc618e87ab8d937575d380fcf083381244cf46a4389f9200e2b",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "shared/Protocol.cs",
+          "git_blob": "50ed75bbf35657023e9c175338e3643703b3afce",
+          "sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3",
+          "compiled_complete_file": false
+        },
+        {
+          "path": "shared/Quest283Protocol.cs",
+          "git_blob": "c61060c882c1f0d5f724f5a6c610d505dc62fb74",
+          "sha256": "c13a9ca3c96d0d5df3dd46b67932511f49bdd6cc9b8b42748e911724678d2078",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "shared/Quest283StoryBridge.cs",
+          "git_blob": "9b0d842e7b501a54a179334b0f8bb2b8c3ca1a90",
+          "sha256": "d0f7d5bb641078a595f7017659b834b1fb76e80796a5d529d81b2033abf46b4a",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "shared/StarterStoryProtocol.cs",
+          "git_blob": "ec4b7947f6c713d4140f52e2ac27247e7c2c4f74",
+          "sha256": "76d6d9b1edf6994c5de45be03c027c0aa38062a051be4b61f0b2a7472308e601",
+          "compiled_complete_file": true
+        },
+        {
+          "path": "shared/TaskJournalProtocol.cs",
+          "git_blob": "3319a295a58df7f0b8ee222a6f2c471a93761766",
+          "sha256": "77e4ba9dc7fd64d3bdce6d126fbdba2c58ea30485c72e8dee69041d549123cd4",
+          "compiled_complete_file": true
+        }
+      ],
+      "extracted_declarations": [
+        "Versioned",
+        "Vec3",
+        "AdventureVisibleNpc"
+      ],
+      "final_input_hash_count": 193,
+      "input_hash_scope": "recorded full compilation inputs",
+      "final_inputs_manifest_sha256": "8a4f248b1aa7320ed5bdccdae36fbccfcfc1a6707ed0d5321a9821af78e10ddd",
+      "rounds": [
+        {
+          "round": "checks",
+          "result": {
+            "elapsed_seconds": 0.723287098999208,
+            "stages": [
+              {
+                "stage": "compile-api",
+                "exit_code": 1,
+                "timeout": false,
+                "leader_reaped": true,
+                "group_remaining": []
+              }
+            ],
+            "scope": "full StarterStory+Keyboard+Search, actual helpers/DTO/SourcePrefab/Ui; external seams; compile-only no native/Store/Main/Auth"
+          },
+          "result_sha256": "c0436d9a4faa8763bf8e1d4e6f8ec0805799e834e272da4ac5f106a842b407fd",
+          "logs_sha256": {
+            "compile-api.stdout.log": "6a8d369f9cd91ff439806808caf2a7cc355eb8302507be14c635f56b0f49f99c",
+            "compile-api.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "note": "failed: missing Vec3 and AdventureVisibleNpc dependency declarations"
+        },
+        {
+          "round": "checks2",
+          "result": {
+            "elapsed_seconds": 0.975843033998899,
+            "stages": [
+              {
+                "stage": "compile-api",
+                "exit_code": 1,
+                "timeout": false,
+                "leader_reaped": true,
+                "group_remaining": []
+              }
+            ],
+            "scope": "full StarterStory+Keyboard+Search, actual helpers/DTO/SourcePrefab/Ui; external seams; compile-only no native/Store/Main/Auth"
+          },
+          "result_sha256": "ea9d64dba69ce2bff6e07afdd698a6b7c47563612a99d32e3d619e2579388fad",
+          "logs_sha256": {
+            "compile-api.stdout.log": "f06bdde52b85a2f9f447068d2313410411bef8078578f8ee17d5682f9b75e35e",
+            "compile-api.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "note": "failed: missing OrdinaryCraftingProductLocation dependency"
+        },
+        {
+          "round": "checks3",
+          "result": {
+            "elapsed_seconds": 1.0750228649994824,
+            "stages": [
+              {
+                "stage": "compile-api",
+                "exit_code": 0,
+                "timeout": false,
+                "leader_reaped": true,
+                "group_remaining": []
+              }
+            ],
+            "scope": "full StarterStory+Keyboard+Search, actual helpers/DTO/SourcePrefab/Ui; external seams; compile-only no native/Store/Main/Auth"
+          },
+          "result_sha256": "dcc21e02f8cb7e3553a87e1fdbd3dc01654fdf29bb5c4beb13399513582ac831",
+          "logs_sha256": {
+            "compile-api.stdout.log": "7e68f4cd6e58bb7af8f45b9b4a5971748c396d121a2f1fd1b19975a8bfe79ec1",
+            "compile-api.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "note": "exit 0; six warnings confined to UiFacade. Production unchanged between closure repairs."
+        }
+      ],
+      "facades": "Other GameUi domains/owner, growth/life-skill/role preview, journal/Quest283 capabilities, ordinary combat/actor and optional DTOs, AssetFile validation. Actual Ui and SourcePrefab core/layout/construction compile; extracted leaves do not constitute full Protocol/AdventureProtocol compilation."
+    },
+    {
+      "domain": "NPC task UI",
+      "base": "c9bb27c9",
+      "complete_production_files": 29,
+      "sources": [
+        {
+          "path": "shared/New_ConfiguredCombatProtocol.cs",
+          "git_blob": "5c1c0da6b0b33b2f450798c1166cec42e55378d0",
+          "sha256": "e9a8fbae96ff68f21ddc6ba03f09cffd261e202952a77786ce9da03fbf32d4c7"
+        },
+        {
+          "path": "shared/New_ConfiguredGuide1203Protocol.cs",
+          "git_blob": "45e3f8b69d963647ce7f2ee98a6403d7a973b20a",
+          "sha256": "7a091ff14501304c88ae864ca31b49ff7af1b5ca0d1ea7d341f468a935374121"
+        },
+        {
+          "path": "shared/New_FieldWindupFeedback.cs",
+          "git_blob": "8b3ede043ccd9fa287ec4c5d50763685f5e35e84",
+          "sha256": "08e3c62c106b50a410d44c9b0e1804ce09ffd8df33eaccecf70b9c4b42822cc0"
+        },
+        {
+          "path": "shared/New_ConfiguredAll31CombatProtocol.cs",
+          "git_blob": "b6bbf3672eb47a5c2c3361b99ff92b83424dd66b",
+          "sha256": "3496572f7b748b2ed04e979fff6e620e7861364f02c41ada987fb52a334cf09a"
+        },
+        {
+          "path": "shared/New_ConfiguredQuest1201Protocol.cs",
+          "git_blob": "37f02bd7f0c6e47d6c7b7ba6ec41b54a1a172bb2",
+          "sha256": "5266352323e7374381acb435358ae8048dba005a9f3cf00dec928cfbca646f7d"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.ConfirmedTaskRecords.cs",
+          "git_blob": "0ad65cffb903c14b4f6ca4970923b7d191b86794",
+          "sha256": "a4e4e2c5f27d57ed08b7a71ba0e2124af3c50d327e4b420fd12d49a567c2b004"
+        },
+        {
+          "path": "client/Business/New_ConfiguredQuest1202Projection.cs",
+          "git_blob": "1992219dc8612cb0c0cadf65c78fabd21db9586a",
+          "sha256": "90a941d41aff6e1da6997eb5add17993f50620544d20bea761458ce0608cc38d"
+        },
+        {
+          "path": "client/Business/New_ConfiguredGuide1203ClientState.cs",
+          "git_blob": "fad13b709b84980b97ab3e6bdad0327a2c4de9fe",
+          "sha256": "4ccc580af1a79d87dd126c1bc30284ade6b3075b7b3788c8ee3a715e4044fd26"
+        },
+        {
+          "path": "client/Business/New_ConfiguredQuest1201Client.cs",
+          "git_blob": "a788d50ada718c3fb505c91a516523b2add74df4",
+          "sha256": "510bec121b9142f7f8b8e74d63f6534f6f07854fa15a5f5a40bf25e7110386c5"
+        },
+        {
+          "path": "client/Business/New_ConfiguredGuide1203Client.cs",
+          "git_blob": "5b26715c42d04bf3b722977e665b5d9e2a6b7107",
+          "sha256": "acaea007fcdf3b53d7b1eb010b7b5e5f67d3aa3cf5805dbaa052d59a92f1794c"
+        },
+        {
+          "path": "client/Business/New_ConfiguredQuest1202Client.cs",
+          "git_blob": "25a4587425368dd4b9e60c0cf5af7beeafd9b15e",
+          "sha256": "9dfdc8b88cc5001984fa2d8c672e7440bb6a847b494188f3b576fb652fbd8b79"
+        },
+        {
+          "path": "client/UI/NewQuest1201TaskFormAdapter.cs",
+          "git_blob": "7e4b630fcce9b424962cb82f2965eafddfa91bb9",
+          "sha256": "c8761e175df4fc1dba6fde0d8834c6527c97a1644a3bf4e3330a203afa3ab252"
+        },
+        {
+          "path": "client/UI/NewQuest1202ConfirmedProgress.cs",
+          "git_blob": "07f700ae7dfafb5c259220e042a14b38a75a3fc0",
+          "sha256": "777ab942b62eca19364c26163805a4394a1d8646c0d082041396e47fd66a251e"
+        },
+        {
+          "path": "client/UI/NewConfirmedTaskRecordsView.cs",
+          "git_blob": "a58a1ca26fd88fd2b1b9a91b3ba8854e29be68d6",
+          "sha256": "11c03b8396c39a4086bb2527a6a091b2870817e5a54c8856e40ae1929396281c"
+        },
+        {
+          "path": "client/UI/NewQuest1201ViewModel.cs",
+          "git_blob": "5824701d2bdf9e5d25bff757f0da81c91c6a8780",
+          "sha256": "7baf71c954114c7cc65aaea74fb7e55a47981708f058dc3aaca7adf229012198"
+        },
+        {
+          "path": "client/UI/NewQuest1203ExploreEntry.cs",
+          "git_blob": "c9e274095f2fa6659d555e67b439665b1fb481d9",
+          "sha256": "2cb2de6939f0f803233593fa52294889104ee98a0b4da94cac45830e8ec26151"
+        },
+        {
+          "path": "client/UI/NewQuest1203UnifiedView.cs",
+          "git_blob": "0bb707afa8cd31097ff7b5aa066178c0d996761f",
+          "sha256": "df5157941fc01de011c624d0fddd6d09afbdeea5c1c87c69c18858b86056c709"
+        },
+        {
+          "path": "client/UI/NewQuest1201ConditionModel.cs",
+          "git_blob": "eae9836cbca9fbefeb13a9bb0780fce327eff235",
+          "sha256": "f4e5af8416ce14c99d8c76ea15ca84820751ecf42dd08b29df530f6bc487da0f"
+        },
+        {
+          "path": "client/UI/NewQuest1201ConditionDialogueView.cs",
+          "git_blob": "805344358f2f0e3671e7522dca4cc8cec3a78c02",
+          "sha256": "3f9d181a90bb7712258dda805a94eacf4ee0e4e0b9480be4ac363624bc689168"
+        },
+        {
+          "path": "client/UI/NewQuest1202ViewModel.cs",
+          "git_blob": "17900495873748cc27facb58eb6284415ac76f47",
+          "sha256": "80d52722b8697f3ac403bf66da215777c76cd8adc3a054b33cb2573753cb34fd"
+        },
+        {
+          "path": "client/UI/NewQuest1203ViewModel.cs",
+          "git_blob": "df08bad8bb36cf9114514ba15056443c5f9e85bf",
+          "sha256": "154f9fea988779582fea3c542aeeb612341cd33e6c6bd1a33ffb1e7554b8735a"
+        },
+        {
+          "path": "client/UI/NewConfirmedTaskRecords.cs",
+          "git_blob": "3d9268288bc8cb81f925a4c793ee5e60b929583e",
+          "sha256": "862c7ca8f425e32d7641632ee46089b26ebfbfdbf70a482fee5d99e97c8fc2d9"
+        },
+        {
+          "path": "client/UI/NewSourceTaskFormContract.cs",
+          "git_blob": "224022ec5cfc7538384dabf9de62efa0c9664e58",
+          "sha256": "6f305fd0de5249c1d6ff802281479b1c73d66f3f7bdaeeb89f310f8606c76aba"
+        },
+        {
+          "path": "client/UI/NewQuest1202TaskFormAdapter.cs",
+          "git_blob": "0bfdebe5ed8b33226dce190192c678d9c5743e39",
+          "sha256": "8ae4cef72b628ae60107aa3b1f8b675168613898d82c656aa375246f82cb6cf4"
+        },
+        {
+          "path": "client/UI/NewQuest1201UnifiedView.cs",
+          "git_blob": "0f3c26bde1129a00e2683a0dfb36bea699aacef5",
+          "sha256": "13a0cca2098682063c2c413908de8c781dc627c134b8b9f5f9810ef83546542b"
+        },
+        {
+          "path": "client/UI/NewSourceTaskFormView.cs",
+          "git_blob": "b1423d3f022cb1a7a97778ee5785c81dcde50666",
+          "sha256": "7a92ba145a31e1a1e5bd077ac01ec7c81de5a0bd2ada225d535b5c99e58bdd03"
+        },
+        {
+          "path": "client/UI/NewQuest1202UnifiedView.cs",
+          "git_blob": "8da9bcaaa6d604f60a90a26b793593104900ebe0",
+          "sha256": "c918527d56534612be10bbafa88215afdcbd598e2000ac112974aebdeb78d8ad"
+        },
+        {
+          "path": "client/UI/NewQuest1203TaskFormAdapter.cs",
+          "git_blob": "df3460d3ba4ff32264bb5399ba756c5ff8dc5d9d",
+          "sha256": "4ab86153fe2e6ff5f6edae55e0eb3b3e8b719db728210e4d986c68edd2dfb909"
+        },
+        {
+          "path": "client/UI/NewSourceTaskContinuationDisplay.cs",
+          "git_blob": "6ae4ab4d17a30ce6c2c4226bd56fcf178b0ec89e",
+          "sha256": "5cc98114b66c7a4f865e4bdde6f03405ae616835cb80b2f43add083b68275304"
+        }
+      ],
+      "extracted_classes": [
+        "SourceScrollRegion",
+        "SourceDepthButton"
+      ],
+      "extracted_classes_sha256": "dbb91db58a15cbdcf0b3300dac3f519bc4c9f302992916f71a981385198e08e6",
+      "final_input_hash_count": 199,
+      "input_hash_scope": "recorded full compilation inputs",
+      "final_inputs_manifest_sha256": "27792beef718e063323fcc36c6af4e722c0d646efaf796a8fc52c6938b68c2ab",
+      "rounds": [
+        {
+          "round": "checks",
+          "result": {
+            "elapsed_seconds": 0.9712516580002557,
+            "stages": [
+              {
+                "stage": "compile",
+                "exit_code": 1,
+                "timeout": false,
+                "leader_reaped": true,
+                "group_remaining": []
+              }
+            ],
+            "scope": "28 remote-blob-verified task sources plus exact scroll/depth classes; resource construction, world DTO/context and Main outer facade; compile only, no Main execution/native/network/Auth/Store"
+          },
+          "result_sha256": "7f27d19a0f6ffa3ea5f7919b617cde03102c6406387da0f6c39d78cb7ae06dab",
+          "logs_sha256": {
+            "compile.stdout.log": "54e295b64e8e414822f16aee1ee122c0c2f8945b72b3dc171f3e925913cc2f3a",
+            "compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "note": "failed: actual INewSourceTaskContinuationDisplay omitted"
+        },
+        {
+          "round": "checks2",
+          "result": {
+            "elapsed_seconds": 1.0252393900009338,
+            "stages": [
+              {
+                "stage": "compile",
+                "exit_code": 0,
+                "timeout": false,
+                "leader_reaped": true,
+                "group_remaining": []
+              }
+            ],
+            "scope": "29 remote-blob-verified task sources plus exact scroll/depth classes; resource construction, world DTO/context and Main outer facade; compile only, no Main execution/native/network/Auth/Store"
+          },
+          "result_sha256": "a023c42b8aab97a03a459e39ac363ab8080f1b88a6335abb2fffcb8bb988402b",
+          "logs_sha256": {
+            "compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "note": "exit 0; stdout/stderr empty; actual continuation interface added, blob 6ae4ab4d17a30ce6c2c4226bd56fcf178b0ec89e"
+        }
+      ],
+      "facades": "Resource construction, world DTO/context and Main observation outer fields. Actual Main record-subscription partial compiled, not the large Main body. No output loaded."
+    }
+  ]
+}
