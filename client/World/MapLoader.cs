@@ -98,6 +98,8 @@ public partial class MapLoader : Node3D
         InstallPreparedNative(root,rendering.RootElement,cpu,new NewNativeMapHeader(preparedMapId,preparedMapName,preparedDisplayName,preparedCameraSize,preparedSourceSpriteCount,preparedSourceTileCellCount,preparedVisibleTileCellCount,preparedTilemapCount),configuredWorld);
     }
     private void InstallPreparedNative(JsonElement root,JsonElement renderingRoot,NewMapCpuPreparation cpu,NewNativeMapHeader h,bool configuredWorld)
+    { foreach(var ignored in InstallPreparedNativeSteps(root,renderingRoot,cpu,h,configuredWorld,false)){} }
+    private IEnumerable<int> InstallPreparedNativeSteps(JsonElement root,JsonElement renderingRoot,NewMapCpuPreparation cpu,NewNativeMapHeader h,bool configuredWorld,bool staged)
     {
         int preparedMapId=h.Id;string preparedMapName=h.Name,preparedDisplayName=h.DisplayName;float preparedCameraSize=h.CameraSize;
         int preparedSourceSpriteCount=h.Sprites,preparedSourceTileCellCount=h.SourceCells,preparedVisibleTileCellCount=h.VisibleCells,preparedTilemapCount=h.Tilemaps;
@@ -110,6 +112,7 @@ public partial class MapLoader : Node3D
         // Commit only after all identity and CPU navigation/ground preparation succeeds.
         // Texture upload and mesh construction below are deliberately not transactional.
         UnloadMap();
+        if(staged)_stagedResourceOwnership=true;
         MapId = preparedMapId;
         MapName = preparedMapName;
         DisplayName = preparedDisplayName;
@@ -132,40 +135,48 @@ public partial class MapLoader : Node3D
                 var bytes = configuredWorld ? ReadConfiguredWorldAsset(path) : Godot.FileAccess.GetFileAsBytes(path);
                 using var img = new Image();
                 if (img.LoadPngFromBuffer(bytes) != Error.Ok) throw new InvalidOperationException("PNG decode failed: " + path);
-                _textures.Add(texture.Name, ImageTexture.CreateFromImage(img));
+                var created=ImageTexture.CreateFromImage(img);
+                if(staged)_stagedOwnedTextures.Add(created);
+                _textures.Add(texture.Name, created);
             }
             else
             {
                 // Standard Godot PCK exports may keep the imported .ctex and remap only.
                 var imported = ResourceLoader.Load<Texture2D>(path);
                 if (imported is null) throw new InvalidOperationException("Map texture is missing from export: " + path);
+                // Cached imported wrappers are borrowed, not independently disposable.
                 _textures.Add(texture.Name, imported);
             }
+            yield return 1; // One texture; not a time bound.
         }
         // Consume the already validated snapshot; do not reread or recheck the file.
         {
-            AddSourceRenderers(renderingRoot);
+            foreach(var unit in AddSourceRendererSteps(renderingRoot,staged))yield return unit;
             AddNativeNavigationCollision();
+            yield return 1;
             GD.Print($"MAP_LOADED id={MapId} sprites={SourceSpriteCount} batches={BatchCount} textures={_textures.Count} native_polygons={_navigation.PolygonCount} exact_source_geometry=true");
-            return;
+            yield break;
         }
     }
 
     public void UnloadMap()
     {
+        ForgetStagedRenderOrder();
         foreach (Node child in GetChildren()) { RemoveChild(child); child.Free(); }
         ReleaseManagedResources();
         _navigation = null; _experimentalRoad = null; _roadPresentation = null; _sourceGround = null; _navVertices = Array.Empty<Vector2>(); _navIndices = Array.Empty<int>();
         _sourceAnimations.Clear(); MapId = 0; BatchCount = 0; LoadedTilemapBatchCount = 0;
     }
 
-    public override void _ExitTree() => ReleaseManagedResources();
+    public override void _ExitTree() { ForgetStagedRenderOrder(); ReleaseManagedResources(); }
 
     private void ReleaseManagedResources()
     {
         foreach (var mesh in _meshes) mesh.Dispose();
         foreach (var material in _materials) material.Dispose();
-        foreach (var texture in _textures.Values) texture.Dispose();
+        if(_stagedResourceOwnership){foreach(var texture in _stagedOwnedTextures)texture.Dispose();}
+        else foreach (var texture in _textures.Values) texture.Dispose();
+        _stagedOwnedTextures.Clear();_stagedResourceOwnership=false;
         _textures.Clear(); _meshes.Clear(); _materials.Clear(); _sourceAnimations.Clear(); _animationTime = 0;
     }
 
@@ -215,6 +226,8 @@ public partial class MapLoader : Node3D
     }
     private readonly List<SourceAnimation> _sourceAnimations = new();
     private void AddSourceRenderers(JsonElement root)
+    {foreach(var ignored in AddSourceRendererSteps(root,false)){} }
+    private IEnumerable<int> AddSourceRendererSteps(JsonElement root,bool staged)
     {
         if(root.GetProperty("schemaVersion").GetInt32()!=1)throw new InvalidDataException("Unsupported source rendering schema");
         var meshData=root.GetProperty("meshes");var sourceMaterials=root.GetProperty("materials");
@@ -239,7 +252,7 @@ public partial class MapLoader : Node3D
             {
                 var c=geometry.Colors;var colors=new Color[c.Length/4];for(int i=0;i<colors.Length;i++)colors[i]=new(c[i*4],c[i*4+1],c[i*4+2],c[i*4+3]);arrays[(int)Mesh.ArrayType.Color]=colors;
             }
-            var mesh=new ArrayMesh();mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles,arrays);mesh.SurfaceSetMaterial(0,material);meshCache[key]=mesh;_meshes.Add(mesh);return mesh;
+            var mesh=new ArrayMesh();if(staged)_meshes.Add(mesh);mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles,arrays);mesh.SurfaceSetMaterial(0,material);meshCache[key]=mesh;if(!staged)_meshes.Add(mesh);return mesh;
         }
         BatchCount=0;LoadedTilemapBatchCount=0;
         foreach(var draw in root.GetProperty("draws").EnumerateArray())
@@ -250,13 +263,14 @@ public partial class MapLoader : Node3D
             var basis=new Basis(new Vector3(m[0].GetSingle()*fx,m[4].GetSingle()*fx,-m[8].GetSingle()*fx),new Vector3(m[1].GetSingle()*fy,m[5].GetSingle()*fy,-m[9].GetSingle()*fy),new Vector3(-m[2].GetSingle(),-m[6].GetSingle(),m[10].GetSingle()));
             var instance=new MeshInstance3D{Name="Source_"+draw.GetProperty("id").GetInt64()+"_"+BatchCount,Mesh=MakeMesh(draw.GetProperty("mesh").GetString()!,materialId,rendererTint),Transform=new Transform3D(basis,new Vector3(m[3].GetSingle(),m[7].GetSingle(),-m[11].GetSingle())),CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
             AddChild(instance);
-            SourceRenderOrder.Track(instance,draw.GetProperty("layer").GetInt32(),draw.TryGetProperty("sourceOrder",out var authoredOrder)?authoredOrder.GetInt32():draw.GetProperty("order").GetInt32(),sourceMaterials.GetProperty(materialId).GetProperty("queue").GetInt32(),draw.GetProperty("worldZ").GetSingle(),null,draw.TryGetProperty("sortPoint",out var sortPoint)&&sortPoint.GetInt32()==0);
+            TrackNativeRenderer(staged,instance,draw.GetProperty("layer").GetInt32(),draw.TryGetProperty("sourceOrder",out var authoredOrder)?authoredOrder.GetInt32():draw.GetProperty("order").GetInt32(),sourceMaterials.GetProperty(materialId).GetProperty("queue").GetInt32(),draw.GetProperty("worldZ").GetSingle(),null,draw.TryGetProperty("sortPoint",out var sortPoint)&&sortPoint.GetInt32()==0);
             if(draw.TryGetProperty("animation",out var animation))
             {
                 var clip=root.GetProperty("animations").GetProperty(animation.GetString()!);var frames=clip.GetProperty("frames").EnumerateArray().ToArray();
                 _sourceAnimations.Add(new SourceAnimation{Instance=instance,Frames=frames.Select(f=>MakeMesh(f.GetProperty("sprite").GetString()!,materialId,rendererTint)).ToArray(),Times=frames.Select(f=>f.GetProperty("time").GetSingle()).ToArray(),Duration=clip.GetProperty("duration").GetSingle(),Speed=clip.GetProperty("speed").GetSingle(),Loop=clip.GetProperty("loop").GetBoolean()});
             }
             if(draw.GetProperty("kind").GetString()=="tilemap")LoadedTilemapBatchCount++;BatchCount++;
+            yield return 1; // One draw, including its animation frames; no frame-time guarantee.
         }
         AddChild(new SourceRenderOrder{Name="SourceRendererOrdering"});
         GD.Print($"MAP_SOURCE_RENDERERS draws={BatchCount} tiles={LoadedTilemapBatchCount} frames={meshCache.Count} materials={materialCache.Count} animations={_sourceAnimations.Count} instance_uniforms=0");

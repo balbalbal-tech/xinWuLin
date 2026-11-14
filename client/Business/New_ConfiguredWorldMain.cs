@@ -295,7 +295,7 @@ public partial class NewConfiguredWorldMain:Node
         if(nextPage==pages)
         {
             if(roster.Count>NewConfiguredPopulationContract.MaximumEntitiesPerMap||roster.Select(e=>e.Entity.EntityId).Distinct().Count()!=roster.Count||portals.Select(p=>p.Portal.Key).Distinct().Count()!=portals.Length)throw new InvalidDataException("configured_world_roster_duplicate");
-            if(TryStartNativeMapLoading(page,prepared=>Mount(prepared)))return;
+            if(TryStartNativeMapLoading(page,prepared=>Mount(prepared),staged=>Mount(staged:staged)))return;
             Mount();
         }
         _ =AcknowledgeRoster(page);
@@ -332,23 +332,28 @@ public partial class NewConfiguredWorldMain:Node
   catch(Exception gracefulError)
   {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_AcknowledgeRoster_failed:"+gracefulError.GetType().Name);throw;}
  }
-    private void Mount(NewPreparedNativeMap? prepared=null)
+    private void Mount(NewPreparedNativeMap? prepared=null,MapLoader.NewStagedNativeInstallation? staged=null)
     {
         if(position is null||!playable.Contains(position.ClientMapId))throw new InvalidDataException("configured_world_assets_not_admitted");
         var row=configuration!.Maps.Single(m=>m.ClientMapId==position.ClientMapId);
         NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,options!.NavigationUse);
-        var candidate=new Node3D{Name="ConfiguredWorld_"+row.ClientMapId,Visible=false};AddChild(candidate);
+        if(prepared is not null&&staged is not null)throw new InvalidDataException("map_install_duplicate_source");
+        var candidate=staged?.TakeRoot()??new Node3D{Name="ConfiguredWorld_"+row.ClientMapId,Visible=false};
+        try{AddChild(candidate);}catch{try{if(staged is not null)staged.Loader.UnloadMap();}finally{candidate.Free();}throw;}
         try
         {
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
             string? expectedNavigationIdentity=null;
             if((options.All31CombatEnabled||options.SourceContracts is not null)&&!navigationIdentities.TryGetValue(row.ClientMapId,out expectedNavigationIdentity))throw new InvalidDataException("configured_world_navigation_identity_missing");
-            var loader=new MapLoader();candidate.AddChild(loader);
+            var loader=staged?.Loader??new MapLoader();if(staged is null)candidate.AddChild(loader);
+            if(staged is not null&&(!ReferenceEquals(loader.GetParent(),candidate)||!staged.Matches(row.ResourceDirectory+"/map.json",expectedNavigationIdentity)))throw new InvalidDataException("staged_map_mount_identity");
             if(row.ExperimentalNavigation is not null)
-            {if(prepared is not null)throw new InvalidDataException("map_preparation_native_only");loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);}
+            {if(prepared is not null||staged is not null)throw new InvalidDataException("map_preparation_native_only");loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);}
+            else if(staged is not null){/* Resources already built; registration waits until final mount. */}
             else if(prepared is not null)loader.InstallConfiguredNative(prepared,row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
             else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
             loader.ResetConfiguredRoadPresentation(position.X,position.Z);
+            if(staged is not null)loader.ActivateStagedRenderOrder();
             var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,OrdinaryHeroDisplayName,Colors.White);else avatar.Initialize(1,OrdinaryHeroDisplayName,TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,true);
             var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);
             long epoch=position.MapEpoch;
@@ -357,6 +362,7 @@ public partial class NewConfiguredWorldMain:Node
                 portals.Select(s=>{var p=s.Portal;var source=roster.FirstOrDefault(e=>e.Entity.IsPortal&&e.Entity.SourceId==p.SpawnId)?.Entity;return new NewConfiguredPortalPresentation(p.Key,p.SourceClientMapId,p.SpawnId,p.PrototypeId,p.Name,p.X,source?.Y??0,p.Z,source?.Heading??0,p.TargetClientMapId,s.Available,s.Code);}),
                 expected=>!exiting&&position?.MapEpoch==expected);
             var cam=new Camera3D{Name="ConfiguredWorldCamera",Projection=Camera3D.ProjectionType.Orthogonal,Size=loader.CameraSize,Near=.001f,Far=20.001f,RotationDegrees=new Vector3(-90,0,0),Current=true,Position=avatar.Position+new Vector3(0,14.001f,0)};candidate.AddChild(cam);
+            if(staged is not null)candidate.ProcessMode=ProcessModeEnum.Inherit;
             world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;mapFacingMountedMap=row.ClientMapId;candidate.Visible=true;ready=true;
             if(options.All31CombatEnabled)BindAll31Map();
             if(options.CombatEnabled){if(CombatContext is not { } context||combatRegistry is null)throw new InvalidDataException("combat_mount_inputs");combatClient.Bind(context,combatRegistry,roster);view.AdmitNewCombatTargets(combatRegistry.Rows.Keys.ToArray());combatPendingAt=combatClock.GetTimestamp();}

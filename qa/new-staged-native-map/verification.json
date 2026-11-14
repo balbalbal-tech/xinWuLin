@@ -1,0 +1,77 @@
+{
+  "base": "04fe27af26e769c0c00774b4de747d090c6daa35",
+  "production": [
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "blob": "288b92d78036c13482ea5871277d2374104ebc2c",
+      "sha256": "3a74bae1670f3e99ab694c249d7b4715b34739dd5e7c320f4b674d7618f0d87f",
+      "before_blob": "4580fe8a9823751126a4a3ae3080f1d6443de612"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "blob": "f9bc2dae69d06ee344a6a90780579366924686de",
+      "sha256": "50b4a56230ea3f5ac20f9087ef7435f6da6429ac02a9cb096e187dabadcce31a",
+      "before_blob": "7f9c9b09166b58723cde1935a8665a06b0dfd596"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.MapLoading.cs",
+      "blob": "bed498f68ab71230da93ed6faa226eb33ddd5958",
+      "sha256": "fda74ce5299498a74e20be6ee5e66343d5569fc5bccddd05f20f18549dd18653",
+      "before_blob": "ad7f43636474bc20ed330ed84f1ef8e059eb570e"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "blob": "f9bdb21f870fe9a89bb7ba29ee0c70b5d5463981",
+      "sha256": "3431003699388c8fd35c04ec135e024d3311f38e388d345498501a50ffdcb1bb",
+      "before_blob": "b5f385ebb127a5656601332783bf440c29af6cbe"
+    },
+    {
+      "path": "client/World/MapLoader.StagedNative.cs",
+      "blob": "f19bcafd28956162a2dab490e8096dc3bff837a4",
+      "sha256": "c02093b798769bc2a6daeae77023aad7913aa1987ddc2c6737d7160f6ff43667",
+      "before_blob": null
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "blob": "fe0246d1563ef2b2199ff57ec3c2b4db70318dde",
+      "sha256": "9f932aa4a49805d1a09bd61f7de72aae15c77b761bbadabae0388b00e7b5cb75",
+      "before_blob": "17a3f48252af2c98deea89f8f1022cb7ec20f2d8"
+    }
+  ],
+  "source_assertions": "passed; actual source ordering/ownership/ACK checks, not Node execution",
+  "compile": {
+    "started_utc": "2026-11-14T11:39:16.601425+00:00",
+    "elapsed_seconds": 57.629947838999215,
+    "stages": [
+      {
+        "stage": "Client",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": [],
+        "leader_reaped": true
+      }
+    ],
+    "inputs_unchanged": true,
+    "scope": "Full Client 1615 CSharp inputs: published04fe27af graph with rejected equipment3 removed; only staged5 overlay; official Godot API and generator; no held slot-transfer; compile only, no application/Store/native execution"
+  },
+  "source_count": 1615,
+  "real_sources": 1613,
+  "auxiliary_sources": 2,
+  "input_count": 1786,
+  "input_manifest_sha256": "ff033e177d037a4e7e9bbeba267124aed6b52e944cce0c970196579721edb845",
+  "shared_sha256": "b9dd99614d440c99fb682c96914fc3baafb5b422ef3f4e5beedcbcf8d551d25c",
+  "stdout_bytes": 3353,
+  "stderr_bytes": 0,
+  "output_executed": false,
+  "diagnostics": {
+    "warnings": 0,
+    "errors": 0,
+    "info": 12,
+    "info_codes": [
+      "CS9258"
+    ],
+    "stdout_bytes": 3353,
+    "stderr_bytes": 0,
+    "existing_source": "client/Business/New_ConfiguredWorldMain.Character.cs"
+  }
+}
