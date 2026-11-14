@@ -97,7 +97,7 @@ public partial class GameUi
             foreach(var b in Tree(slot).OfType<Button>())
             {
                 b.Disabled=state.Busy;b.MouseFilter=MouseFilterEnum.Stop;b.FocusMode=FocusModeEnum.None;
-                BindMobileEquipmentSlotTooltip(b,panel,state,epoch,(item.Storage==1?"装备：":"卸下：")+item.Name+"\n"+iconDiagnostic);b.Name="MobileEquipment_"+item.Storage+"_"+item.Slot;
+                BindMobileEquipmentSlotTooltip(b,panel,state,epoch,MobileEquipmentItemInfo(item,iconDiagnostic));b.Name="MobileEquipment_"+item.Storage+"_"+item.Slot;
                 b.Pressed+=()=>{if(!MobileEquipmentOpen||!ReferenceEquals(_mobileEquipment,state)||!ReferenceEquals(_mobileEquipmentPanel,panel)||epoch!=_mobileEquipmentEpoch||!state.Active||state.Busy||!state.Items.Contains(item))return;MobileEquipmentRequested?.Invoke(state,item);};
             }
         }
@@ -123,6 +123,16 @@ public partial class GameUi
             foreach(var b in Tree(slot).OfType<Button>())b.Disabled=true;
             if(id>=0&&state.Items.SingleOrDefault(x=>x.Storage==0&&x.Slot==id) is {} item)Bind(slot,item);
         }
+    }
+    // NEW read-only presentation of the admitted finite single-item model.
+    // Counts are validated as one by every MobileEquipmentState reader; this is not stack support.
+    private static string MobileEquipmentItemInfo(MobileEquipmentItem item,string iconDiagnostic)
+    {
+        string kind=item.IsWeapon?"武器":"护甲";
+        string location=item.Storage==1?$"背包第 {item.Slot+1} 格":$"已装备 · {kind}位";
+        return item.Name+"\nNEW 已接纳物品信息\n类别："+kind+"\n位置："+location+
+            "\n当前数量：1（单件）\n耐久 / 装备要求：未提供\n"+
+            (item.Storage==1?"单击请求装备":"单击请求卸下")+"；以服务器确认结果为准\n"+iconDiagnostic;
     }
     private void BindMobileEquipmentSlotTooltip(Button button,SourcePrefabView panel,
         MobileEquipmentState state,long epoch,string text)
@@ -158,3 +168,4 @@ public partial class GameUi
         button.TreeExiting+=()=>{if(GodotObject.IsInstanceValid(viewport))viewport.SizeChanged-=Resized;};
     }
 }
+
