@@ -641,6 +641,40 @@ public partial class ConfiguredWorldMapView : Control
                     details.EnsureControlVisible(imageScroll);
                 pointPicker.Select(0);
             };
+            // NEW explicit keyboard-accessible approach. Selection itself never dispatches.
+            long approachOwner=_state.OwnerEpoch;uint approachMap=_state.CurrentMapId;
+            Button? approachButton=null;long approachSelection=0;
+            bool ApproachLive(Control control)=>GodotObject.IsInstanceValid(control)&&!control.IsQueuedForDeletion()&&
+                control.IsInsideTree()&&control.IsVisibleInTree()&&IsAncestorOf(control);
+            bool ApproachCurrent()=>CurrentRows()&&!curated&&_npcKind!=WorldMapEntityKind.Curated&&
+                ReferenceEquals(catalog,_state.Catalog)&&_state.OwnerEpoch==approachOwner&&
+                _state.CurrentMapId==approachMap&&selected.Id==approachMap&&ExperimentalMapAllowed(approachMap)&&
+                ApproachLive(npcList)&&ApproachLive(npcResults)&&ReferenceEquals(npcList.GetParent(),npcResults);
+            void RebuildApproach()
+            {
+                long selection=++approachSelection;
+                if(approachButton is{} old)
+                {old.Disabled=true;old.Hide();old.GetParent()?.RemoveChild(old);old.QueueFree();}
+                approachButton=null;
+                if(!ApproachCurrent())return;
+                var indices=npcList.GetSelectedItems();
+                if(indices.Length!=1||indices[0]<0||indices[0]>=visibleNpcs.Length)return;
+                int chosen=indices[0];var chosenRow=visibleNpcs[chosen];
+                var action=new Button{Name="WorldMapApproachSelectedNpc",Text="走近选中 NPC",FocusMode=FocusModeEnum.All,
+                    Disabled=_state.RequestNpc(chosenRow,generation) is null};
+                action.TooltipText="明确请求走近当前选中的本图来源 NPC；不是只读查看，不自动接取或提交。选中本身不发送。";
+                approachButton=action;npcResults.AddChild(action);
+                action.Pressed+=()=>
+                {
+                    if(!ApproachCurrent()||selection!=approachSelection||!ReferenceEquals(approachButton,action)||
+                        !ApproachLive(action)||action.Disabled||!ReferenceEquals(action.GetParent(),npcResults))return;
+                    var current=npcList.GetSelectedItems();
+                    if(current.Length!=1||current[0]!=chosen||!ReferenceEquals(visibleNpcs[chosen],chosenRow))return;
+                    if(_state.RequestNpc(chosenRow,generation) is{} request)
+                    {action.AcceptEvent();NpcWalkRequested?.Invoke(request);}
+                };
+            }
+            npcList.ItemSelected+=_=>RebuildApproach();
             npcList.ItemClicked += (index, at, button) =>
             {
                 if(button==(long)MouseButton.Right||curated&&button==(long)MouseButton.Left)
