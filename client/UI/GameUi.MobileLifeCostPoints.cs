@@ -18,9 +18,9 @@ public partial class GameUi
         card.SetAnchorsPreset(Control.LayoutPreset.BottomWide);
         card.OffsetLeft = 24; card.OffsetRight = -24; card.OffsetTop = -168; card.OffsetBottom = -20;
         var column = new VBoxContainer(); card.AddChild(column);
-        var button = new Button { Text = "查询资源增加记录", CustomMinimumSize = new Vector2(0, 36) };
+        var button = new Button { Text = "服务端能力未确认，查询未启用", Disabled = true, CustomMinimumSize = new Vector2(0, 36) };
         _mobileLifeCostQuery = button; column.AddChild(button);
-        var text = Ui.Wrap("尚未查询。此处只读增加计数，不是当前精力／气力余额。", 16);
+        var text = Ui.Wrap("服务端能力未确认，查询未启用。不会探测或自动发送请求。", 16);
         _mobileLifeCostText = text; column.AddChild(text);
         button.Pressed += () =>
         {
@@ -37,10 +37,13 @@ public partial class GameUi
         if (!MobileLifeSkillJournalOpen || !ReferenceEquals(_mobileLifeCostOwner, _mobileLifePanel) ||
             _mobileLifeCostQuery is not {} button || !GodotObject.IsInstanceValid(button) ||
             _mobileLifeCostText is not {} text || !GodotObject.IsInstanceValid(text)) return;
-        button.Disabled = !snapshot.CanQuery || snapshot.State == MobileLifeCostPointLoadState.Loading;
-        button.Text = snapshot.State == MobileLifeCostPointLoadState.Loading ? "正在查询…" :
+        button.Disabled = !snapshot.ServerCapabilityConfirmed || !snapshot.CanQuery || snapshot.State == MobileLifeCostPointLoadState.Loading;
+        button.Text = !snapshot.ServerCapabilityConfirmed ? "服务端能力未确认，查询未启用" :
+            snapshot.State == MobileLifeCostPointLoadState.Loading ? "正在查询…" :
             snapshot.LocalQueryLimitReached ? "本连接只读查询已达保护上限" : "查询资源增加记录";
-        text.Text = snapshot.State switch
+        text.Text = !snapshot.ServerCapabilityConfirmed
+            ? "服务端能力未确认，查询未启用。不会探测或自动发送请求。"
+            : snapshot.State switch
         {
             MobileLifeCostPointLoadState.Loading => "正在查询增加记录；尚未获得本次结果。",
             MobileLifeCostPointLoadState.Loaded when snapshot.Info is {} info =>

@@ -4,7 +4,7 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 public enum MobileLifeCostPointLoadState { Unknown, Loading, Loaded, Error }
 public sealed record MobileLifeCostPointSnapshot(MobileLifeCostPointLoadState State,
     MobileLifeSkillCostPointInfo? Info, ulong? PendingSequence, string? Error,
-    uint CharacterId, long ConnectionGeneration, long AuthenticationGeneration, long ScopeEpoch, bool CanQuery, bool LocalQueryLimitReached);
+    uint CharacterId, long ConnectionGeneration, long AuthenticationGeneration, long ScopeEpoch, bool CanQuery, bool LocalQueryLimitReached, bool ServerCapabilityConfirmed);
 
 public sealed partial class MobileBootstrapClient
 {
@@ -19,7 +19,20 @@ public sealed partial class MobileBootstrapClient
     private long _lifeCostPointConnection = -1, _lifeCostPointAuthentication = -1, _lifeCostPointScope = -1, _lifeCostPointRequestedAt;
     private CancellationTokenSource _lifeCostPointSendScope = new();
     private Task? _lifeCostPointWrite;
-    private bool LifeCostPointOwnerCurrent => CanQueryLifeSkills && _lifeCostPointCharacter != 0 &&
+    // Fail closed: the current server rejects mask2. No production caller confirms this capability.
+    private bool _lifeCostPointServerConfirmed;
+    private long _lifeCostPointCapabilityConnection = -1;
+    public bool LifeCostPointServerCapabilityConfirmed => _lifeCostPointServerConfirmed &&
+        _lifeCostPointCapabilityConnection == ConnectionGeneration;
+    // Explicit paired-deployment confirmation only; never a probe or an automatic enable.
+    // Revoking confirmation retires the pending owner but keeps issued sequence tombstones.
+    public void SetLifeCostPointServerCapabilityConfirmed(bool confirmed)
+    {
+        CancelLifeCostPointQuery();
+        _lifeCostPointServerConfirmed = confirmed;
+        _lifeCostPointCapabilityConnection = confirmed ? ConnectionGeneration : -1;
+    }
+    private bool LifeCostPointOwnerCurrent => LifeCostPointServerCapabilityConfirmed && CanQueryLifeSkills && _lifeCostPointCharacter != 0 &&
         _lifeCostPointCharacter == _selectingCharacter && _lifeCostPointConnection == ConnectionGeneration &&
         _lifeCostPointAuthentication == AuthenticationGeneration && _lifeCostPointScope == ScopeEpoch;
     public MobileLifeCostPointSnapshot LifeCostPoints
@@ -29,15 +42,15 @@ public sealed partial class MobileBootstrapClient
             TickLifeCostPoints();
             return new(_lifeCostPointState, _lifeCostPointInfo, _lifeCostPointPending, _lifeCostPointError,
                 _lifeCostPointCharacter, _lifeCostPointConnection, _lifeCostPointAuthentication, _lifeCostPointScope,
-                CanQueryLifeSkills && _rpcSequence != ulong.MaxValue && _lifeCostPointSequences.Count < LifeCostPointReadLimit,
-                _lifeCostPointSequences.Count >= LifeCostPointReadLimit);
+                LifeCostPointServerCapabilityConfirmed && CanQueryLifeSkills && _rpcSequence != ulong.MaxValue && _lifeCostPointSequences.Count < LifeCostPointReadLimit,
+                _lifeCostPointSequences.Count >= LifeCostPointReadLimit, LifeCostPointServerCapabilityConfirmed);
         }
     }
     // Explicit read only. This request never runs as a side effect of opening the page.
     public bool TryRequestLifeCostPoints(out ulong sequence)
     {
         sequence = 0; TickLifeCostPoints();
-        if (_lifeCostPointPending.HasValue || !CanQueryLifeSkills || _rpcSequence == ulong.MaxValue ||
+        if (_lifeCostPointPending.HasValue || !LifeCostPointServerCapabilityConfirmed || !CanQueryLifeSkills || _rpcSequence == ulong.MaxValue ||
             _lifeCostPointSequences.Count >= LifeCostPointReadLimit) return false;
         _lifeCostPointCharacter = _selectingCharacter; _lifeCostPointConnection = ConnectionGeneration;
         _lifeCostPointAuthentication = AuthenticationGeneration; _lifeCostPointScope = ScopeEpoch;
@@ -98,5 +111,8 @@ public sealed partial class MobileBootstrapClient
         // Retain every issued sequence tombstone until this connection is replaced.
     }
     private void ResetLifeCostPointConnection()
-    { CancelLifeCostPointQuery(); _lifeCostPointSequences.Clear(); }
+    {
+        SetLifeCostPointServerCapabilityConfirmed(false);
+        _lifeCostPointSequences.Clear();
+    }
 }

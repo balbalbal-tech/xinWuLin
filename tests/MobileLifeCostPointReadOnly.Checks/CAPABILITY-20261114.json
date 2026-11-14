@@ -1,0 +1,97 @@
+{
+  "utc": "2026-11-14T03:10:02.488087+00:00",
+  "base": "fd565cb52c926a388e45db8056653a6bcf654d1d",
+  "recovery": "Two production SHA256 values exactly match the earlier candidate; tests and execution records rebuilt, not old artifacts.",
+  "files": [
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.LifeCostPoints.cs",
+      "sha256": "939db6da370b1bc7b0f5bf4f7e1b97b939e440a5eabb974f8d3b35d5588089df"
+    },
+    {
+      "path": "client/UI/GameUi.MobileLifeCostPoints.cs",
+      "sha256": "dcbc0b34033ca8c4cdce0b9a4bf5debefe4193346aaf44f5d9bd8b732c4d2898"
+    },
+    {
+      "path": "tests/MobileLifeCostPointReadOnly.Checks/Checks.cs",
+      "sha256": "7d7628744fc15046bde1ddc5c111d7f748d17aae14df062d7fac82873d63f488"
+    },
+    {
+      "path": "tests/MobileLifeCostPointReadOnly.Checks/README.md",
+      "sha256": "5fdc24abed53222b6937c91e4fdcb9df6a08119157595b58af1f0828f72cf268"
+    },
+    {
+      "path": "tests/MobileLifeCostPointReadOnly.Checks/capability-run.stdout.log",
+      "sha256": "f449fc0c24c8fdecd6fc45c60d5d69f3d48af77c1f1d3d959e27d34ffc597f6b"
+    }
+  ],
+  "result": {
+    "status": "PASS",
+    "group_count": 5,
+    "assertions": 201,
+    "groups": [
+      {
+        "name": "owner_sequence_duplicate",
+        "assertions": 17
+      },
+      {
+        "name": "timeout_close_manual_retry",
+        "assertions": 14
+      },
+      {
+        "name": "send_and_rpc_failure",
+        "assertions": 13
+      },
+      {
+        "name": "bounded_tombstones_and_connection_reset",
+        "assertions": 137
+      },
+      {
+        "name": "unconfirmed_capability_never_sends",
+        "assertions": 20
+      }
+    ]
+  },
+  "compile": {
+    "network": "whole partial + 32 exact protocol C# sources + published transport/lifecycle facade",
+    "ui": "whole UI partial + official GodotSharp 4.6.3 + explicit compile-only outer UI seam",
+    "diagnostics": 0,
+    "mode": "direct csc; no MSBuild result"
+  },
+  "not_verified": [
+    "native UI",
+    "live network",
+    "full Client/Main build",
+    "server resource producer",
+    "deployment"
+  ],
+  "sdk": "8.0.428",
+  "sdk_official_sha512": "33212bb99a2bf003973d41106c7e8fe94208a12958ff601d4a476be379403c85a7dc9183a6ec64dfb44ded7102965be09f35add1758e68e9251bae7891d7b7bf",
+  "godotsharp_nupkg_sha256": "c33a441122499b69cc884f79fdefffb3c4e6e1d1ecd6fe0822909f61a94d0c8b",
+  "artifacts": [
+    {
+      "name": "compile-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run-final.log",
+      "bytes": 519,
+      "sha256": "f449fc0c24c8fdecd6fc45c60d5d69f3d48af77c1f1d3d959e27d34ffc597f6b"
+    },
+    {
+      "name": "ui-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "Checks.dll",
+      "bytes": 282624,
+      "sha256": "3cc410121ed41d60a7cd324e3aeef88ecae44002c7929f0ca91b050f482c63b1"
+    },
+    {
+      "name": "UiApi.dll",
+      "bytes": 8192,
+      "sha256": "7d2d11b5cde9c541659b81837f85627dfd307060a7678797927fe71f1ffe0268"
+    }
+  ]
+}
