@@ -1,0 +1,11 @@
+# Map lookup from confirmed task records
+
+The existing unified 1201/1202/1203 record panel now offers `地图查看` for its currently selected, previously confirmed `Ready` record. Ready remains historical: it is not a statement that submission is currently allowed. The button opens the existing source-point map preview, not movement, NPC Inspect, task execution or submission.
+
+Targets are taken separately from existing typed validators: 1201 and 1202 use entity100013420 / spawn13420 / prototype1002 with their existing verifier hash constants; 1203 uses entity100013548 / spawn13548 / prototype1067 and its own verifier hash constant. All are source map1. The latter is not the publisher NPC. No guessed target coordinates or generalized monster/landmark mapping are added.
+
+The view callback captures the exact selected record and interaction revision. Selecting, explicitly closing/reopening, application focus loss, changing owner or exiting the view retires old callbacks. The Main adapter additionally checks the current typed record owner, exact record reference and catalog; the published SourcePoint API rechecks the unique source tuple and calibrated point. The deliberate map handoff hides the record panel without invalidating its own still-current deferred map lookup. A later explicit record selection/reopen does invalidate it.
+
+Verification: three actual candidate source files compiled against the already compiled full client API, metadata-correct Shared and official Godot API. Main's unrelated outer fields are explicitly a compile-only facade. Compiler exit0 in1.022560099s; no timeout, process group empty; all176 input hashes unchanged. INPUTS SHA2565c2d2b6644580e36bf6d11b1793ded5f4102f59b5b81e716447904acdaf63f81. The compiler reports expected CS0436 because the new View source supersedes the old same-named type in the reference DLL, and unused/unassigned facade field warnings. These are not hidden or called a zero-diagnostic build.
+
+No Main/Auth/Store/engine/network or API output was executed. Native footer layout, actual deferred map placement and real input timing remain unverified. The previous full client type compilation predates these three changes and is used only as a reference API, not misreported as a full build of this change. Travel's seven files and the main Main.cs were not modified.

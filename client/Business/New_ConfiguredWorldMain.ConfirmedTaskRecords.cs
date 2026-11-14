@@ -12,7 +12,7 @@ public partial class NewConfiguredWorldMain
  {
   var view=new NewConfirmedTaskRecordsView();confirmedTaskRecordsView=view;
   view.Configure(confirmedTaskRecords,()=>ObserveConfirmedRecordOwner() is not null&&
-   !worldMap.IsOpen&&!npcView.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!GenericTalkOpen&&!manualLevel.IsOpen&&!RecordedQuestJournalOpen&&!TrainingEquipmentOpen&&!CharacterOpen&&!InventoryOpen);
+   !worldMap.IsOpen&&!npcView.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!GenericTalkOpen&&!manualLevel.IsOpen&&!RecordedQuestJournalOpen&&!TrainingEquipmentOpen&&!CharacterOpen&&!InventoryOpen,CanPreviewConfirmedTaskRecordMap,PreviewConfirmedTaskRecordMap);
   canvas.AddChild(view);
   void Record(NewConfirmedTaskRecord value)
   {if(ObserveConfirmedRecordOwner() is{} owner)confirmedTaskRecords.Admit(owner,value);}
