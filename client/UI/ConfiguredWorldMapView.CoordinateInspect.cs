@@ -2,16 +2,35 @@ using Godot;
 namespace Jianxia2.Client.UI;
 public partial class ConfiguredWorldMapView
 {
+    // NEW text-only draft. Never retains a coordinate result, entity, viewport or action.
+    private sealed class CoordinateInspectDraft(WorldMapCatalog catalog,uint map,uint currentMap,long owner)
+    {
+        internal readonly WorldMapCatalog Catalog=catalog;
+        internal readonly uint Map=map,CurrentMap=currentMap;
+        internal readonly long Owner=owner;
+        internal string X="",Z="";
+    }
+    private CoordinateInspectDraft? _coordinateInspectDraft;
+    private void ClearCoordinateInspectDraft()=>_coordinateInspectDraft=null;
+    private void RetireInvalidCoordinateInspectDraft()
+    {
+        if(_coordinateInspectDraft is{} draft&&(!IsOpen||!ReferenceEquals(draft.Catalog,_state.Catalog)||
+            draft.Map!=_state.SelectedMapId||draft.CurrentMap!=_state.CurrentMapId||draft.Owner!=_state.OwnerEpoch))
+            ClearCoordinateInspectDraft();
+    }
     private Func<bool>? _coordinateInspectFocus;
     private bool CoordinateInspectHasFocus()=>_coordinateInspectFocus?.Invoke()==true;
     private void BuildCoordinateInspect(OriginalWorldMapLocalMap projection,ScrollContainer scroll,Panel marker,Vector2 size,long generation)
     {
         if(_content is not{} content||_state.Catalog is not{} catalog||projection.MapId!=_state.SelectedMapId)return;
         uint currentMap=_state.CurrentMapId;long owner=_state.OwnerEpoch;
+        RetireInvalidCoordinateInspectDraft();
+        var draft=_coordinateInspectDraft??=new(catalog,projection.MapId,currentMap,owner);
         var row=new HFlowContainer{Name="WorldMapReadOnlyCoordinateRow"};content.AddChild(row);
         row.AddChild(Ui.Label("只读坐标",16));
         var x=new LineEdit{Name="WorldMapReadOnlyCoordinateX",PlaceholderText="X",MaxLength=32,CustomMinimumSize=new(88,0)};
         var z=new LineEdit{Name="WorldMapReadOnlyCoordinateZ",PlaceholderText="Z",MaxLength=32,CustomMinimumSize=new(88,0)};
+        x.Text=draft.X;z.Text=draft.Z;
         row.AddChild(Ui.Label("X",16));row.AddChild(x);row.AddChild(Ui.Label("Z",16));row.AddChild(z);
         string bounds=WorldMapCoordinateBounds.Describe(projection);
         x.TooltipText=z.TooltipText="NEW只读输入；Enter不移动也不定位。范围："+bounds;
@@ -22,6 +41,8 @@ public partial class ConfiguredWorldMapView
             _state.CurrentMapId==currentMap&&_state.OwnerEpoch==owner&&_state.SelectedMapId==projection.MapId&&ExperimentalMapAllowed(projection.MapId)&&
             ReferenceEquals(content,_content)&&ReferenceEquals(projection,_detailImageMap)&&ReferenceEquals(scroll,_detailImageScroll)&&ReferenceEquals(marker,_detailEntityPreview)&&
             Live(content)&&Live(row)&&Live(x)&&Live(z)&&Live(locate)&&Live(hint)&&Live(scroll)&&GodotObject.IsInstanceValid(marker)&&!marker.IsQueuedForDeletion()&&marker.IsInsideTree()&&IsAncestorOf(marker)&&!locate.Disabled;
+        x.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft))draft.X=text;};
+        z.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft))draft.Z=text;};
         _coordinateInspectFocus=()=>Current(generation)&&Live(x)&&Live(z)&&(x.HasFocus()||z.HasFocus());
         x.FocusExited+=()=>QueuePendingResize(generation);z.FocusExited+=()=>QueuePendingResize(generation);
         locate.Pressed+=()=>

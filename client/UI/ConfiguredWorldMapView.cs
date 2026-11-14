@@ -122,9 +122,10 @@ public partial class ConfiguredWorldMapView : Control
             BuildWindow();
         }).CallDeferred();
     }
-    public override void _ExitTree() { _portalIntentRead=null; _currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
+    public override void _ExitTree() { ClearCoordinateInspectDraft(); _portalIntentRead=null; _currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
+        ClearCoordinateInspectDraft();
         ResetNpcMarkerLayer();BeginSourcePointCatalogBinding();
         bool wasOpen = IsOpen;
         _currentMapContext=null;_portalDetailOrigin=null;RetireMapFacingOwner();ClearPointWalkFeedback();ResetCoordinateDraft();
@@ -135,7 +136,7 @@ public partial class ConfiguredWorldMapView : Control
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
     {
         bool wasOpen = IsOpen;
-        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;RetireMapFacingOwner();}
+        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){ClearCoordinateInspectDraft();ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;RetireMapFacingOwner();}
         if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch)ChangeSourcePointLocationOwner();
         RetireInvalidPointLocation(mapId, x, z, ownerEpoch);
         _state.SetLocation(mapId, x, z, ownerEpoch);
@@ -147,10 +148,12 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
+        ClearCoordinateInspectDraft();
         ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;_detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
+        ClearCoordinateInspectDraft();
         RetireSourcePointIntents();
         bool wasOpen = IsOpen; ResetNpcMarkerLayer();_currentMapContext=null;_portalDetailOrigin=null;_walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
         if (wasOpen) OpenChanged?.Invoke(false);
@@ -205,6 +208,7 @@ public partial class ConfiguredWorldMapView : Control
     private void BuildWindow() => BuildWindow(null);
     private void BuildWindow(WorldMapPortalFilterDraft? portalFilterDraft)
     {
+        RetireInvalidCoordinateInspectDraft();
         if (_state.Catalog is not { } catalog) return;
         if(_portalDetailOrigin is{} origin&&(!ReferenceEquals(origin.Catalog,catalog)||origin.Destination!=_state.SelectedMapId||
             origin.CurrentMap!=_state.CurrentMapId||origin.Epoch!=_state.OwnerEpoch||!ExperimentalMapAllowed(origin.Origin)))
@@ -235,7 +239,7 @@ public partial class ConfiguredWorldMapView : Control
         _location = Ui.Label("", compact?16:18); _location.SizeFlagsHorizontal = SizeFlags.ExpandFill; _location.ClipText = true; _location.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; header.AddChild(_location);
         long generation = _state.ViewGeneration;
         actions.AddChild(Ui.Button("当前位置", () => { if (!Current(generation)) return; Select(_state.CurrentMapId); }));
-        actions.AddChild(Ui.Button("刷新", () => { if (!Current(generation)) return; _currentMapContext=null; var refreshDraft=PreserveExplicitLocalDrafts(generation,catalog,1); _state.SetCatalog(catalog); BuildWindow(refreshDraft); }));
+        actions.AddChild(Ui.Button("刷新", () => { if (!Current(generation)) return; _currentMapContext=null; var refreshDraft=PreserveExplicitLocalDrafts(generation,catalog,1); ClearCoordinateInspectDraft(); _state.SetCatalog(catalog); BuildWindow(refreshDraft); }));
         var close = Ui.Button("关闭 ×", () => { if (Current(generation)) Close(); }); close.Name = "WorldMapClose"; actions.AddChild(close);
         if(_currentMapContext is not null&&(!_detail||_state.SelectedMapId!=_state.CurrentMapId))
         {
