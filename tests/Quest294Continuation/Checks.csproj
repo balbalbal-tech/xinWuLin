@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><Nullable>enable</Nullable><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" /><Compile Include="PolicyFacade.cs" />
+    <Compile Include="../../server-business/Online/ResourceAssetBytes.cs" />
+    <Compile Include="../../server-business/Online/Quest294Transactions/SourceCatalog.cs" />
+    <Compile Include="../../server-business/Online/Quest294Transactions/SourceDelta.cs" />
+    <Compile Include="../../server-business/Online/Quest294Transactions/BalanceCheckpoint.cs" />
+    <Compile Include="../../server-business/Online/Quest293Transactions/BalanceCheckpoint.cs" />
+  </ItemGroup>
+</Project>

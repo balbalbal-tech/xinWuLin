@@ -4,6 +4,7 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
+    public event Action<OrdinaryQuest293State>? Quest294Requested;
     private long _quest293UiEpoch;
     public void RetireQuest293Ui()=>++_quest293UiEpoch;
     public void ShowQuest293(OrdinaryQuest293State state,bool unknown,Action refresh,Action commit,string notice)
@@ -23,6 +24,12 @@ public partial class GameUi
         {button.Disabled=!unknown&&(!state.Saved||state.Identity is null||state.Completion283Sha256 is null||state.CompletionSha256 is not null);button.FocusMode=FocusModeEnum.All;}
         if(p.Bind("$questStatus",()=>{if(Current())refresh();},"Quest293ExplicitRefresh") is { } read)
         {read.FocusMode=FocusModeEnum.All;read.TooltipText="显式读取当前记录；不会取消未知操作或触发任务。";}
+        if(state.CompletionSha256 is not null&&!unknown)
+        {
+            p.SetText("$giveUpBtn","读取后继294记录");
+            if(p.Bind("$giveUpBtn",()=>{if(Current())Quest294Requested?.Invoke(state);},"Quest294ReadSuccessor") is { } next)
+            {next.Disabled=!state.Saved;next.FocusMode=FocusModeEnum.All;}
+        }
         if(p.Object("$questInfo") is { } info)p.ReflowSourceTable(info);
         if(p.Object("$rightScrollView") is { } right)p.MakePanelScroll(right,"Quest293DetailsScroll",true);
     }

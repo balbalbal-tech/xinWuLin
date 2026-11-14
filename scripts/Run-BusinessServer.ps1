@@ -8,6 +8,7 @@ param(
     [switch]$EnableShaolinTravel,
     [switch]$EnableQuest283,
     [switch]$EnableQuest293Fresh,
+    [switch]$EnableQuest294,
     [switch]$EnableCombatTest,
     [switch]$EnableOrdinaryRest,
     [ValidateSet('ordinary')][string]$LaunchMode
@@ -15,6 +16,7 @@ param(
 if ($LaunchMode -eq 'ordinary' -and $EnableCombatTest) { throw 'Explicit ordinary mode cannot use CombatTest.' }
 if ($EnableOrdinaryRest -and $EnableCombatTest) { throw 'Ordinary Rest cannot use CombatTest.' }
 if ($EnableQuest283 -and -not $EnableShaolinTravel) { throw 'EnableQuest283 requires EnableShaolinTravel.' }
+if ($EnableQuest294 -and -not $EnableQuest293Fresh) { throw 'Quest294 requires explicit Quest293 fresh policy; existing characters are not upgraded.' }
 if ($EnableQuest293Fresh -and ($EnableCombatTest -or $EnableOrdinaryRest -or -not $EnableQuest283 -or -not $EnableShaolinTravel)) { throw 'Quest293 fresh requires ordinary Shaolin + Quest283; Rest and CombatTest are separate policies.' }
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
@@ -137,6 +139,7 @@ try {
     if ($EnableShaolinTravel) { $HostArguments += '--enable-shaolin-travel' }
     if ($EnableQuest283) { $HostArguments += '--enable-quest283' }
     if ($EnableQuest293Fresh) { $HostArguments += '--enable-quest293-fresh'; Write-Host 'NEW Quest293 fresh: explicitly create a fresh male Quest293 character. Complete Quest283, then explicitly accept at Xuanci and submit at Xuanming. Only newly created Quest293 characters acquire this paired policy; existing characters are not upgraded. Ordinary save mode remains unchanged; Rest combination unavailable.' }
+    if ($EnableQuest294) { $HostArguments += '--enable-quest294'; Write-Host 'NEW Quest294: requires full Quest293 completion receipt; explicit Xuanming accept and Huogong finish. No new birth policy or legacy adoption.' }
     Write-Host "Quest 283 enabled: $EnableQuest283 (requires Shaolin travel; disabled by default)."
     Write-Host "Shaolin departures enabled: $EnableShaolinTravel (return-to-departure is a NEW temporary rule)."
     Write-Host "Combat test enabled: $EnableCombatTest (explicit opt-in; separate saves only)."

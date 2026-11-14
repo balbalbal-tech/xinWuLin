@@ -90,11 +90,13 @@ internal static class Quest283SkillCompatibility
 
     internal static long LatestQuestTime(StoredAdventurePlayer p) =>
         Math.Max(Math.Max(p.Quest283?.Acceptance.Data.UnixMs??0,p.Quest283?.Completion?.Data.UnixMs??0),
-            Math.Max(p.Quest293?.Acceptance.Data.UnixMs??0,p.Quest293?.Completion?.Data.UnixMs??0));
+            Math.Max(Math.Max(p.Quest293?.Acceptance.Data.UnixMs??0,p.Quest293?.Completion?.Data.UnixMs??0),
+                Math.Max(p.Quest294?.Acceptance.Data.UnixMs??0,p.Quest294?.Completion?.Data.UnixMs??0)));
 
     internal static void RequireRetainedQuestPrefix(StoredAdventurePlayer current,StoredAdventurePlayer prefix,long prefixActorRevision,long learnedAt)
     {
         Quest293Transactions.Quest293History.RequireRetainedPrefix(current,prefix,prefixActorRevision,learnedAt);
+        Quest294Transactions.Quest294History.RequireRetainedPrefix(current,prefix,prefixActorRevision,learnedAt);
         var old=prefix.Quest283;var now=current.Quest283;
         if(old is not null)
         {
@@ -132,14 +134,18 @@ internal static class Quest283SkillCompatibility
         long exp=experience;
         var observed=p.Quest293?.Acceptance.Data;
         var checkpoint=new Quest293Transactions.Quest293BalanceCheckpoint(observed is null?null:(observed.PlayerRevision,observed.ExperienceBefore,observed.ExperienceAfter),afterRevision,throughRevision);
+        var observed294=p.Quest294?.Acceptance.Data;
+        var checkpoint294=new Quest294Transactions.Quest294BalanceCheckpoint(observed294 is null?null:(observed294.PlayerRevision,observed294.ExperienceBefore,observed294.ExperienceAfter),afterRevision,throughRevision);
         foreach(var x in events)
         {
             checkpoint.Before(x.Revision,exp);
+            checkpoint294.Before(x.Revision,exp);
             if(x.Before is{} before){Require(before==exp,"prefix_experience_before");exp=x.After!.Value;}
             else {Require(exp>=x.Cost,"prefix_experience_cost");exp=checked(exp-x.Cost);}
             Require(exp is >=0 and <=StarterStory.StarterStoryPolicy.ExperienceCap,"prefix_experience_domain");
         }
         checkpoint.Complete(exp);
+        checkpoint294.Complete(exp);
         return exp;
     }
     // Typed projection for ordering and replay only, never another task receipt.
@@ -148,7 +154,7 @@ internal static class Quest283SkillCompatibility
         new[]{p.Quest283?.Acceptance,p.Quest283?.Completion}.OfType<StoredQuest283Receipt>()
             .Select(x=>new Quest293Transactions.QuestHistoryEvent(new(x.Data.Request.ExpectedActorRevision,x.Data.Request.ExpectedPlayerRevision),
                 x.Data.ActorRevision,x.Data.PlayerRevision,x.Data.UnixMs,x.Data.ExperienceBefore,x.Data.ExperienceAfter,true))
-            .Concat(Quest293Transactions.Quest293History.Events(p));
+            .Concat(Quest293Transactions.Quest293History.Events(p)).Concat(Quest294Transactions.Quest294History.Events(p));
     private static string Hash<T>(T x)=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(x,BusinessStore.Json));
     private static void Require([DoesNotReturnIf(false)] bool condition,string code){if(!condition)throw new InvalidDataException("quest283_skill_"+code);}
 }

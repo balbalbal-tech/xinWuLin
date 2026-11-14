@@ -6,12 +6,12 @@ namespace Jianxia2.Client.Business;
 
 internal static class FactionTravelAssets
 {
-    internal const string GuideKey = "sect-guide", ReturnKey = "jing-yuan", XuanciKey = "xuan-ci", XuanmingKey = "xuan-ming";
+    internal const string GuideKey = "sect-guide", ReturnKey = "jing-yuan", XuanciKey = "xuan-ci", XuanmingKey = "xuan-ming", HuogongKey = "huo-gong-tou";
     private static readonly Regex Texture = new("^res://assets/maps/textures/[A-Za-z0-9_-]+\\.png$", RegexOptions.CultureInvariant);
     private static readonly Regex ModelTexture = new("^textures/[0-9a-f]{16}\\.png$", RegexOptions.CultureInvariant);
     internal static bool IsTravelNpc(string key) => key is GuideKey or ReturnKey;
     internal static uint SourceSpawnId(AdventureVisibleNpc npc) => npc.Key switch
-    { GuideKey => 22611, ReturnKey => 15286, XuanciKey => 15280, XuanmingKey => 15285, _ => 0 };
+    { GuideKey => 22611, ReturnKey => 15286, XuanciKey => 15280, XuanmingKey => 15285, HuogongKey => 15288, _ => 0 };
     internal static bool NpcValid(AdventureVisibleNpc npc, int gsMap) =>
         npc.HeadingDegrees == 180 && ((gsMap, npc.Key, npc.Name, npc.ModelResource) switch
         {
@@ -21,6 +21,8 @@ internal static class FactionTravelAssets
             // Exact existing client tuple; optional NEW293 interaction remains server-advertised.
             (204, XuanmingKey, "玄明", "npc_10052") => (!npc.CanContact || npc.InteractionImplemented) &&
                 npc.Position == new Vec3(84.71839904785156f, 0, 75.4999008178711f),
+            (204, HuogongKey, "伙工头", "npc_10048") => (!npc.CanContact || npc.InteractionImplemented) &&
+                npc.Position == new Vec3(45.9552001953125f,0,56.35770034790039f),
             _ => false
         });
     internal static string VerifyMap(string project, AdventureMapProfile profile, CancellationToken stop)

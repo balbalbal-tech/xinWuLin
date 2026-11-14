@@ -1,0 +1,331 @@
+{
+  "kind": "new rebuilt294, not recovered old package",
+  "production_manifest_sha256": "c1b030bac3a0ecde04d00cab1c8360b6dd332e942c7bab7310bba54daaca58ba",
+  "production_sources": [
+    {
+      "path": "client/Business/BusinessMain.Quest283.cs",
+      "sha256": "8da92b7c048da3ba525300f0d8428da6ab23c32b503d1a0556ffaf5a4d9fb4b1",
+      "git_blob": "c048c4f0513565ab059c4a75e224ff06811cf123"
+    },
+    {
+      "path": "client/Business/BusinessMain.Quest293.cs",
+      "sha256": "ffb506dcbf93fcddaeac75cd769d446001a35f2cee90fc533f086671dde8e366",
+      "git_blob": "4b2f378f377d4175e1bbf299549138626be7dae4"
+    },
+    {
+      "path": "client/Business/BusinessMain.Quest294.cs",
+      "sha256": "d9144ab6efb514a88b15598261642a06271e270eb3826d81d62c1ed44eed1fa0",
+      "git_blob": "07543d8363b5af67933ebcd16aad747550de2430"
+    },
+    {
+      "path": "client/Business/BusinessMain.Quest294NpcFacing.cs",
+      "sha256": "7c49d1d1e418734fe957f6c95758f8c398e21164cf2593191f06952e76ee70fe",
+      "git_blob": "11b38120115f0574d97713180d25d9f332f07153"
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "sha256": "fbd658e5841264a5376e900462bd59ce9bf0d6da88c773bb0e36629d5c9efafe",
+      "git_blob": "f24d77cca5f07124f1c0609a6d16b80eb97cb0ff"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "sha256": "1626159efe1838ce9462e68616b90093cfdc046c4d9ff0507d57acd62248e2db",
+      "git_blob": "7abd9868cff31e7698be8c012d06c16f291c1667"
+    },
+    {
+      "path": "client/Business/FactionTravelAssets.cs",
+      "sha256": "11046df0fb7ab342fb063fcad5e3b14faed4a829090d68935ef9e691c556e77a",
+      "git_blob": "1eaa378fa6fd7d77966263cc7c16e900b8aad4ae"
+    },
+    {
+      "path": "client/UI/GameUi.Quest293.cs",
+      "sha256": "3052480db564066c4e7634d3a77fefafafb710db79a4353bc615ad3d69b286c9",
+      "git_blob": "cf3e5c76d1d77046cf2e5a36c5662a90932f8129"
+    },
+    {
+      "path": "client/UI/GameUi.Quest294.cs",
+      "sha256": "4d7bafbea4555461d6fde49c325dd10cef68d3e69db5c12be6ffff16f883e727",
+      "git_blob": "956e5ff81f5932e2123d67cc764583f188a47986"
+    },
+    {
+      "path": "scripts/Run-BusinessServer.ps1",
+      "sha256": "3e392d862650399db503797ebcd5e18ba9cfb7f8d8fb6541b1d216d2842288f4",
+      "git_blob": "43f301892bf82121de4a0ae3b7430926c0876f45"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventurePlayerState.cs",
+      "sha256": "7a8c7c02dc0f883dee69eb4ec4d5c2ab07bb3bb4b486b4f3cac87577b58b04a2",
+      "git_blob": "7d12bcb83ee51fb3ab599ca8a53647ceb21cdb1d"
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "sha256": "82e18d2e136d005722464a7c4e392dc11fbd0d34f912cd58681d9936c745d4a8",
+      "git_blob": "4640167cc90f85228c06a4be7c43a2591f9dfffd"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.FactionTravel.cs",
+      "sha256": "5462d5fe32454e1f2a7e63a692b63d248a2f26de35a7c208d5400c41488245cf",
+      "git_blob": "35ceac8f4079902055a94c6b9e4dc8c28c180382"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Quest294.cs",
+      "sha256": "a1f9fbe92d24e0d3cc15f5a9a74671ef16b59f99bc9605a65debf53d1294ead3",
+      "git_blob": "029fdb6aefd162d294d79c2d93adc1009644be9e"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "b34747f778a19b91375d217353490e4a39899b00403cbcc3619c4ef341c4c54f",
+      "git_blob": "c3b441127d828b5dddbef6bd3913f8d50e9fae12"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.cs",
+      "sha256": "011c732005ab76e43324522ce2b4d45003ac398771d3626f60643f88fd37b4de",
+      "git_blob": "10a57edba74737cc5af292617d4ff6bf14f07aab"
+    },
+    {
+      "path": "server-business/Online/FactionTravel/AdventureMapCatalog.cs",
+      "sha256": "9a36987c749af331a224c4c0723c9f0a287253853d8e2ef216992805e1f40bed",
+      "git_blob": "c72fc096b6544a17fa575ea01e44d1e36cd93ce9"
+    },
+    {
+      "path": "server-business/Online/FactionTravel/HuogongPresence.cs",
+      "sha256": "0e21b82b6972ecfeb69c2441fe1a99250bb89d27aceb36a2b8bb73647e0e60ed",
+      "git_blob": "3de220b784163e5e241dd291edaf50e6a61a0175"
+    },
+    {
+      "path": "server-business/Online/FactionTravel/ShaolinTravelProfile.cs",
+      "sha256": "e04b5e4ccfca5be2967db9598b0f2e5f15e283344c71b7416b1b9eb60378d162",
+      "git_blob": "eeb51457d2d55999ea0870cefbd4832d45cba425"
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/LiveRabbitPolicy.cs",
+      "sha256": "0ccce7395fc8052163149582c939fccc6639fe2d08381780e2600a5788dfee63",
+      "git_blob": "583a7bce72f5964acefd8e2cfb104352ce7eb021"
+    },
+    {
+      "path": "server-business/Online/Quest283Transactions/Models.cs",
+      "sha256": "bba3dd2407243f97f2df3602eef9b0369f4d33df30e9210ff722425123b7dc42",
+      "git_blob": "5fdfeae87e5c79fc5ead1760c5835fc732632762"
+    },
+    {
+      "path": "server-business/Online/Quest283Transactions/SkillCompatibility.cs",
+      "sha256": "5f580c7ebb5c8197ee78e9780e896f6ff58cf1823846df761f3e5b5e5c4f5d08",
+      "git_blob": "9dc82649b4ce6c5fae2cbfbadc1ddd259b29c523"
+    },
+    {
+      "path": "server-business/Online/Quest293Transactions/Validation.cs",
+      "sha256": "eafd34e09449bf7d283406c4d79100ccb03163f48e1450d10c546d4954bc5eb9",
+      "git_blob": "7c661c02a8f68e39e97702e0e0ee66c55c247b03"
+    },
+    {
+      "path": "server-business/Online/Quest294Transactions/BalanceCheckpoint.cs",
+      "sha256": "10caa881203917cd87834c2f93a1b0519d52b060fdc5d0cbe49f1a3d5057f6ea",
+      "git_blob": "924617f803310840e5b96a4e417eb03a28e399b9"
+    },
+    {
+      "path": "server-business/Online/Quest294Transactions/History.cs",
+      "sha256": "5fd433f317f2d244d5550af78f0df46d28e18a390d84b0ae22c2ba9dce14d660",
+      "git_blob": "04c05cc33c3730e01b2644f60d28fd658fc5dcd2"
+    },
+    {
+      "path": "server-business/Online/Quest294Transactions/Receipts.cs",
+      "sha256": "b5388c1d4c161eea003f70f34c2b598e7c6aa5f3e1e7061805157d93b3de65e9",
+      "git_blob": "196cd2f34fa064a97d6200ed18c5403fbf08133a"
+    },
+    {
+      "path": "server-business/Online/Quest294Transactions/SourceCatalog.cs",
+      "sha256": "0d5a1bde39d5bce530aa3cbb1f790e249f09361fd23107a24cff05663acf025a",
+      "git_blob": "39765af64b318db4d4797129a1c80a045bce9593"
+    },
+    {
+      "path": "server-business/Online/Quest294Transactions/SourceDelta.cs",
+      "sha256": "c0ffffe8eb8adf5c557fdf3a9cdcdd83a61bdec8b07c492052f33c110319dd85",
+      "git_blob": "8c602c10b7b97481e98d0348c72692324f8ee06a"
+    },
+    {
+      "path": "server-business/Online/Quest294Transactions/Transaction.cs",
+      "sha256": "f8c1ed504511ecb72ea0b88fe9e88c965b343775eaf12c9f5307cc5fcfd7b4c7",
+      "git_blob": "6e6a465e1e8b5cba89b16c2a97a8cf1afe4dd285"
+    },
+    {
+      "path": "server-business/Online/Quest294Transactions/Validation.cs",
+      "sha256": "03b072cdb3e853464e9c052100cbac232ea3b21c40c0df92e4304949387efe8d",
+      "git_blob": "34d54510cc6890b0e443d6dcebc85715b07a1cab"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "sha256": "d1bd7ef6e56e68d4bf15e81eee2d9c7d20e3bc1fbd69129ced3e87fab1823247",
+      "git_blob": "9f4c81e5fcf9db0fd3aff8b5ccbb387e125e8931"
+    },
+    {
+      "path": "shared/OrdinaryQuest294Protocol.cs",
+      "sha256": "044813c937c4aa07342ab2d892630f9e6d26fa1f163b219c29acfcaf6b28b0cb",
+      "git_blob": "a1da1745fc11bd6e93a35c7b14051f7cdaeb164e"
+    }
+  ],
+  "baselines": {
+    "online": "1fc837055fe7eebaf8bb2eb58ecb2dd2256bf3da plus published061f0d98e6678353d65ba30150adfbe2c7c964b3 resource portability repair",
+    "client": "published actor11 full source snapshot, plus9 rebuilt294 Client files; no later unposted map-notice/headgear/Patrol/295"
+  },
+  "evidence": {
+    "pure_loaded": {
+      "started_utc": "2026-11-14T22:43:10.797354+00:00",
+      "elapsed_seconds": 1.3494149650000509,
+      "inputs_unchanged": true,
+      "scope": "Actual pure six-file SourceCatalog.Load and294 SourceDelta plus actual293/294 zero-balance checkpoints; real ResourceAssetBytes; explicit XP policy facade only. No receipt/transaction/Store/Host/Main/Godot or game/API artifact execution.",
+      "stages": [
+        {
+          "stage": "compile",
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true
+        },
+        {
+          "stage": "pure",
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true
+        }
+      ]
+    },
+    "shared294": {
+      "started_utc": "2026-11-14T22:54:40.929417+00:00",
+      "elapsed": 8.551443212999857,
+      "inputs_unchanged": true,
+      "scope": "Actual Shared current1fc plus new294 protocol, compile only; no embedded resources, no assemblies executed, no SDK build or gameplay validation",
+      "stages": [
+        {
+          "name": "Shared294",
+          "source_count": 278,
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true,
+          "elapsed": 8.536794401999941,
+          "sha256": "e0bbc46f65d64b021b5484407b5be1b54f12f3ecdb4fac7ad5d752cac9a19a29"
+        }
+      ]
+    },
+    "client294": {
+      "started_utc": "2026-11-14T23:08:42.785422+00:00",
+      "scope": "Full actual Client type graph, published actor11 production plus9 new294 client source overlays and fresh Shared294; original QA and official Godot generator retained. Compile-only, no Store/Host/Main/engine or output execution.",
+      "elapsed_seconds": 55.59897888599971,
+      "exit_code": 0,
+      "timeout": false,
+      "group_remaining": [],
+      "leader_reaped": true,
+      "inputs_unchanged": true,
+      "stderr_bytes": 0,
+      "output_sha256": "5d611ae9c83ba4281210c1cb2b01d977eb4457ebbedaee7d8ea097e060d43f07"
+    },
+    "production_online_baseline": {
+      "started_utc": "2026-11-14T23:28:05.979410+00:00",
+      "elapsed": 33.553580245000376,
+      "inputs_unchanged": true,
+      "scope": "Whole Online source graph current1fc plus published061f resource portability3, new13 dependency refs and actual SDK InternalsVisibleTo attributes; source-matched remaining old DLLs explicitly reused; compile-only no embedded resources, no application/Store/Host execution, not SDK build or gameplay validation",
+      "stages": [
+        {
+          "name": "Online",
+          "source_count": 912,
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true,
+          "elapsed": 33.422460693000176,
+          "sha256": "1276c943c228e990b620303a312743b6e4775f06f71dceff7d099ca6832f304f"
+        }
+      ]
+    },
+    "online294": {
+      "started_utc": "2026-11-14T23:32:36.592342+00:00",
+      "elapsed": 31.289988780000385,
+      "inputs_unchanged": true,
+      "scope": "Whole Online current production plus isolated rebuilt294 c1b030ba, preserving published061f resource fix; real new dependencies and project IVT; no headgear/Patrol/295; remaining source-audited old DLLs reused; compile-only no embedded resources, no application/Store/Host execution, not SDK build or gameplay validation",
+      "stages": [
+        {
+          "name": "Online294",
+          "source_count": 921,
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true,
+          "elapsed": 31.199624605999816,
+          "sha256": "2321f4fe5407384b702ea7f5680e43e955ef31c6b0be18e597a44c737e0e06f9"
+        }
+      ]
+    }
+  },
+  "input_manifest_sha256": {
+    "pure181": "73d68c5d89c1a6d56f689c345373c4cdad770f7128a9a7284084361e42054a33",
+    "shared446": "93a5dd36868cf5d0c5a4027a117c48dafa79db249adf5fd412ed2ba21bdcb0f7",
+    "client1818": "dbc84c3a885c521695f80d99dcba4f883c39fa89e51b63faee705db58cb099e4",
+    "baseline_online1172": "c232dcf927ee6afafea545ab372ccad118a4d16771b13d27a6ffc00212e3633c",
+    "online294_1181": "0b636a771857a12a1ff16776c9fd15a5b7bd485211949264ffdad2cd3dcd53a8"
+  },
+  "diagnostics": {
+    "shared": "0 errors/warnings;1 existing CS9236 info",
+    "client": "0 errors/warnings;12 existing CS9258 info",
+    "baseline_online": "0 errors/warnings;1 existing CS9236 info",
+    "online294": "0 errors/warnings;1 existing CS9236 info"
+  },
+  "earlier_failures": [
+    {
+      "started_utc": "2026-11-14T22:49:27.683307+00:00",
+      "exit_code": 1,
+      "errors": "13 CS0246 from old WalkStep metadata; no294 in graph"
+    },
+    {
+      "started_utc": "2026-11-14T23:13:54.785824+00:00",
+      "exit_code": 1,
+      "errors": "8 API/cascading errors from old region/ModernLua dependencies;1 CS0649 because direct graph omitted actual project InternalsVisibleTo attributes; no294 in graph"
+    }
+  ],
+  "limits": [
+    "No game, Host, Store transaction, Godot engine, native UI or real-server execution",
+    "Type-only; no embedded-resource packaging or SDK/MSBuild completion",
+    "Convenience Checks.csproj not invoked; actual pure inputs were directly compiled with csc",
+    "XP policy facade is explicit; complete receipt/transaction behavior not exercised",
+    "Source-matched existing reference DLLs remain reused; not all dependencies freshly rebuilt",
+    "No legacy-save recovery or original NPC-trigger parity claim",
+    "Old pre061f candidate helper was corrected before final Online294 compilation; Shared/Client/pure inputs did not include that helper"
+  ],
+  "canonical_fixture_source_audit": [
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "git_blob": "e587a098932873da7a7b6b247dd06cf50a1c952c"
+    },
+    {
+      "path": "settings/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "git_blob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e"
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "git_blob": "23bd21384101d72f3188f962513c6c18adbe61be"
+    },
+    {
+      "path": "script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "git_blob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba"
+    },
+    {
+      "path": "script/task/global_task/gtask_data.lua",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "git_blob": "26b64652e64d0e941816643fd98c3a75734ee9b4"
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "git_blob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6"
+    }
+  ],
+  "check_source_sha256": {
+    "Program.cs": "f68bb4025b8f01d9ba6b524d9cf01925a01a45c3201d06e59a521a1a461329ad",
+    "PolicyFacade.cs": "5be29da23a95702c1d31d285b8402d9bf04ed127dfe8e7948ab457812396296d",
+    "Checks.csproj": "0559a38529423c61940f12ca4fd6302761d2545fc41317ceefe6463a0fe04c40"
+  }
+}

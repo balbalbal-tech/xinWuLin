@@ -97,6 +97,7 @@ internal sealed class AdventureMapCatalog(AdventureNavigation quanzhou, ShaolinT
     internal bool CanContactJingYuan(AdventurePosition p) => p.Map == 204 && Contains(p) &&
         AdventureNavigation.Distance(Project(p), JingYuan.Position) <= 1 &&
         TryQuantize(204, JingYuan.Position.X, JingYuan.Position.Z, out var target) && ContainsSegment(p, target);
+    internal bool CanContactHuogong(AdventurePosition p) => shaolin?.CanContactHuogong(p)==true;
     internal bool CanContactXuanming(AdventurePosition p) => shaolin?.CanContactXuanming(p)==true;
     internal bool CanContactXuanci(AdventurePosition p) => shaolin?.CanContactXuanci(p) == true;
 }

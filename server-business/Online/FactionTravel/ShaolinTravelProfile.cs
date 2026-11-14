@@ -113,6 +113,10 @@ internal sealed class ShaolinTravelProfile
         plan = new(Array.AsReadOnly(points.ToArray()), destination, length); code = ""; return true;
     }
 
+    internal bool CanContactHuogong(AdventurePosition position) => Contains(position) &&
+        AdventureNavigation.Distance(Project(position),HuogongPresence.Visible.Position)<=ContactRadius &&
+        mesh.ContainsSegment(Project(position),HuogongPresence.Visible.Position);
+
     internal bool CanContactXuanming(AdventurePosition position) => Contains(position) &&
         AdventureNavigation.Distance(Project(position),XuanmingPresence.Visible.Position)<=ContactRadius &&
         mesh.ContainsSegment(Project(position),XuanmingPresence.Visible.Position);

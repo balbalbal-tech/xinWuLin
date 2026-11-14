@@ -174,7 +174,7 @@ public sealed partial class BusinessServer
     private bool TravelAllowsBusiness(Peer peer,uint id,ushort op)
     {
         if(!_travelSelections.TryGetValue(peer.Id,out var selection)||!selection.Enabled)return true;
-        if(CombatTestOpcode(op)||TravelOpcode(op)||Quest283Opcode(op)||Quest293Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
+        if(CombatTestOpcode(op)||TravelOpcode(op)||Quest283Opcode(op)||Quest293Opcode(op)||Quest294Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
         if(!selection.Ready)return false;
         if(_store.State.AdventurePlayers[id].Position.Map==100)return true;
         return op is AdventureMovementOp.Move or AdventureMovementOp.Stop; // finite Shaolin capability
@@ -194,7 +194,11 @@ public sealed partial class BusinessServer
             {
                 CanContact=_quest293Enabled&&p.Quest293Birth is not null&&_adventureMaps!.CanContactXuanming(p.Position),
                 InteractionImplemented=_quest293Enabled&&p.Quest293Birth is not null
-            }).ToArray();
+            }).Concat(_quest294Enabled&&p.Quest293Birth is not null ? new[] { HuogongPresence.Visible with
+            {
+                CanContact=_adventureMaps!.CanContactHuogong(p.Position),
+                InteractionImplemented=true
+            } } : Array.Empty<AdventureVisibleNpc>()).ToArray();
         var npcs=(_starterStory?.NpcBindingsFor(p.Gender)??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
             _starterStory?.CanContact(p.Position,n.Key)??_adventureNavigation!.CanContact(p.Position,n.Key),_starterStoryEnabled&&_starterStory?.CanOpenNpc(n.Key)==true));
         if(_factionTravelEnabled)

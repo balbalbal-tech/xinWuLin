@@ -57,6 +57,8 @@ internal sealed class StoredAdventurePlayer
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.Quest293Transactions.StoredQuest293? Quest293 { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Quest294Transactions.StoredQuest294? Quest294 { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.FactionTravel.StoredFactionTravel? FactionTravel { get; set; }
     [JsonRequired] public AdventurePosition Position { get; set; }
     [JsonRequired] public string MovementProfileId { get; set; } = "";
