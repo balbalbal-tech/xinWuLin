@@ -6,7 +6,7 @@ namespace Jianxia2.Client.Business;
 /// <summary>Honest-client correlation and original UI adapter. All authorization and reward writes stay on server.</summary>
 public partial class NewConfiguredQuest1201Client:Control
 {
-    private NewQuest1201View task=null!;private NewQuest1201ConditionDialogueView dialogue=null!;
+    private NewQuest1201UnifiedView task=null!;private NewQuest1201ConditionDialogueView dialogue=null!;
     private Func<ushort,NewConfiguredQuest1201Request,Task>? send;private Func<NewConfiguredWorldPosition?>? current;
     private Action<string>? status;private readonly TimeProvider clock=TimeProvider.System;
     private ushort pendingOpcode;private NewConfiguredQuest1201Request? pending,lastIssued;private NewConfiguredQuest1201Scope? scope;
@@ -15,7 +15,7 @@ public partial class NewConfiguredQuest1201Client:Control
     public override void _Ready()
     {
         Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;
-        task=new();AddChild(task);task.Closed+=()=>{if(!suppress)Invalidate();};
+        task=new();AddChild(task);task.Closed+=()=>{if(!suppress)Invalidate();};task.PresentationUnavailable+=_=>LocalPresentationUnavailable();
         dialogue=new();AddChild(dialogue);dialogue.Closed+=_=>{if(!suppress)Invalidate();};
     }
     public void Configure(Func<ushort,NewConfiguredQuest1201Request,Task> sender,Func<NewConfiguredWorldPosition?> position,Action<string> message)
@@ -55,7 +55,7 @@ public partial class NewConfiguredQuest1201Client:Control
         {
             if(scope is null||s!=scope||issued.Action!="BeginTalk"||value.Snapshot is not null||value.Page is not{} page)throw Bad("page_correlation");
             var envelope=new NewQuest1201TalkEnvelope(value.RequestId,s.CharacterId,ViewScope(s),true,new(page.DeliveryId,1201,value.PolicySha256,page.SourceGroupId,page.SourceDialogueId,page.PageIndex,page.PageCount,page.SourceText,page.SourceTextSha256,page.CompletionNonce,page.ExpiresAtUtc));
-            try { if(!dialogue.Show(envelope,ViewScope(s))){Invalidate();throw Bad("page_rejected");} }
+            try { if(!dialogue.Show(envelope,ViewScope(s))){Invalidate();throw Bad("page_rejected");} task.ConfirmRead(issued.Capability); }
             catch(NewQuest1201PresentationException){LocalPresentationUnavailable();}return;
         }
         var snap=value.Snapshot??throw Bad("missing_snapshot");
@@ -79,6 +79,11 @@ public partial class NewConfiguredQuest1201Client:Control
         try
         {
         task.Show(new(NewQuest1201ViewMode.NewExecutionCandidate,value.PolicySha256,NewConfiguredQuest1201Protocol.QuestRowSha256,ViewScope(s),true,phase,snap.ConditionProgress,snap.Experience,accept is not null,submit is not null,"服务器未授予接取能力","服务器未授予提交能力",accept,submit,receipt,beginTalk is not null,beginTalk),Execute);
+        if(!task.IsOpen)return;
+        if(issuedOpcode==NewConfiguredQuest1201Protocol.Execute&&issued.Action is "Accept" or "Submit")
+            task.ConfirmOutcome(issued.Capability,Enum.Parse<NewQuest1201ViewAction>(issued.Action));
+        else if(issuedOpcode==NewConfiguredQuest1201Protocol.Acknowledge)task.ConfirmAcknowledgement(issued);
+        if(!task.IsOpen)return;
         }
         catch(NewQuest1201PresentationException){LocalPresentationUnavailable();return;}
         status?.Invoke($"NEW 1201 · 服务端状态 {snap.Phase} · 该1201任务凭证记载经验 {snap.Experience}（仅此隔离profile）");
@@ -107,6 +112,8 @@ public partial class NewConfiguredQuest1201Client:Control
     {
         if(!ScopeCurrent()||scope is null||pending is not null)return;
         var r=Request() with{DeliveryId=ack.DeliveryId,PageIndex=ack.PageIndex,CompletionNonce=ack.CompletionNonce};
+        // The original dialogue owns/consumes the nonce. Track only this exact request's outcome.
+        if(!task.TrackAcknowledgement(r)){Invalidate();status?.Invoke("上次操作结果未确认；不重复发送对白确认，请显式核对。");return;}
         Issue(NewConfiguredQuest1201Protocol.Acknowledge,r);
     }
     private bool ScopeCurrent()
