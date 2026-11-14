@@ -14,6 +14,7 @@ param(
     [switch]$All31SourceMotion,
     [switch]$ManualLevel,
     [switch]$CharacterDirectory,
+    [switch]$RootEntry,
     [switch]$PreparedStrike,
     [switch]$DisableOrdinaryProximity,
     [switch]$InventoryRead,
@@ -42,6 +43,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $ClientRoot = Join-Path $Root 'client'
+# Root BATs select the ordinary directory only when no explicit alternate profile was selected.
+# Direct script callers and explicit -CharacterDirectory (including :$false) keep their choice.
+if ($RootEntry -and -not $PSBoundParameters.ContainsKey('CharacterDirectory') -and -not ($NativeOnly -or $Quest1201 -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive)) { $CharacterDirectory = $true }
 # Ordinary two-BAT startup includes read-only inventory on the existing root.
 # Explicit profiles retain their defaults; an explicit -InventoryRead:$false wins.
 if ($ManualLevel -and -not $PSBoundParameters.ContainsKey('InventoryRead') -and -not ($FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask)) { $InventoryRead = $true }
@@ -314,10 +318,13 @@ if ($FieldProactive) {
     $proactiveFile = Get-Item -LiteralPath $FieldProactiveConfiguration
     if (($proactiveFile.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $proactiveFile.Length -lt 1 -or $proactiveFile.Length -gt 4096) { throw 'NEW proactive configuration must be a regular JSON file, maximum4KiB, not a fixed length or digest pin.' }
     $proactiveConfig = [IO.File]::ReadAllText($FieldProactiveConfiguration) | ConvertFrom-Json
-    $expectedKeys = @('enabled','intervalMilliseconds','mapId','profile','prototypeId','version','vision')
+    $patrolProfile = $proactiveConfig.profile -ceq 'NEW-map93-owner-proactive-patrol-fresh-v1'
+    $proactiveVersion = if ($patrolProfile) { 2 } else { 1 }
+    $expectedKeys = if ($patrolProfile) { @('enabled','intervalMilliseconds','mapId','patrolIntervalMilliseconds','patrolRadius','profile','prototypeId','version','vision') } else { @('enabled','intervalMilliseconds','mapId','profile','prototypeId','version','vision') }
     $actualKeys = @($proactiveConfig.PSObject.Properties.Name | Sort-Object)
     if (($actualKeys -join ',') -cne ($expectedKeys -join ',')) { throw 'NEW proactive configuration has missing/unknown keys. Typed Host remains authoritative for duplicate/type validation.' }
-    if ($proactiveConfig.enabled -isnot [bool] -or -not $proactiveConfig.enabled -or $proactiveConfig.version -ne 1 -or $proactiveConfig.profile -cnotin @('NEW-map93-owner-proactive-fresh-v1','NEW-map93-owner-proactive-interrupt-fresh-v1','NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1') -or $proactiveConfig.mapId -ne 93 -or $proactiveConfig.prototypeId -ne 2009) { throw 'NEW proactive requires enabled=true exact map93/prototype2009 configuration.' }
+    if ($proactiveConfig.enabled -isnot [bool] -or -not $proactiveConfig.enabled -or $proactiveConfig.version -ne $proactiveVersion -or $proactiveConfig.profile -cnotin @('NEW-map93-owner-proactive-fresh-v1','NEW-map93-owner-proactive-interrupt-fresh-v1','NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1','NEW-map93-owner-proactive-patrol-fresh-v1') -or $proactiveConfig.mapId -ne 93 -or $proactiveConfig.prototypeId -ne 2009) { throw 'NEW proactive requires enabled=true exact map93/prototype2009 configuration.' }
+    if ($patrolProfile -and ($proactiveConfig.patrolRadius -ne 1 -or $proactiveConfig.patrolIntervalMilliseconds -ne 250)) { throw 'NEW patrol requires fixed radius1 / interval250ms; no original behavior is implied.' }
     $requiredProactiveTiming = if ($proactiveConfig.profile -cin @('NEW-map93-owner-proactive-interrupt-fresh-v1','NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1')) { 'NEW-source-policy-windup-hit-interrupt-protect-next' } else { 'NEW-source-policy-windup-current-contact-impact' }
     if ($null -eq $timing -or $timing.Value -cne $requiredProactiveTiming) { throw '-FieldProactive requires the exact health timing paired with its selected fresh profile; no old root is migrated.' }
     $vision = [double]$proactiveConfig.vision
@@ -510,7 +517,8 @@ if ($FieldProactive) {
     $envelopeConfig = $envelope.PSObject.Properties['configuration']
     if ($null -eq $envelopeProfile -or $envelopeProfile.Value -cne $proactiveConfig.profile -or $null -eq $envelopeConfig) { throw 'Client SaveDirectory is not the enabled NEW proactive root; use the same Server directory.' }
     $ownedProactive = $envelopeConfig.Value | ConvertFrom-Json
-    if ($ownedProactive.profile -cne $proactiveConfig.profile -or $ownedProactive.version -ne 1 -or $ownedProactive.vision -ne $vision -or $ownedProactive.intervalMilliseconds -ne $interval -or -not $ownedProactive.enabled -or $ownedProactive.mapId -ne 93 -or $ownedProactive.prototypeId -ne 2009) { throw 'Client configuration differs from the Server-owned fresh profile. Nothing was rewritten.' }
+    if ($ownedProactive.profile -cne $proactiveConfig.profile -or $ownedProactive.version -ne $proactiveVersion -or $ownedProactive.vision -ne $vision -or $ownedProactive.intervalMilliseconds -ne $interval -or -not $ownedProactive.enabled -or $ownedProactive.mapId -ne 93 -or $ownedProactive.prototypeId -ne 2009) { throw 'Client configuration differs from the Server-owned fresh profile. Nothing was rewritten.' }
+    if ($patrolProfile -and ($ownedProactive.patrolRadius -ne 1 -or $ownedProactive.patrolIntervalMilliseconds -ne 250)) { throw 'Client patrol configuration differs from the Server-owned fresh profile. Nothing was rewritten.' }
 }
 # No server-only proactive CLI is forwarded to Godot; existing V4/health RPCs remain unchanged.
 if (-not (Test-Path -LiteralPath $token -PathType Leaf)) { throw 'Start the matching NEW configured-world server first. Never point this at an old save.' }
