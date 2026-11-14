@@ -10,7 +10,7 @@ public partial class NewRecordedQuestJournalView:Control
  NewRecordedQuestJournalFilterMode filterMode;bool filterChanged;string lastStatus="Unknown";bool lastCanRead;long rowRevision;
  readonly List<Control> rows=[];
  readonly List<Button> rowButtons=[];
- SourceScrollRegion? detailScroll;uint? detailQuest;
+ SourceScrollRegion? listScroll,detailScroll;uint? detailQuest;
  readonly List<(uint QuestId,Control Marker)> selectionMarkers=[];
  NewRecordedQuestLogReply? shown;long generation;long? shownSince;
  readonly NewRecordedQuestJournalSelection selection=new();
@@ -64,7 +64,7 @@ public partial class NewRecordedQuestJournalView:Control
    grid=source.Object("$Grid?")??throw new InvalidDataException("journal_source_grid");template=source.GridTemplate(grid)??throw new InvalidDataException("journal_source_template");template.Hide();
    source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.FocusMode=FocusModeEnum.All;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。日志持有键盘焦点时，PageUp/PageDown滚动详情，Home/End到详情首尾；不导航或执行任务。";
    closeButton=source.Bind("$closeBtn",()=>{if(own==generation&&IsOpen)dismiss();},"SourceQuestJournalClose")??throw new InvalidDataException("journal_source_close");closeButton.Disabled=false;closeButton.FocusMode=FocusModeEnum.All;
-   if(source.Object("Scroll View") is{} left)source.MakePanelScroll(left,"SourceQuestJournalListScroll",true);
+   if(source.Object("Scroll View") is{} left)listScroll=source.MakePanelScroll(left,"SourceQuestJournalListScroll",true);
    if(source.Object("$rightScrollView") is{} right)detailScroll=source.MakePanelScroll(right,"SourceQuestJournalDetailScroll",true);
    Show();Present("Loading",null,false);closeButton.GrabFocus();
   }
@@ -105,9 +105,16 @@ public partial class NewRecordedQuestJournalView:Control
      text.HorizontalAlignment=HorizontalAlignment.Left;text.Position=new Vector2(buttonBounds.Position.X+12,text.Position.Y);
      text.Size=new Vector2(Math.Max(1,buttonBounds.Size.X-24),text.Size.Y);
      button.TooltipText=text.TooltipText;
+     button.FocusEntered+=()=>
+     {
+      if(own!=generation||ownRows!=rowRevision||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;
+      RevealListControl(button);
+     };
      button.Pressed+=()=>{if(own!=generation||ownRows!=rowRevision||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;selection.Select(item.QuestId,displayRows!.Select(x=>x.QuestId));RenderDetail(status);UpdateKeyboardFocus(true);};
     }
    }
+   // Rebuilt search results must not inherit an offset beyond their new bounds.
+   if(listScroll is{} scroll&&GodotObject.IsInstanceValid(scroll)&&!scroll.IsQueuedForDeletion())scroll.RefreshBounds();
   }
   RenderDetail(status);
   UpdateKeyboardFocus(hadFocus);
@@ -135,6 +142,23 @@ public partial class NewRecordedQuestJournalView:Control
   if(!IsOpen||!current()||!ReferenceEquals(detailScroll,scroll)||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion())return;
   float page=Math.Max(1,scroll.Size.Y*.8f);
   scroll.SetOffset(key.Keycode switch{Key.Home=>0,Key.End=>scroll.Maximum,Key.Pageup=>scroll.Offset-page,_=>scroll.Offset+page});
+ }
+ // Only reveals the focused row; it does not select, navigate or issue a request.
+ void RevealListControl(Control row)
+ {
+  if(!IsOpen||!current()||!GodotObject.IsInstanceValid(row)||row.IsQueuedForDeletion()||!row.IsVisibleInTree()||
+   GetViewport().GuiGetFocusOwner()!=row||listScroll is not{} scroll||!GodotObject.IsInstanceValid(scroll)||
+   scroll.IsQueuedForDeletion()||!scroll.IsInsideTree()||!scroll.IsAncestorOf(row))return;
+  scroll.RefreshBounds();
+  if(!IsOpen||!current()||!ReferenceEquals(listScroll,scroll)||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion()||!GodotObject.IsInstanceValid(row)||row.IsQueuedForDeletion())return;
+  var bounds=(scroll.GetGlobalTransform().AffineInverse()*row.GetGlobalTransform())*new Rect2(Vector2.Zero,row.Size);
+  scroll.SetOffset(RevealOffset(scroll.Offset,scroll.Maximum,scroll.Size.Y,bounds.Position.Y,bounds.Size.Y));
+ }
+ internal static float RevealOffset(float offset,float maximum,float viewport,float top,float height)
+ {
+  if(!float.IsFinite(offset)||!float.IsFinite(maximum)||!float.IsFinite(viewport)||!float.IsFinite(top)||!float.IsFinite(height)||maximum<0||viewport<=0||height<=0)return offset;
+  float delta=top<0||height>viewport?top:top+height>viewport?top+height-viewport:0;
+  return Math.Clamp(offset+delta,0,maximum);
  }
  void UpdateKeyboardFocus(bool hadFocus)
  {
@@ -178,6 +202,6 @@ public partial class NewRecordedQuestJournalView:Control
    if(changedTask&&IsOpen&&ReferenceEquals(detailScroll,scroll))scroll.SetOffset(0);
   }
  }
- public void Retire(){generation++;shown=null;shownSince=null;selection.Clear();ClearRows();detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;filterButton=null;search=null;searchText="";filterMode=NewRecordedQuestJournalFilterMode.All;filterChanged=false;lastStatus="Unknown";lastCanRead=false;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";navigationHelp="";if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
- public override void _ExitTree(){search=null;searchText="";generation++;shownSince=null;selection.Clear();source=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";navigationHelp="";}
+ public void Retire(){generation++;shown=null;shownSince=null;selection.Clear();ClearRows();listScroll=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;filterButton=null;search=null;searchText="";filterMode=NewRecordedQuestJournalFilterMode.All;filterChanged=false;lastStatus="Unknown";lastCanRead=false;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";navigationHelp="";if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
+ public override void _ExitTree(){search=null;searchText="";generation++;shownSince=null;selection.Clear();source=null;listScroll=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";destinationDescription=(_,_)=>"";navigationHelp="";}
 }
