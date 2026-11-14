@@ -191,6 +191,7 @@ public partial class ConfiguredWorldMapView : Control
             foreach (var image in SourcePrefabView.Descendants(window).OfType<TextureRect>()) image.Texture = null;
             RemoveChild(window); window.QueueFree();
         }
+        _coordinateInspectFill=null;
         _coordinateInspectFocus=null;
         _window = null; _content = null; _mapRows = null; _search = null; _npcSearch = null;_npcKindControl=null;_npcPointPicker=null;
         _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero; _detailImageScroll = null; _detailEntityPreview = null; _detailEntityPointRatio = null;
@@ -497,6 +498,7 @@ public partial class ConfiguredWorldMapView : Control
             locate.TooltipText="NEW：只滚动底图查看静态入口位置，保留缩放；不走路或传送，不代表入口已可用。缺少底图校准或坐标越界时不可定位。";
             row.AddChild(locate);
             AddPortalPreview(row,portal,generation,portalNotice);
+            AddPortalCoordinateFill(row,catalog,portal,generation);
             // NEW: open the destination's local information, not a travel action.
             var destinationMap=catalog.Find(portal.TargetMapId);
             var viewDestination=new Button
@@ -593,6 +595,7 @@ public partial class ConfiguredWorldMapView : Control
             var npcList = new ItemList { Name = "WorldMapNpcList", CustomMinimumSize = new(0, 90), SizeFlagsVertical = SizeFlags.ExpandFill, SelectMode = ItemList.SelectModeEnum.Single };
             npcResults.AddChild(npcList);
             var visibleNpcs = filtered.Skip(_npcPage * NpcPageSize).Take(NpcPageSize).ToArray();
+            AddEntityCoordinateFill(npcResults,catalog,visibleNpcs,generation,CurrentRows);
             foreach (var npc in visibleNpcs)
             {
                 int item = npcList.AddItem($"{(npc.SourceNpc ? "NPC" : npc.Monster ? "怪" : "配置")} · {npc.Name}  [{npc.SpawnId}] · {EntitySourcePointLabel(npc)} X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));

@@ -18,6 +18,7 @@ public partial class ConfiguredWorldMapView
             draft.Map!=_state.SelectedMapId||draft.CurrentMap!=_state.CurrentMapId||draft.Owner!=_state.OwnerEpoch))
             ClearCoordinateInspectDraft();
     }
+    private Func<WorldMapCatalogNpc?,WorldMapCatalogPortal?,bool>? _coordinateInspectFill;
     private Func<bool>? _coordinateInspectFocus;
     private bool CoordinateInspectHasFocus()=>_coordinateInspectFocus?.Invoke()==true;
     private void BuildCoordinateInspect(OriginalWorldMapLocalMap projection,ScrollContainer scroll,Panel marker,Vector2 size,long generation)
@@ -44,6 +45,20 @@ public partial class ConfiguredWorldMapView
             Live(content)&&Live(row)&&Live(x)&&Live(z)&&Live(locate)&&Live(hint)&&Live(scroll)&&GodotObject.IsInstanceValid(marker)&&!marker.IsQueuedForDeletion()&&marker.IsInsideTree()&&IsAncestorOf(marker)&&!locate.Disabled;
         x.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.X=text;hint.Text=pending;}};
         z.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.Z=text;hint.Text=pending;}};
+        _coordinateInspectFill=(entity,portal)=>
+        {
+            if(!CurrentInputs()||!ReferenceEquals(draft,_coordinateInspectDraft)||(entity is null)==(portal is null))return false;
+            uint mapId=entity?.MapId??portal!.SourceMapId;
+            if(mapId!=projection.MapId||entity is not null&&!catalog.Npcs.Any(p=>ReferenceEquals(p,entity))||
+                portal is not null&&!catalog.Portals.Any(p=>ReferenceEquals(p,portal)))return false;
+            double px=entity?.X??portal!.X,pz=entity?.Z??portal!.Z;
+            if(!double.IsFinite(px)||!double.IsFinite(pz)||px<projection.MinX||px>projection.MaxX||pz<projection.MinZ||pz>projection.MaxZ)return false;
+            x.Text=px.ToString("R",System.Globalization.CultureInfo.InvariantCulture);
+            z.Text=pz.ToString("R",System.Globalization.CultureInfo.InvariantCulture);
+            draft.X=x.Text;draft.Z=z.Text;
+            hint.Text=$"已填入地图 {mapId} 静态目录：{entity?.Name??portal!.Name} [{entity?.SpawnId??portal!.SpawnId}]。仅草稿，尚未定位；不代表玩家或实体的实时位置，不移动或传送。";
+            return true;
+        };
         _coordinateInspectFocus=()=>Current(generation)&&Live(x)&&Live(z)&&(x.HasFocus()||z.HasFocus());
         x.FocusExited+=()=>QueuePendingResize(generation);z.FocusExited+=()=>QueuePendingResize(generation);
         locate.Pressed+=()=>
