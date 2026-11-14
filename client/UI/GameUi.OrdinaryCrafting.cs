@@ -43,7 +43,14 @@ public partial class GameUi
                 OpenLifeSkillJournal();
         }, "OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;}
         BindLifeSkillJournal(p);
-        if(p.Bind("$jiBenBtn",()=>OrdinarySkillsOpenRequested?.Invoke(),"OrdinaryCombatBasicTab") is {} basic)basic.Disabled=false;
+        if(p.Bind("$jiBenBtn", () =>
+        {
+            // A retired crafting tab must not toggle or replace a newer skills panel.
+            if (OrdinaryCraftingOpen && ReferenceEquals(_craftingPanel, p) &&
+                ReferenceEquals(_sourcePanel, p) && GodotObject.IsInstanceValid(p) &&
+                !p.IsQueuedForDeletion() && p.IsInsideTree() && p.IsVisibleInTree())
+                OrdinarySkillsOpenRequested?.Invoke();
+        }, "OrdinaryCombatBasicTab") is {} basic) basic.Disabled=false;
         var familyGrid=p.Object("$fuSkillGrid?");
         if(familyGrid is not null && p.GridTemplate(familyGrid) is {} family)
         {
