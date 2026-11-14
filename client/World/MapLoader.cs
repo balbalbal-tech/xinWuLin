@@ -92,20 +92,15 @@ public partial class MapLoader : Node3D
         using var rendering = combatSnapshot is not null ? combatSnapshot.ParseRendering() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(renderingPath) : Godot.FileAccess.GetFileAsBytes(renderingPath));
         if(combatSnapshot is not null)combatSnapshot.ValidateBundleIdentity(root,nativeDocument.RootElement,groundDocument.RootElement,rendering.RootElement);
         else Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);
-        var preparedGround=SourceGroundSampler.FromJson(groundDocument.RootElement);
-        var preparedNavigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
-        if (!preparedNavigation.IsNative) throw new InvalidDataException("Expected native navigation sidecar");
-        var spawn = nav.GetProperty("spawn");
-        var preparedSpawn = new Vector2(spawn[0].GetSingle(), spawn[1].GetSingle());
-        var bounds = nav.GetProperty("bounds");
-        Rect2 preparedBounds;
-        if (bounds.GetArrayLength() == 4)
-            preparedBounds = new Rect2(bounds[0].GetSingle(), bounds[1].GetSingle(), bounds[2].GetSingle() - bounds[0].GetSingle(), bounds[3].GetSingle() - bounds[1].GetSingle());
-        else preparedBounds = default;
-        var nv = nav.GetProperty("vertices");
-        var preparedVertices = new Vector2[nv.GetArrayLength() / 2];
-        for (int i = 0; i < preparedVertices.Length; i++) preparedVertices[i] = new Vector2(nv[i * 2].GetSingle(), nv[i * 2 + 1].GetSingle());
-        var preparedIndices = nav.GetProperty("indices").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+        // Actual consumer of the pure CPU preparation boundary; still synchronous.
+        // Future off-thread scheduling must carry its own caller/owner retirement ticket.
+        var cpu=NewMapCpuPreparation.Prepare(groundDocument.RootElement,nav);
+        var preparedGround=cpu.Ground;var preparedNavigation=cpu.Navigation;
+        var preparedSpawn=new Vector2(cpu.SpawnX,cpu.SpawnZ);
+        Rect2 preparedBounds=cpu.Bounds is{} b?new Rect2(b[0],b[1],b[2]-b[0],b[3]-b[1]):default;
+        var preparedVertices=new Vector2[cpu.Vertices.Length/2];
+        for(int i=0;i<preparedVertices.Length;i++)preparedVertices[i]=new Vector2(cpu.Vertices[i*2],cpu.Vertices[i*2+1]);
+        var preparedIndices=cpu.Indices;
         // Commit only after all identity and CPU navigation/ground preparation succeeds.
         // Texture upload and mesh construction below are deliberately not transactional.
         UnloadMap();

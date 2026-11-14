@@ -1,0 +1,172 @@
+{
+  "base": "ce1ff1e4084424aa7ff659e2b1ef9450c24ceefc",
+  "production": [
+    {
+      "path": "client/World/MapLoader.cs",
+      "beforeBlob": "dd8bdb25d478b3474ada5da1a3902ba5cef710fa",
+      "blob": "5fbc6298806edacae6b3305dff51f6eb57613f1d",
+      "sha256": "2301371df5245f129267f23d058b1cc3e9bcf74fccf05fc266fa598c12f5005f"
+    },
+    {
+      "path": "client/World/NewMapCpuPreparation.cs",
+      "beforeBlob": null,
+      "blob": "69da1c878479fcb0dac709eba545700d8f7e0d92",
+      "sha256": "e1ec08a78930b7c5a35b73ec163e67fd7968a346ea68082ec209d84e5f6065ab"
+    }
+  ],
+  "runs": {
+    "pure": {
+      "started_utc": "2026-11-14T09:13:03.972068+00:00",
+      "elapsed_seconds": 1.0894994030022644,
+      "assemblies": [
+        {
+          "assembly": "PureCompile",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        },
+        {
+          "assembly": "PureRun",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": true,
+      "diagnostics": "\n7 pure CPU preparation checks passed; constructed data, not source bundle validation\n"
+    },
+    "narrow": {
+      "started_utc": "2026-11-14T09:14:05.185075+00:00",
+      "elapsed_seconds": 1.0218155030015623,
+      "assemblies": [
+        {
+          "assembly": "MapLoaderCheck",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false,
+      "diagnostics": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs(1,101): warning CS0436: The type 'MapLoader' in 'client/World/MapLoader.ClickAttack.cs' conflicts with the imported type 'MapLoader' in 'Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'. Using the type defined in 'client/World/MapLoader.ClickAttack.cs'.\nclient/World/MapLoader.ActorGroundPlacement.cs(7,14): error CS0122: 'SourceActorGroundPlacement' is inaccessible due to its protection level\nclient/World/MapLoader.ConfiguredNpcApproach.cs(7,116): error CS0122: 'NewConfiguredNpcApproachPlan' is inaccessible due to its protection level\nclient/World/MapLoader.ConfiguredNpcApproach.cs(9,149): error CS0122: 'NewConfiguredNpcApproachPlan' is inaccessible due to its protection level\nclient/World/MapLoader.GuideDestination.cs(5,149): error CS0122: 'NewConfiguredGuideDestinationPlan' is inaccessible due to its protection level\n"
+    },
+    "narrow2": {
+      "started_utc": "2026-11-14T09:15:35.685847+00:00",
+      "elapsed_seconds": 1.524288702999911,
+      "assemblies": [
+        {
+          "assembly": "MapLoaderCheck",
+          "exit_code": 1,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false,
+      "diagnostics": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs(1,101): warning CS0436: The type 'MapLoader' in 'client/World/MapLoader.ClickAttack.cs' conflicts with the imported type 'MapLoader' in 'Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'. Using the type defined in 'client/World/MapLoader.ClickAttack.cs'.\nclient/World/New_ConfiguredGuideDestinationPlan.cs(19,53): error CS0122: 'NewReviewedGuideClientSelection' is inaccessible due to its protection level\n"
+    },
+    "narrow3": {
+      "started_utc": "2026-11-14T09:17:22.563031+00:00",
+      "elapsed_seconds": 1.523088846999599,
+      "assemblies": [
+        {
+          "assembly": "MapLoaderCheck",
+          "exit_code": 0,
+          "timeout": false,
+          "leader_reaped": true,
+          "group_remaining": []
+        }
+      ],
+      "inputs_unchanged": true,
+      "API_artifact_executed": false,
+      "pure_model_executed": false,
+      "diagnostics": "generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs(1,101): warning CS0436: The type 'MapLoader' in 'client/World/MapLoader.ClickAttack.cs' conflicts with the imported type 'MapLoader' in 'Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'. Using the type defined in 'client/World/MapLoader.ClickAttack.cs'.\n"
+    }
+  },
+  "narrow_sources": [
+    {
+      "path": "client/World/MapLoader.ClickAttack.cs",
+      "sha256": "2db7c6949f3bcac6e9307e673a377c62af95426ac6c68fcfd71407f56f828cac"
+    },
+    {
+      "path": "client/World/MapLoader.ActorGroundPlacement.cs",
+      "sha256": "134e044bb3bed43c2059bc1d7924c6c92f8d9c8a5dc0279649fb4e9d9213558a"
+    },
+    {
+      "path": "client/World/MapLoader.ConfiguredNpcApproach.cs",
+      "sha256": "1b0892d059704a69b02f7683cab6441a848ae9bb8576223fea47bb88233af58c"
+    },
+    {
+      "path": "client/World/MapLoader.ConfiguredRoad168.cs",
+      "sha256": "7bfe672e80c916489c18b2442a11a6986a6d4c98ba2c907e41011ba09f9daa2d"
+    },
+    {
+      "path": "client/World/MapLoader.ConfiguredPortalContact.cs",
+      "sha256": "35cc9bdb5013000022436563a938d2dc39c4a802cec6bc3c2d28996366f73b56"
+    },
+    {
+      "path": "client/World/MapLoader.NpcApproach.cs",
+      "sha256": "f3dceaeb5d383510e263aeb687de00d12cd5364a54e67d70fbe5a104e1a4370c"
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "sha256": "2301371df5245f129267f23d058b1cc3e9bcf74fccf05fc266fa598c12f5005f"
+    },
+    {
+      "path": "client/World/MapLoader.GuideDestination.cs",
+      "sha256": "5f6915bc4713cd2fb5544b994afa4563e5e3bf4040cd809f189c08d773419915"
+    },
+    {
+      "path": "client/World/MapLoader.CombatTestAttack.cs",
+      "sha256": "7ba1b26518ce96a9d74bcb458daf14dcbf1f1fcbeaca1634e779b7043ef2eb5c"
+    },
+    {
+      "path": "client/World/NewMapCpuPreparation.cs",
+      "sha256": "e1ec08a78930b7c5a35b73ec163e67fd7968a346ea68082ec209d84e5f6065ab"
+    },
+    {
+      "path": "client/Business/CombatTestMapSnapshot.cs",
+      "sha256": "a95f6a9173c8e7fddba2f018acdf7eac58428baaa05296fd020dd42488b0b4c5"
+    },
+    {
+      "path": "client/Business/AdventureMapProfiles.cs",
+      "sha256": "3929bcc652996fab9551fe59c7418e509ce5e55b85e8e2d2d14332a8f1e99f07"
+    },
+    {
+      "path": "client/Business/CombatTestAttackPlanner.cs",
+      "sha256": "97664941d4ab8189ab13846d983c20bdf692197966f674d168276d2f59b94ca8"
+    },
+    {
+      "path": "client/World/SourceNpcApproachPlanner.cs",
+      "sha256": "98fc4cb96e03d9df1fefc7306a9da99ee10f57b47cf341aa826fb2ace78fdb8a"
+    },
+    {
+      "path": "compile-support/Global.cs",
+      "sha256": "e71a26f782ac350b3c97c8bfe69fc00e3c6b61ff70b92d44720d71b0e86ab897"
+    },
+    {
+      "path": "client/World/SourceActorGroundPlacement.cs",
+      "sha256": "fa88fed81051770ba50e8d51f29bd9e12ff6bb7a828713d5761a8dc26254c32f"
+    },
+    {
+      "path": "client/World/New_ConfiguredNpcApproachPlan.cs",
+      "sha256": "05492e48752d7ecc33364d18a617cdc5800ccdf85be5dcabaec88e281e4854be"
+    },
+    {
+      "path": "client/World/New_ConfiguredGuideDestinationPlan.cs",
+      "sha256": "357348d7dc2d9eba6e9a90570cba9c78669343a698ca1ec8056a48837224e839"
+    },
+    {
+      "path": "client/Business/New_ReviewedGuideClientSelection.cs",
+      "sha256": "97bf6f5010874371ae0af5671119185f35a4dbbd0c7d0a65f7471f7ccffd07d1"
+    }
+  ]
+}
