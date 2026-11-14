@@ -9,8 +9,12 @@ public partial class NewConfiguredWorldMain
  private NewTalkFamilyBindingInput? firstTaskSourceBinding;
  private readonly Dictionary<int,NewFirstTaskSource?> firstTaskSources=[];
  private Action<NewFirstTaskSourceDisplay>? firstTaskMapAction;
+ private Action<NewFirstTaskSourceDisplay,bool>? firstTaskSelectionAction;
+ private readonly Dictionary<(int Career,uint Quest),NewFirstTaskSource> knownTaskSources=[];
+ private NewFirstTaskSourceDisplay? selectedTaskSource;
+ private long firstTaskSelectionRevision;
  private void CreateFirstTaskSource(CanvasLayer canvas)
- {firstTaskSourceView=new();canvas.AddChild(firstTaskSourceView);firstTaskMapAction=OpenFirstTaskSourceMap;}
+ {firstTaskSourceView=new();canvas.AddChild(firstTaskSourceView);firstTaskMapAction=OpenFirstTaskSourceMap;firstTaskSelectionAction=SelectKnownTaskSource;}
  private NewFirstTaskSourceOwner? CurrentFirstTaskSourceOwner()
  {
   if(!SourceHudVisible||!PlayerHealthAllowsAction||!defaultGenericNegotiated||defaultGenericBinding is not{} binding||
@@ -22,24 +26,43 @@ public partial class NewConfiguredWorldMain
  {
   if(firstTaskSourceView is null||firstTaskMapAction is null)return;
   var owner=CurrentFirstTaskSourceOwner();
-  if(owner is null){firstTaskSourceDisplay=null;firstTaskSourceView.Present(null,firstTaskMapAction);return;}
-  if(!ReferenceEquals(firstTaskSourceBinding,defaultGenericBinding)){firstTaskSourceBinding=defaultGenericBinding;firstTaskSources.Clear();}
+  if(owner is null){firstTaskSourceDisplay=null;selectedTaskSource=null;firstTaskSourceView.Present(null,firstTaskMapAction,firstTaskSelectionAction);return;}
+  if(!ReferenceEquals(firstTaskSourceBinding,defaultGenericBinding)){firstTaskSourceBinding=defaultGenericBinding;firstTaskSources.Clear();knownTaskSources.Clear();selectedTaskSource=null;}
   if(!firstTaskSources.TryGetValue(owner.Career,out var source))
   {
    try{source=NewFirstTaskSource.Read(firstTaskSourceBinding,owner.Career);}
    catch(Exception error)when(error is System.Text.Json.JsonException or InvalidDataException or InvalidOperationException or KeyNotFoundException or FormatException or OverflowException){source=null;}
    firstTaskSources[owner.Career]=source;
   }
+  if(source is not null)
+  {
+   knownTaskSources[(source.Career,source.QuestId)]=source;
+   if(selectedTaskSource is{} selected&&selected.Owner.Same(owner))source=selected.Source;
+   else selectedTaskSource=null;
+  }
   if(source is null)firstTaskSourceDisplay=null;
   else if(firstTaskSourceDisplay is not{} old||!old.Owner.Same(owner)||!ReferenceEquals(old.Source,source))firstTaskSourceDisplay=new(owner,source);
-  firstTaskSourceView.Present(firstTaskSourceDisplay,firstTaskMapAction);
+  firstTaskSourceView.Present(firstTaskSourceDisplay,firstTaskMapAction,firstTaskSelectionAction);
+ }
+ private void SelectKnownTaskSource(NewFirstTaskSourceDisplay shown,bool next)
+ {
+  if(!ReferenceEquals(firstTaskSourceDisplay,shown)||!shown.Owner.Same(CurrentFirstTaskSourceOwner())||!ReferenceEquals(firstTaskSourceBinding,defaultGenericBinding))return;
+  NewFirstTaskSource? source=null;
+  try{source=next?NewFirstTaskSource.ReadKnownNext(firstTaskSourceBinding,shown.Source):firstTaskSources.GetValueOrDefault(shown.Owner.Career);}
+  catch(Exception error)when(error is System.Text.Json.JsonException or InvalidDataException or InvalidOperationException or KeyNotFoundException or FormatException or OverflowException){source=null;}
+  if(source is null)return;
+  knownTaskSources[(source.Career,source.QuestId)]=source;
+  firstTaskSelectionRevision++;
+  selectedTaskSource=new(shown.Owner,source);firstTaskSourceDisplay=selectedTaskSource;
+  firstTaskSourceView?.Present(firstTaskSourceDisplay,firstTaskMapAction!,firstTaskSelectionAction);
  }
  private void OpenFirstTaskSourceMap(NewFirstTaskSourceDisplay shown)
  {
   if(!ReferenceEquals(firstTaskSourceDisplay,shown)||!shown.Owner.Same(CurrentFirstTaskSourceOwner())||!ReferenceEquals(firstTaskSourceBinding,defaultGenericBinding))return;
   if(worldMapRuntimeCatalog is not{} catalog||position is not{} at||ordinaryLife.State is not{} life)return;
   var owner=shown.Owner;var source=shown.Source;var lifeScope=life.Scope;long lifeSequence=life.LifeSequence;
-  bool OwnerCurrent()=>FirstTaskMapOwnerCurrent(owner,source,catalog,at.ClientMapId,lifeScope,lifeSequence);
+  long selectionRevision=firstTaskSelectionRevision;
+  bool OwnerCurrent()=>selectionRevision==firstTaskSelectionRevision&&FirstTaskMapOwnerCurrent(owner,source,catalog,at.ClientMapId,lifeScope,lifeSequence);
   if(!worldMap.TryCaptureSourcePointIntent(catalog,at.MapEpoch,source.MapId,source.SpawnId,source.EntityId,
       source.PrototypeId,source.NpcSourceSha256,OwnerCurrent,out var intent)||intent is null)return;
   // Preserve the old explicit source-map entry's cancellation behavior; no walk is issued.
@@ -51,7 +74,7 @@ public partial class NewConfiguredWorldMain
      uint currentMap,NewOrdinaryPlayerLifeScope lifeScope,long lifeSequence)
  {
   if(!ReferenceEquals(worldMapRuntimeCatalog,catalog)||!ReferenceEquals(firstTaskSourceBinding,defaultGenericBinding)||
-     !firstTaskSources.TryGetValue(owner.Career,out var currentSource)||!ReferenceEquals(currentSource,source)||
+     !knownTaskSources.TryGetValue((owner.Career,source.QuestId),out var currentSource)||!ReferenceEquals(currentSource,source)||
      !PlayerHealthAllowsAction||!defaultGenericNegotiated||defaultGenericBinding is not{} binding||
      CurrentLobbyCharacter is not{} character||DefaultGenericContext is not{} context||
      character.CharacterId!=context.CharacterId||character.Career is not(1 or 2 or 3)||character.Career==1&&options?.QuestPolicy is null||
