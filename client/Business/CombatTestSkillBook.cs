@@ -33,6 +33,7 @@ public sealed class CombatTestSkillBook
     private bool _pending;
     public CombatTestSkillBookSnapshot? Snapshot { get; private set; }
     public long Epoch { get; private set; }
+    public long BindingRevision { get; private set; }
     public int SelectedSkillId { get; private set; }
     public int SelectedLevel { get; private set; }
     public int FactionFilter { get; private set; }
@@ -100,14 +101,26 @@ public sealed class CombatTestSkillBook
         if (!Ready || slot < 0 || slot >= SlotCount || !_skills.TryGetValue(SelectedSkillId, out var s) || s.Passive || SelectedLevel <= 0 || SelectedLevel > s.Level) return false;
         // Duplicate shortcuts are legal in the source. Their cooldown/intent gate
         // stays shared by skill ID, so a second shortcut cannot bypass pending.
-        _bindings[slot] = new(s.SkillId, SelectedLevel); return true;
+        long revision=checked(BindingRevision+1);
+        _bindings[slot] = new(s.SkillId, SelectedLevel); BindingRevision=revision; return true;
     }
     // NEW session-local slot operation, not an unlearn/equipment/network mutation.
     public bool Unbind(int slot,long expectedEpoch,CombatTestSkillBinding expected)
     {
         if(!Ready || Epoch!=expectedEpoch || slot<0 || slot>=SlotCount || expected is null ||
             !ReferenceEquals(_bindings[slot],expected))return false;
-        _bindings[slot]=null;return true;
+        long revision=checked(BindingRevision+1);
+        _bindings[slot]=null;BindingRevision=revision;return true;
+    }
+    // Session-only reordering. An in-flight cast keeps its original immutable binding.
+    public bool Transfer(int from,int to,long expectedEpoch,long expectedRevision,
+        CombatTestSkillBinding expectedFrom,CombatTestSkillBinding? expectedTo)
+    {
+        if(!Ready||Epoch!=expectedEpoch||BindingRevision!=expectedRevision||from==to||
+            from<0||from>=SlotCount||to<0||to>=SlotCount||expectedFrom is null||
+            !ReferenceEquals(_bindings[from],expectedFrom)||!ReferenceEquals(_bindings[to],expectedTo))return false;
+        long revision=checked(BindingRevision+1);
+        _bindings[to]=expectedFrom;_bindings[from]=expectedTo;BindingRevision=revision;return true;
     }
     public CombatTestSkillGate Gate(int id, int level, long nowMs)
     {
