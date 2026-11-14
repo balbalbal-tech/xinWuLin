@@ -7,18 +7,18 @@ public partial class BusinessMain
     private readonly OrdinaryCraftingQueue _craftingQueue = new();
     private CraftingQueueOwner? _craftingQueueOwner;
     private sealed record CraftingQueueOwner(object Transport,int TransportGeneration,long Connection,long Authentication,uint Character,int Generation,
-        string Session,int GsMap,int ClientMap,long PositionRevision,long Sequence,long X,long Y,string MapEpoch,long ViewEpoch);
+        string Session,int GsMap,int ClientMap,long PositionRevision,long Sequence,long X,long Y,string MapEpoch,long ViewEpoch,int RecipeId);
     private CraftingQueueOwner? CurrentCraftingQueueOwner => LegacyGameplayEnabled && CraftingOwner && _connection.Connected &&
         MobileCombatWindowFocused && _ui.OrdinaryCraftingQueueView && !OrdinaryCombatDeathBlocked &&
         _adventureMovement is {Moving:false,Saved:true} m && _pendingAdventureMovement is null ?
         new(_connection,_connection.CaptureReceiveLease().Generation,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,
-            m.Session,m.GsMap,m.ClientMap,m.PositionRevision,m.LastSequence,m.XQ16,m.YQ16,_travelState?.MapEpoch??"",_ui.OrdinaryCraftingViewEpoch) : null;
+            m.Session,m.GsMap,m.ClientMap,m.PositionRevision,m.LastSequence,m.XQ16,m.YQ16,_travelState?.MapEpoch??"",_ui.OrdinaryCraftingViewEpoch,_ui.OrdinaryCraftingRecipeId) : null;
     private void StartOrdinaryCraftingSelection()
     {
         if (_craftingQueue.Active) return;
         int count=_ui.OrdinaryCraftingCount;
         if (count == 1) { _craftingQueue.Reset(); SendOrdinaryCrafting(OrdinaryCraftingOp.Start); return; }
-        if (CurrentCraftingQueueOwner is not {} owner || !CraftingFresh || _ordinaryCraftingState is not {} s ||
+        if (CurrentCraftingQueueOwner is not {} owner || !CraftingFresh || SelectedCraftingState is not {} s ||
             _pendingOrdinaryCrafting is not null || !_craftingQueue.Begin(count,s,Time.GetTicksMsec())) return;
         _craftingQueueOwner=owner; SendOrdinaryCrafting(OrdinaryCraftingOp.Start);
         if (_craftingQueue.Ready) StopOrdinaryCraftingQueue("制造条件已变化，后续已停止");
@@ -47,7 +47,7 @@ public partial class BusinessMain
         // because that read's reply is in the next receive batch. Never bypass it.
         if (_pendingStarterStory is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null ||
             _pendingOrdinaryGrowth is not null || _pending.Count>=32) return;
-        if (_ordinaryCraftingState is not {CanStart:true,Pending:null}) { StopOrdinaryCraftingQueue("制造条件不足，后续已停止"); return; }
+        if (SelectedCraftingState is not {CanStart:true,Pending:null}) { StopOrdinaryCraftingQueue("制造条件不足，后续已停止"); return; }
         SendOrdinaryCrafting(OrdinaryCraftingOp.Start);
         if (_craftingQueue.Ready) StopOrdinaryCraftingQueue("制造条件已变化，后续已停止");
     }

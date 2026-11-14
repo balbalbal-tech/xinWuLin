@@ -6,7 +6,8 @@ namespace Jianxia2.Client.Business;
 internal sealed class OrdinaryCraftingQueue
 {
     internal const int MaximumCount = 10;
-    internal const string Policy = "new-known-ordinary-recipe1-stamina100-reserved2-3000ms-singleton-v1";
+    internal const string Policy = OrdinaryCraftingDefinitions.Policy;
+    internal int RecipeId { get; private set; } = 1;
     internal bool Active { get; private set; }
     internal int Requested { get; private set; }
     internal int Completed { get; private set; }
@@ -21,20 +22,20 @@ internal sealed class OrdinaryCraftingQueue
     private readonly HashSet<string> _requests = [];
     private readonly HashSet<long> _items = [];
 
-    internal static bool Known(OrdinaryCraftingState? s) => s is {PolicyId:Policy,PolicyVersion:1,MaximumStamina:100} &&
-        s.Stamina is >=0 and <=100 && s.AvailableStamina == s.Stamina &&
-        s.ReservedStamina == (s.Pending is null?0:2) && s.Recipe == new OrdinaryCraftingRecipe(1,"窝头",1,"家传技艺",1,1,2,0,3000,54,"unknown",1,1,1,0,999);
+    internal static bool Known(OrdinaryCraftingState? s) => s is {PolicyId:Policy,PolicyVersion:OrdinaryCraftingDefinitions.Version,MaximumStamina:100} &&
+        s.Stamina is >=0 and <=100 && s.AvailableStamina == s.Stamina && OrdinaryCraftingDefinitions.Known(s.Recipe) && OrdinaryCraftingDefinitions.KnownOffers(s) &&
+        s.ReservedStamina == (s.Pending is null ? 0 : OrdinaryCraftingDefinitions.KnownId(s.Pending.RecipeId) ? OrdinaryCraftingDefinitions.Recipe(s.Pending.RecipeId).StaminaCost : -1);
     internal bool Begin(int count, OrdinaryCraftingState s, ulong now)
     {
         if (Active || count < 2 || count > MaximumCount || !Known(s) || !s.CanStart || s.Code.Length != 0 || s.Pending is not null ||
-            s.AvailableStamina < 2 || s.ActorRevision < 0 || s.PlayerRevision < 0 || s.CharacterId == 0 || s.Generation < 1) return false;
-        Requested=count; Completed=0; InitialPlayerRevision=s.PlayerRevision; _character=s.CharacterId; _generation=s.Generation;
+            s.AvailableStamina < s.Recipe.StaminaCost || s.ActorRevision < 0 || s.PlayerRevision < 0 || s.CharacterId == 0 || s.Generation < 1) return false;
+        RecipeId=s.Recipe.Id; Requested=count; Completed=0; InitialPlayerRevision=s.PlayerRevision; _character=s.CharacterId; _generation=s.Generation;
         _request=""; _requests.Clear(); _items.Clear(); _submitted=_clock=now; Active=true; Status="等待逐件提交"; return true;
     }
     internal bool Submitted(string id, OrdinaryCraftingState s, ulong now)
     {
         if (!Ready || !CheckProgress(now) || !Current(s) || !s.CanStart || s.Code.Length != 0 || s.Pending is not null ||
-            s.AvailableStamina < 2 || string.IsNullOrEmpty(id) || id.Length > 128 || !_requests.Add(id) || s.ActorRevision > long.MaxValue-2 || s.PlayerRevision > long.MaxValue-2)
+            s.AvailableStamina < s.Recipe.StaminaCost || string.IsNullOrEmpty(id) || id.Length > 128 || !_requests.Add(id) || s.ActorRevision > long.MaxValue-2 || s.PlayerRevision > long.MaxValue-2)
         { Stop("提交条件已变化"); return false; }
         _request=id; _actor=s.ActorRevision; _player=s.PlayerRevision; _submitted=now; Status="等待当前回执"; return true;
     }
@@ -47,13 +48,13 @@ internal sealed class OrdinaryCraftingQueue
         if (s.ActorRevision < _actor || s.PlayerRevision < _player) { Stop("回执版本不一致"); return; }
         if (s.Pending is {} pending)
         {
-            if (pending.CraftRequestId != _request || s.ActorRevision <= _actor || s.PlayerRevision <= _player ||
-                s.LastReceipt is not {Status:"pending"} receipt || receipt.CraftRequestId != _request)
+            if (pending.RecipeId != RecipeId || pending.CraftRequestId != _request || s.ActorRevision <= _actor || s.PlayerRevision <= _player ||
+                s.LastReceipt is not {Status:"pending"} receipt || receipt.RecipeId != RecipeId || receipt.CraftRequestId != _request)
                 Stop("当前制造归属待确认");
             return;
         }
         var r=s.LastReceipt;
-        if (r is not {Status:"completed",Code:"",ItemInstanceId:>0} || r.CraftRequestId != _request ||
+        if (r is not {Status:"completed",Code:"",ItemInstanceId:>0} || r.RecipeId != RecipeId || r.CraftRequestId != _request ||
             s.ActorRevision < _actor+2 || s.PlayerRevision < _player+2 || !_items.Add(r.ItemInstanceId))
         { Stop("当前制造未确认完成"); return; }
         Completed++; _request=""; _submitted=now;
@@ -67,8 +68,8 @@ internal sealed class OrdinaryCraftingQueue
     internal void Stop(string reason)
     { if (!Active) return; Active=false; _request=""; Status=reason; }
     internal void Reset()
-    { Active=false; Requested=Completed=0; _request=""; Status=""; _requests.Clear(); _items.Clear(); }
-    private bool Current(OrdinaryCraftingState s) => Known(s) && s.CharacterId == _character && s.Generation == _generation;
+    { Active=false; RecipeId=1; Requested=Completed=0; _request=""; Status=""; _requests.Clear(); _items.Clear(); }
+    private bool Current(OrdinaryCraftingState s) => Known(s) && s.CharacterId == _character && s.Generation == _generation && s.Recipe.Id == RecipeId;
     private bool CheckProgress(ulong now)
     {
         if (now < _clock) { Stop("本地时序变化，后续已停止"); return false; }

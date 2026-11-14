@@ -6,10 +6,12 @@ public partial class GameUi
     public event Action? OrdinaryCraftingOpenRequested, OrdinaryCraftingStartRequested, OrdinaryCraftingCancelRequested;
     private SourcePrefabView? _craftingPanel;
     private Button? _craftingStart, _craftingCancel, _craftingAdd, _craftingSubtract;
-    private int _craftingCount=1, _craftingQueueCompleted, _craftingQueueRequested;
+    private int _craftingCount=1, _craftingQueueCompleted, _craftingQueueRequested, _craftingQueueRecipeId=1;
     private bool _craftingQueueActive;
     private string _craftingQueueStatus="";
     public int OrdinaryCraftingCount => _craftingCount;
+    public int OrdinaryCraftingRecipeId { get; private set; } = 1;
+    private readonly Dictionary<int,Button> _craftingRecipeButtons = [];
     public bool OrdinaryCraftingQueueView => OrdinaryCraftingOpen && !_lifeSkillList;
     public long OrdinaryCraftingViewEpoch { get; private set; }
     private Control? _craftingFamily, _craftingRecipe;
@@ -23,7 +25,7 @@ public partial class GameUi
     public void OpenOrdinaryCrafting()
     {
         if (Page != "adventure") return;
-        OrdinaryCraftingViewEpoch++; _craftingCount=1; _lifeSkillList=false;
+        OrdinaryCraftingViewEpoch++; _craftingCount=1; _lifeSkillList=false; OrdinaryCraftingRecipeId=1; _craftingRecipeButtons.Clear();
         if (WantedEnvelopeProbeOnly) { _section="ordinary-crafting"; return; }
         var p = OpenRetainedPanel("LegacySkillForm","ordinary-crafting"); _craftingPanel=p; p.SetLegacyLayerOffset(1500);
         // Source prefab geometry, atlas images and text components are retained.
@@ -64,7 +66,28 @@ public partial class GameUi
         {
             category.Visible=true; TextIn(category,"$name","家传技艺");
             if(SourcePrefabView.ChildNamed(category,"$Grid?") is {} recipes && p.GridTemplate(recipes) is {} recipe)
-            { recipe.Visible=true;_craftingRecipe=recipe;TextIn(recipe,"$name","窝头");if(FirstButton(recipe) is {} b){b.Disabled=false;b.Name="OrdinaryCraftingRecipe1";} }
+            {
+                _craftingRecipe=recipe;
+                var secondRecipe=p.CloneSubtree(recipe,recipes);
+                foreach(int id in new[]{1,2})
+                {
+                    var row=id==1?recipe:secondRecipe;row.Visible=true;
+                    if(id==2)row.Position=recipe.Position+new Vector2(0,p.GridCell(recipes).Y);
+                    TextIn(row,"$name",OrdinaryCraftingDefinitions.Recipe(id).Name);
+                    if(FirstButton(row) is {} button)
+                    {
+                        _craftingRecipeButtons.Add(id,button);button.Disabled=false;button.FocusMode=FocusModeEnum.All;
+                        button.Name="OrdinaryCraftingRecipe"+id;
+                        button.TooltipText="NEW 选择配方；仅停止未提交的后续件，不取消当前制造";
+                        button.Pressed+=()=>
+                        {
+                            if(!CurrentCraftingPanel(p)||button.Disabled||OrdinaryCraftingRecipeId==id)return;
+                            OrdinaryCraftingRecipeId=id;OrdinaryCraftingViewEpoch++;_craftingCount=1;
+                            UpdateCraftingCount(p,true); // The controller refreshes this selection from its admitted offers.
+                        };
+                    }
+                }
+            }
         }
         foreach(string name in new[]{"$consumeGrid?","$DayGetValue","DayGet","youpinglv","$youpinValue","$expNumlabel"}) p.SetVisible(name,false);
         p.SetVisible("$ScTripbtn",true);if(p.Component<Button>("$ScTripbtn") is {} preview)preview.Disabled=true;
@@ -79,13 +102,13 @@ public partial class GameUi
     public void ShowOrdinaryCrafting(OrdinaryCraftingState? state,bool busy,bool fresh,string notice)
     {
         string status=busy?"等待服务器确认…":!fresh?notice.Length>0?notice:"正在同步…":state?.Pending is {} pending?
-            $"制造中 · {Math.Max(0,(pending.DueUnixMs-DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())/1000d):0.0}秒":notice.Length>0?notice:state?.CanStart==true?state.Adopted?"3秒制造（新增规则）":"初始开放 · 3秒（新增）":state?.Recipe.KnownLevel==0?"尚未学习":"条件不足";
+            $"制造中 · {OrdinaryCraftingDefinitions.Recipe(pending.RecipeId).Name} · {Math.Max(0,(pending.DueUnixMs-DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())/1000d):0.0}秒":notice.Length>0?notice:state?.CanStart==true?state.Adopted?"3秒制造（新增规则）":"初始开放 · 3秒（新增）":state?.Recipe.KnownLevel==0?"尚未学习":"条件不足";
         string displayStatus=status;
         if (_craftingQueueRequested > 0)
         {
             string current=busy||!fresh?"待确认":state?.Pending is not null?"制造中":state?.LastReceipt is {Status:"completed"}?"已入包":state?.CanStart==true?"可制造":"条件不足";
-            displayStatus=_craftingQueueActive?$"NEW {_craftingQueueCompleted}/{_craftingQueueRequested} · 当前{current}":
-                _craftingQueueCompleted==_craftingQueueRequested?$"NEW 已完成{_craftingQueueCompleted}/{_craftingQueueRequested}":$"NEW 后续停止 · 当前{current}";
+            displayStatus=_craftingQueueActive?$"NEW {OrdinaryCraftingDefinitions.Recipe(_craftingQueueRecipeId).Name} {_craftingQueueCompleted}/{_craftingQueueRequested} · 当前{current}":
+                _craftingQueueCompleted==_craftingQueueRequested?$"NEW {OrdinaryCraftingDefinitions.Recipe(_craftingQueueRecipeId).Name} 已完成{_craftingQueueCompleted}/{_craftingQueueRequested}":$"NEW {OrdinaryCraftingDefinitions.Recipe(_craftingQueueRecipeId).Name} 后续停止 · 当前{current}";
             status=$"NEW {(_craftingQueueActive||_craftingQueueCompleted==_craftingQueueRequested?"":"停止前确认 ")}{_craftingQueueCompleted}/{_craftingQueueRequested} · {_craftingQueueStatus}\n{status}";
         }
         if (_craftingCount>1 && fresh && state is not null && !Business.OrdinaryCraftingQueue.Known(state))
@@ -122,12 +145,16 @@ public partial class GameUi
             } : null;
         if (cancelled is not null)
         {
+            cancelled += " · "+OrdinaryCraftingDefinitions.Recipe(state!.LastReceipt!.RecipeId).Name;
             displayStatus += "\n" + cancelled;
             status += "\n" + cancelled;
         }
-        OrdinaryCraftingText=$"家传技艺 · 窝头\n精力 {state?.AvailableStamina.ToString()??"—"}/{state?.MaximumStamina.ToString()??"—"} · 消耗2\n{status}"+"\n"+OrdinaryCraftingRecipeInfo(state,busy,fresh);
+        OrdinaryCraftingText=$"家传技艺 · {OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).Name}\n精力 {state?.AvailableStamina.ToString()??"—"}/{state?.MaximumStamina.ToString()??"—"} · 消耗{OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).StaminaCost}\n{status}"+"\n"+OrdinaryCraftingRecipeInfo(state,busy,fresh);
         if(!OrdinaryCraftingOpen || _craftingPanel is not {} p || !GodotObject.IsInstanceValid(p)) return;
-        p.SetText("$JingliValue",state is null?"2 / —":$"2 / {state.AvailableStamina}");
+        var selectedRecipe=OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId);
+        p.SetText("$JingliValue",state is null?$"{selectedRecipe.StaminaCost} / —":$"{selectedRecipe.StaminaCost} / {state.AvailableStamina}");
+        p.SetText("$itemname",selectedRecipe.Name);p.SetVisible("$Scicon",OrdinaryCraftingRecipeId==1);
+        foreach(var (id,button) in _craftingRecipeButtons)if(GodotObject.IsInstanceValid(button))button.ButtonPressed=id==OrdinaryCraftingRecipeId;
         p.SetText("getexp","经验 +"+(state?.Recipe.ExperienceGain.ToString()??"—"));
         p.SetText("$jingliAndJingduValue",displayStatus);
         FitCraftingButton(p,"$MakeBtn"); FitCraftingButton(p,"$MakeAllBtn");
@@ -196,8 +223,8 @@ public partial class GameUi
         if(_craftingAdd is not null)_craftingAdd.Disabled=locked||_craftingCount>=Business.OrdinaryCraftingQueue.MaximumCount;
         if(_craftingSubtract is not null)_craftingSubtract.Disabled=locked||_craftingCount<=1;
     }
-    public void ObserveOrdinaryCraftingQueue(bool active,int completed,int requested,string status)
-    { _craftingQueueActive=active;_craftingQueueCompleted=completed;_craftingQueueRequested=requested;_craftingQueueStatus=status; }
+    public void ObserveOrdinaryCraftingQueue(bool active,int completed,int requested,string status,int recipeId=1)
+    { _craftingQueueActive=active;_craftingQueueCompleted=completed;_craftingQueueRequested=requested;_craftingQueueStatus=status;_craftingQueueRecipeId=recipeId; }
     private static void FitCraftingRow(SourcePrefabView p,string value,string caption)
     {
         if(p.Component<Label>(value) is not {} label || p.Component<Label>(caption) is not {} heading)return;
@@ -219,6 +246,6 @@ public partial class GameUi
         else if(OrdinaryCraftingOpen)CloseModal();
         ResetLifeSkillJournal();
         _craftingPanel=null;_craftingStart=_craftingCancel=_craftingAdd=_craftingSubtract=null;
-        _craftingCount=1;_craftingQueueActive=false;_craftingQueueCompleted=_craftingQueueRequested=0;_craftingQueueStatus="";OrdinaryCraftingViewEpoch++;_craftingFamily=_craftingRecipe=null;OrdinaryCraftingText="";
+        _craftingCount=1;OrdinaryCraftingRecipeId=1;_craftingRecipeButtons.Clear();_craftingQueueActive=false;_craftingQueueCompleted=_craftingQueueRequested=0;_craftingQueueStatus="";OrdinaryCraftingViewEpoch++;_craftingFamily=_craftingRecipe=null;OrdinaryCraftingText="";
     }
 }

@@ -112,7 +112,7 @@ internal static class HeadgearPolicy
             Issue(c.GrantedItem,c.Revision,NovicePolicy.IsHeadgear);
         }
         foreach(var c in p.OrdinaryCrafting?.Receipts.Where(x=>x.Status=="completed")??[])
-            Issue(c.ItemInstanceId,c.TerminalPlayerRevision,i=>OrdinaryCraftingService.IsOwnedProduct(p,i));
+            Issue(c.ItemInstanceId,c.TerminalPlayerRevision,i=>OrdinaryCraftingService.IsOwnedRecipeProduct(p,i));
         var r=p.HeadgearUse!;Issue(r.GrantedInstanceId,r.ExpectedPlayerRevision+1,i=>IsCap(i,r.Particular));
         var ordered=issued.OrderBy(x=>x.Key).ToArray();
         if(ordered.Length+1!=p.Inventory.NextInstanceId||!ordered.Select(x=>x.Key).SequenceEqual(Enumerable.Range(1,ordered.Length).Select(x=>(long)x))||

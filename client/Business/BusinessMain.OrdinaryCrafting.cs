@@ -20,6 +20,7 @@ public partial class BusinessMain
     private bool CraftingOwner => QuanzhouGameplayReady && OrdinaryGrowthOwnerCurrent && _inAdventure && _ui.Page == "adventure";
     private bool CraftingCurrent(CraftingPending p) => CraftingOwner && p.Connection == _connectionGeneration && p.Authentication == _authenticationGeneration && p.Character == _selected && p.Generation == _cachedBusinessState?.Generation;
     private bool CraftingFresh => _craftingConfirmed && _ordinaryCraftingState is {} s && s.CharacterId == _selected && s.Generation == _cachedBusinessState?.Generation && s.ActorRevision >= _ordinaryGrowthActorRevision && s.PlayerRevision >= _ordinaryGrowthPlayerRevision;
+    private OrdinaryCraftingState? SelectedCraftingState => OrdinaryCraftingDefinitions.Select(_ordinaryCraftingState,_ui.OrdinaryCraftingRecipeId);
     private void RetireOrdinaryCrafting()
     {
         _craftingQueue.Reset(); _craftingQueueOwner=null;
@@ -51,9 +52,9 @@ public partial class BusinessMain
         if (!CraftingOwner || _pendingOrdinaryCrafting is not null || _pending.Count >= 32) return;
         if (!_connection.Connected) { ConnectionLost(); return; }
         if (op != OrdinaryCraftingOp.StateRequest && (!CraftingFresh || _ordinaryCraftingState is null)) return;
-        if (op == OrdinaryCraftingOp.Start && (_ordinaryCraftingState?.CanStart != true || _pendingStarterStory is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingOrdinaryGrowth is not null || _pendingAdventureMovement is not null || _adventureMovement is not {Moving:false,Saved:true})) return;
+        if (op == OrdinaryCraftingOp.Start && (SelectedCraftingState?.CanStart != true || _pendingStarterStory is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingOrdinaryGrowth is not null || _pendingAdventureMovement is not null || _adventureMovement is not {Moving:false,Saved:true})) return;
         if (op == OrdinaryCraftingOp.Cancel && _ordinaryCraftingState?.Pending is null) return;
-        var s = _ordinaryCraftingState; string id = Guid.NewGuid().ToString("N");
+        var s = op == OrdinaryCraftingOp.Start ? SelectedCraftingState : _ordinaryCraftingState; string id = Guid.NewGuid().ToString("N");
         Versioned request = op == OrdinaryCraftingOp.StateRequest ? new EmptyRequest {RequestId=id} : op == OrdinaryCraftingOp.Start ?
             new OrdinaryCraftingStartRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision,RecipeId=s.Recipe.Id} :
             new OrdinaryCraftingCancelRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision,CraftRequestId=s.Pending!.CraftRequestId};
@@ -78,9 +79,9 @@ public partial class BusinessMain
         _craftingUnavailable=reply.Code=="craft_not_enabled";
         _craftingNextRefresh = Time.GetTicksMsec() + (fresh ? 1000UL : 250UL);
         _craftingNotice = _craftingUnavailable ? "普通制造尚未开放" : !fresh ? "状态已变化，正在同步…" : !reply.Saved ? "保存待确认" : !reply.Accepted ? CraftingNotice(reply.Code) :
-            s!.Pending is not null ? "正在制造…" : s.LastReceipt is {Status:"completed"} ? "制造完成 · 已放入行囊" : s.LastReceipt is {Status:"cancelled"} ? "已取消制造" : "";
+            s!.Pending is not null ? "正在制造…" : s.LastReceipt is {Status:"completed"} ? OrdinaryCraftingDefinitions.Recipe(s.LastReceipt.RecipeId).Name+"制造完成 · 已放入行囊" : s.LastReceipt is {Status:"cancelled"} ? "已取消制造" : "";
         CheckOrdinaryCraftingQueueOwner();
-        if (_craftingQueue.Active) _craftingQueue.Observe(fresh?s:null,reply.Accepted,reply.Saved,Time.GetTicksMsec());
+        if (_craftingQueue.Active) _craftingQueue.Observe(fresh?OrdinaryCraftingDefinitions.Select(s,_craftingQueue.RecipeId):null,reply.Accepted,reply.Saved,Time.GetTicksMsec());
         OrdinaryCraftingObservedForQa?.Invoke(reply); RefreshOrdinaryCrafting();
         if (fresh && s!.LastReceipt is {Status:"completed"}) InvalidateOrdinaryGrowthConditions();
     }
@@ -88,8 +89,8 @@ public partial class BusinessMain
     {
         _ui.ObserveLifeSkillJournal(_cachedBusinessState, CraftingOwner && _cachedBusinessState is {} actor &&
             actor.Revision >= _ordinaryGrowthActorRevision && (_ordinaryCraftingState is not {} craft || actor.Revision >= craft.ActorRevision), CraftingFresh && _ordinaryCraftingState is {Adopted:true});
-        _ui.ObserveOrdinaryCraftingQueue(_craftingQueue.Active,_craftingQueue.Completed,_craftingQueue.Requested,_craftingQueue.Status);
-        _ui.ShowOrdinaryCrafting(_ordinaryCraftingState,_pendingOrdinaryCrafting is not null,CraftingFresh,_craftingNotice);
+        _ui.ObserveOrdinaryCraftingQueue(_craftingQueue.Active,_craftingQueue.Completed,_craftingQueue.Requested,_craftingQueue.Status,_craftingQueue.RecipeId);
+        _ui.ShowOrdinaryCrafting(SelectedCraftingState,_pendingOrdinaryCrafting is not null,CraftingFresh,_craftingNotice);
     }
     private void ProcessOrdinaryCrafting()
     {
@@ -104,7 +105,7 @@ public partial class BusinessMain
             if (!CraftingCurrent(p)) { RetireOrdinaryCrafting(); return; }
             if (now - p.Sent >= 4000 && _connection.Connected) { _pendingOrdinaryCrafting = p with {Sent=now}; _ = _connection.SendAsync(p.Opcode,p.Request); }
         }
-        else if ((_ui.OrdinaryCraftingOpen && (!CraftingFresh || _ordinaryCraftingState is {CanStart:false,Pending:null}) || _ordinaryCraftingState?.Pending is {} timer && timer.DueUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) && now >= _craftingNextRefresh)
+        else if ((_ui.OrdinaryCraftingOpen && (!CraftingFresh || SelectedCraftingState is {CanStart:false,Pending:null}) || _ordinaryCraftingState?.Pending is {} timer && timer.DueUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) && now >= _craftingNextRefresh)
             SendOrdinaryCrafting(OrdinaryCraftingOp.StateRequest);
         RefreshOrdinaryCrafting();
     }

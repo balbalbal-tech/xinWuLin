@@ -30,14 +30,21 @@ internal sealed class OrdinaryCraftingService
     {
         if (!Owner(caller, out var p, out var a, out _)) return null;
         var c = p.OrdinaryCrafting; var pending = OrdinaryCraftingPolicy.Pending(p); var last = c?.Receipts.LastOrDefault();
-        string code = Eligibility(p, a);
+        string code = Eligibility(p, a, 1);
         if (code.Length == 0) code = authorize(caller, true) ?? "";
         if (code.Length == 0 && (!otherSaved() || !IsSaved)) code = "craft_save_pending";
+        OrdinaryCraftingOffer Offer(int id)
+        {
+            string reason = Eligibility(p, a, id);
+            if (reason.Length == 0) reason = authorize(caller, true) ?? "";
+            if (reason.Length == 0 && (!otherSaved() || !IsSaved)) reason = "craft_save_pending";
+            return new(OrdinaryCraftingCatalog.RecipeFor(id, 1), reason.Length == 0, reason);
+        }
         int stamina = c?.Stamina ?? OrdinaryCraftingPolicy.InitialStamina;
-        return new(caller.CharacterId, caller.Generation, a.Revision, p.Revision, c is not null, OrdinaryCraftingPolicy.Id, 1,
-            stamina, OrdinaryCraftingPolicy.InitialStamina, pending is null ? 0 : OrdinaryCraftingPolicy.Cost, stamina, code.Length == 0, code, OrdinaryCraftingCatalog.Recipe(1),
-            pending is null ? null : new(pending.RequestId, pending.StartedUnixMs, pending.DueUnixMs),
-            last is null ? null : new(last.RequestId, last.Status, last.Code, last.ItemInstanceId));
+        return new(caller.CharacterId, caller.Generation, a.Revision, p.Revision, c is not null, OrdinaryCraftingPolicy.Id, OrdinaryCraftingDefinitions.Version,
+            stamina, OrdinaryCraftingPolicy.InitialStamina, pending is null ? 0 : OrdinaryCraftingPolicy.RecipeCost(pending.RecipeId), stamina, code.Length == 0, code, OrdinaryCraftingCatalog.Recipe(1),
+            pending is null ? null : new(pending.RequestId, pending.StartedUnixMs, pending.DueUnixMs, pending.RecipeId),
+            last is null ? null : new(last.RequestId, last.Status, last.Code, last.ItemInstanceId, last.RecipeId), new[] { Offer(1), Offer(2) });
     }
     internal OrdinaryCraftingResult Start(OrdinaryCraftingCaller caller, OrdinaryCraftingStartRequest request)
     {
@@ -48,8 +55,8 @@ internal sealed class OrdinaryCraftingService
         if (old is not null) return old.RecipeId == request.RecipeId && Same(old, request)
             ? new(true, IsSaved && otherSaved(), old.Code, true) : Reject("craft_request_id_conflict");
         if (p.OrdinaryCrafting?.Receipts.Any(r => r.CancelRequestId == request.RequestId) == true) return Reject("craft_request_id_conflict");
-        if (request.RecipeId != 1) return Reject("craft_recipe_unsupported");
-        code = Eligibility(p, a); if (code.Length != 0) return Reject(code);
+        if (!OrdinaryCraftingDefinitions.KnownId(request.RecipeId)) return Reject("craft_recipe_unsupported");
+        code = Eligibility(p, a, request.RecipeId); if (code.Length != 0) return Reject(code);
         if (request.ExpectedActorRevision != a.Revision || request.ExpectedPlayerRevision != p.Revision) return Reject("craft_revision_stale");
         long now = Now;
         if (now < p.CreatedUtc.ToUnixTimeMilliseconds() || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - OrdinaryCraftingPolicy.DurationMs) return Reject("craft_clock_unsupported");
@@ -61,8 +68,8 @@ internal sealed class OrdinaryCraftingService
                     AdoptionActorRevision = na.Revision, AdoptionPlayerRevision = np.Revision };
                 na.Skills.Add(1, new(1, 1, 1, 0));
             }
-            np.OrdinaryCrafting.Stamina -= OrdinaryCraftingPolicy.Cost;
-            np.OrdinaryCrafting.Receipts.Add(new() { RequestId = request.RequestId, Generation = caller.Generation,
+            np.OrdinaryCrafting.Stamina -= OrdinaryCraftingPolicy.RecipeCost(request.RecipeId);
+            np.OrdinaryCrafting.Receipts.Add(new() { RequestId = request.RequestId, Generation = caller.Generation, RecipeId = request.RecipeId,
                 ExpectedActorRevision = request.ExpectedActorRevision, ExpectedPlayerRevision = request.ExpectedPlayerRevision,
                 StartedUnixMs = now, DueUnixMs = now + OrdinaryCraftingPolicy.DurationMs, ExecutionEpoch = epoch, OwnerSession = caller.OwnerToken, StartPosition = np.Position });
         });
@@ -111,12 +118,13 @@ internal sealed class OrdinaryCraftingService
             r.Code = reason; r.Status = reason.Length == 0 ? "completed" : "cancelled";
             r.TerminalUnixMs = now; r.TerminalActorRevision = na.Revision + 1; r.TerminalPlayerRevision = np.Revision + 1;
             if (cancel is not null) { r.CancelRequestId = cancel.RequestId; r.CancelExpectedActorRevision = cancel.ExpectedActorRevision; r.CancelExpectedPlayerRevision = cancel.ExpectedPlayerRevision; }
-            if (reason.Length != 0) np.OrdinaryCrafting!.Stamina += OrdinaryCraftingPolicy.Cost;
+            if (reason.Length != 0) np.OrdinaryCrafting!.Stamina += OrdinaryCraftingPolicy.RecipeCost(r.RecipeId);
             else
             {
+                var recipe = OrdinaryCraftingDefinitions.Recipe(r.RecipeId);
                 long id = np.Inventory.NextInstanceId++;
-                np.Inventory.Items.Add(id, new() { InstanceId = id, Generation = 1, Genre = 1, Detail = 1, Particular = 1,
-                    Name = "窝头", Quantity = 1, Weight = 0, RequiredLevel = 1, EquipmentSlot = 0, SourceCatalogSha256 = OrdinaryCraftingPolicy.SourceSha256 });
+                np.Inventory.Items.Add(id, new() { InstanceId = id, Generation = 1, Genre = recipe.OutputGenre, Detail = recipe.OutputDetail, Particular = recipe.OutputParticular,
+                    Name = recipe.Name, Quantity = 1, Weight = recipe.OutputWeight, RequiredLevel = 1, EquipmentSlot = 0, SourceCatalogSha256 = OrdinaryCraftingPolicy.SourceSha256 });
                 np.Inventory.BagSlots[np.Inventory.BagSlots.IndexOf(0)] = id; r.ItemInstanceId = id;
             }
         }, fullAdmission: reason.Length == 0);
@@ -167,7 +175,7 @@ internal sealed class OrdinaryCraftingService
         string? denied = authorize(c, false); if (denied is not null) { code = denied; return false; }
         p = player; a = actor; code = ""; return true;
     }
-    private string Eligibility(StoredAdventurePlayer p, LearningActor a)
+    private string Eligibility(StoredAdventurePlayer p, LearningActor a, int recipeId)
     {
         if (!AdventureInitialPolicy.ProfileValid(p) || state.CombatSkills.ContainsKey(p.CharacterId) || (state.ActiveSkills.ContainsKey(p.CharacterId)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,p.CharacterId)) || (p.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources)) ||
             p.Sect != 0 || p.Route != 0 || p.MaxHp != AdventureInitialPolicy.InitialHp) return "craft_profile_unsupported";
@@ -176,7 +184,7 @@ internal sealed class OrdinaryCraftingService
         if (p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is { Completed: false }) return "craft_growth_pending";
         if (OrdinaryCraftingPolicy.Pending(p) is not null) return "craft_pending";
         if (p.OrdinaryCrafting?.Receipts.Count >= OrdinaryCraftingPolicy.MaximumReceipts) return "craft_history_capacity";
-        if ((p.OrdinaryCrafting?.Stamina ?? OrdinaryCraftingPolicy.InitialStamina) < OrdinaryCraftingPolicy.Cost) return "craft_stamina_insufficient";
+        if ((p.OrdinaryCrafting?.Stamina ?? OrdinaryCraftingPolicy.InitialStamina) < OrdinaryCraftingPolicy.RecipeCost(recipeId)) return "craft_stamina_insufficient";
         return OutputRoom(p);
     }
     private static string OutputRoom(StoredAdventurePlayer p) => p.Inventory.FreeCells < 1 ? "craft_inventory_full" :
@@ -185,9 +193,16 @@ internal sealed class OrdinaryCraftingService
     private static bool Same(StoredCraftReceipt r, OrdinaryCraftingCommand q) => r.Generation == q.Generation && r.ExpectedActorRevision == q.ExpectedActorRevision && r.ExpectedPlayerRevision == q.ExpectedPlayerRevision;
     private OrdinaryCraftingResult Reject(string code, bool? saved = null) => new(false, saved ?? (IsSaved && otherSaved()), code);
     internal static long ReserveBytes(OnlineState s) => (long)s.AdventurePlayers.Values.Count(p => OrdinaryCraftingPolicy.Pending(p) is not null) * OrdinaryCraftingPolicy.TerminalReserveBytes;
-    internal static bool IsOwnedProduct(StoredAdventurePlayer p, StoredAdventureItem i) => OrdinaryCraftingPolicy.IsProduct(i) && i.Generation == 1 && i.Name == "窝头" && i.Quantity == 1 &&
-        i.Weight == 0 && i.RequiredLevel == 1 && i.EquipmentSlot == 0 && i.SourceCatalogSha256 == OrdinaryCraftingPolicy.SourceSha256 &&
-        p.OrdinaryCrafting?.Receipts.Count(r => r.Status == "completed" && r.ItemInstanceId == i.InstanceId) == 1;
+    // Keep the pre-existing storage/quest caller surface loaf-only.
+    internal static bool IsOwnedProduct(StoredAdventurePlayer p, StoredAdventureItem i) => OrdinaryCraftingPolicy.IsProduct(i) && IsOwnedRecipeProduct(p, i);
+    internal static bool IsOwnedRecipeProduct(StoredAdventurePlayer p, StoredAdventureItem i)
+    {
+        var receipts = p.OrdinaryCrafting?.Receipts.Where(r => r.Status == "completed" && r.ItemInstanceId == i.InstanceId).ToArray();
+        if (receipts is not { Length: 1 } || !OrdinaryCraftingDefinitions.KnownId(receipts[0].RecipeId)) return false;
+        var recipe = OrdinaryCraftingDefinitions.Recipe(receipts[0].RecipeId);
+        return i.Generation == 1 && i.Name == recipe.Name && i.Quantity == 1 && i.Genre == recipe.OutputGenre && i.Detail == recipe.OutputDetail &&
+            i.Particular == recipe.OutputParticular && i.Weight == recipe.OutputWeight && i.RequiredLevel == 1 && i.EquipmentSlot == 0 && i.SourceCatalogSha256 == OrdinaryCraftingPolicy.SourceSha256;
+    }
     internal static void Validate(OnlineState s)
     {
         foreach (var (id, p) in s.AdventurePlayers)
@@ -196,14 +211,14 @@ internal sealed class OrdinaryCraftingService
             if (c is not null)
             {
                 if (!AdventureInitialPolicy.ProfileValid(p) || s.CombatSkills.ContainsKey(id) || (s.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(s,id)) || (p.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources)) ||
-                    c.Version != 1 || c.PolicyId != OrdinaryCraftingPolicy.Id || c.SourceSha256 != OrdinaryCraftingPolicy.SourceSha256 || c.OriginalCreationPolicySha256 != p.PolicySha256 ||
+                    c.Version != OrdinaryCraftingDefinitions.Version || c.PolicyId != OrdinaryCraftingPolicy.Id || c.SourceSha256 != OrdinaryCraftingPolicy.SourceSha256 || c.OriginalCreationPolicySha256 != p.PolicySha256 ||
                     c.Generation != p.CharacterGeneration || c.AdoptionActorRevision < 1 || c.AdoptionActorRevision >= a.Revision || c.AdoptionPlayerRevision < 1 || c.AdoptionPlayerRevision >= p.Revision ||
                     c.Stamina is < 0 or > OrdinaryCraftingPolicy.InitialStamina || c.Receipts is not { Count: >= 1 and <= OrdinaryCraftingPolicy.MaximumReceipts } || c.Receipts.Any(r => r is null) ||
                     !a.Skills.TryGetValue(1, out var skill) || skill != new LifeSkill(1, 1, 1, 0)) throw new InvalidDataException("craft_schema");
                 HashSet<string> ids = []; HashSet<long> products = []; long ar = c.AdoptionActorRevision, pr = c.AdoptionPlayerRevision, at = p.CreatedUtc.ToUnixTimeMilliseconds();
                 foreach (var r in c.Receipts)
                 {
-                    if (!OrdinaryCraftingPolicy.RequestValid(r.RequestId) || !ids.Add(r.RequestId) || r.Generation != c.Generation || r.RecipeId != 1 ||
+                    if (!OrdinaryCraftingPolicy.RequestValid(r.RequestId) || !ids.Add(r.RequestId) || r.Generation != c.Generation || !OrdinaryCraftingDefinitions.KnownId(r.RecipeId) ||
                         r.ExpectedActorRevision < ar || r.ExpectedActorRevision >= a.Revision || r.ExpectedPlayerRevision < pr || r.ExpectedPlayerRevision >= p.Revision ||
                         r.StartedUnixMs < at || r.StartedUnixMs > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - OrdinaryCraftingPolicy.DurationMs || r.DueUnixMs != r.StartedUnixMs + OrdinaryCraftingPolicy.DurationMs ||
                         !Guid.TryParseExact(r.ExecutionEpoch, "N", out _) || r.OwnerSession <= 0 || !AdventureInitialPolicy.PositionDomain(r.StartPosition)) throw new InvalidDataException("craft_receipt");
@@ -229,10 +244,10 @@ internal sealed class OrdinaryCraftingService
                     }
                     else if (r.CancelExpectedActorRevision != 0 || r.CancelExpectedPlayerRevision != 0 || r.Code == "craft_cancelled") throw new InvalidDataException("craft_cancel_missing");
                 }
-                if (c.Stamina != OrdinaryCraftingPolicy.InitialStamina - OrdinaryCraftingPolicy.Cost * c.Receipts.Count(r => r.Status is "completed" or "pending")) throw new InvalidDataException("craft_stamina_history");
+                if (c.Stamina != OrdinaryCraftingPolicy.ExpectedStamina(c.Receipts)) throw new InvalidDataException("craft_stamina_history");
             }
             foreach (var item in p.Inventory.Items.Values)
-                if ((OrdinaryCraftingPolicy.IsProduct(item) || item.SourceCatalogSha256 == OrdinaryCraftingPolicy.SourceSha256) && !IsOwnedProduct(p, item)) throw new InvalidDataException("craft_unowned_product");
+                if ((OrdinaryCraftingPolicy.IsKnownRecipeProduct(item) || item.SourceCatalogSha256 == OrdinaryCraftingPolicy.SourceSha256) && !IsOwnedRecipeProduct(p, item)) throw new InvalidDataException("craft_unowned_product");
         }
     }
 }
