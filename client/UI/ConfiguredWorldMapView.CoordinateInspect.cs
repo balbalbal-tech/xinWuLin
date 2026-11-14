@@ -1,0 +1,40 @@
+using Godot;
+namespace Jianxia2.Client.UI;
+public partial class ConfiguredWorldMapView
+{
+    private Func<bool>? _coordinateInspectFocus;
+    private bool CoordinateInspectHasFocus()=>_coordinateInspectFocus?.Invoke()==true;
+    private void BuildCoordinateInspect(OriginalWorldMapLocalMap projection,ScrollContainer scroll,Panel marker,Vector2 size,long generation)
+    {
+        if(_content is not{} content||_state.Catalog is not{} catalog||projection.MapId!=_state.SelectedMapId)return;
+        uint currentMap=_state.CurrentMapId;long owner=_state.OwnerEpoch;
+        var row=new HFlowContainer{Name="WorldMapReadOnlyCoordinateRow"};content.AddChild(row);
+        row.AddChild(Ui.Label("只读坐标",16));
+        var x=new LineEdit{Name="WorldMapReadOnlyCoordinateX",PlaceholderText="X",MaxLength=32,CustomMinimumSize=new(88,0)};
+        var z=new LineEdit{Name="WorldMapReadOnlyCoordinateZ",PlaceholderText="Z",MaxLength=32,CustomMinimumSize=new(88,0)};
+        row.AddChild(Ui.Label("X",16));row.AddChild(x);row.AddChild(Ui.Label("Z",16));row.AddChild(z);
+        string bounds=WorldMapCoordinateBounds.Describe(projection);
+        x.TooltipText=z.TooltipText="NEW只读输入；Enter不移动也不定位。范围："+bounds;
+        var locate=new Button{Name="WorldMapInspectCoordinates",Text="仅定位底图",FocusMode=FocusModeEnum.All};row.AddChild(locate);
+        var hint=Ui.Wrap("NEW只读范围："+bounds+"。填写后显式点击仅定位底图；不会发送操作。",14,Ui.Muted);hint.Name="WorldMapCoordinateInspectHint";content.AddChild(hint);
+        bool Live(Control control)=>GodotObject.IsInstanceValid(control)&&!control.IsQueuedForDeletion()&&control.IsInsideTree()&&control.IsVisibleInTree()&&IsAncestorOf(control);
+        bool CurrentInputs()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
+            _state.CurrentMapId==currentMap&&_state.OwnerEpoch==owner&&_state.SelectedMapId==projection.MapId&&ExperimentalMapAllowed(projection.MapId)&&
+            ReferenceEquals(content,_content)&&ReferenceEquals(projection,_detailImageMap)&&ReferenceEquals(scroll,_detailImageScroll)&&ReferenceEquals(marker,_detailEntityPreview)&&
+            Live(content)&&Live(row)&&Live(x)&&Live(z)&&Live(locate)&&Live(hint)&&Live(scroll)&&GodotObject.IsInstanceValid(marker)&&!marker.IsQueuedForDeletion()&&marker.IsInsideTree()&&IsAncestorOf(marker)&&!locate.Disabled;
+        _coordinateInspectFocus=()=>Current(generation)&&Live(x)&&Live(z)&&(x.HasFocus()||z.HasFocus());
+        x.FocusExited+=()=>QueuePendingResize(generation);z.FocusExited+=()=>QueuePendingResize(generation);
+        locate.Pressed+=()=>
+        {
+            if(!CurrentInputs())return;
+            if(!WorldMapCoordinateInspect.TryLocate(projection,x.Text,z.Text,size.X,size.Y,scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target,out string reason))
+            {hint.Text=reason;return;}
+            RetireRouteFirstLocation();ClearRuntimeMonsterSelection();
+            scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
+            marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;marker.Visible=true;
+            _detailEntityPointRatio=new((float)(target.X/size.X),(float)(target.Y/size.Y));hint.Text=reason;
+            for(Node? parent=scroll.GetParent();parent is not null;parent=parent.GetParent())
+                if(parent is ScrollContainer outer)outer.EnsureControlVisible(scroll);
+        };
+    }
+}

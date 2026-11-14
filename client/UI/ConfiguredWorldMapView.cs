@@ -188,6 +188,7 @@ public partial class ConfiguredWorldMapView : Control
             foreach (var image in SourcePrefabView.Descendants(window).OfType<TextureRect>()) image.Texture = null;
             RemoveChild(window); window.QueueFree();
         }
+        _coordinateInspectFocus=null;
         _window = null; _content = null; _mapRows = null; _search = null; _npcSearch = null;_npcKindControl=null;_npcPointPicker=null;
         _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero; _detailImageScroll = null; _detailEntityPreview = null; _detailEntityPointRatio = null;
         foreach (var atlas in _ownedAtlasTextures) if (GodotObject.IsInstanceValid(atlas)) { atlas.Atlas = null; atlas.Dispose(); }
@@ -197,7 +198,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private bool SearchHasFocus() => _search?.HasFocus() == true || _npcSearch?.HasFocus() == true ||
         _portalDestinationSearch?.HasFocus()==true ||
-        _coordinateX?.HasFocus()==true || _coordinateZ?.HasFocus()==true;
+        _coordinateX?.HasFocus()==true || _coordinateZ?.HasFocus()==true || CoordinateInspectHasFocus();
     private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
     // NEW single-column navigation at narrow logical viewport widths.
     private bool CompactLayout => GetViewportRect().Size.X < 720;
@@ -791,6 +792,7 @@ public partial class ConfiguredWorldMapView : Control
             BorderWidthLeft=2,BorderWidthTop=2,BorderWidthRight=2,BorderWidthBottom=2,
             CornerRadiusTopLeft=12,CornerRadiusTopRight=12,CornerRadiusBottomLeft=12,CornerRadiusBottomRight=12});
         holder.AddChild(preview);_detailEntityPreview=preview;
+        BuildCoordinateInspect(projection,imageScroll,preview,size,generation);
         if(selected.Id==_state.CurrentMapId)CreateRuntimeSnapshotPoint(holder);
         if (selected.Id == _state.CurrentMapId)
         {
