@@ -1,0 +1,74 @@
+{
+  "base": "f7a5a7135faa7d21937a0b0e655e391c53b52b62",
+  "sources": [
+    {
+      "path": "client/World/NewSourceMeshGeometryCache.cs",
+      "blob": "da8d78283205e873fb6ab8f0cd8a09bc896f257a",
+      "sha256": "d605015e538243d32028c343eec97ebdeb097bd8bf9d144b5a51c0aef55f44dc",
+      "before_blob": null
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "blob": "17a3f48252af2c98deea89f8f1022cb7ec20f2d8",
+      "sha256": "582c1e5bd228140e392c0132c325661952cd0280cc9d15115be7f961ff98b080",
+      "before_blob": "1cab7d35acda99c83ff57cdfb14624fb9dd4003e"
+    }
+  ],
+  "pure": {
+    "started_utc": "2026-11-14T10:25:10.742618+00:00",
+    "elapsed_seconds": 1.039514424999652,
+    "assemblies": [
+      {
+        "assembly": "PureCompile",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "PureRun",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true,
+    "API_artifact_executed": false,
+    "pure_model_executed": true
+  },
+  "narrow": {
+    "started_utc": "2026-11-14T10:25:11.863994+00:00",
+    "elapsed_seconds": 1.4768549830005213,
+    "assemblies": [
+      {
+        "assembly": "MapLoaderCheck",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true,
+    "API_artifact_executed": false,
+    "pure_model_executed": false
+  },
+  "scope": {
+    "narrow_inputs": 23,
+    "MapLoader_partials": 10,
+    "auxiliary_globals": 1,
+    "expected_diagnostics": "CS0436 local real source types selected over imported Client duplicates",
+    "full_client_compiled": false,
+    "api_output_executed": false,
+    "native_or_performance_acceptance": false
+  },
+  "input_manifests": {
+    "pure": "110d0a095dfffc0b8da3eb993d87354b0b933ce127806fd11c8d3002577bfe42",
+    "narrow": "2291fb2583e8422e64b765f3e912a3c98697b8937a367a67665e5b027e517a29"
+  },
+  "logs": {
+    "pure/PureRun.stdout.log": "4b73e642c0d13c61f954fcaf7b020a961aeaa4639fa7240b0ab74781a0cdafa6",
+    "narrow/MapLoaderCheck.stdout.log": "073d7f99099c485a0b18fcbf9e45fbc5516b088ff851e052d1d169e54b1f07ba",
+    "narrow/MapLoaderCheck.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

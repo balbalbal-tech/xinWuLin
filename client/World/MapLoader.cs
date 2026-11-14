@@ -219,6 +219,7 @@ public partial class MapLoader : Node3D
         if(root.GetProperty("schemaVersion").GetInt32()!=1)throw new InvalidDataException("Unsupported source rendering schema");
         var meshData=root.GetProperty("meshes");var sourceMaterials=root.GetProperty("materials");
         var meshCache=new Dictionary<(string Mesh,string Material,Color Tint),ArrayMesh>();
+        var rawGeometry=new NewSourceMeshGeometryCache(meshData);
         var materialCache=new Dictionary<(string Texture,string Material,Color Tint),ShaderMaterial>();
         ArrayMesh MakeMesh(string id,string materialId,Color rendererTint)
         {
@@ -229,14 +230,14 @@ public partial class MapLoader : Node3D
                 material=SourceMaterials.Create(_textures[texture],sourceMaterials.GetProperty(materialId),rendererTint);
                 materialCache[mk]=material;_materials.Add(material);
             }
-            var v=Floats(data.GetProperty("vertices"));var u=Floats(data.GetProperty("uv"));var vertices=new Vector3[v.Length/3];var uv=new Vector2[u.Length/2];
+            var geometry=rawGeometry.Get(id);var v=geometry.Vertices;var u=geometry.Uv;var vertices=new Vector3[v.Length/3];var uv=new Vector2[u.Length/2];
             // Pure coordinate reflection. Original Y is retained at full float32 precision.
             for(int i=0;i<vertices.Length;i++)vertices[i]=new(v[i*3],v[i*3+1],-v[i*3+2]);
             for(int i=0;i<uv.Length;i++)uv[i]=new(u[i*2],u[i*2+1]);
-            var arrays=new Godot.Collections.Array();arrays.Resize((int)Mesh.ArrayType.Max);arrays[(int)Mesh.ArrayType.Vertex]=vertices;arrays[(int)Mesh.ArrayType.TexUV]=uv;arrays[(int)Mesh.ArrayType.Index]=Ints(data.GetProperty("indices"));
-            if(data.TryGetProperty("colors",out var colorsData))
+            var arrays=new Godot.Collections.Array();arrays.Resize((int)Mesh.ArrayType.Max);arrays[(int)Mesh.ArrayType.Vertex]=vertices;arrays[(int)Mesh.ArrayType.TexUV]=uv;arrays[(int)Mesh.ArrayType.Index]=geometry.Indices.ToArray();
+            if(geometry.HasColors)
             {
-                var c=Floats(colorsData);var colors=new Color[c.Length/4];for(int i=0;i<colors.Length;i++)colors[i]=new(c[i*4],c[i*4+1],c[i*4+2],c[i*4+3]);arrays[(int)Mesh.ArrayType.Color]=colors;
+                var c=geometry.Colors;var colors=new Color[c.Length/4];for(int i=0;i<colors.Length;i++)colors[i]=new(c[i*4],c[i*4+1],c[i*4+2],c[i*4+3]);arrays[(int)Mesh.ArrayType.Color]=colors;
             }
             var mesh=new ArrayMesh();mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles,arrays);mesh.SurfaceSetMaterial(0,material);meshCache[key]=mesh;_meshes.Add(mesh);return mesh;
         }
