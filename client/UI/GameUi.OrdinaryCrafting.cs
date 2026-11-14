@@ -107,6 +107,7 @@ public partial class GameUi
     }
     public void ShowOrdinaryCrafting(OrdinaryCraftingState? state,bool busy,bool fresh,string notice)
     {
+        var resources=OrdinaryCraftingResourceDisplay.From(state,busy,fresh,OrdinaryCraftingRecipeId);
         bool countLocked=busy||!fresh||state?.Pending is not null||_craftingQueueActive;
         _craftingSelectionLimit=!countLocked && state?.Recipe.Id==OrdinaryCraftingRecipeId
             ? Business.OrdinaryCraftingQueue.SelectionLimit(state) : 0;
@@ -166,7 +167,7 @@ public partial class GameUi
         }
         if (_craftingCountAdjustment.Length>0)
         { displayStatus=_craftingCountAdjustment+"\n"+displayStatus; status=_craftingCountAdjustment+"\n"+status; }
-        OrdinaryCraftingText=$"家传技艺 · {OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).Name}\n精力 {state?.AvailableStamina.ToString()??"—"}/{state?.MaximumStamina.ToString()??"—"} · 消耗{OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).StaminaCost}\n{status}"+"\n"+OrdinaryCraftingRecipeInfo(state,busy,fresh);
+        OrdinaryCraftingText=$"家传技艺 · {OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).Name}\n精力 {resources.Stamina} · 消耗{OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).StaminaCost}\n{status}"+"\n"+OrdinaryCraftingRecipeInfo(state,busy,fresh);
         if(!OrdinaryCraftingOpen || _craftingPanel is not {} p || !GodotObject.IsInstanceValid(p)) return;
         if(_craftingProduct is not null)
         {
@@ -175,14 +176,14 @@ public partial class GameUi
             _craftingProduct.TooltipText=product is null?"暂无可定位的已确认成品":"查看上次成品："+OrdinaryCraftingDefinitions.Recipe(product.RecipeId).Name+" · 读取当前行囊后定位，不使用或转移";
         }
         var selectedRecipe=OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId);
-        p.SetText("$JingliValue",state is null?$"{selectedRecipe.StaminaCost} / —":$"{selectedRecipe.StaminaCost} / {state.AvailableStamina}");
+        p.SetText("$JingliValue",resources.CostAndAvailable);
         p.SetText("$itemname",selectedRecipe.Name);p.SetVisible("$Scicon",false);
         foreach(var (id,button) in _craftingRecipeButtons)if(GodotObject.IsInstanceValid(button))button.ButtonPressed=id==OrdinaryCraftingRecipeId;
-        p.SetText("getexp","经验 +"+(state?.Recipe.ExperienceGain.ToString()??"—"));
+        p.SetText("getexp",resources.Experience);
         p.SetText("$jingliAndJingduValue",displayStatus);
         FitCraftingButton(p,"$MakeBtn"); FitCraftingButton(p,"$MakeAllBtn");
         FitCraftingRow(p,"$JingliValue","jingli");FitCraftingRow(p,"$JingqianValue","jingqian");
-        if(!_lifeSkillList && _craftingFamily is {} family && GodotObject.IsInstanceValid(family))TextIn(family,"$skillLevel",state is null?"—":$"{state.Recipe.KnownLevel}级");
+        if(!_lifeSkillList && _craftingFamily is {} family && GodotObject.IsInstanceValid(family))TextIn(family,"$skillLevel",resources.KnownLevel);
         if(_craftingStart is not null) {_craftingStart.Disabled=_craftingQueueActive||busy||!fresh||state?.CanStart!=true||(_craftingCount>1&&!Business.OrdinaryCraftingQueue.Known(state));_craftingStart.TooltipText=OrdinaryCraftingText+"\nNEW 数量"+_craftingCount+"：逐件确认后继续，并非一次批量事务。关闭、失焦、移动或结果待确认会停止后续；当前件仍由服务器确认。3秒为新增临时规则。";}
         if(_craftingCancel is not null)
         {
@@ -194,7 +195,7 @@ public partial class GameUi
         foreach(string action in new[]{"$MakeBtn","$MakeAllBtn"})
             if(p.Object(action) is {} owner && p.Component<Button>(action) is {} button) owner.Modulate=button.Disabled?new Color(.48f,.48f,.48f,1):Colors.White;
         if(p.Object("$JingliAndjingduSlider") is {} slider) slider.TooltipText=OrdinaryCraftingText;
-        p.SetFill("$JingliAndjingduSlider/shulian",state is null||state.MaximumStamina<=0?0:state.AvailableStamina/(double)state.MaximumStamina);
+        p.SetFill("$JingliAndjingduSlider/shulian",resources.Fill);
     }
     // NEW read-only detail: the existing exact policy/recipe gate supplies identity.
     // Fresh is the controller's saved/current view; never show old values while a request is pending.
