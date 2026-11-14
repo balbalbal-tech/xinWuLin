@@ -431,6 +431,7 @@ public partial class ConfiguredWorldMapView : Control
             firstEntry.Name="WorldMapRouteFirstEntry";
             firstEntry.TooltipText="NEW：按点击时当前位置重新计算路线参考，仅切回当前图并定位首段静态入口；不走近或传送，不保证通行。";
             _content.AddChild(firstEntry);
+            AddRouteLegBrowser(_content,catalog,selected.Id,generation);
         }
         var portals = _portalNearOrigin is{} sortOrigin&&sortOrigin.Map==selected.Id&&sortOrigin.Map==_state.CurrentMapId&&sortOrigin.Epoch==_state.OwnerEpoch
             ? catalog.PortalsNear(selected.Id,sortOrigin.X,sortOrigin.Z).ToArray()
