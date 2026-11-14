@@ -2,7 +2,7 @@ namespace Jianxia2.Client.UI;
 
 // Local presentation contract, NOT a wire protocol or a quest capability.
 // The controller admits protocol/source/owner first and retains the actual token.
-public enum NewSourceTaskFormAction { Accept, Submit, BeginTalk, Inspect }
+public enum NewSourceTaskFormAction { Accept, Submit, BeginTalk, Inspect, Explore }
 public sealed record NewSourceTaskFormSnapshot(object DisplayOwner,long DisplayRevision,uint QuestId,
     string Title,string ConditionText,string KnownRewardText,string? SourceDescription,
     NewSourceTaskFormAction? Action,bool CanExecute,bool Waiting,bool OutcomeUnknown);

@@ -5,7 +5,7 @@ namespace Jianxia2.Client.Business;
 public partial class NewConfiguredGuide1203Client:Control
 {
     private readonly NewConfiguredGuide1203ClientState state=new();
-    private NewQuest1203View view=null!;private NewQuest1203ExploreEntry entry=null!;
+    private NewQuest1203UnifiedView view=null!;private NewQuest1203ExploreEntry entry=null!;
     private Func<NewConfiguredGuideClientContext?>? context;private Func<uint,NewConfiguredGuide1203Npc?>? lookup;
     private Func<NewConfiguredGuide1203Request,Task>? send;private Func<bool>? interactionAllowed;
     private Action? closeOtherPanels;private Action<string>? status,fatal;
@@ -14,6 +14,7 @@ public partial class NewConfiguredGuide1203Client:Control
     public override void _Ready()
     {
         Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;view=new();AddChild(view);view.Closed+=()=>{if(!suppress)Cancel(true);};
+        view.PresentationUnavailable+=message=>{Cancel(true);status?.Invoke(message);};
         entry=new(){Position=new Vector2(16,86),ZIndex=1250};AddChild(entry);entry.Cancelled+=()=>Cancel(true);
     }
     public void Configure(Func<NewConfiguredGuideClientContext?> current,Func<uint,NewConfiguredGuide1203Npc?> npc,
@@ -65,13 +66,20 @@ public partial class NewConfiguredGuide1203Client:Control
     public void Receive(NewConfiguredGuide1203Reply r)
     {
         if(!admitted||context?.Invoke() is not{} c)return;
-        uint id=state.PendingRequest?.TargetEntityId??0;var delivery=state.Receive(r,c,id==0?null:lookup?.Invoke(id));
+        var issued=state.PendingRequest;uint id=issued?.TargetEntityId??0;var delivery=state.Receive(r,c,id==0?null:lookup?.Invoke(id));
         if(delivery.Kind=="Ignored")return;
         if(delivery.Kind=="Rejected")
         {CloseVisual();RefreshEntry(c);entry.ServerFeedback(delivery.Code=="source_or_range"?"尚未满足原目标身份或三维1.5范围；请到Guide2地点附近再次手动核验。":delivery.Code);status?.Invoke("NEW1203未获准："+delivery.Code+"；未推进任务，未发奖。");return;}
         RefreshEntry(c);
         if(delivery.Snapshot is{} snapshot)
-        {shownScope=snapshot.Scope;view.Show(snapshot,Confirm);entry.Visible=false;}
+        {
+            shownScope=snapshot.Scope;view.Show(snapshot,Confirm);if(!view.IsOpen)return;
+            // Receive already checked the exact request, StoreRevision, aggregate,
+            // event transitions and 0/650 experience receipt; Show validates the real model.
+            if(delivery.Kind=="Committed"&&issued is{Operation:NewConfiguredGuideOperation.Confirm})
+                view.ConfirmOutcome(issued.Token.ToString("N"),Enum.Parse<NewQuest1203ViewAction>(issued.Action.ToString()));
+            if(!view.IsOpen)return;entry.Visible=false;
+        }
         status?.Invoke(delivery.Kind=="Committed"?"NEW1203本次服务器持久化已确认；仅NEW地点替代规则，未恢复原剧情。":"NEW1203服务器状态："+state.View?.Phase+" · 当前总经验 "+state.View?.TotalExperience+"（服务器存档；非本次发奖凭证）；到达或开窗不完成任务。");
     }
     private void RefreshEntry(NewConfiguredGuideClientContext c)
