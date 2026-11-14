@@ -1,0 +1,565 @@
+{
+  "base": "969615a1066dd20722f117dc0bb51d84b1b00fe9",
+  "before_blob": "8a67803710d38b099519ba119c1997ba93bdd2a9",
+  "after_blob": "4f2e4d2db6724742c72b0e85f14fe253d5125e14",
+  "attempt1": {
+    "started_utc": "2026-11-14T07:34:58.551899+00:00",
+    "elapsed_seconds": 8.354826022001362,
+    "assemblies": [
+      {
+        "assembly": "GenericNewQuestCore",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "All31MonsterRegistry",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "Quest1201FrozenModel",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "QuestStoreDurability",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "QuestStore",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "QuestAuthority",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "NewManualLevelLedger",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "All31Combat",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "assembly": "All31ManualLevelAggregate",
+        "exit_code": 1,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true,
+    "artifact_executed": false
+  },
+  "attempt2": {
+    "started_utc": "2026-11-14T07:35:33.433936+00:00",
+    "elapsed_seconds": 2.025911651999195,
+    "assemblies": [
+      {
+        "assembly": "All31ManualLevelAggregate",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true,
+    "artifact_executed": false
+  },
+  "source_count": {
+    "real_sources": 83,
+    "implicit_usings": 1
+  },
+  "logs": {
+    "checks/QuestStore.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/QuestAuthority.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/All31Combat.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/GenericNewQuestCore.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/All31Combat.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/NewManualLevelLedger.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/Quest1201FrozenModel.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/GenericNewQuestCore.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/All31MonsterRegistry.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/QuestStore.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/QuestAuthority.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/All31ManualLevelAggregate.stdout.log": {
+      "sha256": "f7975eb396c3397f606ad119278c90edc0da9ea3b3f42dcb644da2b49bb600ba",
+      "bytes": 613,
+      "text": "[workspace]/entry-receipt-v1/candidate/server-business/All31ManualLevelAggregate/store/MapJournal.cs(43,10): error CS8603: Possible null reference return.\n[workspace]/combat/kill-experience-root-v1/source/server-business/All31ManualLevelAggregate/store/CombatTransactions.cs(95,184): info CS9236: Compiling requires binding the lambda expression at least 100 times. Consider declaring the lambda expression with explicit parameter types, or if the containing method call is generic, consider using explicit type arguments.\n",
+      "text_path_normalized": true
+    },
+    "checks/All31MonsterRegistry.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/NewManualLevelLedger.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/All31ManualLevelAggregate.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/Quest1201FrozenModel.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/QuestStoreDurability.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks/QuestStoreDurability.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    },
+    "checks2/All31ManualLevelAggregate.stdout.log": {
+      "sha256": "2bb761670254830a0c8267094e9ff984de4541d8f2748ceeaf5c9ec61d7022e7",
+      "bytes": 413,
+      "text": "[workspace]/combat/kill-experience-root-v1/source/server-business/All31ManualLevelAggregate/store/CombatTransactions.cs(95,184): info CS9236: Compiling requires binding the lambda expression at least 100 times. Consider declaring the lambda expression with explicit parameter types, or if the containing method call is generic, consider using explicit type arguments.\n",
+      "text_path_normalized": true
+    },
+    "checks2/All31ManualLevelAggregate.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "text": "",
+      "text_path_normalized": true
+    }
+  },
+  "source_pins": [
+    {
+      "path": "server-business/GenericQuestCore/core/GuideVisitEngine.cs",
+      "sha256": "d80d80294312f475494b063e974c937e7f955390ceb20bc41952b371b7f9979a"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideRootRecovery.cs",
+      "sha256": "f5b3811de9c325f9ce48abe9d5c430849eaf3bca1eb8e91b9540666a5439719c"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267AcceptRecovery.cs",
+      "sha256": "24d9c565e726b1d02f9f794bf2f038be93174e218a57349978566d7ded409525"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/QuestEngine.cs",
+      "sha256": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/RootRecovery.cs",
+      "sha256": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267Resume.cs",
+      "sha256": "54882570fe03b80b9a6fde12bfc145f362c986fdfe1f560de0744fa42b37784f"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Recovery.cs",
+      "sha256": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideRootProof.cs",
+      "sha256": "ec5dc1b47ee3cea6955fa77860ada66605bb0dbf4f414d73525a1cd783e95c38"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267GenesisRecovery.cs",
+      "sha256": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/KillRootRecoveryRules.cs",
+      "sha256": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs",
+      "sha256": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/ReviewedGuideBoundResume.cs",
+      "sha256": "09e7d33002dde26abd37e1a75b5d7becf5860edbe4d4283806ea92ff3bc0efc1"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Contracts.cs",
+      "sha256": "24d8eae8c7f38a6f044f0d59be5746e934c720c5eeb4f9d2da3ace397bc99739"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/RootDeathCredit.cs",
+      "sha256": "db5ba7cdaca1cc18826718141ee40018652b3c6a2eed7d2cb7921e95726578da"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267VisitRecovery.cs",
+      "sha256": "f9b6ab51163c499db03b38733e9df0908e376f99b644bc51e3bf2ac5c02cab53"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/Deployment.cs",
+      "sha256": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c"
+    },
+    {
+      "path": "server-business/GenericQuestCore/core/ReviewedGuideDeployment.cs",
+      "sha256": "7c14bfccd36d70cee9f6edb1f9b63949a44a2653f027cb2cd4b15c79fb9c6332"
+    },
+    {
+      "path": "ImplicitUsings.cs",
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "server-business/All31MonsterRegistry/src/Contracts.cs",
+      "sha256": "d3be32e0f73b212b86e58cf35e29bba2dbce40164b7c3804701d7408efb1073d"
+    },
+    {
+      "path": "server-business/All31MonsterRegistry/src/Registry.cs",
+      "sha256": "3b20049d2da7330cf45f9f95350b68dd7d2e4e196e43a1a9694df5cc5bd55a3e"
+    },
+    {
+      "path": "server-business/Quest1201/model/QuestModel.cs",
+      "sha256": "d74e7b1d9cf5d1cdd2963315df4c192218f9ec0ae272bc7bd10995f233d4d824"
+    },
+    {
+      "path": "server-business/Quest1201/durability/QuestStoreDurability.cs",
+      "sha256": "7255e9a38dc41bfe34218d4bbe036595016725ae36acd58ddc072b94ed61c26e"
+    },
+    {
+      "path": "server-business/Quest1201/storage/QuestStoreContracts.cs",
+      "sha256": "68703e28de94b68ee5ddcacbaa3f4e14494816180864311437712e5fd686e333"
+    },
+    {
+      "path": "server-business/Quest1201/storage/FreshQuestStateStore.cs",
+      "sha256": "3c00187c4a94a2478f7a04105cdb37bc6c0647fc97e7599606cf962a275adc97"
+    },
+    {
+      "path": "server-business/Quest1201/authority/QuestAuthority.cs",
+      "sha256": "d4edb696acade6b95dbef0ebbd1fe023cd5ba67421373599dee9395c07ff04cf"
+    },
+    {
+      "path": "server-business/ManualLevelLedger/core/ManualLevelEngine.cs",
+      "sha256": "ac3d96e4a95454ec19b51b7c2d3265cd9c826485cbdeb0e03de7a9d5113c1cec"
+    },
+    {
+      "path": "server-business/ManualLevelLedger/core/LevelTable.cs",
+      "sha256": "1260903e24a6190ccd79bab6eebcace16bf3e2637b98a239b8f66600f3c03ba7"
+    },
+    {
+      "path": "server-business/ManualLevelLedger/core/Contracts.cs",
+      "sha256": "1d37c96f7ca8a284eac6206c34fc765546a87d2a24f14aa4aba8c4409e765ed3"
+    },
+    {
+      "path": "server-business/All31Combat/core/MapScopedRuntimePolicySet.cs",
+      "sha256": "b29a19965db71fda217ecb8689d6b23dfedc60ba81a0da8535cbe86a8ba6af83"
+    },
+    {
+      "path": "server-business/All31Combat/core/TrainingDamagePolicy.cs",
+      "sha256": "52747d2a5de81ce8a21ce97470f6ff7be7943361c8fece20721bdf147bf9d697"
+    },
+    {
+      "path": "server-business/All31Combat/core/SourceAligned.PhysicalDamageResolver.cs",
+      "sha256": "aff2fa7ec448d02a0a951a715bdbcb2339d02c16a496048e85599621f7f6d920"
+    },
+    {
+      "path": "server-business/All31Combat/core/GlobalUsings.cs",
+      "sha256": "554eb4d6b3d5ab3d8d9a8c15895cd324a4ab7b70f971abeccd7018c69d586abd"
+    },
+    {
+      "path": "server-business/All31Combat/core/FullRosterRuntimePolicy.cs",
+      "sha256": "18990574f7dd8ddd7f564a59ae793219d4a6a23e991a050c6bfc56a162a27f60"
+    },
+    {
+      "path": "server-business/All31Combat/core/SourceDamagePolicy.cs",
+      "sha256": "82e928e8807f504d6b055bd7ca7d25d15fb50dda6c7ac6da6b40351d3e4d9a48"
+    },
+    {
+      "path": "server-business/All31Combat/core/MapScopedRuntimePolicy.cs",
+      "sha256": "dee39e081d39b7a81238a7eee54ce362095309ed10c13d9eb4f97cb8dbfe7081"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.cs",
+      "sha256": "19c15dfb5eb2f5c07491811735b30837b88cb7e15ee19171d34cc3009e79b978"
+    },
+    {
+      "path": "server-business/All31Combat/core/PrototypeRuntimePolicy.cs",
+      "sha256": "b9b19ca8437120516dda3b923f4ecf16b981e320e37e1d39ab62fb3011bfd32c"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.Restore.cs",
+      "sha256": "d7638c39d6823c7ed3243827ac5aaab06479f964987d8fadad251975c3384ec1"
+    },
+    {
+      "path": "server-business/All31Combat/core/CombatMapRegistry.cs",
+      "sha256": "4ef72ecaec43bca2a79c1f56ec6b6eb99d59ac7c3eed108cacc85c205693e099"
+    },
+    {
+      "path": "server-business/All31Combat/core/OwnedTrainingWeapon.cs",
+      "sha256": "6cde9035a658e094f06a207ee732558af4cdefa7dbdacd85190886732f999e61"
+    },
+    {
+      "path": "server-business/All31Combat/core/SourceAligned.Contracts.cs",
+      "sha256": "e5268d356c11ea682cd4c9626c003a98741cae88a7317820f295bbc18e708346"
+    },
+    {
+      "path": "server-business/All31Combat/core/Contracts.cs",
+      "sha256": "5090cf253577f69fefbdd7e3df16999814203432113db4104f4377458fdc5e93"
+    },
+    {
+      "path": "server-business/All31Combat/core/ObservedAttackContracts.cs",
+      "sha256": "a9bf9d3df217d0b8a948f85bcf6e845147a1f65010bb98205baebffa4506a272"
+    },
+    {
+      "path": "server-business/All31Combat/core/Recovered_EquipmentAttackSource.cs",
+      "sha256": "85332c1f9e338cd67dca07e47e3c872fc08abbb405d4d1838911e50dffaf94a4"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs",
+      "sha256": "523f6b4bf729883c599991f53437260587e28dda7740ac548c8c01556ed65fef"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs",
+      "sha256": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs",
+      "sha256": "015d619925d8dd201621b72ad9a685700619ed255dcf079b0056c45742f77cd2"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "sha256": "f12dca6589042537aa3f820899c484c76f6d069dad4eb16de99211f369023e27"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1203Contracts.cs",
+      "sha256": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs",
+      "sha256": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuideOwnerRebind.cs",
+      "sha256": "9b73778005181a4a2998538b3c5c9692fbdb75e5bd410e419713a6f9b718cc66"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs",
+      "sha256": "05b8003753606b4014d457ff5fee2d53421c5ce0b188f76e6f61075c8d4c240a"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+      "sha256": "5bccdac2a83577ae2054ebfd3374d820de4768b8ff4a9cf48177c872f515b2d6"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs",
+      "sha256": "1c5cf0ada658e9ace596b819d8e6d0474568a5ad13b26431abc4cb1ba30473f7"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/ObservedCommitContext.cs",
+      "sha256": "1518c458322a8caea6a72196280cb85b8b897d580a8d85d0f3242fe8c9f15c32"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MapJournal.cs",
+      "sha256": "e33acf8c7a375cb0d7aeb263acbd5e73b40be398e4baaa73c3e07d337d98a8d3"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1202Submit.cs",
+      "sha256": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/StorageIdentity.cs",
+      "sha256": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+      "sha256": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundFresh.cs",
+      "sha256": "6ab1fe76a40da22adb0f98faa4abd8e288e921bc92ca44d6611feb290badf9bd"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "sha256": "64b5070dc71deab49a6409a9b7073585613a3e569efee19c1c4db9803f0ad796"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs",
+      "sha256": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GsFreshBootstrapProfile.cs",
+      "sha256": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundContracts.cs",
+      "sha256": "d813d5954d8e7004a01363658eec27f9cb444fa916974ba33ba69f71bdc8d4eb"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundPickupObservation.cs",
+      "sha256": "9f415fd3fee5780ca1ce0ecf13d073e6f238964519096f180d9c1c5f0f248dbe"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MapPolicySet.cs",
+      "sha256": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "sha256": "572b284d939e5eb87b4efafdbaed88cdc8f3b500aeaa1eb2b859f1cdad70e545"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MultiPartEquipment.cs",
+      "sha256": "7f6ae335dd55514907970abd9dea882658da7778cda20966d3f0560a7aa4ee4f"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Contracts.cs",
+      "sha256": "278671e6e1e44c46c99d936731fe103ef9b899d5566f7c37131e00b4d348724e"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs",
+      "sha256": "fb698387a064e388d4cf61a6eb670703f7394d3fa64978810e18158910d19728"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CommittedHistoryReader.cs",
+      "sha256": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundPickupFlight.cs",
+      "sha256": "06970732d1e446fa0cf480934ece4f8cf20f056737d2b7c1b19f5ff0dc8ac28c"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericCareer2TestProfile.cs",
+      "sha256": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGroundTransactions.cs",
+      "sha256": "76dbf9a0416a235612b614927bc0e64195b5b4cca8021d8ed98b02c4a4e5e640"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs",
+      "sha256": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryTargetWatch.cs",
+      "sha256": "ab2aad0601072ef1a9bd93a95b15dfa90c3f74a117be59ad27b4059284718870"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericTalkFamilyFreshProfile.cs",
+      "sha256": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1203Transactions.cs",
+      "sha256": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "sha256": "f3e495512158e7eb8bd1ee08af4989c0890b961fc2d72d107234dfb25377ed94"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs",
+      "sha256": "b498646b9bae4ec62eff65d585bea124e33251d8fc501a446fe0bffb10577a3b"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperienceProjection.cs",
+      "sha256": "cb7a7f64f2a90568d1b7f58dbb711d52f3ad95528eb65ec1339c5cd5d531cf2a"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperienceRoot.cs",
+      "sha256": "48c1dbccbfa95fbe59afa872ea976650bf72121ca3af0c223bc9d48b99df58d3"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperience.cs",
+      "sha256": "52a9194c736734fdc82aa22d11355e105d3783ee1fae40996e1fd90a751a7869"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryKillExperienceSource.cs",
+      "sha256": "e1166f163904fba0922cc0e1585ed8bfdc8bcc1ca08e43787e8c19d8853c85c5"
+    }
+  ],
+  "compiled_dependencies": {
+    "NewManualLevelLedger.dll": "363b9ff6fe55f9d6d818c2ba64578267779c959a7a61f377cc72996a808d8a84",
+    "QuestAuthority.dll": "7e603b342c4e5cd13a9f20445d4c609295067eed96d28ecc4c91048818201945",
+    "GenericNewQuestCore.dll": "2c90d5f59710a8a5450ee5b50a6eff736e336c7a1c40c89fc4753807ab8a10c0",
+    "All31MonsterRegistry.dll": "d8103ce2d92f234cf119588a7728ad82b5a4c10e5d2ad03b050f578f6110534b",
+    "All31Combat.dll": "e7e7c978159470937659eeb377b65e676708c0009ee0acc8ef19d94fba36c91c",
+    "QuestStore.dll": "7f92ef350d00d639e8f08b786d3172b6f23c2c2e94b9078ce4148941f7a20b67",
+    "QuestStoreDurability.dll": "0a26cffecafbdb5a11745589c7fef093a47f13a364f438f9c92cb6a41ef64e12",
+    "Quest1201FrozenModel.dll": "809729884c1cb8ede68c3349c2d93eb827652aeb5dadc3614626d9f75099953b"
+  }
+}

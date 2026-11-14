@@ -5,6 +5,9 @@ using XinWuLin.NewQuest1201;
 using XinWuLin.NewQuest1201.Persistence;
 namespace XinWuLin.All31ManualLevel.Persistence;
 public sealed record TrustedCombatContext(string CharacterId,long ConnectionGeneration,QuestWorldPosition Position,bool Alive);
+// NEW in-memory evidence only; never a wire result or entry/gameplay permission.
+public sealed record MapEntryCommitReceipt(TrustedCombatContext Entry,string Kind,uint RuntimeMapId,
+ string CharacterId,uint MapId,long MapEpoch,string MutationSha256,string Checkpoint);
 /// <summary>Server-only owned context. Construct via PrepareMapEntry; never deserialize.</summary>
 public sealed class MapJournal:IRuntimePoseCombatJournal,IOrdinaryPoseCombatJournal,ITrainingDamageCombatJournal,IObservedAttackJournal,IDisposable
 {
@@ -18,7 +21,27 @@ public sealed class MapJournal:IRuntimePoseCombatJournal,IOrdinaryPoseCombatJour
  internal WorldCombatCore? RuntimeCore;internal readonly PrototypeRuntimePolicy? OwnedPrototypePolicy;
  public void BindRuntimeCore(WorldCombatCore owner)=>Store.BindRuntimeCore(this,owner);
  internal MapJournal(FreshCombatQuestStore s,AggregateLease owner,CombatQuestSnapshot expected,Func<TrustedCombatContext> context,IServerHitGeometry geometry,TrustedCombatContext entry,IServerRuntimeTargetPose? poses=null,PrototypeRuntimePolicy? prototypePolicy=null){OwnedPrototypePolicy=prototypePolicy;RuntimePoseSource=poses;Store=s;Owner=owner;Expected=expected;Context=context;Geometry=geometry;Entry=entry;}
- public JournalAcknowledgement Commit(CombatMutation proposal)=>Store.CommitMap(this,proposal);
+ // Same journal object: preserve Core/Store exact reference ownership.
+ public MapEntryCommitReceipt? EntryCommitReceipt {get;private set;}
+ public JournalAcknowledgement Commit(CombatMutation proposal)
+ {
+  bool entryAttempt=!Entered&&!Retired;
+  var ack=Store.CommitMap(this,proposal);
+  // Only observation is protected. The original Store call/exception and ACK are unchanged.
+  try
+  {
+   string expectedKind=Expected.Maps.ContainsKey((uint)Entry.Position.MapId)?"Resume":"Genesis";
+   if(EntryCommitReceipt is null&&entryAttempt&&Entered&&!Retired&&proposal is not null&&proposal.After is not null&&
+      proposal.Kind==expectedKind&&proposal.After.CharacterId==Entry.CharacterId&&
+      proposal.After.MapId==Entry.Position.MapId&&proposal.After.MapEpoch==Entry.Position.MapEpoch&&
+      ack is not null&&ack.Status==JournalStatus.Committed&&
+      ack.MutationSha256==proposal.MutationSha256&&ack.Checkpoint==proposal.AfterCheckpoint)
+    EntryCommitReceipt=new(Entry,proposal.Kind,proposal.After.RuntimeMapId,proposal.After.CharacterId,
+     proposal.After.MapId,proposal.After.MapEpoch,ack.MutationSha256,ack.Checkpoint);
+  }
+  catch { /* A missing observation cannot change the real commit result. */ }
+  return ack!; // Null-forgiving is compile-time only: preserve the original returned value.
+ }
  public JournalAcknowledgement CommitObserved(WorldCombatCore core,ObservedAttackRequest original,ObservedAttackRequest settlement,CombatMutation mutation,ICombatCommitContext context)=>Store.CommitObservedMap(this,core,original,settlement,mutation,context);
  public CombatMutation ReadCurrent()=>Store.ReadMap(this);
  public void Dispose()=>Store.RetireMap(this);
