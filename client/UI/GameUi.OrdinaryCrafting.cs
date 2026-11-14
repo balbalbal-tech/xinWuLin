@@ -101,6 +101,7 @@ public partial class GameUi
         p.SetText("$itemname","窝头");p.SetText("$expNumlabel","—");p.SetText("$JingliValue","2");p.SetText("$JingqianValue","0");
         p.SetText("Needlable","无材料");p.SetText("$jingliAndJingduValue","正在同步…");
         BindOrdinaryCraftingQueueControls(p);
+        BindOrdinaryRestControls(p);
         // NEW: stop only remaining local intent; outside a queue retain server Cancel.
         if(p.Object("$MakeAllBtn") is {} cancel) TextIn(cancel,"lab","取消制造");
         if(p.Object("$MakeBtn") is {} start) start.TooltipText="消耗2精力 · 3秒（新增临时规则） · 服务端确认后入包";

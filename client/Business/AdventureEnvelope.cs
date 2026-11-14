@@ -43,7 +43,7 @@ internal static class AdventureEnvelope
         try
         {
             using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
-            if (!Object(root, "version", "requestId", "enabled", "canCreate", "code", "policyId", "policyVersion", "policySha256", "maximumCharacters", "ownedCharacters", "choices")) return false;
+            if (!OptionalRestObject(root,"restOffer", "version", "requestId", "enabled", "canCreate", "code", "policyId", "policyVersion", "policySha256", "maximumCharacters", "ownedCharacters", "choices")) return false;
             var choices = root.GetProperty("choices");
             if (choices.ValueKind != JsonValueKind.Array || choices.EnumerateArray().Any(c => !Object(c, "appearanceId", "gender", "name") && !Object(c, "appearanceId", "gender", "name", "policyId", "policyVersion", "policySha256"))) return false;
             var parsed = packet.Json<AdventureCreationCatalog>();
@@ -65,17 +65,27 @@ internal static class AdventureEnvelope
         try
         {
             using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
-            if (!Object(root, "version", "requestId", "requestOpcode", "accepted", "saved", "code", "characterId", "wasReplay", "characters")) return false;
+            if (!OptionalRestObject(root,"createdRestIdentity", "version", "requestId", "requestOpcode", "accepted", "saved", "code", "characterId", "wasReplay", "characters")) return false;
             if (root.GetProperty("characters").ValueKind != JsonValueKind.Array) return false;
             foreach (var c in root.GetProperty("characters").EnumerateArray())
                 if (!Object(c, "id", "name", "level", "appearanceId", "mapId", "archetype", "gender", "archived")) return false;
             var parsed = packet.Json<AdventureCreateResult>();
-            if (parsed.Version != 1 || parsed.RequestId is null || parsed.Code is null || parsed.RequestOpcode != AdventureOp.Create || parsed.Characters is null ||
+            if (parsed.Version != 1 || parsed.RequestId is null || parsed.Code is null || parsed.RequestOpcode is not (AdventureOp.Create or OrdinaryRestOp.CreateCharacter) || parsed.Characters is null ||
                 parsed.Characters.Count > 4 || parsed.Characters.Any(c => c is null || c.Id == 0 || c.Name is null || c.Gender is null || c.Archetype is null || c.Level <= 0 || c.Archived) ||
                 parsed.Characters.Select(c => c.Id).Distinct().Count() != parsed.Characters.Count) return false;
+            if(parsed.RequestOpcode==AdventureOp.Create&&parsed.CreatedRestIdentity is not null)return false;
             result = parsed; return true;
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
+    }
+    private static bool OptionalRestObject(JsonElement root,string optional,params string[] required)
+    {
+        if(!Object(root,required)&&!Object(root,required.Append(optional).ToArray()))return false;
+        if(!root.TryGetProperty(optional,out var value))return true;
+        // Optional means absent, not arbitrary/null nested data.
+        if(!Object(value,"id","version","sha256"))return false;
+        try{return OrdinaryRestDefinitions.Known(value.Deserialize<OrdinaryRestIdentity>(new JsonSerializerOptions{PropertyNameCaseInsensitive=false,PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));}
+        catch(JsonException){return false;}
     }
     private static bool PlayerShape(JsonElement value) => Object(value, "characterId", "characterGeneration", "revision", "appearanceId", "gender", "sect", "route", "hp", "maxHp", "experience", "policyId", "policyVersion", "policySha256");
     private static bool Hash(string? hash) => hash is { Length: 64 } && hash.All(c => char.IsAsciiHexDigit(c) && !char.IsAsciiLetterUpper(c));

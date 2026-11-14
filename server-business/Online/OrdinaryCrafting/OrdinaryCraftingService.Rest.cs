@@ -6,7 +6,8 @@ namespace Jianxia2.BusinessHost.OrdinaryCrafting;
 
 internal sealed partial class OrdinaryCraftingService
 {
-    // Internal stage B API only. No new wire opcode/catalog/creation intent enabled.
+    // Authoritative ordinary-root API. The explicit C wire adapter delegates here;
+    // feature enablement never replaces owner, policy, replay or commit checks.
     private readonly HashSet<(uint Character,int Generation,string Request)> restInterrupted=[];
     private RestObservation ObserveRest(OrdinaryCraftingCaller caller,StoredAdventurePlayer p,LearningActor a)
     {
@@ -30,6 +31,8 @@ internal sealed partial class OrdinaryCraftingService
     {
         if(!RestOwner(caller,out var p,out var a,out var code))return Reject(code);
         if(request is null||CraftUsesId(p,request.Id))return Reject("rest_id_conflict");
+        if(!restEnabled&&!p.OrdinaryCrafting!.RestReceipts!.Any(r=>r.Start.Id==request.Id&&r.StartHash==OrdinaryRestModel.Hash(request,"start")))
+            return Reject("rest_not_enabled");
         if(!otherSaved()||!IsSaved)return Reject("rest_save_pending",false);
         try
         {

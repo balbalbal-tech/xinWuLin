@@ -7,8 +7,12 @@ param(
     [switch]$Resume,
     [switch]$EnableShaolinTravel,
     [switch]$EnableQuest283,
-    [switch]$EnableCombatTest
+    [switch]$EnableCombatTest,
+    [switch]$EnableOrdinaryRest,
+    [ValidateSet('ordinary')][string]$LaunchMode
 )
+if ($LaunchMode -eq 'ordinary' -and $EnableCombatTest) { throw 'Explicit ordinary mode cannot use CombatTest.' }
+if ($EnableOrdinaryRest -and $EnableCombatTest) { throw 'Ordinary Rest cannot use CombatTest.' }
 if ($EnableQuest283 -and -not $EnableShaolinTravel) { throw 'EnableQuest283 requires EnableShaolinTravel.' }
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
@@ -18,7 +22,7 @@ $Root = Split-Path $PSScriptRoot -Parent
 if (-not [IO.Path]::IsPathRooted($SaveDirectory)) { throw 'Supply an absolute separate playtest SaveDirectory.' }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
 $Marker = Join-Path $SaveDirectory 'windows-business-playtest.json'
-$PlaytestMode = if ($EnableCombatTest) { 'combat-test' } else { 'ordinary' }
+$PlaytestMode = if ($EnableCombatTest) { 'combat-test' } elseif ($EnableOrdinaryRest) { 'ordinary-rest-v3' } else { 'ordinary' }
 $CreatingSave = -not (Test-Path -LiteralPath $SaveDirectory)
 if (-not $CreatingSave) {
     if (-not $Resume) { throw 'SaveDirectory already exists. Use a new folder, or -Resume for a folder created by this script.' }
@@ -33,8 +37,8 @@ if (-not $CreatingSave) {
     if ($null -eq $schemaProperty -or $schemaProperty.Value -isnot [string]) { throw 'Unrecognized playtest save marker.' }
     if ($schemaProperty.Value -eq 'windows-business-playtest-v1') {
         # Older launchers had no test switch. Preserve ordinary resume only.
-        if ($EnableCombatTest -or $null -ne $modeProperty) {
-            throw 'A legacy ordinary save cannot be resumed in combat-test mode. Choose a new SaveDirectory; do not edit the marker or world.'
+        if ($EnableCombatTest -or $EnableOrdinaryRest -or $null -ne $modeProperty) {
+            throw 'A legacy ordinary save cannot acquire CombatTest or Rest. Choose a new SaveDirectory; do not edit the marker or world.'
         }
     } elseif ($schemaProperty.Value -eq 'windows-business-playtest-v2') {
         if ($null -eq $modeProperty -or $modeProperty.Value -isnot [string] -or $modeProperty.Value -ne $PlaytestMode) {
@@ -96,7 +100,16 @@ try {
     if ($CreatingSave) {
         if (Test-Path -LiteralPath $SaveDirectory) { throw 'SaveDirectory appeared during startup. Choose a new folder; no save was opened.' }
         $null = New-Item -ItemType Directory -Path $SaveDirectory
+        if ($EnableOrdinaryRest) {
+            # New directory only; atomic marker creation never overwrites another
+            # root or removes partial evidence after an exception.
+            $markerText = @{ schema='windows-business-playtest-v2'; mode=$PlaytestMode; createdUtc=[DateTime]::UtcNow.ToString('o') } | ConvertTo-Json
+            $markerBytes = [Text.UTF8Encoding]::new($false).GetBytes($markerText)
+            $markerStream = [IO.File]::Open($Marker,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+            try { $markerStream.Write($markerBytes,0,$markerBytes.Length); $markerStream.Flush($true) } finally { $markerStream.Dispose() }
+        } else {
         @{ schema='windows-business-playtest-v2'; mode=$PlaytestMode; createdUtc=[DateTime]::UtcNow.ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $Marker -Encoding UTF8
+        }
     }
     $env:PATH = (Split-Path $NativeLibrary -Parent) + ';' + $OldPath
     $env:STARTER_TOWN_SOURCE_CONTRACT = $Contract
@@ -118,12 +131,14 @@ try {
     if ($EnableCombatTest) {
         $HostArguments += @('--enable-combat-test', '--combat-test-map-data', $CombatTestMapData, '--combat-test-item-data', $CombatTestItemData)
     }
+    if ($EnableOrdinaryRest) { $HostArguments += '--enable-ordinary-rest' }
     if ($EnableShaolinTravel) { $HostArguments += '--enable-shaolin-travel' }
     if ($EnableQuest283) { $HostArguments += '--enable-quest283' }
     Write-Host "Quest 283 enabled: $EnableQuest283 (requires Shaolin travel; disabled by default)."
     Write-Host "Shaolin departures enabled: $EnableShaolinTravel (return-to-departure is a NEW temporary rule)."
     Write-Host "Combat test enabled: $EnableCombatTest (explicit opt-in; separate saves only)."
     Write-Host "Playtest mode: $PlaytestMode"
+    if ($EnableOrdinaryRest) { Write-Host 'NEW ordinary Rest: explicitly choose a fresh Rest character; 10 seconds, up to20 stamina, cap100, bounded64 rest records. Existing characters are not upgraded. Not original regeneration. Resume requires this same separate mode; no reset/migration.' }
     if ($EnableCombatTest) {
         Write-Host 'Combat-test NPC: combat-test-npc, Quanzhou (76, 0, 79), model npc_10094.'
         Write-Host 'Choose NPC options separately to grant level 60, learned skills, equipment and potions.'

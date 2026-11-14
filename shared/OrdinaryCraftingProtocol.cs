@@ -30,7 +30,10 @@ public sealed record OrdinaryCraftingReceipt(string CraftRequestId, string Statu
 public sealed record OrdinaryCraftingState(uint CharacterId, int Generation, long ActorRevision, long PlayerRevision,
     bool Adopted, string PolicyId, int PolicyVersion, int Stamina, int MaximumStamina, int ReservedStamina,
     int AvailableStamina, bool CanStart, string Code, OrdinaryCraftingRecipe Recipe,
-    OrdinaryCraftingPending? Pending, OrdinaryCraftingReceipt? LastReceipt, IReadOnlyList<OrdinaryCraftingOffer>? Offers = null);
+    OrdinaryCraftingPending? Pending, OrdinaryCraftingReceipt? LastReceipt, IReadOnlyList<OrdinaryCraftingOffer>? Offers = null)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryRestState? Rest {get;init;}
+}
 public sealed record OrdinaryCraftingReply : Versioned
 {
     public ushort RequestOpcode { get; init; }
@@ -59,7 +62,13 @@ public static class OrdinaryCraftingDefinitions
         var offer = state?.Offers?.SingleOrDefault(x => x.Recipe.Id == recipeId);
         return offer is null ? null : state! with { Recipe = offer.Recipe, CanStart = offer.CanStart, Code = offer.Code };
     }
+    public static bool KnownPolicy(OrdinaryCraftingState s)=>
+        s.PolicyId==Policy&&s.PolicyVersion==Version&&s.Rest is null ||
+        s.PolicyId==OrdinaryRestDefinitions.Policy&&s.PolicyVersion==OrdinaryRestDefinitions.PolicyVersion&&
+        s.MaximumStamina==OrdinaryRestDefinitions.MaximumStamina&&OrdinaryRestDefinitions.Known(s.Rest,s.ActorRevision,s.PlayerRevision)&&
+        (s.Rest!.Pending is null||s.Adopted&&s.Pending is null)&&
+        (!s.Rest.CanStart||s.Adopted&&s.Pending is null&&s.Stamina<OrdinaryRestDefinitions.MaximumStamina);
     public static bool KnownOffers(OrdinaryCraftingState s) => s.Offers is { Count: 2 } &&
         s.Offers[0] is { } first && s.Offers[1] is { } second && first.Recipe == Recipe(1) && second.Recipe == Recipe(2) &&
-        s.Offers.All(o => o.Code is { Length: <= 256 } && (!o.CanStart || o.Code.Length == 0 && s.Pending is null && s.AvailableStamina >= o.Recipe.StaminaCost));
+        s.Offers.All(o => o.Code is { Length: <= 256 } && (!o.CanStart || o.Code.Length == 0 && s.Pending is null && s.Rest?.Pending is null && s.AvailableStamina >= o.Recipe.StaminaCost));
 }

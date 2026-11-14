@@ -1,8 +1,10 @@
 param(
     [Parameter(Mandatory=$true)][string]$Godot,
     [ValidateRange(1024,65535)][int]$Port = 9001,
-    [switch]$MobileBootstrap
+    [switch]$MobileBootstrap,
+    [ValidateSet('ordinary')][string]$LaunchMode
 )
+if ($LaunchMode -eq 'ordinary' -and $MobileBootstrap) { throw 'Explicit ordinary mode cannot use MobileBootstrap.' }
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
 $Root = Split-Path $PSScriptRoot -Parent

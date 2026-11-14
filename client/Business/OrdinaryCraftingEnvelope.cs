@@ -13,7 +13,7 @@ internal static class OrdinaryCraftingEnvelope
             if (!AdventureEnvelope.Object(doc.RootElement,"version","requestId","requestOpcode","accepted","saved","wasReplay","code","state")) return false;
             var p = packet.Json<OrdinaryCraftingReply>();
             if (p.Version != 1 || p.RequestId is null || p.RequestId.Length > 128 || p.Code is null || p.Code.Length > 256 ||
-                p.RequestOpcode is not (OrdinaryCraftingOp.StateRequest or OrdinaryCraftingOp.Start or OrdinaryCraftingOp.Cancel or OrdinaryCraftingOp.Changed) || p.Accepted && p.State is null) return false;
+                p.RequestOpcode is not (OrdinaryCraftingOp.StateRequest or OrdinaryCraftingOp.Start or OrdinaryCraftingOp.Cancel or OrdinaryCraftingOp.Changed or OrdinaryRestOp.Start or OrdinaryRestOp.Cancel) || p.Accepted && p.State is null) return false;
             if (packet.Opcode == OrdinaryCraftingOp.Changed ? p.RequestOpcode != OrdinaryCraftingOp.Changed || p.RequestId.Length != 0 || p.WasReplay || p.State is null : p.RequestOpcode == OrdinaryCraftingOp.Changed || p.RequestId.Length == 0) return false;
             if (p.State is {} s && !Valid(s)) return false;
             reply = p; return true;
@@ -23,7 +23,7 @@ internal static class OrdinaryCraftingEnvelope
     internal static bool Valid(OrdinaryCraftingState s) => s.CharacterId > 0 && s.Generation > 0 && s.ActorRevision >= 0 && s.PlayerRevision > 0 &&
         s.PolicyId is {Length: >0 and <=128} && s.PolicyVersion > 0 && s.Code is {Length: <=256} && s.Stamina >= 0 && s.MaximumStamina >= s.Stamina &&
         s.ReservedStamina >= 0 && s.ReservedStamina <= s.MaximumStamina && s.AvailableStamina == s.Stamina &&
-        s.PolicyId == OrdinaryCraftingDefinitions.Policy && s.PolicyVersion == OrdinaryCraftingDefinitions.Version &&
+        OrdinaryCraftingDefinitions.KnownPolicy(s) &&
         s.Recipe == OrdinaryCraftingDefinitions.Recipe(1) && OrdinaryCraftingDefinitions.KnownOffers(s) &&
         s.CanStart == s.Offers![0].CanStart && s.Code == s.Offers[0].Code &&
         s.ReservedStamina == (s.Pending is null ? 0 : OrdinaryCraftingDefinitions.KnownId(s.Pending.RecipeId) ? OrdinaryCraftingDefinitions.Recipe(s.Pending.RecipeId).StaminaCost : -1) &&

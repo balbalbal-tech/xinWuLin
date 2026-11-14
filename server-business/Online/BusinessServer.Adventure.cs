@@ -27,24 +27,34 @@ public sealed partial class BusinessServer
             CanCreate=code.Length==0,Code=code,PolicyId=_adventureCreation is null?"":MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleId:AdventureInitialPolicy.Id,
             PolicyVersion=_adventureCreation is null?0:MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleVersion:AdventureInitialPolicy.Version,PolicySha256=_adventureCreation is null?"":MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleSha256:AdventureInitialPolicy.Sha256,
             MaximumCharacters=AdventureInitialPolicy.MaximumCharactersPerAccount,OwnedCharacters=count,
+            RestOffer=_adventureCreation?.RestEnabled==true&&_ordinaryCrafting is not null?OrdinaryRestDefinitions.Identity:null,
             Choices=_adventureCreation is null?[]:MobileFemaleProfileEnabled?
                 [new(AdventureInitialPolicy.FemaleAppearanceId,"female","女侠移动测试",AdventureInitialPolicy.FemaleId,AdventureInitialPolicy.FemaleVersion,AdventureInitialPolicy.FemaleSha256)]:_starterStory?.CityTourEnabled==true?
                 [new(AdventureInitialPolicy.AppearanceId,"male","江湖新人"),
                  new(AdventureInitialPolicy.FemaleAppearanceId,"female","江湖女侠",AdventureInitialPolicy.FemaleId,AdventureInitialPolicy.FemaleVersion,AdventureInitialPolicy.FemaleSha256)]:
                 [new(AdventureInitialPolicy.AppearanceId,"male","江湖新人")]});
     }
-    private void CreateAdventure(Peer peer,AdventureCreateRequest request,string requestId)
+    private void CreateAdventure(Peer peer,AdventureCreateRequest request,string requestId,ushort requestOpcode=AdventureOp.Create)
     {
+        bool rest=requestOpcode==OrdinaryRestOp.CreateCharacter;
+        bool profileAllowed=AdventureInitialPolicy.RequestPolicyValid(request.PolicyId,request.PolicyVersion,request.Gender)&&
+            (!MobileFemaleProfileEnabled||peer.FemaleProfileAccepted&&request.AppearanceId==AdventureInitialPolicy.FemaleAppearanceId&&request.Gender=="female")&&
+            (request.Gender!="female"||MobileFemaleProfileEnabled||_starterStory?.CityTourEnabled==true);
         string code=_adventureCreation is null?"adventure_not_enabled":peer.Character is not null?"leave_character_first":
-            (!AdventureInitialPolicy.RequestPolicyValid(request.PolicyId,request.PolicyVersion,request.Gender)||
-             MobileFemaleProfileEnabled && (!peer.FemaleProfileAccepted||request.AppearanceId!=AdventureInitialPolicy.FemaleAppearanceId||request.Gender!="female")||
-             request.Gender=="female"&&!MobileFemaleProfileEnabled&&_starterStory?.CityTourEnabled!=true)?"adventure_policy_mismatch":
-            !AllBusinessSaved?"world_save_pending":"";
+            rest&&!OrdinaryRestDefinitions.Known(request.RestIntent)||!rest&&request.RestIntent is not null?"adventure_rest_explicit_intent_required":
+            !rest&&!profileAllowed?"adventure_policy_mismatch":!AllBusinessSaved?"world_save_pending":"";
         if(code.Length!=0)
-        {Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,Code=code,Saved=AllBusinessSaved,Characters=Characters(peer.Account!)});return;}
-        var result=_adventureCreation!.Create(peer.Account!,request.CreationId,request.Name,request.AppearanceId,request.Gender,request.PolicyId,request.PolicyVersion);
-        Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,Accepted=result.Accepted,Saved=result.Saved&&AllBusinessSaved,
-            Code=result.Code,CharacterId=result.CharacterId,WasReplay=result.WasReplay,Characters=Characters(peer.Account!)});
+        {Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,RequestOpcode=requestOpcode,Code=code,Saved=AllBusinessSaved,Characters=Characters(peer.Account!)});return;}
+        // Rest's NEW-profile gate is checked inside CreateCore AFTER exact durable
+        // nonce replay; a disabled/newly restricted offer does not erase a result.
+        var result=rest?_adventureCreation!.CreateRest(peer.Account!,request.CreationId,request.Name,request.AppearanceId,request.Gender,
+                request.PolicyId,request.PolicyVersion,new(request.RestIntent!.Id,request.RestIntent.Version,request.RestIntent.Sha256),profileAllowed):
+            _adventureCreation!.Create(peer.Account!,request.CreationId,request.Name,request.AppearanceId,request.Gender,request.PolicyId,request.PolicyVersion);
+        OrdinaryRestIdentity? identity=null;
+        if(rest&&result.Accepted&&_store.State.AdventurePlayers.TryGetValue(result.CharacterId,out var created)&&created.RestCreation is{} marker&&
+            OrdinaryRestCreationPolicy.Known(marker.Intent))identity=new(marker.Intent.Id,marker.Intent.Version,marker.Intent.Sha256);
+        Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,RequestOpcode=requestOpcode,Accepted=result.Accepted,Saved=result.Saved&&AllBusinessSaved,
+            Code=result.Code,CharacterId=result.CharacterId,WasReplay=result.WasReplay,Characters=Characters(peer.Account!),CreatedRestIdentity=identity});
     }
     private string? AdventureMovementAdmission(uint id)
     {

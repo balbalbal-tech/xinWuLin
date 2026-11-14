@@ -34,12 +34,21 @@ internal static class OrdinaryRestModel
         if(!CommandValid(c)||c.RestId!=c.Id||!ObservationValid(o)||!SameCharacter(c,o))return Deny("rest_identity",o);
         var prior=history.Where(r=>r.Start.Id==c.Id||r.Cancel?.Id==c.Id).ToArray();
         if(prior.Length>0)return prior.Length==1&&prior[0].Start.Id==c.Id&&prior[0].StartHash==Hash(c,"start")?Replay(prior[0],o):Deny("rest_id_conflict",o);
-        if(history.Count>=MaximumAttempts||history.Any(r=>r.Status=="pending"))return Deny("rest_history_or_pending",o);
-        if(history.Any(r=>r.Status!="pending"&&(o.ActorRevision<r.TerminalActorRevision||o.PlayerRevision<r.TerminalPlayerRevision)))return Deny("rest_history_revision",o);
-        if(history.Any(r=>r.Status!="pending"&&(o.UtcMs<r.TerminalUtcMs||r.ExecutionEpoch==o.ExecutionEpoch&&o.MonotonicMs<r.TerminalMonotonicMs)))return Deny("rest_history_clock",o);
-        if(!SameRevision(c,o)||o.ActorRevision>long.MaxValue-2||o.PlayerRevision>long.MaxValue-2)return Deny("rest_revision",o);
-        if(o.Stamina>=MaximumStamina||!o.Alive||!o.Stationary||!o.NonCombat||!o.NoPending)return Deny("rest_unavailable",o);
+        string admission=StartAdmission(history,o,SameRevision(c,o));
+        if(admission.Length!=0)return Deny(admission,o);
         return new(true,"",false,new(c,Hash(c,"start"),o.Stamina,o.OwnerSession,o.ExecutionEpoch,o.Position,o.UtcMs,o.MonotonicMs),o.ActorRevision+1,o.PlayerRevision+1,o.Stamina);
+    }
+    // Display and mutation share the exact new-attempt gates. This is not a reservation.
+    internal static string PreviewStart(IReadOnlyList<RestRecord> history,RestObservation o)=>
+        !ObservationValid(o)?"rest_identity":StartAdmission(history,o,true);
+    private static string StartAdmission(IReadOnlyList<RestRecord> history,RestObservation o,bool sameRevision)
+    {
+        if(history.Count>=MaximumAttempts||history.Any(r=>r.Status=="pending"))return "rest_history_or_pending";
+        if(history.Any(r=>r.Status!="pending"&&(o.ActorRevision<r.TerminalActorRevision||o.PlayerRevision<r.TerminalPlayerRevision)))return "rest_history_revision";
+        if(history.Any(r=>r.Status!="pending"&&(o.UtcMs<r.TerminalUtcMs||r.ExecutionEpoch==o.ExecutionEpoch&&o.MonotonicMs<r.TerminalMonotonicMs)))return "rest_history_clock";
+        if(!sameRevision||o.ActorRevision>long.MaxValue-2||o.PlayerRevision>long.MaxValue-2)return "rest_revision";
+        if(o.Stamina>=MaximumStamina||!o.Alive||!o.Stationary||!o.NonCombat||!o.NoPending)return "rest_unavailable";
+        return "";
     }
     // Caller must validate loaded history and run same-root admission before proposing.
     internal static RestPlan Advance(RestRecord r,RestObservation o)

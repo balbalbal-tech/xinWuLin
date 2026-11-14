@@ -10,12 +10,14 @@ internal sealed partial class BusinessStore
     // The live owner must hold the BusinessServer serialization gate. Unlike
     // stopped imports this never replaces OnlineState or LearningState references.
     internal uint CreateAdventurePlayer(string account, string key, string nonceHash, string requestHash, string name, uint appearanceId, string gender,
-        DateTimeOffset now, Func<long, int, Action> prepareMembership, OrdinaryRestCreationIntent? restIntent = null)
+        DateTimeOffset now, Func<long, int, Action> prepareMembership, OrdinaryRestCreationIntent? restIntent = null, Action? beforeRestPersist = null)
     {
         if (PendingWantedMapEntry is not null) throw new InvalidOperationException("adventure_existing_map_entry_pending");
-        // Stage A deliberately cannot create an opted-in live profile.
-        // B must close every history/profile consumer before this guard is removed.
-        if (restIntent is not null) throw new InvalidDataException("adventure_rest_creation_not_enabled");
+        // Explicit ordinary-root opt-in only. Loading/replay never sets this flag.
+        if(restIntent is not null&&(!OrdinaryRestEnabled||!OrdinaryRestCreationPolicy.Known(restIntent)))
+            throw new InvalidDataException("adventure_rest_creation_not_enabled");
+        if(restIntent is not null&&beforeRestPersist is null)
+            throw new InvalidOperationException("adventure_rest_creation_handoff_required");
         Validate(State);
         if(MobileTumoDemoEnabled&&(appearanceId!=1011||gender!="male"))throw new InvalidDataException("mobile_tumo_creation_identity_required");
         if(MobileFemaleProfileEnabled && (appearanceId!=AdventureInitialPolicy.FemaleAppearanceId||gender!="female"))throw new InvalidDataException("mobile_female_creation_identity_required");
@@ -89,6 +91,7 @@ internal sealed partial class BusinessStore
         State.AdventurePlayers.EnsureCapacity(State.AdventurePlayers.Count + 1);
         State.AdventureCreations.EnsureCapacity(State.AdventureCreations.Count + 1);
         Action commitMembership = prepareMembership(id, actor.Map) ?? throw new InvalidOperationException("adventure_membership_preparation_missing");
+        if(restIntent is not null)beforeRestPersist!();
         Write(next);
         // Everything below is preallocated and has no business validation/callback
         // beyond the trusted prepared HashSet add. No source script is invoked.

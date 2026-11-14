@@ -10,7 +10,9 @@ internal sealed class AdventureCreationService
     private readonly NpcLearningService _npc;
     private readonly TimeProvider _clock;
     private readonly Func<AdventurePosition, bool> _validPosition;
-    private bool _executing;
+    private bool _executing, _restCreationFaulted;
+    internal bool Faulted=>_restCreationFaulted;
+    internal bool RestEnabled=>_store.OrdinaryRestEnabled&&!_restCreationFaulted;
     internal AdventureCreationService(BusinessStore store, NpcLearningService npc, TimeProvider clock, Func<AdventurePosition, bool> validPosition)
     {
         _store = store; _npc = npc; _clock = clock; _validPosition = validPosition;
@@ -21,23 +23,37 @@ internal sealed class AdventureCreationService
     internal AdventureCreationResult Create(string account, string creationId, string name, uint appearanceId, string gender, string policyId = AdventureInitialPolicy.Id, int policyVersion = AdventureInitialPolicy.Version)
         => CreateCore(account, creationId, name, appearanceId, gender, policyId, policyVersion, null);
 
-    // No caller supplies a new intent until the complete v3 service/history contract is enabled.
-    private AdventureCreationResult CreateCore(string account, string creationId, string name, uint appearanceId, string gender, string policyId, int policyVersion, OrdinaryRestCreationIntent? restIntent)
+    internal AdventureCreationResult CreateRest(string account,string creationId,string name,uint appearanceId,string gender,
+        string policyId,int policyVersion,OrdinaryRestCreationIntent intent,bool freshProfileAllowed)=>
+        CreateCore(account,creationId,name,appearanceId,gender,policyId,policyVersion,intent,freshProfileAllowed);
+
+    // New opt-in and exact durable replays use the same paired creation proposal.
+    private AdventureCreationResult CreateCore(string account, string creationId, string name, uint appearanceId, string gender, string policyId, int policyVersion, OrdinaryRestCreationIntent? restIntent, bool freshProfileAllowed=true)
     {
+        if (_restCreationFaulted) return new(false,false,"adventure_creation_result_unknown");
         if (_executing) throw new InvalidOperationException("adventure_creation_reentry");
         if (account is null || !BusinessStore.AccountNameValid(account) || !_store.State.Accounts.ContainsKey(account)) return new(false, true, "adventure_account_unknown");
         if (creationId is not { Length: 32 } || !creationId.All(char.IsAsciiHexDigit))
             return new(false, true, "adventure_creation_nonce_invalid");
-        if (name is null) return new(false, true, "adventure_character_name_invalid");
-        if (restIntent is not null) return new(false, _npc.IsSaved, "adventure_rest_creation_not_enabled");
-        string nonce = AdventureInitialPolicy.Digest(creationId.ToLowerInvariant()), request = OrdinaryRestCreationPolicy.RequestDigest(name, appearanceId, gender, policyId, policyVersion, restIntent);
+        if (name is null) return new(false, true, restIntent is null?"adventure_character_name_invalid":"adventure_rest_creation_intent");
+        if(restIntent is not null&&!OrdinaryRestCreationPolicy.Known(restIntent)) return new(false,_npc.IsSaved,"adventure_rest_creation_intent");
+        bool policyValid=AdventureInitialPolicy.RequestPolicyValid(policyId,policyVersion,gender);
+        string nonce = AdventureInitialPolicy.Digest(creationId.ToLowerInvariant());
+        string request = restIntent is not null&&!policyValid?"":OrdinaryRestCreationPolicy.RequestDigest(name, appearanceId, gender, policyId, policyVersion, restIntent);
         string key = AdventureInitialPolicy.CreationKey(account, nonce);
         if (_store.State.AdventureCreations.TryGetValue(key, out var prior))
         {
             if (!OrdinaryRestCreationPolicy.ReplayMatches(prior, request, restIntent)) return new(false, _npc.IsSaved, "adventure_creation_nonce_conflict");
-            return AdventureInitialPolicy.RequestPolicyValid(policyId, policyVersion, gender)
-                ? new(true, _npc.IsSaved, "", prior.CharacterId, true) : new(false, _npc.IsSaved, "adventure_policy_mismatch");
+            if(restIntent is not null)
+            {
+                if(!_store.State.AdventurePlayers.TryGetValue(prior.CharacterId,out var created)||!OrdinaryRestCreationPolicy.PairValid(created,prior))
+                    return new(false,false,"adventure_creation_result_unknown");
+                return new(true,_npc.IsSaved,"",prior.CharacterId,true);
+            }
+            return policyValid?new(true,_npc.IsSaved,"",prior.CharacterId,true):new(false,_npc.IsSaved,"adventure_policy_mismatch");
         }
+        if(restIntent is not null&&(!policyValid||!freshProfileAllowed))return new(false,_npc.IsSaved,"adventure_policy_mismatch");
+        if(restIntent is not null&&!RestEnabled)return new(false,_npc.IsSaved,"adventure_rest_creation_not_enabled");
         if (!BusinessStore.CharacterNameValid(name)) return new(false, true, "adventure_character_name_invalid");
         if (!AdventureInitialPolicy.PresentationValid(appearanceId, gender)) return new(false, true, "adventure_presentation_unsupported");
         if (!AdventureInitialPolicy.RequestPolicyValid(policyId, policyVersion, gender)) return new(false, true, "adventure_policy_mismatch");
@@ -51,13 +67,16 @@ internal sealed class AdventureCreationService
         if (!_validPosition(_store.CreationSpawn)) return new(false, true, "adventure_spawn_not_on_navigation");
         var now = _clock.GetUtcNow();
         if (now.Offset != TimeSpan.Zero || now < DateTimeOffset.UnixEpoch) return new(false, true, "adventure_creation_clock_unsupported");
-        _executing = true;
+        _executing = true; bool restHandoff=false;
         try
         {
             uint id = _store.CreateAdventurePlayer(account, key, nonce, request, name, appearanceId, gender, now,
-                (actorId, map) => _npc.PrepareNewActorMembership(actorId, map), restIntent);
+                (actorId, map) => _npc.PrepareNewActorMembership(actorId, map), restIntent,
+                beforeRestPersist:restIntent is null?null:()=>restHandoff=true);
             return new(true, true, "", id);
         }
+        catch(Exception) when(restIntent is not null&&restHandoff)
+        { _restCreationFaulted=true;return new(false,false,"adventure_creation_result_unknown"); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         { return new(false, false, "adventure_creation_save_failed"); }
         catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException or OverflowException)

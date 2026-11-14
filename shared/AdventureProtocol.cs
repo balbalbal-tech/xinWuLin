@@ -15,6 +15,8 @@ public sealed record AdventureCreationCatalog : Versioned
     public string PolicyId{get;init;}=""; public int PolicyVersion{get;init;} public string PolicySha256{get;init;}="";
     public int MaximumCharacters{get;init;} public int OwnedCharacters{get;init;}
     public IReadOnlyList<AdventureCreationChoice> Choices{get;init;}=[];
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryRestIdentity? RestOffer {get;init;}
 }
 public sealed record AdventureCreateRequest : Versioned
 {
@@ -22,6 +24,8 @@ public sealed record AdventureCreateRequest : Versioned
     public string CreationId{get;init;}=""; public string Name{get;init;}="";
     public uint AppearanceId{get;init;} public string Gender{get;init;}="";
     public string PolicyId{get;init;}=""; public int PolicyVersion{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryRestIdentity? RestIntent {get;init;}
 }
 public sealed record AdventureCreateResult : Versioned
 {
@@ -29,6 +33,8 @@ public sealed record AdventureCreateResult : Versioned
     public bool Accepted{get;init;} public bool Saved{get;init;} public string Code{get;init;}="";
     public uint CharacterId{get;init;} public bool WasReplay{get;init;}
     public IReadOnlyList<CharacterSummary> Characters{get;init;}=[];
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryRestIdentity? CreatedRestIdentity {get;init;}
 }
 public sealed record AdventurePlayerSummary
 {

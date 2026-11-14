@@ -10,13 +10,16 @@ public partial class BusinessMain
     private string _craftingNotice = "";
     private sealed record CraftingPending(string Id, ushort Opcode, long Connection, long Authentication, uint Character, int Generation, Versioned Request, ulong Sent);
     internal Action<OrdinaryCraftingReply>? OrdinaryCraftingObservedForQa { get; set; }
-    private static bool IsOrdinaryCraftingRequest(ushort op) => op is OrdinaryCraftingOp.StateRequest or OrdinaryCraftingOp.Start or OrdinaryCraftingOp.Cancel;
+    private static bool IsOrdinaryCraftingRequest(ushort op) => op is OrdinaryCraftingOp.StateRequest or OrdinaryCraftingOp.Start or OrdinaryCraftingOp.Cancel or OrdinaryRestOp.Start or OrdinaryRestOp.Cancel;
     private void InitializeOrdinaryCrafting()
     {
         _ui.OrdinaryCraftingOpenRequested += OpenOrdinaryCrafting;
         _ui.OrdinaryCraftingProductRequested += OpenOrdinaryCraftingProduct;
         _ui.OrdinaryCraftingStartRequested += StartOrdinaryCraftingSelection;
         _ui.OrdinaryCraftingCancelRequested += CancelOrdinaryCraftingSelection;
+        _ui.OrdinaryRestStartRequested+=()=>SendOrdinaryCrafting(OrdinaryRestOp.Start);
+        _ui.OrdinaryRestCancelRequested+=()=>SendOrdinaryCrafting(OrdinaryRestOp.Cancel);
+        _ui.OrdinaryRestRetryRequested+=RetryOrdinaryRest;
     }
     private bool CraftingOwner => QuanzhouGameplayReady && OrdinaryGrowthOwnerCurrent && _inAdventure && _ui.Page == "adventure";
     private bool CraftingCurrent(CraftingPending p) => CraftingOwner && p.Connection == _connectionGeneration && p.Authentication == _authenticationGeneration && p.Character == _selected && p.Generation == _cachedBusinessState?.Generation;
@@ -47,6 +50,7 @@ public partial class BusinessMain
     private void SendOrdinaryCrafting(ushort op)
     {
         if (!LegacyGameplayEnabled) return;
+        if (_restMutation.Blocked && op!=OrdinaryCraftingOp.StateRequest) return;
         bool queuedStart=op==OrdinaryCraftingOp.Start && _craftingQueue.Active;
         CheckOrdinaryCraftingQueueOwner();
         if (queuedStart && !_craftingQueue.Active) return;
@@ -55,14 +59,24 @@ public partial class BusinessMain
         if (op != OrdinaryCraftingOp.StateRequest && (!CraftingFresh || _ordinaryCraftingState is null)) return;
         if (op == OrdinaryCraftingOp.Start && (SelectedCraftingState?.CanStart != true || _pendingStarterStory is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingOrdinaryGrowth is not null || _pendingAdventureMovement is not null || _adventureMovement is not {Moving:false,Saved:true})) return;
         if (op == OrdinaryCraftingOp.Cancel && _ordinaryCraftingState?.Pending is null) return;
+        if(op is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel)
+        {
+            if(_craftingQueue.Active||_ordinaryCraftingState?.Pending is not null)return;
+            if(op==OrdinaryRestOp.Start&&(_ordinaryCraftingState?.Rest?.CanStart!=true||_pendingStarterStory is not null||_pendingStarterTraining is not null||_pendingNoviceHunting is not null||_pendingOrdinaryGrowth is not null||_pendingAdventureMovement is not null||_adventureMovement is not {Moving:false,Saved:true}))return;
+            if(op==OrdinaryRestOp.Cancel&&_ordinaryCraftingState?.Rest?.CanCancel!=true)return;
+        }
         var s = op == OrdinaryCraftingOp.Start ? SelectedCraftingState : _ordinaryCraftingState; string id = Guid.NewGuid().ToString("N");
         Versioned request = op == OrdinaryCraftingOp.StateRequest ? new EmptyRequest {RequestId=id} : op == OrdinaryCraftingOp.Start ?
             new OrdinaryCraftingStartRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision,RecipeId=s.Recipe.Id} :
+            op==OrdinaryRestOp.Start?new OrdinaryRestStartRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision}:
+            op==OrdinaryRestOp.Cancel?new OrdinaryRestCancelRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision,RestRequestId=s.Rest!.Pending!.RequestId}:
             new OrdinaryCraftingCancelRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision,CraftRequestId=s.Pending!.CraftRequestId};
         if (op == OrdinaryCraftingOp.Start && _craftingQueue.Active && !_craftingQueue.Submitted(id,s!,Time.GetTicksMsec())) return;
+        if((op is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel) && !_restMutation.Begin(_adventureAccount,_selected,op,(OrdinaryCraftingCommand)request))return;
         _pendingOrdinaryCrafting = new(id,op,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,request,Time.GetTicksMsec());
         _pending.Add(id,new(op,_connectionGeneration,_authenticationGeneration,_selected));
-        _craftingNotice = "等待服务器确认…"; RefreshOrdinaryCrafting(); _ = _connection.SendAsync(op,request);
+        _craftingNotice = "等待服务器确认…"; RefreshOrdinaryCrafting();
+        if(op is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel)SendRestWire(_pendingOrdinaryCrafting!);else _ = _connection.SendAsync(op,request);
     }
     private void HandleOrdinaryCraftingPacket(Packet packet)
     {
@@ -72,7 +86,12 @@ public partial class BusinessMain
         var s = reply.State;
         if (s is not null && (s.CharacterId != _selected || s.Generation != _cachedBusinessState?.Generation)) return;
         if (s is {} same && _ordinaryCraftingState is {} prior && same.ActorRevision == prior.ActorRevision && same.PlayerRevision == prior.PlayerRevision &&
-            (same.Adopted != prior.Adopted || same.Stamina != prior.Stamina || same.ReservedStamina != prior.ReservedStamina || same.Pending != prior.Pending || same.LastReceipt != prior.LastReceipt || same.Recipe != prior.Recipe)) return;
+            (same.Adopted != prior.Adopted || same.Stamina != prior.Stamina || same.ReservedStamina != prior.ReservedStamina || same.Pending != prior.Pending || same.LastReceipt != prior.LastReceipt || same.Recipe != prior.Recipe || !OrdinaryRestDefinitions.SameDurableState(same.Rest,prior.Rest))) return;
+        if(!changed&&(pending!.Opcode is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel))
+        {
+            bool settled=_restMutation.Settle(reply,_adventureAccount,_selected,_cachedBusinessState!.Generation);
+            if(!settled){_pending.Remove(reply.RequestId);_pendingOrdinaryCrafting=null;_craftingConfirmed=false;_craftingNotice="休息结果未确认，请原请求重试";RefreshOrdinaryCrafting();return;}
+        }
         if (!changed) { _pending.Remove(reply.RequestId); _pendingOrdinaryCrafting = null; }
         bool fresh = s is not null && s.ActorRevision >= _ordinaryGrowthActorRevision && s.PlayerRevision >= _ordinaryGrowthPlayerRevision &&
             (_ordinaryCraftingState is not {} old || s.ActorRevision >= old.ActorRevision && s.PlayerRevision >= old.PlayerRevision);
@@ -91,10 +110,12 @@ public partial class BusinessMain
         _ui.ObserveLifeSkillJournal(_cachedBusinessState, CraftingOwner && _cachedBusinessState is {} actor &&
             actor.Revision >= _ordinaryGrowthActorRevision && (_ordinaryCraftingState is not {} craft || actor.Revision >= craft.ActorRevision), CraftingFresh && _ordinaryCraftingState is {Adopted:true});
         _ui.ObserveOrdinaryCraftingQueue(_craftingQueue.Active,_craftingQueue.Completed,_craftingQueue.Requested,_craftingQueue.Status,_craftingQueue.RecipeId);
-        _ui.ShowOrdinaryCrafting(SelectedCraftingState,_pendingOrdinaryCrafting is not null,CraftingFresh,_craftingNotice);
+        _ui.ShowOrdinaryCrafting(SelectedCraftingState,_pendingOrdinaryCrafting is not null||_restMutation.Blocked,CraftingFresh,_craftingNotice);
+        _ui.ShowOrdinaryRest(_ordinaryCraftingState?.Rest,CraftingFresh,_pendingOrdinaryCrafting is not null,_craftingQueue.Active,_restMutation.Blocked,RestRetryAvailable);
     }
     private void ProcessOrdinaryCrafting()
     {
+        ProcessOrdinaryRestCreation();
         CheckOrdinaryCraftingQueueOwner();
         if (!LegacyGameplayEnabled) return;
         if (!CraftingOwner) return;
@@ -104,9 +125,13 @@ public partial class BusinessMain
         if (_pendingOrdinaryCrafting is {} p)
         {
             if (!CraftingCurrent(p)) { RetireOrdinaryCrafting(); return; }
-            if (now - p.Sent >= 4000 && _connection.Connected) { _pendingOrdinaryCrafting = p with {Sent=now}; _ = _connection.SendAsync(p.Opcode,p.Request); }
+            if(p.Opcode is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel)
+            {
+                if(_restSendTask?.IsFaulted==true||_restSendTask?.IsCanceled==true||now-p.Sent>=4000)RetireRestWire(p);
+            }
+            else if (now - p.Sent >= 4000 && _connection.Connected) { _pendingOrdinaryCrafting = p with {Sent=now}; _ = _connection.SendAsync(p.Opcode,p.Request); }
         }
-        else if ((_ui.OrdinaryCraftingOpen && (!CraftingFresh || SelectedCraftingState is {CanStart:false,Pending:null}) || _ordinaryCraftingState?.Pending is {} timer && timer.DueUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) && now >= _craftingNextRefresh)
+        else if ((_ui.OrdinaryCraftingOpen && (!CraftingFresh || SelectedCraftingState is {CanStart:false,Pending:null}) || _ordinaryCraftingState?.Pending is {} timer && timer.DueUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() || _ordinaryCraftingState?.Rest?.Pending is not null) && now >= _craftingNextRefresh)
             SendOrdinaryCrafting(OrdinaryCraftingOp.StateRequest);
         RefreshOrdinaryCrafting();
     }
@@ -114,6 +139,8 @@ public partial class BusinessMain
     private void OrdinaryCraftingActionFailure(ActionResult r)
     {
         if (!IsOrdinaryCraftingRequest(r.RequestOpcode) || !OrdinaryCraftingActionMatches(r)) return;
+        if(r.RequestOpcode is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel)
+        { RetireRestWire(_pendingOrdinaryCrafting!);return; }
         StopOrdinaryCraftingQueue("请求失败，后续已停止");
         _pendingOrdinaryCrafting = null; _craftingConfirmed = false; _craftingNextRefresh = Time.GetTicksMsec()+1000; _craftingNotice = CraftingNotice(r.Error); RefreshOrdinaryCrafting();
     }

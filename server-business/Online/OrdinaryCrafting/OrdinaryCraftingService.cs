@@ -13,14 +13,21 @@ internal sealed partial class OrdinaryCraftingService
     private readonly Func<bool> otherSaved;
     private readonly Action<OnlineState, Action> commit;
     private readonly TimeProvider time;
+    private readonly bool restEnabled;
     private readonly string epoch = Guid.NewGuid().ToString("N");
     private readonly HashSet<(uint Character, int Generation, string Request)> interrupted = [];
     private bool executing, faulted;
     internal bool IsSaved => !faulted;
     internal bool Faulted => faulted;
     internal OrdinaryCraftingService(OnlineState state, string root, Func<OrdinaryCraftingCaller, bool, string?> authorize,
-        Func<bool> otherSaved, Action<OnlineState, Action> commit, TimeProvider? time = null)
+        Func<bool> otherSaved, Action<OnlineState, Action> commit, TimeProvider? time = null, bool restEnabled = false)
     {
+        if(OrdinaryRestDefinitions.Policy!=OrdinaryRestModel.Policy||OrdinaryRestDefinitions.PolicyVersion!=OrdinaryRestModel.Version||
+            OrdinaryRestDefinitions.DurationMs!=OrdinaryRestModel.DurationMs||OrdinaryRestDefinitions.MaximumCredit!=OrdinaryRestModel.Credit||
+            OrdinaryRestDefinitions.MaximumStamina!=OrdinaryRestModel.MaximumStamina||OrdinaryRestDefinitions.MaximumAttempts!=OrdinaryRestModel.MaximumAttempts||
+            !OrdinaryRestCreationPolicy.Known(new(OrdinaryRestDefinitions.CreationId,OrdinaryRestDefinitions.CreationVersion,OrdinaryRestDefinitions.CreationSha256)))
+            throw new InvalidDataException("rest_wire_policy_mismatch");
+        this.restEnabled=restEnabled;
         this.state = state; this.authorize = authorize; this.otherSaved = otherSaved; this.commit = commit;
         this.time = time ?? TimeProvider.System; _ = new OrdinaryCraftingCatalog(root); Validate(state);
     }
@@ -41,10 +48,10 @@ internal sealed partial class OrdinaryCraftingService
             return new(OrdinaryCraftingCatalog.RecipeFor(id, 1), reason.Length == 0, reason);
         }
         int stamina = c?.Stamina ?? OrdinaryCraftingPolicy.InitialStamina;
-        return new(caller.CharacterId, caller.Generation, a.Revision, p.Revision, c is not null, OrdinaryCraftingPolicy.Id, OrdinaryCraftingDefinitions.Version,
+        return new(caller.CharacterId, caller.Generation, a.Revision, p.Revision, c is not null, p.RestCreation is null?OrdinaryCraftingPolicy.Id:OrdinaryRestModel.Policy, p.RestCreation is null?OrdinaryCraftingDefinitions.Version:OrdinaryRestModel.Version,
             stamina, OrdinaryCraftingPolicy.InitialStamina, pending is null ? 0 : OrdinaryCraftingPolicy.RecipeCost(pending.RecipeId), stamina, code.Length == 0, code, OrdinaryCraftingCatalog.Recipe(1),
             pending is null ? null : new(pending.RequestId, pending.StartedUnixMs, pending.DueUnixMs, pending.RecipeId),
-            last is null ? null : new(last.RequestId, last.Status, last.Code, last.ItemInstanceId, last.RecipeId), new[] { Offer(1), Offer(2) });
+            last is null ? null : new(last.RequestId, last.Status, last.Code, last.ItemInstanceId, last.RecipeId), new[] { Offer(1), Offer(2) }) { Rest=RestView(caller,p,a) };
     }
     internal OrdinaryCraftingResult Start(OrdinaryCraftingCaller caller, OrdinaryCraftingStartRequest request)
     {

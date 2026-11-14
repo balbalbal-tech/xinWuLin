@@ -18,6 +18,7 @@ public partial class BusinessMain
         InitializeAdventureMovement();
         _ui.AdventureCreateRequested += CreateAdventureCharacter;
         _ui.AdventureCreationCancelled += CancelAdventureCreation;
+        _ui.OrdinaryRestCreationRetryRequested += RetryOrdinaryRestCreation;
     }
     private void RetireAdventure()
     {
@@ -25,6 +26,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureCreation()
     {
+        RetireOrdinaryRestCreation();
         _adventureCreationEpoch++;
         if (_pendingAdventureCatalog is { } catalog) _pending.Remove(catalog);
         if (_pendingAdventureCreate is { } create) _pending.Remove(create);
@@ -53,6 +55,8 @@ public partial class BusinessMain
     }
     private void CreateAdventureCharacter(string name, uint appearance, string gender)
     {
+        if(_restCreationAttempt.Blocked){RefreshRestCreationUi();return;}
+        if(_ui.OrdinaryRestCreationSelected){CreateOrdinaryRestCharacter(name,appearance,gender);return;}
         name = name.Trim();
         if (!CanSendAdventureCreation(AdventureOp.Create) || _adventureCatalog is not { } catalog ||
             !catalog.Choices.Any(c => c.AppearanceId == appearance && c.Gender == gender) || name.Length is < 2 or > 16) return;
@@ -82,7 +86,9 @@ public partial class BusinessMain
     }
     private void HandleAdventureCreateResult(Packet packet)
     {
-        if (!AdventureEnvelope.TryCreate(packet, out var result) || !_authenticated || _selected != 0 || _leaving ||
+        if (!AdventureEnvelope.TryCreate(packet, out var result)) return;
+        if(result.RequestOpcode==OrdinaryRestOp.CreateCharacter){HandleOrdinaryRestCreationResult(result);return;}
+        if (!_authenticated || _selected != 0 || _leaving ||
             result.RequestId != _pendingAdventureCreate || _pendingAdventureCreationEpoch != _adventureCreationEpoch ||
             !Match(result.RequestId, AdventureOp.Create, out var pending) || pending.Character != 0) return;
         if (result.Accepted && (!result.Saved || result.CharacterId == 0 || !result.Characters.Any(c => c.Id == result.CharacterId))) return;
@@ -95,6 +101,7 @@ public partial class BusinessMain
     private void AdventureActionFailure(ActionResult result)
     {
         AdventureMovementActionFailure(result); AdventureWorldActionFailure(result);
+        if(result.RequestOpcode==OrdinaryRestOp.CreateCharacter){OrdinaryRestCreationFailure(result);return;}
         if (!IsAdventureCreationOpcode(result.RequestOpcode) || _pendingAdventureCreationEpoch != _adventureCreationEpoch ||
             result.RequestId != (result.RequestOpcode == AdventureOp.Create ? _pendingAdventureCreate : _pendingAdventureCatalog)) return;
         if (result.RequestOpcode == AdventureOp.Create) _pendingAdventureCreate = null; else _pendingAdventureCatalog = null;

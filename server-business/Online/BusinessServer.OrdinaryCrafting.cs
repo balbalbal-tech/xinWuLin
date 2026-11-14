@@ -6,7 +6,7 @@ public sealed partial class BusinessServer
 {
     private readonly OrdinaryCraftingService? _ordinaryCrafting;
     internal OrdinaryCraftingService? OrdinaryCrafting => _ordinaryCrafting;
-    private static bool OrdinaryCraftingOpcode(ushort op) => op is OrdinaryCraftingOp.StateRequest or OrdinaryCraftingOp.Start or OrdinaryCraftingOp.Cancel;
+    private static bool OrdinaryCraftingOpcode(ushort op) => op is OrdinaryCraftingOp.StateRequest or OrdinaryCraftingOp.Start or OrdinaryCraftingOp.Cancel or OrdinaryRestOp.Start or OrdinaryRestOp.Cancel;
     private OrdinaryCraftingCaller? CraftCaller(Peer p) => p.Account is not null && p.Character is uint id && _store.State.AdventurePlayers.TryGetValue(id, out var player)
         ? new(id, player.CharacterGeneration, p.Account, p.Id) : null;
     private bool OtherCraftingSaved => OtherBusinessSaved && (_ordinaryGrowth?.IsSaved ?? true);
@@ -30,12 +30,15 @@ public sealed partial class BusinessServer
     private void HandleOrdinaryCrafting(Peer peer, Packet packet, string requestId)
     {
         object request = packet.Opcode switch { OrdinaryCraftingOp.Start => Read<OrdinaryCraftingStartRequest>(packet),
-            OrdinaryCraftingOp.Cancel => Read<OrdinaryCraftingCancelRequest>(packet), _ => Read<EmptyRequest>(packet) };
+            OrdinaryCraftingOp.Cancel => Read<OrdinaryCraftingCancelRequest>(packet),
+            OrdinaryRestOp.Start=>Read<OrdinaryRestStartRequest>(packet), OrdinaryRestOp.Cancel=>Read<OrdinaryRestCancelRequest>(packet), _ => Read<EmptyRequest>(packet) };
         var caller = CraftCaller(peer);
         OrdinaryCraftingResult result = _ordinaryCrafting is null ? new(false, AllBusinessSaved, "craft_not_enabled") :
             caller is null ? new(false, AllBusinessSaved, "craft_owner_required") : request switch {
                 OrdinaryCraftingStartRequest start => _ordinaryCrafting.Start(caller, start),
                 OrdinaryCraftingCancelRequest cancel => _ordinaryCrafting.Cancel(caller, cancel),
+                OrdinaryRestStartRequest start=>_ordinaryCrafting.StartRest(caller,new(start.RequestId,start.RequestId,caller.CharacterId,start.Generation,start.ExpectedActorRevision,start.ExpectedPlayerRevision)),
+                OrdinaryRestCancelRequest cancel=>_ordinaryCrafting.CancelRest(caller,new(cancel.RequestId,cancel.RestRequestId,caller.CharacterId,cancel.Generation,cancel.ExpectedActorRevision,cancel.ExpectedPlayerRevision)),
                 _ => new(_ordinaryCrafting.View(caller) is not null, AllBusinessSaved, "") };
         Send(peer, OrdinaryCraftingOp.Reply, new OrdinaryCraftingReply { RequestId = requestId, RequestOpcode = packet.Opcode,
             Accepted = result.Accepted, Saved = result.Saved && AllBusinessSaved, WasReplay = result.WasReplay, Code = result.Code,
@@ -50,7 +53,7 @@ public sealed partial class BusinessServer
         var frame = cached.Frames.FirstOrDefault(f => BinaryPrimitives.ReadUInt16LittleEndian(f.AsSpan(2)) == OrdinaryCraftingOp.Reply);
         if (frame is null) return false;
         var original = WireJson.Decode<OrdinaryCraftingReply>(frame.AsSpan(4));
-        if (packet.Opcode != OrdinaryCraftingOp.StateRequest && original.Accepted) { HandleOrdinaryCrafting(peer, packet, requestId); return true; }
+        if ((packet.Opcode is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel) || packet.Opcode != OrdinaryCraftingOp.StateRequest && original.Accepted) { HandleOrdinaryCrafting(peer, packet, requestId); return true; }
         Send(peer, OrdinaryCraftingOp.Reply, original with { WasReplay = true, Saved = AllBusinessSaved, State = _ordinaryCrafting?.View(caller) }); return true;
     }
     private void PublishOrdinaryCraftingChanged(Peer peer)

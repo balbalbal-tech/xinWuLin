@@ -22,7 +22,7 @@ internal sealed class OrdinaryCraftingQueue
     private readonly HashSet<string> _requests = [];
     private readonly HashSet<long> _items = [];
 
-    internal static bool Known(OrdinaryCraftingState? s) => s is {PolicyId:Policy,PolicyVersion:OrdinaryCraftingDefinitions.Version,MaximumStamina:100} &&
+    internal static bool Known(OrdinaryCraftingState? s) => s is {MaximumStamina:100} && OrdinaryCraftingDefinitions.KnownPolicy(s) &&
         s.Stamina is >=0 and <=100 && s.AvailableStamina == s.Stamina && OrdinaryCraftingDefinitions.Known(s.Recipe) && OrdinaryCraftingDefinitions.KnownOffers(s) &&
         s.ReservedStamina == (s.Pending is null ? 0 : OrdinaryCraftingDefinitions.KnownId(s.Pending.RecipeId) ? OrdinaryCraftingDefinitions.Recipe(s.Pending.RecipeId).StaminaCost : -1);
     // NEW intent ceiling from confirmed stamina only, not a reservation or bag-capacity promise.
