@@ -26,7 +26,7 @@ public partial class GameUi
         _storageRendering=true;
         try
         {
-            _storageBagPage=0;_storageCells.Clear();
+            _storageBagPage=0;_storageCells.Clear();ClearStorageSelection();
             if(WantedEnvelopeProbeOnly){CloseModal();_section="ordinary-storage";return;}
             var p=OpenRetainedPanel("LegacyWarehouseForm","ordinary-storage");_storagePanel=p;p.SetLegacyLayerOffset(1500);
             // All unsupported source actions remain inert, including original currency in/out.
@@ -68,7 +68,7 @@ public partial class GameUi
             if(p.Object("$WarehouseBagForm?")is {} box)
                 _storageStatusLabel=StorageNewLabel(box,"OrdinaryStorageNewPolicy",new(-250,449),new(510,77),22);
             if(p.Object("$MainBagForm?")is {} bag)
-                StorageNewLabel(bag,"OrdinaryStorageNewBagHint",new(-250,449),new(510,77),22).Text="NEW物品存取 · 点击物品存入\n此页为已有行囊第1–30格";
+                StorageNewLabel(bag,"OrdinaryStorageNewBagHint",new(-250,449),new(510,77),22).Text="NEW物品存取 · 选择物品，再确认存入\n此页为已有行囊第1–30格";
             if(p.Object("$SubBagForm?")is {} expansionRoot)
             {
                 expansionRoot.TooltipText="显示已有64格行囊；不提供购买扩容或解锁功能";
@@ -77,6 +77,7 @@ public partial class GameUi
             _storageBagNext=p.Bind("$pageNext",()=>ChangeOrdinaryStorageBagPage(1),"OrdinaryStorageBagNext");
             _storageBagPrevious=p.Bind("$pagePervious",()=>ChangeOrdinaryStorageBagPage(-1),"OrdinaryStorageBagPrevious");
             foreach(var button in new[]{_storageBagNext,_storageBagPrevious})if(button?.GetParent() is Control owner)owner.Modulate=Colors.White;
+            BindStorageSelection(p);
             ShowOrdinaryStorage(null,false,false,"");
         }
         finally{_storageRendering=false;}
@@ -101,18 +102,22 @@ public partial class GameUi
         if(!OrdinaryStorageOpen||_storageUiBusy||!_storageUiFresh||epoch!=_storageRenderEpoch||gesture!=0&&gesture!=epoch||
             context is null||!ReferenceEquals(context,_storageUiState)||item is null||item.Quantity!=1||
             !(cell.Warehouse?context.Stored:context.Depositable).Contains(item))return;
-        OrdinaryStorageTransferRequested?.Invoke(context,item,!cell.Warehouse);
+        if(!StorageSelectionPanelCurrent(_storagePanel)||!_storageCells.Contains(cell)||
+            !GodotObject.IsInstanceValid(cell.Button)||cell.Button.IsQueuedForDeletion()||cell.Button.Disabled)return;
+        _storageSelection=OrdinaryStorageSelection.Capture(context,item,!cell.Warehouse,_storageBagPage,epoch);
+        ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice);
     }
     public void ShowOrdinaryStorage(OrdinaryStorageState? state,bool busy,bool fresh,string notice)
     {
         bool rebind=!ReferenceEquals(_storageUiState,state)||_storageRenderedPage!=_storageBagPage;
         if(rebind){_storageRenderEpoch++;_storageRenderedPage=_storageBagPage;}
+        if(rebind||busy||!fresh)ClearStorageSelection();
         _storageUiState=state;_storageUiBusy=busy;_storageUiFresh=fresh;_storageUiNotice=notice;
-        string status=busy?"等待服务器确认…":notice.Length>0?notice:!fresh?"正在同步…":"点击物品存入 / 取出";
+        string status=busy?"等待服务器确认…":notice=="点击行囊物品存入，点击箱中物品取出"?"选择物品，再确认存入 / 取出":notice.Length>0?notice:!fresh?"正在同步…":"选择物品，再确认存入 / 取出";
         OrdinaryStorageText=$"NEW · 储物箱可用24格（原版布局35格）\n{status}";
         if(!OrdinaryStorageOpen||_storagePanel is not {} p||!GodotObject.IsInstanceValid(p))return;
         if(_storageStatusLabel is not null)_storageStatusLabel.Text=OrdinaryStorageText;
-        if(_storageBagPageLabel is not null)_storageBagPageLabel.Text=$"已有行囊第{(_storageBagPage==0?"31–60":"61–64")}格 · 点击物品存入\n扩容/解锁功能尚未开放";
+        if(_storageBagPageLabel is not null)_storageBagPageLabel.Text=$"已有行囊第{(_storageBagPage==0?"31–60":"61–64")}格 · 选择物品，再确认存入\n扩容/解锁功能尚未开放";
         p.SetText("$pageLbl",($"{_storageBagPage+1} / 2"));
         if(_storageBagNext is not null)_storageBagNext.Disabled=busy||_storageBagPage==1;
         if(_storageBagPrevious is not null)_storageBagPrevious.Disabled=busy||_storageBagPage==0;
@@ -122,6 +127,8 @@ public partial class GameUi
             bool unavailable=slot>=(cell.Warehouse?24:64);
             var item=unavailable||state is null?null:(cell.Warehouse?state.Stored:state.BagItems).SingleOrDefault(i=>i.Slot==slot);
             VisibleIn(cell.Root,"$itemObj",item is not null);VisibleIn(cell.Root,"$icon",false);
+            VisibleIn(cell.Root,"select",item is not null&&_storageSelection is {} selected&&
+                selected.Matches(state,_storageBagPage,_storageRenderEpoch)&&selected.Deposit!=cell.Warehouse&&ReferenceEquals(selected.Item,item));
             cell.Root.Modulate=Colors.White;
             foreach(var background in cell.Root.GetChildren().OfType<SourcePrefabImage>())background.Modulate=unavailable?new Color(.35f,.35f,.35f):Colors.White;
             if(rebind||cell.Callback is null)
@@ -134,11 +141,12 @@ public partial class GameUi
             cell.Button.Disabled=busy||!fresh||unavailable||!eligible;
             cell.Text.Text=unavailable?"未开放":item is null?"":item.Name+(item.Quantity>1?$"\n×{item.Quantity}":"");cell.Text.Visible=true;
             cell.Button.TooltipText=unavailable?(cell.Warehouse?"NEW临时规则仅开放前24格；此原版格子暂不可用":"当前不可用"):item is null?"空格 / 无可存取物品":
-                item.Name+"\n"+(!eligible?"此物品/堆叠暂不支持存取":cell.Warehouse?"点击取回行囊":"点击存入储物箱")+$" · 数量{item.Quantity}\nNEW物品控制器 · 服务端确认后生效";
+                item.Name+"\n"+(!eligible?"此物品/堆叠暂不支持存取":cell.Warehouse?"选择后确认取回行囊":"选择后确认存入储物箱")+$" · 数量{item.Quantity}\nNEW物品控制器 · 服务端确认后生效";
             if(item is not null&&StorageVerifiedIcon(item)is {} icon)
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
                 TextIn(cell.Root,"$num",item.Quantity.ToString());VisibleIn(cell.Root,"$num",item.Quantity>1);}
         }
+        RefreshStorageSelection();
     }
     private static string? StorageVerifiedIcon(OrdinaryStorageItem item)=>(item.Genre,item.Detail,item.Particular,item.SourceCatalogSha256) switch
     {
@@ -159,7 +167,7 @@ public partial class GameUi
     public void ResetOrdinaryStorage()
     {
         bool previous=_storageRendering;_storageRendering=true;
-        try{_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
+        try{ClearStorageSelection();_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
         finally{_storageRendering=previous;}
     }
 }

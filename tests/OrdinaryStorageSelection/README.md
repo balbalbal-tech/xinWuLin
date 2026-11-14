@@ -1,0 +1,13 @@
+# NEW ordinary storage inline selection
+
+Base f38016fb. Existing NPC -> Open -> selected server state -> Transfer route is retained. Clicking a supported actual bag/warehouse cell now selects and highlights it; an inline preview shows item, exact instance, actual slot and direction. Confirm explicitly says store/withdraw 1 item, starts disabled, consumes the selection before invoking the existing transfer event. Cancel only clears the local selection. No second popup.
+
+Selection requires the same current state object, page and render epoch, exact actual displayed item object, unique instance/slot and singleton quantity. Depositable membership uses the existing record equality: wire deserialization creates separate BagItems/Depositable records. State replacement (including owner/generation/revision), paging, busy or lost fresh status clears selection. UI controls additionally require current retained panel and source panel, live visible control lifetime. Existing controller still enforces contact, owner, exact context, foreign-busy and all request limits. Unchanged 24 warehouse/64 bag capacity, item whitelist, same-ID retries, no stack/use or transfer protocol change.
+
+Inline controls occupy only source warehouse indexes25..34 (last two rows), already unavailable under24 capacity. Index24 remains unavailable. Runtime bounds come from the first/last actual source buttons, not guessed global screen coordinates. Native layout remains unverified.
+
+Only the controller's exact successful-open default hint is reworded locally from immediate-click transfer to select/confirm; all other notices, including failures and saved outcomes, are preserved.
+
+Validation: complete actual GameUi.OrdinaryStorage and new selection partial/helper, actual StorageProtocol, plus22 complete actual bag/SourcePrefab/helper/DTO files compiled with official GodotSharp4.6.3 and .NET8 directcsc. API compile, pure compile and pure run all exit0, total1.912s;199 frozen input hashes unchanged; all three process groups empty/leaders reaped. Six API warnings solely external facade, pure0. API assembly never loaded.
+
+Pure Program checks supported deposit with value-equal distinct DTO whitelist, withdrawal, new context/page/epoch invalidation, old item reference, unsupported/stack/capacity/ambiguous IDs/slots and nonmutation. Compile with actual OrdinaryStorageProtocol/OrdinaryStorageSelection and Versioned base/standard global imports. Callback control flow and unchanged controller gates statically reviewed, not executed. Full client/controller integration, native focus/layout and real server transfers remain unverified. No Main/Auth/Store/native or Git write performed by this worker.
