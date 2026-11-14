@@ -89,10 +89,12 @@ internal static class Quest283SkillCompatibility
     }
 
     internal static long LatestQuestTime(StoredAdventurePlayer p) =>
-        Math.Max(p.Quest283?.Acceptance.Data.UnixMs??0,p.Quest283?.Completion?.Data.UnixMs??0);
+        Math.Max(Math.Max(p.Quest283?.Acceptance.Data.UnixMs??0,p.Quest283?.Completion?.Data.UnixMs??0),
+            Math.Max(p.Quest293?.Acceptance.Data.UnixMs??0,p.Quest293?.Completion?.Data.UnixMs??0));
 
     internal static void RequireRetainedQuestPrefix(StoredAdventurePlayer current,StoredAdventurePlayer prefix,long prefixActorRevision,long learnedAt)
     {
+        Quest293Transactions.Quest293History.RequireRetainedPrefix(current,prefix,prefixActorRevision,learnedAt);
         var old=prefix.Quest283;var now=current.Quest283;
         if(old is not null)
         {
@@ -124,20 +126,29 @@ internal static class Quest283SkillCompatibility
         foreach(var q in p.NoviceHunting?.Completions.Values.AsEnumerable()??[])events.Add((q.Revision,q.ExpBefore,q.ExpAfter,0));
         foreach(var r in p.NoviceHunting?.Rabbits??[])if(r.DeathRevision>0)events.Add((r.DeathRevision,r.ExperienceBefore,r.ExperienceAfter,0));
         foreach(var g in p.OrdinaryGrowth?.Receipts??[])events.Add((checked(g.ExpectedPlayerRevision+1),null,null,g.Cost));
-        foreach(var q in Receipts(p))events.Add((q.PlayerRevision,q.ExperienceBefore,q.ExperienceAfter,0));
+        foreach(var q in Receipts(p).Where(q=>q.ChangesExperience))events.Add((q.PlayerRevision,q.ExperienceBefore,q.ExperienceAfter,0));
         events=events.Where(x=>x.Revision>afterRevision&&x.Revision<=throughRevision).OrderBy(x=>x.Revision).ToList();
         Require(events.All(x=>x.Revision<=p.Revision)&&events.Select(x=>x.Revision).Distinct().Count()==events.Count,"prefix_experience_order");
         long exp=experience;
+        var observed=p.Quest293?.Acceptance.Data;
+        var checkpoint=new Quest293Transactions.Quest293BalanceCheckpoint(observed is null?null:(observed.PlayerRevision,observed.ExperienceBefore,observed.ExperienceAfter),afterRevision,throughRevision);
         foreach(var x in events)
         {
+            checkpoint.Before(x.Revision,exp);
             if(x.Before is{} before){Require(before==exp,"prefix_experience_before");exp=x.After!.Value;}
             else {Require(exp>=x.Cost,"prefix_experience_cost");exp=checked(exp-x.Cost);}
             Require(exp is >=0 and <=StarterStory.StarterStoryPolicy.ExperienceCap,"prefix_experience_domain");
         }
+        checkpoint.Complete(exp);
         return exp;
     }
-    internal static IEnumerable<Quest283ReceiptData> Receipts(StoredAdventurePlayer p) =>
-        new[]{p.Quest283?.Acceptance,p.Quest283?.Completion}.OfType<StoredQuest283Receipt>().Select(x=>x.Data);
+    // Typed projection for ordering and replay only, never another task receipt.
+    //293 acceptance contributes revisions but is not a fabricated zero-XP event.
+    internal static IEnumerable<Quest293Transactions.QuestHistoryEvent> Receipts(StoredAdventurePlayer p) =>
+        new[]{p.Quest283?.Acceptance,p.Quest283?.Completion}.OfType<StoredQuest283Receipt>()
+            .Select(x=>new Quest293Transactions.QuestHistoryEvent(new(x.Data.Request.ExpectedActorRevision,x.Data.Request.ExpectedPlayerRevision),
+                x.Data.ActorRevision,x.Data.PlayerRevision,x.Data.UnixMs,x.Data.ExperienceBefore,x.Data.ExperienceAfter,true))
+            .Concat(Quest293Transactions.Quest293History.Events(p));
     private static string Hash<T>(T x)=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(x,BusinessStore.Json));
     private static void Require([DoesNotReturnIf(false)] bool condition,string code){if(!condition)throw new InvalidDataException("quest283_skill_"+code);}
 }

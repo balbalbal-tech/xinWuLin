@@ -40,9 +40,11 @@ public partial class BusinessMain
         _ui.Quest283Requested += OpenQuest283FromStarter;
         _ui.Quest283JournalRequested += OpenQuest283Journal;
         _ui.Quest283NavigateRequested += NavigateQuest283Journal;
+        _ui.Quest293Requested += OpenQuest293;
     }
     private void RetireQuest283()
     {
+        RetireQuest293();
         CloseQuest283(); _quest283StarterRefreshTarget = null; _quest283State = null; _quest283ProbeAttempted = _quest283Unavailable = _quest283RefreshWanted = false;
         _quest283DeferredStory = null; _quest283SentCommits.Clear(); _ui?.ResetQuest283Ui();
     }

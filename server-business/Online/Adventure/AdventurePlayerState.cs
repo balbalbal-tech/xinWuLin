@@ -28,6 +28,8 @@ internal sealed class StoredAdventurePlayer
     [JsonRequired] public DateTimeOffset CreatedUtc { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryRestCreationManifest? RestCreation { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.Quest293Transactions.Quest293BirthManifest? Quest293Birth { get; set; }
     [JsonRequired] public uint AppearanceId { get; set; }
     [JsonRequired] public string Gender { get; set; } = "";
     [JsonRequired] public long Experience { get; set; }
@@ -52,6 +54,8 @@ internal sealed class StoredAdventurePlayer
     public Jianxia2.BusinessHost.Headgear.StoredHeadgearUse? HeadgearUse {get;set;}
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.Quest283Transactions.StoredQuest283? Quest283 { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.Quest293Transactions.StoredQuest293? Quest293 { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.FactionTravel.StoredFactionTravel? FactionTravel { get; set; }
     [JsonRequired] public AdventurePosition Position { get; set; }
@@ -115,6 +119,8 @@ internal sealed class StoredAdventureCreation
     [JsonRequired] public string Name { get; set; } = "";
     [JsonRequired] public uint CharacterId { get; set; }
     [JsonRequired] public int CharacterGeneration { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.Quest293Transactions.Quest293BirthManifest? Quest293Birth { get; set; }
     [JsonRequired] public uint AppearanceId { get; set; }
     [JsonRequired] public string Gender { get; set; } = "";
     [JsonRequired] public string PolicyId { get; set; } = "";

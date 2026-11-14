@@ -217,6 +217,7 @@ internal sealed partial class BusinessStore:IDisposable
         OrdinaryGrowth.OrdinaryGrowthService.Validate(s);
         OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
         StarterStory.StarterStoryService.Validate(s);
+        Quest293Transactions.Quest293Validation.Validate(s,Quest293Transactions.Quest293BirthPolicy.SourceSha256);
         Quest283Transactions.Quest283Policy.Validate(s);
         OrdinaryStorage.OrdinaryStoragePolicy.Validate(s);
         Headgear.HeadgearPolicy.Validate(s);

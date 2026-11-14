@@ -11,6 +11,8 @@ public sealed record AdventureCreationChoice(uint AppearanceId,string Gender,str
     string PolicyId = "", int PolicyVersion = 0, string PolicySha256 = "");
 public sealed record AdventureCreationCatalog : Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryQuest293Identity? Quest293Offer {get;init;}
     public bool Enabled{get;init;} public bool CanCreate{get;init;} public string Code{get;init;}="";
     public string PolicyId{get;init;}=""; public int PolicyVersion{get;init;} public string PolicySha256{get;init;}="";
     public int MaximumCharacters{get;init;} public int OwnedCharacters{get;init;}

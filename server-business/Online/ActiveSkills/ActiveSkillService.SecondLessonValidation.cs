@@ -15,6 +15,7 @@ internal sealed partial class ActiveSkillService
         foreach(var creation in current.AdventureCreations.Where(x=>x.Value.CharacterId==id))historical.AdventureCreations.Add(creation.Key,creation.Value);
         NpcLearningService.Validate(historical.Gameplay,true);AdventureCreationService.Validate(historical);OrdinaryGrowthService.Validate(historical);
         OrdinaryCrafting.OrdinaryCraftingService.Validate(historical);StarterStoryService.Validate(historical);
+        Quest293Transactions.Quest293Validation.Validate(historical,Quest293Transactions.Quest293BirthPolicy.SourceSha256);
         Quest283Transactions.Quest283Policy.Validate(historical);
         OrdinaryStorage.OrdinaryStoragePolicy.Validate(historical);Headgear.HeadgearPolicy.Validate(historical);
         ValidateWholeOwner(historical,id,owner);

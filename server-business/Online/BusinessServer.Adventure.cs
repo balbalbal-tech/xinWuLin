@@ -27,6 +27,7 @@ public sealed partial class BusinessServer
             CanCreate=code.Length==0,Code=code,PolicyId=_adventureCreation is null?"":MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleId:AdventureInitialPolicy.Id,
             PolicyVersion=_adventureCreation is null?0:MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleVersion:AdventureInitialPolicy.Version,PolicySha256=_adventureCreation is null?"":MobileFemaleProfileEnabled?AdventureInitialPolicy.FemaleSha256:AdventureInitialPolicy.Sha256,
             MaximumCharacters=AdventureInitialPolicy.MaximumCharactersPerAccount,OwnedCharacters=count,
+            Quest293Offer=_adventureCreation?.Quest293Enabled==true?new(Quest293Transactions.Quest293BirthPolicy.Id,1,Quest293Transactions.Quest293BirthPolicy.SourceSha256):null,
             RestOffer=_adventureCreation?.RestEnabled==true&&_ordinaryCrafting is not null?OrdinaryRestDefinitions.Identity:null,
             Choices=_adventureCreation is null?[]:MobileFemaleProfileEnabled?
                 [new(AdventureInitialPolicy.FemaleAppearanceId,"female","女侠移动测试",AdventureInitialPolicy.FemaleId,AdventureInitialPolicy.FemaleVersion,AdventureInitialPolicy.FemaleSha256)]:_starterStory?.CityTourEnabled==true?

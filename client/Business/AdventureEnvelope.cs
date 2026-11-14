@@ -43,7 +43,7 @@ internal static class AdventureEnvelope
         try
         {
             using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
-            if (!OptionalRestObject(root,"restOffer", "version", "requestId", "enabled", "canCreate", "code", "policyId", "policyVersion", "policySha256", "maximumCharacters", "ownedCharacters", "choices")) return false;
+            if (!OptionalCreationOffers(root, "version", "requestId", "enabled", "canCreate", "code", "policyId", "policyVersion", "policySha256", "maximumCharacters", "ownedCharacters", "choices")) return false;
             var choices = root.GetProperty("choices");
             if (choices.ValueKind != JsonValueKind.Array || choices.EnumerateArray().Any(c => !Object(c, "appearanceId", "gender", "name") && !Object(c, "appearanceId", "gender", "name", "policyId", "policyVersion", "policySha256"))) return false;
             var parsed = packet.Json<AdventureCreationCatalog>();
@@ -77,6 +77,20 @@ internal static class AdventureEnvelope
             result = parsed; return true;
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
+    }
+    private static bool OptionalCreationOffers(JsonElement root,params string[] required)
+    {
+        if(root.ValueKind!=JsonValueKind.Object)return false;
+        var names=required.ToHashSet(StringComparer.Ordinal);
+        if(root.TryGetProperty("restOffer",out var rest))names.Add("restOffer");
+        if(root.TryGetProperty("quest293Offer",out var quest))names.Add("quest293Offer");
+        if(!Object(root,names.ToArray()))return false;
+        if(rest.ValueKind!=JsonValueKind.Undefined && (!Object(rest,"id","version","sha256") ||
+            !OrdinaryRestDefinitions.Known(rest.Deserialize<OrdinaryRestIdentity>(new JsonSerializerOptions{PropertyNameCaseInsensitive=false,PropertyNamingPolicy=JsonNamingPolicy.CamelCase}))))return false;
+        if(quest.ValueKind!=JsonValueKind.Undefined && (!Object(quest,"policy","version","sourceSha256") ||
+            quest.GetProperty("policy").GetString()!="NEW-ordinary-quest293-fresh-v1" ||quest.GetProperty("version").GetInt32()!=1||
+            quest.GetProperty("sourceSha256").GetString()!="aa351240ca6bd6f9cc00736fd1c07a4e6e93533869933512bb44046a5d794ea0"))return false;
+        return true;
     }
     private static bool OptionalRestObject(JsonElement root,string optional,params string[] required)
     {

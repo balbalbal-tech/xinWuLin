@@ -21,7 +21,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null,string? ConfiguredWeaponCombatAdmissionPath=null,bool CombatTestSkillRangeEnabled=false,bool OrdinaryRestEnabled=false);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null,string? ConfiguredWeaponCombatAdmissionPath=null,bool CombatTestSkillRangeEnabled=false,bool OrdinaryRestEnabled=false,bool Quest293Enabled=false);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -57,7 +57,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool OtherNonMovementBusinessSaved=>_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
+    private bool OtherNonMovementBusinessSaved=>_quest293?.PublicationFaulted!=true&&_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
     private bool NonMovementBusinessSaved=>OtherNonMovementBusinessSaved&&(_ordinaryGrowth?.IsSaved??true)&&(_ordinaryCrafting?.IsSaved??true);
     private bool OtherBusinessSaved=>OtherNonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private bool AllBusinessSaved=>!_unpublishedRecoveryRequired&&!UnpublishedStateSignaled&&NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
@@ -102,6 +102,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(_ordinaryCombatEnabled&&options.StarterTrainingRoot is null)throw new InvalidDataException("ordinary_combat_training_sources_required");
         if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
         _quest283Enabled=options.Quest283Enabled;
+        _quest293Enabled=options.Quest293Enabled;
+        if(_quest293Enabled&&(!options.Quest283Enabled||!options.FactionTravelEnabled||options.MobileBootstrap is not null||options.ConfiguredWeaponCombatAdmissionPath is not null||options.CombatTestEnabled))throw new InvalidDataException("quest293_ordinary_fresh_profile_required");
         if(_quest283Enabled&&(!options.StarterStoryEnabled||options.StarterStoryRoot is null||options.NoviceHuntingRoot is null||options.ShaolinNavigationPath is null))
             throw new InvalidDataException("quest283_requires_story_novice_shaolin_sources");
         _factionTravelEnabled=options.FactionTravelEnabled;
@@ -259,6 +261,14 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(_adventureMaps?.ShaolinLoaded==true&&_starterStory is not null)
                 _quest283=new(_store,(caller,full)=>_peers.TryGetValue(caller.OwnerToken,out var peer)&&peer.Account==caller.Account?
                     Quest283Authority(peer,caller.CharacterId,full):"not_selected",(caller,action)=>Quest283Contact(caller.CharacterId,action),TravelSourcesSaved,_time);
+            if(_quest293Enabled)
+            {
+                var source293=Quest293Planning.Quest293SourceCatalog.Load(Path.Combine(options.StarterStoryRoot!,"original"));
+                Quest293Transactions.Quest293Validation.RequireFixedSource(source293);
+                _quest293=new(_store,source293,(caller,full)=>_peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?Quest293Authority(owner,caller.CharacterId,full):"not_selected",(caller,action)=>Quest293Contact(caller.CharacterId,action),TravelSourcesSaved,_time);
+                if(_adventureCreation is null)throw new InvalidDataException("quest293_creation_required");
+                _adventureCreation.Quest293Enabled=true;
+            }
             if(options.OrdinaryStorageEnabled)
             {
                 if(_starterStory?.NoviceHuntingEnabled!=true)throw new InvalidDataException("storage_novice_sources_required");
@@ -542,6 +552,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             switch(packet.Opcode)
             {
                 case AdventureOp.CreationCatalogRequest:Read<EmptyRequest>(packet);AdventureCatalog(p,id);return;
+                case OrdinaryQuest293Op.Create:CreateQuest293Adventure(p,Read<OrdinaryQuest293CreateRequest>(packet),id);return;
                 case AdventureOp.Create:CreateAdventure(p,Read<AdventureCreateRequest>(packet),id);return;
                 case OrdinaryRestOp.CreateCharacter:CreateAdventure(p,Read<AdventureCreateRequest>(packet),id,OrdinaryRestOp.CreateCharacter);return;
                 case Op.CharacterList:Read<EmptyRequest>(packet);Send(p,Op.CharacterListResult,new CharacterListResult{RequestId=id,Characters=Characters(p.Account)});return;
@@ -553,6 +564,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(CombatTestOpcode(packet.Opcode)){HandleCombatTest(p,packet,id);return;}
             if(TravelOpcode(packet.Opcode)){HandleFactionTravel(p,cid,packet,id);return;}
             if(Quest283Opcode(packet.Opcode)){HandleQuest283(p,cid,packet,id);return;}
+            if(Quest293Opcode(packet.Opcode)){HandleQuest293(p,cid,packet,id);return;}
             // Story has its own synchronous read-only admission for every shared
             // dirty producer and transition. It never checkpoints a denied request.
             if(packet.Opcode is PathMovementOp.Negotiate or PathMovementOp.Heartbeat){HandleAdventurePath(p,cid,packet);return;}

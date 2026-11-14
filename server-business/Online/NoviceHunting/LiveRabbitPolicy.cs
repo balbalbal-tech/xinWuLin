@@ -370,16 +370,20 @@ internal static class LiveRabbitPolicy
                     g.Cost == OrdinaryGrowthPolicy.Costs[g.TargetLevel], "experience_growth");
                 changes.Add((checked(g.ExpectedPlayerRevision + 1), null, null, g.Cost));
             }
-        foreach (var q in Quest283SkillCompatibility.Receipts(p).Where(q => q.PlayerRevision > c.PrefixPlayer.Revision))
+        foreach (var q in Quest283SkillCompatibility.Receipts(p).Where(q => q.ChangesExperience && q.PlayerRevision > c.PrefixPlayer.Revision))
             changes.Add((q.PlayerRevision, q.ExperienceBefore, q.ExperienceAfter, 0));
         Require(changes.Select(x => x.Revision).Distinct().Count() == changes.Count, "experience_collision");
         long exp = c.PrefixPlayer.Experience;
+        var observed=p.Quest293?.Acceptance.Data;
+        var checkpoint=new Quest293Transactions.Quest293BalanceCheckpoint(observed is null?null:(observed.PlayerRevision,observed.ExperienceBefore,observed.ExperienceAfter),c.PrefixPlayer.Revision,p.Revision);
         foreach (var x in changes.OrderBy(x => x.Revision))
         {
+            checkpoint.Before(x.Revision,exp);
             if (x.Before is { } before) { Require(before == exp, "experience_before"); exp = x.After!.Value; }
             else { Require(exp >= x.Cost, "experience_spend"); exp = checked(exp - x.Cost); }
             Require(exp is >= 0 and <= StarterStoryPolicy.ExperienceCap, "experience_domain");
         }
+        checkpoint.Complete(exp);
         Require(p.Experience == exp, "canonical_experience");
     }
 
@@ -416,6 +420,7 @@ internal static class LiveRabbitPolicy
         StarterStoryService.Validate(historical);
         OrdinaryStorage.OrdinaryStoragePolicy.Validate(historical);
         Headgear.HeadgearPolicy.Validate(historical);
+        Quest293Transactions.Quest293Validation.Validate(historical,Quest293Transactions.Quest293BirthPolicy.SourceSha256);
         Quest283Policy.Validate(historical);
         ActiveSkillService.ValidateCapturedWholeOwner(historical, id);
     }

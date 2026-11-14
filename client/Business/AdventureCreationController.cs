@@ -19,6 +19,7 @@ public partial class BusinessMain
         _ui.AdventureCreateRequested += CreateAdventureCharacter;
         _ui.AdventureCreationCancelled += CancelAdventureCreation;
         _ui.OrdinaryRestCreationRetryRequested += RetryOrdinaryRestCreation;
+        _ui.Quest293CreationRetryRequested += RetryQuest293Creation;
     }
     private void RetireAdventure()
     {
@@ -26,7 +27,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureCreation()
     {
-        RetireOrdinaryRestCreation();
+        RetireOrdinaryRestCreation();RetireQuest293Creation();
         _adventureCreationEpoch++;
         if (_pendingAdventureCatalog is { } catalog) _pending.Remove(catalog);
         if (_pendingAdventureCreate is { } create) _pending.Remove(create);
@@ -56,6 +57,8 @@ public partial class BusinessMain
     private void CreateAdventureCharacter(string name, uint appearance, string gender)
     {
         if(_restCreationAttempt.Blocked){RefreshRestCreationUi();return;}
+        if(_quest293Creation.Blocked){_ui.SetStatus("上次293创建结果未确认，请核对同一请求。",true);return;}
+        if(_ui.Quest293CreationSelected){CreateQuest293Character(name,appearance,gender);return;}
         if(_ui.OrdinaryRestCreationSelected){CreateOrdinaryRestCharacter(name,appearance,gender);return;}
         name = name.Trim();
         if (!CanSendAdventureCreation(AdventureOp.Create) || _adventureCatalog is not { } catalog ||

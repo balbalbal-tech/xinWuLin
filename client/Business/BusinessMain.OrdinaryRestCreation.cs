@@ -21,6 +21,7 @@ public partial class BusinessMain
     }
     private void RetryOrdinaryRestCreation()
     {
+        if(_quest293Creation.Blocked)return;
         if(_restCreationAttempt.Phase!=RestCreationPhase.Unknown||_restCreationAttempt.Account!=_adventureAccount||
             _restCreationAttempt.Intent is not{} intent)return;
         // Explicit exact replay may resolve an existing creation even when a new
@@ -51,6 +52,7 @@ public partial class BusinessMain
     }
     private void ProcessOrdinaryRestCreation()
     {
+        ProcessQuest293Creation();ProcessQuest293();
         if(_restCreateWire is{} w&&_restCreationAttempt.Phase==RestCreationPhase.Attempted)
         {
             if(w.Connection!=_connectionGeneration||w.Authentication!=_authenticationGeneration||w.Epoch!=_adventureCreationEpoch||w.Account!=_adventureAccount)
@@ -59,6 +61,7 @@ public partial class BusinessMain
             {if(_restCreateSend?.IsFaulted==true)_=_restCreateSend.Exception;MarkRestCreateUnknown(w,"上次创建结果未确认；只可显式核对同一请求，不会新建第二个请求。");}
         }
         RefreshRestCreationUi();
+        RefreshQuest293CreationUi();
     }
     private void RetireOrdinaryRestCreation()
     {

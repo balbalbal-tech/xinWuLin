@@ -72,6 +72,7 @@ public partial class BusinessMain
     }
     private void OpenStarterNpc(string key)
     {
+        if(TryOpenQuest293Npc(key))return;
         if (key == CombatTestContract.NpcKey) { OpenCombatTestNpc(); return; }
         CancelCombatTestNpc();
         if (key == Quest283Contract.XuanCi) { OpenQuest283Npc(key); return; }

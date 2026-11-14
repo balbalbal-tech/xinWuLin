@@ -7,6 +7,7 @@ public partial class GameUi
 {
     public event Action<StarterStoryMenu>? Quest283Requested;
     public event Action? Quest283JournalRequested;
+    public event Action<Quest283State>? Quest293Requested;
     public event Action<Quest283State>? Quest283NavigateRequested;
     private Quest283State? _quest283Ui;
     private long _quest283JournalEpoch;
@@ -56,6 +57,12 @@ public partial class GameUi
                 navigate.TooltipText = "前往当前场景的任务人物；到达后自行交谈";
                 if (p.Component<Label>("$questStatus") is { } label)
                 { navigate.Position = label.Position; navigate.Size = label.Size; }
+            }
+            if(state.Phase=="completed")
+            {
+                p.SetVisible("$giveUpBtn",true);p.SetText("$giveUpBtn","查看293后续任务（NEW）");
+                if(p.Bind("$giveUpBtn",()=>{if(epoch==_quest283JournalEpoch&&_section=="starter-journal"&&!_starterBusy&&ReferenceEquals(state,_quest283Ui))Quest293Requested?.Invoke(state);},"Quest293ReadSuccessor") is { } next)
+                {next.FocusMode=FocusModeEnum.All;next.TooltipText="只读取293状态；不是接取或提交，仅新293角色可操作。";}
             }
             if (p.Object("$rewardTable") is { } rewards) p.ReflowSourceTable(rewards);
             if (p.Object("$questInfo") is { } info) p.ReflowSourceTable(info);

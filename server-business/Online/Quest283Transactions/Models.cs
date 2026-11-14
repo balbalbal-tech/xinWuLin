@@ -135,15 +135,23 @@ internal static class Quest283Policy
         foreach (var rabbit in p.NoviceHunting!.Rabbits.Where(r => r.DeathRevision > accept.PlayerRevision))
             events.Add((rabbit.DeathRevision, rabbit.ExperienceBefore, rabbit.ExperienceAfter, 0));
         if (finish is not null) events.Add((finish.PlayerRevision, finish.ExperienceBefore, finish.ExperienceAfter, 0));
+        // Exact separately validated293 completion; acceptance creates no XP event.
+        if (p.Quest293?.Completion?.Data is { } successor)
+            events.Add((successor.PlayerRevision, successor.ExperienceBefore, successor.ExperienceAfter, 0));
         if (events.Any(e => e.Revision <= accept.PlayerRevision || e.Revision > p.Revision) || events.Select(e => e.Revision).Distinct().Count() != events.Count)
             throw new InvalidDataException("quest283_experience_event_order");
         long expected = accept.ExperienceAfter;
+        var observed=p.Quest293?.Acceptance.Data;
+        var checkpoint=new Quest293Transactions.Quest293BalanceCheckpoint(observed is null?null:
+            (observed.PlayerRevision,observed.ExperienceBefore,observed.ExperienceAfter),accept.PlayerRevision,p.Revision);
         foreach (var e in events.OrderBy(e => e.Revision))
         {
+            checkpoint.Before(e.Revision,expected);
             if (e.Before is { } before && before != expected) throw new InvalidDataException("quest283_experience_chain");
             expected = e.After ?? checked(expected - e.Cost);
             if (expected < 0) throw new InvalidDataException("quest283_experience_insufficient");
         }
+        checkpoint.Complete(expected);
         if (p.Experience != expected) throw new InvalidDataException("quest283_experience_tail");
     }
 }
