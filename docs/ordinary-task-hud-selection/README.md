@@ -1,0 +1,9 @@
+# Choose an ordinary task for the existing HUD
+
+The existing task tracker now has a local selector: automatic (default), off, or a specific currently confirmed accepted task. It reuses the existing HUD; no second tracker is created. Selection sends no request, movement, acceptance or submission.
+
+A specific task completing/disappearing leaves that target unavailable instead of silently picking another. Off survives same-owner refresh. Automatic alone preserves the previous lowest-task-ID selection rule. Same-scope walking/player revisions retain the last confirmed task record and do not disable the selector. The text explicitly labels the record historical. Character, generation, map or movement-session retirement clears the selection and waits for ordinary validated task state; it does not make new queries. Old snapshot callbacks cannot select a new row. Other-map HUD ownership remains unchanged.
+
+Sources: two production files, GameUi.MainHudData and OrdinaryTaskHudSelection, based on published cba702f3. This change does not include or depend on the held journal conversation batch.
+
+Verification: first narrow API compile failed with CS0136 because foreach task collided with a later pattern variable; fixed only the foreach local name. The failure RESULT is preserved. Second check compiled the actual Observe/Render method bodies against official Godot API with an explicit outer HUD facade, and compiled/executed the complete pure selection model. All3 stages exit0 in1.610s,178 inputs unchanged, no timeout, process groups empty. Input manifest SHA d4184c06078d324825a528d094757f1c1a7e4e4b436dda3f27d2f2be2ecef0eb. CS0649 warnings belong to unassigned facade fields. This is not a complete Client build. No Main/Auth/Store/Godot/native execution; layout, keyboard/popup and actual client lifecycle remain untested. Bind/location/reset hooks are source-reviewed, not runtime proof.

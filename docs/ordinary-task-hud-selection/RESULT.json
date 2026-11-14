@@ -1,0 +1,27 @@
+{
+  "elapsed_seconds": 1.6101161189981212,
+  "stages": [
+    {
+      "stage": "compile",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    },
+    {
+      "stage": "pure_compile",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    },
+    {
+      "stage": "run",
+      "exit_code": 0,
+      "timeout": false,
+      "leader_reaped": true,
+      "group_remaining": []
+    }
+  ],
+  "scope": "actual HUD Observe/Render methods with explicit outer facade API compile; actual pure selection model only executed; no Main/Store/Auth/Godot execution"
+}
