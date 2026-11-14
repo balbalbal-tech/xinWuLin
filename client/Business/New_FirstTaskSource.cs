@@ -8,6 +8,7 @@ namespace Jianxia2.Client.Business;
 // NEW source discovery, never current quest eligibility or a capability.
 internal sealed record NewFirstTaskSource(int Career,uint QuestId,string Title,string NpcName,uint MapId,double X,double Z,string QuestSourceSha256,uint SpawnId,uint EntityId,uint PrototypeId,string NpcSourceSha256)
 {
+ internal string ObjectiveAndRewards{get;init;}="";
  internal uint PreviousQuestId{get;init;}
  internal int MinimumLevel{get;init;}=1;
  internal int MaximumLevel{get;init;}
@@ -38,7 +39,37 @@ internal sealed record NewFirstTaskSource(int Career,uint QuestId,string Title,s
   // additionally bind all displayed source coordinates to the compiled anchor.
   var position=npc.GetProperty("sourcePosition");
   if(npc.GetProperty("spawnId").GetUInt32()!=anchor.SpawnId||npc.GetProperty("prototypeId").GetUInt32()!=anchor.PrototypeId||npc.GetProperty("mapId").GetUInt32()!=anchor.MapId||npc.GetProperty("sourceRecordSha256").GetString()!=anchor.SourceSha256||npc.GetProperty("name").GetString()!=anchor.Name||position.GetProperty("x").GetDouble()!=anchor.X||position.GetProperty("y").GetDouble()!=anchor.Y||position.GetProperty("z").GetDouble()!=anchor.Z||position.GetProperty("heading").GetDouble()!=anchor.Heading)return null;
-  return new(career,quest,title,anchor.Name,anchor.MapId,anchor.X,anchor.Z,source,anchor.SpawnId,anchor.EntityId,anchor.PrototypeId,anchor.SourceSha256){CareerMask=(uint)(1<<career)};
+  return new(career,quest,title,anchor.Name,anchor.MapId,anchor.X,anchor.Z,source,anchor.SpawnId,anchor.EntityId,anchor.PrototypeId,anchor.SourceSha256){CareerMask=(uint)(1<<career),ObjectiveAndRewards=DescribeSourceFields(fields)};
+ }
+ // Called only after the exact quest-row identity has matched. No runtime eligibility evaluation.
+ private static string DescribeSourceFields(JsonElement fields)
+ {
+  var text=new StringBuilder("来源目标与奖励（只读）\n来源目标不是运行时完成条件；以下数字不是本次可领取承诺。\n");
+  foreach(var condition in fields.GetProperty("questConditions").EnumerateArray())
+  {
+   uint kind=condition.GetProperty("conditionType").GetUInt32();
+   string name=kind switch{1=>"Talk / 对白",2=>"Kill / 击杀",8=>"Guide / 引导",_=>"未解释类型"};
+   text.Append("目标类型 ").Append(name).Append("（原值 ").Append(kind.ToString(CultureInfo.InvariantCulture)).Append("）\n原目标ID：")
+    .Append(string.Join(", ",condition.GetProperty("conditionIds").EnumerateArray().Select(x=>x.GetUInt32().ToString(CultureInfo.InvariantCulture))))
+    .Append("；原数量：").Append(condition.GetProperty("conditionNum").GetUInt64().ToString(CultureInfo.InvariantCulture))
+    .Append("\n原参数：").Append(condition.GetProperty("conditionArgs").GetRawText()).Append("\n原标志：").Append(condition.GetProperty("conditionFlags").GetRawText()).Append('\n');
+   if(kind==8)text.Append("当前已支持流程使用 NEW 地点确认替代；此处不执行或证明原陪同/战斗剧情。\n");
+  }
+  text.Append("\n原表奖励：\n");
+  var cheques=fields.GetProperty("questRewardCheques");
+  if(cheques.ValueKind==JsonValueKind.Array)
+   foreach(var cheque in cheques.EnumerateArray())
+   {
+    uint kind=cheque.GetProperty("chequeType").GetUInt32();
+    text.Append(kind==1?"经验":"未解释货币类型 "+kind.ToString(CultureInfo.InvariantCulture)).Append(" · 来源值 ")
+     .Append(cheque.GetProperty("chequeValue").GetUInt64().ToString(CultureInfo.InvariantCulture))
+     .Append("；isExtra=").Append(cheque.GetProperty("isExtra").GetRawText())
+     .Append("；chance=").Append(cheque.GetProperty("chance").GetRawText()).Append('\n');
+   }
+  // Current fixed nine source rows have no item rewards. Do not silently omit later changed data.
+  if(fields.GetProperty("questRewardItems").ValueKind!=JsonValueKind.Null)throw new InvalidDataException("known_task_source_items_changed");
+  text.Append("原表无物品奖励项。\nchance/isExtra 为原字段值，此预览不将 chance=0 解释为必给或不给；真实完成与奖励只认原独立流程服务端核验和回执。\n没有接取、提交、移动或确认对白操作。");
+  return text.ToString();
  }
  internal static NewFirstTaskSource? ReadKnownNext(NewTalkFamilyBindingInput? binding,NewFirstTaskSource previous)
  {
@@ -72,7 +103,7 @@ internal sealed record NewFirstTaskSource(int Career,uint QuestId,string Title,s
   if(title!=(next is 1202 or 1205 or 1208?"血战天阴教":"大破辽援"))return null;
   return new(previous.Career,next,title,n.GetProperty("name").GetString()!,n.GetProperty("mapId").GetUInt32(),position.GetProperty("x").GetDouble(),position.GetProperty("z").GetDouble(),hash,
    n.GetProperty("spawnId").GetUInt32(),n.GetProperty("entityId").GetUInt32(),n.GetProperty("prototypeId").GetUInt32(),n.GetProperty("sourceRecordSha256").GetString()!)
-   {PreviousQuestId=previous.QuestId,MinimumLevel=fields.GetProperty("questReqMinLv").GetInt32(),MaximumLevel=fields.GetProperty("questReqMaxLv").GetInt32(),CareerMask=fields.GetProperty("questReqCareer").GetUInt32()};
+   {ObjectiveAndRewards=DescribeSourceFields(fields),PreviousQuestId=previous.QuestId,MinimumLevel=fields.GetProperty("questReqMinLv").GetInt32(),MaximumLevel=fields.GetProperty("questReqMaxLv").GetInt32(),CareerMask=fields.GetProperty("questReqCareer").GetUInt32()};
  }
 }
 internal sealed record NewFirstTaskSourceOwner(object Transport,int LocalGeneration,int ReceiveGeneration,long ServerGeneration,string CharacterId,int Career,object Binding,long MapEpoch)
