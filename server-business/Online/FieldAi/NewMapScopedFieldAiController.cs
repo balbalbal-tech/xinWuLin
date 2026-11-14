@@ -21,6 +21,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         internal long PoseRevision=1,LastHit=-1,LastStrike=-1;
         internal NewFieldAiMode Mode=target.Hp<=0?NewFieldAiMode.Dead:walkable?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation;
         internal StrikePermit? Pending;
+        internal int PatrolWaypoint;
         internal bool ProtectNextWindup;internal int LockedStrikeCooldown;
         internal NewFieldAggroSource AggroSource;internal long AcquiredAt=-1,AggroLife=-1;
     }
@@ -146,6 +147,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             if(!Clock(out long now)||!TryOwner(false,out var frame)||!Synchronize())return 0;
             var initial=proactive.Enabled?slots.ToDictionary(x=>x.Key,x=>Pose(x.Value)):null;
             ExpireWindups(now);_=TryAcquireProactive(now,frame);if(retired)return 0;long elapsed=Math.Min(policy.MaximumStepMilliseconds,now-previousTime);previousTime=now;int changed=0;
+            TickIdlePatrol(now,frame);if(retired)return 0;
             foreach(var slot in slots.Values)
             {
                 if(slot.Settings is not {} settings||slot.Mode is NewFieldAiMode.Dead or NewFieldAiMode.DisabledNoNavigation or NewFieldAiMode.Idle)continue;var before=Pose(slot);double homeX=slot.Target.Identity.X,homeZ=slot.Target.Identity.Z;
@@ -300,7 +302,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 if(!targets.TryGetValue(slot.Target.Identity.EntityId,out var t)||!ReferenceEquals(t.Identity,slot.Selection.Identity)||t.Identity!=slot.Target.Identity||t.Generation<slot.Target.Generation||t.Revision<slot.Target.Revision){Retire();return false;}
                 if(t.Generation!=slot.Target.Generation)
                 {
-                    windups.Remove(t.Identity.EntityId);slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;slot.LockedStrikeCooldown=0;
+                    windups.Remove(t.Identity.EntityId);slot.PatrolWaypoint=0;slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;slot.LockedStrikeCooldown=0;
                     slot.Mode=t.Hp>0?(navigation.Contains(mapId,slot.X,slot.Z)?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation):NewFieldAiMode.Dead;Bump(slot);
                 }
                 else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);ClearAggro(slot);slot.LockedStrikeCooldown=0;SetMode(slot,NewFieldAiMode.Dead);}
