@@ -1,0 +1,70 @@
+{
+  "status": "Stage B internal service/history integration; new creation intent remains disabled; not yet a usable rest feature",
+  "sourceManifestSha256": "3d0422a0772c2164095d13bae3e0fce7bca38ec488bb7dcb9fc2ceee982f5307",
+  "pure": {
+    "elapsed_seconds": 1.0967537840006116,
+    "stages": [
+      {
+        "stage": "compile-controlled",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      },
+      {
+        "stage": "run",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "scope": "B pure actual resource adapter/serializer/byte bound; no service/Store/Main/Auth/native; root context outer is declarative only"
+  },
+  "pureAssertions": 17,
+  "pureInputCount": 178,
+  "baselineShared": {
+    "assembly": "Shared",
+    "exit_code": 0,
+    "timeout": false,
+    "leader_reaped": true,
+    "group_remaining": []
+  },
+  "completeOnline": {
+    "started_utc": "2026-11-14T08:40:08.941759+00:00",
+    "elapsed_seconds": 10.736535263000405,
+    "assemblies": [
+      {
+        "assembly": "Jianxia2.BusinessHost",
+        "exit_code": 0,
+        "timeout": false,
+        "leader_reaped": true,
+        "group_remaining": []
+      }
+    ],
+    "inputs_unchanged": true,
+    "API_artifact_executed": false,
+    "pure_model_executed": false
+  },
+  "completeOnlineInputCount": 1152,
+  "completeOnlineSourceFiles": 899,
+  "completeOnlineComposition": "59603fbf Online plus published a72663ba Patrol4 plus B15; 896 Online source files and3 actual auxiliary/metadata files. Separate baseline Shared271 source files plus implicit usings/metadata.",
+  "externalBoundary": "59 fixed older external API DLLs; remaining exact standard/current restored references. Not a full solution or warning-as-error project build. Embedded resources/content-copy steps not built; outputs never loaded.",
+  "diagnostics": [
+    "Existing CS0649 test entropy field warning",
+    "Existing CS9236 lambda binding-cost info",
+    "Pure outer contains duplicate System.IO import warning"
+  ],
+  "earlierAttempts": [
+    "Core first narrow facade attempt failed due duplicate exterior service declaration; removed exterior duplicate without changing production.",
+    "First full Host compile failed CS8805 because inherited library target included actual top-level Program.cs. Retained all real source and changed compiler target to actual Exe and checked arithmetic.",
+    "Earlier pure tests missed rest-list ordering and persisted JSON indentation; both reviewed and corrected before final checks."
+  ],
+  "review": "Final independent source review found no new blocking issue; 15 source SHA256/git blobs and178/1152 inputs matched.",
+  "notVerified": [
+    "actual Store/Main/Auth/host execution",
+    "persisted save failure or restart behavior",
+    "actual server clock or connection/owner changes",
+    "new creation runtime or UI/native/network acceptance"
+  ]
+}

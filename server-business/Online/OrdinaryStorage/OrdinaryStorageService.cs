@@ -104,7 +104,7 @@ internal sealed class OrdinaryStorageService
         if(!IsSaved||!saved())return "storage_save_pending";
         if(!OrdinaryStoragePolicy.Unlocked(p))return "storage_locked";
         if(p.Hp<=0||state.Gameplay.Actors[c.CharacterId].Travel is not{FightState:0})return "storage_actor_unavailable";
-        if(OrdinaryCraftingPolicy.Pending(p) is not null)return "storage_craft_pending";
+        if(OrdinaryCraftingPolicy.Pending(p) is not null || OrdinaryCraftingRestHistory.Pending(p) is not null)return "storage_craft_pending";
         if(p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is{Completed:false})return "storage_growth_pending";
         return "";
     }

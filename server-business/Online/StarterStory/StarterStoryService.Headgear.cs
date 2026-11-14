@@ -19,7 +19,7 @@ internal sealed partial class StarterStoryService
         if(q.ExpectedActorRevision!=a.Revision)return "headgear_actor_revision_stale";
         if(HeadgearPolicy.Choice(p)==0)return "headgear_profile_unsupported";
         if(p.HeadgearUse is not null)return "headgear_already_used";
-        if(OrdinaryCraftingPolicy.Pending(p) is not null)return "headgear_craft_pending";
+        if(OrdinaryCraftingPolicy.Pending(p) is not null || OrdinaryCraftingRestHistory.Pending(p) is not null)return "headgear_craft_pending";
         if(p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is{Completed:false})return "headgear_growth_pending";
         if(p.NoviceHunting?.Completions.TryGetValue(281,out var gift)!=true||gift is null||gift.GrantedItem!=q.InstanceId||
             !p.Inventory.Items.TryGetValue(q.InstanceId,out var bag)||!NovicePolicy.IsHeadgear(bag))return "headgear_owned_reward_required";

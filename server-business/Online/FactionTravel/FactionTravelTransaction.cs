@@ -80,7 +80,7 @@ internal sealed class FactionTravelTransaction(BusinessStore store, NpcLearningS
             if(depart?heldPlayer.Position.Map!=100||FactionTravelPolicy.Away(heldPlayer):!FactionTravelPolicy.Away(heldPlayer)||heldPlayer.Position.Map!=204)
                 return new(false,true,"invalid_request");
             if(heldPlayer.Hp<=0||heldActor.Travel is null||heldActor.Travel.PartyId is not null||
-                heldPlayer.OrdinaryGrowth?.Receipts.Any(r=>!r.Timer.Completed)==true||OrdinaryCrafting.OrdinaryCraftingPolicy.Pending(heldPlayer) is not null)
+                heldPlayer.OrdinaryGrowth?.Receipts.Any(r=>!r.Timer.Completed)==true||(OrdinaryCrafting.OrdinaryCraftingPolicy.Pending(heldPlayer) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(heldPlayer) is not null))
                 return new(false,true,"busy");
             int reserve=depart?2:1;
             if(heldPlayer.Revision>AdventureInitialPolicy.MaximumRevision-reserve||heldActor.Revision>long.MaxValue-reserve||

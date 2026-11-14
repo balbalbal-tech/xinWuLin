@@ -102,7 +102,7 @@ internal sealed class PreparedQuest293Flow
             if (p.Tasks.GetValueOrDefault(3360) != 0)
                 return Deny("quest293_counter_origin_unsupported");
             if (p.OrdinaryGrowth?.Receipts.Any(g => !g.Timer.Completed) == true ||
-                OrdinaryCraftingPolicy.Pending(p) is not null || !Quest283SkillCompatibility.PersistedIdle(state, characterId))
+                (OrdinaryCraftingPolicy.Pending(p) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(p) is not null) || !Quest283SkillCompatibility.PersistedIdle(state, characterId))
                 return Deny("quest293_pending_activity");
             int cells = p.Inventory.FreeCells;
             long weight = checked((long)p.Inventory.MaximumWeight - p.Inventory.CurrentWeight);

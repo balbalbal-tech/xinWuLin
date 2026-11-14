@@ -119,11 +119,11 @@ internal static class Quest283Admission
             var receipts = p.OrdinaryGrowth?.Receipts;
             if (receipts?.Any(r => !r.Timer.Completed) == true)
                 return Reject("quest283_growth_timer_pending");
-            if (OrdinaryCraftingPolicy.Pending(p) is not null)
+            if ((OrdinaryCraftingPolicy.Pending(p) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(p) is not null))
                 return Reject("quest283_craft_pending");
             if (now < p.CreatedUtc.ToUnixTimeMilliseconds() || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() ||
                 receipts?.Any(r => r.Timer.CompletedUnixMs > now) == true ||
-                p.OrdinaryCrafting?.Receipts.Any(r => r.TerminalUnixMs > now) == true)
+                (p.OrdinaryCrafting?.Receipts.Any(r => r.TerminalUnixMs > now) == true || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Times(p).Any(t=>t>now)))
                 return Reject("quest283_clock_unsupported");
             // NEW supported subdomain: real sequential ordinary male261–282.
             // Level10 alone satisfies the source disjunction, but is insufficient

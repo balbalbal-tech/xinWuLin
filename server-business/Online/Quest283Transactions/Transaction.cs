@@ -203,10 +203,10 @@ internal sealed class Quest283Transaction(
         if (!Quest283SkillCompatibility.PersistedIdle(state,p.CharacterId)) return "quest283_skill_pending";
         if (now < Quest283SkillCompatibility.LatestCompatibleTime(state,p.CharacterId)) return "quest283_clock_unsupported";
         if (p.OrdinaryGrowth?.Receipts.Any(r => !r.Timer.Completed) == true) return "quest283_growth_timer_pending";
-        if (OrdinaryCraftingPolicy.Pending(p) is not null) return "quest283_craft_pending";
+        if ((OrdinaryCraftingPolicy.Pending(p) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(p) is not null)) return "quest283_craft_pending";
         if (now < p.Quest283.Acceptance.Data.UnixMs || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() ||
             p.OrdinaryGrowth?.Receipts.Any(r => r.Timer.CompletedUnixMs > now) == true ||
-            p.OrdinaryCrafting?.Receipts.Any(r => r.TerminalUnixMs > now) == true) return "quest283_clock_unsupported";
+            (p.OrdinaryCrafting?.Receipts.Any(r => r.TerminalUnixMs > now) == true || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Times(p).Any(t=>t>now))) return "quest283_clock_unsupported";
         if (p.Inventory.FreeCells < 3 || p.Inventory.MaximumWeight - p.Inventory.CurrentWeight < 50) return "quest283_inventory_reserve";
         return "";
     }

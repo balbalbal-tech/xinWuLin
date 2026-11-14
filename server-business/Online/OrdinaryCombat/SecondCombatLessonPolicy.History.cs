@@ -13,6 +13,7 @@ internal static partial class SecondCombatLessonPolicy
             .Concat(owner.Whole.TargetLifecycle.Select(x=>x.ServerTimeMs))
             .Concat((p.OrdinaryGrowth?.Receipts??[]).SelectMany(x=>new[]{x.AcceptedUnixMs,x.Timer.CompletedUnixMs}))
             .Concat((p.OrdinaryCrafting?.Receipts??[]).SelectMany(x=>new[]{x.StartedUnixMs,x.TerminalUnixMs}))
+            .Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.Times(p))
             .Concat((p.StarterTraining?.Hits??[]).Select(x=>x.UnixMs))
             .Concat((p.NoviceHunting?.Hits??[]).Select(x=>x.UnixMs))
             .Concat((p.NoviceHunting?.Combat?.Receipts??[]).Select(x=>x.UnixMs))
@@ -36,6 +37,7 @@ internal static partial class SecondCombatLessonPolicy
         Quest283Transactions.Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,old,actor.Revision,lesson.LearnedUnixMs);
         Quest283Transactions.Quest283SkillCompatibility.RequireExperienceFromPrefix(p,old);
         long revision=old.Revision;
+        Require(p.RestCreation==old.RestCreation,"rest_creation_prefix");
         Require(LatestRecordedTime(old,owner)<=lesson.LearnedUnixMs,"prefix_clock_fence");
         Require(Hash(p.CityTour)==Hash(old.CityTour)&&Hash(p.StarterTraining)==Hash(old.StarterTraining)&&
             FactionTravel.FactionTravelPolicy.RetainsHistory(p,old,actor.Revision,lesson.LearnedUnixMs)&&
@@ -53,15 +55,18 @@ internal static partial class SecondCombatLessonPolicy
             Require(receipt.ExpectedPlayerRevision>revision&&receipt.ExpectedActorRevision>actor.Revision&&receipt.AcceptedUnixMs>=lesson.LearnedUnixMs,"growth_after_lesson");
         if(old.OrdinaryCrafting is{} previousCraft)
         {
-            Require(previousCraft.Receipts.All(x=>x.Status!="pending")&&p.OrdinaryCrafting is not null,"craft_owner_prefix");
-            var retained=Copy(p.OrdinaryCrafting);retained.Receipts=Copy(previousCraft.Receipts);retained.Stamina=previousCraft.Stamina;
-            Require(Hash(retained)==Hash(previousCraft)&&p.OrdinaryCrafting.Stamina<=previousCraft.Stamina,"craft_owner_prefix");
+            Require(previousCraft.Receipts.All(x=>x.Status!="pending")&&(previousCraft.RestReceipts??[]).All(x=>x.Status!="pending")&&p.OrdinaryCrafting is not null,"craft_owner_prefix");
+            var retained=Copy(p.OrdinaryCrafting);retained.Receipts=Copy(previousCraft.Receipts);retained.Stamina=previousCraft.Stamina;retained.RestReceipts=Copy(previousCraft.RestReceipts);
+            Require(Hash(retained)==Hash(previousCraft)&&(p.RestCreation is not null||p.OrdinaryCrafting.Stamina<=previousCraft.Stamina),"craft_owner_prefix");
             Prefix(p.OrdinaryCrafting.Receipts,previousCraft.Receipts,"craft_receipt_prefix");
+            Prefix(p.OrdinaryCrafting.RestReceipts??[],previousCraft.RestReceipts??[],"rest_receipt_prefix");
         }
         else if(p.OrdinaryCrafting is{} newCraft)
             Require(newCraft.AdoptionPlayerRevision>revision&&newCraft.AdoptionActorRevision>actor.Revision,"craft_adoption_after_lesson");
         foreach(var receipt in (p.OrdinaryCrafting?.Receipts??[]).Skip(old.OrdinaryCrafting?.Receipts.Count??0))
             Require(receipt.ExpectedPlayerRevision>revision&&receipt.ExpectedActorRevision>actor.Revision&&receipt.StartedUnixMs>=lesson.LearnedUnixMs,"craft_after_lesson");
+        foreach(var rest in (p.OrdinaryCrafting?.RestReceipts??[]).Skip(old.OrdinaryCrafting?.RestReceipts?.Count??0))
+            Require(rest.Start.PlayerRevision>revision&&rest.Start.ActorRevision>actor.Revision&&rest.StartedUtcMs>=lesson.LearnedUnixMs,"rest_after_lesson");
         if(old.OrdinaryStorage is{} previousStorage)
         {
             Require(p.OrdinaryStorage is not null,"storage_owner_prefix");
@@ -119,7 +124,8 @@ internal static partial class SecondCombatLessonPolicy
     }
     private static void ValidateTownHistory(StoredAdventurePlayer p,StoredAdventurePlayer old)
     {
-        long revision=old.Revision;var previous=old.StarterTown;
+        long revision=old.Revision;
+        Require(p.RestCreation==old.RestCreation,"rest_creation_prefix");var previous=old.StarterTown;
         if(previous is not null)
         {
             Require(p.StarterTown is not null,"town_owner_prefix");var current=p.StarterTown;

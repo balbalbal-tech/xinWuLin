@@ -471,6 +471,9 @@ internal static class LiveRabbitPolicy
                 s.SecondLesson is{} second?checked(second.Receipt.ExpectedActorRevision+1):0 });
         knownPlayerChanges = knownPlayerChanges.Concat(Quest283SkillCompatibility.Receipts(p).Select(q => q.PlayerRevision));
         knownActorChanges = knownActorChanges.Concat(Quest283SkillCompatibility.Receipts(p).Select(q => q.ActorRevision));
+        Require(p.RestCreation==c.PrefixPlayer.RestCreation,"rest_creation_prefix");
+        knownPlayerChanges=knownPlayerChanges.Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.PlayerChanges(p));
+        knownActorChanges=knownActorChanges.Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.ActorChanges(p));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));

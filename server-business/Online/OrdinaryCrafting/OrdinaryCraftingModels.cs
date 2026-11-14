@@ -16,6 +16,9 @@ internal sealed class StoredOrdinaryCrafting
     [JsonRequired] public long AdoptionPlayerRevision { get; set; }
     [JsonRequired] public int Stamina { get; set; } = OrdinaryCraftingPolicy.InitialStamina;
     [JsonRequired] public List<StoredCraftReceipt> Receipts { get; set; } = [];
+    // Absent is legacy v2 only. Explicit empty list is required for fresh v3 before its first rest.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<RestRecord>? RestReceipts { get; set; }
 }
 internal sealed class StoredCraftReceipt
 {

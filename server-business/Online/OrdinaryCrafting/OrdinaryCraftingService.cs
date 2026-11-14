@@ -6,7 +6,7 @@ namespace Jianxia2.BusinessHost.OrdinaryCrafting;
 
 // NEW bounded recipe1 adapter. Paid reservation, output and terminal receipt are
 // one durable proposal. No offline completion and no implied eating/regeneration.
-internal sealed class OrdinaryCraftingService
+internal sealed partial class OrdinaryCraftingService
 {
     private readonly OnlineState state;
     private readonly Func<OrdinaryCraftingCaller, bool, string?> authorize;
@@ -25,7 +25,7 @@ internal sealed class OrdinaryCraftingService
         this.time = time ?? TimeProvider.System; _ = new OrdinaryCraftingCatalog(root); Validate(state);
     }
     private long Now => time.GetUtcNow().ToUnixTimeMilliseconds();
-    internal bool HasPending(uint id) => state.AdventurePlayers.TryGetValue(id, out var p) && OrdinaryCraftingPolicy.Pending(p) is not null;
+    internal bool HasPending(uint id) => state.AdventurePlayers.TryGetValue(id, out var p) && (OrdinaryCraftingPolicy.Pending(p) is not null || OrdinaryCraftingRestHistory.Pending(p) is not null);
     internal OrdinaryCraftingState? View(OrdinaryCraftingCaller caller)
     {
         if (!Owner(caller, out var p, out var a, out _)) return null;
@@ -54,7 +54,7 @@ internal sealed class OrdinaryCraftingService
         var old = p.OrdinaryCrafting?.Receipts.SingleOrDefault(r => r.RequestId == request.RequestId);
         if (old is not null) return old.RecipeId == request.RecipeId && Same(old, request)
             ? new(true, IsSaved && otherSaved(), old.Code, true) : Reject("craft_request_id_conflict");
-        if (p.OrdinaryCrafting?.Receipts.Any(r => r.CancelRequestId == request.RequestId) == true) return Reject("craft_request_id_conflict");
+        if (p.OrdinaryCrafting?.RestReceipts?.Any(r => r.Start.Id == request.RequestId || r.Cancel?.Id == request.RequestId) == true || p.OrdinaryCrafting?.Receipts.Any(r => r.CancelRequestId == request.RequestId) == true) return Reject("craft_request_id_conflict");
         if (!OrdinaryCraftingDefinitions.KnownId(request.RecipeId)) return Reject("craft_recipe_unsupported");
         code = Eligibility(p, a, request.RecipeId); if (code.Length != 0) return Reject(code);
         if (request.ExpectedActorRevision != a.Revision || request.ExpectedPlayerRevision != p.Revision) return Reject("craft_revision_stale");
@@ -65,7 +65,10 @@ internal sealed class OrdinaryCraftingService
             if (np.OrdinaryCrafting is null)
             {
                 np.OrdinaryCrafting = new() { OriginalCreationPolicySha256 = np.PolicySha256, Generation = caller.Generation,
-                    AdoptionActorRevision = na.Revision, AdoptionPlayerRevision = np.Revision };
+                    AdoptionActorRevision = na.Revision, AdoptionPlayerRevision = np.Revision,
+                    Version = np.RestCreation is null ? OrdinaryCraftingDefinitions.Version : OrdinaryRestModel.Version,
+                    PolicyId = np.RestCreation is null ? OrdinaryCraftingPolicy.Id : OrdinaryRestModel.Policy,
+                    RestReceipts = np.RestCreation is null ? null : [] };
                 na.Skills.Add(1, new(1, 1, 1, 0));
             }
             np.OrdinaryCrafting.Stamina -= OrdinaryCraftingPolicy.RecipeCost(request.RecipeId);
@@ -83,7 +86,7 @@ internal sealed class OrdinaryCraftingService
         var prior = p.OrdinaryCrafting?.Receipts.SingleOrDefault(r => r.CancelRequestId == request.RequestId);
         if (prior is not null) return prior == receipt && prior.CancelExpectedActorRevision == request.ExpectedActorRevision && prior.CancelExpectedPlayerRevision == request.ExpectedPlayerRevision
             ? new(true, IsSaved && otherSaved(), prior.Code, true) : Reject("craft_request_id_conflict");
-        if (p.OrdinaryCrafting?.Receipts.Any(r => r.RequestId == request.RequestId) == true) return Reject("craft_request_id_conflict");
+        if (p.OrdinaryCrafting?.RestReceipts?.Any(r => r.Start.Id == request.RequestId || r.Cancel?.Id == request.RequestId) == true || p.OrdinaryCrafting?.Receipts.Any(r => r.RequestId == request.RequestId) == true) return Reject("craft_request_id_conflict");
         if (receipt is not { Status: "pending" }) return Reject("craft_not_pending");
         if (request.ExpectedActorRevision != a.Revision || request.ExpectedPlayerRevision != p.Revision) return Reject("craft_revision_stale");
         return Finish(caller, p, a, "craft_cancelled", request);
@@ -93,6 +96,7 @@ internal sealed class OrdinaryCraftingService
     internal OrdinaryCraftingResult Interrupt(OrdinaryCraftingCaller caller)
     {
         if (!Owner(caller, out var p, out var a, out var code)) return Reject(code);
+        if (OrdinaryCraftingRestHistory.Pending(p) is not null) return TickRest(caller,p,a,true);
         var pending = OrdinaryCraftingPolicy.Pending(p); if (pending is null) return Reject("craft_not_pending");
         interrupted.Add((caller.CharacterId, caller.Generation, pending.RequestId));
         return Finish(caller, p, a, "craft_interrupted", null);
@@ -100,6 +104,7 @@ internal sealed class OrdinaryCraftingService
     internal OrdinaryCraftingResult Tick(OrdinaryCraftingCaller caller)
     {
         if (!Owner(caller, out var p, out var a, out var code)) return Reject(code);
+        if (OrdinaryCraftingRestHistory.Pending(p) is not null) return TickRest(caller,p,a,false);
         var pending = OrdinaryCraftingPolicy.Pending(p); if (pending is null) return Reject("craft_not_pending");
         bool stop = pending.ExecutionEpoch != epoch || pending.OwnerSession != caller.OwnerToken || interrupted.Contains((caller.CharacterId, caller.Generation, pending.RequestId)) ||
             pending.StartPosition != p.Position || p.Hp <= 0 || a.Travel is not { FightState: 0 };
@@ -182,7 +187,7 @@ internal sealed class OrdinaryCraftingService
         if (p.OrdinaryCrafting is null && a.Skills.ContainsKey(1)) return "craft_history_unknown";
         if (p.Hp <= 0 || a.Travel is not { FightState: 0 }) return "craft_actor_unavailable";
         if (p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is { Completed: false }) return "craft_growth_pending";
-        if (OrdinaryCraftingPolicy.Pending(p) is not null) return "craft_pending";
+        if (OrdinaryCraftingPolicy.Pending(p) is not null || OrdinaryCraftingRestHistory.Pending(p) is not null) return "craft_pending";
         if (p.OrdinaryCrafting?.Receipts.Count >= OrdinaryCraftingPolicy.MaximumReceipts) return "craft_history_capacity";
         if ((p.OrdinaryCrafting?.Stamina ?? OrdinaryCraftingPolicy.InitialStamina) < OrdinaryCraftingPolicy.RecipeCost(recipeId)) return "craft_stamina_insufficient";
         return OutputRoom(p);
@@ -192,7 +197,7 @@ internal sealed class OrdinaryCraftingService
     private static bool Valid(OrdinaryCraftingCommand r) => OrdinaryCraftingPolicy.RequestValid(r.RequestId) && r.Generation > 0 && r.ExpectedActorRevision > 0 && r.ExpectedPlayerRevision > 0;
     private static bool Same(StoredCraftReceipt r, OrdinaryCraftingCommand q) => r.Generation == q.Generation && r.ExpectedActorRevision == q.ExpectedActorRevision && r.ExpectedPlayerRevision == q.ExpectedPlayerRevision;
     private OrdinaryCraftingResult Reject(string code, bool? saved = null) => new(false, saved ?? (IsSaved && otherSaved()), code);
-    internal static long ReserveBytes(OnlineState s) => (long)s.AdventurePlayers.Values.Count(p => OrdinaryCraftingPolicy.Pending(p) is not null) * OrdinaryCraftingPolicy.TerminalReserveBytes;
+    internal static long ReserveBytes(OnlineState s) => (long)s.AdventurePlayers.Values.Count(p => OrdinaryCraftingPolicy.Pending(p) is not null) * OrdinaryCraftingPolicy.TerminalReserveBytes + OrdinaryCraftingRestHistory.ReserveBytes(s);
     // Keep the pre-existing storage/quest caller surface loaf-only.
     internal static bool IsOwnedProduct(StoredAdventurePlayer p, StoredAdventureItem i) => OrdinaryCraftingPolicy.IsProduct(i) && IsOwnedRecipeProduct(p, i);
     internal static bool IsOwnedRecipeProduct(StoredAdventurePlayer p, StoredAdventureItem i)
@@ -211,7 +216,7 @@ internal sealed class OrdinaryCraftingService
             if (c is not null)
             {
                 if (!AdventureInitialPolicy.ProfileValid(p) || s.CombatSkills.ContainsKey(id) || (s.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(s,id)) || (p.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources)) ||
-                    c.Version != OrdinaryCraftingDefinitions.Version || c.PolicyId != OrdinaryCraftingPolicy.Id || c.SourceSha256 != OrdinaryCraftingPolicy.SourceSha256 || c.OriginalCreationPolicySha256 != p.PolicySha256 ||
+                    !OrdinaryCraftingRestHistory.PolicyMatches(s,p,c) || c.SourceSha256 != OrdinaryCraftingPolicy.SourceSha256 || c.OriginalCreationPolicySha256 != p.PolicySha256 ||
                     c.Generation != p.CharacterGeneration || c.AdoptionActorRevision < 1 || c.AdoptionActorRevision >= a.Revision || c.AdoptionPlayerRevision < 1 || c.AdoptionPlayerRevision >= p.Revision ||
                     c.Stamina is < 0 or > OrdinaryCraftingPolicy.InitialStamina || c.Receipts is not { Count: >= 1 and <= OrdinaryCraftingPolicy.MaximumReceipts } || c.Receipts.Any(r => r is null) ||
                     !a.Skills.TryGetValue(1, out var skill) || skill != new LifeSkill(1, 1, 1, 0)) throw new InvalidDataException("craft_schema");
@@ -244,7 +249,7 @@ internal sealed class OrdinaryCraftingService
                     }
                     else if (r.CancelExpectedActorRevision != 0 || r.CancelExpectedPlayerRevision != 0 || r.Code == "craft_cancelled") throw new InvalidDataException("craft_cancel_missing");
                 }
-                if (c.Stamina != OrdinaryCraftingPolicy.ExpectedStamina(c.Receipts)) throw new InvalidDataException("craft_stamina_history");
+                OrdinaryCraftingRestHistory.ValidateResourceHistory(s,p,a.Revision);
             }
             foreach (var item in p.Inventory.Items.Values)
                 if ((OrdinaryCraftingPolicy.IsKnownRecipeProduct(item) || item.SourceCatalogSha256 == OrdinaryCraftingPolicy.SourceSha256) && !IsOwnedRecipeProduct(p, item)) throw new InvalidDataException("craft_unowned_product");
