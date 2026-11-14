@@ -1,0 +1,39 @@
+{
+  "pure": {
+    "start": "2026-11-14T08:52:53.749063+00:00",
+    "compile": 0,
+    "run": 0,
+    "pinsUnchanged": true,
+    "end": "2026-11-14T08:52:54.839371+00:00",
+    "actualSourceCount": 9
+  },
+  "online": {
+    "start": "2026-11-14T08:54:17.505291+00:00",
+    "sources": 901,
+    "execution": "compile-only; never load output",
+    "composition": "union with Travel candidate; prior dependency assemblies reused",
+    "pgid": 6,
+    "exit": 0,
+    "end": "2026-11-14T08:54:27.944484+00:00",
+    "pinsUnchanged": true
+  },
+  "pureInputManifestSha256": "73b1967c3d4bd793b115b6d4eeb8828c3e2d4b7a998bda9353471c3dc372cfcc",
+  "onlineInputManifestSha256": "89ac039ff4aa3bede2137fa56f5be44d8ee917d8837c2b09fa81ba926029f7dd",
+  "onlineDiagnostics": "xinwulin-resume-20261114/travel-result-v1/before/server-business/Online/OnlineSnapshotCapacity.cs(48,100): info CS9236: Compiling requires binding the lambda expression at least 100 times. Consider declaring the lambda expression with explicit parameter types, or if the containing method call is generic, consider using explicit type arguments.\nxinwulin-resume-20261114/travel-result-v1/before/server-business/Online/BusinessServer.MobileLuohanFetter.cs(7,28): warning CS0649: Field 'BusinessServer.SourcePrimaryFetterEntropyForTest' is never assigned to, and will always have its default value null\n",
+  "productionPins": {
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs": "ac7ab043ac0694e254e6a7585ede7174905a0ba124e64f7aa8065de3f6d7278c",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.HitDisplacement.cs": "6bd57ba670f4121af5f821fb046aa7d55c9b05bf26e5140f10c23e2357f5efc9",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "bc2abb702956a5c4eb68d26f98bb79ed64eb965b5a918458964871acc36bc931",
+    "server-business/Online/FieldAi/NewFieldProactiveConfiguration.cs": "f5258285cf099088442eb71f6759fb1868dab8ed009ea4532bf08b1deb7162c3"
+  },
+  "launchStatic": {
+    "time": "2026-11-14T08:58:05.370586+00:00",
+    "updatedPatrolChecker": 0,
+    "unchangedTravelChecker": 0,
+    "powershellParser": "NOT_AVAILABLE_NOT_RUN",
+    "launcherExecution": "NOT_RUN",
+    "ps1Before": "2a61a33da2726d879bf6621471ce610d2892b7aa",
+    "oldCheckerBefore": "75167d1a84ea3690720816e90b752ad60a4b00e1",
+    "freshRef": "7a3a46eeb0836b1539aacf52aaa70d9dcad50d15"
+  }
+}

@@ -124,7 +124,9 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             if(field&&expectedRuntimePoseRevision is null or <1)return new("Rejected:runtime_pose_required");
             if(intent.MapId!=mapId||intent.MapEpoch!=mapEpoch||intent.WorldRevision!=frame.Position.Revision)
                 return new("Rejected:scope");
-            var beforeTarget=slot.Target;
+            var beforeTarget=slot.Target;var beforeHitPose=Pose(slot);
+            long displacementLife=proactive.HitDisplacement?ReadProactiveLife():-1;
+            if(retired)return new("Rejected:NEW_ai_owner_or_life");
             AttackOutcome result;
             try{busy=true;result=field?core.AttackAtRuntimePose(owner,intent,expectedRuntimePoseRevision!.Value):core.Attack(owner,intent);}finally{busy=false;}
             if(result.Code=="Committed")
@@ -133,6 +135,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 if(interruptOnHit&&result.Damage>0&&slot.Target.Hp>0&&slot.Target.Generation==beforeTarget.Generation&&
                     ReferenceEquals(slot.Target.Identity,beforeTarget.Identity)&&beforeTarget.Hp-slot.Target.Hp==result.Damage&&Clock(out long hitAt))
                     feedback=InterruptPendingWindup(slot,hitAt);
+                if(proactive.HitDisplacement)TryDisplaceAfterCommittedHit(slot,beforeTarget,beforeHitPose,frame,displacementLife,result);
                 if(retired)return result; // Core already committed; never revive retired AI or retry the hit.
                 if(slot.Target.Hp>0&&slot.Settings is not null){slot.LastHit=now;slot.AcquiredAt=now;slot.AggroSource=NewFieldAggroSource.PlayerHit;SetMode(slot,NewFieldAiMode.Chasing);}
             }
