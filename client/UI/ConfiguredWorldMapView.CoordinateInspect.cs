@@ -45,6 +45,18 @@ public partial class ConfiguredWorldMapView
             Live(content)&&Live(row)&&Live(x)&&Live(z)&&Live(locate)&&Live(hint)&&Live(scroll)&&GodotObject.IsInstanceValid(marker)&&!marker.IsQueuedForDeletion()&&marker.IsInsideTree()&&IsAncestorOf(marker)&&!locate.Disabled;
         x.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.X=text;hint.Text=pending;}};
         z.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.Z=text;hint.Text=pending;}};
+        var confirmed=new Button{Name="WorldMapFillConfirmedPosition",Text="填入上次确认位置（只读）",Disabled=projection.MapId!=currentMap};
+        confirmed.TooltipText="仅当前角色所在地图可填入最近收到的服务器位置；不是动画/预测点，也不保证此刻仍在该点。只填草稿，不定位或移动。";
+        row.AddChild(confirmed);
+        confirmed.Pressed+=()=>
+        {
+            if(!CurrentInputs()||!Live(confirmed)||confirmed.Disabled||!ReferenceEquals(confirmed.GetParent(),row)||
+                !ReferenceEquals(draft,_coordinateInspectDraft)||projection.MapId!=_state.CurrentMapId)return;
+            if(!WorldMapCoordinateDraft.TryCurrent(_state.CurrentMapId,_state.X,_state.Z,projection,out string px,out string pz))
+            {hint.Text="上次确认位置未知或超出此底图校准范围，未填入；草稿与现有标记未更新。";return;}
+            x.Text=px;z.Text=pz;draft.X=x.Text;draft.Z=z.Text;
+            hint.Text=$"已填入地图 {projection.MapId} 上次服务器确认坐标：X {px} / Z {pz}。只读草稿，尚未定位；不是预测点，不保证此刻仍在该处，不移动或传送。";
+        };
         _coordinateInspectFill=(entity,portal)=>
         {
             if(!CurrentInputs()||!ReferenceEquals(draft,_coordinateInspectDraft)||(entity is null)==(portal is null))return false;
