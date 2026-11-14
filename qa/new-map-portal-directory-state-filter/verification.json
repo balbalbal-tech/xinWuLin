@@ -1,0 +1,36 @@
+{
+  "source": {
+    "base": "061f0d98e6678353d65ba30150adfbe2c7c964b3",
+    "files": [
+      {
+        "path": "client/UI/ConfiguredWorldMapView.PortalFilter.cs",
+        "before_blob": "0f9648dbeaba62d6f54378dc7d1e490d623d5a6d",
+        "blob": "72969fe6aa3caa993c1cede4a135edeb6a4137cf",
+        "sha256": "93af8e64ea89c6cadc0753b3f124c3b31100b40a23d017e4bdb9a4deabfade44"
+      },
+      {
+        "path": "client/UI/WorldMapPortalDirectoryStateFilter.cs",
+        "before_blob": null,
+        "blob": "436b4fa49638612f26151b5dab4075837f8ba0b7",
+        "sha256": "e15f8c666276efbade9785aab3a6e628560eba706f2c004cf6497b9f5c704359"
+      }
+    ]
+  },
+  "compile": {
+    "started_utc": "2026-11-14T23:16:05.161569+00:00",
+    "scope": "Compile-only whole ConfiguredWorldMapView: 28 real partials, 55 real source files plus one explicit throw-only SourcePrefabView.Descendants boundary; no application, Store, engine or compiled output execution.",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_seconds": 2.4365407759996742,
+    "leader_reaped": true,
+    "group_remaining": false,
+    "inputs_unchanged": true,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "output_sha256": "b19ed9c0ab5afbb2ef1499efe97d319b3245f7d375f94fe3a78fee452a559253"
+  },
+  "pins": 235,
+  "input_manifest_sha256": "5f76c31ceb03586d99e9c3581c8980102fe154b38ea231202ea0d54fafbba4f9",
+  "source_review": "Passed: snapshot metadata classification; no travel permissions or requests; separate waiting notices unchanged. Popup resize behavior remains native acceptance limitation.",
+  "native_execution": false
+}
