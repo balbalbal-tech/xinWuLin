@@ -8,7 +8,8 @@ public partial class NewConfiguredQuest1202Client:Control
 {
     private NewQuest1202UnifiedView view=null!;
     private readonly NewQuest1202ConfirmedProgress confirmedProgress=new();
-    private NewQuest1202ConfirmedProgressView progressView=null!;
+    public event Action<NewConfirmedTaskRecord>? RecordConfirmed;
+    public string? ConfirmedRecordOwner=>ProgressOwner() is{} o?o.ConnectionGeneration+":"+o.Mode+":"+o.CombatInstanceId+":"+o.MapEpoch:null;
     private Func<NewConfiguredQuest1202Action,Task>? send;
     private Func<NewConfiguredWorldPosition?>? current;
     private Func<NewConfiguredCombatClientContext?>? context;
@@ -20,10 +21,10 @@ public partial class NewConfiguredQuest1202Client:Control
     private string aggregate="";private bool suppress;
     private readonly TimeProvider clock=TimeProvider.System;
     public bool IsOpen=>pending is not null||view?.IsOpen==true;
-    public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;view=new();AddChild(view);view.Closed+=()=>{if(!suppress)Invalidate();};view.PresentationUnavailable+=message=>status?.Invoke(message);progressView=new();AddChild(progressView);}
+    public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;view=new();AddChild(view);view.Closed+=()=>{if(!suppress)Invalidate();};view.PresentationUnavailable+=message=>status?.Invoke(message);}
     public void Configure(Func<NewConfiguredQuest1202Action,Task> sender,Func<NewConfiguredWorldPosition?> position,Func<NewConfiguredCombatClientContext?> scope,Func<string?> combatInstance,Action<string> message)
     {send=sender;current=position;context=scope;instance=combatInstance;status=message;}
-    public void ResetSession(){confirmedProgress.Clear();progressView?.Present(null);Invalidate();view?.ResetSession();storeRevision=-1;aggregate="";}
+    public void ResetSession(){confirmedProgress.Clear();Invalidate();view?.ResetSession();storeRevision=-1;aggregate="";}
     public void Invalidate(){pending=last=null;snapshot=null;suppress=true;try{view?.Close();}finally{suppress=false;}}
     public override void _Notification(int what){if(what==NotificationApplicationFocusOut)Invalidate();}
     public override void _Process(double delta)
@@ -70,14 +71,16 @@ public partial class NewConfiguredQuest1202Client:Control
         return c is not null&&p is not null&&c.MapId==1&&p.ClientMapId==1&&c.MapEpoch==p.MapEpoch&&!string.IsNullOrEmpty(id)
             ?new(c.ConnectionGeneration,c.Mode,c.MapId,c.MapEpoch,id):null;
     }
-    private void ObserveProgressOwner(){confirmedProgress.Observe(ProgressOwner());progressView?.Present(view?.IsOpen==true?null:confirmedProgress.Current);}
+    private void ObserveProgressOwner()
+    {confirmedProgress.Observe(ProgressOwner());}
     private void RecordConfirmedProgress(NewConfiguredQuest1202Result result)
     {
-        var owner=ProgressOwner();confirmedProgress.Observe(owner);
-        if(owner is not null)confirmedProgress.RecordAdmitted(owner,result.StoreRevision,result.AggregateSha256,Enum.Parse<NewQuest1202ViewPhase>(result.Phase),result.KillCount);
-        progressView?.Present(view?.IsOpen==true?null:confirmedProgress.Current);
+        ObserveProgressOwner();var owner=ProgressOwner();
+        if(owner is not null&&confirmedProgress.RecordAdmitted(owner,result.StoreRevision,result.AggregateSha256,Enum.Parse<NewQuest1202ViewPhase>(result.Phase),result.KillCount)&&confirmedProgress.Current is{} confirmed)
+            RecordConfirmed?.Invoke(new(1202,owner.ConnectionGeneration+":"+owner.Mode+":"+owner.CombatInstanceId+":"+owner.MapEpoch,"StoreRevision/Aggregate",confirmed.StoreRevision,confirmed.AggregateSha256,confirmed.Phase.ToString(),confirmed.Count,3,NewQuest1202ViewSource.Name,"任务累计击杀记录，跨生命持久保留；非实时或本生命击杀数。"));
+        
     }
-    public override void _ExitTree(){confirmedProgress.Clear();progressView?.Present(null);}
+    public override void _ExitTree(){confirmedProgress.Clear();}
     private void Execute(NewQuest1202ViewIntent i)
     {
         var p=current?.Invoke();var c=context?.Invoke();

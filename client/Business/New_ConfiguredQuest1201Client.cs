@@ -11,6 +11,13 @@ public partial class NewConfiguredQuest1201Client:Control
     private Action<string>? status;private readonly TimeProvider clock=TimeProvider.System;
     private ushort pendingOpcode;private NewConfiguredQuest1201Request? pending,lastIssued;private NewConfiguredQuest1201Scope? scope;
     private string sourceRecord="";private NewConfiguredQuest1201Snapshot? snapshot;private long sequence,issuedAt,capabilityAt;private bool suppress;
+    public event Action<NewConfirmedTaskRecord>? RecordConfirmed;
+    private string? recordSourceOwner;
+    public string? ConfirmedRecordOwner {get{ObserveConfirmedRecord();return recordSourceOwner;}}
+    private (uint MapId,long Epoch)? recordedMap;
+    private void RetireConfirmedRecord(){recordedMap=null;recordSourceOwner=null;}
+    private void ObserveConfirmedRecord()
+    {if(recordedMap is{} old&&(current?.Invoke() is not{} p||p.ClientMapId!=old.MapId||p.MapEpoch!=old.Epoch))RetireConfirmedRecord();}
     public bool IsOpen=>pending is not null||task?.IsOpen==true||dialogue?.IsOpen==true;
     public override void _Ready()
     {
@@ -25,6 +32,7 @@ public partial class NewConfiguredQuest1201Client:Control
     {if(IsOpen&&input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){Invalidate();GetViewport().SetInputAsHandled();}}
     public override void _Process(double delta)
     {
+        ObserveConfirmedRecord();
         if(!IsOpen)return;var p=current?.Invoke();
         if(p is null||lastIssued is{} r&&(r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision||r.ClientMapId!=p.ClientMapId)||
             pending is not null&&clock.GetElapsedTime(issuedAt,clock.GetTimestamp()).TotalSeconds>=30||
@@ -86,6 +94,9 @@ public partial class NewConfiguredQuest1201Client:Control
         if(!task.IsOpen)return;
         }
         catch(NewQuest1201PresentationException){LocalPresentationUnavailable();return;}
+        ObserveConfirmedRecord();
+        if(recordSourceOwner is null){recordedMap=(s.ClientMapId,s.MapEpoch);recordSourceOwner=s.CharacterId+":"+s.ConnectionGeneration+":"+s.MapEpoch;}
+        RecordConfirmed?.Invoke(new(1201,s.CharacterId+":"+s.ConnectionGeneration+":"+s.MapEpoch,"QuestRevision/Checkpoint",s.QuestRevision,s.CheckpointSha256,snap.Phase,snap.ConditionProgress,1,NewQuest1201ViewSource.Name,"1201独立任务检查点；不从翻页或关闭推算完成。"));
         status?.Invoke($"NEW 1201 · 服务端状态 {snap.Phase} · 该1201任务凭证记载经验 {snap.Experience}（仅此隔离profile）");
     }
     private void LocalPresentationUnavailable()
@@ -128,7 +139,7 @@ public partial class NewConfiguredQuest1201Client:Control
     {try{if(send is not null)await send(opcode,request);}catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e)){if(pending?.RequestId==request.RequestId&&lastIssued?.RequestId==request.RequestId){Invalidate(false);status?.Invoke("NEW1201发送失败；结果未确认："+e.Message);}}}
     public void ResetSession()
     {
-        Invalidate(false);suppress=true;try{task.ResetSession();dialogue.ResetSession();}finally{suppress=false;}
+        RetireConfirmedRecord();Invalidate(false);suppress=true;try{task.ResetSession();dialogue.ResetSession();}finally{suppress=false;}
     }
     public void Invalidate(bool notifyServer=true)
     {
@@ -137,7 +148,7 @@ public partial class NewConfiguredQuest1201Client:Control
         if(notifyServer&&old is not null&&send is not null)
         {var cancel=old with{RequestId=Next(),ExpectedQuestRevision=-1,ExpectedCheckpoint="",Action="",Capability="",DeliveryId="",PageIndex=0,CompletionNonce="",CancelThroughRequestId=old.RequestId};_=Send(NewConfiguredQuest1201Protocol.Cancel,cancel);}
     }
-    public override void _ExitTree()=>Invalidate(false);
+    public override void _ExitTree(){RetireConfirmedRecord();Invalidate(false);}
     private long Next()=>checked(++sequence);
     private static NewQuest1201ViewScope ViewScope(NewConfiguredQuest1201Scope s)=>new(s.ConnectionGeneration,(int)s.ClientMapId,s.MapEpoch,s.EntityId,s.SourceSpawnId,s.PrototypeId,s.Generation,s.SourceRecordSha256,s.QuestRevision,s.CheckpointSha256);
     private static InvalidDataException Bad(string code)=>new("quest1201_client_"+code);

@@ -10,6 +10,9 @@ public partial class NewConfiguredGuide1203Client:Control
     private Func<NewConfiguredGuide1203Request,Task>? send;private Func<bool>? interactionAllowed;
     private Action? closeOtherPanels;private Action<string>? status,fatal;
     private bool admitted,refreshRequested,suppress,entryEligible,focused=true;private NewQuest1203ViewScope? shownScope;
+    public event Action<NewConfirmedTaskRecord>? RecordConfirmed;
+    public string? ConfirmedRecordOwner=>context?.Invoke() is{} c&&c.ConnectionGeneration==authenticatedLocal&&c.ServerConnectionGeneration==authenticatedServer&&c.MapId==1
+        ?c.ConnectionGeneration+":"+c.ServerConnectionGeneration+":"+c.MapEpoch:null;
     public bool IsOpen=>view?.IsOpen==true||state.PendingRequest?.Operation is NewConfiguredGuideOperation.Open or NewConfiguredGuideOperation.Confirm;
     public override void _Ready()
     {
@@ -79,6 +82,10 @@ public partial class NewConfiguredGuide1203Client:Control
             if(delivery.Kind=="Committed"&&issued is{Operation:NewConfiguredGuideOperation.Confirm})
                 view.ConfirmOutcome(issued.Token.ToString("N"),Enum.Parse<NewQuest1203ViewAction>(issued.Action.ToString()));
             if(!view.IsOpen)return;entry.Visible=false;
+        }
+        if(state.View is{} confirmed)
+        {
+            RecordConfirmed?.Invoke(new(1203,c.ConnectionGeneration+":"+c.ServerConnectionGeneration+":"+c.MapEpoch,"StoreRevision/Aggregate",confirmed.StoreRevision,confirmed.AggregateSha256,confirmed.Phase,confirmed.Phase is "Ready" or "Completed"?1:0,1,NewQuest1203ViewSource.Name,"NEW Guide2地点替代；原陪同/战斗剧情未恢复，到达或开窗不等于完成。"));
         }
         status?.Invoke(delivery.Kind=="Committed"?"NEW1203本次服务器持久化已确认；仅NEW地点替代规则，未恢复原剧情。":"NEW1203服务器状态："+state.View?.Phase+" · 当前总经验 "+state.View?.TotalExperience+"（服务器存档；非本次发奖凭证）；到达或开窗不完成任务。");
     }
