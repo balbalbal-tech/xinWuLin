@@ -579,6 +579,7 @@ public partial class ConfiguredWorldMapView : Control
             prev.Disabled = _npcPage == 0; pages.AddChild(prev);
             var next = Ui.Button("下一页", () => { if (!CurrentRows()) return; _npcPage++; FillNpcResults(); });
             next.Disabled = _npcPage + 1 >= pageCount; pages.AddChild(next);
+            AddEntityPageEdges(pages,pageCount,_npcPage,CurrentRows,page=>{_npcPage=page;FillNpcResults();});
             // Recreate only result controls. Keep the input, image and portal rows intact.
             var npcList = new ItemList { Name = "WorldMapNpcList", CustomMinimumSize = new(0, 90), SizeFlagsVertical = SizeFlags.ExpandFill, SelectMode = ItemList.SelectModeEnum.Single };
             npcResults.AddChild(npcList);
