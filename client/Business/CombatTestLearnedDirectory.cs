@@ -4,13 +4,19 @@ namespace Jianxia2.Client.Business;
 // catalogs cannot add identities, executable levels, or persistent bindings.
 public static class CombatTestLearnedDirectory
 {
-    public static IReadOnlyList<CombatTestSkillView> Rows(CombatTestSkillBookSnapshot? snapshot,string? filter)
+    public static IReadOnlyList<CombatTestSkillView> Rows(CombatTestSkillBookSnapshot? snapshot,string? filter,bool bindableOnly=false)
     {
         if(snapshot is not{Saved:true})return Array.Empty<CombatTestSkillView>();
         string query=(filter??"").Trim();
-        return snapshot.Skills.Where(s=>query.Length==0||s.Name.Contains(query,StringComparison.OrdinalIgnoreCase)||
-            s.SkillId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query,StringComparison.Ordinal))
+        return snapshot.Skills.Where(s=>(!bindableOnly||HasBindableLevel(s))&&(query.Length==0||s.Name.Contains(query,StringComparison.OrdinalIgnoreCase)||
+            s.SkillId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query,StringComparison.Ordinal)))
             .OrderBy(s=>s.SkillId).ToArray();
+    }
+    public static bool HasBindableLevel(CombatTestSkillView skill)
+    {
+        for(int level=1;level<=Math.Min(skill.Level,skill.MaximumExecutableLevel);level++)
+            if(CanBind(skill,level))return true;
+        return false;
     }
     public static bool CanBind(CombatTestSkillView? skill,int level)=>skill is{Supported:true,Passive:false}&&
         level>=1&&level<=skill.Level&&level<=skill.MaximumExecutableLevel&&

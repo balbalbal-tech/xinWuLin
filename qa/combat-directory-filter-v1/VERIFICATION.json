@@ -1,0 +1,131 @@
+{
+  "run": {
+    "start": "2026-11-14T06:51:49.803726+00:00",
+    "core-compile": 0,
+    "core-run": 0,
+    "integration": 0,
+    "end": "2026-11-14T06:51:51.726311+00:00",
+    "pinsUnchanged": true,
+    "apiArtifactExecuted": false
+  },
+  "sourcePins": [
+    {
+      "path": "client/Business/CombatTestLearnedDirectory.cs",
+      "gitBlob": "34960372b1f4786656aceafe81173630c70d9475"
+    },
+    {
+      "path": "client/Business/CombatTestSkillBook.cs",
+      "gitBlob": "011ac26d2f6e18abe94d51e1c8af124531aeeb8b"
+    },
+    {
+      "path": "client/Business/CombatTestSkillIconCatalog.cs",
+      "gitBlob": "0e00c7be8391065e33e3d9abf7621068beafa400"
+    },
+    {
+      "path": "client/Business/OriginalSkillUiCatalog.cs",
+      "gitBlob": "c5c7c6576c57d19c17619a71d4a84260d06a7179"
+    },
+    {
+      "path": "client/Business/OriginalSkillUiProjection.cs",
+      "gitBlob": "095a7be4185078d2c58ff42d1baf79e195966a01"
+    },
+    {
+      "path": "client/Business/SourceSkillPresentationCatalog.cs",
+      "gitBlob": "fdf7ac7daa164f5b2878e992a637e43c45c5d923"
+    },
+    {
+      "path": "client/UI/CombatTestSkillIcons.cs",
+      "gitBlob": "783ac1629f6f45c4eb71038f068c42e2606f52f6"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestLearnedDirectory.cs",
+      "gitBlob": "7634034a88749c3a2c96bad8ca7348e5918354d8"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillHud.cs",
+      "gitBlob": "3a2445d1e5706df680c599cb73e43f707437cc48"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillInput.cs",
+      "gitBlob": "70a9e014d768a99e24d30a280472c80e0dd72793"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillLayout.cs",
+      "gitBlob": "8969e62e31847b1d1d01128bf64b576c5961bf09"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillRange.cs",
+      "gitBlob": "38fe3e23edcd46eb9feb067f2e51dc0ade9a67eb"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkills.cs",
+      "gitBlob": "78872f903e7f3ed1ad51ed4a33883cc7a9488f2d"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSlotManager.cs",
+      "gitBlob": "3ee8c8147e1742be3914f1157362cf5ba9c1c927"
+    },
+    {
+      "path": "client/UI/GameUi.OriginalSkillForm.cs",
+      "gitBlob": "872dc0d7ffab7c303a6a773ce54745fb61f83851"
+    }
+  ],
+  "before": {
+    "client/Business/CombatTestLearnedDirectory.cs": "6136c13b71dff50d2267a3d80e7c514dec641feb",
+    "client/UI/GameUi.CombatTestLearnedDirectory.cs": "c04394750a9a97f11d27cc2287da31b6871754f1"
+  },
+  "diagnostics": "xinwulin-resume-20261114/combat/directory-filter-v1/checks/OuterFacade.cs(5,98): warning CS0067: The event 'SourceScrollRegion.Changed' is never used\nxinwulin-resume-20261114/combat/directory-filter-v1/checks/OuterFacade.cs(19,43): warning CS0414: The field 'GameUi._ordinaryJiayeCanCast' is assigned but its value is never used\n",
+  "pureOutput": "PASS confirmed directory search/select/bind, no source-only/passive/unsupported widening, level/epoch/ABA/pending retained\n",
+  "inputs": {
+    "source/client/Business/OriginalSkillUiProjection.cs": "78cf0985918ced06a886ceae930373b73205cb525d585470c5a85a1df2b76de6",
+    "source/client/Business/OriginalSkillUiCatalog.cs": "ba8db58621a87c3a4d8b680ce387aaca83e3abd4b0ee60bbae03e5bb29e1e620",
+    "source/client/Business/SourceSkillPresentationCatalog.cs": "ea4bb980d9ca9038af84c7ab55c930ebb32abec862e5345b3b5e9748abd299de",
+    "source/client/Business/CombatTestSkillBook.cs": "40ec7893e376582a8d00237620759f7fe3164bc101571aa97636cda1a53ac3ae",
+    "source/client/Business/CombatTestLearnedDirectory.cs": "c3d9d216870696fbb607ada8f6d828b32a4fc02913049273c8b9bfe0803bdec4",
+    "source/client/Business/CombatTestSkillIconCatalog.cs": "90cff5b0d13ad6264017584e8b44c7dcc567e15b4ef202bfd498e0aad15f9fe8",
+    "source/client/UI/GameUi.CombatTestSlotManager.cs": "9bd4c479106ae8abb015200d11c8ccf616852e72cfc367ab138c0717fe2a5026",
+    "source/client/UI/GameUi.CombatTestSkillLayout.cs": "7b4726f86f73bbe63bd4207d6eb18d92aa32bc928e93e8b62f8e30460482b925",
+    "source/client/UI/GameUi.CombatTestSkillRange.cs": "3d49d810815162196b79c6527f9dbb3240a0b5f9192011a414a8442e32615731",
+    "source/client/UI/GameUi.OriginalSkillForm.cs": "30bde2acee067e333001bf0d2c8b9531e79373f88f0a55308fa47adeeeb2c56f",
+    "source/client/UI/GameUi.CombatTestSkillHud.cs": "b06e1da099c574ce8c31dee623b115af906b3b8c117692b622da69aa62592998",
+    "source/client/UI/GameUi.CombatTestLearnedDirectory.cs": "52a9abb216d675ecaffd8671da7ffacc6681367a2ee3254005470f52ddb57af9",
+    "source/client/UI/GameUi.CombatTestSkillInput.cs": "8ca2ea915cb36315d683f1ba1661fafdbc1e26961ee349ca6692545848098423",
+    "source/client/UI/CombatTestSkillIcons.cs": "313b32ed562ddaa895c3ce481f82a52d8c050673fe84ee74a5e828f3f1a40c60",
+    "source/client/UI/GameUi.CombatTestSkills.cs": "f9a43321357ea3bcc8a8d6aecffd4c055f97d4b5bd9242aa37e9bd0464376f2f",
+    "checks/OuterFacade.cs": "e835ad4249671a4d1d24352f363ea62ebeabda411c0775c82affabce7001bd8d",
+    "checks/Checks.cs": "c16125afeba19d247a1ba20e6ff548935757537cc684e17a25f1ffeb49530ca8",
+    "checks/SharedDtos.cs": "0c00247eefaac84611886a06fb1796a05d7631d3d3d23b7cea2b53dd49c29d13",
+    "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235"
+  },
+  "correctedPureRun": {
+    "start": "2026-11-14T06:55:33.048011+00:00",
+    "reason": "QA gate sequence correction; production unchanged; previous API compile retained, not rerun",
+    "pure-corrected-compile": 0,
+    "pure-corrected-run": 0,
+    "end": "2026-11-14T06:55:33.884170+00:00",
+    "pinsUnchanged": true,
+    "inputs": {
+      "source/client/Business/OriginalSkillUiProjection.cs": "78cf0985918ced06a886ceae930373b73205cb525d585470c5a85a1df2b76de6",
+      "source/client/Business/OriginalSkillUiCatalog.cs": "ba8db58621a87c3a4d8b680ce387aaca83e3abd4b0ee60bbae03e5bb29e1e620",
+      "source/client/Business/SourceSkillPresentationCatalog.cs": "ea4bb980d9ca9038af84c7ab55c930ebb32abec862e5345b3b5e9748abd299de",
+      "source/client/Business/CombatTestSkillBook.cs": "40ec7893e376582a8d00237620759f7fe3164bc101571aa97636cda1a53ac3ae",
+      "source/client/Business/CombatTestLearnedDirectory.cs": "c3d9d216870696fbb607ada8f6d828b32a4fc02913049273c8b9bfe0803bdec4",
+      "source/client/Business/CombatTestSkillIconCatalog.cs": "90cff5b0d13ad6264017584e8b44c7dcc567e15b4ef202bfd498e0aad15f9fe8",
+      "source/client/UI/GameUi.CombatTestSlotManager.cs": "9bd4c479106ae8abb015200d11c8ccf616852e72cfc367ab138c0717fe2a5026",
+      "source/client/UI/GameUi.CombatTestSkillLayout.cs": "7b4726f86f73bbe63bd4207d6eb18d92aa32bc928e93e8b62f8e30460482b925",
+      "source/client/UI/GameUi.CombatTestSkillRange.cs": "3d49d810815162196b79c6527f9dbb3240a0b5f9192011a414a8442e32615731",
+      "source/client/UI/GameUi.OriginalSkillForm.cs": "30bde2acee067e333001bf0d2c8b9531e79373f88f0a55308fa47adeeeb2c56f",
+      "source/client/UI/GameUi.CombatTestSkillHud.cs": "b06e1da099c574ce8c31dee623b115af906b3b8c117692b622da69aa62592998",
+      "source/client/UI/GameUi.CombatTestLearnedDirectory.cs": "52a9abb216d675ecaffd8671da7ffacc6681367a2ee3254005470f52ddb57af9",
+      "source/client/UI/GameUi.CombatTestSkillInput.cs": "8ca2ea915cb36315d683f1ba1661fafdbc1e26961ee349ca6692545848098423",
+      "source/client/UI/CombatTestSkillIcons.cs": "313b32ed562ddaa895c3ce481f82a52d8c050673fe84ee74a5e828f3f1a40c60",
+      "source/client/UI/GameUi.CombatTestSkills.cs": "f9a43321357ea3bcc8a8d6aecffd4c055f97d4b5bd9242aa37e9bd0464376f2f",
+      "checks/OuterFacade.cs": "e835ad4249671a4d1d24352f363ea62ebeabda411c0775c82affabce7001bd8d",
+      "checks/Checks.cs": "9e2d335762d314e79d712881bcb9072100a29a2ca2671ef4a30cea5097fd2241",
+      "checks/SharedDtos.cs": "0c00247eefaac84611886a06fb1796a05d7631d3d3d23b7cea2b53dd49c29d13",
+      "checks/Global.cs": "14d433b80a159b2ee907052cefe9424c8f81722befaeb3c3da9c5b644ba4b235"
+    }
+  },
+  "initialPureLimitation": "Initial gate update reused sequence 1 and was rejected; its last assertion did not prove casting was blocked. Corrected to sequence 2 with accepted-update and Gate refusal assertions. Initial run retained; API sources unchanged.",
+  "correctedPureOutput": "PASS confirmed directory search/select/bind, no source-only/passive/unsupported widening, level/epoch/ABA/pending retained\n"
+}
