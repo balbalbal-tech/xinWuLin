@@ -63,7 +63,7 @@ public partial class NewConfiguredWorldMain
    }
    nativeMapLoad=null;
    t.Install(prepared); // Godot work only on this caller/main thread.
-   if(!NativeMapLoadCurrent(t)||!ready)throw new InvalidDataException("map_preparation_install_retired");
+   if(!NativeMapLoadCurrent(t)||!ready||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("map_preparation_install_retired_or_timeout");
    _=AcknowledgeRoster(t.FinalPage); // same existing ACK writer and admission gates
    return false;
    }finally{if(!transferred)prepared.Dispose();}
