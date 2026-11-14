@@ -42,6 +42,7 @@ public partial class GameUi
         helper.AddChild(careerPicker); careerPicker.Select(_originalSkillCareer - 1);
         _originalSkillState = new Label { Name = "OriginalSkillServiceStatus", MouseFilter = MouseFilterEnum.Ignore };
         helper.AddChild(_originalSkillState);
+        AddCombatTestSkillRangeControls(helper,panel);
         careerPicker.ItemSelected += index =>
         {
             if (!CombatTestPanelCurrent(panel) || _combatTestSkillBook.Snapshot is not { CareerIdentityKnown: true, Faction: 0 }) return;
@@ -61,6 +62,7 @@ public partial class GameUi
     {
         if (_combatTestSkillPanel is not {} panel || !CombatTestPanelCurrent(panel)) return;
         _combatTestRowsEpoch++; _combatTestChoiceEpoch++;
+        SelectCombatTestSkillRange(null);
         if (_combatTestChoice is {} previousChoice) previousChoice.Visible = false;
         for (int i = 0; i < OriginalSkillPages.Length; i++)
         {
@@ -207,6 +209,7 @@ public partial class GameUi
                 // including when this study is unlearned or passive.
                 _combatTestChoiceEpoch++;
                 if (_combatTestChoice is {} previousChoice) previousChoice.Visible = false;
+                SelectCombatTestSkillRange(learned);
                 VisibleIn(page, "$Tips", true);
                 TextIn(page, "$SpellName", study.Name); panel.SetRichTextWithin(page, "$SpellDesc", study.Description.Replace("\\n", "\n"));
                 TextIn(page, "$SpellUseLevel", learned is null ? "未学习或服务器映射未对应" : learned.Level + "级");

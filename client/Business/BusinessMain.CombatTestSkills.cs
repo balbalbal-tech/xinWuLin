@@ -14,6 +14,8 @@ public partial class BusinessMain
     private bool _combatTestSkillSaved, _combatTestSkillIntentResolved;
     private void InitializeCombatTestSkillUi()
     {
+        _ui.CombatTestSkillRangeRequested += RequestCombatTestSkillRange;
+        _ui.CombatTestSkillRangeView = DescribeCombatTestSkillRange;
         _ui.CombatTestSkillCastRequested += (skill, level) =>
         {
             string? before = _pendingCombatTest;
@@ -103,6 +105,7 @@ public partial class BusinessMain
     }
     private void ProcessCombatTestSkillUi()
     {
+        ProcessCombatTestSkillRange();
         if (_combatTestState is not { Enabled: true } state || !_combatTestSkillSaved || !_inAdventure || !_authenticated || _leaving || _combatTestSkillAcceptedSession != _adventureMovement?.Session)
         { if (_ui.CombatTestSkillsAvailable) _ui.SuspendCombatTestSkills(); return; }
         if (CombatTestLegacySkillSync && _combatTestSkillPages.Complete is null)

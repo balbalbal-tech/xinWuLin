@@ -161,6 +161,7 @@ public partial class GameUi
                 {
                     if (!CombatTestPanelEpoch(panel,epoch) || !choice.Visible || choiceToken!=_combatTestChoiceEpoch || !row.IsVisibleInTree() || !button.IsVisibleInTree() || !_combatTestSkillBook.Select(skill.SkillId,level)) return;
                     foreach(var levelRow in _combatTestLevelRows) VisibleIn(levelRow,"$select",ReferenceEquals(row,levelRow));
+                    SelectCombatTestSkillRange(skill,level);
                     equip.Visible=true; FitCombatTestChoice(choice);
                 }, "CombatTestSkillLevel"+level);
             }

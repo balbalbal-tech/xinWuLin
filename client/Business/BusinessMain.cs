@@ -234,6 +234,7 @@ public partial class BusinessMain : Node
         if (HandleOrdinarySkillWaitBeforePacket(packet)) return;
         if (HandleFactionTravelConnectionFailure(packet)) return;
         if (HandleFactionTravel(packet)) return;
+        if (packet.Opcode == CombatTestSkillRangeOp.Reply) { HandleCombatTestSkillRange(packet); return; }
         if (packet.Opcode is CombatTestSkillSyncOp.Reply or CombatTestSkillSyncOp.Changed) { HandleIndependentSkillPacket(packet); return; }
         if (TravelGeometrySuppressed && packet.Opcode != Op.AuthResult)
         {

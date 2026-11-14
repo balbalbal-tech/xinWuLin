@@ -19,6 +19,8 @@ public sealed partial class BusinessServer
         }
         if(_adventureMaps is null||_adventureMovement is null||_combatTestMap is null)throw new InvalidDataException("combat_test_navigation_required");
         var rules=CombatTestCombatRules.Load(options.CombatTestRulesPath);
+        _combatTestSkillRangeEnabled=options.CombatTestSkillRangeEnabled;
+        _combatTestSkillRangeRules=rules;
         _combatTestCombat=new(_combatTestMap,rules);
         _combatTestItems=new(options.CombatTestItemRoot??Path.Combine(AppContext.BaseDirectory,CombatTestItemCatalog.ResourceRelativePath));
         _combatTest=new(_store,true,CombatTestAuthority,CombatTestContact,TravelSourcesSaved,_time,rules.Approach is null?null:rules.Sha256);

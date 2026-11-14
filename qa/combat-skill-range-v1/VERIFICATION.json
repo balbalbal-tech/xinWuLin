@@ -1,0 +1,133 @@
+{
+  "base": "b3305c77b63c3f252738539ac8c8c704ccb2ab22",
+  "before": [
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha": "0d9cbee462ec7a5027aaa75f2c06fb6711357e3e",
+      "size": 139176
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "sha": "c7311209b8d42cffda19acce46264347740d95ae",
+      "size": 10953
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTest.cs",
+      "sha": "2870bf2f1299f2dc09ef94510354a97ea8e0d693",
+      "size": 11222
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "sha": "c782f9bdc83efdc12aa107a97eeff15215f960e9",
+      "size": 21049
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkills.cs",
+      "sha": "368a95390ce2d56a6f58315dce3bd3f7361ec295",
+      "size": 9519
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "sha": "28a407afaa0ce2fedad4097c37fbc84b56491837",
+      "size": 32929
+    },
+    {
+      "path": "client/UI/GameUi.OriginalSkillForm.cs",
+      "sha": "c0987503a722b10c88df26c62b1a0300da316e64",
+      "size": 17077
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkills.cs",
+      "sha": "127c391f31fcb01d66cf96fef1e5d228532970e2",
+      "size": 17570
+    }
+  ],
+  "candidate": [
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkillRange.cs",
+      "sha256": "fbe9fd6de7f0ba98696b6b73eb6f1eb67f7815121d0625222936d1e39ac25376",
+      "gitBlob": "5fc537b403766653f93b7e845eb66d2ee7f2b57e"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkills.cs",
+      "sha256": "766f8fd2d9d0f36d8638e052b0d505bd1a757c710c7080506dd0db76eb292b49",
+      "gitBlob": "49c385c4d3edc39c27257f9aa6d496412a4f3282"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "sha256": "49b1de5d211a504a480933242cc03a7ebd2b295f2cbfe1d522e25394c06427bb",
+      "gitBlob": "6aeecdb0e51832b42ca67f813ec20ec0887c8dde"
+    },
+    {
+      "path": "client/Business/CombatTestSkillRangeCache.cs",
+      "sha256": "038ef9c07d6c474a3c490b33f0b91c17e0eab6b5b76dbde8d11a6dd9b4448b63",
+      "gitBlob": "9349144af42317a9f6340faab7114b9847cb92d0"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillRange.cs",
+      "sha256": "3d49d810815162196b79c6527f9dbb3240a0b5f9192011a414a8442e32615731",
+      "gitBlob": "38fe3e23edcd46eb9feb067f2e51dc0ade9a67eb"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkills.cs",
+      "sha256": "f9a43321357ea3bcc8a8d6aecffd4c055f97d4b5bd9242aa37e9bd0464376f2f",
+      "gitBlob": "78872f903e7f3ed1ad51ed4a33883cc7a9488f2d"
+    },
+    {
+      "path": "client/UI/GameUi.OriginalSkillForm.cs",
+      "sha256": "27b4247b1bf8508bf0eb7107c045e8d567c7df45d5845642189457643b5b4467",
+      "gitBlob": "aa6e30937d126762e10fb57d3752f53d7833b635"
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "sha256": "efcdd904f6ac41d642f8371658575999bf03cf779ce2638ab9b030a07f20fe81",
+      "gitBlob": "8281c8a1eecb7c655ad91669d10731e5ae357825"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTest.cs",
+      "sha256": "0ebc9a8f6dcb4b36e2766a770ccc55dd88cd35dbbecde394c31ec4e128349990",
+      "gitBlob": "433e68df496b3a3e989224559582d406747f9ef3"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "sha256": "ad6278515c94884785fb3f332bde8ba9d0e402448d0f46c57703d89ad3dcd9b9",
+      "gitBlob": "c8d86b471147a127c73e6083ef88f114829ff4d7"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestSkillRange.cs",
+      "sha256": "182bb75c6262a786676f3046bbaccadba88faf9b453ff94e22f4b7f4936ffd55",
+      "gitBlob": "9bca203b7ad76387ab0f16a947348abc264297af"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "ade61c4f26466efed2d6d88e06ba055130c571b13d4c2dbeffbe10660baa2c5d",
+      "gitBlob": "367acd3c8f310e22b37dcd5b2978b718c681734b"
+    },
+    {
+      "path": "shared/CombatTestSkillRangeProtocol.cs",
+      "sha256": "bcb459028f63e025a000f6017cba2d071cc17dce56d33a1493e26603f7dfb661",
+      "gitBlob": "e9adc2419865fc2da58f40876be8557c2cf699b1"
+    }
+  ],
+  "run": [
+    {
+      "name": "core-compile",
+      "start": "2026-11-14T04:47:59.529402+00:00",
+      "exit": 0,
+      "end": "2026-11-14T04:48:00.293315+00:00"
+    },
+    {
+      "name": "api-compile",
+      "start": "2026-11-14T04:48:00.293343+00:00",
+      "exit": 0,
+      "end": "2026-11-14T04:48:00.985910+00:00"
+    },
+    {
+      "name": "core-run",
+      "start": "2026-11-14T04:48:00.985933+00:00",
+      "exit": 0,
+      "end": "2026-11-14T04:48:01.083470+00:00"
+    }
+  ],
+  "scope": "Narrow original check run; full builds, native, real Auth/Store/peer writer and networking not executed. Portable runner is newly prepared and not yet executed."
+}

@@ -21,7 +21,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null,string? ConfiguredWeaponCombatAdmissionPath=null);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null,string? ConfiguredWeaponCombatAdmissionPath=null,bool CombatTestSkillRangeEnabled=false);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -981,6 +981,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void Result(Peer p,ushort op,string id,bool success,string code)
     {
         if(!success&&code is not ("path_not_negotiated" or "path_context_mismatch" or "request_id_payload_conflict")&&PathClientOpcode(op)&&p.Character is uint character&&TryResetAdventurePath(p,character,code=="path_lease_expired"?code:"path_command_denied",id))return;
+        if(!success&&op==CombatTestSkillRangeOp.Query){SendCombatTestSkillRangeFailure(p,id,"combat_test_range_request_rejected");return;}
         if(!success&&op==CombatTestSkillSyncOp.Query){SendCombatTestSkillFailure(p,id,code);return;}
         if(!success&&SendQuest283ActorFreeFailure(p,op,id,code))return;
         Send(p,Op.Result,new ActionResult{RequestId=id,RequestOpcode=op,Success=success,Error=code,ConfiguredEquipment=success&&op==Op.CharacterSelect?ConfiguredEquipmentSelectionView(p):null});
@@ -995,7 +996,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(pending.Count>=8)throw new InvalidOperationException("quest283_publication_frame_budget");
             pending.Add(frame);
         }
-        else p.Enqueue(frame,actorFree:value is Quest283Reply{Accepted:false,State:null} or FactionTravelReply{Accepted:false,State:null} or CombatTestReply{Accepted:false,State:null} or CombatTestSkillSyncReply{Accepted:false,CharacterId:0});
+        else p.Enqueue(frame,actorFree:value is Quest283Reply{Accepted:false,State:null} or FactionTravelReply{Accepted:false,State:null} or CombatTestReply{Accepted:false,State:null} or CombatTestSkillSyncReply{Accepted:false,CharacterId:0} or CombatTestSkillRangeReply{Accepted:false,CharacterId:0});
         p.Capture?.Add(frame);
     }
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
@@ -1134,6 +1135,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 Quest283Op.Reply => WireJson.Decode<Quest283Reply>(frame.AsSpan(4)) is {Accepted:false,State:null},
                 FactionTravelOp.Reply => WireJson.Decode<FactionTravelReply>(frame.AsSpan(4)) is {Accepted:false,State:null},
                 CombatTestOp.Reply => WireJson.Decode<CombatTestReply>(frame.AsSpan(4)) is {Accepted:false,State:null},
+                CombatTestSkillRangeOp.Reply => WireJson.Decode<CombatTestSkillRangeReply>(frame.AsSpan(4)) is {Accepted:false,CharacterId:0},
                 CombatTestSkillSyncOp.Reply => WireJson.Decode<CombatTestSkillSyncReply>(frame.AsSpan(4)) is {Accepted:false,CharacterId:0},
                 _ => false
             };
