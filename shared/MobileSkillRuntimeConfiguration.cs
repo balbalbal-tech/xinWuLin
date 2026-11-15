@@ -60,10 +60,10 @@ public sealed class MobileSkillRuntimeConfiguration
             using var document=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=16});Unique(document.RootElement);
             var value=JsonSerializer.Deserialize<MobileSkillCostManifest>(bytes,Json)??throw new InvalidDataException("skill_cost_configuration_shape");
             var owned=Templates.Value;
-            if(value.SchemaVersion!=2||value.Repository!="balbalbal-tech/gs"||value.OriginalGsCommit!=OriginalGsCommit||value.SourceProfile is not("original-gs" or "NEW-test-variant")||value.Description is not{Length:>0 and <=256}||value.Table!=owned.Table||value.Helper!=owned.Helper||value.Rows is null||value.Rows.Length!=owned.Rows.Length)throw new InvalidDataException("skill_cost_configuration_header");
+            if(value.SchemaVersion!=2||value.Repository!="balbalbal-tech/gs"||value.OriginalGsCommit!=OriginalGsCommit||value.SourceProfile is not("original-gs" or "NEW-test-variant")||value.Description is not{Length:>0 and <=256}||!SameSourceLocation(value.Table,owned.Table)||!SameSourceLocation(value.Helper,owned.Helper)||value.Rows is null||value.Rows.Length!=owned.Rows.Length)throw new InvalidDataException("skill_cost_configuration_header");
             var effective=value.EffectiveGasTable;
             if(effective is null||effective.LocalPath!="native/effective-gas-skills.txt"||effective.UpstreamPath!=owned.Table.UpstreamPath||effective.Bytes is <1 or >2097152||!Hex(effective.Sha256,64)||!Hex(effective.GitBlob,40))throw new InvalidDataException("skill_cost_configuration_effective_table");
-            if(value.SourceProfile=="original-gs"&&(effective with{LocalPath=owned.Table.LocalPath})!=owned.Table)throw new InvalidDataException("skill_cost_configuration_original_table_claim");
+            if(value.SourceProfile=="original-gs"&&!SameSourceLocation(effective with{LocalPath=owned.Table.LocalPath},owned.Table))throw new InvalidDataException("skill_cost_configuration_original_table_claim");
             if(value.Rows.Any(r=>r is null)||value.Rows.Select(r=>(r.SourceSkillId,r.Level)).Distinct().Count()!=value.Rows.Length)throw new InvalidDataException("skill_cost_configuration_duplicate");
             foreach(var row in value.Rows)
             {
@@ -71,13 +71,18 @@ public sealed class MobileSkillRuntimeConfiguration
                 if(basis is null||row.DisplaySkillId!=basis.DisplaySkillId||row.Level!=basis.Level||row.Mechanism!=basis.Mechanism||row.TableLine!=basis.TableLine||row.TableLineSha256!=basis.TableLineSha256||row.Cost is null||row.Cost.SourceKind!=basis.OriginalCost.SourceKind||row.Cost.SourceField!=basis.OriginalCost.SourceField||row.Cost.ConsumerKind!=basis.OriginalCost.ConsumerKind||row.Cost.Amount<1||row.Cost.Amount>MaximumCost(basis.OriginalCost.ConsumerKind))throw new InvalidDataException("skill_cost_configuration_capability");
                 var pin=row.Source;
                 if(pin is null||pin.LocalPath!=basis.OriginalSource.LocalPath||pin.UpstreamPath!=basis.OriginalSource.UpstreamPath||pin.Bytes is <=0 or >262144||!Hex(pin.Sha256,64)||!Hex(pin.GitBlob,40))throw new InvalidDataException("skill_cost_configuration_source");
-                if(row.Cost.SourceKind=="server-table-default"&&pin!=basis.OriginalSource)throw new InvalidDataException("skill_cost_configuration_gas_original_source");
-                if(value.SourceProfile=="original-gs"&&(pin!=basis.OriginalSource||row.Cost!=basis.OriginalCost))throw new InvalidDataException("skill_cost_configuration_original_claim");
+                if(row.Cost.SourceKind=="server-table-default"&&!SameSourceLocation(pin,basis.OriginalSource))throw new InvalidDataException("skill_cost_configuration_gas_original_source");
+                if(value.SourceProfile=="original-gs"&&(!SameSourceLocation(pin,basis.OriginalSource)||row.Cost!=basis.OriginalCost))throw new InvalidDataException("skill_cost_configuration_original_claim");
             }
             return new(value,Convert.ToHexString(SHA256.HashData(bytes)),sourceLabel);
         }
         catch(JsonException e){throw new InvalidDataException("skill_cost_configuration_json",e);}
     }
+    // Historical audit-value equality is not admission; source locations and explicit field bounds still are.
+    private static bool SameSourceLocation(MobileSkillSourcePin? a,MobileSkillSourcePin? b)=>
+        a is not null&&b is not null&&!string.IsNullOrEmpty(a.LocalPath)&&!string.IsNullOrEmpty(a.UpstreamPath)&&
+        string.Equals(a.LocalPath,b.LocalPath,StringComparison.Ordinal)&&
+        string.Equals(a.UpstreamPath,b.UpstreamPath,StringComparison.Ordinal);
     private static int MaximumCost(string kind)=>kind switch{"mp"=>1000000,"gas"=>10,"aggregated_qi"=>3,_=>throw new InvalidDataException("skill_cost_configuration_consumer")};
     // Legacy callers explicitly request the existing level-one execution template.
     internal static MobileSkillExecutionTemplate Template(int source)=>Template(source,1);

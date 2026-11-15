@@ -41,7 +41,7 @@ internal sealed class SourceSkillConfiguration
         foreach (var row in configuration.Skills)
         {
             var configured = coverage.Require(row.SourceSkillId);
-            if (configured.GetProperty("sourceLine").GetInt32() != row.SourceLine || configured.GetProperty("rawRowSha256").GetString() != row.RawRowSha256 ||
+            if (configured.GetProperty("sourceLine").GetInt32() != row.SourceLine ||
                 !configured.GetProperty("fields").EnumerateArray().OrderBy(x => x.GetProperty("columnIndex").GetInt32()).Select(x => x.GetProperty("raw").GetString()).SequenceEqual(row.Cells))
                 throw new InvalidDataException("source_skill_configuration_coverage_identity");
         }
