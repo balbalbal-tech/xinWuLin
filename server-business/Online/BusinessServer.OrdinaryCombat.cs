@@ -162,7 +162,7 @@ public sealed partial class BusinessServer
             _combatLessonContacts.Remove(peer.Id);return(true,false,"");
         }
         catch(Exception e)when(e is IOException or UnauthorizedAccessException)
-        {if(published!=0)_ordinaryCombatFaulted=true;return(false,false,_ordinaryCombatFaulted?"ordinary_combat_commit_contract_failed":"ordinary_combat_save_failed");}
+        {if(handedOff||published!=0)_ordinaryCombatFaulted=true;return(false,false,_ordinaryCombatFaulted?"ordinary_combat_commit_contract_failed":"ordinary_combat_save_failed");}
         catch{if(handedOff)_ordinaryCombatFaulted=true;throw;}
     }
     private bool ReplayOrdinaryCombat(Peer peer,Packet packet,string requestId)
