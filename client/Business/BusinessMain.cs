@@ -298,6 +298,7 @@ public partial class BusinessMain : Node
     private void Handle(Packet packet)
     {
         if (!LegacyGameplayEnabled) return;
+        if (HandleBusinessColdReload(packet)) return;
         if (HandleConnectionKeepalive(packet)) return;
         if (HandleQuest283ConnectionFailure(packet)) return;
         if (HandleOrdinarySkillWaitBeforePacket(packet)) return;
