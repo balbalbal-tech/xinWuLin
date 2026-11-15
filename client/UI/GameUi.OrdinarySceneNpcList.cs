@@ -45,23 +45,37 @@ public partial class GameUi
         };
         AddChild(button);
     }
-    private void ShowOrdinarySceneNpcList(long epoch,Button entry)
+    private void ShowOrdinarySceneNpcList(long epoch,Button entry,AdventureWorldState? shown=null,bool nearbyOnly=false,string? selectedKey=null)
     {
-        var snapshot=_sceneNpcRead?.Invoke();if(snapshot is null)return;
-        var rows=snapshot.Npcs.Where(n=>n.InteractionImplemented).OrderBy(n=>n.Name,StringComparer.Ordinal).ThenBy(n=>n.Key,StringComparer.Ordinal).ToArray();
+        var snapshot=shown??_sceneNpcRead?.Invoke();if(snapshot is null)return;
+        var rows=snapshot.Npcs.Where(n=>n.InteractionImplemented&&(!nearbyOnly||n.CanContact)).OrderBy(n=>n.Name,StringComparer.Ordinal).ThenBy(n=>n.Key,StringComparer.Ordinal).ToArray();
         var panel=new VBoxContainer{MouseFilter=Control.MouseFilterEnum.Stop};
-        Ui.Anchor(panel,LayoutPreset.TopRight,new(-270,402),new(246,150));
+        Ui.Anchor(panel,LayoutPreset.TopRight,new(-270,402),new(246,190));
         var title=Ui.Wrap("已确认场景人物（不是任务资格）",12,Ui.Muted);panel.AddChild(title);
+        var filter=new CheckButton{Text="仅看身旁",ButtonPressed=nearbyOnly,FocusMode=Control.FocusModeEnum.All};panel.AddChild(filter);
+        var count=Ui.Wrap($"上次确认 · 当前筛选 {rows.Length} 人",12,Ui.Muted);panel.AddChild(count);
         var choice=new OptionButton{CustomMinimumSize=new(246,30),FocusMode=Control.FocusModeEnum.All};
         foreach(var npc in rows)choice.AddItem(npc.Name+(npc.CanContact?" · 身旁":" · 需靠近"));
-        if(rows.Length==0)choice.AddItem("暂无已确认可交互人物");
-        choice.Disabled=rows.Length==0;panel.AddChild(choice);
-        var go=new Button{Text="前往并交谈",Disabled=rows.Length==0,FocusMode=Control.FocusModeEnum.All,
+        if(rows.Length==0)choice.AddItem(nearbyOnly?"上次确认列表中没有身旁人物":"暂无已确认可交互人物");
+        int selected=selectedKey is null?(rows.Length>0?0:-1):Array.FindIndex(rows,n=>n.Key==selectedKey);
+        choice.Select(rows.Length==0?0:selected);choice.Disabled=rows.Length==0;panel.AddChild(choice);
+        var go=new Button{Text="前往并交谈",Disabled=selected<0,FocusMode=Control.FocusModeEnum.All,
             TooltipText="复用现有靠近/交谈；不直接传送、不接取或交付。空格取消行走。"};panel.AddChild(go);
         var hint=Ui.Wrap("仅依据上次确认列表；变化后重新打开。",12,Ui.Muted);panel.AddChild(hint);
         bool Current()=>epoch==_sceneNpcEpoch&&Page=="adventure"&&ReferenceEquals(entry,_sceneNpcEntry)&&
-            ReferenceEquals(panel,_sceneNpcPanel)&&SceneNpcLive(panel)&&panel.IsVisibleInTree()&&SceneNpcLive(choice)&&SceneNpcLive(go)&&
-            ReferenceEquals(panel.GetParent(),this)&&ReferenceEquals(choice.GetParent(),panel)&&ReferenceEquals(go.GetParent(),panel);
+            ReferenceEquals(panel,_sceneNpcPanel)&&SceneNpcLive(panel)&&panel.IsVisibleInTree()&&SceneNpcLive(choice)&&SceneNpcLive(go)&&SceneNpcLive(filter)&&
+            ReferenceEquals(panel.GetParent(),this)&&ReferenceEquals(choice.GetParent(),panel)&&ReferenceEquals(go.GetParent(),panel)&&ReferenceEquals(filter.GetParent(),panel);
+        filter.GuiInput+=input=>{if(SceneNpcGameplayKey(input)&&Current()&&filter.HasFocus())filter.AcceptEvent();};
+        filter.Toggled+=enabled=>
+        {
+            if(!Current()||ModalOpen)return;
+            // Preserve the key, never reinterpret an old option index in a filtered array.
+            string key=choice.Selected>=0&&choice.Selected<rows.Length?rows[choice.Selected].Key:"";
+            _sceneNpcPanel=null;panel.QueueFree();
+            if(epoch!=_sceneNpcEpoch||!ReferenceEquals(entry,_sceneNpcEntry)||!SceneNpcLive(entry)||Page!="adventure")return;
+            ShowOrdinarySceneNpcList(epoch,entry,snapshot,enabled,key);
+        };
+        choice.ItemSelected+=index=>{if(Current())go.Disabled=index<0||index>=rows.Length;};
         choice.GuiInput+=input=>{if(SceneNpcGameplayKey(input)&&Current()&&choice.HasFocus())choice.AcceptEvent();};
         go.GuiInput+=input=>{if(SceneNpcGameplayKey(input)&&Current()&&go.HasFocus())go.AcceptEvent();};
         var popup=choice.GetPopup();
@@ -83,5 +97,6 @@ public partial class GameUi
         if(epoch!=_sceneNpcEpoch||!ReferenceEquals(entry,_sceneNpcEntry)||!SceneNpcLive(entry)||Page!="adventure")
         {panel.QueueFree();return;}
         _sceneNpcPanel=panel;AddChild(panel);
+        if(shown is not null&&Current())filter.GrabFocus();
     }
 }
