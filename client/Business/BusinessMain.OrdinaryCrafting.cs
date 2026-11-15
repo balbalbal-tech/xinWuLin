@@ -111,7 +111,7 @@ public partial class BusinessMain
         _craftingUnavailable=reply.Code=="craft_not_enabled";
         _craftingNextRefresh = Time.GetTicksMsec() + (fresh ? 1000UL : 250UL);
         _craftingNotice = _craftingUnavailable ? "普通制造尚未开放" : !fresh ? "状态已变化，正在同步…" : !reply.Saved ? "保存待确认" : !reply.Accepted ? CraftingNotice(reply.Code) :
-            s!.Pending is not null ? "正在制造…" : s.LastReceipt is {Status:"completed"} ? OrdinaryCraftingDefinitions.Recipe(s.LastReceipt.RecipeId).Name+"制造完成 · 已放入行囊" : s.LastReceipt is {Status:"cancelled"} ? "已取消制造" : "";
+            s!.Pending is not null ? "正在制造…" : s.LastReceipt is {Status:"completed"} ? "上次已确认"+OrdinaryCraftingDefinitions.Recipe(s.LastReceipt.RecipeId).Name+"制造完成；当前持有请核对行囊" : s.LastReceipt is {Status:"cancelled"} ? "已取消制造" : "";
         CheckOrdinaryCraftingQueueOwner();
         if (_craftingQueue.Active) _craftingQueue.Observe(fresh?OrdinaryCraftingDefinitions.Select(s,_craftingQueue.RecipeId):null,reply.Accepted,reply.Saved,Time.GetTicksMsec());
         OrdinaryCraftingObservedForQa?.Invoke(reply); RefreshOrdinaryCrafting();
