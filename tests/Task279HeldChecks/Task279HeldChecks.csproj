@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <Target Name="RequireSharedAssembly" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(SharedAssemblyPath)' == '' Or !Exists('$(SharedAssemblyPath)')" Text="Supply SharedAssemblyPath pointing to the matching, already built Jianxia2.Shared.dll." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath><Private>true</Private></Reference>
+    <Compile Include="Checks.cs" />
+    <Compile Include="Entry.cs" />
+    <Compile Include="Outer.cs" />
+    <Compile Include="../../client/Business/StarterStoryEnvelope.cs" Link="StarterStoryEnvelope.cs" />
+  </ItemGroup>
+</Project>

@@ -274,6 +274,10 @@ public partial class GameUi
             {
                 p.SetText("$questName", selected.Name); p.SetText("$questStatus", TaskJournalModel.Detail(selected, npcs));
                 string description=TaskJournalSource.Description(selected,actorName,gender);
+                if(selected.TaskId==279&&selected.Accepted&&!selected.Completed)
+                    description=(state.NoviceHunting?.HeldVerifiedTailCount is int held
+                        ? "上次确认：行囊中合法兔尾 "+held+"/5（快照修订 "+state.Revision+"）。\n以当前交付菜单为准；物品变化后请重新打开任务日志核对。\n\n"
+                        : "此快照未提供合法兔尾数量；不以击杀或历史拾取数推算。\n\n")+description;
                 bool noviceObjective=TaskJournalModel.UsesNoviceTargets(selected);
                 bool craftingObjective=selected.TaskId==282&&selected.Accepted&&!selected.Completed&&!selected.ObjectiveMet;
                 if(noviceObjective)description="【NEW：点击前往已确认狩猎目标】\n优先尚未拾取的兔尾，否则前往存活兔子；不预测掉落。到达后仍须自行攻击或拾取。\n\n"+description;

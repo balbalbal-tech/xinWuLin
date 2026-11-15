@@ -72,7 +72,11 @@ public sealed record StarterStoryState(uint CharacterId, int Generation, long Re
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NoviceHuntingStoryState? NoviceHunting {get;init;}
 }
-public sealed record NoviceHuntingStoryState(string PolicyId,string SourceCatalogSha256,bool Adopted,bool Omitted7003);
+public sealed record NoviceHuntingStoryState(string PolicyId,string SourceCatalogSha256,bool Adopted,bool Omitted7003)
+{
+    // Optional, read-only count from the same validated player root, not cumulative kills/pickups.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? HeldVerifiedTailCount {get;init;}
+}
 public sealed record StarterTownStoryState(string PolicyId, string SourceCatalogSha256, bool Adopted,
     IReadOnlyList<int> OmittedUnknownActionIds, bool TeacherVisited, int MainTaskNew16B, StarterSoloTeamState? Team);
 public sealed record StarterSoloTeamState(string TeamId, string PolicyId, uint LeaderId, int LeaderGeneration,

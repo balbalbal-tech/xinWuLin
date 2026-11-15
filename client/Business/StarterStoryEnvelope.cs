@@ -60,7 +60,17 @@ internal static class StarterStoryEnvelope
                 !Optional(town.GetProperty("team"), team => AdventureEnvelope.Object(team,"teamId","policyId","leaderId","leaderGeneration","createdAtRevision","members") &&
                     Array(team.GetProperty("members"), member => AdventureEnvelope.Object(member,"characterId","generation"), 1))) return false;
         }
-        if(s.TryGetProperty("noviceHunting",out var novice)) { keys.Add("noviceHunting"); if(!AdventureEnvelope.Object(novice,"policyId","sourceCatalogSha256","adopted","omitted7003"))return false; }
+        if(s.TryGetProperty("noviceHunting",out var novice))
+        {
+            keys.Add("noviceHunting");
+            var fields=new List<string>{"policyId","sourceCatalogSha256","adopted","omitted7003"};
+            if(novice.TryGetProperty("heldVerifiedTailCount",out var held))
+            {
+                fields.Add("heldVerifiedTailCount");
+                if(held.ValueKind!=JsonValueKind.Number||!held.TryGetInt32(out int count)||count is <0 or >5)return false;
+            }
+            if(!AdventureEnvelope.Object(novice,fields.ToArray()))return false;
+        }
         if (s.TryGetProperty("quest283", out var quest283))
         {
             keys.Add("quest283");
@@ -184,7 +194,10 @@ internal static class StarterStoryEnvelope
     {
         if(s.NoviceHunting is not {} n)return true;
         var task=s.Tasks.SingleOrDefault(t=>t.TaskId==279);
-        return s.StarterTown is not null && n.PolicyId=="new-novice279-282-finite-hunting-v1" && n.SourceCatalogSha256=="3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3" && task is not null && n.Adopted==(task.Accepted||task.Completed) && n.Omitted7003==task.Completed;
+        return s.StarterTown is not null && n.PolicyId=="new-novice279-282-finite-hunting-v1" && n.SourceCatalogSha256=="3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3" && task is not null && n.Adopted==(task.Accepted||task.Completed) && n.Omitted7003==task.Completed &&
+            (n.HeldVerifiedTailCount is null || n.HeldVerifiedTailCount is >=0 and <=5 &&
+                (n.Adopted || n.HeldVerifiedTailCount==0) &&
+                (!task.Accepted || task.ObjectiveMet==(n.HeldVerifiedTailCount>=5)));
     }
     private static bool TaskRouteValid(StarterStoryTaskState t) => (t.TaskId, t.FromNpcKey, t.ToNpcKey) is
         (261, "yesou", "yesou") or (262, "yesou", "weapons") or (263, "weapons", "weapons") or
