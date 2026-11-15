@@ -199,10 +199,45 @@ public partial class GameUi
             if (_journalHistorySelected != 0)
             {
                 p.SetText("$questName", "独立后继历史·" + _journalHistorySelected);
-                p.SetText("$questStatus", "只读历史，不提供任务操作"); p.SetText("$questDesc", TaskJournalModel.ContinuationDetail(state, _journalHistorySelected));
+                int historyId=_journalHistorySelected;
+                string historyText="快照修订："+state.Revision+"\n"+TaskJournalModel.ContinuationDetail(state,historyId);
+                p.SetText("$questStatus", "复制此只读历史记录"); p.SetText("$questDesc", TaskJournalModel.ContinuationDetail(state, historyId));
                 p.SetText("$chequeReward", "");
-                if (p.Component<Button>("$questStatus") is {} historyNavigate)
-                { historyNavigate.Disabled = true; historyNavigate.MouseFilter = Control.MouseFilterEnum.Ignore; historyNavigate.FocusMode = Control.FocusModeEnum.None; }
+                Button? copyButton=null;
+                bool CopyCurrent()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&!_starterBusy&&
+                    ReferenceEquals(_sourcePanel,p)&&_journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&
+                    _journalHistoryRevision==state.Revision&&_journalHistorySelected==historyId&&
+                    TaskJournalModel.ContinuationRows(state,_journalHistoryPhase).Any(r=>r.TaskId==historyId&&_journalSearch.Matches(r.TaskId,"历史·"+r.TaskId))&&
+                    copyButton is not null&&GodotObject.IsInstanceValid(copyButton)&&!copyButton.IsQueuedForDeletion()&&copyButton.IsVisibleInTree();
+                Action copyHistory=()=>
+                {
+                    if(!CopyCurrent())return;
+                    if(!DisplayServer.HasFeature(DisplayServer.Feature.Clipboard))
+                    {if(CopyCurrent())p.SetText("$questStatus","此环境不支持剪贴板");return;}
+                    DisplayServer.ClipboardSet(historyText);
+                    if(CopyCurrent())p.SetText("$questStatus","已请求复制只读历史记录");
+                };
+                copyButton=p.Bind("$questStatus",copyHistory,"TaskJournalCopyHistory");
+                if(copyButton is not null)
+                {
+                    _journalNavigateButton=copyButton;_journalNavigateAction=copyHistory;
+                    copyButton.Disabled=false;
+                    if(!CopyCurrent())return;
+                    copyButton.TooltipText="只复制本机剪贴板：当前选定历史的快照修订与接取/完成收据。不发送、不导航、不接取或提交。";
+                    if(!CopyCurrent())return;
+                    if(p.Component<Label>("$questStatus") is {} historyLabel)
+                    {
+                        void FitHistoryCopyHitbox()
+                        {
+                            if(!CopyCurrent()||!GodotObject.IsInstanceValid(historyLabel)||historyLabel.IsQueuedForDeletion())return;
+                            copyButton!.Position=historyLabel.Position;
+                            if(!CopyCurrent())return;
+                            copyButton!.Size=historyLabel.Size;
+                        }
+                        _journalStatusLabel=historyLabel;_journalStatusLayoutAction=FitHistoryCopyHitbox;
+                        historyLabel.ItemRectChanged+=FitHistoryCopyHitbox;FitHistoryCopyHitbox();
+                    }
+                }
             }
             else if (selected is not null)
             {
