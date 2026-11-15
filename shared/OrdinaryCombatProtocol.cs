@@ -63,6 +63,7 @@ public sealed record OrdinaryBasicAttackState
 public sealed record OrdinaryCombatState:Versioned
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Ordinary35UpgradeView? Upgrade35{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Ordinary36UpgradeView? Upgrade36{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileEquipmentInspection? EquipmentInspection{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryBasicAttackState? BasicAttack{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}

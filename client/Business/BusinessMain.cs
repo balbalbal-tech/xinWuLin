@@ -140,6 +140,9 @@ public partial class BusinessMain : Node
         if (IsWantedLifecycleOpcode(opcode) && !CanSendWantedLifecycle(opcode)) return;
         if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
         string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
+        var paid36Transport=opcode==Ordinary36UpgradeOp.Commit?_connection:null;
+        long paid36Connection=_connectionGeneration,paid36Authentication=_authenticationGeneration,paid36Epoch=_ordinaryCombatEpoch;
+        uint paid36Character=_selected;
         _pending.Add(id, new(opcode, _connectionGeneration, _authenticationGeneration,
             request is CharacterSelectRequest selection ? selection.CharacterId : _selected));
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose) { _pendingDialogue = id; _ui.SetBusinessBusy(true); }
@@ -159,6 +162,16 @@ public partial class BusinessMain : Node
         TrackWantedWarrantRequest(id, opcode);
         TrackWantedRecoveryRequest(id, opcode);
         TrackPlayerGrowthRequest(id, opcode);
+        if(paid36Transport is not null)
+        {
+            // UI busy/lesson setters above may synchronously retire this payment.
+            if(!ReferenceEquals(_connection,paid36Transport)||!paid36Transport.Connected||_connectionGeneration!=paid36Connection||
+                _authenticationGeneration!=paid36Authentication||_ordinaryCombatEpoch!=paid36Epoch||_selected!=paid36Character||
+                _ordinary36PaymentFence is not{} fence||!ReferenceEquals(fence.Transport,paid36Transport)||fence.Connection!=paid36Connection||
+                fence.Authentication!=paid36Authentication||!ReferenceEquals(_pendingOrdinaryCombat,fence.Pending)||fence.Pending.Id!=id||
+                !OrdinaryCombatPendingCurrent(fence.Pending)||!Match(id,opcode,out var paidOwner)||paidOwner.Character!=paid36Character)return;
+            _ = paid36Transport.SendAsync(opcode,request);return;
+        }
         _ = _connection.SendAsync(opcode, request);
     }
     private bool Match(string id, ushort opcode, out Pending pending)
@@ -252,7 +265,9 @@ public partial class BusinessMain : Node
         if (!ProcessConnectionKeepalive()) return;
         if (!ProcessLegacyMoveDeadline()) return;
         ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283(); ProcessCombatTest();
-        ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining();
+        ProcessActiveSkillCooldown(); ProcessOrdinaryCombat();
+        if(!ReferenceEquals(connection,_connection)||generation!=_connectionGeneration)return;
+        ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining();
         if(!ProcessNoviceHunting()||!ReferenceEquals(connection,_connection)||generation!=_connectionGeneration)return;
         ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);

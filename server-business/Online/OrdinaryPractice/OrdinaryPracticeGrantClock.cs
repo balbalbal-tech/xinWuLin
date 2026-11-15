@@ -8,9 +8,13 @@ internal static class OrdinaryPracticeGrantClock
     // Independent of rabbit promotion: raw-basic first-ten owners must also reject
     // a forged grant sharing any existing producer's real player or actor revision.
     internal static void RequireDistinct(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner s,StoredPracticeGrant grant)
+        =>RequireDistinctCuts(p,a,s,grant.ExpectedPlayerRevision,grant.ExpectedActorRevision,false);
+    internal static void RequireUpgrade36Distinct(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner s,OrdinaryCombat.StoredOrdinary36Upgrade receipt)
+        =>RequireDistinctCuts(p,a,s,receipt.ExpectedPlayerRevision,receipt.ExpectedActorRevision,true);
+    private static void RequireDistinctCuts(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner s,long playerCut,long actorCut,bool upgrade36)
     {
-        var knownPlayerChanges = p.NoviceHunting!.Acceptances.Values.Concat(p.NoviceHunting.Completions.Values.Select(q => q.Revision))
-            .Concat(p.NoviceHunting.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision))
+        var knownPlayerChanges = (p.NoviceHunting?.Acceptances.Values.AsEnumerable()??[]).Concat(p.NoviceHunting?.Completions.Values.Select(q => q.Revision)??[])
+            .Concat(p.NoviceHunting?.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision)??[])
             .Concat((p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedPlayerRevision + 1)))
             .Concat((p.OrdinaryGrowth?.Receipts ?? []).Where(g => g.Timer.Completed).Select(g => g.Timer.CompletedPlayerRevision))
             .Concat((p.OrdinaryCrafting?.Receipts ?? []).Select(r => checked(r.ExpectedPlayerRevision + 1)))
@@ -39,6 +43,10 @@ internal static class OrdinaryPracticeGrantClock
             knownPlayerChanges=knownPlayerChanges.Append(checked(upgrade.ExpectedPlayerRevision+1));
             knownActorChanges=knownActorChanges.Append(checked(upgrade.ExpectedActorRevision+1));
         }
+        if(!upgrade36&&p.Ordinary36Upgrade is{} secondUpgrade)
+        {knownPlayerChanges=knownPlayerChanges.Append(checked(secondUpgrade.ExpectedPlayerRevision+1));knownActorChanges=knownActorChanges.Append(checked(secondUpgrade.ExpectedActorRevision+1));}
+        if(upgrade36&&p.OrdinaryPractice?.Grant is{} priorGrant)
+        {knownPlayerChanges=knownPlayerChanges.Append(checked(priorGrant.ExpectedPlayerRevision+1));knownActorChanges=knownActorChanges.Append(checked(priorGrant.ExpectedActorRevision+1));}
         knownActorChanges=knownActorChanges.Concat((a.CashHistory?.Receipts??[]).Select(x=>x.Change.ActorRevisionAfter));
         knownPlayerChanges=knownPlayerChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
         knownActorChanges=knownActorChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
@@ -56,7 +64,7 @@ internal static class OrdinaryPracticeGrantClock
             .Concat(OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Select(r=>checked(r.Intent.ExpectedPlayerRevision+1)));
         knownActorChanges=knownActorChanges.Concat(OrdinaryDummyRenewalPolicy.Receipts(s).Select(r=>checked(r.Intent.ExpectedActorRevision+1)))
             .Concat(OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Select(r=>checked(r.Intent.ExpectedActorRevision+1)));
-        if(knownPlayerChanges.Contains(checked(grant.ExpectedPlayerRevision+1))||knownActorChanges.Contains(checked(grant.ExpectedActorRevision+1)))
-            throw new InvalidDataException("practice_grant_revision_collision");
+        if(knownPlayerChanges.Contains(checked(playerCut+1))||knownActorChanges.Contains(checked(actorCut+1)))
+            throw new InvalidDataException(upgrade36?"ordinary36_revision_collision":"practice_grant_revision_collision");
     }
 }

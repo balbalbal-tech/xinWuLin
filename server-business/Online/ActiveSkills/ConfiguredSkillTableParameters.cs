@@ -10,7 +10,7 @@ internal static class ConfiguredSkillTableParameters
                 SourceSkillConfiguration.Current.Columns,SourceSkillConfiguration.Current.Require(id).Cells)));
     internal static SourceSkillTableParameters Require(int source,int level)
     {
-        int maximum=source is 35 or 177 or 178?7:1;
+        int maximum=source is 35 or 177 or 178?7:source is 36 or 179 or 180?2:1;
         if(level<1||level>maximum||!Values.TryGetValue(source,out var parameters))
             throw new NotSupportedException("skill_table_existing_provider_domain");
         return parameters.Value;

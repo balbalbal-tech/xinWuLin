@@ -78,6 +78,10 @@ internal static class Ordinary35UpgradeCashTail
         }
         if(player.OrdinaryPractice?.Grant is{} grant)
             changes.Add(new(grant.ExpectedActorRevision,checked(grant.ExpectedActorRevision+1),grant.CashBefore,grant.CashAfter));
+        // The separate GS36 receipt is authenticated by its whole-root policy.
+        // Keep the GS35 anchor and every earlier income/debit on the same actor clock.
+        if(player.Ordinary36Upgrade is{} secondUpgrade)
+            changes.Add(new(secondUpgrade.ExpectedActorRevision,checked(secondUpgrade.ExpectedActorRevision+1),secondUpgrade.CashBefore,secondUpgrade.CashAfter));
         foreach(var receipt in npc.Receipts)
             changes.Add(new(receipt.Change.ActorRevisionBefore,receipt.Change.ActorRevisionAfter,receipt.Change.CashBefore,receipt.Change.CashAfter));
         if(actor.Economy?.Cash is not{} actualCash)throw new InvalidDataException("ordinary35_cash_balance");

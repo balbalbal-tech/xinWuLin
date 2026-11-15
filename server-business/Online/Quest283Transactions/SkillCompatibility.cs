@@ -131,6 +131,7 @@ internal static class Quest283SkillCompatibility
         List<(long Revision,long? Before,long? After,long Cost)> events=[];
         foreach(var h in OrdinaryPractice.OrdinaryPracticePolicy.Deaths(p))events.Add((checked(h.ExpectedPlayerRevision+1),h.ExperienceBefore,h.ExperienceAfter,0));
         if(p.Ordinary35Upgrade is{} upgrade)events.Add((checked(upgrade.ExpectedPlayerRevision+1),upgrade.ExperienceBefore,upgrade.ExperienceAfter,0));
+        if(p.Ordinary36Upgrade is{} upgrade36)events.Add((checked(upgrade36.ExpectedPlayerRevision+1),upgrade36.ExperienceBefore,upgrade36.ExperienceAfter,0));
         foreach(var q in p.StarterTown?.Completions.Values.AsEnumerable()??[])events.Add((q.PlayerRevision,q.ExperienceBefore,q.ExperienceAfter,0));
         foreach(var q in p.NoviceHunting?.Completions.Values.AsEnumerable()??[])events.Add((q.Revision,q.ExpBefore,q.ExpAfter,0));
         foreach(var r in p.NoviceHunting?.Rabbits??[])if(r.DeathRevision>0)events.Add((r.DeathRevision,r.ExperienceBefore,r.ExperienceAfter,0));

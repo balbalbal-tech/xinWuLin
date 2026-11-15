@@ -40,7 +40,7 @@ internal sealed partial class ActiveSkillService
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;bool mixed=p.NoviceHunting?.Combat is not null;
         if(mixed)LiveRabbitPolicy.ValidateOwner(state,id);
         RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
-            s.Revision<=(s.SecondLesson is null?3:4)+(s.Ordinary35Upgrade is null?0:1)+16*s.LastCastSequence+renewals+recoveries&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
+            s.Revision<=(s.SecondLesson is null?3:4)+(s.Ordinary35Upgrade is null?0:1)+(s.Ordinary36Upgrade is null?0:1)+16*s.LastCastSequence+renewals+recoveries&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
             (ordinary?OrdinaryCombat.SecondCombatLessonPolicy.OwnershipValid(s):s.SecondLesson is null&&s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
             s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:>=1 and <=7,EffectiveLevel:>=1 and <=7}&&
             p.CombatResources is{MaxGas:10}&&p.CombatResources.Policy==s.Policy&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&

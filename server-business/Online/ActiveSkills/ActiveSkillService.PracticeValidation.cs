@@ -8,7 +8,7 @@ internal sealed partial class ActiveSkillService
         var p=state.AdventurePlayers[id];var intent=cast.Intent;var reference=intent.PracticeTarget!;
         var round=OrdinaryPracticeSkillPolicy.Resolve(p,reference);
         RequireWhole(PracticeSkillOwner(state,id,false)&&intent.RabbitTarget is null&&intent.SkillId is 35 or 36&&
-            intent.SkillLevel==(intent.SkillId==35?2:1)&&p.Ordinary35Upgrade is{} upgrade&&
+            intent.SkillLevel==OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(owner,intent.SkillId,intent.CastSequence)&&p.Ordinary35Upgrade is{} upgrade&&
             round.ExpectedPlayerRevision>upgrade.ExpectedPlayerRevision&&intent.PositionRevision>round.ExpectedPlayerRevision&&
             intent.PositionRevision<p.Revision&&cast.PracticeAdmissionActorRevision>round.ExpectedActorRevision&&
             cast.PracticeAdmissionActorRevision<=state.Gameplay.Actors[id].Revision&&cast.AcceptedMs>=round.StartedUnixMs&&

@@ -17,7 +17,7 @@ internal static class Ordinary35UpgradePolicy
         !state.MobileMetricRecords.ContainsKey(id)&&!state.MobileRuntimeRecords.ContainsKey(id);
     internal static int CurrentLevel(StoredActiveSkillOwner s)=>s.Ordinary35Upgrade is null?1:2;
     internal static int LevelAt(StoredActiveSkillOwner s,int skill,long sequence)
-        =>skill==35&&s.Ordinary35Upgrade is{} r&&sequence>r.CastSequenceCut?2:1;
+        =>skill==36?Ordinary36UpgradePolicy.LevelAt(s,skill,sequence):skill==35&&s.Ordinary35Upgrade is{} r&&sequence>r.CastSequenceCut?2:1;
     internal static int LevelAt(StoredOrdinary35Upgrade? receipt,int skill,long sequence)
         =>skill==35&&receipt is not null&&sequence>receipt.CastSequenceCut?2:1;
     internal static bool ReferenceShape(StoredActiveSkillOwner s)=>s.Ordinary35Upgrade is null||

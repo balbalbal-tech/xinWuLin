@@ -67,7 +67,7 @@ internal sealed partial class ActiveSkillService
         string rabbitCode=RabbitCastCode(state,id,request);if(rabbitCode.Length>0)return Reply(id,false,rabbitCode);
         int targetHp=selected.Hp;
         var targetPosition=selected.Position;
-        if(!PlayableSkillRegistry.Owned(s,request.SkillId,request.SkillLevel))return Reply(id,false,"active_whole_skill_level_conflict");
+        if(!PlayableSkillRegistry.Owned(s,request.SkillId,request.SkillLevel)||request.SkillId==36&&request.SkillLevel!=OrdinaryCombat.Ordinary36UpgradePolicy.CurrentLevel(s))return Reply(id,false,"active_whole_skill_level_conflict");
         if(request.CastSequence!=s.LastCastSequence+1)return Reply(id,false,"active_cast_sequence_gap");
         if(s.LastCastSequence>=32)return Reply(id,false,"active_round_cast_capacity");
         if(request.ExpectedRevision!=s.Revision||request.CasterGeneration!=s.Generation)return Reply(id,false,"active_revision_conflict");

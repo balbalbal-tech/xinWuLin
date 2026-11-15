@@ -65,6 +65,8 @@ internal sealed class StoredActiveSkillOwner
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryCombat.Ordinary35UpgradeReference? Ordinary35Upgrade {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryCombat.Ordinary36UpgradeReference? Ordinary36Upgrade {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryCombat.StoredSecondCombatLesson? SecondLesson {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryCombat.StoredOrdinaryCombatLesson? OrdinaryTraining {get;set;}

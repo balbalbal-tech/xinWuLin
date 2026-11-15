@@ -12,7 +12,7 @@ internal sealed partial class ActiveSkillService
           p.Ordinary35Upgrade is not null&&Ordinary35UpgradePolicy.OwnerDomain(state,id)&&
           s.Generation==p.CharacterGeneration&&state.Gameplay.Actors[id].Generation==p.CharacterGeneration&&
           p.NoviceHunting is{} n&&n.Rabbits.Count==10&&n.Rabbits.All(x=>x.Hp==0)&&
-          s.Learned.GetValueOrDefault(35) is{EffectiveLevel:2}&&s.Learned.GetValueOrDefault(36) is{EffectiveLevel:1}&&
+          s.Learned.GetValueOrDefault(35) is{EffectiveLevel:2}&&s.Learned.GetValueOrDefault(36)?.EffectiveLevel==Ordinary36UpgradePolicy.CurrentLevel(s)&&
           (!live||OrdinaryProfileCode(state,id,s).Length==0);
 
     private static IReadOnlyList<ActiveSkillTarget>? PracticeTargetSnapshots(OnlineState state,uint id)

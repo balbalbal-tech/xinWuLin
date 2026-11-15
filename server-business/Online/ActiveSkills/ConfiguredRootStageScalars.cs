@@ -7,7 +7,7 @@ internal static class ConfiguredRootStageScalars
     private sealed record Parameters(SourceLevelScalarParameters Scalars,SourceRootMagicParameters Magic);
     private static readonly IReadOnlyDictionary<(int Source,int Level),Lazy<Parameters>> Values=
         Enumerable.Range(1,7).Select(level=>(Source:35,Level:level))
-            .Concat(new[]{(Source:36,Level:1),(Source:38,Level:1),(Source:39,Level:1)})
+            .Concat(new[]{(Source:36,Level:1),(Source:36,Level:2),(Source:38,Level:1),(Source:39,Level:1)})
             .ToDictionary(key=>key,key=>CreateLazy(key.Source,key.Level));
     private static Lazy<Parameters> CreateLazy(int source,int level)=>new(()=>
     {

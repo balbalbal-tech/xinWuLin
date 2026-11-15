@@ -91,5 +91,10 @@
 <ItemGroup><EmbeddedResource Include="OrdinaryReaction/source-reaction-capabilities.v1.json" LogicalName="Jianxia2.OrdinaryReaction.Source" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="OrdinaryReaction/ordinary-retaliation-policy.v1.json" LogicalName="Jianxia2.OrdinaryRetaliation.Policy" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="CombatTestItems/Resources/basic-source-weapons.catalog.json" LogicalName="CombatTestItems.BasicWeaponSelection" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ActiveSkills/JiayeSources/迦叶腿(子).lua" LogicalName="OrdinaryJiaye.ChildSource" />
+    <EmbeddedResource Include="ActiveSkills/JiayeSources/迦叶腿(招).lua" LogicalName="OrdinaryJiaye.ReplacementSource" />
+    <EmbeddedResource Include="CombatSkills/Resources/native/skillfunctions.lua" LogicalName="OrdinaryJiaye.LevelHelper" />
+  </ItemGroup>
 </Project>
 

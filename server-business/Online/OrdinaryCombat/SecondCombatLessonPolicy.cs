@@ -33,11 +33,12 @@ internal static partial class SecondCombatLessonPolicy
         s.OrdinaryTraining is not null && s.Learned is not null &&
         s.Learned.Count==(s.SecondLesson is null?1:2) && s.Learned.GetValueOrDefault(35) is {Id:35} first &&
         first.BaseLevel==Ordinary35UpgradePolicy.CurrentLevel(s)&&first.EffectiveLevel==first.BaseLevel&&Ordinary35UpgradePolicy.ReferenceShape(s)&&
-        (s.SecondLesson is null||s.SecondLesson is{Version:2,PolicyId:Id}&&s.Learned.GetValueOrDefault(36) is {Id:36,BaseLevel:1,EffectiveLevel:1});
+        (s.SecondLesson is null||s.SecondLesson is{Version:2,PolicyId:Id}&&s.Learned.GetValueOrDefault(36) is {Id:36} second&&second.BaseLevel==Ordinary36UpgradePolicy.CurrentLevel(s)&&second.EffectiveLevel==second.BaseLevel&&Ordinary36UpgradePolicy.ReferenceShape(s));
     internal static bool LearnedExtension(StoredActiveSkillOwner current,StoredActiveSkillOwner prefix)=>
-        Hash(current.Learned)==Hash(prefix.Learned)&&Hash(current.SecondLesson)==Hash(prefix.SecondLesson)&&Hash(current.Ordinary35Upgrade)==Hash(prefix.Ordinary35Upgrade) ||
+        Hash(current.Learned)==Hash(prefix.Learned)&&Hash(current.SecondLesson)==Hash(prefix.SecondLesson)&&Hash(current.Ordinary35Upgrade)==Hash(prefix.Ordinary35Upgrade)&&Hash(current.Ordinary36Upgrade)==Hash(prefix.Ordinary36Upgrade) ||
         Ordinary35UpgradePolicy.RetainsLearnedPrefix(current,prefix) ||
-        prefix.Ordinary35Upgrade is null&&current.Ordinary35Upgrade is null&&prefix.SecondLesson is null && current.SecondLesson is not null &&
+        Ordinary36UpgradePolicy.RetainsLearnedPrefix(current,prefix) ||
+        prefix.Ordinary36Upgrade is null&&current.Ordinary36Upgrade is null&&prefix.Ordinary35Upgrade is null&&current.Ordinary35Upgrade is null&&prefix.SecondLesson is null && current.SecondLesson is not null &&
         OwnershipValid(prefix)&&OwnershipValid(current)&&current.SecondLesson.PrefixOwner.Revision>=prefix.Revision;
     internal static StoredSecondCombatLesson Capture(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner s,StoredOrdinaryCombatLesson receipt)
     {

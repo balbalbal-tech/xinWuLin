@@ -111,6 +111,13 @@ internal static class OrdinaryPracticeGrantPolicy
                 Need(cut<=g.ExpectedCombatRevision&&impact.ExpectedActorRevision<g.ExpectedActorRevision&&impact.UnixMs<=g.AcceptedUnixMs);
             else Need(cut>=g.ExpectedCombatRevision&&impact.ExpectedActorRevision>g.ExpectedActorRevision&&impact.UnixMs>=g.AcceptedUnixMs);
         }
+        if(p.Ordinary36Upgrade is{} upgrade36)
+        {
+            bool before=upgrade36.ExpectedPlayerRevision<g.ExpectedPlayerRevision;
+            Need(upgrade36.ExpectedPlayerRevision!=g.ExpectedPlayerRevision&&upgrade36.ExpectedActorRevision!=g.ExpectedActorRevision);
+            Need(before?upgrade36.ExpectedCombatRevision<g.ExpectedCombatRevision&&upgrade36.ExpectedActorRevision<g.ExpectedActorRevision&&upgrade36.AcceptedUnixMs<=g.AcceptedUnixMs:
+                upgrade36.ExpectedCombatRevision>=g.ExpectedCombatRevision&&upgrade36.ExpectedActorRevision>g.ExpectedActorRevision&&upgrade36.AcceptedUnixMs>=g.AcceptedUnixMs);
+        }
         foreach(var r in OrdinaryDummyRenewalPolicy.Receipts(owner))
         {
             bool before=r.Intent.ExpectedPlayerRevision<g.ExpectedPlayerRevision;

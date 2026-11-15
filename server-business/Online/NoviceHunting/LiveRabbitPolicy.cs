@@ -324,9 +324,9 @@ internal static class LiveRabbitPolicy
                 else
                 {
                     Require(roots.TryGetValue(source.Cast.CastId, out var root) && root.Cast == source.Cast && children.Add(source.Cast.CastId) && source.Selection is not null, "skill_child");
-                    Require(source.Selection == LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill), OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(p.Ordinary35Upgrade,rootSkill,source.Cast.Sequence)), RabbitCombatPolicy.Profile, source.Selection.SeedBefore), "skill_selection");
+                    Require(source.Selection == LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill), (rootSkill==36?(p.Ordinary36Upgrade is{} upgrade36Child&&source.Cast.Sequence>upgrade36Child.CastSequenceCut?2:1):OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(p.Ordinary35Upgrade,rootSkill,source.Cast.Sequence))), RabbitCombatPolicy.Profile, source.Selection.SeedBefore), "skill_selection");
                 }
-                var row = PlayableSkillRegistry.Row(source.Selection?.SelectedSkill ?? rootSkill, OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(p.Ordinary35Upgrade,rootSkill,source.Cast.Sequence));
+                var row = PlayableSkillRegistry.Row(source.Selection?.SelectedSkill ?? rootSkill, (rootSkill==36?(p.Ordinary36Upgrade is{} upgrade36At&&source.Cast.Sequence>upgrade36At.CastSequenceCut?2:1):OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(p.Ordinary35Upgrade,rootSkill,source.Cast.Sequence)));
                 OrdinaryHeadgearDamage.ValidateCut(p,r.HeadgearFocus,source.Cast.AdmissionActorRevision-1,source.Cast.AdmissionPlayerRevision-1,source.Cast.AcceptedMs);
                 var impact = LuohanSource.Resolve(row, OrdinaryHeadgearDamage.Profile(RabbitCombatPolicy.Profile,r.HeadgearFocus), hp[target.LocalId], source.Impact.SeedBefore);
                 Require(source.Row == row && source.Impact == impact, "skill_source_replay");
@@ -372,6 +372,8 @@ internal static class LiveRabbitPolicy
         foreach(var h in OrdinaryPractice.OrdinaryPracticePolicy.Deaths(p).Where(h=>h.ExpectedPlayerRevision>=c.PrefixPlayer.Revision))changes.Add((checked(h.ExpectedPlayerRevision+1),h.ExperienceBefore,h.ExperienceAfter,0));
         if(p.Ordinary35Upgrade is{} upgrade&&upgrade.ExpectedPlayerRevision>=c.PrefixPlayer.Revision)
             changes.Add((checked(upgrade.ExpectedPlayerRevision+1),upgrade.ExperienceBefore,upgrade.ExperienceAfter,0));
+        if(p.Ordinary36Upgrade is{} upgrade36&&upgrade36.ExpectedPlayerRevision>=c.PrefixPlayer.Revision)
+            changes.Add((checked(upgrade36.ExpectedPlayerRevision+1),upgrade36.ExperienceBefore,upgrade36.ExperienceAfter,0));
         foreach (var r in c.Receipts) changes.Add((r.Revisions.PlayerAfter, r.ExperienceBefore, r.ExperienceAfter, 0));
         foreach (var q in p.NoviceHunting!.Completions.Values.Where(q => q.Revision > c.PrefixPlayer.Revision))
             changes.Add((q.Revision, q.ExpBefore, q.ExpAfter, 0));
@@ -520,12 +522,15 @@ internal static class LiveRabbitPolicy
         knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
+        if(p.Ordinary36Upgrade is{} secondUpgrade)
+            Require(usedPlayer.Add(checked(secondUpgrade.ExpectedPlayerRevision+1))&&usedActor.Add(checked(secondUpgrade.ExpectedActorRevision+1)),"ordinary36_revision_collision");
         if(p.OrdinaryPractice?.Grant is{} practiceGrant)
             Require(usedPlayer.Add(checked(practiceGrant.ExpectedPlayerRevision+1))&&usedActor.Add(checked(practiceGrant.ExpectedActorRevision+1)),"practice_grant_revision_collision");
         foreach(var impact in (p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>r.SkillTimeline?.Impacts??[]).Where(x=>x.SkillSource is not null))
             Require(usedActive.Add(checked(impact.SkillSource!.CombatRevisionBefore+1)),"practice_skill_active_collision");
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));
         if(s.Ordinary35Upgrade is{} upgraded&&upgraded.ExpectedCombatRevision>=c.Promotion.ActiveRevision)usedActive.Add(checked(upgraded.ExpectedCombatRevision+1));
+        if(s.Ordinary36Upgrade is{} upgraded36&&upgraded36.ExpectedCombatRevision>=c.Promotion.ActiveRevision)Require(usedActive.Add(checked(upgraded36.ExpectedCombatRevision+1)),"ordinary36_active_collision");
         foreach(var renewal in OrdinaryDummyRenewalPolicy.Receipts(s).Skip(OrdinaryDummyRenewalPolicy.Count(prefix)))
             Require(usedPlayer.Add(checked(renewal.Intent.ExpectedPlayerRevision+1))&&usedActor.Add(checked(renewal.Intent.ExpectedActorRevision+1))&&usedActive.Add(checked(renewal.Intent.ExpectedCombatRevision+1)),"dummy_renewal_revision_collision");
         foreach(var recovery in OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Skip(OrdinaryGasRecoveryPolicy.Receipts(prefix.GasRecoveries).Count))

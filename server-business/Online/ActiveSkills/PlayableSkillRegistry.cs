@@ -2,12 +2,13 @@ using Jianxia2.BusinessHost.OrdinaryCombat;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
 // A closed registry, not generic skill admission. Old35 rows/profile/clock are
-// untouched. GS36 is the NEW receipt-backed local L1 lesson only.
+// untouched. GS36 L2 additionally requires the independent paid-upgrade receipt.
 internal static class PlayableSkillRegistry
 {
     internal static bool Owned(StoredActiveSkillOwner owner,int skill,int level) =>
         skill==35 && owner.Learned.GetValueOrDefault(35)?.EffectiveLevel==level ||
-        skill==36 && level==1 && owner.SecondLesson is not null && SecondCombatLessonPolicy.OwnershipValid(owner);
+        skill==36 && level is 1 or 2 && owner.SecondLesson is not null && SecondCombatLessonPolicy.OwnershipValid(owner) &&
+        (level==1||owner.Ordinary36Upgrade is not null);
     // Metadata selects only existing closed providers; ownership remains above.
     internal static int Child(int root)=>PlayableStageConfiguration.Current.FindRoot(root) is { ChildStage: >0 } entry
         ?entry.ChildStage:throw new InvalidDataException("playable_root_domain");
@@ -46,8 +47,8 @@ internal static class JiayeSource
     internal static LuohanNewClock Clock {get;}=new(){Version="new-jiaye-l1-clock-v1",FirstImpactMs=300,MainSpacingMs=500,ChildOneMainMs=600,ChildTwoMainMs=1400,CooldownMs=2000,FetterMs=2000,CancelOnMovement=true,CancelOnLogout=true};
     internal static LuohanSourceRow Row(int skill,int level)
     {
-        if(level!=1||skill is not(36 or 179 or 180))throw new InvalidDataException("jiaye_source_l1_domain");
+        if(level is not(1 or 2)||skill is not(36 or 179 or 180))throw new InvalidDataException("jiaye_source_l1_domain");
         if(skill==36)return ConfiguredRootStageScalars.Create(skill,level);
-        return ConfiguredExistingChildL1Parameters.Create(skill,level);
+        return level==1?ConfiguredExistingChildL1Parameters.Create(skill,level):ConfiguredJiayeLevelTwo.Create(skill,level);
     }
 }

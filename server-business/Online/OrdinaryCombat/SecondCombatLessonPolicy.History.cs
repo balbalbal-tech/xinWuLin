@@ -22,6 +22,7 @@ internal static partial class SecondCombatLessonPolicy
             .Concat(new[]{p.OrdinaryProgression?.AcceptedUnixMs??0,Quest283Transactions.Quest283SkillCompatibility.LatestQuestTime(p)});
         times=times.Concat((p.HeadgearFocus?.Receipts??[]).Select(x=>x.UnixMs));
         times=times.Concat(OrdinaryPractice.OrdinaryPracticePolicy.Times(p));
+        times=times.Append(p.Ordinary36Upgrade?.AcceptedUnixMs??0);
         return times.Max();
     }
     private static void Prefix<T>(IReadOnlyList<T> current,IReadOnlyList<T> before,string code)
@@ -38,6 +39,7 @@ internal static partial class SecondCombatLessonPolicy
     internal static void ValidatePlayerHistory(StoredAdventurePlayer p,StoredAdventurePlayer old,LearningActor actor,
         StoredActiveSkillOwner? owner,long learnedUnixMs,bool practiceAnchor=false)
     {
+        Ordinary36UpgradePolicy.RequireRetainedPrefix(p,old,actor.Revision,owner,learnedUnixMs);
         if(!practiceAnchor)OrdinaryPractice.OrdinaryPracticePolicy.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);
         Quest283Transactions.Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,old,actor.Revision,learnedUnixMs);
         HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);

@@ -52,6 +52,7 @@ internal sealed partial class ActiveSkillService
             SecondCombatLessonPolicy.OwnershipValid(s),"ordinary_lesson_receipt");
         SecondCombatLessonPolicy.Validate(state,id,s);
         Ordinary35UpgradePolicy.Validate(state,id,s);
+        Ordinary36UpgradePolicy.Validate(state,id,s);
         // Normal runtime never rewrites the player's admission identity/sect,
         // progression receipts or five attributes to match a mature QA profile.
     }

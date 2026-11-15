@@ -133,6 +133,8 @@ internal static class Quest283Policy
         foreach(var h in OrdinaryPractice.OrdinaryPracticePolicy.Deaths(p).Where(h=>h.ExpectedPlayerRevision>=accept.PlayerRevision))events.Add((checked(h.ExpectedPlayerRevision+1),h.ExperienceBefore,h.ExperienceAfter,0));
         if(p.Ordinary35Upgrade is{} upgrade&&upgrade.ExpectedPlayerRevision>=accept.PlayerRevision)
             events.Add((checked(upgrade.ExpectedPlayerRevision+1),upgrade.ExperienceBefore,upgrade.ExperienceAfter,0));
+        if(p.Ordinary36Upgrade is{} upgrade36&&upgrade36.ExpectedPlayerRevision>=accept.PlayerRevision)
+            events.Add((checked(upgrade36.ExpectedPlayerRevision+1),upgrade36.ExperienceBefore,upgrade36.ExperienceAfter,0));
         foreach (var g in (p.OrdinaryGrowth?.Receipts ?? []).Skip(accept.GrowthCount))
             events.Add((checked(g.ExpectedPlayerRevision + 1), null, null, g.Cost));
         foreach (var rabbit in p.NoviceHunting!.Rabbits.Where(r => r.DeathRevision > accept.PlayerRevision))
