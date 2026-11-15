@@ -74,7 +74,7 @@ public partial class BusinessMain
             ("active_skill",()=>_pendingActiveSkill=new("a",ActiveSkillOp.Cast,0,7,1,session,0,0,0,0,0,35)),
             
             ("training",()=>_pendingStarterTraining=new("t",StarterTrainingOp.Attack,0,7,1,session,0,0,0,0,"")),
-            ("hunting",()=>_pendingNoviceHunting=new("h",NoviceHuntingOp.Attack,0,7,1,session,0,0,0,0,""))})
+            ("hunting",()=>_pendingNoviceHunting=new("h",NoviceHuntingOp.Attack,0,7,1,session,0,0,0,0,"",Time.GetTicksMsec()))})
         {Setup();Intent();guard.Item2();ProcessNpcApproach();Check(_npcApproach is null&&_pendingStarterStory is null,"foreign_"+guard.Item1+"_cancels");}
         Setup();Intent();_pendingOrdinaryGrowth=new("poll",OrdinaryGrowthOp.StateRequest,0,0,7,1,new EmptyRequest(),0,0);
         ProcessNpcApproach();Check(_npcApproach is not null,"background_growth_poll_does_not_cancel_walk");

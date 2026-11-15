@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using Jianxia2.BusinessHost.OrdinaryPractice;
 using System.Security.Cryptography;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.StarterStory;
@@ -13,7 +14,7 @@ public sealed partial class BusinessServer
     private readonly Dictionary<long, NoviceHuntingSession> _noviceHuntingSessions = [];
     private sealed record NoviceHuntingSession(string Token, uint CharacterId, int Generation, long Revision,
         AdventurePosition Position, string MovementSession, long Started, long ExpiresUnixMs);
-    private static bool NoviceHuntingOpcode(ushort op) => op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup;
+    private static bool NoviceHuntingOpcode(ushort op) => op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup or OrdinaryPracticeOp.Begin;
     private bool NoviceHuntingEnabled => _starterStoryEnabled && _starterStory?.NoviceHuntingEnabled == true;
     private string? NoviceHuntingAdmission(StarterStoryCaller caller)
     {
@@ -37,13 +38,22 @@ public sealed partial class BusinessServer
             SendNoviceHuntingReply(peer, packet.Opcode, requestId, true, "", caller); return;
         }
         var command = (NoviceHuntingAttackRequest)request;
+        if((packet.Opcode==OrdinaryPracticeOp.Begin||_store.State.AdventurePlayers[caller!.CharacterId].OrdinaryPractice is not null)&&(command.Version!=1||!OrdinaryPracticePolicy.RequestValid(requestId)))
+        {SendNoviceHuntingReply(peer,packet.Opcode,requestId,false,"ordinary_practice_command_invalid",caller);return;}
+        // Durable receipt lookup precedes session expiry. A reconnect never creates a second life for the same accepted command.
+        if(TryReplayPractice(peer,caller!,packet.Opcode,requestId,command))return;
         code = NoviceHuntingSessionCode(peer, caller!, command.Session, command.ExpectedRevision);
         if (code is not null) { SendNoviceHuntingReply(peer, packet.Opcode, requestId, false, code, caller); return; }
         var player = _store.State.AdventurePlayers[caller!.CharacterId];
         long beforeRevision = player.Revision; var position = player.Position;
         StarterStory.StarterStoryReply result;NoviceHuntingRecovery? recovery=null;
-        if(packet.Opcode==NoviceHuntingOp.Attack&&_activeSkills?.HasPending(caller.CharacterId)==true)
+        if((packet.Opcode==NoviceHuntingOp.Attack||packet.Opcode==OrdinaryPracticeOp.Begin)&&_activeSkills?.HasPending(caller.CharacterId)==true)
             result=new(false,AllBusinessSaved,"active_cast_pending",null,[]);
+        else if(packet.Opcode==OrdinaryPracticeOp.Begin)
+            result=_starterStory!.BeginPractice(caller,requestId,command,_adventureMovement!.State(caller.CharacterId,peer.Id)!.Session);
+        else if(player.OrdinaryPractice is not null)
+            result=packet.Opcode==NoviceHuntingOp.Pickup?new(false,AllBusinessSaved,"ordinary_practice_no_loot",null,[]):
+                _starterStory!.AttackPractice(caller,requestId,command,_adventureMovement!.State(caller.CharacterId,peer.Id)!.Session);
         else if(packet.Opcode==NoviceHuntingOp.Attack&&player.NoviceHunting?.Combat is not null)
             (result,recovery)=AttackLiveRabbit(peer,caller,command);
         else result = packet.Opcode==NoviceHuntingOp.Pickup ? _starterStory!.PickupRabbit(caller,command.TargetId,command.TargetGeneration,command.ExpectedRevision) : _starterStory!.AttackRabbit(caller, command.TargetId, command.TargetGeneration, command.ExpectedRevision);

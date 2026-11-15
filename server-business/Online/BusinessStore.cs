@@ -224,6 +224,7 @@ internal sealed partial class BusinessStore:IDisposable
         OrdinaryStorage.OrdinaryStoragePolicy.Validate(s);
         Headgear.HeadgearPolicy.Validate(s);
         CombatSkillService.Validate(s);
+        OrdinaryPractice.OrdinaryPracticePolicy.Validate(s);
         ActiveSkillService.Validate(s);
         CombatTest.CombatTestService.Validate(s);
         CombatTestItems.CombatTestItemPolicy.Validate(s);

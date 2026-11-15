@@ -17,9 +17,9 @@ public partial class BusinessMain
     private sealed record NoviceHuntingSkillHandoff(long ActiveEpoch,long OrdinaryEpoch,uint Character,int Generation,string MovementSession,long BeforeRevision,long AfterRevision);
     private readonly SourceClickGesture _rabbitTrainingClick=new();
     private sealed record NoviceHuntingPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,
-        string MovementSession,long PositionRevision,long Revision,int TargetId,int TargetGeneration,string Session);
+        string MovementSession,long PositionRevision,long Revision,int TargetId,int TargetGeneration,string Session,ulong SentAtMs);
     internal Action<NoviceHuntingReply>? NoviceHuntingObservedForQa {get;set;}
-    private static bool IsNoviceHuntingOpcode(ushort op)=>op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup;
+    private static bool IsNoviceHuntingOpcode(ushort op)=>op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup or OrdinaryPracticeOp.Begin;
     private bool HasNoviceHuntingCapability=>_rabbitTrainingCapability is {} capability && capability.Connection==_connectionGeneration &&
         capability.Authentication==_authenticationGeneration && capability.Character==_selected && capability.Generation==_cachedBusinessState?.Generation;
     private bool CanSendNoviceHunting(ushort op)=>QuanzhouGameplayReady&&_inAdventure && _authenticated && !_leaving && _selected!=0 && _ui.Page=="adventure" &&
@@ -35,14 +35,16 @@ public partial class BusinessMain
         if(!IsNoviceHuntingOpcode(op))return;
         var m=_adventureMovement!;var attack=request as NoviceHuntingAttackRequest;
         _pendingNoviceHunting=new(id,op,_rabbitTrainingEpoch,_selected,_cachedBusinessState!.Generation,m.Session,m.PositionRevision,
-            _rabbitTrainingState?.Revision??0,attack?.TargetId??0,attack?.TargetGeneration??0,attack?.Session??"");
+            _rabbitTrainingState?.Revision??0,attack?.TargetId??0,attack?.TargetGeneration??0,attack?.Session??"",Time.GetTicksMsec());
     }
     private void RetireNoviceHunting()
     {
+        _ui?.ResetOrdinaryPracticeUi();_rabbitRecoveryMovementId="";
         InvalidateNoviceHunting();_rabbitTrainingState=null;_rabbitTrainingCapability=null;_rabbitTrainingNeedsRefresh=false;_rabbitTrainingNextRefreshMs=0;_adventure?.ClearNoviceHunting();
     }
     private void InvalidateNoviceHunting()
     {
+        _ui?.ResetOrdinaryPracticeUi();
         _rabbitTrainingEpoch++;_rabbitSkillHandoff=null;
         if(_pendingNoviceHunting is {} p)_pending.Remove(p.Id);
         _pendingNoviceHunting=null;_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();
@@ -106,7 +108,7 @@ public partial class BusinessMain
         var state=reply.State;bool ownAttackAdvance=false;
         if(state is not null)
         {
-            ownAttackAdvance=!changed && reply.Accepted && !reply.WasReplay && pending is {Opcode:NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup} &&
+            ownAttackAdvance=!changed && reply.Accepted && !reply.WasReplay && pending is {Opcode:NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup or OrdinaryPracticeOp.Begin} &&
                 pending.Revision<long.MaxValue && state.Revision==pending.Revision+1 && state.PositionRevision==state.Revision;
             bool committedSkillAdvance=changed&&_activeSkillState is {Saved:true} active&&active.PlayerRevision==state.Revision&&active.PositionRevision==state.PositionRevision&&
                 active.MovementSession==state.MovementSession&&state.PositionRevision==movement.PositionRevision+1;
@@ -137,7 +139,10 @@ public partial class BusinessMain
         if(state is not null)
         {
             _rabbitTrainingNextRefreshMs=0;
+            if((state.Practice?.Generation??1)!=(_rabbitTrainingState?.Practice?.Generation??1))
+            {_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();CancelOrdinaryTargetGesture();_ordinaryRabbitSelection=null;_ordinaryTargetSelected=false;_activeSkillReceipts.Clear();_adventure.SetOrdinaryActiveSkillSelection(false);}
             _rabbitTrainingState=state;
+            _ui.ObserveOrdinaryPractice(state,false,reply.Accepted?"":NoviceHuntingNotice(reply.Code));
             if(!WantedEnvelopeProbeOnly)_adventure.ApplyNoviceHunting(state,replayTarget);
             if(state.Adopted && !_ui.ModalOpen && _starterStoryReply?.State?.Tasks.Any(t=>t.TaskId==279&&t.Accepted&&!t.Completed)==true)_ui.SetAdventureNotice($"收集兔尾 · 已拾取 {state.Targets.Count(t=>t.PickedUp)}/5 · 临时规则：普通攻击最多10，间隔0.7秒；倒地后点击拾取");
         }
@@ -147,8 +152,21 @@ public partial class BusinessMain
     private bool activeRabbitAdmissionMismatch(NoviceHuntingState state)=>_activeSkillState is {} active&&!ActiveSkillEnvelope.AgreesWithHunting(active,state);
     private void ProcessNoviceHunting()
     {
+        if(!ProcessNoviceMovementRecovery())return;
+        ulong now=Time.GetTicksMsec();
+        if(_pendingNoviceHunting is{} pending&&now>=pending.SentAtMs&&now-pending.SentAtMs>=30000)
+        {
+            // An unknown mutation result is not a rejection. Retire only the local intent;
+            // a fresh read may discover its saved generation, but never resend Begin/Attack.
+            InvalidateNoviceHunting();_rabbitTrainingNeedsRefresh=HasNoviceHuntingCapability;
+            _rabbitTrainingNextRefreshMs=now+1000;RefreshNoviceMovementAfterUnknown();
+            _ui.SetAdventureNotice("兔子请求结果尚未确认，正在重新读取；不会自动重发开始或攻击");
+        }
         if(_rabbitTrainingState is {Adopted:true} s && s.Session.Length>0 && s.SessionExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())_rabbitTrainingNeedsRefresh=true;
-        if(_rabbitTrainingNeedsRefresh && _pendingNoviceHunting is null)RequestNoviceHuntingState();
+        if(_rabbitTrainingState?.Practice is{Generation:>1,CanBegin:false,Code:"ordinary_practice_round_wait",NextRoundUnixMs:>0} practice&&
+            practice.NextRoundUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&Time.GetTicksMsec()>=_rabbitTrainingNextRefreshMs)
+        {_rabbitTrainingNeedsRefresh=true;_rabbitTrainingNextRefreshMs=Time.GetTicksMsec();}
+        if(_rabbitTrainingNeedsRefresh && _pendingNoviceHunting is null){RequestNoviceHuntingState();_rabbitTrainingNextRefreshMs=Time.GetTicksMsec()+1000;}
     }
     private bool NoviceHuntingActionMatches(ActionResult result)=>_pendingNoviceHunting is {} p && p.Id==result.RequestId && p.Opcode==result.RequestOpcode && NoviceHuntingOwnerCurrent(p);
     private void NoviceHuntingActionFailure(ActionResult result)

@@ -43,6 +43,7 @@ public partial class BusinessMain : Node
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeAdventure(); InitializeFactionTravel(); InitializeQuest283();
         InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
+        _ui.OrdinaryPracticeBeginRequested+=BeginOrdinaryPractice;
         InitializeTraining();
         InitializeWanted();
         InitializeWantedTurnIn();

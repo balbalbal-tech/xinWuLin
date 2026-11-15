@@ -369,6 +369,7 @@ internal static class LiveRabbitPolicy
     private static void ValidateExperience(StoredAdventurePlayer p, StoredLiveRabbitCombat c)
     {
         var changes = new List<(long Revision, long? Before, long? After, long Cost)>();
+        foreach(var h in OrdinaryPractice.OrdinaryPracticePolicy.Deaths(p).Where(h=>h.ExpectedPlayerRevision>=c.PrefixPlayer.Revision))changes.Add((checked(h.ExpectedPlayerRevision+1),h.ExperienceBefore,h.ExperienceAfter,0));
         if(p.Ordinary35Upgrade is{} upgrade&&upgrade.ExpectedPlayerRevision>=c.PrefixPlayer.Revision)
             changes.Add((checked(upgrade.ExpectedPlayerRevision+1),upgrade.ExperienceBefore,upgrade.ExperienceAfter,0));
         foreach (var r in c.Receipts) changes.Add((r.Revisions.PlayerAfter, r.ExperienceBefore, r.ExperienceAfter, 0));

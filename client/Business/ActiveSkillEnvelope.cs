@@ -121,6 +121,8 @@ internal static class ActiveSkillEnvelope
         if(active.CharacterId!=hunting.CharacterId||active.Generation!=hunting.CharacterGeneration||active.MovementSession!=hunting.MovementSession||
             hunting.Admission279Revision>0&&active.RabbitTargets.Any(t=>t.RabbitTarget!.Admission279Revision!=hunting.Admission279Revision))return false;
         if(active.PlayerRevision!=hunting.Revision)return true;
+        if(hunting.Practice is{Generation:>1})return hunting.QuestCompleted&&active.PositionRevision==hunting.PositionRevision&&
+            active.RabbitTargets.All(t=>t.Generation==1&&t.Hp==0); // original domain remains dead; practice lives are not skill targets.
         return active.PositionRevision==hunting.PositionRevision&&active.RabbitTargets.All(t=>hunting.Targets.Any(r=>r.TargetId==t.EntityId&&r.Generation==t.Generation&&r.Hp==t.Hp));
     }
     private static bool RabbitStatusOnlyAdvance(ActiveSkillState current,ActiveSkillState previous)

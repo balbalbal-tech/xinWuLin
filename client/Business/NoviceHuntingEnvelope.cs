@@ -33,7 +33,8 @@ internal static class NoviceHuntingEnvelope
             var state = root.GetProperty("state");
             if (state.ValueKind != JsonValueKind.Null)
             {
-                if (!AdventureEnvelope.Object(state,"characterId","characterGeneration","revision","movementSession","positionRevision","session","sessionExpiresUnixMs","policyId","sourceCatalogSha256","adopted","questAccepted","questCompleted","attackDamage","attackCooldownMs","attackRange","serverUnixMs","nextAttackUnixMs","targets")&& !AdventureEnvelope.Object(state,"characterId","characterGeneration","revision","movementSession","positionRevision","session","sessionExpiresUnixMs","policyId","sourceCatalogSha256","adopted","questAccepted","questCompleted","attackDamage","attackCooldownMs","attackRange","serverUnixMs","nextAttackUnixMs","targets","damagePolicyId","combatPromotionRevision","admission279Revision")) return false;
+                if (!AdventureEnvelope.Object(state,"characterId","characterGeneration","revision","movementSession","positionRevision","session","sessionExpiresUnixMs","policyId","sourceCatalogSha256","adopted","questAccepted","questCompleted","attackDamage","attackCooldownMs","attackRange","serverUnixMs","nextAttackUnixMs","targets")&& !AdventureEnvelope.Object(state,"characterId","characterGeneration","revision","movementSession","positionRevision","session","sessionExpiresUnixMs","policyId","sourceCatalogSha256","adopted","questAccepted","questCompleted","attackDamage","attackCooldownMs","attackRange","serverUnixMs","nextAttackUnixMs","targets","damagePolicyId","combatPromotionRevision","admission279Revision")&& !AdventureEnvelope.Object(state,"characterId","characterGeneration","revision","movementSession","positionRevision","session","sessionExpiresUnixMs","policyId","sourceCatalogSha256","adopted","questAccepted","questCompleted","attackDamage","attackCooldownMs","attackRange","serverUnixMs","nextAttackUnixMs","targets","damagePolicyId","combatPromotionRevision","admission279Revision","practice")) return false;
+                if(state.TryGetProperty("practice",out var practice)&&!AdventureEnvelope.Object(practice,"version","policyId","generation","completedLives","nextRoundUnixMs","canBegin","code"))return false;
                 var targets = state.GetProperty("targets");
                 if (targets.ValueKind != JsonValueKind.Array || targets.GetArrayLength() > 10 || targets.EnumerateArray().Any(t =>
                     !AdventureEnvelope.Object(t,"targetId","generation","name","gsMap","clientMap","position","hp","maxHp","lootAvailable","pickedUp") ||
@@ -41,7 +42,7 @@ internal static class NoviceHuntingEnvelope
             }
             var parsed = packet.Json<NoviceHuntingReply>();
             if (parsed.Version != 1 || parsed.RequestId is null || parsed.RequestId.Length > 128 || parsed.Code is null || parsed.Code.Length > 256 ||
-                parsed.RequestOpcode is not (NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup or NoviceHuntingOp.Changed) ||
+                parsed.RequestOpcode is not (NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup or NoviceHuntingOp.Changed or OrdinaryPracticeOp.Begin) ||
                 parsed.Accepted && parsed.Recovery is null && (!parsed.Enabled || !parsed.Saved || parsed.State is null) || !parsed.Enabled && parsed.State is not null || parsed.State is { } s && !StateValid(s)) return false;
             if(parsed.Recovery is {} recovery)
             {
@@ -66,18 +67,27 @@ internal static class NoviceHuntingEnvelope
             s.AttackDamage!=10 || s.AttackCooldownMs!=700 || s.AttackRange!=1.5 || s.QuestAccepted&&s.QuestCompleted || s.Adopted!=(s.QuestAccepted||s.QuestCompleted)||s.Targets is null)return false;
         if(s.DamagePolicyId is null||s.Admission279Revision<0||s.Admission279Revision>s.Revision||
             (s.DamagePolicyId==""?s.CombatPromotionRevision!=0:s.DamagePolicyId!=DamagePolicy||!s.Adopted||s.Admission279Revision<=0||s.CombatPromotionRevision<=s.Admission279Revision||s.CombatPromotionRevision>s.Revision))return false;
-        if(!s.Adopted)return s.Targets.Count==0&&s.Session.Length==0;
+        if(!s.Adopted)return s.Targets.Count==0&&s.Session.Length==0&&s.Practice is null;
+        if(s.Practice is{} practice&&(practice.Version!=1||practice.PolicyId!="new-ordinary-basic-practice-rounds-v1"||practice.Generation is <1 or >129||practice.CompletedLives is <0 or >10||practice.NextRoundUnixMs<0||practice.Code is null||practice.Code.Length>128||practice.CanBegin!=(practice.Code.Length==0)||practice.Generation==1&&practice.CompletedLives!=0||practice.Generation>1&&(!s.QuestCompleted||practice.CompletedLives!=s.Targets.Count(t=>t.Hp==0))))return false;
         if(s.Targets.Count!=10||!s.Targets.Select(t=>t?.TargetId).Order().SequenceEqual(Enumerable.Range(1,10).Select(i=>(int?)i)))return false;
-        return s.Targets.All(t=>t is not null&&t.Generation==1&&t.Name=="小白兔"&&t.GsMap==100&&t.ClientMap==10025&&t.Position.IsFinite&&t.Position.Y==0&&Vec3.Distance(t.Position,Anchors[t.TargetId-1])<.00002f&&t.MaxHp==50&&(s.DamagePolicyId==DamagePolicy?t.Hp is >=0 and <=50:t.Hp is 0 or 10 or 20 or 30 or 40 or 50)&&(!t.LootAvailable||t.Hp==0&&!t.PickedUp)&&(!t.PickedUp||t.Hp==0));
+        return s.Targets.All(t=>t is not null&&t.Generation==(s.Practice?.Generation??1)&&t.Name==(s.Practice is{Generation:>1}?"练功兔（NEW）":"小白兔")&&t.GsMap==100&&t.ClientMap==10025&&t.Position.IsFinite&&t.Position.Y==0&&Vec3.Distance(t.Position,Anchors[t.TargetId-1])<.00002f&&t.MaxHp==50&&(s.DamagePolicyId==DamagePolicy?t.Hp is >=0 and <=50:t.Hp is 0 or 10 or 20 or 30 or 40 or 50)&&(s.Practice is not{Generation:>1}||!t.LootAvailable&&!t.PickedUp&&t.Hp%10==0)&&(!t.LootAvailable||t.Hp==0&&!t.PickedUp)&&(!t.PickedUp||t.Hp==0));
     }
     internal static bool SameAuthority(NoviceHuntingState a, NoviceHuntingState b) => WireJson.Encode(Stable(a)).SequenceEqual(WireJson.Encode(Stable(b)));
-    private static NoviceHuntingState Stable(NoviceHuntingState s) => s with { Session = "", SessionExpiresUnixMs = 0, ServerUnixMs = 0 };
+    private static NoviceHuntingState Stable(NoviceHuntingState s) => s with { Session = "", SessionExpiresUnixMs = 0, ServerUnixMs = 0,Practice=s.Practice is{} p?p with{CanBegin=false,Code=""}:null };
     internal static bool Follows(NoviceHuntingState next, NoviceHuntingState? previous, uint character, int generation) =>
         StateValid(next) && next.CharacterId == character && next.CharacterGeneration == generation && (previous is null ||
             next.Revision > previous.Revision && (!previous.Adopted || next.Adopted) && (!previous.QuestCompleted || next.QuestCompleted) &&
-                next.NextAttackUnixMs>=previous.NextAttackUnixMs &&
+                ((next.Practice?.Generation??1)>(previous.Practice?.Generation??1)||next.NextAttackUnixMs>=previous.NextAttackUnixMs) &&
                 (previous.Admission279Revision==0||next.Admission279Revision==previous.Admission279Revision)&&
                 (previous.DamagePolicyId==""||next.DamagePolicyId==previous.DamagePolicyId&&next.CombatPromotionRevision==previous.CombatPromotionRevision)&&
-                previous.Targets.All(t=>next.Targets.Any(n=>n.TargetId==t.TargetId && n.Generation==t.Generation && n.Position==t.Position && n.Hp<=t.Hp && (!t.PickedUp||n.PickedUp))) ||
+                TargetsFollow(next,previous) ||
             next.Revision == previous.Revision && SameAuthority(next,previous));
+    private static bool TargetsFollow(NoviceHuntingState next,NoviceHuntingState previous)
+    {
+        int before=previous.Practice?.Generation??1,after=next.Practice?.Generation??1;
+        if(after<before||after>before+1)return false;
+        if(after>before)return next.QuestCompleted&&previous.Targets.Count==10&&previous.Targets.All(t=>t.Hp==0)&&next.Targets.All(t=>t.Generation==after);
+        return previous.Targets.All(t=>next.Targets.Any(n=>n.TargetId==t.TargetId&&n.Generation==t.Generation&&n.Position==t.Position&&n.Hp<=t.Hp&&(!t.PickedUp||n.PickedUp)));
+    }
+
 }

@@ -130,6 +130,7 @@ internal static class Quest283Policy
     private static void ValidateExperienceTail(StoredAdventurePlayer p, Quest283ReceiptData accept, Quest283ReceiptData? finish)
     {
         List<(long Revision, long? Before, long? After, long Cost)> events = [];
+        foreach(var h in OrdinaryPractice.OrdinaryPracticePolicy.Deaths(p).Where(h=>h.ExpectedPlayerRevision>=accept.PlayerRevision))events.Add((checked(h.ExpectedPlayerRevision+1),h.ExperienceBefore,h.ExperienceAfter,0));
         if(p.Ordinary35Upgrade is{} upgrade&&upgrade.ExpectedPlayerRevision>=accept.PlayerRevision)
             events.Add((checked(upgrade.ExpectedPlayerRevision+1),upgrade.ExperienceBefore,upgrade.ExperienceAfter,0));
         foreach (var g in (p.OrdinaryGrowth?.Receipts ?? []).Skip(accept.GrowthCount))

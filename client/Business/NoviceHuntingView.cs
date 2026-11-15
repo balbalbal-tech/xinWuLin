@@ -18,6 +18,7 @@ internal partial class AdventureView
     internal void ApplyNoviceHunting(NoviceHuntingState state,int attackTarget=0)
     {
         if (_binding is null || state.CharacterId!=_binding.Character || state.CharacterGeneration!=_binding.Generation || state.MovementSession!=_binding.Session) return;
+        if(_rabbitTraining is{} previous&&(previous.Practice?.Generation??1)!=(state.Practice?.Generation??1))ClearNoviceHunting();
         _rabbitTraining=state;
         try { SyncNoviceHunting(attackTarget); }
         catch(Exception error)

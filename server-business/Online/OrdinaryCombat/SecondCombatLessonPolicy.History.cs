@@ -6,11 +6,11 @@ namespace Jianxia2.BusinessHost.OrdinaryCombat;
 
 internal static partial class SecondCombatLessonPolicy
 {
-    internal static long LatestRecordedTime(StoredAdventurePlayer p,StoredActiveSkillOwner owner)
+    internal static long LatestRecordedTime(StoredAdventurePlayer p,StoredActiveSkillOwner? owner)
     {
-        IEnumerable<long> times=new[]{p.CreatedUtc.ToUnixTimeMilliseconds(),owner.OrdinaryTraining?.LearnedUnixMs??0};
-        times=times.Concat(owner.Whole!.Casts.SelectMany(c=>c.Events.Select(e=>e.ServerTimeMs)))
-            .Concat(owner.Whole.TargetLifecycle.Select(x=>x.ServerTimeMs))
+        IEnumerable<long> times=new[]{p.CreatedUtc.ToUnixTimeMilliseconds(),owner?.OrdinaryTraining?.LearnedUnixMs??0};
+        times=times.Concat(owner?.Whole?.Casts.SelectMany(c=>c.Events.Select(e=>e.ServerTimeMs))??[])
+            .Concat(owner?.Whole?.TargetLifecycle.Select(x=>x.ServerTimeMs)??[])
             .Concat((p.OrdinaryGrowth?.Receipts??[]).SelectMany(x=>new[]{x.AcceptedUnixMs,x.Timer.CompletedUnixMs}))
             .Concat((p.OrdinaryCrafting?.Receipts??[]).SelectMany(x=>new[]{x.StartedUnixMs,x.TerminalUnixMs}))
             .Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.Times(p))
@@ -19,6 +19,7 @@ internal static partial class SecondCombatLessonPolicy
             .Concat((p.NoviceHunting?.Combat?.Receipts??[]).Select(x=>x.UnixMs))
             .Concat(new[]{p.OrdinaryProgression?.AcceptedUnixMs??0,Quest283Transactions.Quest283SkillCompatibility.LatestQuestTime(p)});
         times=times.Concat((p.HeadgearFocus?.Receipts??[]).Select(x=>x.UnixMs));
+        times=times.Concat(OrdinaryPractice.OrdinaryPracticePolicy.Times(p));
         return times.Max();
     }
     private static void Prefix<T>(IReadOnlyList<T> current,IReadOnlyList<T> before,string code)
@@ -33,8 +34,9 @@ internal static partial class SecondCombatLessonPolicy
     // reciprocal fences additionally establish that it is THIS current history's
     // prefix, rather than a different independently valid branch with new hashes.
     internal static void ValidatePlayerHistory(StoredAdventurePlayer p,StoredAdventurePlayer old,LearningActor actor,
-        StoredActiveSkillOwner owner,long learnedUnixMs)
+        StoredActiveSkillOwner? owner,long learnedUnixMs,bool practiceAnchor=false)
     {
+        if(!practiceAnchor)OrdinaryPractice.OrdinaryPracticePolicy.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);
         Quest283Transactions.Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,old,actor.Revision,learnedUnixMs);
         HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);
         Quest283Transactions.Quest283SkillCompatibility.RequireExperienceFromPrefix(p,old);
@@ -129,7 +131,7 @@ internal static partial class SecondCombatLessonPolicy
             {
                 if(previous?.Combat is null)Require(live.PromotionRevision>revision&&live.PrefixPlayer.Revision>revision,"live_promotion_after_lesson");
                 foreach(var x in live.Receipts.Skip(previous?.Combat?.Receipts.Count??0))
-                    Require(x.Revisions.PlayerBefore>revision&&x.Revisions.ActorBefore>actor.Revision&&x.Revisions.ActiveBefore>owner.Revision&&x.UnixMs>=learnedUnixMs,"live_receipt_after_lesson");
+                    Require(x.Revisions.PlayerBefore>revision&&x.Revisions.ActorBefore>actor.Revision&&x.Revisions.ActiveBefore>(owner?.Revision??0)&&x.UnixMs>=learnedUnixMs,"live_receipt_after_lesson");
             }
         }
     }

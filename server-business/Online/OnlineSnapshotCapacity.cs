@@ -54,6 +54,10 @@ internal static class OnlineSnapshotCapacity
     internal static bool CanAdmitActiveSkill(OnlineState state,int growthBytes,int additionalReserve=0) =>
         ActiveSkillSegmentProtectedBytes(state)+growthBytes+additionalReserve<=2*1024*1024;
 
+    internal static long PracticeReserveBytes(OnlineState state)=>checked(state.AdventurePlayers.Values.Sum(p=>
+        (long)OrdinaryPractice.OrdinaryPracticePolicy.RemainingCommands(p)*OrdinaryPractice.OrdinaryPracticePolicy.HitReserveBytes));
+    // A positive actor.Revision+1 adds at most one decimal character. Each committed hit spends one unit.
+    internal static long PracticeActorReserveBytes(OnlineState state)=>state.AdventurePlayers.Values.Sum(p=>(long)OrdinaryPractice.OrdinaryPracticePolicy.RemainingCommands(p));
     internal static int Bytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json).Length;
 
     internal static bool CanAdmit(OnlineState state, int growthBytes, int retiredBytes = 0,
@@ -62,17 +66,24 @@ internal static class OnlineSnapshotCapacity
         if (growthBytes < 0) throw new ArgumentOutOfRangeException(nameof(growthBytes));
         return (long)Bytes(state) - retiredBytes + growthBytes +
             LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
-            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) + WarrantReserveBytes(state) + RecoveryReserveBytes(state, spendingLifecycle) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + CombatTest.CombatTestService.ReturnReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) <= MaximumBytes;
+            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) + WarrantReserveBytes(state) + RecoveryReserveBytes(state, spendingLifecycle) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + PracticeReserveBytes(state) + CombatTest.CombatTestService.ReturnReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) <= MaximumBytes;
     }
 
     internal static bool CanAdmitActor(OnlineState state, int growthBytes,
         uint? spendingLifecycle = null, bool addsLifecycleReservation = false) =>
         (long)NpcLearningService.ActorDataBytes(state.Gameplay) + growthBytes + CombatTest.CombatTestService.ReturnActorReserveBytes(state) +
         LifecycleReserveBytes(state, WantedTurnInService.ActorGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
-        (long)state.WantedRecoveries.Values.Count(p => WantedRecoveryService.Pending(p.Receipt)) * 1024 + (long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * 1024 + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) / 16 <= NpcLearningService.MaximumActorDataBytes;
+        (long)state.WantedRecoveries.Values.Count(p => WantedRecoveryService.Pending(p.Receipt)) * 1024 + (long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * 1024 + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) / 16 + PracticeActorReserveBytes(state) <= NpcLearningService.MaximumActorDataBytes;
 
     internal static string? NpcAdmission(OnlineState state, string entry)
     {
+        // The fixed learning/transfer source entry changes an actor revision at most three times.
+        // Its mutations precede Save, so protect the admitted training tail BEFORE entering Lua.
+        foreach(var p in state.AdventurePlayers.Values.Where(p=>OrdinaryPractice.OrdinaryPracticePolicy.RemainingCommands(p)>0))
+        {
+            int reserved=OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(p)+FactionTravel.FactionTravelPolicy.ReservedRevisions(p);
+            if(state.Gameplay.Actors[p.CharacterId].Revision>long.MaxValue-reserved-3)return "ordinary_practice_revision_reserved";
+        }
         if (!CanAdmitActor(state, entry == "wanted-recovery" ? 0 : NpcLearningService.ActorGrowthReserveBytes)) return "actor_data_budget_exceeded";
         return CanAdmit(state, entry == "server-position" ? WantedMapEntryPersistence.MovementSnapshotReserveBytes : entry == "wanted-warrant" ? WantedWarrantService.SnapshotGrowthReserveBytes : entry == "wanted-recovery" ? 0 : NpcEntryGrowthBytes)
             ? null : "online_snapshot_budget";
@@ -83,12 +94,12 @@ internal static class OnlineSnapshotCapacity
     internal static bool CanCommitStaged(OnlineState state, long previousProtectedBytes)
     {
         int bytes = Bytes(state);
-        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + CombatTest.CombatTestService.ReturnReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state));
+        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + PracticeReserveBytes(state) + CombatTest.CombatTestService.ReturnReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state));
         return bytes <= MaximumBytes && (protectedBytes <= MaximumBytes || protectedBytes <= previousProtectedBytes);
     }
 
     internal static long ProtectedBytes(OnlineState state) => Bytes(state) +
-        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + CombatTest.CombatTestService.ReturnReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state));
+        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + PracticeReserveBytes(state) + CombatTest.CombatTestService.ReturnReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state));
 
     internal static void RequireImportRoom(OnlineState state)
     {

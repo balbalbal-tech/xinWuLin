@@ -3,6 +3,7 @@ public static class NoviceHuntingOp { public const ushort StateRequest=2160,Atta
 public sealed record NoviceHuntingAttackRequest:Versioned { public string Session {get;init;}=""; public long ExpectedRevision {get;init;} public int TargetId {get;init;} public int TargetGeneration {get;init;} }
 public sealed record NoviceHuntingTarget(int TargetId,int Generation,string Name,int GsMap,int ClientMap,Vec3 Position,int Hp,int MaxHp,bool LootAvailable,bool PickedUp);
 public sealed record NoviceHuntingState {
+ [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public OrdinaryPracticeState? Practice {get;init;}
  public uint CharacterId {get;init;} public int CharacterGeneration {get;init;} public long Revision {get;init;} public long PositionRevision {get;init;}
  public string MovementSession {get;init;}=""; public string Session {get;init;}=""; public long SessionExpiresUnixMs {get;init;}
  public string DamagePolicyId {get;init;}=""; public long CombatPromotionRevision {get;init;} public long Admission279Revision {get;init;}
