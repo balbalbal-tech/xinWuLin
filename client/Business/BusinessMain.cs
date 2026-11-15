@@ -93,8 +93,9 @@ public partial class BusinessMain : Node
     {
         if (MobileBootstrapEnabled) { MobileOnRequest(opcode, request); return; }
         if (!_authenticated || _leaving || request is not Versioned value) return;
-        if (value is CharacterSelectRequest)
+        if (value is CharacterSelectRequest selectionRetry)
         {
+            if (RetryExpiredAdventureRead(selectionRetry.CharacterId)) return;
             if (_pendingSelection is not null || _selected != 0) return;
             RetireAdventure();
         }
@@ -213,7 +214,7 @@ public partial class BusinessMain : Node
         CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message);
     }
 
-    private void RetireUnknownLegacyMove(GameConnection expected,long connection,long authentication)
+    private void RetireUnknownLegacyMove(GameConnection expected,long connection,long authentication,bool stopping=false)
     {
         if(!ReferenceEquals(_connection,expected)||_connectionGeneration!=connection||_authenticationGeneration!=authentication)return;
         // Publish a fresh disconnected owner before any UI retirement callbacks.
@@ -233,7 +234,9 @@ public partial class BusinessMain : Node
         _station?.Clear(false);if(!Current())return;_stationClick.Cancel();
         _authPending=false;
         _ui.ResetBusinessUi();if(!Current())return;
-        _ui.ShowBusinessLogin("行走请求结果未知，已退出当前连接。请手动重新登录核对位置；未自动重发行走，也不代表服务器已停止。");
+        _ui.ShowBusinessLogin(stopping
+            ? "停止请求结果未知，已退出当前连接。请手动重新登录核对位置；未重发停止，也不代表服务器已停止。"
+            : "行走请求结果未知，已退出当前连接。请手动重新登录核对位置；未自动重发行走，也不代表服务器已停止。");
     }
 
     public override void _Process(double delta)

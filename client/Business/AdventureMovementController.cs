@@ -9,6 +9,7 @@ public partial class BusinessMain
     private readonly SourceClickGesture _adventureClick = new();
     private AdventureMovementState? _adventureMovement;
     private AdventureMovementPending? _pendingAdventureMovement;
+    private AdventureMovementPending? _expiredAdventureRead;
     private long _adventureEpoch, _adventureSequence;
     private bool _inAdventure, _adventureStopQueued;
     private sealed record AdventureMovementPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation, string Session, long SentMs=0, long Connection=0, long Authentication=0, Jianxia2.Client.Networking.GameConnection? Transport=null);
@@ -29,7 +30,7 @@ public partial class BusinessMain
         RetireOrdinaryCombat(); RetireStarterStory(); RetireStarterTraining(); RetireNoviceHunting(); RetireCombatSkills(); CloseActiveSkills(); RetireOrdinaryGrowth();
         _adventureEpoch++; _inAdventure = false; RetireAdventureWorld();
         if (_pendingAdventureMovement is { } pending) _pending.Remove(pending.Id);
-        _pendingAdventureMovement = null; _adventureMovement = null; _adventureSequence = 0;
+        _pendingAdventureMovement = null; _expiredAdventureRead = null; _adventureMovement = null; _adventureSequence = 0;
         _adventureStopQueued = false;
         _adventureClick.Cancel(); _adventure?.Clear(false); _ui?.ResetAdventureWorld();
     }
@@ -41,23 +42,43 @@ public partial class BusinessMain
     {
         if (!IsAdventureMovementOpcode(opcode)) return;
         if (opcode == AdventureMovementOp.Move) { InvalidateOrdinaryCombat(); CloseStarterStory(); InvalidateStarterTraining(); InvalidateNoviceHunting(); CloseActiveSkills(); }
+        if (opcode == AdventureMovementOp.StateRequest) _expiredAdventureRead = null;
         _pendingAdventureMovement = new(id, opcode, _adventureEpoch, _selected, _cachedBusinessState!.Generation, _adventureMovement?.Session ?? "",System.Environment.TickCount64,_connectionGeneration,_authenticationGeneration,_connection);
     }
     // A live control heartbeat does not acknowledge a gameplay Move. Never replay
     // an unknown command or infer that a later World snapshot cancelled it.
     private bool ProcessLegacyMoveDeadline()
     {
-        if(_pendingAdventureMovement is not {Opcode:AdventureMovementOp.Move,Transport:not null} pending||
+        if(_pendingAdventureMovement is not {Transport:not null} pending||
             pending.Epoch!=_adventureEpoch||pending.Character!=_selected||pending.Generation!=_cachedBusinessState?.Generation||
             pending.Connection!=_connectionGeneration||pending.Authentication!=_authenticationGeneration||
             !ReferenceEquals(pending.Transport,_connection))return true;
         long now=System.Environment.TickCount64;
         if(now<pending.SentMs||now-pending.SentMs<30000)return true;
-        RetireUnknownLegacyMove(pending.Transport,pending.Connection,pending.Authentication);
+        if(pending.Opcode==AdventureMovementOp.StateRequest)
+        {
+            _pending.Remove(pending.Id);_pendingAdventureMovement=null;
+            _expiredAdventureRead=pending; // Blocks passive ActorObserved polling until explicit retry.
+            _ui.SetStatus(_ui.Page=="characters"
+                ? "行走状态读取超时，尚未进入地图。请再次点击同一角色的进入游戏，仅重新读取状态。"
+                : "行走状态读取超时，尚未恢复操作资格。请手动重新登录核对。",true);
+            return false;
+        }
+        RetireUnknownLegacyMove(pending.Transport,pending.Connection,pending.Authentication,pending.Opcode==AdventureMovementOp.Stop);
         return false; // No continuation of this frame's old owner, even after UI reentry.
     }
     private void RequestAdventureMovementState()
-    { if (CanSendAdventureMovement(AdventureMovementOp.StateRequest)) Send(AdventureMovementOp.StateRequest, new EmptyRequest()); }
+    { if (_expiredAdventureRead is null && CanSendAdventureMovement(AdventureMovementOp.StateRequest)) Send(AdventureMovementOp.StateRequest, new EmptyRequest()); }
+    private bool RetryExpiredAdventureRead(uint character)
+    {
+        if(_expiredAdventureRead is not { } read||_ui.Page!="characters"||_inAdventure||
+            character!=_selected||read.Character!=character||read.Generation!=_cachedBusinessState?.Generation||
+            read.Epoch!=_adventureEpoch||read.Connection!=_connectionGeneration||read.Authentication!=_authenticationGeneration||
+            !ReferenceEquals(read.Transport,_connection)||!CanSendAdventureMovement(AdventureMovementOp.StateRequest))return false;
+        // Send/Track must actually admit a new request before clearing the retry marker.
+        Send(AdventureMovementOp.StateRequest,new EmptyRequest());
+        return true;
+    }
     internal Action<AdventureMoveRequest>? AdventureMoveRequestedForQa { get; set; }
     private void MoveAdventure(Vec3 destination)
     {
