@@ -68,6 +68,9 @@ public partial class ConfiguredWorldMapView
                 var down=new Button{Name="WorldMapWaypointDown_"+number,Text="下移",Disabled=i==points.Count-1};row.AddChild(down);
                 if(!CurrentPlan()||revision!=rowsGeneration||!Live(row)||!Live(down))return;
                 up.TooltipText=down.TooltipText="只调整本地参考顺序和编号，不自动步行。";
+                var update=new Button{Name="WorldMapWaypointUpdate_"+number,Text="更新坐标",
+                    TooltipText="用当前X/Z输入替换此本地路点，保留顺序；不发送步行。"};row.AddChild(update);
+                if(!CurrentPlan()||revision!=rowsGeneration||!Live(row)||!Live(update))return;
                 bool CurrentRow(Button sender)=>revision==rowsGeneration&&Sender(sender)&&Live(row)&&
                     ReferenceEquals(row.GetParent(),rows)&&ReferenceEquals(sender.GetParent(),row)&&
                     points.Any(p=>ReferenceEquals(p,point));
@@ -90,6 +93,17 @@ public partial class ConfiguredWorldMapView
                     zInput.Text=point.Z.ToString("R",CultureInfo.InvariantCulture);
                     if(!CurrentRow(choose))return;
                     disarm();notice.Text=$"已填入路点 {number}；尚未发送步行请求。";
+                };
+                update.Pressed+=()=>
+                {
+                    if(!CurrentRow(update))return;
+                    if(!CoordinateNumber(xInput.Text,out double x)||!CoordinateNumber(zInput.Text,out double z)||
+                        x<map.MinX||x>map.MaxX||z<map.MinZ||z>map.MaxZ)
+                    {notice.Text="请先输入当前地图范围内的有限坐标；原路点未更改。";return;}
+                    int index=points.FindIndex(p=>ReferenceEquals(p,point));
+                    if(index<0)return;
+                    points[index]=new(x,z); // New identity retires this point's old callbacks; order is unchanged.
+                    Refresh();
                 };
                 remove.Pressed+=()=>
                 {
