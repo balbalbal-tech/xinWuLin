@@ -105,6 +105,7 @@ public partial class GameUi
             !(cell.Warehouse?context.Stored:context.Depositable).Contains(item))return;
         if(!StorageSelectionPanelCurrent(_storagePanel)||!_storageCells.Contains(cell)||
             !GodotObject.IsInstanceValid(cell.Button)||cell.Button.IsQueuedForDeletion()||cell.Button.Disabled)return;
+        _bandageDiscardArmed=null;
         _storageSelection=OrdinaryStorageSelection.Capture(context,item,!cell.Warehouse,_storageBagPage,epoch);
         ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice);
     }
@@ -151,7 +152,7 @@ public partial class GameUi
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
                 TextIn(cell.Root,"$num",item.Quantity.ToString());VisibleIn(cell.Root,"$num",item.Quantity>1);}
         }
-        RefreshStorageSelection();RefreshStorageSearch();
+        RefreshStorageSelection();RefreshStorageSearch();RefreshBandageDiscard();
     }
     private static string? StorageVerifiedIcon(OrdinaryStorageItem item)=>(item.Genre,item.Detail,item.Particular,item.SourceCatalogSha256) switch
     {
@@ -172,7 +173,7 @@ public partial class GameUi
     public void ResetOrdinaryStorage()
     {
         bool previous=_storageRendering;_storageRendering=true;
-        try{_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
+        try{_bandageDiscardButton=null;_bandageDiscardArmed=null;_bandageDiscardUnknown=false;_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
         finally{_storageRendering=previous;}
     }
 }

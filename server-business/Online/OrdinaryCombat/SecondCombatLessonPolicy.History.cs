@@ -80,6 +80,7 @@ internal static partial class SecondCombatLessonPolicy
             Require(receipt.ExpectedPlayerRevision>revision&&receipt.ExpectedActorRevision>actor.Revision&&receipt.StartedUnixMs>=learnedUnixMs,"craft_after_lesson");
         foreach(var rest in (p.OrdinaryCrafting?.RestReceipts??[]).Skip(old.OrdinaryCrafting?.RestReceipts?.Count??0))
             Require(rest.Start.PlayerRevision>revision&&rest.Start.ActorRevision>actor.Revision&&rest.StartedUtcMs>=learnedUnixMs,"rest_after_lesson");
+        OrdinaryStorage.OrdinaryBandageDiscardPolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
         OrdinaryStorage.OrdinaryBagMovePolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
         if(old.OrdinaryStorage is{} previousStorage)
         {

@@ -32,6 +32,8 @@ internal static class OrdinaryStorageEnvelope
         if(state.TryGetProperty("bagMoveRevision",out _))keys=[..keys,"bagMoveRevision"];
         if(state.TryGetProperty("bagMoveEnabled",out _))keys=[..keys,"bagMoveEnabled"];
         if(state.TryGetProperty("bagMoveEligibleInstances",out _))keys=[..keys,"bagMoveEligibleInstances"];
+        if(state.TryGetProperty("bandageDiscardRevision",out _))keys=[..keys,"bandageDiscardRevision"];
+        if(state.TryGetProperty("bandageDiscardEligibleInstances",out _))keys=[..keys,"bandageDiscardEligibleInstances"];
         if(!AdventureEnvelope.Object(state,keys))return false;
         foreach(string key in new[]{"stored","depositable","bagItems"})
         {
@@ -44,6 +46,8 @@ internal static class OrdinaryStorageEnvelope
     }
     internal static bool Valid(OrdinaryStorageState s)=>s.CharacterId>0&&s.Generation>0&&s.ActorRevision>0&&s.PlayerRevision>0&&
         s.PolicyId==Policy&&s.Session is {Length:32}&&s.Session.All(c=>char.IsAsciiHexDigit(c)&&!char.IsAsciiLetterUpper(c))&&
+        s.BandageDiscardRevision is >=0 and <=OrdinaryBandageDiscardRules.MaximumReceipts&&s.BandageDiscardEligibleInstances is {Count:<=64}&&
+        s.BandageDiscardEligibleInstances.Distinct().Count()==s.BandageDiscardEligibleInstances.Count&&s.BandageDiscardEligibleInstances.All(id=>s.Depositable.Any(i=>i.InstanceId==id&&i.Quantity==1&&i.Genre==1&&i.Detail==0&&i.Particular==1))&&
         s.BagMoveEligibleInstances is{Count:<=64}&&s.BagMoveEligibleInstances.Distinct().Count()==s.BagMoveEligibleInstances.Count&&s.BagMoveEligibleInstances.All(id=>s.Depositable.Any(i=>i.InstanceId==id))&&s.BagMoveRevision is >=0 and <=OrdinaryBagMoveRules.MaximumReceipts&&s.Capacity==24&&s.Unlocked&&s.Stored is {Count:<=24}&&s.Depositable is {Count:<=64}&&s.BagItems is {Count:<=64}&&
         s.Stored.All(i=>ItemValid(i)&&i.Slot<24&&i.Quantity==1)&&s.BagItems.All(ItemValid)&&
         s.Depositable.All(i=>ItemValid(i)&&i.Quantity==1&&s.BagItems.Contains(i))&&
@@ -53,6 +57,7 @@ internal static class OrdinaryStorageEnvelope
     private static bool ItemValid(OrdinaryStorageItem? item)=>item is {InstanceId:>0,Generation:1,Name.Length:>0 and <=256,Slot:>=0 and <64,Weight:>=0,Genre:>=0,Detail:>=0,Particular:>0,Quantity:>0,SourceCatalogSha256.Length:64}&&
         item.SourceCatalogSha256.All(c=>char.IsAsciiHexDigit(c)&&!char.IsAsciiLetterUpper(c));
     internal static bool SameContents(OrdinaryStorageState a,OrdinaryStorageState b)=>
+        a.BandageDiscardRevision==b.BandageDiscardRevision&&a.BandageDiscardEligibleInstances.Order().SequenceEqual(b.BandageDiscardEligibleInstances.Order())&&
         a.BagMoveEligibleInstances.Order().SequenceEqual(b.BagMoveEligibleInstances.Order())&&a.BagMoveEnabled==b.BagMoveEnabled&&a.BagMoveRevision==b.BagMoveRevision&&a.Capacity==b.Capacity&&a.Unlocked==b.Unlocked&&a.PolicyId==b.PolicyId&&
         a.Stored.OrderBy(i=>i.Slot).SequenceEqual(b.Stored.OrderBy(i=>i.Slot))&&a.Depositable.OrderBy(i=>i.Slot).SequenceEqual(b.Depositable.OrderBy(i=>i.Slot))&&a.BagItems.OrderBy(i=>i.Slot).SequenceEqual(b.BagItems.OrderBy(i=>i.Slot));
 }

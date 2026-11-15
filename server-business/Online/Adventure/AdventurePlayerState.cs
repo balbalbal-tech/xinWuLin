@@ -20,6 +20,8 @@ internal readonly record struct AdventurePosition(
 internal sealed class StoredAdventurePlayer
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryStorage.StoredBandageDiscards? BandageDiscards {get;set;}
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryPractice.StoredOrdinaryPractice? OrdinaryPractice { get; set; }
     [JsonRequired] public uint CharacterId { get; set; }
     [JsonRequired] public int CharacterGeneration { get; set; }

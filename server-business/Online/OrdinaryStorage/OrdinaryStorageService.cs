@@ -35,7 +35,7 @@ internal sealed partial class OrdinaryStorageService
         return new(c.CharacterId,c.Generation,a.Revision,p.Revision,OrdinaryStoragePolicy.Id,session.Token,24,true,
             (p.Inventory.StorageSlots??[]).Select((id,slot)=>(id,slot)).Where(x=>x.id!=0).Select(x=>Item(x.id,x.slot)).ToArray(),
             p.Inventory.BagSlots.Select((id,slot)=>(id,slot)).Where(x=>x.id!=0&&OrdinaryStoragePolicy.Admitted(p,p.Inventory.Items[x.id])).Select(x=>Item(x.id,x.slot)).ToArray())
-            {BagMoveEligibleInstances=OrdinaryBagMovePolicy.OrdinaryOwner(state,p)?OrdinaryBagMoveReplay.Ready(p).Order().ToArray():[],BagMoveEnabled=OrdinaryBagMovePolicy.OrdinaryOwner(state,p),BagMoveRevision=p.OrdinaryStorage?.BagMoves?.Receipts.Count??0,BagItems=p.Inventory.BagSlots.Select((id,slot)=>(id,slot)).Where(x=>x.id!=0).Select(x=>Item(x.id,x.slot)).ToArray()};
+            {BandageDiscardRevision=p.BandageDiscards?.Receipts.Count??0,BandageDiscardEligibleInstances=OrdinaryBagMovePolicy.OrdinaryOwner(state,p)?p.Inventory.BagSlots.Where(id=>id!=0&&OrdinaryBandageDiscardPolicy.Eligible(p,id)).ToArray():[],BagMoveEligibleInstances=OrdinaryBagMovePolicy.OrdinaryOwner(state,p)?OrdinaryBagMoveReplay.Ready(p).Order().ToArray():[],BagMoveEnabled=OrdinaryBagMovePolicy.OrdinaryOwner(state,p),BagMoveRevision=p.OrdinaryStorage?.BagMoves?.Receipts.Count??0,BagItems=p.Inventory.BagSlots.Select((id,slot)=>(id,slot)).Where(x=>x.id!=0).Select(x=>Item(x.id,x.slot)).ToArray()};
     }
     internal StorageResult Transfer(StorageCaller c,OrdinaryStorageRequest q)
     {
@@ -43,6 +43,7 @@ internal sealed partial class OrdinaryStorageService
         if(!OrdinaryCraftingPolicy.RequestValid(q.RequestId)||q.Generation!=c.Generation||q.Quantity!=1||q.ItemGeneration!=1||q.InstanceId<1||q.ExpectedActorRevision<1||q.ExpectedPlayerRevision<1)return Reject("storage_request_invalid");
         code=Gate(c,held);if(code.Length!=0){Invalidate(c.OwnerToken);return Reject(code);}
         if(held.OrdinaryStorage?.BagMoves?.Receipts.Any(r=>r.RequestId==q.RequestId)==true)return Reject("storage_request_id_conflict");
+        if(held.BandageDiscards?.Receipts.Any(r=>r.RequestId==q.RequestId)==true)return Reject("storage_request_id_conflict");
         var prior=held.OrdinaryStorage?.Receipts.SingleOrDefault(r=>r.RequestId==q.RequestId);
         if(prior is not null)
         {

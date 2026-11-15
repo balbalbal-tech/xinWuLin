@@ -15,6 +15,7 @@ internal sealed partial class OrdinaryStorageService
         var q=request.Command;
         if(!OrdinaryCraftingPolicy.RequestValid(request.RequestId)||!OrdinaryBagMoveRules.Shape(q)||q.Generation!=c.Generation)return Deny("bag_move_invalid");
         code=Gate(c,held);if(code.Length!=0)return Deny(code);
+        if(held.BandageDiscards?.Receipts.Any(r=>r.RequestId==request.RequestId)==true)return Deny("bag_move_id_conflict");
         var prior=held.OrdinaryStorage?.BagMoves?.Receipts.SingleOrDefault(r=>r.RequestId==request.RequestId);
         if(prior is not null)
         {

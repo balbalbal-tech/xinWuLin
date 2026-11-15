@@ -12,9 +12,11 @@ public partial class BusinessMain
     private ulong _storageNextRefresh;
     private sealed record StoragePending(string Id,ushort Opcode,long Epoch,long Connection,long Authentication,uint Character,int Generation,Versioned Request,ulong Sent);
     internal Action<OrdinaryStorageReply>? OrdinaryStorageObservedForQa{get;set;}
-    private static bool IsOrdinaryStorageRequest(ushort op)=>op is OrdinaryStorageOp.Open or OrdinaryStorageOp.Transfer or OrdinaryBagMoveOp.Move;
+    private static bool IsOrdinaryStorageRequest(ushort op)=>op is OrdinaryStorageOp.Open or OrdinaryStorageOp.Transfer or OrdinaryBagMoveOp.Move or OrdinaryBandageDiscardOp.Discard;
     private void InitializeOrdinaryStorage()
     {
+        _ui.OrdinaryBandageDiscardRequested+=DiscardOrdinaryBandage;
+        _ui.OrdinaryBandageDiscardCheckRequested+=RetryOrdinaryBandageDiscard;
         _ui.OrdinaryBagMoveRequested+=MoveOrdinaryBag;
         _ui.OrdinaryStorageOpenRequested+=OpenOrdinaryStorage;
         _ui.OrdinaryStorageTransferRequested+=TransferOrdinaryStorage;
@@ -54,7 +56,7 @@ public partial class BusinessMain
     }
     private void TransferOrdinaryStorage(OrdinaryStorageState context,OrdinaryStorageItem item,bool deposit)
     {
-        if(BagMoveUnresolved||!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||!ReferenceEquals(context,_ordinaryStorageState)||_pendingOrdinaryStorage is not null||
+        if(BandageDiscardUnresolved||BagMoveUnresolved||!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||!ReferenceEquals(context,_ordinaryStorageState)||_pendingOrdinaryStorage is not null||
             _pending.Count>=32||StorageForeignBusy||item.Quantity!=1||
             !(deposit?context.Depositable:context.Stored).Contains(item))return;
         QueueOrdinaryStorage(OrdinaryStorageOp.Transfer,new OrdinaryStorageRequest{RequestId=Guid.NewGuid().ToString("N"),Session=context.Session,
@@ -67,7 +69,11 @@ public partial class BusinessMain
         if(!_connection.Connected){ConnectionLost();return;}
         _pendingOrdinaryStorage=new(request.RequestId,op,_storageEpoch,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,request,Time.GetTicksMsec());
         _pending.Add(request.RequestId,new(op,_connectionGeneration,_authenticationGeneration,_selected));
-        _storageNotice="等待服务器确认…";RefreshOrdinaryStorage();_=_connection.SendAsync(op,request);
+        var pending=_pendingOrdinaryStorage;var connection=_connection;
+        _storageNotice="等待服务器确认…";RefreshOrdinaryStorage();
+        if(pending is null||!ReferenceEquals(pending,_pendingOrdinaryStorage)||!ReferenceEquals(connection,_connection)||!connection.Connected||
+           !StorageCurrent(pending)||!_pending.ContainsKey(request.RequestId))return;
+        _=connection.SendAsync(op,request);
     }
     private void HandleOrdinaryStoragePacket(Packet packet)
     {
@@ -90,7 +96,12 @@ public partial class BusinessMain
         OrdinaryStorageObservedForQa?.Invoke(reply);RefreshOrdinaryStorage();
         if(reply.Accepted&&reply.RequestOpcode==OrdinaryStorageOp.Transfer)InvalidateOrdinaryGrowthConditions();
     }
-    private void RefreshOrdinaryStorage()=>_ui.ShowOrdinaryStorage(_ordinaryStorageState,_pendingOrdinaryStorage is not null||StorageForeignBusy||BagMoveUnresolved,StorageFresh&&StorageContact&&_pending.Count<32,_storageNotice);
+    private void RefreshOrdinaryStorage()
+    {
+        long epoch=_storageEpoch;
+        _ui.ShowOrdinaryStorage(_ordinaryStorageState,_pendingOrdinaryStorage is not null||StorageForeignBusy||BagMoveUnresolved||BandageDiscardUnresolved,StorageFresh&&StorageContact&&_pending.Count<32,_storageNotice);
+        if(epoch==_storageEpoch&&_storageOpen)_ui.ShowBandageDiscardCheck(BandageDiscardUnresolved,_pendingOrdinaryStorage is null&&StorageOwner&&StorageContact&&StoragePositionCurrent&&!StorageForeignBusy&&_pending.Count<32);
+    }
     private void ProcessOrdinaryStorage()
     {
         if (!LegacyGameplayEnabled) return;
@@ -100,6 +111,8 @@ public partial class BusinessMain
         if(_pendingOrdinaryStorage is {} p)
         {
             if(!StorageCurrent(p)){RetireOrdinaryStorage();return;}
+            if(p.Opcode==OrdinaryBandageDiscardOp.Discard&&now-p.Sent>=4000)
+            {_pending.Remove(p.Id);_pendingOrdinaryStorage=null;_storageConfirmed=false;_storageNotice="丢弃结果未知，请手动核实原操作";RefreshOrdinaryStorage();return;}
             if(now-p.Sent>=4000&&_connection.Connected){_pendingOrdinaryStorage=p with{Sent=now};_=_connection.SendAsync(p.Opcode,p.Request);}
         }
         else if(BagMoveUnresolved&&now>=_storageNextRefresh)RetryOrdinaryBagMove();

@@ -10,7 +10,7 @@ public partial class GameUi
     private bool StorageSelectionPanelCurrent(SourcePrefabView? panel)=>OrdinaryStorageOpen&&panel is not null&&
         ReferenceEquals(panel,_storagePanel)&&ReferenceEquals(panel,_sourcePanel)&&GodotObject.IsInstanceValid(panel)&&
         !panel.IsQueuedForDeletion()&&panel.IsInsideTree()&&panel.IsVisibleInTree();
-    private void ClearStorageSelection()=>_storageSelection=null;
+    private void ClearStorageSelection(){_storageSelection=null;_bandageDiscardArmed=null;}
     private void BindStorageSelection(SourcePrefabView panel)
     {
         // NEW inline controls occupy only source warehouse slots25..34, which are
@@ -24,9 +24,10 @@ public partial class GameUi
             MouseFilter=MouseFilterEnum.Ignore,ZIndex=3500,ZAsRelative=false};grid.AddChild(inline);_storageSelectionPanel=inline;
         _storageSelectionLabel=StorageNewLabel(inline,"OrdinaryStorageSelectionPreview",new(8,4),new(bounds.Size.X-16,76),21);
         _storageSelectionLabel.ClipText=true;
-        var confirm=new Button{Name="OrdinaryStorageSelectionConfirm",Text="确认存取1件",Position=new(8,88),Size=new(bounds.Size.X-176,58),Disabled=true,FocusMode=FocusModeEnum.All};
-        var cancel=new Button{Name="OrdinaryStorageSelectionCancel",Text="取消选择",Position=new(bounds.Size.X-160,88),Size=new(152,58),Disabled=true,FocusMode=FocusModeEnum.All};
+        var confirm=new Button{Name="OrdinaryStorageSelectionConfirm",Text="确认存取1件",Position=new(8,88),Size=new(140,58),Disabled=true,FocusMode=FocusModeEnum.All};
+        var cancel=new Button{Name="OrdinaryStorageSelectionCancel",Text="取消选择",Position=new(bounds.Size.X-108,88),Size=new(100,58),Disabled=true,FocusMode=FocusModeEnum.All};
         inline.AddChild(confirm);inline.AddChild(cancel);_storageSelectionConfirm=confirm;_storageSelectionCancel=cancel;
+        BindBandageDiscard(panel,inline);
         confirm.Pressed+=()=>
         {
             if(_storageArrange){ConfirmStorageBagMove(panel);return;}
