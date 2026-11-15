@@ -12,7 +12,7 @@ public partial class ConfiguredWorldMapView
         var catalog=_state.Catalog;long owner=_state.OwnerEpoch;
         var points=new List<LocalWaypoint>();
         var panel=new VBoxContainer{Name="WorldMapLocalWaypoints"};parent.AddChild(panel);
-        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：仅范围检查，不保证可达。选择只填坐标，仍需点击前往；刷新、关闭或换图会清空。",14,Ui.Muted));
+        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。选择只填坐标，仍需点击前往；刷新、关闭或换图会清空。",14,Ui.Muted));
         var actions=new HFlowContainer();panel.AddChild(actions);
         var add=new Button{Name="WorldMapWaypointAdd",Text="加入路点"};actions.AddChild(add);
         var undo=new Button{Name="WorldMapWaypointUndo",Text="撤销末点",Disabled=true};actions.AddChild(undo);
@@ -27,6 +27,7 @@ public partial class ConfiguredWorldMapView
             panel.IsVisibleInTree()&&ReferenceEquals(panel.GetParent(),parent)&&Live(xInput)&&Live(zInput)&&
             Live(actions)&&Live(rows)&&Live(notice)&&Live(add)&&Live(undo)&&Live(clear);
         bool Sender(Button b)=>CurrentPlan()&&Live(b)&&b.IsVisibleInTree()&&!b.Disabled;
+        var renderMarkers=CreateLocalWaypointMarkers(map,CurrentPlan);
         void Refresh()
         {
             if(!CurrentPlan())return;
@@ -74,6 +75,8 @@ public partial class ConfiguredWorldMapView
                     points.RemoveAt(index);Refresh();
                 };
             }
+            renderMarkers(points);
+            if(!CurrentPlan()||revision!=rowsGeneration)return;
             notice.Text=points.Count==0?"尚无路点。":$"已记录 {points.Count}/8 点；按编号查看，不会自动步行。";
         }
         add.Pressed+=()=>
