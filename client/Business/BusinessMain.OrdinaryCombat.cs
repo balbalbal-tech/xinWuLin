@@ -267,6 +267,7 @@ public partial class BusinessMain
     private bool OrdinaryCombatInput(InputEvent input)
     {
         if(!OrdinaryCombatOwner||_ui.TextFocused)return false;
+        if(PracticeTargetCycleInput(input))return true;
         if(input is InputEventKey{Pressed:true,Echo:false} key)
         {
             if(key.Keycode==Key.F5){OpenOrdinarySkills();GetViewport().SetInputAsHandled();return true;}
@@ -324,7 +325,7 @@ public partial class BusinessMain
                 {GetViewport().SetInputAsHandled();return true;}
                 _ordinaryRabbitSelection=pressed;_ordinaryPracticeSkillSelection=pressedPractice;_ordinaryTargetSelected=true;_activeSkillReceipts.Clear();
                 _adventure.SyncActiveSkillSnapshot(current,true);RefreshOrdinaryCombatCast();
-                _ui.SetAdventureNotice(pressedPractice is not null?"已选中技能练功兔（NEW） · 键1/2施放已有武功；再次单独点击普通攻击":pressed is null?"已选中练习目标 · 点击原技能栏武功施放":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击");
+                _ui.SetAdventureNotice(pressedPractice is not null?"已选中技能练功兔（NEW） · 键1/2施放已有武功，4选择下一只；再次单独点击普通攻击":pressed is null?"已选中练习目标 · 点击原技能栏武功施放":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击");
             }
         }
         GetViewport().SetInputAsHandled();return true;
