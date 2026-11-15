@@ -14,6 +14,7 @@ public partial class ConfiguredWorldMapView
         _placeNoteWaypointAdd=null;
         var catalog=_state.Catalog;long owner=_state.OwnerEpoch;
         var points=new List<LocalWaypoint>();
+        LocalWaypoint? lastFilledPoint=null; // Reference identity, not a movement selection.
         LocalWaypoint[]? previousEdit=null; // One bounded local snapshot, never a submitted movement queue.
         void RememberEdit()=>previousEdit=points.Select(p=>new LocalWaypoint(p.X,p.Z)).ToArray();
         var panel=new VBoxContainer{Name="WorldMapLocalWaypoints"};parent.AddChild(panel);
@@ -25,6 +26,7 @@ public partial class ConfiguredWorldMapView
         var copy=new Button{Name="WorldMapWaypointsCopy",Text="复制全部路点",Disabled=true};actions.AddChild(copy);
         copy.TooltipText="仅点击时复制当前图ID、编号和X/Z；不读取剪贴板，不导航或保存。";
         var notice=Ui.Wrap("尚无路点。",14,Ui.Muted);panel.AddChild(notice);
+        var fillOrigin=Ui.Wrap("尚未从本地路点填入坐标。",13,Ui.Muted);
         var rows=new VBoxContainer();panel.AddChild(rows);
         var reverse=new Button{Name="WorldMapWaypointsReverse",Text="反转顺序",Disabled=true,
             TooltipText="只反转本地参考编号；不自动返程、不修改已发送步行，也不证明可达。"};
@@ -45,7 +47,19 @@ public partial class ConfiguredWorldMapView
             !ReferenceEquals(actions.GetParent(),panel)) {restore.QueueFree();return;}
         actions.AddChild(restore);
         if(!CurrentPlan()||!ReferenceEquals(reverse.GetParent(),actions)||!ReferenceEquals(restore.GetParent(),actions))return;
+        panel.AddChild(fillOrigin);
+        if(!CurrentPlan()||!Live(fillOrigin)||!ReferenceEquals(fillOrigin.GetParent(),panel))return;
+        panel.MoveChild(fillOrigin,rows.GetIndex());
+        if(!CurrentPlan()||!Live(fillOrigin)||!ReferenceEquals(fillOrigin.GetParent(),panel))return;
         var renderMarkers=CreateLocalWaypointMarkers(map,CurrentPlan);
+        void ShowFillOrigin()
+        {
+            if(!CurrentPlan()||!Live(fillOrigin)||!ReferenceEquals(fillOrigin.GetParent(),panel))return;
+            int index=points.FindIndex(p=>ReferenceEquals(p,lastFilledPoint));
+            if(index<0){lastFilledPoint=null;fillOrigin.Text="尚无有效的路点填入来源。";return;}
+            var point=points[index];
+            fillOrigin.Text=$"上次填入来源：路点 {index+1} · X {point.X.ToString("R",CultureInfo.InvariantCulture)} / Z {point.Z.ToString("R",CultureInfo.InvariantCulture)}；不是当前输入或已发送步行状态。";
+        }
         void Refresh()
         {
             if(!CurrentPlan())return;
@@ -106,7 +120,11 @@ public partial class ConfiguredWorldMapView
                     if(!CurrentRow(choose))return;
                     zInput.Text=point.Z.ToString("R",CultureInfo.InvariantCulture);
                     if(!CurrentRow(choose))return;
-                    disarm();notice.Text=$"已填入路点 {number}；尚未发送步行请求。";
+                    disarm();
+                    if(!CurrentRow(choose))return;
+                    lastFilledPoint=point;ShowFillOrigin();
+                    if(!CurrentRow(choose))return;
+                    notice.Text=$"已填入路点 {number}；尚未发送步行请求。";
                 };
                 update.Pressed+=()=>
                 {
@@ -128,6 +146,8 @@ public partial class ConfiguredWorldMapView
                     RememberEdit();points.RemoveAt(index);Refresh();
                 };
             }
+            ShowFillOrigin();
+            if(!CurrentPlan()||revision!=rowsGeneration)return;
             renderMarkers(points);
             if(!CurrentPlan()||revision!=rowsGeneration)return;
             notice.Text=points.Count==0?"尚无路点。":$"已记录 {points.Count}/8 点；按编号查看，不会自动步行。";
