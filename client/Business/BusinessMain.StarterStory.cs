@@ -251,7 +251,7 @@ public partial class BusinessMain
             string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", StarterStoryOp.TeacherOther => "已与武师交谈", StarterStoryOp.TeamCreate => "队伍已建立", StarterStoryOp.TeamDisband => "队伍已解散", StarterStoryOp.UseHeadgear => "NEW固定基础头饰已领取（未装备）", _ => "装备已卸下" };
             var gains = reply.Effects.Where(e => e.Kind is "experience" or "cash").Select(e => (e.Kind == "experience" ? "经验 +" : "铜钱 +") + (e.After - e.Before));
             bool hasReward = reply.Effects.Any(e => (e.Kind is "experience" or "cash") && e.After > e.Before);
-            _ui.SetAdventureNotice(message + " · 已保存" + (gains.Any() ? " · " + string.Join(" · ", gains) : "") + (reply.Effects.Any(e=>e.SourceId==7003)?" · 原7003待证；独立NEW仓库资格请向保管人确认":"") + (reply.Effects.Any(e=>e.SourceId==1099)?" · 后续283待少林原场景，尚未开放":""), hasReward);
+            _ui.SetAdventureNotice(message + " · 已保存" + (gains.Any() ? " · " + string.Join(" · ", gains) : "") + (reply.Effects.Any(e=>e.SourceId==7003)?" · 原7003待证；独立NEW仓库资格请向保管人确认":"") + (reply.Effects.Any(e=>e.SourceId==1099)?" · 请打开任务日志核对后续283状态；是否可接取或交付以当前菜单为准":""), hasReward);
         }
     }
     private void StarterStoryMovementObserved()

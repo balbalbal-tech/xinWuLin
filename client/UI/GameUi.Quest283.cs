@@ -9,6 +9,7 @@ public partial class GameUi
     public event Action? Quest283JournalRequested;
     public event Action<Quest283State>? Quest293Requested;
     public event Action<Quest283State>? Quest283NavigateRequested;
+    public event Action<Quest283State>? Quest283TalkRequested;
     private Quest283State? _quest283Ui;
     private long _quest283JournalEpoch;
     public void ObserveQuest283(Quest283State? state)
@@ -42,7 +43,10 @@ public partial class GameUi
             TextIn(row, "$name", state.Task.Name); VisibleIn(row, "$SelectOnObj", true);
             if (FirstButton(row) is { } rowButton) { rowButton.Name = "TaskJournalRow_283"; rowButton.Disabled = true; }
             p.SetText("$questName", state.Task.Name);
+            var contact = TaskJournalModel.Contact(state.Task, npcs);
+            bool talk = contact?.CanContact == true;
             string status = TaskJournalModel.Detail(state.Task, npcs);
+            if (state.Enabled && contact is not null) status = (talk ? "【点击与任务人物交谈】\n" : "【点击前往任务人物】\n") + status;
             if (!state.Enabled) status += "\n当前服务器未开放此任务操作。";
             p.SetText("$questStatus", status);
             p.SetText("$questDesc", "原始接取对白：\n" + SourcePrefabView.PlainSourceText(GsText(string.Join("\n", state.Task.AcceptDialogue)), "野叟", actorName) +
@@ -50,11 +54,12 @@ public partial class GameUi
             p.SetText("$chequeReward", state.Phase == "completed" ? "完成时实发：\n经验 +" + state.CompletionExperience +
                 "\n门派：少林\n历史回执；不代表当前经验余额，不会重复发放。" : "尚未完成，暂无实发奖励回执。");
             if (p.Bind("$questStatus", () => {
-                if (epoch == _quest283JournalEpoch && _section == "starter-journal" && !_starterBusy) Quest283NavigateRequested?.Invoke(state);
+                if (epoch != _quest283JournalEpoch || _section != "starter-journal" || _starterBusy || !ReferenceEquals(state, _quest283Ui)) return;
+                if (talk) Quest283TalkRequested?.Invoke(state); else Quest283NavigateRequested?.Invoke(state);
             }, "Quest283JournalNavigate") is { } navigate)
             {
-                navigate.Disabled = !state.Enabled || TaskJournalModel.Contact(state.Task, npcs) is null;
-                navigate.TooltipText = "前往当前场景的任务人物；到达后自行交谈";
+                navigate.Disabled = !state.Enabled || contact is null;
+                navigate.TooltipText = talk ? "显式打开当前身旁任务人物的菜单，不自动接取或提交；联系人过期时不改为移动。" : "前往当前场景的任务人物；到达后自行交谈";
                 if (p.Component<Label>("$questStatus") is { } label)
                 { navigate.Position = label.Position; navigate.Size = label.Size; }
             }

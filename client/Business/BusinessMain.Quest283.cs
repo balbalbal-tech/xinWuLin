@@ -40,6 +40,7 @@ public partial class BusinessMain
         _ui.Quest283Requested += OpenQuest283FromStarter;
         _ui.Quest283JournalRequested += OpenQuest283Journal;
         _ui.Quest283NavigateRequested += NavigateQuest283Journal;
+        _ui.Quest283TalkRequested += TalkQuest283Journal;
         _ui.Quest293Requested += OpenQuest293;
         _ui.Quest294Requested += OpenQuest294;
         _ui.Quest295Requested += OpenQuest295;
@@ -362,6 +363,15 @@ public partial class BusinessMain
         _quest283Unavailable = result.Error is "operation_unavailable_in_business_profile" or "map_operation_unavailable" or "quest283_disabled";
         if (visible) _ui.SetAdventureNotice(_quest283Unavailable ? "当前服务器尚未提供任务283接口" : "任务操作未完成：" + result.Error, true);
         return true;
+    }
+    private void TalkQuest283Journal(Quest283State displayed)
+    {
+        if (_quest283View != "journal" || !displayed.Enabled || !ReferenceEquals(displayed, _quest283State) || !CanSendQuest283() ||
+            !Quest283RevisionsReady(displayed)) return;
+        var npc = TaskJournalModel.Contact(displayed.Task, _adventureWorld!.Npcs);
+        // This explicit talk action never falls back to movement if its contact became stale.
+        if (npc is null || !npc.CanContact || !Quest283Envelope.NpcContact(_adventureWorld, _adventureMovement, npc.Key)) return;
+        OpenQuest283Npc(npc.Key); // Existing read/open menu; no accept or finish commitment.
     }
     private void NavigateQuest283Journal(Quest283State displayed)
     {
