@@ -50,7 +50,7 @@ public partial class GameUi
   if(old is not null&&GodotObject.IsInstanceValid(old)&&!old.IsQueuedForDeletion())old.QueueFree();
   if(epoch!=_earlyGasEpoch||render!=_earlyGasRender||!ReferenceEquals(view,_earlyGasView))return;
   var panel=new VBoxContainer{Name="OrdinaryEarlyGasPanel"};Ui.Anchor(panel,LayoutPreset.TopLeft,new Vector2(820,466),new Vector2(430,260));
-  panel.AddChild(new Label{Text="NEW一次早期调息：一生一次，气0→10。\n罗汉拳1级且尚未升级；最后完整施放后至少10服务器秒。\n不增加32次施放上限，不恢复HP/精力，不给奖励。\n"+view.Text,AutowrapMode=TextServer.AutowrapMode.WordSmart});
+  panel.AddChild(new Label{Text="NEW一次早期调息：一生一次，气0→10。\n罗汉拳1级且尚未升级；最后完整施放后至少10服务器秒。\n不增加32次施放上限，不恢复HP/精力，不给奖励。\n调息不会暂停训练反击；需安全操作请先在训练面板暂停。\n"+view.Text,AutowrapMode=TextServer.AutowrapMode.WordSmart});
   bool Current()=>epoch==_earlyGasEpoch&&render==_earlyGasRender&&ReferenceEquals(view,_earlyGasView)&&ReferenceEquals(panel,_earlyGasPanel)&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&panel.IsInsideTree()&&panel.Visible&&Page=="adventure";
   void Add(string text,bool enabled,Action action)
   {

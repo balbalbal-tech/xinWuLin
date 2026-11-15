@@ -57,7 +57,7 @@ public partial class BusinessMain
   bool busy=_earlyGasPending is not null;_earlyGasShownRead=EarlyGasReadReady;_earlyGasShownFresh=EarlyGasFresh;
   var s=_earlyGasState;bool unknown=_earlyGasUnknown is not null;
   if(unknown)notice=(EarlyGasUnknownHere?"原恢复结果未确认，请显式核对；不会重发。":"另一角色有未确认恢复，请回原角色核对。")+"\n"+notice;
-  string text=s is null?"尚未读取已确认资格。":$"上次确认：气{s.Gas}/{s.MaxGas}，{(s.Used?"唯一机会已使用":"尚未使用")}，修订{s.PlayerRevision}。";
+  string text=s is null?"尚未读取已确认资格。":$"上次确认：气{s.Gas}/{s.MaxGas}，{(s.Used?"唯一机会已使用":"尚未使用")}，修订{s.PlayerRevision}。\n上次资格说明：{EarlyGasNotice(s.Code)}";
   var view=new EarlyGasPresentation(_selected,a.Generation,m.Session,m.GsMap,++_earlyGasViewRevision,busy,EarlyGasUnknownHere,EarlyGasReadReady&&!busy&&!EarlyGasUnknownHere,EarlyGasFresh&&!busy&&!unknown&&s?.CanRecover==true&&!OrdinaryLethalActionBlocked,EarlyGasReadReady&&!busy&&EarlyGasUnknownHere,text+"\n"+notice);
   _earlyGasView=view;_ui.ShowOrdinaryEarlyGas(view);
  }
@@ -138,7 +138,27 @@ public partial class BusinessMain
   "active_cast_pending"=>"仍有未结束的施放或束缚，请待服务器确认后再读取。",
   "early_gas_movement_authority_stale"=>"移动权威尚未对齐，请停止移动并在同步后显式读取。",
   "early_gas_admission_stale" or "early_gas_read_stale" or "gas_revision_stale"=>"资格或状态已变化，请显式读取；未确认的恢复仍须核对原请求。",
-  "active_save_pending"=>"状态尚未确认保存；不会自动恢复，请稍后核对。",
+  "active_save_pending" or "ordinary_combat_save_pending"=>"状态尚未确认保存；不会自动恢复，请稍后核对。",
+  "ordinary_combat_movement_active"=>"服务器确认仍在移动或尚未完全停下；停步同步后请显式读取。",
+  "ordinary_combat_movement_session_required"=>"尚无可用的移动会话，请等待人物入场同步后显式读取。",
+  "ordinary_combat_cast_pending"=>"服务器仍有待完成的技能施放，请待结束后显式读取。",
+  "ordinary_combat_other_action_pending"=>"服务器仍有制作或成长操作待完成，请完成后显式读取。",
+  "ordinary_practice_growth_pending"=>"成长操作尚未完成，请完成后显式读取。",
+  "ordinary_practice_craft_pending"=>"制作操作尚未完成，请完成后显式读取。",
+  "ordinary_practice_rest_pending"=>"休息操作尚未完成，请完成后显式读取。",
+  "ordinary_combat_other_interaction_active"=>"当前仍有NPC交互，请结束交互后显式读取。",
+  "ordinary_combat_transition_pending"=>"服务器仍有场景转换待处理，请完成后显式读取。",
+  "ordinary_combat_actor_unavailable"=>"当前人物生命或战斗状态不允许调息；调息不能治疗或复活。",
+  "ordinary_combat_complete273_first"=>"请先完成现有273入门训练。",
+  "ordinary_combat_equipment_unsupported"=>"当前装备不符合普通技能训练要求。",
+  "ordinary_combat_not_enabled"=>"当前服务未启用普通技能训练。",
+  "ordinary_combat_male1_only"=>"当前角色不符合本普通技能训练的性别、外观或创建规则。",
+  "ordinary_combat_profile_unsupported"=>"当前角色训练配置不在支持范围。",
+  "ordinary_combat_growth_history_unknown"=>"当前成长历史不符合普通训练要求。",
+  "ordinary_combat_clock_invalid"=>"服务器时间未通过训练校验，不能据本地计时判断资格。",
+  "early_gas_owner_required" or "ordinary_combat_owner_required"=>"当前人物身份或训练来源不符合资格。",
+  "early_gas_owner_unavailable"=>"当前人物或服务状态不可用于调息，请核对服务器状态。",
+  "early_gas_revision_capacity"=>"当前记录修订余量不足，不能接受本次调息。",
   _=>"服务器返回："+code
  };
  private bool ProcessOrdinaryEarlyGas()
