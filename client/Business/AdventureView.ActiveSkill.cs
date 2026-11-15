@@ -117,7 +117,7 @@ internal partial class AdventureView
         if(e.Kind is "FetterApplied" or "FetterExpired")return true;
         if(e.Kind=="Cast"&&_activeSkillBorrowsRabbit){CancelNoviceHuntingAttack();_rabbitHurtTimers.Remove(ActiveBorrowedLocalId);_activeSkillMonster!.EndTrainingPlayback("novice-hunting-target");}
         bool result=_activeSkillVisual!.Apply(ToActiveSkillVisual(e));
-        if(result&&e.Kind=="Damage")ObserveActiveSkillCombatNumber(e);
+        if(result&&(e.Kind=="Damage"||_activeOrdinaryPresentation&&e.Kind=="Miss"&&ActiveSkillEnvelope.Whole(e.CompatibilityPolicy)))ObserveActiveSkillCombatNumber(e);
         if(result&&e.Kind=="Cast")_activeRabbitLiveCast=_activeSkillBorrowsRabbit;
         if(result&&e.Kind is "Completed" or "Interrupted")_activeRabbitLiveCast=false;
         ActiveSkillDiagnostic=_activeSkillVisual.Diagnostic;return result;
