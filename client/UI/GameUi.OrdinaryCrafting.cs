@@ -319,6 +319,11 @@ public partial class GameUi
     }
     private void UpdateCraftingCount(SourcePrefabView p,bool locked,Func<bool>? stillCurrent=null)
     {
+        var budgetSnapshot=_craftingQuantitySnapshot;int budgetCount=_craftingCount;
+        long budgetRender=_craftingRenderGeneration,budgetEpoch=OrdinaryCraftingViewEpoch;
+        bool BudgetCurrent()=>stillCurrent?.Invoke()!=false&&CurrentCraftingPanel(p)&&ReferenceEquals(_sourcePanel,p)&&
+            budgetRender==_craftingRenderGeneration&&budgetEpoch==OrdinaryCraftingViewEpoch&&
+            ReferenceEquals(budgetSnapshot,_craftingQuantitySnapshot)&&budgetCount==_craftingCount;
         if(p.Object("$InputCountObj?") is {} count)
         {
             TextIn(count,"$countLbl",_craftingCount.ToString());
@@ -331,6 +336,27 @@ public partial class GameUi
         if(_craftingAdd is not null)_craftingAdd.Disabled=locked||_craftingCount>=_craftingSelectionLimit;
         if(stillCurrent?.Invoke()==false)return;
         if(_craftingSubtract is not null)_craftingSubtract.Disabled=locked||_craftingCount<=1;
+        if(!BudgetCurrent())return;
+        bool budgetKnown=!locked&&!_craftingQueueActive&&budgetCount is >=1 and <=10&&budgetCount<=_craftingSelectionLimit&&
+            budgetSnapshot is not null&&budgetSnapshot.Recipe.StaminaCost>0&&
+            Business.OrdinaryCraftingQueue.Known(budgetSnapshot)&&budgetSnapshot!.Recipe.Id==OrdinaryCraftingRecipeId;
+        string budgetNotice="本地所选数量的精力合计待确认；不是正在执行队列的剩余量，不沿用旧快照。";
+        if(budgetKnown)
+        {
+            long total=(long)budgetSnapshot!.Recipe.StaminaCost*budgetCount;
+            p.SetText("$JingliValue",$"合计{total} / {budgetSnapshot.AvailableStamina}");
+            if(!BudgetCurrent())return;
+            budgetNotice=$"NEW 本地选择{budgetCount}件 · 合计精力{total} / 上次确认可用{budgetSnapshot.AvailableStamina}。每件消耗{budgetSnapshot.Recipe.StaminaCost}；逐件确认，不预扣合计，不保证全部完成。";
+        }
+        else
+        {
+            p.SetText("$JingliValue","合计待确认");
+            if(!BudgetCurrent())return;
+        }
+        FitCraftingRow(p,"$JingliValue","jingli");
+        if(!BudgetCurrent())return;
+        if(p.Object("$JingliValue") is {} budgetLabel)budgetLabel.TooltipText=budgetNotice;
+        // No state writes after the final synchronous UI setter.
     }
     public void ObserveOrdinaryCraftingQueue(bool active,int completed,int requested,string status,int recipeId=1)
     { _craftingQueueActive=active;_craftingQueueCompleted=completed;_craftingQueueRequested=requested;_craftingQueueStatus=status;_craftingQueueRecipeId=recipeId; }
