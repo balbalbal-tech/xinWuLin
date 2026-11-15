@@ -1,0 +1,9 @@
+# Ordinary cast send lifetime
+
+Only ordinary ActiveSkill Cast sends acquire a local send fence. It captures the original transport, connection/authentication generations, owner, active epoch, state and movement before request tracking. The generic request record and exact active pending record are captured before the first tracking UI callback. After tracking, the request must still match those records, target references and revision cuts; successful dispatch uses the original transport. It does not rerun CanSend against its own pending request.
+
+Plain 0 still cancels local selection, not an already tracked cast intent. If the pre-send fence fails, only this request's still-identical generic and active pending entries are retired. No later request, receipt or recovery ticket is removed. This cleanup is never used after SendAsync is called. No new automatic retry, cast permission, cost, Gas or history rule is added; the existing 2456 payment path is unchanged. Current-owner feedback is recomputed by the existing next-frame refresh rather than an old failed call writing UI.
+
+## Verification
+
+NPC and map independently reviewed the exact request/ref checks, normal own-pending path and recovery tracker (only StateRequest tracks recovery). The six-source joint Client csc-only check started at 2026-11-15T12:12:21.544999+00:00 and completed in 63.347 seconds with exit 0. All 1861 pins were stable and its process group was empty. The graph also included separately packaged starter-dialogue rendering and bag-move replay-feedback changes. Input manifest SHA256: `54158e2e9aba9d39a93c704b08a635b04a729043c2671f2cd7e41a1167ba8ff7`; DLL SHA256: `04dcb985257fbbc6aa3e66028fbe4bc411eeec1184e7d44466ddf451b4d92fe8`. The DLL was not executed. No Client, Host, Store or native application execution is claimed.

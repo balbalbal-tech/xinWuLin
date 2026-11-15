@@ -54,10 +54,11 @@ public partial class BusinessMain
         _activeRequestedSkill=skillId;
         Send(ActiveSkillOp.Cast,new ActiveSkillCastRequest{RabbitTarget=t.RabbitTarget,PracticeTarget=t.PracticeTarget,MovementSession=_ordinaryActiveSkill?s.MovementSession:null,PositionRevision=_ordinaryActiveSkill?s.PositionRevision:0,CastSequence=s.NextCastSequence,ExpectedRevision=s.Revision,CasterGeneration=s.Generation,TargetId=t.EntityId,TargetGeneration=t.Generation,TargetRevision=t.Revision,SkillId=skillId,SkillLevel=skillId==36?s.LearnedSkills!.Single(x=>x.Id==36).EffectiveLevel:s.SkillLevel});
     }
-    private void TrackActiveSkillRequest(string id,ushort opcode)
+    private void TrackActiveSkillRequest(string id,ushort opcode,OrdinaryCastSendFence? sendFence=null)
     {
         if(!IsActiveSkillRequest(opcode))return;
         _pendingActiveSkill=new(id,opcode,_activeSkillEpoch,_selected,_cachedBusinessState!.Generation,_adventureMovement!.Session,_adventureMovement.PositionRevision,_activeSkillState?.Revision??0,_activeSkillState?.NextCastSequence??0,_activeSkillState is {} s?CurrentActiveSkillTarget(s)?.EntityId??0:0,_activeSkillState is {} g?CurrentActiveSkillTarget(g)?.Generation??0:0,_activeRequestedSkill,_ordinaryRabbitSelection,OrdinarySkillNow,_ordinaryPracticeSkillSelection);
+        if(sendFence is not null)sendFence.Pending=_pendingActiveSkill;
         TrackOrdinarySkillRecoveryActive(id,opcode);
         if(_ordinaryActiveSkill)RefreshOrdinaryCombatCast("等待服务器确认…");
         else _ui.ShowActiveSkills(_activeSkillState,"等待服务器确认…",true,_adventure.ActiveSkillReady);

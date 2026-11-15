@@ -142,11 +142,14 @@ public partial class BusinessMain : Node
         if (IsWantedLifecycleOpcode(opcode) && !CanSendWantedLifecycle(opcode)) return;
         if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
         string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
+        var ordinaryCastFence=opcode==ActiveSkillOp.Cast&&_ordinaryActiveSkill&&request is ActiveSkillCastRequest castRequest
+            ?CaptureOrdinaryCastSend(castRequest):null;
         var paid36Transport=opcode==Ordinary36UpgradeOp.Commit?_connection:null;
         long paid36Connection=_connectionGeneration,paid36Authentication=_authenticationGeneration,paid36Epoch=_ordinaryCombatEpoch;
         uint paid36Character=_selected;
         _pending.Add(id, new(opcode, _connectionGeneration, _authenticationGeneration,
             request is CharacterSelectRequest selection ? selection.CharacterId : _selected));
+        if(ordinaryCastFence is not null)ordinaryCastFence.Owner=_pending[id];
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose) { _pendingDialogue = id; _ui.SetBusinessBusy(true); }
         if (opcode == Op.CharacterSelect) { _pendingSelection = id; _ui.SetBusinessBusy(true); }
         if (opcode == BusinessOp.EventsRequest) _pendingEvents = id;
@@ -155,7 +158,7 @@ public partial class BusinessMain : Node
         TrackAdventureWorldRequest(id, opcode);
         TrackStarterStoryRequest(id, opcode, request);
         TrackStarterTrainingRequest(id, opcode, request); TrackNoviceHuntingRequest(id, opcode, request);
-        TrackCombatSkillRequest(id, opcode); TrackActiveSkillRequest(id, opcode); TrackOrdinaryCombatRequest(id, opcode);
+        TrackCombatSkillRequest(id, opcode); TrackActiveSkillRequest(id, opcode,ordinaryCastFence); TrackOrdinaryCombatRequest(id, opcode);
         TrackTrainingRequest(id, opcode);
         TrackWantedRequest(id, opcode);
         TrackWantedTurnInRequest(id, opcode);
@@ -164,6 +167,12 @@ public partial class BusinessMain : Node
         TrackWantedWarrantRequest(id, opcode);
         TrackWantedRecoveryRequest(id, opcode);
         TrackPlayerGrowthRequest(id, opcode);
+        if(ordinaryCastFence is not null)
+        {
+            if(!OrdinaryCastSendCurrent(ordinaryCastFence))
+            {RetireUnsentOrdinaryCast(ordinaryCastFence);return;}
+            _ = ordinaryCastFence.Transport.SendAsync(opcode,request);return;
+        }
         if(paid36Transport is not null)
         {
             // UI busy/lesson setters above may synchronously retire this payment.
