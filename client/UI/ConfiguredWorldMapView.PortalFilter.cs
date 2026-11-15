@@ -31,7 +31,21 @@ public partial class ConfiguredWorldMapView
         // Same presentation defaults as Ui.Button; assign before binding the Refresh closure.
         var reset=new Button{Text="清空",CustomMinimumSize=new(0,46),MouseDefaultCursorShape=Control.CursorShape.PointingHand};
         reset.Name="WorldMapPortalFilterReset";
-        reset.Pressed+=()=>{if(CurrentFilter()){input.Text="";stateFilter.Select(0);Refresh();}};
+        reset.Pressed+=()=>
+        {
+            if(!CurrentFilter()||!Live(reset)||reset.Disabled)return;
+            bool restoreSearchFocus=reset.HasFocus();
+            input.Text="";
+            if(!CurrentFilter()||!Live(reset))return;
+            stateFilter.Select(0);
+            if(!CurrentFilter()||!Live(reset))return;
+            Refresh();
+            if(!restoreSearchFocus||!CurrentFilter()||!Live(reset)||!reset.Disabled||
+                input.Text.Length!=0||stateFilter.GetSelectedId()!=0)return;
+            // The focused clear button disables itself. Preserve focus claimed by another control.
+            Control? focused=GetViewport().GuiGetFocusOwner();
+            if(focused is null||ReferenceEquals(focused,reset))input.GrabFocus();
+        };
         controls.AddChild(reset);controls.AddChild(count);
         void Refresh()
         {
