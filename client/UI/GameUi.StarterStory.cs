@@ -180,9 +180,15 @@ public partial class GameUi
         }
         finally { if(renderedEpoch==_starterDialogueEpoch)_starterRendering = false; }
     }
-    public void ShowStarterInventory(StarterStoryState state, StarterStoryInventoryContext context,long locateInstanceId=0)
+    private StarterStoryInventoryContext? _starterCraftReturnContext;
+    private Action? _starterCraftReturn;
+    private int _starterCraftReturnRecipe;
+    private void ClearStarterCraftReturn(){_starterCraftReturnContext=null;_starterCraftReturn=null;_starterCraftReturnRecipe=0;}
+    public void ShowStarterInventory(StarterStoryState state, StarterStoryInventoryContext context,long locateInstanceId=0,int returnRecipeId=0,Action? returnToCrafting=null)
     {
         if (Page != "adventure") return;
+        if(!ReferenceEquals(context,_starterCraftReturnContext))ClearStarterCraftReturn();
+        if(returnToCrafting is not null&&returnRecipeId is 1 or 2){_starterCraftReturnContext=context;_starterCraftReturn=returnToCrafting;_starterCraftReturnRecipe=returnRecipeId;}
         _starterInventory = state; _starterInventoryContext = context; _starterMenu = null;
         var located=locateInstanceId>0?state.Items.SingleOrDefault(i=>i.InstanceId==locateInstanceId&&(i.BagCell>=0||StarterCanEquip(i)&&i.EquipmentSlot==2||i.BagCell==-1&&i.EquipmentSlot==16)):null;
         if(located is {BagCell:>=0})_starterBagPage=OrdinaryCraftingProductLocation.Page(located.BagCell);
@@ -251,6 +257,23 @@ public partial class GameUi
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
             BindStarterBagSearch(panel,state,context);
+            if(ReferenceEquals(context,_starterCraftReturnContext)&&_starterCraftReturn is {} returnAction&&_starterCraftReturnRecipe is 1 or 2&&panel.Object("$MainBagForm?") is {} returnAnchor)
+            {
+                var back=new Button{Name="StarterBagReturnToCrafting",Text="返回离开前配方："+OrdinaryCraftingDefinitions.Recipe(_starterCraftReturnRecipe).Name,
+                    Position=new(-225,-426),Size=new(450,38),Disabled=_starterBusy,FocusMode=FocusModeEnum.All};
+                back.TooltipText="只重新读取制作状态；数量重置为1，不开始制作或恢复队列";
+                returnAnchor.AddChild(back);
+                if(!CurrentStarterBag(panel,context,keyboardEpoch)||!ReferenceEquals(state,_starterInventory)||!ReferenceEquals(returnAction,_starterCraftReturn))
+                {if(GodotObject.IsInstanceValid(back)&&!back.IsQueuedForDeletion())back.QueueFree();return;}
+                _starterButtons.Add(back);RegisterStarterBagNavigation(back);
+                back.Pressed+=()=>
+                {
+                    if(_starterBusy||!CurrentStarterBag(panel,context,keyboardEpoch)||!ReferenceEquals(state,_starterInventory)||
+                        !ReferenceEquals(context,_starterCraftReturnContext)||!ReferenceEquals(returnAction,_starterCraftReturn)||
+                        context.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())return;
+                    ClearStarterCraftReturn();returnAction();
+                };
+            }
             Button? locatedCapButton=null;
             // NEW supplemental row, not a claim that the source prefab has a GS slot16.
             if(panel.Object("$EquipGrid?") is Control oldCapGrid)
@@ -356,7 +379,7 @@ public partial class GameUi
         if (_starterRendering || _section is not ("starter-npc" or "starter-inventory" or "starter-journal")) return;
         // Clear the local identity before notifying the controller; its local
         // close may reenter CloseModal without recursively requesting a close.
-        _journalTalkReturn=null;
+        _journalTalkReturn=null;ClearStarterCraftReturn();
         if (_section == "starter-journal") ClearTaskJournalSearch();
         _starterRendering = true;
         try { RetireStarterBagKeyboard();_starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
@@ -364,7 +387,7 @@ public partial class GameUi
     }
     public void CloseStarterStoryLocally()
     {
-        _journalTalkReturn=null;
+        _journalTalkReturn=null;ClearStarterCraftReturn();
         bool wasRendering = _starterRendering;
         if (_section == "starter-journal" && !wasRendering) ClearTaskJournalSearch();
         _starterRendering = true;

@@ -43,7 +43,7 @@ public partial class BusinessMain
         if (notify) CancelNpcApproach();
         if (_starterStoryView.Length > 0 || _pendingStarterStory is not null) InvalidateOrdinaryGrowthConditions();
         string token = _starterStoryReply?.Menu?.Session ?? "";
-        _craftProductIntent=null;
+        _craftProductIntent=null;_craftProductReturn=null;
         _starterStoryEpoch++;
         if (_pendingStarterStory is { } pending) _pending.Remove(pending.Id);
         _pendingStarterStory = null; _starterStoryView = _starterNpcIntent = _starterPressedNpc = ""; _starterNpcClick.Cancel();
@@ -243,7 +243,9 @@ public partial class BusinessMain
                 pending.ItemGeneration,pending.Character,pending.Generation,pending.Revision,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
             long selectedFocus=equipmentFocus>0?equipmentFocus:TakeOrdinaryCraftingProduct(reply,pending);
             if(!ReplyCurrent())return;
-            _ui.ShowStarterInventory(inventory, context,selectedFocus);
+            var returnToCrafting=CraftProductReturnFor(inventory,context);
+            if(!ReplyCurrent())return;
+            _ui.ShowStarterInventory(inventory, context,selectedFocus,returnToCrafting.Recipe,returnToCrafting.Return);
         }
         if(!ReplyCurrent())return;
         if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear)

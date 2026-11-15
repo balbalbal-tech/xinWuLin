@@ -30,12 +30,12 @@ public partial class GameUi
         if (_adventureHud?.Bind("$skillFormBtn",()=>OrdinarySkillsOpenRequested?.Invoke(),"OrdinarySkillsOpen") is {} b)
         { b.Disabled=false; b.TooltipText="技能 · 基本 / 生活 · F5"; }
     }
-    public void OpenOrdinaryCrafting()
+    public void OpenOrdinaryCrafting(int recipeId=1)
     {
-        if (Page != "adventure") return;
+        if (Page != "adventure" || recipeId is not (1 or 2)) return;
         _craftingRenderGeneration++;
         RetireCraftingCountKeys();
-        OrdinaryCraftingViewEpoch++; _craftingQuantitySnapshot=null; _craftingCount=1; _craftingSelectionLimit=0;_craftingCountAdjustment=""; _lifeSkillList=false; OrdinaryCraftingRecipeId=1; _craftingRecipeButtons.Clear();
+        OrdinaryCraftingViewEpoch++; _craftingQuantitySnapshot=null; _craftingCount=1; _craftingSelectionLimit=0;_craftingCountAdjustment=""; _lifeSkillList=false; OrdinaryCraftingRecipeId=recipeId; _craftingRecipeButtons.Clear();
         if (WantedEnvelopeProbeOnly) { _section="ordinary-crafting"; return; }
         var p = OpenRetainedPanel("LegacySkillForm","ordinary-crafting"); _craftingPanel=p; p.SetLegacyLayerOffset(1500);
         // Source prefab geometry, atlas images and text components are retained.

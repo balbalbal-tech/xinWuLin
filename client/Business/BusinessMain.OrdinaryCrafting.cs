@@ -35,12 +35,15 @@ public partial class BusinessMain
         _pendingOrdinaryCrafting = null; _ordinaryCraftingState = null; _craftingNextRefresh = 0; _craftingNotice = ""; _craftingConfirmed = false; _craftingUnavailable=false;
         _ui?.ResetOrdinaryCrafting();
     }
-    private void OpenOrdinaryCrafting()
+    private void OpenOrdinaryCrafting()=>OpenOrdinaryCraftingAtRecipe(1);
+    private void OpenOrdinaryCraftingAtRecipe(int recipeId)
     {
-        if (!CraftingOwner) return;
+        if (!CraftingOwner || recipeId is not (1 or 2)) return;
         if (_ui.OrdinaryCraftingOpen) { _ui.CloseModal(); return; }
-        CloseStarterStory(); CloseCombatSkills(); CloseActiveSkills();
-        _ui.OpenOrdinaryCrafting(); _craftingNextRefresh = 0;
+        var transport=_connection;long connection=_connectionGeneration,authentication=_authenticationGeneration;uint character=_selected;int? generation=_cachedBusinessState?.Generation;
+        bool Current()=>CraftingOwner&&ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&character==_selected&&generation==_cachedBusinessState?.Generation;
+        CloseStarterStory(); if(!Current())return;CloseCombatSkills();if(!Current())return;CloseActiveSkills();if(!Current())return;
+        _ui.OpenOrdinaryCrafting(recipeId);if(!Current()||!_ui.OrdinaryCraftingOpen||_ui.OrdinaryCraftingRecipeId!=recipeId)return; _craftingNextRefresh = 0;
         SendOrdinaryCrafting(OrdinaryCraftingOp.StateRequest); RefreshOrdinaryCrafting();
     }
     private bool OrdinaryCraftingInput(InputEvent input)
