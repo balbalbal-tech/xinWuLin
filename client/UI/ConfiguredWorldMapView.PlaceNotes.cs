@@ -59,6 +59,18 @@ public partial class ConfiguredWorldMapView
     BuildWindow();
    };
 
+   var locateNote=new Button{Name="WorldMapPlaceNoteLocate_"+note.Id,Text="仅定位此便签",
+    Disabled=!_detail||note.Map!=_state.SelectedMapId||_coordinateInspectNoteLocate is null,
+    TooltipText="仅在正在查看的地图上定位便签标记；不切图、不改输入或路点、不移动角色。"};row.AddChild(locateNote);
+   if(!Live(row)||!Live(locateNote))return;
+   locateNote.Pressed+=()=>
+   {
+    bool CurrentNote()=>Live(row)&&Live(locateNote)&&Live(fillHint)&&!locateNote.Disabled&&
+     ReferenceEquals(locateNote.GetParent(),row)&&_detail&&note.Map==_state.SelectedMapId&&_placeNotes.Contains(note);
+    if(!CurrentNote())return;
+    bool located=_coordinateInspectNoteLocate?.Invoke(note)==true;
+    if(CurrentNote())fillHint.Text=located?"已仅定位此便签；未移动角色。":"当前只读定位不可用；未切图或发送操作。";
+   };
    var addPoint=new Button{Name="WorldMapPlaceNoteWaypoint_"+note.Id,Text="加入本图路点",
     Disabled=!_detail||note.Map!=_state.CurrentMapId||note.Map!=_state.SelectedMapId,
     TooltipText="仅把此便签加入当前本地图参考路点（最多8点）；不切图、不改步行输入、不发送步行。"};

@@ -12,7 +12,8 @@ public partial class ConfiguredWorldMapView
     }
     private CoordinateInspectDraft? _coordinateInspectDraft;
     private Func<WorldMapPlaceNotes.Note,bool>? _coordinateInspectNoteFill;
-    private void ClearCoordinateInspectDraft(){_coordinateInspectDraft=null;_coordinateInspectNoteFill=null;}
+    private Func<WorldMapPlaceNotes.Note,bool>? _coordinateInspectNoteLocate;
+    private void ClearCoordinateInspectDraft(){_coordinateInspectDraft=null;_coordinateInspectNoteFill=null;_coordinateInspectNoteLocate=null;}
     private void RetireInvalidCoordinateInspectDraft()
     {
         if(_coordinateInspectDraft is{} draft&&(!IsOpen||!ReferenceEquals(draft.Catalog,_state.Catalog)||
@@ -25,7 +26,7 @@ public partial class ConfiguredWorldMapView
     private void BuildCoordinateInspect(OriginalWorldMapLocalMap projection,ScrollContainer scroll,Panel marker,Vector2 size,long generation)
     {
         if(!Current(generation))return;
-        _coordinateInspectNoteFill=null;
+        _coordinateInspectNoteFill=null;_coordinateInspectNoteLocate=null;
         if(_content is not{} content||_state.Catalog is not{} catalog||projection.MapId!=_state.SelectedMapId)return;
         uint currentMap=_state.CurrentMapId;long owner=_state.OwnerEpoch;
         RetireInvalidCoordinateInspectDraft();
@@ -59,6 +60,35 @@ public partial class ConfiguredWorldMapView
             if(!CurrentNote())return false;
             hint.Text="已填入本图便签坐标；保留本地路点。尚未定位，不移动或传送。";
             return CurrentNote();
+        };
+        // Explicit same-view lookup only: no draft mutation, movement or map switch.
+        _coordinateInspectNoteLocate=note=>
+        {
+            bool CurrentNote()=>CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)&&
+                note.Map==projection.MapId&&_placeNotes.Contains(note);
+            if(!CurrentNote()||!WorldMapCoordinateInspect.TryLocate(projection,
+                note.X.ToString("R",System.Globalization.CultureInfo.InvariantCulture),
+                note.Z.ToString("R",System.Globalization.CultureInfo.InvariantCulture),size.X,size.Y,
+                scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target,out string reason))return false;
+            RetireRouteFirstLocation();
+            if(!CurrentNote())return false;
+            ClearRuntimeMonsterSelection();
+            if(!CurrentNote())return false;
+            scroll.ScrollHorizontal=(int)target.Horizontal;
+            if(!CurrentNote())return false;
+            scroll.ScrollVertical=(int)target.Vertical;
+            if(!CurrentNote())return false;
+            marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;
+            if(!CurrentNote())return false;
+            marker.Visible=true;
+            if(!CurrentNote())return false;
+            _detailEntityPointRatio=new((float)(target.X/size.X),(float)(target.Y/size.Y));
+            hint.Text="已仅定位此便签；未更改坐标输入、路点或角色位置。";
+            if(!CurrentNote())return false;
+            for(Node? parent=scroll.GetParent();parent is not null;parent=parent.GetParent())
+                if(parent is ScrollContainer outer)
+                {outer.EnsureControlVisible(scroll);if(!CurrentNote())return false;}
+            return true;
         };
         x.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.X=text;hint.Text=pending;}};
         z.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.Z=text;hint.Text=pending;}};
