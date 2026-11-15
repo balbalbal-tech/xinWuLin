@@ -10,7 +10,7 @@ public partial class BusinessMain
     // and semantic NPC bindings remain the existing NEW replacement policies.
     private NpcApproachIntent? _npcApproach;
     private sealed record NpcApproachIntent(string Key, uint Character, int Generation,
-        long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination, NpcPathOwnership? Path = null);
+        long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination, NpcPathOwnership? Path = null, string LegacyRequestId = "");
     private sealed record NpcPathOwnership(PathMovementClientSession Owner,PathBinding Binding,long Input,
         long WorldSequence,long BaselineServiceSequence,string ConfirmationRequest="",string RouteId="",long ServiceSequence=0,ulong ConfirmationSent=0,long RouteGeneration=0);
     private bool NpcApproachForeignBusy => CombatTestMutationPending || _pendingQuest283 is not null || _pendingStarterStory is not null || _pendingStarterTraining is not null ||
@@ -50,6 +50,12 @@ public partial class BusinessMain
         // The server still owns route acceptance, saved arrival and contact.
         if (_adventure.Map is not { } map || map.MapId!=movement.ClientMap || !map.TryNpcApproachDestination(movement.Position,npc.Position,out var approachPoint))
         { CancelNpcApproach(); _ui.SetAdventureNotice("附近没有可通行的交谈位置，请换个方向靠近"); return; }
+        // The dispatch may synchronously retire this owner or admit another move.
+        // A legacy request ID is usable only if this exact one-step send survives.
+        var approachTransport=_connection;
+        long approachEpoch=_adventureEpoch,approachConnection=_connectionGeneration,
+            approachAuthentication=_authenticationGeneration,beforeSequence=_adventureSequence;
+        uint approachCharacter=_selected;
         MoveAdventure(approachPoint);
         NpcPathOwnership? route=null;
         if(pathOwner is not null)
@@ -57,10 +63,34 @@ public partial class BusinessMain
             if(!ReferenceEquals(pathOwner,_pathClient)||pathOwner.Phase!=PathClientPhase.Active||pathOwner.Binding is not{} binding||pathOwner.LastInputSequence!=beforeInput+1)return;
             route=new(pathOwner,binding,pathOwner.LastInputSequence,_adventureWorld!.Sequence,movement.LastSequence);
         }
-        else if (_pendingAdventureMovement is not { Opcode: AdventureMovementOp.Move }) return;
+        else
+        {
+            if (beforeSequence >= long.MaxValue - 1 || _adventureSequence != beforeSequence + 1 ||
+                !ReferenceEquals(approachTransport,_connection) || approachEpoch != _adventureEpoch ||
+                approachConnection != _connectionGeneration || approachAuthentication != _authenticationGeneration ||
+                approachCharacter != _selected || !ReferenceEquals(actor,_cachedBusinessState) ||
+                !ReferenceEquals(movement,_adventureMovement) || !_authenticated || _leaving || !_inAdventure ||
+                _ui.Page != "adventure" || _ui.ModalOpen || PathOwnsInput || _npcApproach is not null ||
+                _pendingAdventureMovement is not { Opcode: AdventureMovementOp.Move } pending ||
+                pending.Epoch != approachEpoch || pending.Character != approachCharacter || pending.Generation != actor.Generation ||
+                pending.Connection != approachConnection || pending.Authentication != approachAuthentication ||
+                !ReferenceEquals(pending.Transport,approachTransport) || pending.Session != movement.Session) return;
+        }
         _npcApproach = new(key, _selected, actor.Generation, _adventureEpoch, _connectionGeneration,
-            _authenticationGeneration, movement.Session, movement.GsMap, movement.ClientMap, route is null?_adventureSequence:movement.LastSequence, npc.Position,route);
+            _authenticationGeneration, movement.Session, movement.GsMap, movement.ClientMap, route is null?_adventureSequence:movement.LastSequence, npc.Position,route,route is null?_pendingAdventureMovement!.Id:"");
         _ui.SetAdventureNotice("正在走向" + npc.Name + "，到达后交谈 · 空格取消");
+    }
+    private void RetireNpcApproachRejectedMove(string requestId)
+    {
+        // A matched negative reply is terminal for this local auto-talk intent,
+        // not proof of fresh movement authority and not a request to stop walking.
+        if (_npcApproach is not {Path:null} intent || intent.LegacyRequestId != requestId ||
+            intent.Character != _selected || intent.Generation != _cachedBusinessState?.Generation ||
+            intent.Epoch != _adventureEpoch || intent.Connection != _connectionGeneration ||
+            intent.Authentication != _authenticationGeneration ||
+            _adventureMovement is not {} movement || intent.Session != movement.Session ||
+            intent.GsMap != movement.GsMap || intent.ClientMap != movement.ClientMap) return;
+        _npcApproach = null; // No callback; the caller retains its existing rejection notice.
     }
     private void ProcessNpcApproach()
     {

@@ -143,6 +143,9 @@ public partial class BusinessMain
                 state.LastSequence < prior.LastSequence || state.PositionRevision == prior.PositionRevision && state.Position != prior.Position)) return;
         }
         else if (reply.Accepted || changed) return;
+        // Retire only this rejected legacy approach before any UI callback can replace it.
+        if (!changed && !reply.Accepted && reply.State is null && reply.RequestOpcode == AdventureMovementOp.Move)
+            RetireNpcApproachRejectedMove(reply.RequestId);
         if (!changed) { _pending.Remove(reply.RequestId); _pendingAdventureMovement = null; }
         if (!reply.Accepted) CancelCombatTestClickAttack("matched_movement_rejected");
         if (reply.State is null)
