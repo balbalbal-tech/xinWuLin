@@ -28,8 +28,13 @@ internal static class OrdinaryStoragePolicy
     internal static bool Admitted(StoredAdventurePlayer p,StoredAdventureItem i)=>i.Quantity==1&&i.Generation==1&&
         (i.SourceCatalogSha256==StarterStoryCatalog.SourceSha256 ||
          CityTourPolicy.ItemDefinition(i) is { } d&&CityTourPolicy.IsPinnedItem(i,d)||
-         NovicePolicy.IsTail(i)||NovicePolicy.IsHeadgear(i)||OrdinaryCraftingService.IsOwnedProduct(p,i)||
+         NovicePolicy.IsTail(i)||NovicePolicy.IsHeadgear(i)||OwnedCraftedStorageItem(p,i)||
          Headgear.HeadgearPolicy.OwnedCap(p,i));
+    // Finite NEW extension: existing loaf plus one exactly receipt-owned crafted bandage.
+    // Do not expand quest consumption's loaf-only IsOwnedProduct contract.
+    private static bool OwnedCraftedStorageItem(StoredAdventurePlayer p,StoredAdventureItem i)=>
+        OrdinaryCraftingService.IsOwnedProduct(p,i)||
+        i is {Genre:1,Detail:0,Particular:1}&&OrdinaryCraftingService.IsOwnedRecipeProduct(p,i);
     internal static void Adopt(StoredAdventurePlayer p,long revision)
     {
         if(p.OrdinaryStorage is not null)return;
@@ -53,7 +58,14 @@ internal static class OrdinaryStoragePolicy
             // A source tuple/hash alone is never issuance authority.
             born=p.HeadgearUse!.ExpectedPlayerRevision+1;bornActor=p.HeadgearUse.ExpectedActorRevision+1;
         }
-        else if(OrdinaryCraftingService.IsOwnedProduct(p,item))born=p.OrdinaryCrafting!.Receipts.Single(x=>x.ItemInstanceId==r.InstanceId).TerminalPlayerRevision;
+        else if(OwnedCraftedStorageItem(p,item))
+        {
+            var craft=p.OrdinaryCrafting!.Receipts.Single(x=>x.ItemInstanceId==r.InstanceId);
+            born=craft.TerminalPlayerRevision;
+            // Newly admitted bandages must postdate the completed craft on both owners.
+            // Existing loaf receipt compatibility is unchanged.
+            if(craft.RecipeId==2)bornActor=craft.TerminalActorRevision;
+        }
         else if(CityTourPolicy.ItemDefinition(item) is not null)born=p.CityTour!.Completions.Values.Single(x=>x.ItemInstanceId==r.InstanceId).CompletedAtPlayerRevision;
         // The original starter weapon has no per-item issuance revision receipt.
         // Its existing validated ownership/source and completed262 remain authoritative.
