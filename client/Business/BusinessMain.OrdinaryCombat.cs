@@ -286,7 +286,7 @@ public partial class BusinessMain
         _ordinaryTargetClick.Observe(input,GetViewport().GetScreenTransform());
         if(input is InputEventMouseButton{ButtonIndex:MouseButton.Left} mouse)
         {
-            if(mouse.Pressed){_ordinaryRepeatedDown=_ordinaryPointerDown;_ordinaryPointerDown=true;CancelOrdinaryTargetGesture();}
+            if(mouse.Pressed){_ordinaryClearedRelease=null;_ordinaryRepeatedDown=_ordinaryPointerDown;_ordinaryPointerDown=true;CancelOrdinaryTargetGesture();}
             else _ordinaryPointerDown=false;
         }
         if(!OrdinaryCombatOwner||_ui.ModalOpen||_ui.TextFocused||input is InputEventMouseButton pointer&&SourceClickGesture.IsPointerOverGui(GetViewport(),pointer.Position))CancelOrdinaryTargetGesture();
@@ -313,6 +313,7 @@ public partial class BusinessMain
     }
     private bool OrdinaryCombatInput(InputEvent input)
     {
+        if(OrdinaryTargetClearInput(input))return true;
         if(!OrdinaryCombatOwner||_ui.TextFocused)return false;
         if(PracticeTargetCycleInput(input))return true;
         if(input is InputEventKey{Pressed:true,Echo:false} key)
@@ -372,7 +373,7 @@ public partial class BusinessMain
                 {GetViewport().SetInputAsHandled();return true;}
                 _ordinaryRabbitSelection=pressed;_ordinaryPracticeSkillSelection=pressedPractice;_ordinaryTargetSelected=true;_activeSkillReceipts.Clear();
                 _adventure.SyncActiveSkillSnapshot(current,true);RefreshOrdinaryCombatCast();
-                _ui.SetAdventureNotice(pressedPractice is not null?"已选中技能练功兔（NEW） · 键1/2施放已有武功，4选择下一只；再次单独点击普通攻击":pressed is null?"已选中练习目标 · 点击原技能栏武功施放":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击");
+                _ui.SetAdventureNotice(pressedPractice is not null?"已选中技能练功兔（NEW） · 键1/2施放已有武功，4选择下一只；再次单独点击普通攻击；0解除目标":pressed is null?"已选中练习目标 · 点击原技能栏武功施放；0解除目标":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击；0解除目标");
             }
         }
         GetViewport().SetInputAsHandled();return true;

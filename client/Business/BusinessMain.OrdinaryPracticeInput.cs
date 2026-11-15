@@ -30,7 +30,7 @@ public partial class BusinessMain
         if(!Current())return;
         _ui.ObserveOrdinaryRabbitMinimapSelection((state.CharacterId,state.CharacterGeneration,state.Practice.Generation,id,state.MovementSession));
         if(!Current())return;
-        _ui.SetAdventureNotice($"已选练功兔 {id} · NEW：按数字3单次普通攻击；等待回包，不能长按连击；G向上次确认位置步行");
+        _ui.SetAdventureNotice($"已选练功兔 {id} · NEW：按数字3单次普通攻击；等待回包，不能长按连击；G向上次确认位置步行；0解除目标");
     }
     private bool PracticeBasicShortcut(InputEvent input)
     {

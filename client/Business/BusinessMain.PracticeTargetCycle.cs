@@ -45,7 +45,7 @@ public partial class BusinessMain
         _ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=next;_ordinaryTargetSelected=true;expectedRabbit=null;expectedPractice=next;expectedSelected=true;_activeSkillReceipts.Clear();
         _adventure.SyncActiveSkillSnapshot(active,true);if(!Current())return true;
         RefreshOrdinaryCombatCast();if(!Current())return true;
-        _ui.SetAdventureNotice($"已选技能练功兔 {next.LocalId} · 1/2施放已有武功，4选择下一只；不会自动攻击或靠近");
+        _ui.SetAdventureNotice($"已选技能练功兔 {next.LocalId} · 1/2施放已有武功，4选择下一只；不会自动攻击或靠近；0解除目标");
         return true;
     }
 }
