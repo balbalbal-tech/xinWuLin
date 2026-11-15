@@ -21,14 +21,18 @@ public partial class ConfiguredWorldMapView
         copy.TooltipText="仅点击时复制当前图ID、编号和X/Z；不读取剪贴板，不导航或保存。";
         var notice=Ui.Wrap("尚无路点。",14,Ui.Muted);panel.AddChild(notice);
         var rows=new VBoxContainer();panel.AddChild(rows);
+        var reverse=new Button{Name="WorldMapWaypointsReverse",Text="反转顺序",Disabled=true,
+            TooltipText="只反转本地参考编号；不自动返程、不修改已发送步行，也不证明可达。"};
         long rowsGeneration=0;
         bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&IsAncestorOf(c);
         bool CurrentPlan()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
             _state.CurrentMapId==map.MapId&&_state.SelectedMapId==map.MapId&&_state.OwnerEpoch==owner&&
             ExperimentalMapAllowed(map.MapId)&&ReferenceEquals(parent,_content)&&Live(parent)&&Live(panel)&&
             panel.IsVisibleInTree()&&ReferenceEquals(panel.GetParent(),parent)&&Live(xInput)&&Live(zInput)&&
-            Live(actions)&&Live(rows)&&Live(notice)&&Live(add)&&Live(undo)&&Live(clear)&&Live(copy);
+            Live(actions)&&Live(rows)&&Live(notice)&&Live(add)&&Live(undo)&&Live(clear)&&Live(copy)&&Live(reverse);
         bool Sender(Button b)=>CurrentPlan()&&Live(b)&&b.IsVisibleInTree()&&!b.Disabled;
+        actions.AddChild(reverse);
+        if(!CurrentPlan()||!ReferenceEquals(reverse.GetParent(),actions))return;
         var renderMarkers=CreateLocalWaypointMarkers(map,CurrentPlan);
         void Refresh()
         {
@@ -38,6 +42,7 @@ public partial class ConfiguredWorldMapView
             undo.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             clear.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             copy.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
+            reverse.Disabled=points.Count<2;if(!CurrentPlan()||revision!=rowsGeneration)return;
             foreach(Node child in rows.GetChildren())
             {
                 rows.RemoveChild(child);
@@ -119,6 +124,12 @@ public partial class ConfiguredWorldMapView
             DisplayServer.ClipboardSet(text);
             if(CurrentPlan()&&revision==rowsGeneration)
                 notice.Text=$"已请求复制 {snapshot.Length} 个本地路点；不是可达路线或已执行步行。";
+        };
+        reverse.Pressed+=()=>
+        {
+            if(!Sender(reverse)||!ReferenceEquals(reverse.GetParent(),actions)||points.Count is <2 or >8)return;
+            points.Reverse(); // This list is a local draft, never a submitted movement queue.
+            Refresh(); // Retires old row callbacks and redraws reference numbers/markers.
         };
         undo.Pressed+=()=>{if(!Sender(undo)||points.Count==0)return;points.RemoveAt(points.Count-1);Refresh();};
         clear.Pressed+=()=>{if(!Sender(clear))return;points.Clear();Refresh();};
