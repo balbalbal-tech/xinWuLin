@@ -43,7 +43,10 @@ public partial class BusinessMain
     private void TrackAdventureMovementRequest(string id, ushort opcode)
     {
         if (!IsAdventureMovementOpcode(opcode)) return;
-        if (opcode == AdventureMovementOp.Move) { InvalidateOrdinaryCombat(); CloseStarterStory(); InvalidateStarterTraining(); InvalidateNoviceHunting(); CloseActiveSkills(); }
+        // A newly admitted explicit Move replaces an older, unsent Stop intent.
+        // Clear before UI invalidations: a new Stop raised by their callbacks must survive.
+        // Send has already passed connection, movement admission and pending-capacity checks.
+        if (opcode == AdventureMovementOp.Move) { _adventureStopQueued = false; InvalidateOrdinaryCombat(); CloseStarterStory(); InvalidateStarterTraining(); InvalidateNoviceHunting(); CloseActiveSkills(); }
         if (opcode == AdventureMovementOp.StateRequest) _expiredAdventureRead = null;
         _pendingAdventureMovement = new(id, opcode, _adventureEpoch, _selected, _cachedBusinessState!.Generation, _adventureMovement?.Session ?? "",System.Environment.TickCount64,_connectionGeneration,_authenticationGeneration,_connection);
     }
