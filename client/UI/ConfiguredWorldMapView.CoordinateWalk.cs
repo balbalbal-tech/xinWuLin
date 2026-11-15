@@ -19,7 +19,7 @@ public partial class ConfiguredWorldMapView
     private void BuildCoordinateWalk(OriginalWorldMapLocalMap projection,long generation)
     {
         if(_content is null||projection.MapId!=_state.CurrentMapId||!ExperimentalMapAllowed(projection.MapId))return;
-        long owner=_state.OwnerEpoch;
+        long owner=_state.OwnerEpoch;var catalog=_state.Catalog;
         if(_coordinateDraftMap!=projection.MapId||_coordinateDraftEpoch!=owner)
         {
             _coordinateDraftMap=projection.MapId;_coordinateDraftEpoch=owner;
@@ -34,6 +34,8 @@ public partial class ConfiguredWorldMapView
         var useCurrent=new Button{Name="WorldMapCoordinateUseCurrent",Text="填入当前位置",Disabled=true};row.AddChild(useCurrent);
         useCurrent.TooltipText="NEW：将本机当前呈现坐标填入草稿，不移动；仍需单独点击前往坐标。";
         var submit=new Button{Name="WorldMapCoordinateWalk",Text="前往坐标",Disabled=true};row.AddChild(submit);
+        var copy=new Button{Name="WorldMapCoordinateCopy",Text="复制输入坐标"};row.AddChild(copy);
+        copy.TooltipText="仅点击时复制此图ID与输入的X/Z；不读取剪贴板，不移动，不证明可达。";
         var hint=Ui.Wrap("",14,Ui.Muted);hint.Name="WorldMapCoordinateHint";_content.AddChild(hint);
         _coordinateX=xInput;_coordinateZ=zInput;
         xInput.FocusExited+=()=>QueuePendingResize(generation);zInput.FocusExited+=()=>QueuePendingResize(generation);
@@ -63,6 +65,22 @@ public partial class ConfiguredWorldMapView
         }
         xInput.TextChanged+=text=>{if(!CurrentControls())return;_coordinateXDraft=text;armed=null;Refresh();};
         zInput.TextChanged+=text=>{if(!CurrentControls())return;_coordinateZDraft=text;armed=null;Refresh();};
+        copy.Pressed+=()=>
+        {
+            bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&
+                c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c);
+            if(!CurrentControls()||!ReferenceEquals(catalog,_state.Catalog)||!Live(row)||!Live(copy)||copy.Disabled||
+                !ReferenceEquals(copy.GetParent(),row)||!Live(xInput)||!Live(zInput)||!Live(hint))return;
+            if(!Target(out double x,out double z))
+            {hint.Text="请输入当前地图范围内的有限坐标；未复制。";return;}
+            if(!DisplayServer.HasFeature(DisplayServer.Feature.Clipboard))
+            {hint.Text="当前显示环境不支持剪贴板；未复制。";return;}
+            string text="map:"+projection.MapId.ToString(CultureInfo.InvariantCulture)+
+                " X:"+x.ToString("R",CultureInfo.InvariantCulture)+" Z:"+z.ToString("R",CultureInfo.InvariantCulture);
+            DisplayServer.ClipboardSet(text);
+            if(CurrentControls()&&ReferenceEquals(catalog,_state.Catalog)&&Live(hint))
+                hint.Text="已请求复制："+text+"（输入参考，不保证可达）。";
+        };
         useCurrent.Pressed+=()=>
         {
             if(!CurrentControls()||!WorldMapCoordinateDraft.TryCurrent(_state.CurrentMapId,_state.X,_state.Z,projection,out string x,out string z))return;

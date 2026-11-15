@@ -1,0 +1,11 @@
+# NEW explicit coordinate copy
+
+The current-map coordinate form has a Copy input coordinates button. Only an explicit activation writes `map:<ID> X:<x> Z:<z>` using invariant numeric formatting. It copies the entered point, including a selected waypoint after refill, not an inferred current location. It never reads the clipboard, moves the player, sends a request, or automatically executes a waypoint.
+
+The callback requires the current view generation, catalog reference, map and owner, and live non-retiring row/button/inputs/notice. It reuses the existing finite-number and map-bounds validation. Bounds do not establish navigability. Unsupported clipboard display environments are reported without writing. The success notice means a clipboard write was requested, not that the operating system content was read back or verified.
+
+Scope: CoordinateWalk.cs only, retaining the published local-waypoints hook and unchanged movement confirmation path. No held input, Road168, or pending map batch is included.
+
+Verification: source review passed, including the additional retiring-row guard. Combined actual Client API compilation passed on 2026-11-15 at 02:26:04 UTC in 57.676 seconds, exit 0, no warnings or errors, and 12 existing CS9258 informational diagnostics. This combined graph included the independent ordinary-skill 35 and NPC changes plus this coordinate-copy source: 1,650 C# inputs / 1,821 pinned inputs. Inputs were unchanged and no compiler process remained. CoordinateWalk SHA-256 35ddb2911f1ee2b5ee8fa537c39e6a4e0e31e51de7a2587198f252306d1ad247 was checked against the actual response file and input manifest. Combined compilation does not establish publication or native operation of any included candidate.
+
+Input manifest SHA-256: 5b67ffd926cbd249b162b8ef666a30f7aee3758babccf326574fba6c57c4477d. Output DLL SHA-256: c4a1cab9da13c1c32f65410ad62bd403ddf3431dbfa13dac320c3b78678ee3b4. No generated artifact was executed. No system clipboard, native layout, keyboard interaction, or real movement was exercised. The [Godot 4.6 DisplayServer API](https://docs.godotengine.org/en/4.6/classes/class_displayserver.html#class-displayserver-method-clipboard-set) documents the explicit clipboard write; native platform behavior remains unverified.
