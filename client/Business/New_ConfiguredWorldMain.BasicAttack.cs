@@ -37,7 +37,11 @@ public partial class NewConfiguredWorldMain
             BasicAttackOwner is not null&&PlayerHealthAllowsAction&&!BasicAttackModalOpen;
         bool selected=TryResolveBasicAttackTarget(out uint entity);var gate=selected?BasicAttackGateSnapshot(entity):default;bool allowed=selected&&gate.Allows;basicAttackButton.Disabled=!allowed;
         basicAttackButton.TooltipText=selected?NewConfiguredBasicAttackUnavailableText.Describe(gate.Reason)+"；不会排队或自动重试":"T 选择目标，1 普攻；此入口不是原版技能栏";
-        basicAttackNotice.Text=PlayerHealthHeroDead?"角色已倒下；选择已清除":!selected?"T 选择目标，1 普攻；也可点击怪物":gate.Reason==NewConfiguredBasicAttackUnavailableReason.CombatNotReady&&(all31Client.AttackPending||all31Client.WaitingForHealth)?"等待服务器确认；不会连发":allowed?NewConfiguredBasicAttackTargetText.Format(all31Client.Published[entity]):NewConfiguredBasicAttackUnavailableText.Describe(gate.Reason)+"；不会排队";
+        bool continuous=clickAttack.Owner is{} intentOwner&&SameTargetCycleTransport(intentOwner,ClickAttackOwner)&&
+            ClickAttackAdmitted&&all31Client.Published.TryGetValue(clickAttack.EntityId,out var intentLife)&&
+            intentLife.Generation==clickAttack.LifeGeneration&&intentLife.Hp>0;
+        string loopStatus=continuous?"连续普攻：已开启\n":"连续普攻：未开启\n";
+        basicAttackNotice.Text=loopStatus+(PlayerHealthHeroDead?"角色已倒下；选择已清除":!selected?"T 选择目标，1 普攻；也可点击怪物":gate.Reason==NewConfiguredBasicAttackUnavailableReason.CombatNotReady&&(all31Client.AttackPending||all31Client.WaitingForHealth)?"等待服务器确认；不会连发":allowed?NewConfiguredBasicAttackTargetText.Format(all31Client.Published[entity]):NewConfiguredBasicAttackUnavailableText.Describe(gate.Reason)+"；不会排队");
     }
     private void AttackSelectedBasicTarget()
     {
