@@ -43,7 +43,7 @@ public partial class BusinessMain
         if(fresh)_ordinaryStorageState=s;
         _storageConfirmed=fresh&&reply.Saved&&reply.Accepted;
         if(reply.Outcome is "committed" or "rejected")_unresolvedBagEmptyMove=null;
-        _storageNotice=reply.Outcome=="unknown"?"移位结果待确认；请手动核实原操作":reply.Accepted?"物品已移至见证空格 · 已保存":"移位未执行，请重新读取行囊后选择";
+        _storageNotice=reply.Outcome=="unknown"?"移位结果待确认；请手动核实原操作":reply.Accepted?(reply.WasReplay?"原移位已确认保存；历史回执不保证当前位置。"+(fresh?"当前位置请查看上次确认行囊。":"当前行囊状态待同步。"):(fresh?"物品已移至见证空格 · 已保存":"移位已确认保存；当前行囊状态待同步，不据旧回执判断位置。")):"移位未执行，请重新读取行囊后选择";
         _storageNextRefresh=Time.GetTicksMsec()+4000;
         if(reply.Accepted)InvalidateOrdinaryGrowthConditions();
         RefreshOrdinaryStorage();

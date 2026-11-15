@@ -1,0 +1,7 @@
+# Storage move receipt feedback
+
+The ordinary two-item swap and witnessed-empty-cell move controllers now distinguish a saved historical replay receipt from a newly accepted move. A historical receipt explicitly does not prove the item's current location. When the current inventory snapshot is not fresh, the notice says it still needs synchronization; it does not infer a position from the old receipt.
+
+Both reply types provide WasReplay. Their server replay paths match the original command and return its committed acknowledgement, while the Host separately projects the current storage view. Existing client acknowledgement, Saved, owner, request and revision checks are unchanged. This patch changes only the final notice expressions, not inventory state, eligibility, nonce handling, unresolved-operation retention or retry behavior.
+
+Sources 9cbebc2b and 5c4a15b2 passed narrow independent source review. Joint Client type compilation passed at 2026-11-15T12:12:21.544999Z in 63.347033 seconds: compiler exit 0, no warnings/errors, 12 existing informational diagnostics. INPUTS 54158e2e covered 1,861 unchanged pins; stderr was empty and no process group remained. Output SHA256 04dcb985257fbbc6aa3e66028fbe4bc411eeec1184e7d44466ddf451b4d92fe8 was not executed. Other joint candidates are not included in this package. No Store, application, live-network or native UI test has been performed for this change.

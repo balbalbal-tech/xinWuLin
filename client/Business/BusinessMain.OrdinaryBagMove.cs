@@ -45,7 +45,7 @@ public partial class BusinessMain
         if(fresh)_ordinaryStorageState=s;
         _storageConfirmed=fresh&&reply.Saved&&reply.Accepted;
         if(reply.Outcome is "committed" or "rejected")_unresolvedBagMove=null;
-        _storageNotice=reply.Outcome=="unknown"?"整理结果待确认，请保持原操作；重新交谈后可继续核实":reply.Accepted?"行囊位置已调整 · 已保存":"整理未执行，请重新读取行囊后选择";
+        _storageNotice=reply.Outcome=="unknown"?"整理结果待确认，请保持原操作；重新交谈后可继续核实":reply.Accepted?(reply.WasReplay?"原整理已确认保存；历史回执不保证当前位置。"+(fresh?"当前位置请查看上次确认行囊。":"当前行囊状态待同步。"):(fresh?"行囊位置已调整 · 已保存":"整理已确认保存；当前行囊状态待同步，不据旧回执判断位置。")):"整理未执行，请重新读取行囊后选择";
         _storageNextRefresh=Time.GetTicksMsec()+4000;
         if(reply.Accepted)InvalidateOrdinaryGrowthConditions();
         RefreshOrdinaryStorage();
