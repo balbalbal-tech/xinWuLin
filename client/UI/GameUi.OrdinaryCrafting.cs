@@ -88,13 +88,9 @@ public partial class GameUi
                     {
                         _craftingRecipeButtons.Add(id,button);button.Disabled=false;button.FocusMode=FocusModeEnum.All;
                         button.Name="OrdinaryCraftingRecipe"+id;
-                        button.TooltipText="NEW 选择配方；仅停止未提交的后续件，不取消当前制造";
-                        button.Pressed+=()=>
-                        {
-                            if(!CurrentCraftingPanel(p)||button.Disabled||OrdinaryCraftingRecipeId==id)return;
-                            OrdinaryCraftingRecipeId=id;OrdinaryCraftingViewEpoch++;_craftingCount=1;_craftingSelectionLimit=0;_craftingCountAdjustment="";
-                            UpdateCraftingCount(p,true); // The controller refreshes this selection from its admitted offers.
-                        };
+                        button.TooltipText="NEW 选择配方；焦点在配方行时可按↑↓切换。仅停止未提交的后续件，不取消当前制造";
+                        button.Pressed+=()=>SelectCraftingRecipe(p,button,id,false);
+                        BindCraftingRecipeKeys(p,button,id);
                     }
                 }
             }
