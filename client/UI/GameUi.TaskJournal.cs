@@ -256,6 +256,13 @@ public partial class GameUi
                 {
                     _journalNavigateButton = navigate; _journalNavigateAction = navigateAction;
                     navigate.Disabled = !TaskJournalModel.UsesPracticeTargets(selected) && TaskJournalModel.Contact(selected, npcs) is null;
+                    bool NavigationCurrent()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&
+                        ReferenceEquals(_sourcePanel,p)&&ReferenceEquals(_journalNavigateButton,navigate)&&
+                        GodotObject.IsInstanceValid(navigate)&&!navigate.IsQueuedForDeletion();
+                    if(!NavigationCurrent())return;
+                    // Expose only this existing explicit action to Tab. Never focus or invoke it automatically.
+                    navigate.FocusMode=navigate.Disabled?Control.FocusModeEnum.None:Control.FocusModeEnum.All;
+                    if(!NavigationCurrent())return;
                     navigate.TooltipText = TaskJournalModel.UsesPracticeTargets(selected) ? "前往尚未击倒的木桩；只走路，不会自动攻击" : talk ? "与当前身旁的任务人物交谈（不自动接取或提交）" : "前往当前泉州场景中的任务人物";
                     if (p.Component<Label>("$questStatus") is { } status)
                     {
