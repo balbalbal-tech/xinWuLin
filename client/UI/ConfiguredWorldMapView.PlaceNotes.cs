@@ -73,6 +73,29 @@ public partial class ConfiguredWorldMapView
     bool added=_placeNoteWaypointAdd?.Invoke(note)==true;
     if(CurrentNote())fillHint.Text=added?"已加入本地参考路点；未发送步行。":"当前路点不可用、已满或坐标超范围；未切图或发送步行。";
    };
+   var distance=new Button{Name="WorldMapPlaceNoteDistance_"+note.Id,Text="查看距离",FocusMode=FocusModeEnum.All,
+    TooltipText="仅比较本图便签与点击时玩家最后确认位置；不是寻路距离、可达或步行许可。"};
+   if(!Live(row))return;
+   row.AddChild(distance);
+   if(!Live(row)||!Live(distance)||!ReferenceEquals(distance.GetParent(),row))return;
+   var distanceHint=Ui.Wrap("",13,Ui.Muted);row.AddChild(distanceHint);
+   if(!Live(row)||!Live(distance)||!Live(distanceHint)||!ReferenceEquals(distanceHint.GetParent(),row))return;
+   distance.Pressed+=()=>
+   {
+    bool CurrentNote()=>Live(row)&&Live(distance)&&!distance.Disabled&&Live(distanceHint)&&
+     ReferenceEquals(distance.GetParent(),row)&&ReferenceEquals(distanceHint.GetParent(),row)&&_placeNotes.Contains(note);
+    if(!CurrentNote())return;
+    if(note.Map!=_state.CurrentMapId)
+    {distanceHint.Text="便签不在玩家当前地图；不比较跨图距离。";return;}
+    if(_state.X is not double x||_state.Z is not double z||!double.IsFinite(x)||!double.IsFinite(z)||
+     Math.Abs(x)>100000||Math.Abs(z)>100000||!double.IsFinite(note.X)||!double.IsFinite(note.Z)||Math.Abs(note.X)>100000||Math.Abs(note.Z)>100000)
+    {distanceHint.Text="当前没有可比较的已确认位置。";return;}
+    double dx=note.X-x,dz=note.Z-z,d=Math.Sqrt(dx*dx+dz*dz);
+    if(!CurrentNote())return;
+    distanceHint.Text="本次读取：平面直线距离 "+d.ToString("F1",CultureInfo.InvariantCulture)+
+     "；ΔX "+dx.ToString("+0.0;-0.0;0.0",CultureInfo.InvariantCulture)+"，ΔZ "+dz.ToString("+0.0;-0.0;0.0",CultureInfo.InvariantCulture)+
+     "（上次确认位置，非实时；非寻路距离，不代表可达）。移动后请再次点击。";
+   };
    // HFlow keeps existing rename/delete controls at their natural size when wrapping.
    var copy=new Button{Name="WorldMapPlaceNoteCopy_"+note.Id,Text="复制便签",FocusMode=FocusModeEnum.All,
     TooltipText="仅点击时复制此便签名称、地图ID和X/Z；不切图、不读取剪贴板、不移动。"};row.AddChild(copy);
