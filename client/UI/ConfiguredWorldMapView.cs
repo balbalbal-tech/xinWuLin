@@ -454,8 +454,11 @@ public partial class ConfiguredWorldMapView : Control
             var sort=Ui.Button("按当前位置就近排列入口",()=>
             {
                 if(!Current(generation)||selected.Id!=_state.CurrentMapId||_state.X is not double x||_state.Z is not double z||!double.IsFinite(x)||!double.IsFinite(z))return;
+                var waypointDraft=_captureZoomWaypoints?.Invoke();
                 var sortDraft=PreserveExplicitLocalDrafts(generation,catalog,1);
                 _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow(sortDraft);
+                if(!Current(generation+2)||!_detail||_state.SelectedMapId!=selected.Id)return;
+                if(waypointDraft is not null)_restoreZoomWaypoints?.Invoke(waypointDraft,2);
             });
             sort.Name="WorldMapSortNearbyPortals";
             sort.TooltipText="NEW：仅按点击时坐标到入口的直线距离排序；移动后可再次点击重排。不代表步行距离、可达性或准入，不自动走路或传送。不可用入口仍保留原禁用状态。";
@@ -768,7 +771,7 @@ public partial class ConfiguredWorldMapView : Control
                 old.GetHScrollBar().Page,old.GetVScrollBar().Page,old.ScrollHorizontal,old.ScrollVertical,out var ratio))center=ratio;
         BuildWindow(portalFilterDraft);
         if(!Current(generation+1)||!_detail||_detailImageMap is null)return;
-        if(waypointDraft is not null)_restoreZoomWaypoints?.Invoke(waypointDraft);
+        if(waypointDraft is not null)_restoreZoomWaypoints?.Invoke(waypointDraft,1);
         if(!Current(generation+1)||!_detail||_detailImageMap is null)return;
         if(point is{} outline&&_detailEntityPreview is{} marker&&GodotObject.IsInstanceValid(marker)&&marker.IsInsideTree())
         {marker.Position=outline*_detailImageSize-marker.Size/2;marker.Visible=true;_detailEntityPointRatio=outline;}
