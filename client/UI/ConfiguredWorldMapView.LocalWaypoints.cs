@@ -11,6 +11,8 @@ public partial class ConfiguredWorldMapView
     {
         var catalog=_state.Catalog;long owner=_state.OwnerEpoch;
         var points=new List<LocalWaypoint>();
+        LocalWaypoint[]? previousEdit=null; // One bounded local snapshot, never a submitted movement queue.
+        void RememberEdit()=>previousEdit=points.Select(p=>new LocalWaypoint(p.X,p.Z)).ToArray();
         var panel=new VBoxContainer{Name="WorldMapLocalWaypoints"};parent.AddChild(panel);
         panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。可上移/下移调整参考顺序；选择只填坐标，仍需点击前往；刷新、关闭或换图会清空。",14,Ui.Muted));
         var actions=new HFlowContainer();panel.AddChild(actions);
@@ -23,16 +25,23 @@ public partial class ConfiguredWorldMapView
         var rows=new VBoxContainer();panel.AddChild(rows);
         var reverse=new Button{Name="WorldMapWaypointsReverse",Text="反转顺序",Disabled=true,
             TooltipText="只反转本地参考编号；不自动返程、不修改已发送步行，也不证明可达。"};
+        var restore=new Button{Name="WorldMapWaypointUndoEdit",Text="撤销上次编辑",Disabled=true,
+            TooltipText="只恢复上一份本窗口路点坐标和顺序；不停止或改变已发送步行。仅一步，刷新/关闭失效。"};
         long rowsGeneration=0;
         bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&IsAncestorOf(c);
         bool CurrentPlan()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
             _state.CurrentMapId==map.MapId&&_state.SelectedMapId==map.MapId&&_state.OwnerEpoch==owner&&
             ExperimentalMapAllowed(map.MapId)&&ReferenceEquals(parent,_content)&&Live(parent)&&Live(panel)&&
             panel.IsVisibleInTree()&&ReferenceEquals(panel.GetParent(),parent)&&Live(xInput)&&Live(zInput)&&
-            Live(actions)&&Live(rows)&&Live(notice)&&Live(add)&&Live(undo)&&Live(clear)&&Live(copy)&&Live(reverse);
+            Live(actions)&&Live(rows)&&Live(notice)&&Live(add)&&Live(undo)&&Live(clear)&&Live(copy)&&Live(reverse)&&Live(restore);
         bool Sender(Button b)=>CurrentPlan()&&Live(b)&&b.IsVisibleInTree()&&!b.Disabled;
         actions.AddChild(reverse);
-        if(!CurrentPlan()||!ReferenceEquals(reverse.GetParent(),actions))return;
+        if(!Current(generation)||!_detail||!ReferenceEquals(catalog,_state.Catalog)||_state.OwnerEpoch!=owner||
+            _state.CurrentMapId!=map.MapId||_state.SelectedMapId!=map.MapId||!ReferenceEquals(parent,_content)||
+            !Live(parent)||!Live(panel)||!Live(actions)||!ReferenceEquals(panel.GetParent(),parent)||
+            !ReferenceEquals(actions.GetParent(),panel)) {restore.QueueFree();return;}
+        actions.AddChild(restore);
+        if(!CurrentPlan()||!ReferenceEquals(reverse.GetParent(),actions)||!ReferenceEquals(restore.GetParent(),actions))return;
         var renderMarkers=CreateLocalWaypointMarkers(map,CurrentPlan);
         void Refresh()
         {
@@ -43,6 +52,7 @@ public partial class ConfiguredWorldMapView
             clear.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             copy.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             reverse.Disabled=points.Count<2;if(!CurrentPlan()||revision!=rowsGeneration)return;
+            restore.Disabled=previousEdit is null;if(!CurrentPlan()||revision!=rowsGeneration)return;
             foreach(Node child in rows.GetChildren())
             {
                 rows.RemoveChild(child);
@@ -80,6 +90,7 @@ public partial class ConfiguredWorldMapView
                     int index=points.FindIndex(p=>ReferenceEquals(p,point));
                     int destination=index+offset;
                     if(index<0||destination<0||destination>=points.Count)return;
+                    RememberEdit();
                     (points[index],points[destination])=(points[destination],points[index]);
                     Refresh(); // Retires all old row callbacks before rebuilding numbers/markers.
                 }
@@ -102,6 +113,7 @@ public partial class ConfiguredWorldMapView
                     {notice.Text="请先输入当前地图范围内的有限坐标；原路点未更改。";return;}
                     int index=points.FindIndex(p=>ReferenceEquals(p,point));
                     if(index<0)return;
+                    RememberEdit();
                     points[index]=new(x,z); // New identity retires this point's old callbacks; order is unchanged.
                     Refresh();
                 };
@@ -110,7 +122,7 @@ public partial class ConfiguredWorldMapView
                     if(!CurrentRow(remove))return;
                     int index=points.FindIndex(p=>ReferenceEquals(p,point));
                     if(index<0)return;
-                    points.RemoveAt(index);Refresh();
+                    RememberEdit();points.RemoveAt(index);Refresh();
                 };
             }
             renderMarkers(points);
@@ -123,7 +135,7 @@ public partial class ConfiguredWorldMapView
             if(!CoordinateNumber(xInput.Text,out double x)||!CoordinateNumber(zInput.Text,out double z)||
                 x<map.MinX||x>map.MaxX||z<map.MinZ||z>map.MaxZ)
             {notice.Text="请先输入当前地图范围内的有限坐标；未加入路点。";return;}
-            points.Add(new(x,z));Refresh();
+            RememberEdit();points.Add(new(x,z));Refresh();
         };
         copy.Pressed+=()=>
         {
@@ -142,10 +154,17 @@ public partial class ConfiguredWorldMapView
         reverse.Pressed+=()=>
         {
             if(!Sender(reverse)||!ReferenceEquals(reverse.GetParent(),actions)||points.Count is <2 or >8)return;
-            points.Reverse(); // This list is a local draft, never a submitted movement queue.
+            RememberEdit();points.Reverse(); // This list is a local draft, never a submitted movement queue.
             Refresh(); // Retires old row callbacks and redraws reference numbers/markers.
         };
-        undo.Pressed+=()=>{if(!Sender(undo)||points.Count==0)return;points.RemoveAt(points.Count-1);Refresh();};
-        clear.Pressed+=()=>{if(!Sender(clear))return;points.Clear();Refresh();};
+        restore.Pressed+=()=>
+        {
+            if(!Sender(restore)||!ReferenceEquals(restore.GetParent(),actions)||previousEdit is not{} saved||saved.Length>8)return;
+            previousEdit=null;points.Clear();
+            points.AddRange(saved.Select(p=>new LocalWaypoint(p.X,p.Z)));
+            Refresh(); // New point identities and row generation retire pre-undo callbacks.
+        };
+        undo.Pressed+=()=>{if(!Sender(undo)||points.Count==0)return;RememberEdit();points.RemoveAt(points.Count-1);Refresh();};
+        clear.Pressed+=()=>{if(!Sender(clear)||points.Count==0)return;RememberEdit();points.Clear();Refresh();};
     }
 }
