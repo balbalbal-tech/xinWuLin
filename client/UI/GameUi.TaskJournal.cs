@@ -223,6 +223,9 @@ public partial class GameUi
                     _journalNavigateButton=copyButton;_journalNavigateAction=copyHistory;
                     copyButton.Disabled=false;
                     if(!CopyCurrent())return;
+                    // The same explicit copy action is reachable by Tab; never focus or copy automatically.
+                    copyButton.FocusMode=Control.FocusModeEnum.All;
+                    if(!CopyCurrent())return;
                     copyButton.TooltipText="只复制本机剪贴板：当前选定历史的快照修订与接取/完成收据。不发送、不导航、不接取或提交。";
                     if(!CopyCurrent())return;
                     if(p.Component<Label>("$questStatus") is {} historyLabel)
