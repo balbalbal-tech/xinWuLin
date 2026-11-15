@@ -8,7 +8,7 @@ public partial class GameUi
     private Button? _sceneNpcEntry;
     private VBoxContainer? _sceneNpcPanel;
     private Func<AdventureWorldState?>? _sceneNpcRead;
-    private Action<AdventureWorldState,string>? _sceneNpcGo;
+    private Func<AdventureWorldState,string,bool>? _sceneNpcGo;
     private static bool SceneNpcLive(Node? n)=>n is not null&&GodotObject.IsInstanceValid(n)&&!n.IsQueuedForDeletion()&&n.IsInsideTree();
     // Native GUI handles activation/navigation first; these are not list commands.
     // Keep Space/Enter/Tab/Escape untouched, including the existing explicit Stop fallback.
@@ -21,7 +21,7 @@ public partial class GameUi
         if(SceneNpcLive(entry))entry!.QueueFree();
         if(SceneNpcLive(panel))panel!.QueueFree();
     }
-    public void ObserveOrdinarySceneNpcList(string identity,Func<AdventureWorldState?> read,Action<AdventureWorldState,string> go)
+    public void ObserveOrdinarySceneNpcList(string identity,Func<AdventureWorldState?> read,Func<AdventureWorldState,string,bool> go)
     {
         if(Page!="adventure")return;
         if(_sceneNpcIdentity!=identity)ResetOrdinarySceneNpcList();
@@ -45,7 +45,7 @@ public partial class GameUi
         };
         AddChild(button);
     }
-    private void ShowOrdinarySceneNpcList(long epoch,Button entry,AdventureWorldState? shown=null,bool nearbyOnly=false,string? selectedKey=null,bool focusRefresh=false)
+    private void ShowOrdinarySceneNpcList(long epoch,Button entry,AdventureWorldState? shown=null,bool nearbyOnly=false,string? selectedKey=null,bool focusRefresh=false,bool staleRefresh=false,Func<bool>? installCurrent=null)
     {
         var snapshot=shown??_sceneNpcRead?.Invoke();if(snapshot is null)return;
         var rows=snapshot.Npcs.Where(n=>n.InteractionImplemented&&(!nearbyOnly||n.CanContact)).OrderBy(n=>n.Name,StringComparer.Ordinal).ThenBy(n=>n.Key,StringComparer.Ordinal).ToArray();
@@ -62,7 +62,7 @@ public partial class GameUi
         choice.Select(rows.Length==0?0:selected);choice.Disabled=rows.Length==0;panel.AddChild(choice);
         var go=new Button{Text="前往并交谈",Disabled=selected<0,FocusMode=Control.FocusModeEnum.All,
             TooltipText="复用现有靠近/交谈；不直接传送、不接取或交付。空格取消行走。"};panel.AddChild(go);
-        var hint=Ui.Wrap("仅依据上次确认列表；可显式刷新本地缓存。",12,Ui.Muted);panel.AddChild(hint);
+        var hint=Ui.Wrap(staleRefresh?"原选择已过期；已刷新本地确认列表，请重新明确选择。":"仅依据上次确认列表；可显式刷新本地缓存。",12,Ui.Muted);panel.AddChild(hint);
         bool Current()=>epoch==_sceneNpcEpoch&&Page=="adventure"&&ReferenceEquals(entry,_sceneNpcEntry)&&
             ReferenceEquals(panel,_sceneNpcPanel)&&SceneNpcLive(panel)&&panel.IsVisibleInTree()&&SceneNpcLive(choice)&&SceneNpcLive(go)&&SceneNpcLive(filter)&&SceneNpcLive(refresh)&&
             ReferenceEquals(panel.GetParent(),this)&&ReferenceEquals(choice.GetParent(),panel)&&ReferenceEquals(go.GetParent(),panel)&&ReferenceEquals(filter.GetParent(),panel)&&ReferenceEquals(refresh.GetParent(),panel);
@@ -101,13 +101,22 @@ public partial class GameUi
         {
             if(!Current()||go.Disabled||ModalOpen||choice.Selected<0||choice.Selected>=rows.Length)return;
             var action=_sceneNpcGo;if(action is null)return;
-            string key=rows[choice.Selected].Key;
+            string key=rows[choice.Selected].Key;var read=_sceneNpcRead;
             // Close only this local presentation before the existing movement/contact workflow.
             _sceneNpcPanel=null;panel.QueueFree();
             if(epoch!=_sceneNpcEpoch||!ReferenceEquals(entry,_sceneNpcEntry)||!SceneNpcLive(entry)||Page!="adventure")return;
-            action(snapshot,key);
+            if(action(snapshot,key))return;
+            // A false result only means the old projection was not handed to Approach.
+            // Never retry that action. Refresh local presentation if this exact UI owner survived.
+            bool Recoverable()=>epoch==_sceneNpcEpoch&&ReferenceEquals(entry,_sceneNpcEntry)&&SceneNpcLive(entry)&&entry.IsVisibleInTree()&&
+                Page=="adventure"&&!ModalOpen&&_sceneNpcPanel is null&&ReferenceEquals(action,_sceneNpcGo)&&ReferenceEquals(read,_sceneNpcRead);
+            if(!Recoverable())return;
+            var next=read?.Invoke();
+            if(!Recoverable())return;
+            if(next is null){ResetOrdinarySceneNpcList();return;}
+            ShowOrdinarySceneNpcList(epoch,entry,next,nearbyOnly,key,focusRefresh:true,staleRefresh:true,installCurrent:Recoverable);
         };
-        if(epoch!=_sceneNpcEpoch||!ReferenceEquals(entry,_sceneNpcEntry)||!SceneNpcLive(entry)||Page!="adventure")
+        if(epoch!=_sceneNpcEpoch||!ReferenceEquals(entry,_sceneNpcEntry)||!SceneNpcLive(entry)||Page!="adventure"||installCurrent?.Invoke()==false)
         {panel.QueueFree();return;}
         _sceneNpcPanel=panel;AddChild(panel);
         if(shown is not null&&Current()){if(focusRefresh)refresh.GrabFocus();else filter.GrabFocus();}

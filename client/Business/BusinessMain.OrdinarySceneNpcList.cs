@@ -35,11 +35,12 @@ public partial class BusinessMain
                 shown.CharacterId!=current.CharacterId||shown.CharacterGeneration!=current.CharacterGeneration||
                 shown.Movement is not{} old||old.Session!=current.Movement!.Session||
                 old.PositionRevision!=current.Movement.PositionRevision||old.Position!=current.Movement.Position||
-                shown.GsMap!=current.GsMap||shown.ClientMap!=current.ClientMap)return;
+                shown.GsMap!=current.GsMap||shown.ClientMap!=current.ClientMap)return false;
             var selected=shown.Npcs.SingleOrDefault(n=>n.Key==key&&n.InteractionImplemented);
             var actual=current.Npcs.SingleOrDefault(n=>n.Key==key&&n.InteractionImplemented);
-            if(selected is null||actual is null||selected!=actual)return;
+            if(selected is null||actual is null||selected!=actual)return false;
             ApproachStarterNpc(key); // Existing explicit approach/contact path; no direct transfer or commitment.
+            return true; // Passed the current snapshot gate, not proof of a sent Move or successful dialogue.
         });
     }
 }
