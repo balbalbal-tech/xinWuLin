@@ -8,7 +8,19 @@ public partial class GameUi
     private AdventureMovementState? _rabbitMinimapMovement;
     private Vector2 _rabbitMinimapOrigin;
     private Control? _rabbitMinimapLayer;
-    private long _rabbitMinimapEpoch;
+    private long _rabbitMinimapEpoch,_rabbitMinimapSelectionEpoch;
+    private (uint Character,int CharacterGeneration,int Round,int Target,string MovementSession)? _rabbitMinimapSelection;
+    // Read-only projection of existing explicit basic selection, never an authority.
+    public void ObserveOrdinaryRabbitMinimapSelection((uint Character,int CharacterGeneration,int Round,int Target,string MovementSession)? selection)
+    {
+        if(_rabbitMinimapSelection==selection)return;
+        _rabbitMinimapSelection=selection;long epoch=++_rabbitMinimapSelectionEpoch;
+        Callable.From(()=>
+        {
+            if(epoch!=_rabbitMinimapSelectionEpoch||!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion())return;
+            if(_rabbitMinimapMovement is{} movement)RenderOrdinaryRabbitMinimap(movement,_rabbitMinimapOrigin);
+        }).CallDeferred(); // Do not introduce synchronous tree callbacks into input/request handling.
+    }
     private readonly Dictionary<(int Id,int Generation),Label> _rabbitMinimapDots=new();
     // The same authored projection is used for the self marker and this read-only overlay.
     private static (double U,double V) OrdinaryMinimapRatios(double x,double z)=>
@@ -29,7 +41,7 @@ public partial class GameUi
     }
     public void ResetOrdinaryRabbitMinimap()
     {
-        ++_rabbitMinimapEpoch;
+        ++_rabbitMinimapEpoch;++_rabbitMinimapSelectionEpoch;_rabbitMinimapSelection=null;
         var old=_rabbitMinimapLayer;
         _rabbitMinimapSnapshot=null;_rabbitMinimapMovement=null;
         _rabbitMinimapLayer=null;_rabbitMinimapDots.Clear();
@@ -50,7 +62,7 @@ public partial class GameUi
     }
     private void RenderOrdinaryRabbitMinimap(AdventureMovementState movement,Vector2 origin)
     {
-        long epoch=++_rabbitMinimapEpoch;
+        long epoch=++_rabbitMinimapEpoch;long selectionEpoch=_rabbitMinimapSelectionEpoch;
         var oldLayer=_rabbitMinimapLayer;
         if(oldLayer is not null&&GodotObject.IsInstanceValid(oldLayer)&&!oldLayer.IsQueuedForDeletion())oldLayer.Visible=false;
         if(epoch!=_rabbitMinimapEpoch)return;
@@ -67,7 +79,7 @@ public partial class GameUi
             state.MovementSession!=movement.Session||state.PositionRevision!=movement.PositionRevision||
             state.Targets.Count is <1 or >10)return;
         bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree();
-        bool CurrentOwner()=>epoch==_rabbitMinimapEpoch&&ReferenceEquals(state,_rabbitMinimapSnapshot)&&
+        bool CurrentOwner()=>epoch==_rabbitMinimapEpoch&&selectionEpoch==_rabbitMinimapSelectionEpoch&&ReferenceEquals(state,_rabbitMinimapSnapshot)&&
             ReferenceEquals(movement,_rabbitMinimapMovement)&&origin==_rabbitMinimapOrigin&&
             Page=="adventure"&&state.CharacterId==_hudActor&&state.CharacterGeneration==_hudGeneration&&
             ReferenceEquals(texture,_hudMinimapTexture)&&Live(texture)&&texture.IsVisibleInTree()&&
@@ -106,6 +118,11 @@ public partial class GameUi
             bool CurrentDot()=>CurrentLayer()&&Live(dot)&&ReferenceEquals(dot.GetParent(),layer)&&
                 _rabbitMinimapDots.TryGetValue(key,out var now)&&ReferenceEquals(now,dot);
             if(!CurrentDot())return;
+            bool selected=_rabbitMinimapSelection is{} choice&&choice.Character==state.CharacterId&&
+                choice.CharacterGeneration==state.CharacterGeneration&&choice.MovementSession==state.MovementSession&&
+                choice.Round>1&&choice.Round==state.Practice?.Generation&&choice.Round==target.Generation&&choice.Target==target.TargetId;
+            dot.Text=(selected?"◆":"▪")+target.TargetId+(selected?" 已选（普攻）":"");if(!CurrentDot())return;
+            dot.AddThemeColorOverride("font_color",selected?Colors.Gold:Colors.Green);if(!CurrentDot())return;
             dot.Position=at;if(!CurrentDot())return;
             dot.Visible=true;if(!CurrentDot())return;
         }

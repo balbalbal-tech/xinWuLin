@@ -6,19 +6,22 @@ public partial class BusinessMain
     // NEW manual basic-attack shortcut; never a skill authority or automatic attack loop.
     private sealed record PracticeBasicSelection(uint Character,int CharacterGeneration,int Round,int Target,string MovementSession);
     private PracticeBasicSelection? _practiceBasicSelection;
-    private void ClearPracticeBasicSelection()=>_practiceBasicSelection=null;
+    private void ClearPracticeBasicSelection()
+    {_practiceBasicSelection=null;_ui?.ObserveOrdinaryRabbitMinimapSelection(null);}
     private void ObservePracticeBasicSelection(NoviceHuntingState state)
     {
         if(_practiceBasicSelection is not{} selected)return;
         if(state.CharacterId!=selected.Character||state.CharacterGeneration!=selected.CharacterGeneration||
             state.MovementSession!=selected.MovementSession||state.Session.Length!=64||state.Practice?.Generation!=selected.Round||!state.Targets.Any(t=>t.TargetId==selected.Target&&t.Generation==selected.Round&&t.Hp>0))
             ClearPracticeBasicSelection();
+        else _ui.ObserveOrdinaryRabbitMinimapSelection((selected.Character,selected.CharacterGeneration,selected.Round,selected.Target,selected.MovementSession));
     }
     private void ObservePracticeBasicClick(int id,NoviceHuntingPending? previous)
     {
         if(previous is not null||_pendingNoviceHunting is not{Opcode:NoviceHuntingOp.Attack} pending||pending.TargetId!=id||
             _rabbitTrainingState is not{Practice.Generation:>1} state||pending.TargetGeneration!=state.Practice.Generation)return;
         _practiceBasicSelection=new(state.CharacterId,state.CharacterGeneration,state.Practice.Generation,id,state.MovementSession);
+        _ui.ObserveOrdinaryRabbitMinimapSelection((state.CharacterId,state.CharacterGeneration,state.Practice.Generation,id,state.MovementSession));
         _ui.SetAdventureNotice($"已选练功兔 {id} · NEW：按数字3单次普通攻击；等待回包，不能长按连击");
     }
     private bool PracticeBasicShortcut(InputEvent input)
