@@ -11,6 +11,9 @@ public partial class GameUi
     private int _craftingCount=1, _craftingQueueCompleted, _craftingQueueRequested, _craftingQueueRecipeId=1;
     private bool _craftingQueueActive;
     private int _craftingSelectionLimit;
+    private OrdinaryCraftingState? _craftingQuantitySnapshot;
+    private long _craftingCountBindingEpoch;
+    private readonly List<(Button Button,Control.GuiInputEventHandler Handler)> _craftingCountKeyBindings=[];
     private string _craftingCountAdjustment="";
     private string _craftingQueueStatus="";
     public int OrdinaryCraftingCount => _craftingCount;
@@ -29,7 +32,8 @@ public partial class GameUi
     public void OpenOrdinaryCrafting()
     {
         if (Page != "adventure") return;
-        OrdinaryCraftingViewEpoch++; _craftingCount=1; _craftingSelectionLimit=0;_craftingCountAdjustment=""; _lifeSkillList=false; OrdinaryCraftingRecipeId=1; _craftingRecipeButtons.Clear();
+        RetireCraftingCountKeys();
+        OrdinaryCraftingViewEpoch++; _craftingQuantitySnapshot=null; _craftingCount=1; _craftingSelectionLimit=0;_craftingCountAdjustment=""; _lifeSkillList=false; OrdinaryCraftingRecipeId=1; _craftingRecipeButtons.Clear();
         if (WantedEnvelopeProbeOnly) { _section="ordinary-crafting"; return; }
         var p = OpenRetainedPanel("LegacySkillForm","ordinary-crafting"); _craftingPanel=p; p.SetLegacyLayerOffset(1500);
         // Source prefab geometry, atlas images and text components are retained.
@@ -108,6 +112,7 @@ public partial class GameUi
     }
     public void ShowOrdinaryCrafting(OrdinaryCraftingState? state,bool busy,bool fresh,string notice)
     {
+        _craftingQuantitySnapshot=!busy && fresh ? state : null;
         var resources=OrdinaryCraftingResourceDisplay.From(state,busy,fresh,OrdinaryCraftingRecipeId);
         bool countLocked=busy||!fresh||state?.Pending is not null||_craftingQueueActive;
         _craftingSelectionLimit=!countLocked && state?.Recipe.Id==OrdinaryCraftingRecipeId
@@ -218,6 +223,7 @@ public partial class GameUi
         GodotObject.IsInstanceValid(panel) && !panel.IsQueuedForDeletion();
     private void BindOrdinaryCraftingQueueControls(SourcePrefabView p)
     {
+        RetireCraftingCountKeys();
         _craftingAdd=_craftingSubtract=null;
         _craftingStart=p.Bind("$MakeBtn",()=>{if(CurrentCraftingPanel(p))OrdinaryCraftingStartRequested?.Invoke();},"OrdinaryCraftingStart");
         _craftingCancel=p.Bind("$MakeAllBtn",()=>{if(CurrentCraftingPanel(p))OrdinaryCraftingCancelRequested?.Invoke();},"OrdinaryCraftingCancel");
@@ -232,20 +238,63 @@ public partial class GameUi
         { _craftingAdd=plus;plus.FocusMode=FocusModeEnum.All;plus.Name="OrdinaryCraftingCountAdd";plus.Pressed+=()=>{if(CurrentCraftingPanel(p)&&!plus.Disabled){_craftingCountAdjustment="";_craftingCount=Math.Min(_craftingSelectionLimit,_craftingCount+1);UpdateCraftingCount(p,false);}}; }
         if(SourcePrefabView.ChildNamed(count,"$subBtn") is {} sub && FirstButton(sub) is {} minus)
         { _craftingSubtract=minus;minus.FocusMode=FocusModeEnum.All;minus.Name="OrdinaryCraftingCountSubtract";minus.Pressed+=()=>{if(CurrentCraftingPanel(p)&&!minus.Disabled){_craftingCountAdjustment="";_craftingCount=Math.Max(1,_craftingCount-1);UpdateCraftingCount(p,false);}}; }
-        count.TooltipText="NEW 顺序制造：最多10件，并按已确认精力限制本次数量，默认1。该上限不保证行囊空间或最终完成。每件收到已保存完成回执后才提交下一件；关闭、失焦、移动或结果待确认会停止后续。并非一次批量事务。";
+        if(_craftingAdd is {} addKeys) BindCraftingCountKeys(p,addKeys);
+        if(_craftingSubtract is {} subtractKeys) BindCraftingCountKeys(p,subtractKeys);
+        count.TooltipText="数量加减按钮获得焦点时：Home选1件，End选当前确认上限；不自动制造。NEW 顺序制造：最多10件，并按已确认精力限制本次数量，默认1。该上限不保证行囊空间或最终完成。每件收到已保存完成回执后才提交下一件；关闭、失焦、移动或结果待确认会停止后续。并非一次批量事务。";
         if(_craftingAdd is not null)_craftingAdd.TooltipText=count.TooltipText;
         if(_craftingSubtract is not null)_craftingSubtract.TooltipText=count.TooltipText;
         UpdateCraftingCount(p,true);
     }
-    private void UpdateCraftingCount(SourcePrefabView p,bool locked)
+    private void RetireCraftingCountKeys()
+    {
+        _craftingCountBindingEpoch++;
+        var retired=_craftingCountKeyBindings.ToArray();
+        _craftingCountKeyBindings.Clear();
+        foreach(var binding in retired)
+            if(GodotObject.IsInstanceValid(binding.Button)) binding.Button.GuiInput-=binding.Handler;
+    }
+    private void BindCraftingCountKeys(SourcePrefabView panel,Button button)
+    {
+        long bindingEpoch=_craftingCountBindingEpoch;
+        Control.GuiInputEventHandler handler = input =>
+        {
+            if(input is not InputEventKey { Pressed:true, Echo:false } key ||
+                key.CtrlPressed || key.AltPressed || key.ShiftPressed || key.MetaPressed ||
+                (key.Keycode!=Key.Home && key.Keycode!=Key.End)) return;
+            var snapshot=_craftingQuantitySnapshot;
+            long epoch=OrdinaryCraftingViewEpoch;
+            int limit=_craftingSelectionLimit;
+            bool Live() => snapshot is { CharacterId:>0, Generation:>0 } &&
+                ReferenceEquals(_craftingQuantitySnapshot,snapshot) && OrdinaryCraftingViewEpoch==epoch &&
+                _craftingCountBindingEpoch==bindingEpoch &&
+                CurrentCraftingPanel(panel) && ReferenceEquals(_sourcePanel,panel) &&
+                panel.IsInsideTree() && panel.IsVisibleInTree() &&
+                GodotObject.IsInstanceValid(button) && !button.IsQueuedForDeletion() &&
+                (ReferenceEquals(_craftingAdd,button)||ReferenceEquals(_craftingSubtract,button)) &&
+                !_craftingQueueActive && limit is >=1 and <=10 && _craftingSelectionLimit==limit;
+            if(!Live() || button.Disabled || !button.HasFocus() || !button.IsVisibleInTree()) return;
+            _craftingCountAdjustment="";
+            _craftingCount=key.Keycode==Key.Home?1:limit;
+            // Setters may synchronously close/replace the panel or publish a newer owner snapshot.
+            UpdateCraftingCount(panel,false,Live);
+            if(Live()) button.AcceptEvent();
+        };
+        _craftingCountKeyBindings.Add((button,handler));
+        button.GuiInput+=handler;
+    }
+    private void UpdateCraftingCount(SourcePrefabView p,bool locked,Func<bool>? stillCurrent=null)
     {
         if(p.Object("$InputCountObj?") is {} count)
         {
             TextIn(count,"$countLbl",_craftingCount.ToString());
-            foreach(var input in count.FindChildren("*","LineEdit",true,false).OfType<LineEdit>()) input.Text=_craftingCount.ToString();
+            if(stillCurrent?.Invoke()==false)return;
+            foreach(var input in count.FindChildren("*","LineEdit",true,false).OfType<LineEdit>())
+            { input.Text=_craftingCount.ToString();if(stillCurrent?.Invoke()==false)return; }
         }
         if(p.Object("$MakeBtn") is {} start)TextIn(start,"lab",_craftingCount==1?"制造1件":$"制造{_craftingCount}件 NEW");
+        if(stillCurrent?.Invoke()==false)return;
         if(_craftingAdd is not null)_craftingAdd.Disabled=locked||_craftingCount>=_craftingSelectionLimit;
+        if(stillCurrent?.Invoke()==false)return;
         if(_craftingSubtract is not null)_craftingSubtract.Disabled=locked||_craftingCount<=1;
     }
     public void ObserveOrdinaryCraftingQueue(bool active,int completed,int requested,string status,int recipeId=1)
@@ -267,10 +316,11 @@ public partial class GameUi
     }
     public void ResetOrdinaryCrafting()
     {
+        RetireCraftingCountKeys();
         if (WantedEnvelopeProbeOnly && _section == "ordinary-crafting") _section = "";
         else if(OrdinaryCraftingOpen)CloseModal();
         ResetLifeSkillJournal();
         _craftingProduct=null;_craftingPanel=null;_craftingStart=_craftingCancel=_craftingAdd=_craftingSubtract=null;
-        _craftingCount=1;_craftingSelectionLimit=0;_craftingCountAdjustment="";OrdinaryCraftingRecipeId=1;_craftingRecipeButtons.Clear();_craftingQueueActive=false;_craftingQueueCompleted=_craftingQueueRequested=0;_craftingQueueStatus="";OrdinaryCraftingViewEpoch++;_craftingFamily=_craftingRecipe=null;OrdinaryCraftingText="";
+        _craftingCountBindingEpoch++;_craftingQuantitySnapshot=null;_craftingCount=1;_craftingSelectionLimit=0;_craftingCountAdjustment="";OrdinaryCraftingRecipeId=1;_craftingRecipeButtons.Clear();_craftingQueueActive=false;_craftingQueueCompleted=_craftingQueueRequested=0;_craftingQueueStatus="";OrdinaryCraftingViewEpoch++;_craftingFamily=_craftingRecipe=null;OrdinaryCraftingText="";
     }
 }
