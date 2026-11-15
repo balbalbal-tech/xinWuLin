@@ -105,6 +105,7 @@ public partial class GameUi
                     if (last) StarterStoryTaskRequested?.Invoke(menu, task, finish); else ShowPage(index + 1);
                 }, true),
                 ("返回", "StarterDialogueBack", () => { _starterMenu = null; ShowStarterStoryMenu(menu, _starterActorName, _starterTown); }, true) };
+            if(index>0)choices.Insert(1,("上一页", "StarterDialoguePrevious", () => ShowPage(index-1), true));
             RenderStarterDialogue(menu, pages[index], choices);
         }
     }
