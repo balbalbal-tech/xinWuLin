@@ -8,9 +8,18 @@ public partial class GameUi
     private void RetireJournalRowKeys()
     {
         RetireJournalSearchRowEntry();
+        RetireJournalDetailReturn();
         var old=_journalKeyRows.ToArray();_journalKeyRows.Clear();
         foreach(var row in old)
             if(GodotObject.IsInstanceValid(row.Button))row.Button.GuiInput-=row.Input;
+    }
+    private Button? _journalDetailReturnButton;
+    private Control.GuiInputEventHandler? _journalDetailReturnInput;
+    private void RetireJournalDetailReturn()
+    {
+        var button=_journalDetailReturnButton;var input=_journalDetailReturnInput;
+        _journalDetailReturnButton=null;_journalDetailReturnInput=null;
+        if(button is not null&&GodotObject.IsInstanceValid(button)&&input is not null)button.GuiInput-=input;
     }
     private LineEdit? _journalRowEntrySearch;
     private Control.GuiInputEventHandler? _journalRowEntryInput;
@@ -50,7 +59,7 @@ public partial class GameUi
     {
         button.FocusMode=Control.FocusModeEnum.Click; // Explicit pointer focus; do not add rows to the existing Tab cycle.
         string key=button.Name.ToString();
-        if(select is not null)button.TooltipText+="\n已选中本行时按→聚焦详情操作；不自动执行。";
+        if(select is not null)button.TooltipText+="\n已选中本行时按→聚焦详情操作，再按←回本行；不自动执行。";
         bool Current()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&!_starterBusy&&
             GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&button.IsVisibleInTree()&&!button.Disabled;
         Control.GuiInputEventHandler input=e=>
@@ -101,7 +110,20 @@ public partial class GameUi
         if(!CurrentDetail()||!row.HasFocus())return;
         row.AcceptEvent();
         if(!CurrentDetail()||!row.HasFocus())return;
-        target!.GrabFocus();
+        // Bind only this explicit row-to-detail round trip, never a different row or action.
+        RetireJournalDetailReturn();
+        Control.GuiInputEventHandler back=e=>
+        {
+            if(e is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Left} keyEvent||
+                keyEvent.CtrlPressed||keyEvent.ShiftPressed||keyEvent.AltPressed||keyEvent.MetaPressed||
+                !CurrentDetail()||!target!.HasFocus())return;
+            target.AcceptEvent();
+            if(!CurrentDetail()||!target.HasFocus())return;
+            FocusJournalKeyRow(row,epoch); // Focus/scroll only; no selection or task action.
+        };
+        _journalDetailReturnButton=target;_journalDetailReturnInput=back;
+        target!.GuiInput+=back;
+        target.GrabFocus();
         if(!CurrentDetail()||!target.HasFocus())return;
         // Focus only. Existing Pressed guards own any later explicit action.
     }
