@@ -10,6 +10,10 @@ A same-session accepted-sequence high-water prevents an older sequence from rebr
 
 “服务器已接纳” means admission, not that every recipient displayed the message. No optimistic successful history is shown. Failed/unknown sends are not automatically resent; another explicit submit is a new message. Reconnect/server restart do not promise durable exactly-once delivery. No chat history is written to gameplay storage.
 
+## Launch scope
+
+The default [server.bat](../../server.bat) / [client.bat](../../client.bat) route is Configured, not this ordinary chat. Their explicit `ordinary` branch selects [Run-BusinessServer.ps1](../../scripts/Run-BusinessServer.ps1) / [Run-BusinessClient.ps1](../../scripts/Run-BusinessClient.ps1) and the Business client scene. It retains the existing required Maps, NativeLibrary and separate absolute SaveDirectory on the server, and Godot path on the client; do not reuse or relabel the Configured save domain. GS 204 still requires the existing Shaolin-travel option and gameplay admission. Keep Quest 294/295 disabled; they are not needed for this chat. Chat adds no launch flag. These entry points were source-reviewed, not launched or accepted through a real two-client/native test.
+
 ## Verification
 Shared, Online and Client type compilation succeeded using the actual production candidates. A small direct-csc program ran 8 groups against the real Shared DTO/boundary and WireJson: Unicode/control/length, required fields, scope and worst escaped emoji framing. It is not a Host rate-limit, broadcast, persistence or two-client network test. Client compilation succeeded; source reviews covered the final authentication-error and UI-retirement fixes.
 
