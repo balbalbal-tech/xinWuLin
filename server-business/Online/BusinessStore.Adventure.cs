@@ -10,10 +10,13 @@ internal sealed partial class BusinessStore
     // The live owner must hold the BusinessServer serialization gate. Unlike
     // stopped imports this never replaces OnlineState or LearningState references.
     internal uint CreateAdventurePlayer(string account, string key, string nonceHash, string requestHash, string name, uint appearanceId, string gender,
-        DateTimeOffset now, Func<long, int, Action> prepareMembership, OrdinaryRestCreationIntent? restIntent = null, Action? beforeRestPersist = null, OrdinaryQuest293Identity? quest293Intent=null)
+        DateTimeOffset now, Func<long, int, Action> prepareMembership, OrdinaryRestCreationIntent? restIntent = null, Action? beforeRestPersist = null, OrdinaryQuest293Identity? quest293Intent=null, OrdinaryHeadgearFocusIntent? headgearIntent=null)
     {
         if(quest293Intent is not null&&(!Quest293Transactions.Quest293BirthPolicy.Known(quest293Intent,Quest293Transactions.Quest293BirthPolicy.SourceSha256)||restIntent is not null||beforeRestPersist is null))
             throw new InvalidDataException("quest293_creation_intent");
+        if(headgearIntent is not null&&(!OrdinaryHeadgearFocusDefinitions.Known(headgearIntent)||restIntent is not null||quest293Intent is not null||beforeRestPersist is null||
+            State.CombatTestWorld is not null||MobileTumoDemoEnabled||MobileFemaleProfileEnabled||MobileWeaponSupplyEnabled||MobileGrowthEnabled||_singleMapPlayerMap is not null||_freshMobileNavigation is not null))
+            throw new InvalidDataException("headgear_creation_intent");
         if (PendingWantedMapEntry is not null) throw new InvalidOperationException("adventure_existing_map_entry_pending");
         // Explicit ordinary-root opt-in only. Loading/replay never sets this flag.
         if(restIntent is not null&&(!OrdinaryRestEnabled||!OrdinaryRestCreationPolicy.Known(restIntent)))
@@ -40,6 +43,7 @@ internal sealed partial class BusinessStore
             CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
             PolicySha256 = player.PolicySha256, CreatedUtc = now };
         if (restIntent is not null) OrdinaryRestCreationPolicy.BindFresh(player, receipt, restIntent);
+        if(headgearIntent is not null)HeadgearFocus.HeadgearBirthPolicy.BindFresh(player,receipt,headgearIntent);
         if(quest293Intent is not null)Quest293Transactions.Quest293BirthPolicy.BindFresh(player,receipt,quest293Intent,Quest293Transactions.Quest293BirthPolicy.SourceSha256);
         next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
         if(MobileFemaleEquipmentEnabled){next.MobileFemaleEquipments!.Add(id,MobileFemaleEquipmentPolicy.Create(id,player.CharacterGeneration));State.MobileFemaleEquipments!.EnsureCapacity(State.MobileFemaleEquipments.Count+1);}
@@ -94,7 +98,7 @@ internal sealed partial class BusinessStore
         State.AdventurePlayers.EnsureCapacity(State.AdventurePlayers.Count + 1);
         State.AdventureCreations.EnsureCapacity(State.AdventureCreations.Count + 1);
         Action commitMembership = prepareMembership(id, actor.Map) ?? throw new InvalidOperationException("adventure_membership_preparation_missing");
-        if(restIntent is not null||quest293Intent is not null)beforeRestPersist!();
+        if(restIntent is not null||quest293Intent is not null||headgearIntent is not null)beforeRestPersist!();
         Write(next);
         // Everything below is preallocated and has no business validation/callback
         // beyond the trusted prepared HashSet add. No source script is invoked.

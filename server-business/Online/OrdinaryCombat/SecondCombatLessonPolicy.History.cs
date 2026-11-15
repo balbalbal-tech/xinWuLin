@@ -18,6 +18,7 @@ internal static partial class SecondCombatLessonPolicy
             .Concat((p.NoviceHunting?.Hits??[]).Select(x=>x.UnixMs))
             .Concat((p.NoviceHunting?.Combat?.Receipts??[]).Select(x=>x.UnixMs))
             .Concat(new[]{p.OrdinaryProgression?.AcceptedUnixMs??0,Quest283Transactions.Quest283SkillCompatibility.LatestQuestTime(p)});
+        times=times.Concat((p.HeadgearFocus?.Receipts??[]).Select(x=>x.UnixMs));
         return times.Max();
     }
     private static void Prefix<T>(IReadOnlyList<T> current,IReadOnlyList<T> before,string code)
@@ -35,6 +36,7 @@ internal static partial class SecondCombatLessonPolicy
         StoredActiveSkillOwner owner,StoredOrdinaryCombatLesson lesson)
     {
         Quest283Transactions.Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,old,actor.Revision,lesson.LearnedUnixMs);
+        HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,old,actor.Revision,lesson.LearnedUnixMs);
         Quest283Transactions.Quest283SkillCompatibility.RequireExperienceFromPrefix(p,old);
         long revision=old.Revision;
         Require(p.RestCreation==old.RestCreation,"rest_creation_prefix");

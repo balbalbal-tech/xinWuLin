@@ -211,12 +211,25 @@ public partial class GameUi
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
             BindStarterBagSearch(panel,state,context);
+            // NEW supplemental row, not a claim that the source prefab has a GS slot16.
+            if(panel.Object("$EquipGrid?") is Control oldCapGrid)
+                foreach(var old in oldCapGrid.GetChildren().OfType<Button>().Where(b=>b.Name.ToString()=="NewHeadgearFocusSlot16").ToArray())
+                {oldCapGrid.RemoveChild(old);old.QueueFree();}
+            if(state.Items.SingleOrDefault(i=>i.EquipmentSlot==16) is{} cap && panel.Object("$EquipGrid?") is Control capGrid)
+            {
+                float bottom=capGrid.GetChildren().OfType<Control>().Select(c=>c.Position.Y+c.Size.Y).DefaultIfEmpty(0).Max();
+                var capButton=new Button{Name="NewHeadgearFocusSlot16",Text="NEW位置16："+cap.Name+" · 核对/卸下",Position=new Vector2(0,bottom+4),CustomMinimumSize=new Vector2(240,44)};
+                capGrid.AddChild(capButton);capButton.Disabled=_starterBusy;
+                capButton.Pressed+=()=>{if(!_starterBusy&&CurrentStarterBag(panel,context,keyboardEpoch))HeadgearFocusRequested?.Invoke(context,cap);};
+                RegisterStarterBagNavigation(capButton);_starterButtons.Add(capButton);
+            }
             RefreshStarterBagKeyboard();
             if(located is null&&!_starterBusy)_starterBagNavigation.FirstOrDefault(StarterBagCanFocus)?.GrabFocus();
         }
         finally { _starterRendering = false; }
     }
     public event Action<StarterStoryInventoryContext,StarterStoryItemState>? StarterHeadgearRequested;
+    public event Action<StarterStoryInventoryContext,StarterStoryItemState>? HeadgearFocusRequested;
     private static bool StarterCanUseHeadgear(StarterStoryItemState i)=>i.BagCell>=0&&i.Genre==2&&i.Detail==96&&i.Particular==79&&i.Quantity==1&&i.SourceCatalogSha256=="3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3";
     private static bool StarterCanEquip(StarterStoryItemState item) => item.Genre == 0 && item.Detail == 0 && item.Particular == 10015 &&
         item.SourceCatalogSha256 == "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec";
@@ -269,11 +282,19 @@ public partial class GameUi
         var template = tip.GridTemplate(grid) ?? grid.GetChildren().OfType<Control>().First(c => c.HasMeta("unity_name")); template.Visible = false;
         if(StarterCanUseHeadgear(item))
         {
-            tip.SetText("$itemDes","NEW固定基础，不自动装备\n限外观1011/10212，无加成\n原Body及额外参数待证");
+            tip.SetText("$itemDes","NEW固定基础，不自动装备\n限外观1011/10212；原资料不直接加成\n原Body及额外参数待证");
             var use=tip.CloneSubtree(template,grid);TextIn(use,"$name","使用");
             var useButton=FirstButton(use)??throw new InvalidDataException("headgear_source_use_button");useButton.Name="StarterUseHeadgear_"+item.InstanceId;
             useButton.Pressed+=()=>{if(_starterBusy||!TipCurrent())return;StarterHeadgearRequested?.Invoke(context,item);tip.QueueFree();_sourceItemTip=null;};
             _starterButtons.Add(useButton);SetStarterStoryBusy(_starterBusy);return;
+        }
+        if(item.Genre==0&&item.Detail==103&&item.Particular==2&&item.SourceCatalogSha256=="d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439")
+        {
+            tip.SetText("$itemDes","原资料外防12/内防4，未接玩家受击效果。\nNEW头饰位置16仅限明确选择的新角色；核对后可请求装备。\n+5是限定训练/已开放技能兔链的攻击输入，不是固定HP伤害。");
+            var headgearAction=tip.CloneSubtree(template,grid);TextIn(headgearAction,"$name","核对NEW头饰");
+            var headgearButton=FirstButton(headgearAction)??throw new InvalidDataException("headgear_focus_button");
+            headgearButton.Pressed+=()=>{if(_starterBusy||!TipCurrent())return;HeadgearFocusRequested?.Invoke(context,item);tip.QueueFree();_sourceItemTip=null;};
+            _starterButtons.Add(headgearButton);SetStarterStoryBusy(_starterBusy);return;
         }
         if(item.Genre==0&&item.Detail==103)tip.SetText("$itemDes","NEW固定基础，暂不装备\n等级8 负重5 耐久25\n源外防12 内防4，均未生效");
         if (!StarterCanEquip(item))

@@ -2,6 +2,7 @@ using System.Text.Json;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.Quest293Transactions;
+using Jianxia2.BusinessHost.HeadgearFocus;
 namespace Jianxia2.BusinessHost.Adventure;
 
 // Called under the existing BusinessServer gate. Construction is a NEW staged
@@ -14,6 +15,7 @@ internal sealed class AdventureCreationService
     private readonly Func<AdventurePosition, bool> _validPosition;
     private bool _executing, _restCreationFaulted;
     internal bool Quest293Enabled {get;set;}
+    internal bool HeadgearFocusEnabled {get;set;}
     internal bool Faulted=>_restCreationFaulted;
     internal bool RestEnabled=>_store.OrdinaryRestEnabled&&!_restCreationFaulted;
     internal AdventureCreationService(BusinessStore store, NpcLearningService npc, TimeProvider clock, Func<AdventurePosition, bool> validPosition)
@@ -34,8 +36,12 @@ internal sealed class AdventureCreationService
         string policyId,int policyVersion,OrdinaryQuest293Identity intent,bool freshProfileAllowed)=>
         CreateCore(account,creationId,name,appearanceId,gender,policyId,policyVersion,null,freshProfileAllowed,intent);
 
+    internal AdventureCreationResult CreateHeadgearFocus(string account,string creationId,string name,uint appearanceId,string gender,
+        string policyId,int policyVersion,OrdinaryHeadgearFocusIntent? intent,bool freshProfileAllowed)=>
+        intent is null?new(false,_npc.IsSaved,"headgear_creation_intent"):CreateCore(account,creationId,name,appearanceId,gender,policyId,policyVersion,null,freshProfileAllowed,null,intent);
+
     // New opt-in and exact durable replays use the same paired creation proposal.
-    private AdventureCreationResult CreateCore(string account, string creationId, string name, uint appearanceId, string gender, string policyId, int policyVersion, OrdinaryRestCreationIntent? restIntent, bool freshProfileAllowed=true,OrdinaryQuest293Identity? quest293Intent=null)
+    private AdventureCreationResult CreateCore(string account, string creationId, string name, uint appearanceId, string gender, string policyId, int policyVersion, OrdinaryRestCreationIntent? restIntent, bool freshProfileAllowed=true,OrdinaryQuest293Identity? quest293Intent=null,OrdinaryHeadgearFocusIntent? headgearIntent=null)
     {
         if (_restCreationFaulted) return new(false,false,"adventure_creation_result_unknown");
         if (_executing) throw new InvalidOperationException("adventure_creation_reentry");
@@ -45,13 +51,22 @@ internal sealed class AdventureCreationService
         if (name is null) return new(false, true, restIntent is null?"adventure_character_name_invalid":"adventure_rest_creation_intent");
         if(restIntent is not null&&!OrdinaryRestCreationPolicy.Known(restIntent)) return new(false,_npc.IsSaved,"adventure_rest_creation_intent");
         if(quest293Intent is not null&&(!Quest293BirthPolicy.Known(quest293Intent,Quest293BirthPolicy.SourceSha256)||restIntent is not null||gender!="male"))return new(false,false,"quest293_creation_intent");
+        if(headgearIntent is not null&&(!OrdinaryHeadgearFocusDefinitions.Known(headgearIntent)||restIntent is not null||quest293Intent is not null||gender!="male"||appearanceId!=1011))return new(false,false,"headgear_creation_intent");
         bool policyValid=AdventureInitialPolicy.RequestPolicyValid(policyId,policyVersion,gender);
         string nonce = AdventureInitialPolicy.Digest(creationId.ToLowerInvariant());
         string request = restIntent is not null&&!policyValid?"":OrdinaryRestCreationPolicy.RequestDigest(name, appearanceId, gender, policyId, policyVersion, restIntent);
         if(quest293Intent is not null)request=policyValid?Quest293BirthPolicy.RequestDigest(name,appearanceId,gender,policyId,policyVersion,quest293Intent):"";
+        if(headgearIntent is not null)request=policyValid?HeadgearBirthPolicy.RequestDigest(name,appearanceId,gender,policyId,policyVersion,headgearIntent):"";
         string key = AdventureInitialPolicy.CreationKey(account, nonce);
         if (_store.State.AdventureCreations.TryGetValue(key, out var prior))
         {
+            if(headgearIntent is not null)
+            {
+                if(prior.RequestSha256!=request||prior.HeadgearFocusBirth?.Intent!=headgearIntent)return new(false,_npc.IsSaved,"adventure_creation_nonce_conflict");
+                if(!_store.State.AdventurePlayers.TryGetValue(prior.CharacterId,out var hPlayer)||!HeadgearBirthPolicy.PairValid(hPlayer,prior))return new(false,false,"adventure_creation_result_unknown");
+                return new(true,_npc.IsSaved,"",prior.CharacterId,true);
+            }
+            if(prior.HeadgearFocusBirth is not null)return new(false,_npc.IsSaved,"adventure_creation_nonce_conflict");
             if(quest293Intent is not null)
             {
                 if(prior.RequestSha256!=request||prior.Quest293Birth?.Identity!=quest293Intent)return new(false,_npc.IsSaved,"adventure_creation_nonce_conflict");
@@ -68,6 +83,7 @@ internal sealed class AdventureCreationService
             }
             return policyValid?new(true,_npc.IsSaved,"",prior.CharacterId,true):new(false,_npc.IsSaved,"adventure_policy_mismatch");
         }
+        if(headgearIntent is not null&&(!policyValid||!freshProfileAllowed||!HeadgearFocusEnabled||headgearIntent.Quest293 is not null&&!Quest293Enabled))return new(false,_npc.IsSaved,"headgear_creation_not_enabled");
         if(quest293Intent is not null&&(!policyValid||!freshProfileAllowed||!Quest293Enabled))return new(false,_npc.IsSaved,"quest293_creation_not_enabled");
         if(restIntent is not null&&(!policyValid||!freshProfileAllowed))return new(false,_npc.IsSaved,"adventure_policy_mismatch");
         if(restIntent is not null&&!RestEnabled)return new(false,_npc.IsSaved,"adventure_rest_creation_not_enabled");
@@ -89,10 +105,10 @@ internal sealed class AdventureCreationService
         {
             uint id = _store.CreateAdventurePlayer(account, key, nonce, request, name, appearanceId, gender, now,
                 (actorId, map) => _npc.PrepareNewActorMembership(actorId, map), restIntent,
-                beforeRestPersist:restIntent is null&&quest293Intent is null?null:()=>restHandoff=true,quest293Intent:quest293Intent);
+                beforeRestPersist:restIntent is null&&quest293Intent is null&&headgearIntent is null?null:()=>restHandoff=true,quest293Intent:quest293Intent,headgearIntent:headgearIntent);
             return new(true, true, "", id);
         }
-        catch(Exception) when((restIntent is not null||quest293Intent is not null)&&restHandoff)
+        catch(Exception) when((restIntent is not null||quest293Intent is not null||headgearIntent is not null)&&restHandoff)
         { _restCreationFaulted=true;return new(false,false,"adventure_creation_result_unknown"); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         { return new(false, false, "adventure_creation_save_failed"); }
@@ -141,7 +157,8 @@ internal sealed class AdventureCreationService
             else
             {
                 CityTour.CityTourPolicy.ValidateAdoption(p);
-                ValidateInventory(p.Inventory, actor.Level, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric), MobileRootMedicinePolicy.HasMedicine(state,id));
+                ValidateInventory(p.Inventory, actor.Level, state.MobileMetricRecords.TryGetValue(id,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric), MobileRootMedicinePolicy.HasMedicine(state,id), HeadgearBirthPolicy.Authorised(state,p));
+                HeadgearFocusHistory.Validate(p,actor.Revision);
             }
         }
         if (state.Characters.Values.Any(c => c.ProvenanceKind == AdventureInitialPolicy.ProvenanceKind && !state.AdventurePlayers.ContainsKey(c.Id)))
@@ -156,14 +173,14 @@ internal sealed class AdventureCreationService
                 r.Account != owned.Account || r.Name != owned.Name || r.CharacterGeneration != player.CharacterGeneration ||
                 r.AppearanceId != player.AppearanceId || r.Gender != player.Gender || r.PolicyId != player.PolicyId || r.PolicySha256 != player.PolicySha256 ||
                 r.CreatedUtc != player.CreatedUtc || !OrdinaryRestCreationPolicy.PairValid(player, r) ||
-                !Quest293BirthPolicy.PairValid(player,r,Quest293BirthPolicy.SourceSha256) ||
-                r.RequestSha256 != (r.Quest293Birth is { } qBirth?Quest293BirthPolicy.RequestDigest(r.Name,r.AppearanceId,r.Gender,player.PolicyId,player.PolicyVersion,qBirth.Identity):OrdinaryRestCreationPolicy.RequestDigest(r.Name, r.AppearanceId, r.Gender, player.PolicyId, player.PolicyVersion, r.RestCreation?.Intent)))
+                !Quest293BirthPolicy.PairValid(player,r,Quest293BirthPolicy.SourceSha256) || !HeadgearBirthPolicy.PairValid(player,r) ||
+                r.RequestSha256 != (r.HeadgearFocusBirth is{} hBirth?HeadgearBirthPolicy.RequestDigest(r.Name,r.AppearanceId,r.Gender,player.PolicyId,player.PolicyVersion,hBirth.Intent):r.Quest293Birth is { } qBirth?Quest293BirthPolicy.RequestDigest(r.Name,r.AppearanceId,r.Gender,player.PolicyId,player.PolicyVersion,qBirth.Identity):OrdinaryRestCreationPolicy.RequestDigest(r.Name, r.AppearanceId, r.Gender, player.PolicyId, player.PolicyVersion, r.RestCreation?.Intent)))
                 throw new InvalidDataException("adventure_creation_receipt_schema");
         }
         if (SectionBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");
     }
     internal static int SectionBytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(new { state.AdventurePlayers, state.AdventureCreations }, BusinessStore.Json).Length;
-    internal static void ValidateInventory(StoredAdventureInventory? inventory, int level, bool allowMobileMedicine=false, bool allowRootMedicine=false)
+    internal static void ValidateInventory(StoredAdventureInventory? inventory, int level, bool allowMobileMedicine=false, bool allowRootMedicine=false, bool allowHeadgearFocus=false)
     {
         if (inventory is null || inventory.Version is not (1 or 2) || inventory.Width != AdventureInitialPolicy.BagWidth || inventory.Height != AdventureInitialPolicy.BagHeight ||
             inventory.MaximumWeight != AdventureInitialPolicy.MaximumWeight || inventory.NextInstanceId is < 1 or > (long)int.MaxValue + 1 ||
@@ -180,7 +197,7 @@ internal sealed class AdventureCreationService
         foreach (long id in inventory.BagSlots)
             if (id != 0 && (!inventory.Items.ContainsKey(id) || !located.Add(id))) throw new InvalidDataException("adventure_bag_ownership");
         foreach (var (slot, id) in inventory.Equipment)
-            if (slot is < 1 or > 16 || !inventory.Items.TryGetValue(id, out var item) || item.EquipmentSlot != slot || item.RequiredLevel > level || !located.Add(id))
+            if (slot is < 1 or > 16 || !inventory.Items.TryGetValue(id, out var item) || (item.EquipmentSlot != slot && !(allowHeadgearFocus && slot==OrdinaryHeadgearFocusDefinitions.EquipmentLocation && Headgear.HeadgearPolicy.IsCap(item,2))) || item.RequiredLevel > level || !located.Add(id))
                 throw new InvalidDataException("adventure_equipment_ownership");
         if (inventory.StorageSlots is not null)
         {

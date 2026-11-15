@@ -54,6 +54,8 @@ internal static class Quest293BirthPolicy
 
     internal static bool PairValid(StoredAdventurePlayer player,StoredAdventureCreation receipt,string fixedSourceSha256)
     {
+        if(player.HeadgearFocusBirth is not null || receipt.HeadgearFocusBirth is not null)
+            return Jianxia2.BusinessHost.HeadgearFocus.HeadgearBirthPolicy.QuestProjectionValid(player,receipt,fixedSourceSha256);
         var marker=player.Quest293Birth;
         if(marker is null)return receipt.Quest293Birth is null&&player.Quest293 is null;
         return player.Gender=="male"&&player.CharacterGeneration==1&&

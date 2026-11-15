@@ -33,7 +33,7 @@ public sealed partial class BusinessServer
         if(Now<p.CreatedUtc.ToUnixTimeMilliseconds()||Now>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-60000)return "ordinary_combat_clock_invalid";
         if(p.Hp<=0||a.Travel is not{FightState:0})return "ordinary_combat_actor_unavailable";
         if(p.StarterTraining is not{TriggerCompleted:true,KillCount:3,Completion:not null})return "ordinary_combat_complete273_first";
-        if(!OrdinaryCombatTrainingPolicy.IsEquipmentSupported(p.Inventory))return "ordinary_combat_equipment_unsupported";
+        if(!OrdinaryCombatTrainingPolicy.IsEquipmentSupported(_store.State,p))return "ordinary_combat_equipment_unsupported";
         if(!AllBusinessSaved)return "ordinary_combat_save_pending";
         if(_store.PendingWantedMapEntry is not null)return "ordinary_combat_transition_pending";
         if(_ordinaryCrafting?.HasPending(id)==true||p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is{Completed:false})return "ordinary_combat_other_action_pending";

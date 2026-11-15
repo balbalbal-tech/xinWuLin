@@ -24,12 +24,13 @@ public partial class BusinessMain
         _ui.StarterStoryTaskRequested += CommitStarterTask;
         _ui.StarterStoryEquipmentRequested += CommitStarterEquipment;
         _ui.StarterHeadgearRequested += CommitStarterHeadgear;
+        _ui.HeadgearFocusRequested += OpenHeadgearFocus;
         _ui.StarterTeacherOtherRequested += CommitStarterTeacher;
         _ui.StarterTeamRequested += CommitStarterTeam;
     }
     private void RetireStarterStory()
     {
-        CloseStarterStory(false); _starterStoryReply = null; _ui?.ResetStarterStoryUi();
+        RetireHeadgearFocus();CloseStarterStory(false); _starterStoryReply = null; _ui?.ResetStarterStoryUi();
     }
     private void CloseStarterStory(bool notify = true)
     {

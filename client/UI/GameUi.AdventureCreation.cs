@@ -59,7 +59,7 @@ public partial class GameUi
                     button.Disabled = busy || _adventureCreationCatalog?.Choices.Any(c => c.AppearanceId == entry.Item2 && c.Gender == entry.Item3) != true;
     }
     public void ResetAdventureCreation()
-    { ResetQuest293CreationChoice(); if(_restCreationChoice is not null)_restCreationChoice.ButtonPressed=false; ClearCharacterPreview(); _adventureCreationCatalog = null; _adventureCreationBusy = false; _adventureCreatorOpen = false; _adventureCreateButton = null; }
+    { ResetQuest293CreationChoice(); ResetHeadgearFocusCreationChoice(); if(_restCreationChoice is not null)_restCreationChoice.ButtonPressed=false; ClearCharacterPreview(); _adventureCreationCatalog = null; _adventureCreationBusy = false; _adventureCreatorOpen = false; _adventureCreateButton = null; }
     public void SelectAdventureCreatedCharacter(uint id)
     {
         _sourceSelectedCharacter = id;
@@ -76,7 +76,7 @@ public partial class GameUi
     }
     private void OpenAdventureCharacterCreator()
     {
-        ResetQuest293CreationChoice();
+        ResetQuest293CreationChoice(); ResetHeadgearFocusCreationChoice();
         if (_adventureCreationCatalog is not { Enabled: true, CanCreate: true } catalog || _adventureCreationBusy) return;
         if(_restCreationChoice is not null)_restCreationChoice.ButtonPressed=false;
         var choice = Jianxia2.Client.Networking.MobileBootstrap.MobileCreationProfile.InitialChoice(catalog);

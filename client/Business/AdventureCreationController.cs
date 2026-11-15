@@ -20,6 +20,7 @@ public partial class BusinessMain
         _ui.AdventureCreationCancelled += CancelAdventureCreation;
         _ui.OrdinaryRestCreationRetryRequested += RetryOrdinaryRestCreation;
         _ui.Quest293CreationRetryRequested += RetryQuest293Creation;
+        _ui.HeadgearFocusCreationRetryRequested += RetryHeadgearFocusCreation;
     }
     private void RetireAdventure()
     {
@@ -27,7 +28,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureCreation()
     {
-        RetireOrdinaryRestCreation();RetireQuest293Creation();
+        RetireOrdinaryRestCreation();RetireQuest293Creation();RetireHeadgearFocusCreation();
         _adventureCreationEpoch++;
         if (_pendingAdventureCatalog is { } catalog) _pending.Remove(catalog);
         if (_pendingAdventureCreate is { } create) _pending.Remove(create);
@@ -56,8 +57,10 @@ public partial class BusinessMain
     }
     private void CreateAdventureCharacter(string name, uint appearance, string gender)
     {
+        if(_headgearFocusCreation.Blocked){RefreshHeadgearFocusCreationUi();return;}
         if(_restCreationAttempt.Blocked){RefreshRestCreationUi();return;}
         if(_quest293Creation.Blocked){_ui.SetStatus("上次293创建结果未确认，请核对同一请求。",true);return;}
+        if(_ui.HeadgearFocusCreationSelected){CreateHeadgearFocusCharacter(name,appearance,gender);return;}
         if(_ui.Quest293CreationSelected){CreateQuest293Character(name,appearance,gender);return;}
         if(_ui.OrdinaryRestCreationSelected){CreateOrdinaryRestCharacter(name,appearance,gender);return;}
         name = name.Trim();

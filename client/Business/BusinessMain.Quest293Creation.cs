@@ -11,7 +11,7 @@ public partial class BusinessMain
     private string _quest293CreateNotice="";
     private void CreateQuest293Character(string name,uint appearance,string gender)
     {
-        if(_restCreationAttempt.Blocked||_ui.OrdinaryRestCreationSelected)
+        if(_headgearFocusCreation.Blocked||_restCreationAttempt.Blocked||_ui.OrdinaryRestCreationSelected)
         {_ui.SetStatus("293与休息是两种独立NEW新角色政策，请明确只选择一种。",true);return;}
         if(gender!="male"){_ui.SetStatus("293当前有限源链需男性角色完成283前置；不会自动更换角色性别。",true);return;}
         if(!CanSendAdventureCreation(AdventureOp.Create)||_adventureCatalog?.Quest293Offer is not { } identity||
@@ -25,14 +25,14 @@ public partial class BusinessMain
     }
     private void RetryQuest293Creation()
     {
-        if(_restCreationAttempt.Blocked)return;
+        if(_headgearFocusCreation.Blocked||_restCreationAttempt.Blocked||_headgearFocusCreation.Blocked)return;
         var request=_quest293Creation.Retry(_adventureAccount,Guid.NewGuid().ToString("N"));
         if(request is not null)SendQuest293Creation(request);
     }
     private void SendQuest293Creation(OrdinaryQuest293CreateRequest request)
     {
         if(!LegacyGameplayEnabled||!_connection.Connected||!_authenticated||_leaving||_selected!=0||
-            _pendingAdventureCreate is not null||_pendingAdventureCatalog is not null||_pending.Count>=32||_restCreationAttempt.Blocked)return;
+            _pendingAdventureCreate is not null||_pendingAdventureCatalog is not null||_pending.Count>=32||_restCreationAttempt.Blocked||_headgearFocusCreation.Blocked)return;
         var w=new Quest293CreateWire(_adventureAccount,request.RequestId,_connectionGeneration,_authenticationGeneration,_adventureCreationEpoch,Environment.TickCount64);
         if(!_quest293Creation.Track(w.Account,request,w.Connection,w.Authentication,w.Epoch))return;
         if(_quest293CreateWire is { } old)_pending.Remove(old.Id);

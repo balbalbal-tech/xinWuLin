@@ -273,7 +273,7 @@ internal sealed partial class StarterStoryService
             p.Position.ScriptX != a.X || p.Position.ScriptY != a.Y || !navigation.Contains(p.Position) || p.Hp <= 0 ||
             a.Travel is not { FightState: 0 } || a.Economy?.Cash is null)
         { code = "starter_actor_unavailable"; return false; }
-        try { ValidatePlayer(p, a, state.MobileMetricRecords.TryGetValue(caller.CharacterId,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric));
+        try { ValidatePlayer(p, a, state.MobileMetricRecords.TryGetValue(caller.CharacterId,out var mobileMetric)&&MobileMedicineInventoryPolicy.HasMedicine(mobileMetric),allowHeadgearFocus:HeadgearFocus.HeadgearBirthPolicy.Authorised(state,p));
             if(p.CityTour is {} adoption) catalog.CityTour?.RequireSavedProjection(p.Gender,adoption.ConsumedProjectionIdentity); }
         catch (Exception error) when (error is InvalidDataException or OverflowException)
         { code = "starter_state_invalid"; return false; }

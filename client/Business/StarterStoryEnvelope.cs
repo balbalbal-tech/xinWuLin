@@ -129,7 +129,9 @@ internal static class StarterStoryEnvelope
             (2,1,2,"兔尾",0,1) or (2,96,79,"新手头饰包",0,1) => s.NoviceHunting is not null && i.SourceCatalogSha256=="3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3" && i.Quantity==1 && i.EquipmentSlot==0,
             (1,0,1,"绷带",0,1) => i.SourceCatalogSha256=="fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812" && i.Generation==1 && i.Quantity==1 && i.EquipmentSlot==0 && i.BagCell is >=0 and <64,
             (1,1,1,"窝头",0,1) => i.SourceCatalogSha256=="fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812" && i.Quantity==1 && i.EquipmentSlot==0,
-            (0,103,2,"风雨巾",5,8) or (0,103,38,"彩木发簪",5,8) => s.NoviceHunting is not null && i.SourceCatalogSha256=="d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439" && i.Quantity==1 && i.EquipmentSlot==0,
+            // Read-only location projection. Mutation still requires the separate fresh-birth HeadgearFocus reply.
+            (0,103,2,"风雨巾",5,8) => s.NoviceHunting is not null && i.SourceCatalogSha256=="d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439" && i.Quantity==1 && (i.EquipmentSlot==0 || i.EquipmentSlot==16 && i.Generation==1 && s.SourceCatalogSha256==CityCatalog),
+            (0,103,38,"彩木发簪",5,8) => s.NoviceHunting is not null && i.SourceCatalogSha256=="d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439" && i.Quantity==1 && i.EquipmentSlot==0,
             _ => false
         };
     private static bool TasksValid(IReadOnlyList<StarterStoryTaskState>? tasks) => tasks is not null &&

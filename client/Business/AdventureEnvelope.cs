@@ -84,7 +84,10 @@ internal static class AdventureEnvelope
         var names=required.ToHashSet(StringComparer.Ordinal);
         if(root.TryGetProperty("restOffer",out var rest))names.Add("restOffer");
         if(root.TryGetProperty("quest293Offer",out var quest))names.Add("quest293Offer");
+        if(root.TryGetProperty("headgearFocusOffer",out var headgear))names.Add("headgearFocusOffer");
         if(!Object(root,names.ToArray()))return false;
+        if(headgear.ValueKind!=JsonValueKind.Undefined && (!Object(headgear,"policy","version","definitionSha256") ||
+            !OrdinaryHeadgearFocusDefinitions.Known(headgear.Deserialize<OrdinaryHeadgearFocusIdentity>(new JsonSerializerOptions{PropertyNameCaseInsensitive=false,PropertyNamingPolicy=JsonNamingPolicy.CamelCase}))))return false;
         if(rest.ValueKind!=JsonValueKind.Undefined && (!Object(rest,"id","version","sha256") ||
             !OrdinaryRestDefinitions.Known(rest.Deserialize<OrdinaryRestIdentity>(new JsonSerializerOptions{PropertyNameCaseInsensitive=false,PropertyNamingPolicy=JsonNamingPolicy.CamelCase}))))return false;
         if(quest.ValueKind!=JsonValueKind.Undefined && (!Object(quest,"policy","version","sourceSha256") ||

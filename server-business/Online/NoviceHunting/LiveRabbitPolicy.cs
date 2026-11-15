@@ -54,7 +54,12 @@ internal static class LiveRabbitRequiredJson
         if (names.Distinct(StringComparer.Ordinal).Count() != names.Length) throw new JsonException("live_rabbit_duplicate_member");
         foreach (var member in type.GetProperties().Where(p => p.SetMethod is not null))
         {
-            if (!value.TryGetProperty(member.Name, out var child)) throw new JsonException("live_rabbit_required_" + member.Name);
+            if (!value.TryGetProperty(member.Name, out var child))
+            {
+                // Only this additive NEW field may be absent in old receipts.
+                if(type==typeof(RabbitDamageReceipt)&&member.Name==nameof(RabbitDamageReceipt.HeadgearFocus))continue;
+                throw new JsonException("live_rabbit_required_" + member.Name);
+            }
             Type childType = Nullable.GetUnderlyingType(member.PropertyType) ?? member.PropertyType;
             if (child.ValueKind != JsonValueKind.Null && childType != typeof(string) && !childType.IsPrimitive && !childType.IsEnum)
                 Check(childType, child);
@@ -164,7 +169,8 @@ internal static class LiveRabbitPolicy
         var n = p.NoviceHunting!; var c = n.Combat!;
         Require(s.PendingCastId == "" && now >= n.NextAttackUnixMs &&
             c.Receipts.Count(r => r.Kind == RabbitCombatPolicy.Basic) < c.Promotion.BasicBudget, "basic_admission");
-        return ApplyDamage(p, a, s, localId, now, Math.Min(NovicePolicy.AttackDamage, n.Rabbits.Single(r => r.Id == localId).Hp), null);
+        var headgear=OrdinaryHeadgearDamage.Capture(state,id,s,now);
+        return ApplyDamage(p, a, s, localId, now, Math.Min(OrdinaryHeadgearDamage.BasicInput(NovicePolicy.AttackDamage,headgear), n.Rabbits.Single(r => r.Id == localId).Hp), null,headgear);
     }
 
     internal static RabbitDamageReceipt StageSkillDamage(OnlineState state, uint id, StoredLuohanCast cast, StoredLuohanSlot slot, long now)
@@ -192,9 +198,10 @@ internal static class LiveRabbitPolicy
             cast.AcceptedMs, checked(cast.Intent.PositionRevision + 1), cast.RabbitAdmissionActorRevision, checked(cast.Intent.ExpectedRevision + 1));
         var sub = slot.Slot == 3 ? LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(cast.Intent.SkillId), 1), RabbitCombatPolicy.Profile, s.Whole.ByteSeed) : null;
         var row = PlayableSkillRegistry.Row(sub?.SelectedSkill ?? cast.Intent.SkillId, 1);
-        var impact = LuohanSource.Resolve(row, RabbitCombatPolicy.Profile, p.NoviceHunting.Rabbits.Single(r => r.Id == localId).Hp, s.Whole.ProbabilitySeed);
+        OrdinaryHeadgearDamage.ValidateCast(state,id,s,cast);
+        var impact = LuohanSource.Resolve(row, OrdinaryHeadgearDamage.Profile(RabbitCombatPolicy.Profile,cast.HeadgearFocus), p.NoviceHunting.Rabbits.Single(r => r.Id == localId).Hp, s.Whole.ProbabilitySeed);
         var source = new RabbitSourceReceipt(auth, slot.Slot, slot.DueMs, row, sub, impact);
-        var receipt = ApplyDamage(p, a, s, localId, now, impact.Damage?.Damage ?? 0, source);
+        var receipt = ApplyDamage(p, a, s, localId, now, impact.Damage?.Damage ?? 0, source,cast.HeadgearFocus);
         slot.ResolvedMs = now; slot.Status = "resolved"; slot.StageSkill = row.SkillId; slot.DispatchLevel = 1;
         slot.Source = row; slot.Sub = sub; slot.Impact = impact;
         s.Whole.ProbabilitySeed = impact.SeedAfter; if (sub is not null) s.Whole.ByteSeed = sub.SeedAfter;
@@ -202,7 +209,7 @@ internal static class LiveRabbitPolicy
     }
 
     private static RabbitDamageReceipt ApplyDamage(StoredAdventurePlayer p, LearningActor a, StoredActiveSkillOwner s,
-        int localId, long now, int damage, RabbitSourceReceipt? source)
+        int localId, long now, int damage, RabbitSourceReceipt? source,HeadgearFocus.HeadgearCombatSnapshot? headgear)
     {
         var n = p.NoviceHunting!; var r = n.Rabbits.Single(x => x.Id == localId); var facet = n.Combat!.Targets[localId];
         Require(damage >= 0 && damage <= r.Hp && r.Hp > 0 && r.DeathRevision == 0 && facet.Revision < AdventureInitialPolicy.MaximumRevision, "damage_domain");
@@ -212,7 +219,7 @@ internal static class LiveRabbitPolicy
             Guid.NewGuid().ToString("N"), ReceiptReference(p, a, localId),
             new(p.Revision, revision, a.Revision, checked(a.Revision + 1), s.Revision, checked(s.Revision + (source is null ? 0 : 1))),
             now, r.Hp, after, damage, n.NextAttackUnixMs, source is null ? checked(now + NovicePolicy.CooldownMs) : n.NextAttackUnixMs,
-            p.Experience, exp, source, after == 0 ? new(revision, p.Experience, exp, r.DropsTail) : null);
+            p.Experience, exp, source, after == 0 ? new(revision, p.Experience, exp, r.DropsTail) : null) {HeadgearFocus=headgear};
         r.Hp = after; p.Experience = exp; n.NextAttackUnixMs = receipt.NextBasicAfter;
         if (receipt.Death is { } death) { r.DeathRevision = death.Revision; r.ExperienceBefore = death.ExperienceBefore; r.ExperienceAfter = death.ExperienceAfter; }
         p.Revision = receipt.Revisions.PlayerAfter; a.Revision = receipt.Revisions.ActorAfter; s.Revision = receipt.Revisions.ActiveAfter;
@@ -296,7 +303,8 @@ internal static class LiveRabbitPolicy
             {
                 Require(r.Source is null && v.ActiveAfter == v.ActiveBefore && r.UnixMs >= clock &&
                     r.NextBasicAfter == checked(r.UnixMs + NovicePolicy.CooldownMs), "basic_receipt");
-                damage = Math.Min(NovicePolicy.AttackDamage, hp[target.LocalId]);
+                OrdinaryHeadgearDamage.ValidateCut(p,r.HeadgearFocus,v.ActorBefore,v.PlayerBefore,r.UnixMs);
+                damage = Math.Min(OrdinaryHeadgearDamage.BasicInput(NovicePolicy.AttackDamage,r.HeadgearFocus), hp[target.LocalId]);
             }
             else
             {
@@ -319,7 +327,8 @@ internal static class LiveRabbitPolicy
                     Require(source.Selection == LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill), 1), RabbitCombatPolicy.Profile, source.Selection.SeedBefore), "skill_selection");
                 }
                 var row = PlayableSkillRegistry.Row(source.Selection?.SelectedSkill ?? rootSkill, 1);
-                var impact = LuohanSource.Resolve(row, RabbitCombatPolicy.Profile, hp[target.LocalId], source.Impact.SeedBefore);
+                OrdinaryHeadgearDamage.ValidateCut(p,r.HeadgearFocus,source.Cast.AdmissionActorRevision-1,source.Cast.AdmissionPlayerRevision-1,source.Cast.AcceptedMs);
+                var impact = LuohanSource.Resolve(row, OrdinaryHeadgearDamage.Profile(RabbitCombatPolicy.Profile,r.HeadgearFocus), hp[target.LocalId], source.Impact.SeedBefore);
                 Require(source.Row == row && source.Impact == impact, "skill_source_replay");
                 damage = impact.Damage?.Damage ?? 0;
             }
@@ -459,6 +468,7 @@ internal static class LiveRabbitPolicy
             "promotion_admission");
         Require(Quest283SkillCompatibility.LatestQuestTime(c.PrefixPlayer) <= first.AcceptedMs, "quest_prefix_time");
         Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
+        HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         var knownPlayerChanges = p.NoviceHunting!.Acceptances.Values.Concat(p.NoviceHunting.Completions.Values.Select(q => q.Revision))
             .Concat(p.NoviceHunting.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision))
             .Concat((p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedPlayerRevision + 1)))
@@ -483,6 +493,8 @@ internal static class LiveRabbitPolicy
         Require(p.RestCreation==c.PrefixPlayer.RestCreation,"rest_creation_prefix");
         knownPlayerChanges=knownPlayerChanges.Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.PlayerChanges(p));
         knownActorChanges=knownActorChanges.Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.ActorChanges(p));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.HeadgearFocus?.Receipts??[]).Select(r=>r.PlayerRevisionAfter));
+        knownActorChanges=knownActorChanges.Concat((p.HeadgearFocus?.Receipts??[]).Select(r=>r.ActorRevisionAfter));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));
@@ -497,7 +509,12 @@ internal static class LiveRabbitPolicy
                 (previousCast is null || previousCast.Status == "completed" && cast.AcceptedMs >= previousCast.CompletedMs &&
                     intent.ExpectedRevision >= previousCast.Events.Last(e => e.Kind == "Completed").Revision), "cast_admission_revision");
             previousCast = cast;
-            if (intent.RabbitTarget is null) { Require(cast.RabbitAdmissionActorRevision == 0, "practice_actor_field"); continue; }
+            if (intent.RabbitTarget is null)
+            {
+                Require(cast.RabbitAdmissionActorRevision == 0, "practice_actor_field");
+                if(cast.HeadgearFocus is{} focus)Require(focus.ActorRevision>=c.Promotion.ActorRevision&&focus.ActorRevision<a.Revision&&usedActor.Add(checked(focus.ActorRevision+1)),"practice_headgear_actor_cut");
+                continue;
+            }
             int localId = intent.RabbitTarget.LocalId;
             Require(intent.RabbitTarget == Reference(p, localId) && intent.TargetId == localId && intent.TargetGeneration == 1 &&
                 intent.CastSequence > c.Promotion.FirstCastSequence && cast.RabbitAdmissionActorRevision > c.Promotion.ActorRevision &&
@@ -535,6 +552,7 @@ internal static class LiveRabbitPolicy
                 cast.RabbitAdmissionActorRevision == source.Cast.AdmissionActorRevision && slot.Status == "resolved" &&
                 slot.RequestedSkill == (source.Slot == 1 ? cast.Intent.SkillId : PlayableSkillRegistry.Child(cast.Intent.SkillId)) && slot.DueMs == source.DueMs && slot.ResolvedMs == receipt.UnixMs &&
                 slot.StageSkill == source.Row.SkillId && slot.DispatchLevel == 1 && slot.Source == source.Row && slot.Sub == source.Selection && slot.Impact == source.Impact &&
+                receipt.HeadgearFocus==cast.HeadgearFocus &&
                 cast.Events.Any(e => e.StageSlot == source.Slot && e.Kind is "Damage" or "Miss") &&
                 cast.Events.Where(e => e.StageSlot == source.Slot && e.Kind != "FetterExpired").All(e => e.Revision == v.ActiveAfter &&
                     e.PlayerRevision == v.PlayerAfter && e.ServerTimeMs == receipt.UnixMs) &&

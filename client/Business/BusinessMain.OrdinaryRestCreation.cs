@@ -10,7 +10,7 @@ public partial class BusinessMain
     private string _restCreateNotice="";
     private void CreateOrdinaryRestCharacter(string name,uint appearance,string gender)
     {
-        if(_restCreationAttempt.Blocked||_adventureCatalog is not{Enabled:true,CanCreate:true} catalog||
+        if(_headgearFocusCreation.Blocked||_restCreationAttempt.Blocked||_adventureCatalog is not{Enabled:true,CanCreate:true} catalog||
             !OrdinaryRestDefinitions.Known(catalog.RestOffer)||!_ui.OrdinaryRestCreationSelected)return;
         var choices=catalog.Choices.Where(x=>x.AppearanceId==appearance&&x.Gender==gender).ToArray();
         if(choices.Length!=1)return;
@@ -21,7 +21,7 @@ public partial class BusinessMain
     }
     private void RetryOrdinaryRestCreation()
     {
-        if(_quest293Creation.Blocked)return;
+        if(_quest293Creation.Blocked||_headgearFocusCreation.Blocked)return;
         if(_restCreationAttempt.Phase!=RestCreationPhase.Unknown||_restCreationAttempt.Account!=_adventureAccount||
             _restCreationAttempt.Intent is not{} intent)return;
         // Explicit exact replay may resolve an existing creation even when a new
@@ -31,7 +31,7 @@ public partial class BusinessMain
     private void SendOrdinaryRestCreation(AdventureCreateRequest intent)
     {
         if(!LegacyGameplayEnabled||!_connection.Connected||!_authenticated||_leaving||_selected!=0||
-            _pendingAdventureCreate is not null||_pendingAdventureCatalog is not null||_pending.Count>=32)return;
+            _pendingAdventureCreate is not null||_pendingAdventureCatalog is not null||_pending.Count>=32||_headgearFocusCreation.Blocked||_quest293Creation.Blocked)return;
         var request=intent with{RequestId=Guid.NewGuid().ToString("N")};
         var w=new RestCreateWire(_adventureAccount,request.RequestId,_connectionGeneration,_authenticationGeneration,_adventureCreationEpoch,Environment.TickCount64);
         if(!_restCreationAttempt.Track(w.Account,request,w.Connection,w.Authentication,w.Epoch))return;
@@ -52,7 +52,7 @@ public partial class BusinessMain
     }
     private void ProcessOrdinaryRestCreation()
     {
-        ProcessQuest293Creation();ProcessQuest293();
+        ProcessHeadgearFocus();ProcessHeadgearFocusCreation();ProcessQuest293Creation();ProcessQuest293();
         if(_restCreateWire is{} w&&_restCreationAttempt.Phase==RestCreationPhase.Attempted)
         {
             if(w.Connection!=_connectionGeneration||w.Authentication!=_authenticationGeneration||w.Epoch!=_adventureCreationEpoch||w.Account!=_adventureAccount)
@@ -61,7 +61,7 @@ public partial class BusinessMain
             {if(_restCreateSend?.IsFaulted==true)_=_restCreateSend.Exception;MarkRestCreateUnknown(w,"上次创建结果未确认；只可显式核对同一请求，不会新建第二个请求。");}
         }
         RefreshRestCreationUi();
-        RefreshQuest293CreationUi();
+        RefreshQuest293CreationUi();RefreshHeadgearFocusCreationUi();
     }
     private void RetireOrdinaryRestCreation()
     {

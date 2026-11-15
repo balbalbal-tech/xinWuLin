@@ -31,7 +31,11 @@ internal sealed record RabbitDeathProposal(long Revision, long ExperienceBefore,
 internal sealed record RabbitDamageReceipt(int Version, string Policy, string Kind, string TransitionId,
     RabbitTargetReference Target, RabbitRevisionFence Revisions, long UnixMs, int HpBefore, int HpAfter,
     int Damage, long NextBasicBefore, long NextBasicAfter, long ExperienceBefore, long ExperienceAfter,
-    RabbitSourceReceipt? Source, RabbitDeathProposal? Death);
+    RabbitSourceReceipt? Source, RabbitDeathProposal? Death)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public HeadgearFocus.HeadgearCombatSnapshot? HeadgearFocus {get;init;}
+}
 
 // Frozen bytes come from the existing canonical owner after the unchanged v1
 // validator accepts it. Callers cannot mutate this prefix through returned data.
@@ -146,7 +150,7 @@ internal static class RabbitCombatPolicy
         Require(owner.PendingCastId == "", "basic_pending_whole_cast");
         Require(history.Count(r => r.Kind == Basic) < prefix.Promotion.BasicBudget && history.Count < MaximumReceipts, "basic_capacity");
         Require(now >= p.NoviceHunting!.NextAttackUnixMs, "basic_cooldown");
-        return Prepare(p, actor, owner, target, now, transitionId, Basic, Math.Min(NovicePolicy.AttackDamage,
+        return Prepare(p, actor, owner, target, now, transitionId, Basic, Math.Min(OrdinaryHeadgearDamage.BasicInput(NovicePolicy.AttackDamage,HeadgearFocus.HeadgearFocusHistory.At(p,actor.Revision,p.Revision)),
             p.NoviceHunting.Rabbits.Single(r => r.Id == target.LocalId).Hp), null);
     }
     internal static RabbitStageContext CaptureCanonicalStage(StoredAdventurePlayer p, LearningActor actor, StoredActiveSkillOwner owner,
@@ -188,7 +192,7 @@ internal static class RabbitCombatPolicy
         var selection = slot.Slot == 3 ? LuohanSubSelection.Resolve(LuohanSource.Row(177, 1), Profile, whole.ByteSeed) : null;
         var row = LuohanSource.Row(selection?.SelectedSkill ?? 35, 1);
         int hp = p.NoviceHunting!.Rabbits.Single(r => r.Id == authorization.Target.LocalId).Hp;
-        var impact = LuohanSource.Resolve(row, Profile, hp, whole.ProbabilitySeed);
+        var impact = LuohanSource.Resolve(row, OrdinaryHeadgearDamage.Profile(Profile,cast.HeadgearFocus), hp, whole.ProbabilitySeed);
         return Prepare(p, actor, owner, authorization.Target, now, transitionId, Skill, impact.Damage?.Damage ?? 0,
             new(authorization, slot.Slot, due, row, selection, impact));
     }
@@ -202,10 +206,14 @@ internal static class RabbitCombatPolicy
         var n = p.NoviceHunting!; var r = n.Rabbits.Single(r => r.Id == target.LocalId);
         int after = checked(r.Hp - damage); long revision = checked(p.Revision + 1);
         long exp = after == 0 ? Math.Min(StarterStoryPolicy.ExperienceCap, checked(p.Experience + 2)) : p.Experience;
+        var focus=source is null?HeadgearFocus.HeadgearFocusHistory.At(p,actor.Revision,p.Revision):owner.Whole!.Casts.Single(c=>c.CastId==source.Cast.CastId).HeadgearFocus;
+        OrdinaryHeadgearDamage.ValidateCut(p,focus,source is null?actor.Revision:source.Cast.AdmissionActorRevision-1,
+            source is null?p.Revision:source.Cast.AdmissionPlayerRevision-1,source?.Cast.AcceptedMs??now);
         return new(2, Policy, kind, id, target, new(p.Revision, revision, actor.Revision, checked(actor.Revision + 1),
             owner.Revision, checked(owner.Revision + (source is null ? 0 : 1))), now, r.Hp, after, damage,
             n.NextAttackUnixMs, source is null ? checked(now + NovicePolicy.CooldownMs) : n.NextAttackUnixMs,
-            p.Experience, exp, source, after == 0 ? new(revision, p.Experience, exp, r.DropsTail) : null);
+            p.Experience, exp, source, after == 0 ? new(revision, p.Experience, exp, r.DropsTail) : null)
+        {HeadgearFocus=focus};
     }
 
     // Cold replay consumes actual immutable source rows and RNG traces and checks
@@ -259,6 +267,7 @@ internal static class RabbitCombatPolicy
                     (slot.Slot == 1 ? slot.Source == LuohanSource.Row(35, 1) && slot.StageSkill == 35 && slot.DispatchLevel == 1 :
                         slot.Source is null && slot.StageSkill == 0 && slot.DispatchLevel == 0), "canonical_unresolved_slot");
             }
+            OrdinaryHeadgearDamage.ValidateCut(p,admitted.HeadgearFocus,admitted.HeadgearFocus?.ActorRevision??0,admitted.Intent.PositionRevision,admitted.AcceptedMs);
             gas = admitted.GasAfter; previousAccepted = admitted.AcceptedMs;
         }
         var pending = owner.Whole.Casts.Where(c => c.Status == "pending").ToArray();
@@ -295,7 +304,8 @@ internal static class RabbitCombatPolicy
             {
                 Require(receipt.Source is null && v!.ActiveAfter == v.ActiveBefore && receipt.UnixMs >= clock &&
                     receipt.NextBasicAfter == checked(receipt.UnixMs + NovicePolicy.CooldownMs), "history_basic");
-                damage = Math.Min(NovicePolicy.AttackDamage, hp[t!.LocalId]);
+                OrdinaryHeadgearDamage.ValidateCut(p,receipt.HeadgearFocus,v.ActorBefore,v.PlayerBefore,receipt.UnixMs);
+                damage = Math.Min(OrdinaryHeadgearDamage.BasicInput(NovicePolicy.AttackDamage,receipt.HeadgearFocus), hp[t!.LocalId]);
             }
             else
             {
@@ -319,6 +329,8 @@ internal static class RabbitCombatPolicy
                     retainedSlot.DueMs == source.DueMs && retainedSlot.ResolvedMs == receipt.UnixMs && retainedSlot.Source == source.Row &&
                     retainedSlot.StageSkill == source.Row.SkillId && retainedSlot.DispatchLevel == 1 && retainedSlot.Sub == source.Selection && retainedSlot.Impact == source.Impact,
                     "canonical_cast_slot");
+                Require(receipt.HeadgearFocus==retained!.HeadgearFocus, "headgear_cast_receipt");
+                OrdinaryHeadgearDamage.ValidateCut(p,receipt.HeadgearFocus,source!.Cast.AdmissionActorRevision-1,source.Cast.AdmissionPlayerRevision-1,source.Cast.AcceptedMs);
                 if (source!.Slot == 1)
                 {
                     Require(source.Selection is null && source.Cast.Sequence > sequence && roots.TryAdd(source.Cast.CastId, source), "history_root");
@@ -331,7 +343,7 @@ internal static class RabbitCombatPolicy
                     Require(source.Selection == selected, "selection_replay"); bytes = selected.SeedAfter;
                 }
                 var row = LuohanSource.Row(source.Selection?.SelectedSkill ?? 35, 1);
-                var impact = LuohanSource.Resolve(row, Profile, hp[t!.LocalId], probability);
+                var impact = LuohanSource.Resolve(row, OrdinaryHeadgearDamage.Profile(Profile,receipt.HeadgearFocus), hp[t!.LocalId], probability);
                 Require(source.Row == row && source.Impact == impact, "source_replay"); probability = impact.SeedAfter;
                 damage = impact.Damage?.Damage ?? 0;
             }

@@ -20,7 +20,7 @@ internal sealed partial class ActiveSkillService
         if(p.OrdinaryGrowth is null&&(a.Level!=1||a.Potential!=0))return "ordinary_combat_growth_history_unknown";
         if(!OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources))return "ordinary_combat_resources_invalid";
         if(!SecondCombatLessonPolicy.OwnershipValid(s))return "ordinary_combat_skill_not_owned";
-        if(!OrdinaryCombatTrainingPolicy.IsEquipmentSupported(p.Inventory))return "ordinary_combat_equipment_unsupported";
+        if(!OrdinaryCombatTrainingPolicy.IsEquipmentSupported(state,p))return "ordinary_combat_equipment_unsupported";
         return "";
     }
     private static void ValidateOrdinaryOwnerHeader(OnlineState state,uint id,StoredActiveSkillOwner s)

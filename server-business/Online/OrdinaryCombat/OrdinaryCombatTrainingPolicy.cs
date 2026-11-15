@@ -81,6 +81,19 @@ internal static class OrdinaryCombatTrainingPolicy
     // unclosed original bonuses is not. Other equipped objects remain outside
     // this finite profile. Full inventory/quest provenance is validated by its
     // existing owner, not inferred from a client-supplied item ID here.
+    internal static bool IsEquipmentSupported(OnlineState state,StoredAdventurePlayer player)
+    {
+        var inventory=player.Inventory;
+        if(!inventory.Equipment.ContainsKey(Jianxia2.Shared.OrdinaryHeadgearFocusDefinitions.EquipmentLocation))return IsEquipmentSupported(inventory);
+        if(!HeadgearFocus.HeadgearBirthPolicy.Authorised(state,player)||!state.Gameplay.Actors.TryGetValue(player.CharacterId,out var actor))return false;
+        try {HeadgearFocus.HeadgearFocusHistory.Validate(player,actor.Revision);}
+        catch(InvalidDataException){return false;}
+        long id=inventory.Equipment[Jianxia2.Shared.OrdinaryHeadgearFocusDefinitions.EquipmentLocation];
+        if(!inventory.Items.TryGetValue(id,out var item)||!Headgear.HeadgearPolicy.OwnedCap(player,item)||!Headgear.HeadgearPolicy.IsCap(item,2))return false;
+        // Read-only view for the unchanged legacy bracer gate; no canonical collection is mutated.
+        return IsEquipmentSupported(new StoredAdventureInventory{Equipment=inventory.Equipment.Where(x=>x.Key!=Jianxia2.Shared.OrdinaryHeadgearFocusDefinitions.EquipmentLocation).ToDictionary(x=>x.Key,x=>x.Value),
+            Items=inventory.Items,BagSlots=inventory.BagSlots,StorageSlots=inventory.StorageSlots});
+    }
     internal static bool IsEquipmentSupported(StoredAdventureInventory? inventory)
     {
         if (inventory?.Equipment is null || inventory.Items is null || inventory.BagSlots is null) return false;

@@ -69,6 +69,7 @@ internal sealed partial class ActiveSkillService
                 cast.AcceptedMs>=0&&cast.AcceptedMs>=lastAccepted+q.Clock.CooldownMs&&AdventureInitialPolicy.PositionDomain(cast.CasterPosition)&&
                 cast.GasBefore==gas&&cast.GasCost==ActiveSkillArithmetic.GasCost(1,q.GasReduction,q.GasPercent,gas)&&cast.GasAfter==gas-cast.GasCost&&cast.GasAfter>=0&&
                 cast.Status is "pending" or "completed"&&cast.Slots is not null&&cast.Events is{Count:>=1 and <=32},"cast");
+            OrdinaryHeadgearDamage.ValidateCast(state,id,s,cast);
             lastAccepted=cast.AcceptedMs;gas=cast.GasAfter;var root=PlayableSkillRegistry.Row(i!.SkillId,i.SkillLevel);var clock=PlayableSkillRegistry.Clock(i.SkillId,q);
             RequireWhole(i.SkillId==35||s.SecondLesson is{} lesson&&i.CastSequence>lesson.PrefixOwner.LastCastSequence&&i.PositionRevision>lesson.Receipt.ExpectedPlayerRevision,"lesson_skill_fence");
             RequireWhole(cast.Slots!.Count==root.MissileCount+1&&cast.Events[0].Kind=="Cast"&&cast.Events[0].StageSlot==0&&
@@ -98,7 +99,7 @@ internal sealed partial class ActiveSkillService
                 {RequireWhole(slot.Impact is null&&cast.TerminalReason=="child_target_rejected","rejected_slot");kinds.Add("StageRejected");}
                 else
                 {
-                    var expected=LuohanSource.Resolve(slot.Source!,rabbit?RabbitCombatPolicy.Profile:q,hp,probability);RequireWhole(slot.Impact==expected,"impact_arithmetic");probability=expected.SeedAfter;
+                    var expected=LuohanSource.Resolve(slot.Source!,OrdinaryHeadgearDamage.Profile(rabbit?RabbitCombatPolicy.Profile:q,cast.HeadgearFocus),hp,probability);RequireWhole(slot.Impact==expected,"impact_arithmetic");probability=expected.SeedAfter;
                     if(expected.Damage is{} d)
                     {
                         kinds.Add("Damage");kinds.Add("Hurt");

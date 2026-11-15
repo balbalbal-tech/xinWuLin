@@ -124,7 +124,7 @@ public partial class BusinessMain : Node
         if (opcode is CombatSkillOp.State or CombatSkillOp.Reply or CombatSkillOp.Changed) return;
         if (opcode is StarterStoryOp.Reply or StarterStoryOp.Changed) return;
         if (opcode == AdventureOp.WorldRequest && !CanSendAdventureWorld()) return;
-        if (opcode is OrdinaryQuest294Op.State or OrdinaryQuest294Op.Reply or OrdinaryQuest293Op.CreateResult or OrdinaryQuest293Op.State or OrdinaryQuest293Op.Reply or AdventureOp.CreationCatalog or AdventureOp.CreateResult or AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed) return;
+        if (opcode is OrdinaryHeadgearFocusOp.CreateResult or OrdinaryHeadgearFocusOp.State or OrdinaryHeadgearFocusOp.Reply or OrdinaryQuest294Op.State or OrdinaryQuest294Op.Reply or OrdinaryQuest293Op.CreateResult or OrdinaryQuest293Op.State or OrdinaryQuest293Op.Reply or AdventureOp.CreationCatalog or AdventureOp.CreateResult or AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed) return;
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
         if (IsWantedOpcode(opcode) && !CanSendWanted(opcode)) return;
         if (IsWantedTurnInOpcode(opcode) && !CanSendWantedTurnIn(opcode)) return;
@@ -295,6 +295,9 @@ public partial class BusinessMain : Node
                 break;
             case AdventureOp.CreationCatalog: HandleAdventureCatalog(packet); break;
             case AdventureOp.CreateResult: HandleAdventureCreateResult(packet); break;
+            case OrdinaryHeadgearFocusOp.State: HandleHeadgearFocusState(packet); break;
+            case OrdinaryHeadgearFocusOp.Reply: HandleHeadgearFocusReply(packet); break;
+            case OrdinaryHeadgearFocusOp.CreateResult: HandleHeadgearFocusCreateResult(packet); break;
             case OrdinaryQuest293Op.CreateResult: HandleQuest293CreateResult(packet); break;
             case OrdinaryQuest293Op.State: HandleQuest293State(packet); break;
             case OrdinaryQuest293Op.Reply: HandleQuest293Reply(packet); break;

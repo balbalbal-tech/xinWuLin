@@ -86,10 +86,11 @@ internal sealed partial class ActiveSkillService
             return Reply(id,false,"active_snapshot_capacity");
         // All arithmetic/time admission checks precede mutation. Neither RNG draws
         // nor a source child call repeats the root-only resource debit.
-        var source=PlayableSkillRegistry.Row(request.SkillId,request.SkillLevel);_ = LuohanSource.Resolve(source,rabbit?RabbitCombatPolicy.Profile:q,targetHp,w.ProbabilitySeed);
+        var headgear=OrdinaryHeadgearDamage.Capture(state,id,s,now);
+        var source=PlayableSkillRegistry.Row(request.SkillId,request.SkillLevel);_ = LuohanSource.Resolve(source,OrdinaryHeadgearDamage.Profile(rabbit?RabbitCombatPolicy.Profile:q,headgear),targetHp,w.ProbabilitySeed);
         long childDue=checked(now+(source.MissileCount==1?clock.ChildOneMainMs:clock.ChildTwoMainMs));
         var cast=new StoredLuohanCast{CastId=$"{request.SkillId}-{id}-{s.Generation}-{request.CastSequence}",Intent=request with{RequestId=""},IntentSha256=fingerprint,
-            AcceptedMs=now,CasterPosition=p.Position,GasBefore=gas,GasAfter=gas-cost,GasCost=cost};
+            HeadgearFocus=headgear,AcceptedMs=now,CasterPosition=p.Position,GasBefore=gas,GasAfter=gas-cost,GasCost=cost};
         for(int n=0;n<source.MissileCount;n++)cast.Slots.Add(new(){Slot=n+1,DueMs=checked(now+clock.FirstImpactMs+n*clock.MainSpacingMs),RequestedSkill=request.SkillId,StageSkill=request.SkillId,DispatchLevel=request.SkillLevel,Source=source});
         cast.Slots.Add(new(){Slot=3,DueMs=childDue,RequestedSkill=PlayableSkillRegistry.Child(request.SkillId)});
         StoredNoviceHunting? promoted=null;
@@ -225,7 +226,7 @@ internal sealed partial class ActiveSkillService
                 // Selected178 rejection is terminal: never fall back to177.
                 CompleteWhole(state,s,cast,now,"child_target_rejected",false);break;
             }
-            var result=LuohanSource.Resolve(slot.Source,w.Profile,t.Hp,w.ProbabilitySeed);w.ProbabilitySeed=result.SeedAfter;slot.Impact=result;slot.Status="resolved";
+            var result=LuohanSource.Resolve(slot.Source,OrdinaryHeadgearDamage.Profile(w.Profile,cast.HeadgearFocus),t.Hp,w.ProbabilitySeed);w.ProbabilitySeed=result.SeedAfter;slot.Impact=result;slot.Status="resolved";
             if(result.Damage is not{} damage)EmitWhole(state,s,cast,slot,"Miss","alive",0,t.Hp,t.Hp,now);
             else
             {

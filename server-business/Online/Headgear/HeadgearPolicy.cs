@@ -62,7 +62,8 @@ internal static class HeadgearPolicy
                 p.NoviceHunting?.Completions.TryGetValue(281,out var gift)!=true||gift is null||gift.GrantedItem!=r.Consumed.InstanceId||gift.Revision>r.ExpectedPlayerRevision||
                 r.Consumed.InstanceId<1||r.GrantedInstanceId<=r.Consumed.InstanceId||r.GrantedInstanceId>=p.Inventory.NextInstanceId||
                 p.Inventory.Items.ContainsKey(r.Consumed.InstanceId)||!p.Inventory.Items.TryGetValue(r.GrantedInstanceId,out var cap)||!IsCap(cap,choice)||
-                p.Inventory.BagSlots.Count(id=>id==cap.InstanceId)+(p.Inventory.StorageSlots?.Count(id=>id==cap.InstanceId)??0)!=1||p.Inventory.Equipment.Values.Contains(cap.InstanceId)||
+                p.Inventory.BagSlots.Count(id=>id==cap.InstanceId)+(p.Inventory.StorageSlots?.Count(id=>id==cap.InstanceId)??0)+p.Inventory.Equipment.Values.Count(id=>id==cap.InstanceId)!=1||
+                p.Inventory.Equipment.Any(e=>e.Value==cap.InstanceId&&(e.Key!=Jianxia2.Shared.OrdinaryHeadgearFocusDefinitions.EquipmentLocation||!HeadgearFocus.HeadgearBirthPolicy.Authorised(state,p)))||
                 r.SourceAddItemArguments is null||!r.SourceAddItemArguments.SequenceEqual(SourceVector(choice))||
                 r.Variant!="new-fixed-base-no-random-modifiers-v1"||r.BaseDurability!=25||r.BaseOuterDefense!=12||r.BaseInnerDefense!=4)
                 throw new InvalidDataException("headgear_receipt_invalid");

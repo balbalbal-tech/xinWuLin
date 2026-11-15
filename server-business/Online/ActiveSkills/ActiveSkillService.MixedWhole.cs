@@ -67,7 +67,7 @@ internal sealed partial class ActiveSkillService
                 due.Status="rejected";EmitWhole(state,owner,pending,due,"StageRejected","alive",0,before,before,now,"child_target_rejected");
                 CompleteWhole(state,owner,pending,now,"child_target_rejected",false);return true;
             }
-            result=LuohanSource.Resolve(due.Source,whole.Profile,before,whole.ProbabilitySeed);
+            result=LuohanSource.Resolve(due.Source,OrdinaryHeadgearDamage.Profile(whole.Profile,pending.HeadgearFocus),before,whole.ProbabilitySeed);
             whole.ProbabilitySeed=result.SeedAfter;due.Impact=result;due.Status="resolved";
             if(result.Damage is {} damage)t.Hp=damage.HpAfter;
         }
