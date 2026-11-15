@@ -34,6 +34,8 @@ public sealed partial class BusinessServer
    else result=_ordinaryStorage.DiscardPocketBandage(caller,movement,Authority,Read<OrdinaryBandagePocketDiscardRequest>(packet));
    if(_adventureMovement?.State(id,peer.Id)is{} current){movement=current;view=_ordinaryStorage.PocketDiscardView(caller,movement,Authority);}
   }
+  // Publish the authoritative actor before the read reply; client freshness stays strict.
+  if(result.Accepted&&result.Saved&&AllBusinessSaved&&packet.Opcode==OrdinaryBandagePocketDiscardOp.Open)State(peer,"");
   Send(peer,OrdinaryBandagePocketDiscardOp.Reply,new OrdinaryBandagePocketDiscardReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=result.Accepted,Saved=result.Saved&&AllBusinessSaved,WasReplay=result.WasReplay,Outcome=result.Outcome,Code=result.Code,Acknowledgement=result.Ack,State=view});
   if(result.Accepted&&!result.WasReplay&&packet.Opcode==OrdinaryBandagePocketDiscardOp.Discard)PublishCraftMutation(peer);
  }

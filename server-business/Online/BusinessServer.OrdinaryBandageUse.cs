@@ -46,6 +46,8 @@ public sealed partial class BusinessServer
    {accepted=AllBusinessSaved&&!ordinaryBandageUseFaulted;code=accepted?"":"bandage_use_save_pending";outcome=accepted?"read":"unknown";}
    else (accepted,replay,code,outcome,ack)=CommitBandageUse(peer,request,packet.Opcode==OrdinaryBandageUseOp.Check);
   }
+  // Publish the authoritative actor before the read reply; client freshness stays strict.
+  if(accepted&&AllBusinessSaved&&packet.Opcode==OrdinaryBandageUseOp.Read)State(peer,"");
   Send(peer,OrdinaryBandageUseOp.Reply,new OrdinaryBandageUseReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=accepted,Saved=AllBusinessSaved,WasReplay=replay,Code=code,Outcome=outcome,Ack=ack,State=BandageUseView(peer)});
   if(accepted&&!replay&&packet.Opcode==OrdinaryBandageUseOp.Use){InvalidateStarterSessions(peer);State(peer,"");PublishAdventureWorlds();}
  }

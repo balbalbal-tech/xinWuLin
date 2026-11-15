@@ -1,0 +1,9 @@
+# Explicit read authority synchronization
+
+Four existing Host read entry points now also send the existing authoritative BusinessActorState: bandage-use Read, pocket-discard Open, early-gas Read, and Quest283 StateRequest. Walking advances actor/player revisions while the movement/growth/world broadcasts alone do not update the client's cached actor. The added projection closes that stale-cache gap without weakening exact Fresh, owner, selection, nonce, inventory, health, or mutation gates.
+
+Bandage Read and pocket Open send State before the typed reply, so the existing reply render can evaluate strict freshness immediately. Early-gas and Quest283 retain their typed reply first; their existing client processing observes the later authoritative actor. State uses its own normal actor-bound delivery checks, not an actor-free bypass. The empty State request ID does not remove the typed request pending. Invalid/unsaved bandage reads do not gain synchronization. No additional mutation, credit, consumption, or automatic replay is introduced. Existing actor presentation may request events; this is not a claim that the full presentation chain makes no requests.
+
+Source review covered the actual movement producer, actor consumer, read handlers, and pending/freshness checks. One joint Online type compilation used INPUTS 95f585a730936086c8097ce30f623812509905c51f498694e3b6e4b38bcbee4f: execution completed with exit code 0, csc exited 0, started 2026-11-15T19:52:24.143794Z, elapsed 34.920158 seconds. All 1,281 explicit-input/selected-tool pins remained unchanged; process group empty, stderr empty; two existing CS9236 informational diagnostics, no warnings or errors. Output SHA-256: 0b89308ca6cdb8164cfbe08d96d86114ea1a9c22894aff48981ad3846e41f187.
+
+The compiled output was not executed. No real Host, Store, network, saved character, or native UI scenario was run. No new fixture or whole-root/runtime validation is claimed.

@@ -149,7 +149,14 @@ public sealed partial class BusinessServer
         if(!Quest283Owner(peer,id)) {SendQuest283ActorFreeFailure(peer,packet.Opcode,requestId,"not_selected");return;}
         if(_quest283Intent is not null){SendQuest283ActorFreeFailure(peer,packet.Opcode,requestId,"quest283_reentry");return;}
         if(packet.Opcode==Quest283Op.StateRequest)
-        {Read<Quest283StateRequest>(packet);SendQuest283Reply(peer,id,packet.Opcode,requestId,true,"state");return;}
+        {
+            Read<Quest283StateRequest>(packet);
+            SendQuest283Reply(peer,id,packet.Opcode,requestId,true,"state");
+            // Walking advances actor/player revisions without a Business State tick.
+            // Refresh that authority cache for the existing strict journal/open gates.
+            State(peer, "");
+            return;
+        }
         if(packet.Opcode==Quest283Op.Open)
         {
             var q=Read<Quest283OpenRequest>(packet);InvalidateStarterSessions(peer);_ordinaryStorage?.Invalidate(peer.Id);

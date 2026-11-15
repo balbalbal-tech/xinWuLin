@@ -90,6 +90,9 @@ public sealed partial class BusinessServer
         var view=EarlyGasView(peer);
         Send(peer,OrdinaryEarlyGasOp.Reply,new OrdinaryEarlyGasReply{RequestId=requestId,RequestOp=packet.Opcode,
             Accepted=accepted,Saved=view?.Saved??AllBusinessSaved,WasReplay=replay,Outcome=outcome,Code=code,State=view,Acknowledgement=acknowledgement});
+        // A read also refreshes the actor cache: walking advances player/actor cuts
+        // without publishing BusinessOp.State. This is projection only, not credit.
+        if(accepted&&outcome=="read")State(peer,"");
         // Reconciliation republishes authority, never repeats the durable credit.
         if(accepted&&outcome=="committed")
         {State(peer,"");Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,id));PublishAdventureWorlds();}
