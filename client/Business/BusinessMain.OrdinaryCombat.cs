@@ -20,6 +20,7 @@ public partial class BusinessMain
     private bool _ordinaryPressedWasSelected,_ordinaryPointerDown,_ordinaryRepeatedDown;
     private long _ordinaryPressedEpoch,_ordinaryPressedSequence,_ordinaryPressedPlayerRevision,_ordinaryPressedTargetRevision;
     private long _ordinaryCombatEpoch;
+    private long _ordinaryTargetSelectionRender;
     private ulong _ordinaryCombatNextRead;
     private readonly SourceClickGesture _ordinaryTargetClick=new();
     private sealed record OrdinaryCombatPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long ActorRevision,long PlayerRevision,ulong Sent,int? LessonSkillId);
@@ -366,13 +367,33 @@ public partial class BusinessMain
                 // NEW temporary rule: only a separate later gesture invokes basic attack.
                 AttackNoviceHuntingTarget(pressed?.LocalId??pressedPractice!.LocalId);
             }
-            else if(_adventure.PrepareActiveSkill(current,pressed,pressedPractice))
+            else
             {
-                ClearPracticeBasicSelection();
-                if(epoch!=_activeSkillEpoch||!ReferenceEquals(_activeSkillState,current)||!OrdinaryActiveSkillCurrent(current))
+                long render=++_ordinaryTargetSelectionRender,clearRender=_ordinaryTargetClearRender;
+                var view=_adventure;var movement=_adventureMovement;var actor=_cachedBusinessState;
+                var connection=_connection;long connectionGeneration=_connectionGeneration,authentication=_authenticationGeneration;
+                uint character=_selected;var expectedRabbit=_ordinaryRabbitSelection;var expectedPractice=_ordinaryPracticeSkillSelection;
+                var expectedBasic=_practiceBasicSelection;bool expectedSelected=_ordinaryTargetSelected;
+                var expectedActivePending=_pendingActiveSkill;var expectedHuntingPending=_pendingNoviceHunting;
+                bool CurrentSelection()=>ReferenceEquals(expectedActivePending,_pendingActiveSkill)&&ReferenceEquals(expectedHuntingPending,_pendingNoviceHunting)&&
+                    render==_ordinaryTargetSelectionRender&&clearRender==_ordinaryTargetClearRender&&epoch==_activeSkillEpoch&&ReferenceEquals(current,_activeSkillState)&&
+                    ReferenceEquals(view,_adventure)&&ReferenceEquals(movement,_adventureMovement)&&ReferenceEquals(actor,_cachedBusinessState)&&
+                    ReferenceEquals(connection,_connection)&&connectionGeneration==_connectionGeneration&&authentication==_authenticationGeneration&&
+                    character==_selected&&OrdinaryCombatOwner&&OrdinaryActiveSkillCurrent(current)&&!_ui.ModalOpen&&!_ui.TextFocused&&
+                    expectedRabbit==_ordinaryRabbitSelection&&expectedPractice==_ordinaryPracticeSkillSelection&&
+                    ReferenceEquals(expectedBasic,_practiceBasicSelection)&&expectedSelected==_ordinaryTargetSelected;
+                if(!view.PrepareActiveSkill(current,pressed,pressedPractice)||!CurrentSelection())
                 {GetViewport().SetInputAsHandled();return true;}
+                // Retire local basic selection before its UI callback, then require the new exact selection context.
+                _practiceBasicSelection=null;expectedBasic=null;
+                _ui.ObserveOrdinaryRabbitMinimapSelection(null);
+                if(!CurrentSelection()){GetViewport().SetInputAsHandled();return true;}
                 _ordinaryRabbitSelection=pressed;_ordinaryPracticeSkillSelection=pressedPractice;_ordinaryTargetSelected=true;_activeSkillReceipts.Clear();
-                _adventure.SyncActiveSkillSnapshot(current,true);RefreshOrdinaryCombatCast();
+                expectedRabbit=pressed;expectedPractice=pressedPractice;expectedSelected=true;
+                view.SyncActiveSkillSnapshot(current,true);
+                if(!CurrentSelection()){GetViewport().SetInputAsHandled();return true;}
+                RefreshOrdinaryCombatCast();
+                if(!CurrentSelection()){GetViewport().SetInputAsHandled();return true;}
                 _ui.SetAdventureNotice(pressedPractice is not null?"已选中技能练功兔（NEW） · 键1/2施放已有武功，4选择下一只；再次单独点击普通攻击；0解除目标":pressed is null?"已选中练习目标 · 点击原技能栏武功施放；0解除目标":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击；0解除目标");
             }
         }
