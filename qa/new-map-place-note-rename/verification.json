@@ -1,0 +1,85 @@
+{
+  "native_execution": false,
+  "source_review": "Three-file source review found no concrete permissions or stale-reference blocker. Rename uses reference identity and replacement invalidates old callbacks. No synthetic runtime tests executed.",
+  "historical_verification": {
+    "source": {
+      "base": "061f0d98e6678353d65ba30150adfbe2c7c964b3",
+      "files": [
+        {
+          "path": "client/UI/ConfiguredWorldMapView.PlaceNotes.cs",
+          "before_blob": "2bcfc9b3267c938a9880282a08fc937948082e41",
+          "after_blob": "982f5d4e6bd63bd66f03faed6d9cf7768ef2e0b2",
+          "sha256": "da28e36322ae529686460ef85d9c329387f9b8d2b8636faa5eaa2af6f42b7577"
+        },
+        {
+          "path": "client/UI/ConfiguredWorldMapView.cs",
+          "before_blob": "2c6d8c52fe36544150c9cf08b154c03979bdd6b1",
+          "after_blob": "09b96f4b2dcf56151c0ee81631c0bd2e9e074591",
+          "sha256": "45d53936dd7377c4e9ecb493ee1dd98af905b97d2e1309ed9aa24f989a349fd0"
+        },
+        {
+          "path": "client/UI/WorldMapPlaceNotes.cs",
+          "before_blob": "16befd934ad4b07fb851e851a62fb55c2da9fa4a",
+          "after_blob": "fa4d89ec4c8959cb05182bd5c30ce83a30758bfb",
+          "sha256": "9cc0d5b8a7e3b271e36b02c8791ae79b2705c9ee2b6e174a7a27551126c052cf"
+        }
+      ]
+    },
+    "compile": {
+      "started_utc": "2026-11-14T23:10:28.533875+00:00",
+      "scope": "Compile-only whole ConfiguredWorldMapView: 28 real partials, 54 real source files plus one explicit throw-only SourcePrefabView.Descendants boundary; no application, Store, engine or compiled output execution.",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_seconds": 2.1771120779994817,
+      "leader_reaped": true,
+      "group_remaining": false,
+      "inputs_unchanged": true,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "output_sha256": "7c3032eadd24ad2f955412dbd3d98e41bc94eb512f522abc20b6a1ad4ba3b9e3"
+    },
+    "input_count": 234,
+    "input_manifest_sha256": "f569eb381d4105a7b93fc3c5d300a7ebc029540278224ea4df167aac34678edd"
+  },
+  "source": {
+    "base": "0f0a4e43ae6557174b77e2b444fb242f05e71e39",
+    "files": [
+      {
+        "path": "client/UI/ConfiguredWorldMapView.PlaceNotes.cs",
+        "before_blob": "2bcfc9b3267c938a9880282a08fc937948082e41",
+        "git_blob": "982f5d4e6bd63bd66f03faed6d9cf7768ef2e0b2",
+        "sha256": "da28e36322ae529686460ef85d9c329387f9b8d2b8636faa5eaa2af6f42b7577"
+      },
+      {
+        "path": "client/UI/ConfiguredWorldMapView.cs",
+        "before_blob": "2c6d8c52fe36544150c9cf08b154c03979bdd6b1",
+        "git_blob": "09b96f4b2dcf56151c0ee81631c0bd2e9e074591",
+        "sha256": "45d53936dd7377c4e9ecb493ee1dd98af905b97d2e1309ed9aa24f989a349fd0"
+      },
+      {
+        "path": "client/UI/WorldMapPlaceNotes.cs",
+        "before_blob": "16befd934ad4b07fb851e851a62fb55c2da9fa4a",
+        "git_blob": "fa4d89ec4c8959cb05182bd5c30ce83a30758bfb",
+        "sha256": "9cc0d5b8a7e3b271e36b02c8791ae79b2705c9ee2b6e174a7a27551126c052cf"
+      }
+    ]
+  },
+  "compile": {
+    "started_utc": "2026-11-15T04:35:33.986661+00:00",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed": 67.65776889500194,
+    "pid": 7,
+    "remaining": [],
+    "inputs_unchanged": true,
+    "output_sha256": "5798e49599aa349594f67c684471e2d2c6b935eaf83593f171ac49fbd163a5d8",
+    "scope": "client type compile only; output never executed"
+  },
+  "input_count": 1834,
+  "source_count": 1661,
+  "input_manifest_sha256": "c7be1342ac7c003890f81390d023ff2247ef36b92cd645e383a9850f030b5597",
+  "combined_scope": "published main0f0a Client plus loading notice and note rename only; no unapproved294 budget change",
+  "new_native_execution": false,
+  "historical_limits": "54 actual source files plus one explicit throw-only SourcePrefabView.Descendants boundary; not full Client/native. Unsaved rename text is discarded on window rebuild.",
+  "limits": "Current complete Client type graph passed; no native UI; unsaved rename text still discarded on rebuild."
+}

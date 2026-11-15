@@ -209,7 +209,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private bool SearchHasFocus() => _search?.HasFocus() == true || _npcSearch?.HasFocus() == true ||
         _portalDestinationSearch?.HasFocus()==true ||
-        _coordinateX?.HasFocus()==true || _coordinateZ?.HasFocus()==true || CoordinateInspectHasFocus();
+        _coordinateX?.HasFocus()==true || _coordinateZ?.HasFocus()==true || CoordinateInspectHasFocus() || PlaceNoteNameHasFocus();
     private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
     // NEW single-column navigation at narrow logical viewport widths.
     private bool CompactLayout => GetViewportRect().Size.X < 720;
