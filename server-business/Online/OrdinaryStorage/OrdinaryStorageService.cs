@@ -91,7 +91,7 @@ internal sealed partial class OrdinaryStorageService
             if(published!=1||faulted){faulted=true;return Reject("storage_commit_contract_failed");}
             return new(true,true,"");
         }
-        catch(Exception e)when(e is IOException or UnauthorizedAccessException){if(published!=0)faulted=true;return Reject(faulted?"storage_commit_contract_failed":"storage_save_failed");}
+        catch(Exception e)when(e is IOException or UnauthorizedAccessException){if(handoff||published!=0)faulted=true;return Reject(faulted?"storage_commit_contract_failed":"storage_save_failed");}
         catch(Exception e)when(e is InvalidDataException or InvalidOperationException or OverflowException or JsonException){if(handoff||published!=0)faulted=true;return Reject(faulted?"storage_commit_contract_failed":"storage_admission_failed");}
         finally{executing=false;}
     }

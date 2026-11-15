@@ -253,7 +253,9 @@ internal sealed partial class StarterStoryService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            if (published != 0) commitContractFailed = true;
+            // A durable handoff may replace the snapshot before throwing without publishing.
+            // Its outcome is unknown; fence subsequent writes until authoritative recovery.
+            if (handoff || published != 0) commitContractFailed = true;
             return Rejected(commitContractFailed ? "starter_commit_contract_failed" : "starter_save_failed", false);
         }
         catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException or OverflowException or JsonException)
