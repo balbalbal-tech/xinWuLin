@@ -270,6 +270,16 @@ public partial class GameUi
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
             BindStarterBagSearch(panel,state,context);
+            if(CurrentStarterBag(panel,context,keyboardEpoch)&&ReferenceEquals(state,_starterInventory)&&panel.Object("$MainBagForm?") is{} loafAnchor)
+            {
+                var loaf=new Button{Name="StarterBagLoafDiscard",Text="NEW 额外窝头丢弃 / 核对原请求",Position=new(-225,-470),Size=new(450,38),Disabled=_starterBusy,FocusMode=FocusModeEnum.All};
+                loaf.TooltipText="只打开读取/核对面板，不自动丢弃。完成282后额外自制窝头才可能合格；永久整件零返还。";
+                loafAnchor.AddChild(loaf);
+                if(!CurrentStarterBag(panel,context,keyboardEpoch)||!ReferenceEquals(state,_starterInventory))
+                {if(GodotObject.IsInstanceValid(loaf)&&!loaf.IsQueuedForDeletion())loaf.QueueFree();return;}
+                _starterButtons.Add(loaf);RegisterStarterBagNavigation(loaf);
+                loaf.Pressed+=()=>{if(CurrentStarterBag(panel,context,keyboardEpoch)&&ReferenceEquals(state,_starterInventory)&&StarterLoafDiscardPanelSourceCurrent(context))StarterLoafDiscardPanelRequested?.Invoke(context);};
+            }
             if(ReferenceEquals(context,_starterCraftReturnContext)&&_starterCraftReturn is {} returnAction&&_starterCraftReturnRecipe is 1 or 2&&panel.Object("$MainBagForm?") is {} returnAnchor)
             {
                 var back=new Button{Name="StarterBagReturnToCrafting",Text="返回离开前配方："+OrdinaryCraftingDefinitions.Recipe(_starterCraftReturnRecipe).Name,
@@ -346,6 +356,20 @@ public partial class GameUi
         context.ExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&StarterBandageReadDescription(item)&&
         _starterInventory is {} state&&state.CharacterId==context.CharacterId&&state.Generation==context.Generation&&state.Revision==context.Revision&&
         state.Items.Any(x=>ReferenceEquals(x,item))&&state.Items.Count(x=>x.InstanceId==item.InstanceId)==1;
+    public event Action<StarterStoryInventoryContext>? StarterLoafDiscardPanelRequested;
+    public bool StarterLoafDiscardPanelSourceCurrent(StarterStoryInventoryContext context)=>
+        !_starterBusy&&CurrentStarterBag(_starterBagPanel,context,_starterBagKeyboardEpoch,true)&&
+        context.ExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&_starterInventory is{} state&&
+        state.CharacterId==context.CharacterId&&state.Generation==context.Generation&&state.Revision==context.Revision;
+    public event Action<StarterStoryInventoryContext,StarterStoryItemState>? StarterLoafDiscardReadRequested;
+    // Description matching only makes a read shortcut discoverable; the server proves ownership/use eligibility.
+    private static bool StarterLoafDiscardReadDescription(StarterStoryItemState item) =>
+        item is {InstanceId:>0,Generation:1,Genre:1,Detail:1,Particular:1,Quantity:1,BagCell:>=0 and<64,EquipmentSlot:0};
+    public bool StarterLoafDiscardReadSourceCurrent(StarterStoryInventoryContext context,StarterStoryItemState item) =>
+        !_starterBusy&&CurrentStarterBag(_starterBagPanel,context,_starterBagKeyboardEpoch,true)&&
+        context.ExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&StarterLoafDiscardReadDescription(item)&&
+        _starterInventory is {} state&&state.CharacterId==context.CharacterId&&state.Generation==context.Generation&&state.Revision==context.Revision&&
+        state.Items.Any(x=>ReferenceEquals(x,item))&&state.Items.Count(x=>x.InstanceId==item.InstanceId)==1;
     private void OpenStarterItem(StarterStoryItemState item, StarterStoryInventoryContext context)
     {
         if (_sourceItemTip is not null && GodotObject.IsInstanceValid(_sourceItemTip)) _sourceItemTip.QueueFree();
@@ -387,6 +411,27 @@ public partial class GameUi
             readButton.FocusNext=back.GetPath();readButton.FocusPrevious=back.GetPath();
             back.FocusNext=readButton.GetPath();back.FocusPrevious=readButton.GetPath();
             readButton.TooltipText="只读取当前绷带资格，不消耗、不自动确认使用 · Tab切换，Enter/Space核对";
+            _starterButtons.Add(readButton);SetStarterStoryBusy(_starterBusy);return;
+        }
+        if(StarterLoafDiscardReadDescription(item))
+        {
+            tip.SetText("$itemFlagInfo","NEW 完成282后可核对额外自制窝头；永久丢弃零返还");
+            var readAction=tip.CloneSubtree(template,grid);TextIn(readAction,"$name","核对窝头丢弃资格（不消耗）");
+            var readButton=FirstButton(readAction)??throw new InvalidDataException("starter_loaf_discard_read_button");
+            readButton.Name="StarterReadLoafDiscard_"+item.InstanceId;
+            var panel=_starterBagPanel;var state=_starterInventory;
+            readButton.Pressed+=()=>
+            {
+                if(!TipCurrent()||!StarterLoafDiscardReadSourceCurrent(context,item))return;
+                CloseStarterBagDetails(tip,context,epoch,origin);
+                // Closing returns keyboard focus and may synchronously replace the inventory.
+                if(!CurrentStarterBag(panel,context,epoch)||!ReferenceEquals(state,_starterInventory)||!StarterLoafDiscardReadSourceCurrent(context,item))return;
+                StarterLoafDiscardReadRequested?.Invoke(context,item);
+            };
+            readButton.FocusMode=FocusModeEnum.All;
+            readButton.FocusNext=back.GetPath();readButton.FocusPrevious=back.GetPath();
+            back.FocusNext=readButton.GetPath();back.FocusPrevious=readButton.GetPath();
+            readButton.TooltipText="只读取当前窝头丢弃资格，不消耗、不自动确认丢弃 · Tab切换，Enter/Space核对";
             _starterButtons.Add(readButton);SetStarterStoryBusy(_starterBusy);return;
         }
         if(StarterCanUseHeadgear(item))

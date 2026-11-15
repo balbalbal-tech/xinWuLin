@@ -26,6 +26,7 @@ internal static partial class SecondCombatLessonPolicy
         times=times.Append(p.Ordinary36Upgrade?.AcceptedUnixMs??0);
         times=times.Concat(OrdinarySparring.OrdinarySparringPolicy.Times(p)).Concat((p.BandageUses?.Receipts??[]).Select(x=>x.AcceptedUnixMs));
         times=times.Concat(OrdinaryLethalTraining.OrdinaryLethalTrainingHistory.CutsOrEmpty(p.LethalTraining).Select(x=>x.UnixMs));
+        times=times.Concat((p.LoafDiscards?.Receipts??[]).Select(x=>x.AcceptedUnixMs));
         times=times.Concat(OrdinaryRetaliation.OrdinaryRetaliationPrefix.Cuts(p.Retaliation).Select(x=>x.UnixMs));
         return times.Max();
     }
@@ -91,6 +92,7 @@ internal static partial class SecondCombatLessonPolicy
         foreach(var rest in (p.OrdinaryCrafting?.RestReceipts??[]).Skip(old.OrdinaryCrafting?.RestReceipts?.Count??0))
             Require(rest.Start.PlayerRevision>revision&&rest.Start.ActorRevision>actor.Revision&&rest.StartedUtcMs>=learnedUnixMs,"rest_after_lesson");
         OrdinaryStorage.OrdinaryBandageDiscardPolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
+        OrdinaryLoafDiscard.OrdinaryLoafDiscardPolicy.RequireRetainedPrefix(p,old,actor.Revision,revision,learnedUnixMs);
         OrdinaryStorage.OrdinaryBagEmptyMovePolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
         OrdinaryStorage.OrdinaryBagMovePolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
         if(old.OrdinaryStorage is{} previousStorage)

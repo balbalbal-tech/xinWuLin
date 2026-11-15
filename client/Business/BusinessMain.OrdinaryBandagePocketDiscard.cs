@@ -55,14 +55,14 @@ public partial class BusinessMain
  private bool PocketDiscardPendingCurrent(PocketDiscardPending p)=>ReferenceEquals(p.Transport,_connection)&&p.Transport.Connected&&p.Connection==_connectionGeneration&&p.Authentication==_authenticationGeneration&&p.Epoch==_pocketDiscardEpoch&&p.Character==_selected&&p.Generation==_cachedBusinessState?.Generation;
  private void SendPocketDiscard(ushort op,Versioned request,PocketDiscardIntent? intent)
  {
-  if(!PocketDiscardReady||_pending.Count>=32||op!=OrdinaryBandagePocketDiscardOp.Check&&(PocketDiscardBlocksWrites||PocketDiscardForeignWrite)){PocketDiscardShow("当前不能发送；未自动重试");return;}
+  if(LoafBlocksItemOpcode(op)||!PocketDiscardReady||_pending.Count>=32||op!=OrdinaryBandagePocketDiscardOp.Check&&(PocketDiscardBlocksWrites||PocketDiscardForeignWrite)){PocketDiscardShow("当前不能发送；未自动重试");return;}
   var movement=_adventureMovement;var actor=_cachedBusinessState;var state=_pocketDiscardState;var transport=_connection;
   var pending=new PocketDiscardPending(request.RequestId,op,request,intent,_selected,actor!.Generation,_pocketDiscardEpoch,transport,_connectionGeneration,_authenticationGeneration,Time.GetTicksMsec());
   _pocketDiscardPending=pending;_pending.Add(pending.Id,new(op,pending.Connection,pending.Authentication,pending.Character));
   if(!Match(pending.Id,op,out var registration)){_pocketDiscardPending=null;return;}
   PocketDiscardShow(op==OrdinaryBandagePocketDiscardOp.Check?"只读核对原丢弃请求":"等待服务端保存确认");
   if(!ReferenceEquals(_pocketDiscardPending,pending)||!PocketDiscardPendingCurrent(pending)||!Match(pending.Id,op,out var currentRegistration)||!ReferenceEquals(registration,currentRegistration))return;
-  if(!PocketDiscardOwner||!ReferenceEquals(movement,_adventureMovement)||!ReferenceEquals(actor,_cachedBusinessState)||_pendingAdventureMovement is not null||_adventureMovement is not{Saved:true,Moving:false}||op==OrdinaryBandagePocketDiscardOp.Discard&&(!ReferenceEquals(state,_pocketDiscardState)||PocketDiscardForeignWrite||state?.Session!=(request as OrdinaryBandagePocketDiscardRequest)?.Session))
+  if(LoafBlocksItemOpcode(op)||!PocketDiscardOwner||!ReferenceEquals(movement,_adventureMovement)||!ReferenceEquals(actor,_cachedBusinessState)||_pendingAdventureMovement is not null||_adventureMovement is not{Saved:true,Moving:false}||op==OrdinaryBandagePocketDiscardOp.Discard&&(!ReferenceEquals(state,_pocketDiscardState)||PocketDiscardForeignWrite||state?.Session!=(request as OrdinaryBandagePocketDiscardRequest)?.Session))
   {_pending.Remove(pending.Id);_pocketDiscardPending=null;PocketDiscardShow("确认期间状态改变，未发送");return;}
   _=ObservePocketDiscardSend(transport.SendAsync(op,request));
  }

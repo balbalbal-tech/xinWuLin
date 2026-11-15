@@ -33,6 +33,7 @@ public partial class BusinessMain
     }
     private void SendHeadgearFocus(ushort opcode,Versioned request)
     {
+        if(LoafBlocksItemOpcode(opcode))return;
         if(!HeadgearOwner||!_connection.Connected||_pending.Count>=32||_headgearWire is not null)return;
         var w=new HeadgearWire(_adventureAccount,request.RequestId,opcode,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,Environment.TickCount64,_ui.CombatTestNavigationRevision);
         _headgearWire=w;_pending.Add(w.Id,new(opcode,w.Connection,w.Authentication,w.Character));

@@ -50,6 +50,7 @@ internal static class OrdinaryLethalTrainingValidation
     void Order(long otherPlayer,long otherActor,long time)
     {Require(otherPlayer<cut.PlayerBefore?otherActor<cut.ActorBefore&&time<=cut.UnixMs:
       otherPlayer>cut.PlayerBefore&&otherActor>cut.ActorBefore&&time>=cut.UnixMs,"foreign_cut_order");}
+    foreach(var discard in p.LoafDiscards?.Receipts??[])Order(discard.Command.ExpectedPlayerRevision,discard.Command.ExpectedActorRevision,discard.AcceptedUnixMs);
     // Explicitly fence the upgrade transaction itself, not just its frozen prefix.
     if(p.Ordinary35Upgrade is{} upgrade35)Order(upgrade35.ExpectedPlayerRevision,upgrade35.ExpectedActorRevision,upgrade35.AcceptedUnixMs);
     if(p.Ordinary36Upgrade is{} upgrade36)Order(upgrade36.ExpectedPlayerRevision,upgrade36.ExpectedActorRevision,upgrade36.AcceptedUnixMs);

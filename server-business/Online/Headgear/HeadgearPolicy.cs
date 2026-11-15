@@ -53,7 +53,7 @@ internal static class HeadgearPolicy
                 continue;
             }
             var r=p.HeadgearUse;
-            if(r is null){if(p.Inventory.Items.Values.Any(i=>i.SourceCatalogSha256==CapSha256||i.Genre==0&&i.Detail==103))throw new InvalidDataException("headgear_receipt_missing");continue;}
+            if(r is null){if(p.Inventory.Items.Values.Any(i=>i.SourceCatalogSha256==CapSha256||i.Genre==0&&i.Detail==103))throw new InvalidDataException("headgear_receipt_missing");if(p.LoafDiscards is not null)ValidateIssuance(p);continue;}
             var a=state.Gameplay.Actors[p.CharacterId];int choice=Choice(p);
             if(r.Version!=1||r.PolicyId!=Id||r.CharacterId!=p.CharacterId||r.Generation!=p.CharacterGeneration||r.AppearanceId!=p.AppearanceId||
                 choice==0||r.Particular!=choice||r.CreationSha256!=p.PolicySha256||!OrdinaryCraftingPolicy.RequestValid(r.OperationId)||
@@ -114,7 +114,8 @@ internal static class HeadgearPolicy
         }
         foreach(var c in p.OrdinaryCrafting?.Receipts.Where(x=>x.Status=="completed")??[])
             Issue(c.ItemInstanceId,c.TerminalPlayerRevision,i=>OrdinaryCraftingService.IsOwnedRecipeProduct(p,i));
-        var r=p.HeadgearUse!;Issue(r.GrantedInstanceId,r.ExpectedPlayerRevision+1,i=>IsCap(i,r.Particular));
+        var r=p.HeadgearUse;
+        if(r is not null)Issue(r.GrantedInstanceId,r.ExpectedPlayerRevision+1,i=>IsCap(i,r.Particular));
         var ordered=issued.OrderBy(x=>x.Key).ToArray();
         if(ordered.Length+1!=p.Inventory.NextInstanceId||!ordered.Select(x=>x.Key).SequenceEqual(Enumerable.Range(1,ordered.Length).Select(x=>(long)x))||
             ordered.Skip(1).Zip(ordered,(later,prior)=>later.Value.Revision>prior.Value.Revision).Any(ok=>!ok))throw new InvalidDataException("headgear_issuance_chronology");
@@ -125,12 +126,20 @@ internal static class HeadgearPolicy
                 if(!consumed.Add(i.InstanceId)||!issued.TryGetValue(i.InstanceId,out var issuer)||issuer.Revision>=c.Revision)throw new InvalidDataException("headgear_consumption_chronology");
                 if(!issuer.Matches(i))throw new InvalidDataException("headgear_issuance_metadata");
             }
+        if(r is not null)
+        {
         if(!consumed.Add(r.Consumed.InstanceId)||!issued.TryGetValue(r.Consumed.InstanceId,out var bagIssuer)||bagIssuer.Revision>r.ExpectedPlayerRevision)throw new InvalidDataException("headgear_double_consumption");
         if(!bagIssuer.Matches(r.Consumed))throw new InvalidDataException("headgear_issuance_metadata");
+        }
         foreach(var discard in p.BandageDiscards?.Receipts??[])
         {
             var item=discard.Consumed;
             if(!consumed.Add(item.InstanceId)||!issued.TryGetValue(item.InstanceId,out var issuer)||issuer.Revision>discard.Command.ExpectedPlayerRevision||!issuer.Matches(item))throw new InvalidDataException("headgear_discard_conservation");
+        }
+        foreach(var discard in p.LoafDiscards?.Receipts??[])
+        {
+            var item=discard.Consumed;
+            if(!consumed.Add(item.InstanceId)||!issued.TryGetValue(item.InstanceId,out var issuer)||issuer.Revision>discard.Command.ExpectedPlayerRevision||!issuer.Matches(item))throw new InvalidDataException("headgear_loaf_discard_conservation");
         }
         foreach(var use in p.BandageUses?.Receipts??[])
         {

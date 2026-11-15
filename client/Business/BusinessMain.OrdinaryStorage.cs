@@ -67,6 +67,7 @@ public partial class BusinessMain
     }
     private void QueueOrdinaryStorage(ushort op,Versioned request)
     {
+        if(LoafBlocksItemOpcode(op))return;
         if (!LegacyGameplayEnabled) return;
         if(op!=OrdinaryStorageOp.Open&&(PocketDiscardBlocksWrites||_bandagePending is not null||_bandageUnknown is not null))return;
         if(!_connection.Connected){ConnectionLost();return;}
@@ -75,7 +76,7 @@ public partial class BusinessMain
         var pending=_pendingOrdinaryStorage;var connection=_connection;
         _storageNotice="等待服务器确认…";RefreshOrdinaryStorage();
         if(pending is null||!ReferenceEquals(pending,_pendingOrdinaryStorage)||!ReferenceEquals(connection,_connection)||!connection.Connected||
-           !StorageCurrent(pending)||!_pending.ContainsKey(request.RequestId)||op!=OrdinaryStorageOp.Open&&(PocketDiscardBlocksWrites||_bandagePending is not null||_bandageUnknown is not null))return;
+           LoafBlocksItemOpcode(op)||!StorageCurrent(pending)||!_pending.ContainsKey(request.RequestId)||op!=OrdinaryStorageOp.Open&&(PocketDiscardBlocksWrites||_bandagePending is not null||_bandageUnknown is not null))return;
         _=connection.SendAsync(op,request);
     }
     private void HandleOrdinaryStoragePacket(Packet packet)
@@ -117,7 +118,7 @@ public partial class BusinessMain
             if(!StorageCurrent(p)){RetireOrdinaryStorage();return;}
             if((p.Opcode is OrdinaryBandageDiscardOp.Discard or OrdinaryBagEmptyMoveOp.Move)&&now-p.Sent>=4000)
             {_pending.Remove(p.Id);_pendingOrdinaryStorage=null;_storageConfirmed=false;_storageNotice="物品操作结果未知，请手动核实原操作";RefreshOrdinaryStorage();return;}
-            if(now-p.Sent>=4000&&_connection.Connected){_pendingOrdinaryStorage=p with{Sent=now};_=_connection.SendAsync(p.Opcode,p.Request);}
+            if(now-p.Sent>=4000&&_connection.Connected&&!LoafBlocksItemOpcode(p.Opcode)){_pendingOrdinaryStorage=p with{Sent=now};_=_connection.SendAsync(p.Opcode,p.Request);}
         }
         else if(BagMoveUnresolved&&now>=_storageNextRefresh)RetryOrdinaryBagMove();
         else if(!_storageUnavailable&&!StorageFresh&&now>=_storageNextRefresh)SendOrdinaryStorageOpen();

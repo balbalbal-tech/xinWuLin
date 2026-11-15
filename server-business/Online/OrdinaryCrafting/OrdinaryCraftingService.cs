@@ -259,6 +259,20 @@ internal sealed partial class OrdinaryCraftingService
                 }
                 OrdinaryCraftingRestHistory.ValidateResourceHistory(s,p,a.Revision);
             }
+            // Shape-only: full source/history validation runs later through Storage.
+            OrdinaryLoafDiscard.OrdinaryLoafDiscardPolicy.ValidateShape(p.LoafDiscards);
+            // Every completed recipe1 issuance must remain live or have exactly one
+            // authenticated consumption. This is driven by issuance, not by the
+            // presence of the optional discard ledger (which could be removed).
+            foreach (var receipt in c?.Receipts.Where(r => r.Status == "completed" && r.RecipeId == 1) ?? [])
+            {
+                var retained = p.Inventory.Items.Values.Where(i => i.InstanceId == receipt.ItemInstanceId)
+                    .Concat(p.NoviceHunting?.Completions.Values.SelectMany(q => q.Consumed).Where(i => i.InstanceId == receipt.ItemInstanceId) ?? [])
+                    .Concat((p.LoafDiscards?.Receipts ?? []).Where(r => r.Command.InstanceId == receipt.ItemInstanceId).Select(r => r.Consumed))
+                    .ToArray();
+                if (retained.Length != 1 || retained[0] is null || retained[0].InstanceId != receipt.ItemInstanceId || !IsOwnedProduct(p, retained[0]))
+                    throw new InvalidDataException("craft_recipe1_issuance_conservation");
+            }
             foreach (var item in p.Inventory.Items.Values)
                 if ((OrdinaryCraftingPolicy.IsKnownRecipeProduct(item) || item.SourceCatalogSha256 == OrdinaryCraftingPolicy.SourceSha256) && !IsOwnedRecipeProduct(p, item)) throw new InvalidDataException("craft_unowned_product");
         }

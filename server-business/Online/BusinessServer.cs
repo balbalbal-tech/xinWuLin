@@ -57,7 +57,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool OtherNonMovementBusinessSaved=>_ordinaryLethalTraining?.Faulted!=true&&_ordinaryRetaliation?.Faulted!=true&&_headgearFocus?.PublicationFaulted!=true&&_quest295?.PublicationFaulted!=true&&_quest294?.PublicationFaulted!=true&&_quest293?.PublicationFaulted!=true&&_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
+    private bool OtherNonMovementBusinessSaved=>_ordinaryLoafDiscard?.Faulted!=true&&_ordinaryLethalTraining?.Faulted!=true&&_ordinaryRetaliation?.Faulted!=true&&_headgearFocus?.PublicationFaulted!=true&&_quest295?.PublicationFaulted!=true&&_quest294?.PublicationFaulted!=true&&_quest293?.PublicationFaulted!=true&&_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
     private bool NonMovementBusinessSaved=>OtherNonMovementBusinessSaved&&(_ordinaryGrowth?.IsSaved??true)&&(_ordinaryCrafting?.IsSaved??true);
     private bool OtherBusinessSaved=>OtherNonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private bool AllBusinessSaved=>!_unpublishedRecoveryRequired&&!UnpublishedStateSignaled&&NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
@@ -240,7 +240,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _ordinaryGrowth=new(_store.State,options.OrdinaryGrowthRoot,options.OrdinaryGrowthExperienceRoot,
                     OrdinaryGrowthAdmission,()=>OtherBusinessSaved,
                     options.MobileBootstrap?.EnableManualLevelUp==true?CommitMobileManualGrowth:_store.CommitStarterStory,_time);
-                _store.HasUnpublishedDurableSnapshot=()=>_ordinaryLethalTraining?.Faulted==true||_headgearFocus?.PublicationFaulted==true||_ordinaryGrowth.Faulted;
+                _store.HasUnpublishedDurableSnapshot=()=>_ordinaryLoafDiscard?.Faulted==true||_ordinaryLethalTraining?.Faulted==true||_headgearFocus?.PublicationFaulted==true||_ordinaryGrowth.Faulted;
             }
             else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryGrowth is not null))
                 throw new InvalidDataException("ordinary_growth_sources_required_for_loaded_state");
@@ -250,7 +250,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _ordinaryCrafting=new(_store.State,options.OrdinaryCraftingRoot,CraftAdmission,()=>OtherCraftingSaved,_store.CommitStarterStory,_time,restEnabled:options.OrdinaryRestEnabled);
             }
             else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryCrafting is not null))throw new InvalidDataException("craft_sources_required_for_loaded_state");
-            _store.HasUnpublishedDurableSnapshot=()=>_ordinaryLethalTraining?.Faulted==true||_headgearFocus?.PublicationFaulted==true||_ordinaryGrowth?.Faulted==true||_ordinaryCrafting?.Faulted==true||_starterStory?.Faulted==true||_ordinaryStorage?.Faulted==true||_ordinaryCombatFaulted||_adventureCreation?.Faulted==true;
+            _store.HasUnpublishedDurableSnapshot=()=>_ordinaryLoafDiscard?.Faulted==true||_ordinaryLethalTraining?.Faulted==true||_headgearFocus?.PublicationFaulted==true||_ordinaryGrowth?.Faulted==true||_ordinaryCrafting?.Faulted==true||_starterStory?.Faulted==true||_ordinaryStorage?.Faulted==true||_ordinaryCombatFaulted||_adventureCreation?.Faulted==true;
             if(options.StarterStoryRoot is not null)
             {
                 var storyCatalog=_mobileTaskFlowV2Catalog?.Story??(options.MobileBootstrap is { EnableStarter261: true, TaskFlowVersion: 0 }
@@ -297,8 +297,9 @@ public sealed partial class BusinessServer:IAsyncDisposable
             {
                 if(_starterStory?.NoviceHuntingEnabled!=true)throw new InvalidDataException("storage_novice_sources_required");
                 _ordinaryStorage=new(_store.State,StorageAdmission,()=>AllBusinessSaved,_store.CommitStarterStory);
+                _ordinaryLoafDiscard=new(_store.State,()=>AllBusinessSaved,()=>Now,_store.CommitSecondCombatLesson);
             }
-            else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryStorage is not null))throw new InvalidDataException("storage_enabled_required_for_loaded_state");
+            else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryStorage is not null||p.LoafDiscards is not null))throw new InvalidDataException("storage_enabled_required_for_loaded_state");
             if(_store.State.AdventurePlayers.Values.Any(p=>p.NoviceHunting?.Combat is not null)&&!RabbitHostEnabled)throw new InvalidDataException("live_rabbit_flags_required_for_loaded_ownership");
             InitializeCombatTest(options);
             // Process restart ends every old ordinary execution session. Preserve
@@ -539,6 +540,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             CaptureQuest283Rpc(p,packet,id,doc.RootElement);
             if(HandleRecoveryOnly(p,packet,id))return;
             PruneOrdinaryGrowthRetries();
+            PruneLoafDiscardAdmissions();
             if(p.Account is not null&&(!(_tickets.TryGetValue(p.TokenHash??"",out var live)&&live.Account==p.Account&&live.Expires>Now)))
             {
                 Unselect(p);if(ObserveUnpublishedRecovery()){SendRecoveryResult(p,packet.Opcode,id);return;}p.Account=null;p.SkillCostConfigurationSha256=null;p.TokenHash=null;p.ClearReplies();
@@ -568,6 +570,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(packet.Opcode==MobileTumoDemoOp.StateRequest)
             {if(p.Replies.TryGetValue(id,out var previousStateId)&&(previousStateId.Op!=packet.Opcode||previousStateId.Hash!=hash)){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}
                 Read<EmptyRequest>(packet);PublishMobileTumoState(p,id);return;}
+            if(packet.Opcode is OrdinaryLoafDiscardOp.Read or OrdinaryLoafDiscardOp.Discard or OrdinaryLoafDiscardOp.Check){HandleOrdinaryLoafDiscard(p,packet,id);return;}
             if(packet.Opcode is OrdinaryEarlyGasOp.Read or OrdinaryEarlyGasOp.Recover or OrdinaryEarlyGasOp.Check){HandleOrdinaryEarlyGas(p,packet,id);return;}
             if(OrdinaryLethalTrainingOpcode(packet.Opcode)){HandleOrdinaryLethalTraining(p,packet,id);return;}
             if(OrdinaryRetaliationOpcode(packet.Opcode)){HandleOrdinaryRetaliation(p,packet,id);return;}
@@ -983,6 +986,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
+        _ordinaryLoafDiscard?.Retire(p.Id,p.Character);
         RetireOrdinaryEarlyGas(p.Id,p.Character);
         _ordinaryRetaliation?.Retire(p.Id,p.Character);
         _ordinaryLethalTraining?.Retire(p.Id,p.Character);
@@ -1157,7 +1161,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ClearReplies();Capture=null;
         }
         private static bool Map204OutboundAllowed(ushort op)=>op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult or BusinessOp.State or
-            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line or OrdinaryBandagePocketDiscardOp.Reply or OrdinaryRetaliationOp.Reply or OrdinaryRetaliationOp.Changed or OrdinaryLethalTrainingOp.Reply or OrdinaryLethalTrainingOp.Changed or OrdinaryEarlyGasOp.Reply;
+            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line or OrdinaryBandagePocketDiscardOp.Reply or OrdinaryRetaliationOp.Reply or OrdinaryRetaliationOp.Changed or OrdinaryLethalTrainingOp.Reply or OrdinaryLethalTrainingOp.Changed or OrdinaryEarlyGasOp.Reply or OrdinaryLoafDiscardOp.Reply;
         internal bool RecoveryResponseSent;
         internal void EnterRecoveryMode()
         {

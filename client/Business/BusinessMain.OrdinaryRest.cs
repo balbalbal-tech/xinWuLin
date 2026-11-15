@@ -9,7 +9,7 @@ public partial class BusinessMain
         _cachedBusinessState is{} current&&_restMutation.SameOwner(_adventureAccount,_selected,current.Generation);
     private void RetryOrdinaryRest()
     {
-        if(!RestRetryAvailable||_restMutation.Request is not{} request)return;
+        if(OrdinaryLoafDiscardBlocksWrites||!RestRetryAvailable||_restMutation.Request is not{} request)return;
         ushort op=_restMutation.Opcode;string id=request.RequestId;
         if(_pending.ContainsKey(id))return;
         _pendingOrdinaryCrafting=new(id,op,_connectionGeneration,_authenticationGeneration,_selected,request.Generation,request,Time.GetTicksMsec());
@@ -28,6 +28,7 @@ public partial class BusinessMain
     }
     private void SendRestWire(CraftingPending pending)
     {
+        if(LoafBlocksItemOpcode(pending.Opcode))return;
         _restSendTask=null;
         try
         {

@@ -91,7 +91,7 @@ public sealed partial class BusinessServer
                     // Durable success must retire the old physical peer even if
                     // its ticket expires or transport cancels after the final fence.
                     // No authority-dependent early return may skip these handles.
-                    _ordinaryRetaliation?.Retire(peer.Id,id);_ordinaryLethalTraining?.Retire(peer.Id,id);
+                    _ordinaryRetaliation?.Retire(peer.Id,id);_ordinaryLethalTraining?.Retire(peer.Id,id);_ordinaryLoafDiscard?.Retire(peer.Id,id);
                     peer.TravelTerminalSince=Now;peer.EnterTravelTerminal();
                     _activeSkills?.RetireIdleTravelContext(id);
                     _adventurePath?.Forget(id,peer.Id);_adventureMovement!.Unbind(id,peer.Id);
@@ -167,7 +167,7 @@ public sealed partial class BusinessServer
     }
     private void DetachTravelPeer(Peer peer)
     {
-        if(peer.Character is uint retiringCharacter){_ordinaryRetaliation?.Retire(peer.Id,retiringCharacter);_ordinaryLethalTraining?.Retire(peer.Id,retiringCharacter);}
+        if(peer.Character is uint retiringCharacter){_ordinaryRetaliation?.Retire(peer.Id,retiringCharacter);_ordinaryLethalTraining?.Retire(peer.Id,retiringCharacter);_ordinaryLoafDiscard?.Retire(peer.Id,retiringCharacter);}
         peer.RevokeQuest283PublicationAuthority();
         if(peer.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==peer.Id)
         {_selected.Remove(id);_adventurePath?.Forget(id,peer.Id);_adventureMovement?.Unbind(id,peer.Id);}
@@ -181,6 +181,8 @@ public sealed partial class BusinessServer
         if(!_travelSelections.TryGetValue(peer.Id,out var selection)||!selection.Enabled)return true;
         if(CombatTestOpcode(op)||TravelOpcode(op)||Quest283Opcode(op)||Quest293Opcode(op)||Quest294Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
         if(!selection.Ready)return false;
+        if(op is OrdinaryLoafDiscardOp.Read or OrdinaryLoafDiscardOp.Discard or OrdinaryLoafDiscardOp.Check)
+            return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
         if(op is OrdinaryEarlyGasOp.Read or OrdinaryEarlyGasOp.Check)
             return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
         if(op==OrdinaryEarlyGasOp.Recover)return _store.State.AdventurePlayers[id].Position.Map==100;

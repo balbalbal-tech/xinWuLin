@@ -55,6 +55,7 @@ public partial class BusinessMain
     }
     private void SendOrdinaryCrafting(ushort op)
     {
+        if(LoafBlocksItemOpcode(op))return;
         if (!LegacyGameplayEnabled) return;
         if (_restMutation.Blocked && op!=OrdinaryCraftingOp.StateRequest) return;
         bool queuedStart=op==OrdinaryCraftingOp.Start && _craftingQueue.Active;
@@ -86,7 +87,7 @@ public partial class BusinessMain
         _craftingNotice = "等待服务器确认…"; RefreshOrdinaryCrafting();
         // Rendering can synchronously retire an owner/panel or replace pending work.
         // Never send a retired command, or reread a newer pending as this rest request.
-        if(pending is null||!ReferenceEquals(pending,_pendingOrdinaryCrafting)||!ReferenceEquals(connection,_connection)||
+        if(LoafBlocksItemOpcode(op)||pending is null||!ReferenceEquals(pending,_pendingOrdinaryCrafting)||!ReferenceEquals(connection,_connection)||
             !connection.Connected||connection.CaptureReceiveLease().Generation!=wireGeneration||!CraftingCurrent(pending)||
             !Match(id,op,out var requestOwner)||requestOwner.Character!=pending.Character)return;
         if(op is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel)SendRestWire(pending);else _ = connection.SendAsync(op,request);
@@ -146,7 +147,7 @@ public partial class BusinessMain
             {
                 if(_restSendTask?.IsFaulted==true||_restSendTask?.IsCanceled==true||now-p.Sent>=4000)RetireRestWire(p);
             }
-            else if (now - p.Sent >= 4000 && _connection.Connected) { _pendingOrdinaryCrafting = p with {Sent=now}; _ = _connection.SendAsync(p.Opcode,p.Request); }
+            else if (now - p.Sent >= 4000 && _connection.Connected && !LoafBlocksItemOpcode(p.Opcode)) { _pendingOrdinaryCrafting = p with {Sent=now}; _ = _connection.SendAsync(p.Opcode,p.Request); }
         }
         else if ((_ui.OrdinaryCraftingOpen && (!CraftingFresh || SelectedCraftingState is {CanStart:false,Pending:null}) || _ordinaryCraftingState?.Pending is {} timer && timer.DueUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() || _ordinaryCraftingState?.Rest?.Pending is not null) && now >= _craftingNextRefresh)
             SendOrdinaryCrafting(OrdinaryCraftingOp.StateRequest);

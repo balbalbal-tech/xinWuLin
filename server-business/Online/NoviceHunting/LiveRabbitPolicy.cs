@@ -482,6 +482,7 @@ internal static class LiveRabbitPolicy
         Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         OrdinaryStorage.OrdinaryBandageDiscardPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
+        OrdinaryLoafDiscard.OrdinaryLoafDiscardPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision,first.AcceptedMs);
         OrdinaryStorage.OrdinaryBagEmptyMovePolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
         OrdinarySparring.OrdinarySparringPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         OrdinaryRetaliation.OrdinaryRetaliationPrefix.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
@@ -525,6 +526,8 @@ internal static class LiveRabbitPolicy
         knownActorChanges=knownActorChanges.Concat((p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>new[]{checked(r.ExpectedActorRevision+1)}.Concat(r.Hits.Select(h=>checked(h.ExpectedActorRevision+1))).Concat((r.SkillTimeline?.Impacts??[]).Select(h=>checked(h.ExpectedActorRevision+1)))));
         knownPlayerChanges=knownPlayerChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
         knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.LoafDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
+        knownActorChanges=knownActorChanges.Concat((p.LoafDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
         foreach(var use in (p.BandageUses?.Receipts??[]).Where(x=>x.Command.ExpectedPlayerRevision+1>=c.PromotionRevision))
