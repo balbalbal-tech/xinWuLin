@@ -1,5 +1,6 @@
 using Godot;
 using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.Business;
 namespace Jianxia2.Client.UI;
 
 public partial class GameUi
@@ -68,6 +69,11 @@ public partial class GameUi
         if (skillId == 41) text += "\nNEW有限大须弥练习：韦陀拳经服务器正常结算后4秒内可提交一次；消耗服务器Gas2。原232限制脚本尚未恢复。动作/音以195确认启动，Go形状尚未恢复。";
         if (skillId == 38) text += "\nNEW有限韦陀练习：消耗服务器Gas2；原38与Next182逐帧结算，不预设实际命中次数。";
         if (skillId == 39) text += "\nNEW有限区域练习：消耗服务器Gas2；实际命中逐条确认，不预设命中次数。";
+        // Current validated reply only; loading/error never redisplays old evidence.
+        // The summary does not modify learned, canLearn, canSupply or any callback.
+        string availability=snapshot.State==MobileCombatPracticeLoadState.Ready
+            ?MobilePracticeAvailabilityText.Read(state):"";
+        if(!inspectOnly&&availability.Length>0)text+="\n服务器只读学习记录（不是操作许可）：\n"+availability;
         if (inspectOnly) text = "野叟\n查看测试属性\n" + inspectionText;
         var rich = panel.SetRichText("$connectLbl", GsText(text), "野叟", actor);
         float row = panel.GridCell(grid).Y;
