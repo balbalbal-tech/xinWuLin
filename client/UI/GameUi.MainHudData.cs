@@ -49,14 +49,16 @@ public partial class GameUi
     }
     private void UpdateAdventureHudLocation(BusinessActorState actor, AdventureMovementState movement)
     {
-        if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) return;
+        HideOrdinaryRabbitMinimap();
+        if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) { ResetOrdinaryRabbitMinimap(); return; }
         UpdateAdventureHudPortrait(actor);
         ObserveAdventureHudHistoryOwner(actor,movement);
         if(_hudTaskSelection.ObserveOwner(actor.CharacterId,actor.Generation,movement.GsMap,movement.ClientMap,movement.Session,actor.Adventure?.Revision??0))
         {_hudTaskNpcs=[];RenderAdventureTaskSelection();}
-        if (_hudSelfMarker is not { } marker || !GodotObject.IsInstanceValid(marker)) return;
+        if (_hudSelfMarker is not { } marker || !GodotObject.IsInstanceValid(marker)) { ResetOrdinaryRabbitMinimap(); return; }
         if (movement.GsMap != 100 || movement.ClientMap != 10025)
         {
+            ResetOrdinaryRabbitMinimap();
             long render = _hudHistoryEpoch; var title = _hudTaskName; var detail = _hudTaskDetail;
             bool Current() => Page == "adventure" && render == _hudHistoryEpoch && actor.CharacterId == _hudActor && actor.Generation == _hudGeneration &&
                 ReferenceEquals(title, _hudTaskName) && ReferenceEquals(detail, _hudTaskDetail);
@@ -76,8 +78,7 @@ public partial class GameUi
             { detail.Text = notice; if (!Current() || !GodotObject.IsInstanceValid(detail)) return; detail.TooltipText = AdventureHudTaskText; }
             return;
         }
-        double u = (movement.Position.X - .25587499141693115) / (153.86099243164062 - .25587499141693115);
-        double v = (movement.Position.Z - .7290459871292114) / (92.9281997680664 - .7290459871292114);
+        var (u,v) = OrdinaryMinimapRatios(movement.Position.X,movement.Position.Z);
         marker.Visible = movement.ClientMap == 10025 && movement.CharacterId == _hudActor && movement.CharacterGeneration == _hudGeneration &&
             movement.Position.IsFinite && u is >= 0 and <= 1 && v is >= 0 and <= 1;
         if (_hudMinimapTexture is { } texture && GodotObject.IsInstanceValid(texture))
@@ -92,7 +93,9 @@ public partial class GameUi
             var pixelScale = region.Atlas.GetSize() / MinimapNativeTextureSize;
             region.Region = new Rect2(origin * pixelScale, MinimapSize * pixelScale);
             marker.Position = point - origin - marker.Size / 2;
+            ObserveOrdinaryRabbitMinimapFrame(movement,origin);
         }
+        else ResetOrdinaryRabbitMinimap();
     }
     private void BindAdventureHudTaskTracker(Control regions)
     {
@@ -176,6 +179,7 @@ public partial class GameUi
     }
     private void ResetAdventureHudData()
     {
+        ResetOrdinaryRabbitMinimap();
         ResetAdventureHudHistory();
         if(_hudTaskChoice is{} choice&&GodotObject.IsInstanceValid(choice)&&_hudTaskChoiceHandler is{} handler)choice.ItemSelected-=handler;
         _hudTaskChoice=null;_hudTaskChoiceHandler=null;_hudTaskSelection.Reset();_hudTaskNpcs=[];

@@ -39,11 +39,13 @@ public partial class BusinessMain
     }
     private void RetireNoviceHunting()
     {
+        _ui?.ResetOrdinaryRabbitMinimap();
         _ui?.ResetOrdinaryPracticeUi();_rabbitRecoveryMovementId="";
         InvalidateNoviceHunting();_rabbitTrainingState=null;_rabbitTrainingCapability=null;_rabbitTrainingNeedsRefresh=false;_rabbitTrainingNextRefreshMs=0;_adventure?.ClearNoviceHunting();
     }
     private void InvalidateNoviceHunting()
     {
+        _ui?.ObserveOrdinaryRabbitMinimap(null);
         _ui?.ResetOrdinaryPracticeUi();
         _rabbitTrainingEpoch++;_rabbitSkillHandoff=null;
         if(_pendingNoviceHunting is {} p)_pending.Remove(p.Id);
@@ -142,6 +144,9 @@ public partial class BusinessMain
             if((state.Practice?.Generation??1)!=(_rabbitTrainingState?.Practice?.Generation??1))
             {_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();CancelOrdinaryTargetGesture();_ordinaryRabbitSelection=null;_ordinaryTargetSelected=false;_activeSkillReceipts.Clear();_adventure.SetOrdinaryActiveSkillSelection(false);}
             _rabbitTrainingState=state;
+            long minimapEpoch=_rabbitTrainingEpoch;
+            _ui.ObserveOrdinaryRabbitMinimap(state);
+            if(minimapEpoch!=_rabbitTrainingEpoch || !ReferenceEquals(_rabbitTrainingState,state))return;
             _ui.ObserveOrdinaryPractice(state,false,reply.Accepted?"":NoviceHuntingNotice(reply.Code));
             if(!WantedEnvelopeProbeOnly)_adventure.ApplyNoviceHunting(state,replayTarget);
             if(state.Adopted && !_ui.ModalOpen && _starterStoryReply?.State?.Tasks.Any(t=>t.TaskId==279&&t.Accepted&&!t.Completed)==true)_ui.SetAdventureNotice($"收集兔尾 · 已拾取 {state.Targets.Count(t=>t.PickedUp)}/5 · 临时规则：普通攻击最多10，间隔0.7秒；倒地后点击拾取");
