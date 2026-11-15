@@ -12,6 +12,8 @@
 
 仍只有这两个普通启动入口，不需要额外测试参数。当前是本地 loopback、**单活动角色会话**：同一目录可以保存多个人物，但不是多玩家共享世界。
 
+这里的默认启动范围是 Configured，并非 GS 100／204 的 explicit ordinary Business 域。后者使用两个 BAT 的首参数 `ordinary`，还需服务端的 `Maps`、`NativeLibrary`、独立绝对 `SaveDirectory` 和客户端的 `Godot` 参数；详见[入口分界](docs/ordinary-map-chat/README.md#launch-scope)。Shared、Client 与 Server 须来自同一配套版本，不共用或改标默认域存档；[NEW 死亡训练](docs/ordinary-lethal-training/README.md)仅面向新人物、新档，其类型编译与纯值检查不是实际 Host／Store／原生验收。
+
 当前默认保存父目录为 `runtime/characters-ordinary-instance-damage-fresh-v3`；服务端实际角色目录和客户端令牌目录均使用其子目录 `ordinary-training-damage-careers-v3-guides1206-1209`。显式 `-SaveDirectory` 指定的是父目录，两端必须一致；服务端仍创建或读取上述独立子命名空间。请通过原创建界面新建该域人物。旧 `characters-ordinary-guide1206-named-v2`、`characters-ordinary-named-v1` 及其他历史目录、人物、令牌与存档全部保留，**不迁移、不重标、不重置、不删除、不回退导入**。旧 `NEW-generic-root-guide1206-fresh-v2-20261030` 是历史1206版本标记，不是当前六任务训练域的兼容证明。两个BAT仍是普通入口，无新launcher；本次仅校正文档，不修改或移动任何存档。
 
 姓名真实写入人物 Genesis 和角色目录，入场后显示在原 HUD 与头顶。当前采用 NEW 的1–16个 Unicode 标量、NFC及字符限制；不是原版完整职业、门派、账号系统的恢复。目录管理凭据与人物根凭据分开，请勿将运行时凭据提交到仓库。
