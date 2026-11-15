@@ -70,8 +70,8 @@ internal static class Ordinary35UpgradePolicy
             owner.Whole.TargetLifecycle.Take(before.Whole.TargetLifecycle.Count).SequenceEqual(before.Whole.TargetLifecycle)&&
             owner.Whole.TargetLifecycle.Skip(before.Whole.TargetLifecycle.Count).All(x=>x.ServerTimeMs>=r.AcceptedUnixMs)&&
             (!before.Whole.ExternalTargetDeath||owner.Whole.ExternalTargetDeath)&&(before.Whole.TargetPresent||!owner.Whole.TargetPresent)&&
-            owner.Target.Id==before.Target.Id&&owner.Target.Generation==before.Target.Generation&&owner.Target.Position==before.Target.Position&&
-            owner.Target.ModelResource==before.Target.ModelResource&&owner.Target.MaxHp==before.Target.MaxHp&&owner.Target.Hp<=before.Target.Hp&&
+            owner.Target.Id==before.Target.Id&&OrdinaryDummyRenewalPolicy.RetainsTargetPrefix(owner,before,actor.Revision,old.Revision,r.AcceptedUnixMs)&&owner.Target.Position==before.Target.Position&&
+            owner.Target.ModelResource==before.Target.ModelResource&&owner.Target.MaxHp==before.Target.MaxHp&&
             owner.Target.Revision>=before.Target.Revision,"target_lifecycle_prefix");
         Require(owner.Whole.Casts.Count>=before.Whole.Casts.Count,"cast_count");
         for(int i=0;i<before.Whole.Casts.Count;i++)

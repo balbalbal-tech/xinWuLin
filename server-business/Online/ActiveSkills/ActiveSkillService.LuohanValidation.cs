@@ -31,6 +31,7 @@ internal sealed partial class ActiveSkillService
     {
         var w=s.Whole!;ValidateWholeProfile(w.Profile);var q=w.Profile;bool ordinary=s.OrdinaryTraining is not null;
         if(ordinary)ValidateOrdinaryOwnerHeader(state,id,s);
+        OrdinaryDummyRenewalPolicy.ValidateShape(state,id,s);int renewals=OrdinaryDummyRenewalPolicy.Count(s);
         RequireWhole(w.InitialByteSeed<=0xffffff&&w.ByteSeed<=0xffffff,"byte_seed_domain");
         RequireWhole(s.CharacterId==id&&(ordinary||s.Policy==LuohanWholePolicy.Id&&s.Provenance==LuohanWholePolicy.Provenance)&&
             state.Characters.TryGetValue(id,out var c)&&(ordinary||c.Account.StartsWith("qa35_",StringComparison.Ordinal))&&
@@ -38,12 +39,12 @@ internal sealed partial class ActiveSkillService
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;bool mixed=p.NoviceHunting?.Combat is not null;
         if(mixed)LiveRabbitPolicy.ValidateOwner(state,id);
         RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
-            s.Revision<=(s.SecondLesson is null?3:4)+(s.Ordinary35Upgrade is null?0:1)+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
+            s.Revision<=(s.SecondLesson is null?3:4)+(s.Ordinary35Upgrade is null?0:1)+16*s.LastCastSequence+renewals&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
             (ordinary?OrdinaryCombat.SecondCombatLessonPolicy.OwnershipValid(s):s.SecondLesson is null&&s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
             s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:>=1 and <=7,EffectiveLevel:>=1 and <=7}&&
             p.CombatResources is{MaxGas:10}&&p.CombatResources.Policy==s.Policy&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&
             s.Casts is{Count:0}&&w.Casts is not null&&w.Casts.Count==s.LastCastSequence&&s.Events is not null&&s.Events.Count<=128,"owner_schema");
-        RequireWhole(t is not null&&t.Id==3_500_000_000L+id&&t.Generation==1&&t.Revision>=1&&t.Revision<=3+16*s.LastCastSequence&&
+        RequireWhole(t is not null&&t.Id==3_500_000_000L+id&&t.Generation==1+renewals&&t.Revision>=1&&t.Revision<=3+16*s.LastCastSequence+renewals&&
             t.ModelResource==10001&&t.MaxHp==q.TargetMaxHp&&t.Hp>=0&&t.Hp<=t.MaxHp&&AdventureInitialPolicy.PositionDomain(t.Position)&&
             t.Lifecycle==(!w.TargetPresent?"despawned":t.Hp==0?"dead":"alive")&&t.Fetters is not null&&t.Fetters.Count<=96&&
             t.FetterCount==t.Fetters.Count&&t.StateFlags==(t.FetterCount==0?0:2)&&t.FetterDeadlineMs==(t.Fetters.Count==0?0:t.Fetters.Max(f=>f.DeadlineMs))&&
@@ -53,6 +54,7 @@ internal sealed partial class ActiveSkillService
             w.TargetLifecycle.All(x=>x.ServerTimeMs>=0&&x.HpBefore>=0&&x.HpBefore<=q.TargetMaxHp&&x.HpAfter==(x.Reason=="external_target_death"?0:x.HpBefore)&&
                 x.Reason is "external_target_death" or "target_despawned"&&(x.PendingCastId==""||w.Casts!.Any(c=>c.CastId==x.PendingCastId&&c.TerminalReason==x.Reason))),"target_lifecycle_receipts");
         int hp=q.TargetMaxHp,practiceHp=q.TargetMaxHp,gas=s.InitialGas;long sequence=0,lastAccepted=-q.Clock.CooldownMs;
+        int practiceGeneration=1;long practiceDeathTime=-1;
         uint probability=w.InitialProbabilitySeed,bytes=w.InitialByteSeed;List<ActiveSkillEvent> all=[];
         foreach(var cast in w.Casts!)
         {
@@ -60,7 +62,7 @@ internal sealed partial class ActiveSkillService
             RequireWhole(!rabbit||mixed,"rabbit_scope_promotion_required");
             if(rabbit)RequireWhole(i!.RabbitTarget!.LocalId is >=1 and <=10&&i.RabbitTarget==LiveRabbitPolicy.Reference(p,i.RabbitTarget.LocalId),"rabbit_typed_reference");
             long targetId=rabbit?i!.RabbitTarget!.LocalId:t!.Id;
-            int targetGeneration=rabbit?1:t!.Generation,targetMax=rabbit?50:q.TargetMaxHp;
+            int targetGeneration=rabbit?1:practiceGeneration,targetMax=rabbit?50:q.TargetMaxHp;
             hp=rabbit?LiveRabbitPolicy.HpAtRevision(p,(int)targetId,i!.PositionRevision):practiceHp;
             RequireWhole(i is not null&&i.CastSequence==++sequence&&(i.SkillId==35||i.SkillId==36&&PlayableSkillRegistry.Owned(s,36,i.SkillLevel))&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(s,i.SkillId,i.CastSequence))&&
                 i.CasterGeneration==s.Generation&&i.TargetId==targetId&&i.TargetGeneration==targetGeneration&&i.Version==1&&i.RequestId==""&&
@@ -159,9 +161,14 @@ internal sealed partial class ActiveSkillService
                 }
                 prev=e.EventId;time=e.ServerTimeMs;all.Add(e);
             }
-            if(!rabbit)practiceHp=hp;
+            if(!rabbit)
+            {
+                practiceHp=hp;
+                if(hp==0&&cast.Events.LastOrDefault(e=>e.Kind=="Death") is{} death)practiceDeathTime=death.ServerTimeMs;
+            }
+            OrdinaryDummyRenewalPolicy.Advance(s,sequence,ref practiceGeneration,ref practiceHp,practiceDeathTime);
         }
-        RequireWhole(t!.Hp==(w.ExternalTargetDeath?0:practiceHp)&&p.CombatResources!.Gas==gas&&w.ProbabilitySeed==probability&&w.ByteSeed==bytes&&
+        RequireWhole(t!.Generation==practiceGeneration&&t.Hp==(w.ExternalTargetDeath?0:practiceHp)&&p.CombatResources!.Gas==gas&&w.ProbabilitySeed==probability&&w.ByteSeed==bytes&&
             s.LastEventId==all.Count&&all.Select(e=>e.EventId).Order().SequenceEqual(Enumerable.Range(1,all.Count).Select(x=>(long)x))&&
             s.Events!.SequenceEqual(all.OrderBy(e=>e.EventId).TakeLast(128))&&s.CooldownUntilMs==(w.Casts!.Count==0?0:lastAccepted+q.Clock.CooldownMs)&&
             w.Casts.Count(c=>c.Status=="pending")== (s.PendingCastId.Length==0?0:1)&&

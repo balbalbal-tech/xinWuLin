@@ -52,6 +52,7 @@ public sealed record ActiveSkillEvent(long EventId,string CastId,string Kind,
 
 public sealed record ActiveSkillState:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<OrdinaryDummyRenewalView>? DummyRenewals{get;init;}
     // Absent retains the v1 singleton SkillId/SkillLevel contract.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<CombatLearnedSkill>? LearnedSkills{get;init;}
     public string MovementSession{get;init;}="";

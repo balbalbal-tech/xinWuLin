@@ -115,7 +115,7 @@ public partial class BusinessMain : Node
         if (opcode is >= OrdinaryCraftingOp.StateRequest and <= OrdinaryCraftingOp.Changed) return;
         if (opcode is >= OrdinaryGrowthOp.StateRequest and <= OrdinaryGrowthOp.Changed) return;
         if (IsOrdinaryCombatRequest(opcode) && !CanSendOrdinaryCombat(opcode)) return;
-        if (opcode is OrdinaryCombatOp.State or OrdinaryCombatOp.Reply or OrdinaryCombatOp.Changed) return;
+        if (opcode is OrdinaryCombatOp.State or OrdinaryCombatOp.Reply or OrdinaryCombatOp.Changed or OrdinaryDummyRenewalOp.Reply) return;
         if (IsNoviceHuntingOpcode(opcode) && !CanSendNoviceHunting(opcode)) return;
         if (IsStarterTrainingOpcode(opcode) && !CanSendStarterTraining(opcode)) return;
         if (opcode is StarterTrainingOp.Reply or StarterTrainingOp.Changed) return;
@@ -310,6 +310,7 @@ public partial class BusinessMain : Node
             case AdventureOp.World: HandleAdventureWorld(packet); break;
             case OrdinaryCombatOp.State:
             case OrdinaryCombatOp.Reply:
+            case OrdinaryDummyRenewalOp.Reply:
             case OrdinaryCombatOp.Changed: HandleOrdinaryCombatPacket(packet); break;
             case ActiveSkillOp.State:
             case ActiveSkillOp.Reply:

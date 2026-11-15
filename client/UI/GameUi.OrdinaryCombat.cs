@@ -60,6 +60,7 @@ public partial class GameUi
     public void ObserveOrdinaryCombat(OrdinaryCombatState? state)
     {
         if (CombatTestSkillHudOwnsSlots) return;
+        ObserveOrdinaryDummyRenewal(state);
         _ordinaryCombatUi=state;_ordinarySkillOwned=OrdinaryCombatEnvelope.Owned(state);
         if(!_ordinarySkillOwned)UpdateOrdinaryCombatCast(null,0,false,false,"等待战斗状态同步");
         if(_ordinarySkillSlot is {} slot&&GodotObject.IsInstanceValid(slot))slot.Visible=_ordinarySkillOwned;

@@ -73,6 +73,7 @@ internal sealed partial class ActiveSkillService
             Hp=p?.Hp??0,MaxHp=p?.MaxHp??0,Gas=p?.CombatResources?.Gas,MaxGas=p?.CombatResources?.MaxGas,
             SkillId=s is null?0:35,SkillLevel=s?.Learned.GetValueOrDefault(35)?.EffectiveLevel??0,
             LearnedSkills=s?.SecondLesson is null?null:s.Learned.Values.OrderBy(x=>x.Id).ToArray(),
+            DummyRenewals=s?.DummyRenewals is null?null:OrdinaryDummyRenewalPolicy.Receipts(s).Select(r=>new OrdinaryDummyRenewalView(r.Intent.TargetGeneration+1,r.Intent.CastSequenceCut,r.AcceptedUnixMs,r.Intent.ExpectedActorRevision,r.Intent.ExpectedPlayerRevision,r.Intent.ExpectedCombatRevision)).ToArray(),
             CasterPosition=p is null?new():FactionTravel.AdventureMapCatalog.Project(p.Position),NextCastSequence=(s?.LastCastSequence??0)+1,
             CooldownUntilMs=s?.CooldownUntilMs??0,ServerTimeMs=Now,PendingCastId=s?.PendingCastId??"",PendingImpactAtMs=s?.Whole is not null?WholeNextDue(s):pending?.ImpactAtMs??0,
             RabbitTargets=supportedMap?RabbitTargetSnapshots(state,id):[],LastEventId=s?.LastEventId??0,Target=t is null?null:new(t.Id,t.Generation,t.Revision,t.ModelResource,t.Hp,t.MaxHp,t.Lifecycle,
