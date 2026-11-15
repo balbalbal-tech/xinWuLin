@@ -19,8 +19,10 @@ internal sealed partial class NewMapScopedFieldAiController
             double x=s.Target.Identity.X+offset.X,z=s.Target.Identity.Z+offset.Z;
             // The existing mover verifies the full path, spawn leash, chord and
             // endpoint. A rejected waypoint is skipped, never forced or snapped.
+            double beforeX=s.X,beforeZ=s.Z;
             if(!TryMove(s,x,z,settings.Speed*elapsed/1000d,out bool arrived)||arrived)
                 s.PatrolWaypoint=(s.PatrolWaypoint+1)%4;
+            if(s.X!=beforeX||s.Z!=beforeZ)s.PatrolDisplaced=true;
         }
     }
 }

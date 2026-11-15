@@ -1,0 +1,17 @@
+# NEW idle patrol return after player death
+
+The existing opt-in map-owned controller moves idle patrol slots without changing their Idle mode. Previously, owner-death cleanup sent only Chasing/Blocked slots home, leaving an idle patrolling monster displaced. This change marks actual patrol displacement, sends such an Idle/mobile slot through the existing Returning path on death, and clears the marker only at a successful safe return endpoint or target-generation reset.
+
+The safe navigation/leash/bounded-step rules remain unchanged. Failed paths retain the marker for the existing retry behavior. A float-quantized safe home endpoint does not retrigger return indefinitely: completion clears the marker instead of comparing the final coordinates to the exact source double. No coordinate snap is added. Static, disabled and dead slots are not newly moved. Disposal or owner/map/epoch changes still retire the entire controller. No new profile enablement, permission, attack, cooldown, protocol or persistence field is introduced.
+
+The two AI files are self-contained: the new transient bool belongs to the existing private Slot, is written/read only by these two partials, and uses no headgear types or changes. Fresh main 24d0830e2465f86710ab1797f397fa8e2bf61c46 before-bytes matched the frozen base files.
+
+Verification: source review covered generation reset, path failure, quantized endpoint completion, death, owner retirement and disposal. The exact two candidate files were included in the complete actual Online type graph with published 294 and a separate independent headgear overlay. The compile began 2026-11-14T23:53:40.576466Z, took 33.507412284 seconds, and exited 0 with zero warnings/errors and one existing CS9236 informational diagnostic. All 1183 inputs remained unchanged; no remaining compiler process. Input manifest SHA256: 62c2fc2c8ef30a6b503f48bd82d52d413ff68d166eec3e43de4d6f9628a61b3f. DLL SHA256: 40d4afc957ced09ebcbbe43eb9dfa70c5066fd90473dd22704c3f5136f96bf60; output not executed. Real older dependency DLLs were pinned where retained; this was not a fresh build of every transitive dependency.
+
+This publication contains only two AI sources and this note, not headgear or unrelated resource changes. Type compilation is not real-server patrol/return behavior or native gameplay acceptance. Those runtime checks remain unperformed.
+
+## Current integration type check (2026-11-15)
+
+At fixed main `0f0a4e43`, both production before blobs still matched `c7d0b92179d57fd1424d8b603a8d21d32866f144` and `0d1998df07a6faef35b23bc4e5c1f5aa5fca421e`; the two approved source files required no merge or content change. A new 953-source Online compilation used the current ordinary-practice Online3 graph with only these two source overlays and a separate output directory. This is independent new compilation evidence, not a rerun of the historical graph above.
+
+The compile began `2026-11-15T04:29:15.877020+00:00`, completed in 34.025777435002965 seconds, and returned 0 (wrapper 0), with zero warnings/errors and one existing CS9236 informational diagnostic. All 1203 pinned inputs remained unchanged; no compiler process remained in its process group. Input manifest SHA256: `3d3a05b96a710fbb883b268f2ca1d632bbed23fd05d15da327c7f3c4c716387a`. Output SHA256: `1c9b62f46dcd11653ec3935daec6c10d3b6c17ef80e1f29dcdd8895b3f513156`. The output was not executed. This verifies types in that combined graph, not real patrol, return movement, original GS behavior, or a fresh build of all transitive dependencies.

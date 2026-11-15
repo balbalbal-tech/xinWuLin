@@ -21,7 +21,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         internal long PoseRevision=1,LastHit=-1,LastStrike=-1;
         internal NewFieldAiMode Mode=target.Hp<=0?NewFieldAiMode.Dead:walkable?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation;
         internal StrikePermit? Pending;
-        internal int PatrolWaypoint;
+        internal int PatrolWaypoint;internal bool PatrolDisplaced;
         internal bool ProtectNextWindup;internal int LockedStrikeCooldown;
         internal NewFieldAggroSource AggroSource;internal long AcquiredAt=-1,AggroLife=-1;
     }
@@ -181,7 +181,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                         step=ContactLimitedStep(step,Distance(slot.X,slot.Z,destinationX,destinationZ),settings.Range);
                     if(!TryMove(slot,destinationX,destinationZ,step,out bool reachedDestination))
                     {ClearAggro(slot);SetMode(slot,NewFieldAiMode.Blocked);}
-                    else if(reachedDestination&&!chase)SetMode(slot,NewFieldAiMode.Idle);
+                    else if(reachedDestination&&!chase){slot.PatrolDisplaced=false;SetMode(slot,NewFieldAiMode.Idle);}
                     else SetMode(slot,chase?NewFieldAiMode.Chasing:NewFieldAiMode.Returning);
                 }
                 if(Pose(slot)!=before)changed++;
@@ -288,7 +288,9 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             if(!core.UpdateOwner(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)&&
                 !core.RefreshOwnerPose(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)){Retire();return false;}
             lastWorldRevision=p.Revision;
-            if(!frame.Alive){windups.Clear();foreach(var s in slots.Values){s.Pending=null;s.LockedStrikeCooldown=0;ClearAggro(s);if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
+            // Idle patrol retains Idle while displaced. Death must return that live mobile slot too;
+            // static/home slots stay idle, and map/lease changes above still retire the controller.
+            if(!frame.Alive){windups.Clear();foreach(var s in slots.Values){s.Pending=null;s.LockedStrikeCooldown=0;ClearAggro(s);if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked||s.Mode==NewFieldAiMode.Idle&&s.Settings is not null&&s.PatrolDisplaced)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
             return true;
         }
         catch{Retire();return false;}
@@ -306,7 +308,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 if(!targets.TryGetValue(slot.Target.Identity.EntityId,out var t)||!ReferenceEquals(t.Identity,slot.Selection.Identity)||t.Identity!=slot.Target.Identity||t.Generation<slot.Target.Generation||t.Revision<slot.Target.Revision){Retire();return false;}
                 if(t.Generation!=slot.Target.Generation)
                 {
-                    windups.Remove(t.Identity.EntityId);slot.PatrolWaypoint=0;slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;slot.LockedStrikeCooldown=0;
+                    windups.Remove(t.Identity.EntityId);slot.PatrolWaypoint=0;slot.PatrolDisplaced=false;slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;slot.LockedStrikeCooldown=0;
                     slot.Mode=t.Hp>0?(navigation.Contains(mapId,slot.X,slot.Z)?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation):NewFieldAiMode.Dead;Bump(slot);
                 }
                 else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);ClearAggro(slot);slot.LockedStrikeCooldown=0;SetMode(slot,NewFieldAiMode.Dead);}
