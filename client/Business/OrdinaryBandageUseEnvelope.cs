@@ -28,8 +28,8 @@ internal static class OrdinaryBandageUseEnvelope
   catch(Exception e)when(e is JsonException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException){return false;}
  }
  internal static bool Valid(OrdinaryBandageUseState s)=>s.CharacterId>0&&s.Generation>0&&s.ActorRevision>0&&s.PlayerRevision>0&&s.PositionRevision==s.PlayerRevision&&
-  s.MovementSession is{Length:32}&&s.MovementSession.All(char.IsAsciiHexDigit)&&s.Policy==OrdinaryBandageUseContract.Policy&&s.Version==1&&s.Hp is>=1 and<=100&&s.MaxHp==100&&
+  s.MovementSession is{Length:32}&&s.MovementSession.All(char.IsAsciiHexDigit)&&s.Policy==OrdinaryBandageUseContract.Policy&&s.Version==1&&s.Hp is>=0 and<=100&&s.MaxHp==100&&
   s.UseRevision is>=0 and<=128&&s.Code is{Length:<=256}&&s.Items is{Count:<=64}&&s.Items.All(i=>i is not null&&i.InstanceId>0&&i.Generation==1&&i.BagCell is>=0 and<64&&i.Name is{Length:>0 and<=128})&&
   s.Items.Select(i=>i.InstanceId).Distinct().Count()==s.Items.Count&&s.Items.Select(i=>i.BagCell).Distinct().Count()==s.Items.Count&&
-  (!s.CanUse||s.Saved&&s.Hp<100&&s.UseRevision<128&&s.Items.Count>0&&s.Code=="");
+  (!s.CanUse||s.Saved&&s.Hp is>=1 and<100&&s.UseRevision<128&&s.Items.Count>0&&s.Code=="");
 }

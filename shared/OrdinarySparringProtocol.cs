@@ -43,6 +43,7 @@ public sealed record OrdinarySparringState
  // Paired authenticated family totals. Both absent retain the legacy no-retaliation projection.
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? SparringCounterDamageTotal{get;init;}
  [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? RetaliationDamageTotal{get;init;}
+ [JsonRequired] public OrdinaryLethalHealthProjection? LethalHealth{get;init;}
  [JsonRequired] public int PlayerHp{get;init;}
  [JsonRequired] public int PlayerMaxHp{get;init;}
  [JsonRequired] public long ServerUnixMs{get;init;}
@@ -57,4 +58,21 @@ public sealed record OrdinarySparringReply:Versioned
  [JsonRequired] public bool WasReplay{get;init;}
  [JsonRequired] public string Code{get;init;}="";
  public OrdinarySparringState? State{get;init;}
+}
+
+// Current authenticated health projection only; never stored in legacy receipts.
+// Null on the state means no lethal-training ledger. Every non-null member is required.
+public sealed record OrdinaryLethalHealthProjection(
+ [property:JsonRequired] int SparringDamageTotal,[property:JsonRequired] int RetaliationDamageTotal,
+ [property:JsonRequired] int BandageRecoveredHpTotal,[property:JsonRequired] int LethalDamageTotal,
+ [property:JsonRequired] int RevivedHpTotal,[property:JsonRequired] int LifeSequence)
+{
+ public bool MatchesHp(int hp)=>SparringDamageTotal is>=0 and<=20&&RetaliationDamageTotal is>=0 and<=320&&
+  BandageRecoveredHpTotal is>=0 and<=2560&&LethalDamageTotal is>=0 and<=100&&RevivedHpTotal is>=0 and<=1&&
+  LifeSequence==1+RevivedHpTotal&&(RevivedHpTotal==0||LethalDamageTotal>0&&hp>0)&&hp is>=0 and<=100&&
+  hp==100L-SparringDamageTotal-RetaliationDamageTotal-LethalDamageTotal+BandageRecoveredHpTotal+RevivedHpTotal;
+ public bool Follows(OrdinaryLethalHealthProjection? old)=>old is null||
+  SparringDamageTotal>=old.SparringDamageTotal&&RetaliationDamageTotal>=old.RetaliationDamageTotal&&
+  BandageRecoveredHpTotal>=old.BandageRecoveredHpTotal&&LethalDamageTotal>=old.LethalDamageTotal&&
+  RevivedHpTotal>=old.RevivedHpTotal&&LifeSequence>=old.LifeSequence;
 }

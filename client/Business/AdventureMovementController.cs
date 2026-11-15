@@ -38,7 +38,7 @@ public partial class BusinessMain
     }
     private bool CanSendAdventureMovement(ushort opcode) => LegacyGameplayEnabled && !CombatTestMutationPending && !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && AdventureEnvelope.PlayerValid(_cachedBusinessState.Adventure) && _pendingAdventureMovement is null &&
-        (opcode == AdventureMovementOp.StateRequest || _pendingQuest283 is not { Opcode: Quest283Op.Commit } && AdventureGameplayReady && _inAdventure && _adventureMovement is { } movement &&
+        (opcode == AdventureMovementOp.StateRequest || _pendingQuest283 is not { Opcode: Quest283Op.Commit } && (opcode == AdventureMovementOp.Stop ? AdventureWorldScopeReady : AdventureGameplayReady) && _inAdventure && _adventureMovement is { } movement &&
             movement.CharacterGeneration == _cachedBusinessState.Generation && (opcode == AdventureMovementOp.Stop || movement.Saved));
     private void TrackAdventureMovementRequest(string id, ushort opcode)
     {

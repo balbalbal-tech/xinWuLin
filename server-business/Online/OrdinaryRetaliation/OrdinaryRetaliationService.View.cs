@@ -14,16 +14,16 @@ internal sealed partial class OrdinaryRetaliationService
    OrdinaryRetaliationEvidence.InRange(p.Position,NoviceHunting.NoviceContacts.RabbitPosition(target.LocalId));
   if(session is null&&!live)target=null;
   bool ready=!executing&&!faulted&&saved()&&m.Saved&&!m.Moving&&m.PositionRevision==p.Revision&&safeCut(c);
-  bool idle=p.OrdinaryPractice is not null&&Idle(c.CharacterId);bool attack=authorize(c,true) is null&&p.Hp>1&&m.GsMap==100&&live;
+  bool idle=p.OrdinaryPractice is not null&&Idle(c.CharacterId);bool attack=p.LethalTraining is null&&authorize(c,true) is null&&p.Hp>1&&m.GsMap==100&&live;
   string active=ActiveSession(c);bool open=session is not null&&session.Close is null;
   bool token=AdmissionCurrent(c,admissionToken,p.Revision,a.Revision);
   return new(){Version=1,PolicyId=OrdinaryRetaliationContract.Policy,CharacterId=c.CharacterId,Generation=c.Generation,
    PlayerRevision=p.Revision,ActorRevision=a.Revision,PositionRevision=m.PositionRevision,MovementSession=m.Session,GsMap=m.GsMap,
    Saved=!faulted&&saved(),AdmissionToken=token?admissionToken:"",SessionId=session?.Birth.SessionId??"",ActiveSessionId=active,Target=target,
    Status=session is null?"none":session.Close is not null?"closed":session.Hits.Count>=16?"exhausted":active==session.Birth.SessionId?"active":"paused",
-   HitCount=session?.Hits.Count??0,PlayerHp=p.Hp,PlayerMaxHp=p.MaxHp,ControlHighWater=ControlHighWater(c),
+   HitCount=session?.Hits.Count??0,LethalHealth=OrdinaryHealth.OrdinaryHealthHistory.LethalHealthProjection(p),PlayerHp=p.Hp,PlayerMaxHp=p.MaxHp,ControlHighWater=ControlHighWater(c),
    CanStart=ready&&idle&&attack&&token&&p.OrdinarySparring is not null&&session is null&&(p.Retaliation?.Sessions.Count??0)<4&&p.Retaliation?.Sessions.Any(s=>s.Birth.Target.RoundGeneration==target!.RoundGeneration)!=true,
-   CanPause=open&&active==session!.Birth.SessionId,CanResume=ready&&idle&&attack&&open&&session!.Hits.Count<16&&active!=session.Birth.SessionId,
-   CanClose=ready&&idle&&open&&token&&m.GsMap is 100 or 204,CanReconcile=!executing&&!faulted&&saved(),Code=""};
+   CanPause=p.LethalTraining is null&&open&&active==session!.Birth.SessionId,CanResume=ready&&idle&&attack&&open&&session!.Hits.Count<16&&active!=session.Birth.SessionId,
+   CanClose=p.LethalTraining is null&&p.Hp>0&&ready&&idle&&open&&token&&m.GsMap is 100 or 204,CanReconcile=!executing&&!faulted&&saved(),Code=""};
  }
 }

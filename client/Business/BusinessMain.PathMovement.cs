@@ -33,7 +33,7 @@ public partial class BusinessMain
         return true;
     }
     private bool TryPathStop()
-    {if(!PathOwnsInput)return false;if(!PathConnectionFaulted&&AdventureGameplayReady)_pathClient?.Stop();return true;}
+    {if(!PathOwnsInput)return false;if(!PathConnectionFaulted&&AdventureWorldScopeReady)_pathClient?.Stop();return true;}
     private void SendPathMovement(PathWireMessage command)
     {
         if (!LegacyGameplayEnabled) return;

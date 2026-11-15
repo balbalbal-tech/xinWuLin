@@ -102,7 +102,7 @@ public sealed partial class BusinessServer
         }
         else result=_adventureMovement!.Stop(id,peer.Id,(AdventureStopRequest)request);
         if(op==AdventureMovementOp.Move&&result.Accepted)
-        {_ordinaryRetaliation?.Retire(peer.Id,id);if(_activeSkills?.HasWholeProposalContext(id)!=true)_activeSkills?.InterruptWhole(id,"movement");InvalidateStarterSessions(peer);}
+        {_ordinaryRetaliation?.Retire(peer.Id,id);_ordinaryLethalTraining?.Retire(peer.Id,id);if(_activeSkills?.HasWholeProposalContext(id)!=true)_activeSkills?.InterruptWhole(id,"movement");InvalidateStarterSessions(peer);}
         return result;
     }
     private void PublishAdventureMovementEffects(Peer peer,ushort op,bool accepted)

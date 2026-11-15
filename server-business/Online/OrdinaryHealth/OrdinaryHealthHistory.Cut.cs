@@ -7,7 +7,7 @@ internal static partial class OrdinaryHealthHistory
 {
  // Same stopped-activity historical fence for a damage or healing operation.
  // Faction admission remains with the operation, not with the HP timeline.
- internal static void RequireIdleCut(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner? owner,long actorCut,long playerCut,long time,OrdinaryRetaliation.RetaliationCut? ownRetaliationCut=null)
+ internal static void RequireIdleCut(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner? owner,long actorCut,long playerCut,long time,OrdinaryRetaliation.RetaliationCut? ownRetaliationCut=null,OrdinaryLethalTraining.LethalTrainingCut? ownLethalCut=null)
  {
   Require(actorCut>0&&actorCut<a.Revision&&playerCut>0&&playerCut<p.Revision&&time>=p.CreatedUtc.ToUnixTimeMilliseconds()&&time<=DateTimeOffset.MaxValue.ToUnixTimeMilliseconds(),"operation_cut");
   if(owner?.Whole is{} w)
@@ -21,6 +21,11 @@ internal static partial class OrdinaryHealthHistory
     OrdinaryRetaliation.OrdinaryRetaliationPrefix.Cuts(p.Retaliation).Any(x=>ReferenceEquals(x,ownRetaliationCut)),"retaliation_self_cut");
   foreach(var cut in OrdinaryRetaliation.OrdinaryRetaliationPrefix.Cuts(p.Retaliation))
    if(!ReferenceEquals(cut,ownRetaliationCut))Order(cut.ActorBefore,cut.PlayerBefore,cut.UnixMs);
+  if(ownLethalCut is not null)
+   Require(ownLethalCut.PlayerBefore==playerCut&&ownLethalCut.ActorBefore==actorCut&&ownLethalCut.UnixMs==time&&
+    OrdinaryLethalTraining.OrdinaryLethalTrainingHistory.CutsOrEmpty(p.LethalTraining).Any(x=>ReferenceEquals(x,ownLethalCut)),"lethal_self_cut");
+  foreach(var cut in OrdinaryLethalTraining.OrdinaryLethalTrainingHistory.CutsOrEmpty(p.LethalTraining))
+   if(!ReferenceEquals(cut,ownLethalCut))Order(cut.ActorBefore,cut.PlayerBefore,cut.UnixMs);
   foreach(var g in p.OrdinaryGrowth?.Receipts??[])
   {Order(g.ExpectedActorRevision,g.ExpectedPlayerRevision,g.AcceptedUnixMs);if(g.Timer.Completed)Order(g.Timer.CompletedActorRevision-1,g.Timer.CompletedPlayerRevision-1,g.Timer.CompletedUnixMs);}
   foreach(var c in p.OrdinaryCrafting?.Receipts??[])

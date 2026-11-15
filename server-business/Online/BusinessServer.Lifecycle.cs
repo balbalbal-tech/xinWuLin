@@ -104,6 +104,7 @@ public sealed partial class BusinessServer
                         if(ObserveUnpublishedRecovery())continue;
                         TickActiveSkills();
                         TickOrdinaryRetaliation();
+                        TickOrdinaryLethalTraining();
                         if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_activeSkills is not null&&!_activeSkills.IsSaved)continue;
                         TickCombatSkills(onlineOwners);

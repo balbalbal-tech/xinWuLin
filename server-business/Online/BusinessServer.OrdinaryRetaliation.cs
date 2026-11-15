@@ -16,6 +16,7 @@ public sealed partial class BusinessServer
   if(p.CharacterGeneration!=c.Generation||a.Generation!=c.Generation||peer.TravelTerminal)return "retaliation_owner";
   if(peer.MobileBootstrap||_store.State.CombatTestWorld?.Players.ContainsKey(id)==true||!Ordinary36UpgradePolicy.OwnerDomain(_store.State,id)||!AdventureInitialPolicy.ProfileValid(p))return "retaliation_profile";
   if(!attack)return null;
+  if(p.LethalTraining is not null)return "retaliation_superseded_by_lethal_training";
   if(!_ordinaryCombatEnabled||_activeSkills is null||p.Gender!="male"||p.AppearanceId!=AdventureInitialPolicy.AppearanceId||
    !OrdinaryProgression.OrdinaryProgressionPolicy.GrowthProfileValid(p)||_store.State.CombatSkills.ContainsKey(id))return "retaliation_profile";
   if(p.OrdinaryGrowth is null&&(a.Level!=1||a.Potential!=0))return "retaliation_growth_history";

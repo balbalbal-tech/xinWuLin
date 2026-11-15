@@ -23,6 +23,7 @@ internal static partial class OrdinaryHealthHistory
  }
  private static int Replay(StoredAdventurePlayer p,long cut,long? actorRevision)
  {
+  if(p.LethalTraining is{} lethal)return ReplayWithLethal(p,lethal,cut,actorRevision);
   Require(cut>=1&&cut<=p.Revision,"cut_range");
   if(p.Retaliation is not null)
   {OrdinaryRetaliation.OrdinaryRetaliationStructure.ValidateStructure(p.Retaliation);Require(p.OrdinarySparring is not null,"retaliation_existing_birth");}
@@ -46,7 +47,7 @@ internal static partial class OrdinaryHealthHistory
  internal static int HpAt(StoredAdventurePlayer p,long playerCut)=>Replay(p,playerCut,null);
  internal static void Validate(StoredAdventurePlayer p,LearningActor actor)
  {
-  if(p.OrdinarySparring is null&&p.BandageUses is null&&p.Retaliation is null)return; // Old unrelated HP domains unchanged.
+  if(p.OrdinarySparring is null&&p.BandageUses is null&&p.Retaliation is null&&p.LethalTraining is null)return; // Old unrelated HP domains unchanged.
   Require(p.MaxHp==AdventureInitialPolicy.InitialHp&&p.Hp==Replay(p,p.Revision,actor.Revision),"current_hp");
  }
  internal static int RecoveredHpTotal(StoredAdventurePlayer p)

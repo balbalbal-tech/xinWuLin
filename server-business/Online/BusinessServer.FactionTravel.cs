@@ -91,7 +91,7 @@ public sealed partial class BusinessServer
                     // Durable success must retire the old physical peer even if
                     // its ticket expires or transport cancels after the final fence.
                     // No authority-dependent early return may skip these handles.
-                    _ordinaryRetaliation?.Retire(peer.Id,id);
+                    _ordinaryRetaliation?.Retire(peer.Id,id);_ordinaryLethalTraining?.Retire(peer.Id,id);
                     peer.TravelTerminalSince=Now;peer.EnterTravelTerminal();
                     _activeSkills?.RetireIdleTravelContext(id);
                     _adventurePath?.Forget(id,peer.Id);_adventureMovement!.Unbind(id,peer.Id);
@@ -167,7 +167,7 @@ public sealed partial class BusinessServer
     }
     private void DetachTravelPeer(Peer peer)
     {
-        if(peer.Character is uint retiringCharacter)_ordinaryRetaliation?.Retire(peer.Id,retiringCharacter);
+        if(peer.Character is uint retiringCharacter){_ordinaryRetaliation?.Retire(peer.Id,retiringCharacter);_ordinaryLethalTraining?.Retire(peer.Id,retiringCharacter);}
         peer.RevokeQuest283PublicationAuthority();
         if(peer.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==peer.Id)
         {_selected.Remove(id);_adventurePath?.Forget(id,peer.Id);_adventureMovement?.Unbind(id,peer.Id);}
@@ -183,6 +183,8 @@ public sealed partial class BusinessServer
         if(!selection.Ready)return false;
         if(OrdinaryBandagePocketDiscardOpcode(op))return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
         if(op is OrdinaryRetaliationOp.Read or OrdinaryRetaliationOp.Start or OrdinaryRetaliationOp.Pause or OrdinaryRetaliationOp.Resume or OrdinaryRetaliationOp.Close or OrdinaryRetaliationOp.Check)
+            return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
+        if(op is OrdinaryLethalTrainingOp.Read or OrdinaryLethalTrainingOp.Begin or OrdinaryLethalTrainingOp.Pause or OrdinaryLethalTrainingOp.Resume or OrdinaryLethalTrainingOp.End or OrdinaryLethalTrainingOp.Revive or OrdinaryLethalTrainingOp.Check)
             return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
         if(_store.State.AdventurePlayers[id].Position.Map==100)return true;
         return op is AdventureMovementOp.Move or AdventureMovementOp.Stop; // finite Shaolin capability

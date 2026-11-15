@@ -145,5 +145,6 @@ public sealed partial class BusinessServer
         else PublishActiveSkillMutations();
         // A durable terminal safe cut may release one mature opportunity.
         TickOrdinaryRetaliation();
+        TickOrdinaryLethalTraining();
     }
 }

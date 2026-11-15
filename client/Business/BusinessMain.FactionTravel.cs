@@ -19,13 +19,16 @@ public partial class BusinessMain
     private sealed record TravelIntent(string Account, uint Character, int Generation, string OperationId,
         string Action, bool ReconnectAttempted = false, string CommittedReceipt = "");
     private bool TravelGeometrySuppressed => _pendingTravel?.Opcode == FactionTravelOp.Commit || _travelReconnectRunning;
-    private bool AdventureGameplayReady => !TravelGeometrySuppressed && !PathConnectionFaulted &&
+    private bool AdventureGameplayReady => !OrdinaryLethalActionBlocked && AdventureWorldScopeReady;
+    private bool AdventureWorldScopeReady => !TravelGeometrySuppressed && !PathConnectionFaulted &&
         _travelState is { Saved: true, Phase: "ready" or "disabled" } state && _adventureMovement is { } movement &&
         FactionTravelEnvelope.Matches(state, movement) && (!state.Enabled || _adventure.ReadyFor(movement, _authenticationGeneration, state.MapEpoch));
     private bool QuanzhouGameplayReady => AdventureGameplayReady && _adventureMovement?.GsMap == 100;
     private bool FactionTravelAllowsOpcode(ushort opcode)
     {
         if (opcode is Op.CharacterLeave or Op.Logout or AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest) return !TravelGeometrySuppressed || opcode is Op.CharacterLeave or Op.Logout;
+        if(opcode==AdventureMovementOp.Stop)return AdventureWorldScopeReady;
+        if(opcode is >= OrdinaryLethalTrainingOp.Read and <= OrdinaryLethalTrainingOp.Check)return LethalReadReady;
         if(opcode==OrdinaryMapChatOp.Send)return OrdinaryMapChatAllowed();
         if(opcode is >= OrdinaryRetaliationOp.Read and <= OrdinaryRetaliationOp.Check)return RetaliationOwner && !TravelGeometrySuppressed && !PathConnectionFaulted && _travelState is {Phase:"ready" or "disabled"} state && _adventureMovement is {} movement && FactionTravelEnvelope.Matches(state,movement) && (!state.Enabled || _adventure.ReadyFor(movement,_authenticationGeneration,state.MapEpoch));
         if (!AdventureGameplayReady) return false;

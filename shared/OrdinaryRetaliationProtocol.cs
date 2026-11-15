@@ -66,6 +66,7 @@ public sealed record OrdinaryRetaliationState
  [JsonRequired]public PracticeTargetRef? Target{get;init;}
  [JsonRequired]public string Status{get;init;}="";
  [JsonRequired]public int HitCount{get;init;}
+ [JsonRequired] public OrdinaryLethalHealthProjection? LethalHealth{get;init;}
  [JsonRequired]public int PlayerHp{get;init;}
  [JsonRequired]public int PlayerMaxHp{get;init;}
  [JsonRequired]public long ControlHighWater{get;init;}

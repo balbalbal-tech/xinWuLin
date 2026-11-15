@@ -7,7 +7,7 @@ public sealed partial class BusinessServer
     private bool _unpublishedRecoveryRequired;
     internal long RecoverySuppressedTicks { get; private set; }
     internal bool UnpublishedRecoveryRequired => _unpublishedRecoveryRequired;
-    private bool UnpublishedStateSignaled => _ordinaryRetaliation?.Faulted == true || _store.WholeTransitionUnpublished || _store.SecondLessonUnpublished ||
+    private bool UnpublishedStateSignaled => _ordinaryLethalTraining?.Faulted == true || _ordinaryRetaliation?.Faulted == true || _store.WholeTransitionUnpublished || _store.SecondLessonUnpublished ||
         _store.HasUnpublishedDurableSnapshot?.Invoke() == true || _ordinaryCombatFaulted ||
         _activeSkills?.WholeProposalFaulted == true || _ordinaryGrowth?.Faulted == true ||
         _ordinaryCrafting?.Faulted == true || _starterStory?.Faulted == true || _ordinaryStorage?.Faulted == true;
@@ -20,7 +20,7 @@ public sealed partial class BusinessServer
         if (_unpublishedRecoveryRequired) return true;
         if (!UnpublishedStateSignaled) return false;
         _unpublishedRecoveryRequired = true;
-        foreach (var peer in _peers.Values) { _ordinaryRetaliation?.Retire(peer.Id); peer.EnterRecoveryMode(); }
+        foreach (var peer in _peers.Values) { _ordinaryRetaliation?.Retire(peer.Id); _ordinaryLethalTraining?.Retire(peer.Id); peer.EnterRecoveryMode(); }
         return true;
     }
     private void ObserveRecoveryTick()
@@ -32,6 +32,7 @@ public sealed partial class BusinessServer
     private void DetachPeerForRecovery(Peer peer)
     {
         _ordinaryRetaliation?.Retire(peer.Id,peer.Character);
+        _ordinaryLethalTraining?.Retire(peer.Id,peer.Character);
         if (peer.Character is uint id && _selected.TryGetValue(id, out long selected) && selected == peer.Id)
             _selected.Remove(id);
         peer.Character = null;

@@ -33,7 +33,7 @@ public sealed partial class BusinessServer
   var h=p.OrdinarySparring;string code=SparringCode(peer,h is null);
   return new(){CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=a.Revision,PlayerRevision=p.Revision,PositionRevision=m.PositionRevision,MovementSession=m.Session,
    Saved=AllBusinessSaved,Enrolled=h is not null,Completed=h?.Hits.Count==5,CanBegin=h is null&&code=="",CanAttack=h is not null&&code=="",Code=code,
-   HitCount=h?.Hits.Count??0,RecoveredHpTotal=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.RecoveredHpTotal(p),SparringCounterDamageTotal=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.SparringCounterDamageTotal(p),RetaliationDamageTotal=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.RetaliationDamageTotal(p),PlayerHp=p.Hp,PlayerMaxHp=p.MaxHp,ServerUnixMs=Now,NextAttackUnixMs=h?.Hits.LastOrDefault() is{} last?checked(last.AcceptedUnixMs+700):0,
+   HitCount=h?.Hits.Count??0,RecoveredHpTotal=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.RecoveredHpTotal(p),SparringCounterDamageTotal=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.SparringCounterDamageTotal(p),RetaliationDamageTotal=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.RetaliationDamageTotal(p),LethalHealth=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.LethalHealthProjection(p),PlayerHp=p.Hp,PlayerMaxHp=p.MaxHp,ServerUnixMs=Now,NextAttackUnixMs=h?.Hits.LastOrDefault() is{} last?checked(last.AcceptedUnixMs+700):0,
    Target=h is null?null:new(h.Enrollment.EncounterId,1,AdventureNavigation.Project(OrdinarySparringPolicy.TargetPosition),h.Hits.LastOrDefault()?.TargetHpAfter??50,50)};
  }
  private void HandleOrdinarySparring(Peer peer,Packet packet,string requestId)
