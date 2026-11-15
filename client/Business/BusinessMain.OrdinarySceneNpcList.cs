@@ -13,7 +13,7 @@ public partial class BusinessMain
             m.CharacterId!=actor.CharacterId||m.CharacterGeneration!=actor.Generation||
             w.CharacterId!=actor.CharacterId||w.CharacterGeneration!=actor.Generation||
             wm.Session!=m.Session||!AdventureMapProfiles.Same(wm,m)||wm.PositionRevision!=m.PositionRevision||wm.Position!=m.Position||
-            w.Self.Revision!=m.PositionRevision||actor.Adventure.Revision!=m.PositionRevision||
+            w.Self.Revision!=m.PositionRevision||actor.Adventure.Revision>m.PositionRevision||
             !_adventure.ReadyFor(m,_authenticationGeneration,_travelState?.MapEpoch)||
             _pendingAdventureMovement is not null||NpcApproachForeignBusy||_pendingTravel is not null)return null;
         return w;
