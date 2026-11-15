@@ -121,49 +121,63 @@ public partial class GameUi
             options=withReturn;
         }
         long renderedEpoch = ++_starterDialogueEpoch;
+        bool OwnerCurrent()=>renderedEpoch==_starterDialogueEpoch&&Page=="adventure"&&ReferenceEquals(menu,_starterMenu);
+        if(!OwnerCurrent())return;
         StarterStoryText = sourceText;
         if (WantedEnvelopeProbeOnly) return;
         _starterRendering = true;
         try
         {
-            var panel = OpenRetainedPanel("LegacyNpcMainWindow", "starter-npc"); _starterButtons.Clear(); panel.Bind("$bgBtn", () => { });
+            var panel = OpenRetainedPanel("LegacyNpcMainWindow", "starter-npc");
+            bool Live(Control node)=>GodotObject.IsInstanceValid(node)&&!node.IsQueuedForDeletion()&&node.IsInsideTree();
+            bool Current()=>OwnerCurrent()&&_section=="starter-npc"&&ReferenceEquals(panel,_sourcePanel)&&Live(panel)&&panel.IsVisibleInTree();
+            if(!Current())return;
+            _starterButtons.Clear();panel.Bind("$bgBtn",()=>{});
+            if(!Current())return;
             var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("starter_source_npc_grid");
-            var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("starter_source_npc_option"); template.Visible = false;
+            var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("starter_source_npc_option"); template.Visible = false;if(!Current())return;
             var rich = panel.SetRichText("$connectLbl", GsText(sourceText), menu.NpcName, _starterActorName);
+            if(!Current())return;
             Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default; float row = panel.GridCell(grid).Y;
             if (rich is not null && original is Rect2 clip)
             {
-                rich.Name = "StarterDialogueText"; var owner = (Control)rich.GetParent();
+                rich.Name = "StarterDialogueText";if(!Current()||!Live(rich))return; var owner = (Control)rich.GetParent();
                 var rect = SourcePrefabView.BoundsIn(rich, (Control)grid.GetParent());
                 float maximum = Math.Max(30, grid.Position.Y + clip.End.Y - rect.Position.Y - 17 - row);
                 float shown = Math.Min(rich.Size.Y, maximum);
                 var content = new Control { Name = "StarterDialogueTextContent", Position = rich.Position, MouseFilter = MouseFilterEnum.Ignore };
-                owner.AddChild(content); rich.Reparent(content, false); rich.Position = Vector2.Zero;
+                owner.AddChild(content);if(!Current()||!Live(content)||!Live(rich))return; rich.Reparent(content, false);if(!Current()||!Live(rich))return; rich.Position = Vector2.Zero;if(!Current())return;
                 var scroll = panel.MakeScroll(owner, new Rect2(content.Position, new Vector2(rich.Size.X, shown)), content, "StarterDialogueScroll");
-                scroll.ZIndex = rich.ZIndex; scroll.ZAsRelative = false;
+                if(!Current()||!Live(scroll)||!Live(rich))return;
+                scroll.ZIndex = rich.ZIndex;if(!Current()||!Live(scroll))return; scroll.ZAsRelative = false;if(!Current())return;
                 float top = rect.Position.Y + shown + 17 - grid.Position.Y;
                 bounds = new Rect2(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
             }
             for (int index = 0; index < options.Count; index++)
             {
                 var option = options[index]; var slot = panel.CloneSubtree(template, grid);
-                slot.Position = template.Position + new Vector2(0, bounds.Position.Y - (original?.Position.Y ?? 0) + index * row);
-                TextIn(slot, "$nameLbl", option.Text);
-                var button = FirstButton(slot) ?? throw new InvalidDataException("starter_source_npc_button"); button.Name = option.Name;
+                if(!Current()||!Live(slot)||!ReferenceEquals(slot.GetParent(),grid))return;
+                slot.Position = template.Position + new Vector2(0, bounds.Position.Y - (original?.Position.Y ?? 0) + index * row);if(!Current()||!Live(slot))return;
+                TextIn(slot, "$nameLbl", option.Text);if(!Current()||!Live(slot))return;
+                var button = FirstButton(slot) ?? throw new InvalidDataException("starter_source_npc_button");
+                if(!Current()||!Live(button))return;button.Name = option.Name;if(!Current()||!Live(button))return;
                 if (!option.Available) button.SetMeta("starter_unavailable", true);
-                button.TooltipText = option.Text; button.Pressed += () => { if (!_starterBusy && renderedEpoch == _starterDialogueEpoch && option.Available && ReferenceEquals(menu, _starterMenu)) option.Action(); };
+                if(!Current()||!Live(button))return;
+                button.TooltipText = option.Text;if(!Current()||!Live(button))return;
+                button.Pressed += () => { if (Current()&&!_starterBusy&&option.Available&&Live(button)&&button.IsVisibleInTree()&&!button.Disabled&&panel.IsAncestorOf(button)&&_starterButtons.Contains(button)) option.Action(); };
                 _starterButtons.Add(button);
             }
             if (original is not null)
             {
-                var content = new Control { Name = "StarterDialogueOptions", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(content);
+                var content = new Control { Name = "StarterDialogueOptions", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(content);if(!Current()||!Live(content))return;
                 foreach (var child in grid.GetChildren().OfType<Control>().Where(c => c.HasMeta("unity_file_id")).ToArray())
-                { var position = child.Position; child.Reparent(content, false); child.Position = position; }
-                panel.MakeScroll(grid, bounds, content, "StarterOptionsScroll");
+                { if(!Current()||!Live(child)||!Live(content))return;var position = child.Position; child.Reparent(content, false);if(!Current()||!Live(child))return; child.Position = position;if(!Current())return; }
+                panel.MakeScroll(grid, bounds, content, "StarterOptionsScroll");if(!Current())return;
             }
+            if(!Current())return;
             SetStarterStoryBusy(_starterBusy);
         }
-        finally { _starterRendering = false; }
+        finally { if(renderedEpoch==_starterDialogueEpoch)_starterRendering = false; }
     }
     public void ShowStarterInventory(StarterStoryState state, StarterStoryInventoryContext context,long locateInstanceId=0)
     {
