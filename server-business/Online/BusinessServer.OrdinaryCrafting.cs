@@ -40,6 +40,11 @@ public sealed partial class BusinessServer
                 OrdinaryRestStartRequest start=>_ordinaryCrafting.StartRest(caller,new(start.RequestId,start.RequestId,caller.CharacterId,start.Generation,start.ExpectedActorRevision,start.ExpectedPlayerRevision)),
                 OrdinaryRestCancelRequest cancel=>_ordinaryCrafting.CancelRest(caller,new(cancel.RequestId,cancel.RestRequestId,caller.CharacterId,cancel.Generation,cancel.ExpectedActorRevision,cancel.ExpectedPlayerRevision)),
                 _ => new(_ordinaryCrafting.View(caller) is not null, AllBusinessSaved, "") };
+        // A fresh crafting read must also refresh the actor-backed life-skill journal.
+        // This is read synchronization only; mutation admission and receipt handling are unchanged.
+        if (packet.Opcode == OrdinaryCraftingOp.StateRequest && result.Accepted && result.Saved && AllBusinessSaved &&
+            caller is not null && CraftAdmission(caller, false) is null)
+            State(peer, "");
         Send(peer, OrdinaryCraftingOp.Reply, new OrdinaryCraftingReply { RequestId = requestId, RequestOpcode = packet.Opcode,
             Accepted = result.Accepted, Saved = result.Saved && AllBusinessSaved, WasReplay = result.WasReplay, Code = result.Code,
             State = caller is null ? null : _ordinaryCrafting?.View(caller) });
@@ -54,7 +59,10 @@ public sealed partial class BusinessServer
         if (frame is null) return false;
         var original = WireJson.Decode<OrdinaryCraftingReply>(frame.AsSpan(4));
         if ((packet.Opcode is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel) || packet.Opcode != OrdinaryCraftingOp.StateRequest && original.Accepted) { HandleOrdinaryCrafting(peer, packet, requestId); return true; }
-        Send(peer, OrdinaryCraftingOp.Reply, original with { WasReplay = true, Saved = AllBusinessSaved, State = _ordinaryCrafting?.View(caller) }); return true;
+        var current = _ordinaryCrafting?.View(caller);
+        if (packet.Opcode == OrdinaryCraftingOp.StateRequest && original.Accepted && AllBusinessSaved && current is not null)
+            State(peer, "");
+        Send(peer, OrdinaryCraftingOp.Reply, original with { WasReplay = true, Saved = AllBusinessSaved, State = current }); return true;
     }
     private void PublishOrdinaryCraftingChanged(Peer peer)
     {
