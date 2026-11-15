@@ -179,6 +179,7 @@ public sealed partial class BusinessServer
         if(!_travelSelections.TryGetValue(peer.Id,out var selection)||!selection.Enabled)return true;
         if(CombatTestOpcode(op)||TravelOpcode(op)||Quest283Opcode(op)||Quest293Opcode(op)||Quest294Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
         if(!selection.Ready)return false;
+        if(OrdinaryBandagePocketDiscardOpcode(op))return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
         if(_store.State.AdventurePlayers[id].Position.Map==100)return true;
         return op is AdventureMovementOp.Move or AdventureMovementOp.Stop; // finite Shaolin capability
     }

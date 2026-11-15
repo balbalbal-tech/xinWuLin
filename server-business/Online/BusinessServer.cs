@@ -565,7 +565,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             {if(p.Replies.TryGetValue(id,out var previousStateId)&&(previousStateId.Op!=packet.Opcode||previousStateId.Hash!=hash)){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}
                 Read<EmptyRequest>(packet);PublishMobileTumoState(p,id);return;}
             if(packet.Opcode==OrdinaryMapChatOp.Send){HandleOrdinaryMapChat(p,packet,id);return;}
-            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayHeadgearFocus(p,packet,id)&&!ReplayMobileFemaleEquipment(p,prior)&&!ReplayCombatTest(p,packet,id,prior)&&!ReplayQuest283(p,packet,id,prior)&&!ReplayOrdinaryCombat(p,packet,id)&&!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
+            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayHeadgearFocus(p,packet,id)&&!ReplayMobileFemaleEquipment(p,prior)&&!ReplayCombatTest(p,packet,id,prior)&&!ReplayQuest283(p,packet,id,prior)&&!ReplayOrdinaryCombat(p,packet,id)&&!ReplayPocketDiscard(p,packet,id)&&!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
             p.Capture=[];
             switch(packet.Opcode)
             {
@@ -598,6 +598,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             // Story has its own synchronous read-only admission for every shared
             // dirty producer and transition. It never checkpoints a denied request.
             if(packet.Opcode is PathMovementOp.Negotiate or PathMovementOp.Heartbeat){HandleAdventurePath(p,cid,packet);return;}
+            if(OrdinaryBandagePocketDiscardOpcode(packet.Opcode)){HandleOrdinaryBandagePocketDiscard(p,packet,id);return;}
             if(OrdinaryStorageOpcode(packet.Opcode)){HandleOrdinaryStorage(p,packet,id);return;}
             if(OrdinaryCraftingOpcode(packet.Opcode)){HandleOrdinaryCrafting(p,packet,id);return;}
             if((_ordinaryCrafting?.HasPending(cid)==true||_ordinaryCrafting?.Faulted==true)&&!SnapshotReadOnlyOpcode(packet.Opcode))
@@ -1146,7 +1147,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ClearReplies();Capture=null;
         }
         private static bool Map204OutboundAllowed(ushort op)=>op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult or BusinessOp.State or
-            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line;
+            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line or OrdinaryBandagePocketDiscardOp.Reply;
         internal bool RecoveryResponseSent;
         internal void EnterRecoveryMode()
         {

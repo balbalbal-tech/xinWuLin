@@ -24,7 +24,7 @@ public partial class BusinessMain
         _ui.OrdinaryStorageTransferRequested+=TransferOrdinaryStorage;
         _ui.OrdinaryStorageCloseRequested+=RetireOrdinaryStorage;
     }
-    private bool StorageForeignBusy=>_pendingStarterStory is not null||_pendingStarterTraining is not null||_pendingNoviceHunting is not null||_pendingOrdinaryGrowth is not null||_pendingOrdinaryCrafting is not null||_ordinaryCraftingState?.Pending is not null;
+    private bool StorageForeignBusy=>PocketDiscardBlocksWrites||_bandagePending is not null||_bandageUnknown is not null||_pendingStarterStory is not null||_pendingStarterTraining is not null||_pendingNoviceHunting is not null||_pendingOrdinaryGrowth is not null||_pendingOrdinaryCrafting is not null||_ordinaryCraftingState?.Pending is not null;
     private bool StorageOwner=>QuanzhouGameplayReady&&OrdinaryGrowthOwnerCurrent&&_inAdventure&&_ui.Page=="adventure";
     private bool StorageContactFor(string key)=>OrdinaryStorageNpcIdentity.IsKeeperKey(key)&&
         _adventureMovement is {Moving:false,Saved:true}&&_pendingAdventureMovement is null&&
@@ -68,13 +68,14 @@ public partial class BusinessMain
     private void QueueOrdinaryStorage(ushort op,Versioned request)
     {
         if (!LegacyGameplayEnabled) return;
+        if(op!=OrdinaryStorageOp.Open&&(PocketDiscardBlocksWrites||_bandagePending is not null||_bandageUnknown is not null))return;
         if(!_connection.Connected){ConnectionLost();return;}
         _pendingOrdinaryStorage=new(request.RequestId,op,_storageEpoch,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,request,Time.GetTicksMsec());
         _pending.Add(request.RequestId,new(op,_connectionGeneration,_authenticationGeneration,_selected));
         var pending=_pendingOrdinaryStorage;var connection=_connection;
         _storageNotice="等待服务器确认…";RefreshOrdinaryStorage();
         if(pending is null||!ReferenceEquals(pending,_pendingOrdinaryStorage)||!ReferenceEquals(connection,_connection)||!connection.Connected||
-           !StorageCurrent(pending)||!_pending.ContainsKey(request.RequestId))return;
+           !StorageCurrent(pending)||!_pending.ContainsKey(request.RequestId)||op!=OrdinaryStorageOp.Open&&(PocketDiscardBlocksWrites||_bandagePending is not null||_bandageUnknown is not null))return;
         _=connection.SendAsync(op,request);
     }
     private void HandleOrdinaryStoragePacket(Packet packet)

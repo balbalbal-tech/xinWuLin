@@ -128,6 +128,14 @@ public partial class GameUi
         });
         Add("刷新库存与生命",!_bandageUseBusy&&!_bandageUseUnknown,()=>{if(!Lock())return;if(state is null)OrdinaryBandageUseOpenRequested?.Invoke();else OrdinaryBandageUseRefreshRequested?.Invoke(state);});
         Add("核实原使用请求",!_bandageUseBusy&&_bandageUseUnknown,()=>{if(Lock())OrdinaryBandageUseCheckRequested?.Invoke();});
+        Add("查看随身丢弃（NEW）",!_bandageUseBusy,()=>
+        {
+            // This opens a separately authorized read; CanUse grants no discard permission.
+            long heldRender=_bandageUseRender;
+            _bandageUseSelected=null;_bandageUseArmed=false;RetireBandageUsePanel();
+            if(epoch==_bandageUseEpoch&&heldRender==_bandageUseRender&&ReferenceEquals(state,_bandageUseState)&&Page=="adventure"&&_bandageUseOwner!=0)
+                OrdinaryBandagePocketDiscardOpenRequested?.Invoke();
+        });
         Add("关闭面板",true,()=>{_bandageUseSelected=null;_bandageUseArmed=false;RetireBandageUsePanel();});
         if(epoch!=_bandageUseEpoch||!ReferenceEquals(state,_bandageUseState)||!BandageUseLive(regions)){foreach(var(b,h)in handlers)b.Pressed-=h;choice.ItemSelected-=choose;box.QueueFree();return;}
         _bandageUsePanel=box;_bandageUseHandlers.AddRange(handlers);_bandageUseChoice=choice;_bandageUseChoiceHandler=choose;

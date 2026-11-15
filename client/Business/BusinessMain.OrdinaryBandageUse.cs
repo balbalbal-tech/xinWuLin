@@ -20,6 +20,7 @@ public partial class BusinessMain
  }
  private void RetireOrdinaryBandageUse()
  {
+  RetireOrdinaryBandagePocketDiscard();
   if(_bandagePending is{} p){_pending.Remove(p.Id);if(p.Op==OrdinaryBandageUseOp.Use)_bandageUnknown=p;}
   _bandageEpoch++;_bandagePending=null;_bandageState=null;_ui?.ResetOrdinaryBandageUse();
  }
@@ -33,19 +34,21 @@ public partial class BusinessMain
  }
  private void UseBandage(OrdinaryBandageUseState shown,OrdinaryBandageUseItem item)
  {
+  if(PocketDiscardBlocksWrites||_pendingOrdinaryStorage is not null||BandageDiscardUnresolved||BagMoveUnresolved||BagEmptyMoveUnresolved){BandageShow("请先核实原物品操作，未发送使用请求");return;}
   if(_bandageUnknown is not null){BandageShow("仍有原角色使用结果未确认，请返回该角色核实；不会覆盖原请求");return;}
   if(!ReferenceEquals(shown,_bandageState)||!BandageFresh||BandageUnknownOwner||!shown.CanUse||!shown.Items.Any(x=>ReferenceEquals(x,item))){BandageShow("物品或状态已变化，请手动刷新");return;}
   SendBandage(OrdinaryBandageUseOp.Use,new(shown.Generation,shown.MovementSession,shown.ActorRevision,shown.PlayerRevision,shown.PositionRevision,shown.UseRevision,item.InstanceId,item.Generation,item.BagCell,shown.Hp,shown.MaxHp));
  }
  private void SendBandage(ushort op,OrdinaryBandageUseCommand command,string? originalId=null)
  {
+  if(op==OrdinaryBandageUseOp.Use&&(PocketDiscardBlocksWrites||_pendingOrdinaryStorage is not null||BandageDiscardUnresolved||BagMoveUnresolved||BagEmptyMoveUnresolved)){BandageShow("请先核实原物品操作");return;}
   if(!BandageReady||_pending.Count>=32||op!=OrdinaryBandageUseOp.Check&&BandageUnknownOwner){BandageShow("当前不能发送；未自动重试");return;}
   string id=originalId??Guid.NewGuid().ToString("N");var transport=_connection;
   var sentMovement=_adventureMovement;var sentActor=_cachedBusinessState;var sentState=_bandageState;
   var pending=new BandagePending(id,op,command,_selected,_cachedBusinessState!.Generation,_bandageEpoch,transport,_connectionGeneration,_authenticationGeneration,Time.GetTicksMsec());
   _bandagePending=pending;_pending.Add(id,new(op,pending.Connection,pending.Authentication,pending.Character));BandageShow("等待服务端保存确认");
   if(!ReferenceEquals(_bandagePending,pending)||!CurrentBandagePending(pending)||!Match(id,op,out var tracked)||tracked.Character!=pending.Character)return;
-  if(!BandageOwner||!ReferenceEquals(sentMovement,_adventureMovement)||!ReferenceEquals(sentActor,_cachedBusinessState)||op==OrdinaryBandageUseOp.Use&&!ReferenceEquals(sentState,_bandageState)||_pendingAdventureMovement is not null||_adventureMovement is not{Saved:true,Moving:false} movement||op!=OrdinaryBandageUseOp.Check&&(movement.Session!=command.MovementSession||movement.PositionRevision!=command.PositionRevision||_cachedBusinessState!.Revision!=command.ExpectedActorRevision))
+  if(op==OrdinaryBandageUseOp.Use&&(PocketDiscardBlocksWrites||_pendingOrdinaryStorage is not null||BandageDiscardUnresolved||BagMoveUnresolved||BagEmptyMoveUnresolved)||!BandageOwner||!ReferenceEquals(sentMovement,_adventureMovement)||!ReferenceEquals(sentActor,_cachedBusinessState)||op==OrdinaryBandageUseOp.Use&&!ReferenceEquals(sentState,_bandageState)||_pendingAdventureMovement is not null||_adventureMovement is not{Saved:true,Moving:false} movement||op!=OrdinaryBandageUseOp.Check&&(movement.Session!=command.MovementSession||movement.PositionRevision!=command.PositionRevision||_cachedBusinessState!.Revision!=command.ExpectedActorRevision))
   {_pending.Remove(id);_bandagePending=null;BandageShow("状态在确认期间改变，未发送");return;}
   _=transport.SendAsync(op,new OrdinaryBandageUseRequest{RequestId=id,Command=command});
  }

@@ -19,7 +19,7 @@ internal sealed partial class OrdinaryStorageService
     internal bool IsSaved=>!faulted;
     internal OrdinaryStorageService(OnlineState state,Func<StorageCaller,string?> authorize,Func<bool> saved,Action<OnlineState,Action> commit)
     {this.state=state;this.authorize=authorize;this.saved=saved;this.commit=commit;BusinessStore.Validate(state);}
-    internal void Invalidate(long owner)=>sessions.Remove(owner);
+    internal void Invalidate(long owner){sessions.Remove(owner);pocketSessions.Remove(owner);}
     internal StorageResult Open(StorageCaller c)
     {
         if(!Owner(c,out var p,out _,out var code))return Reject(code);

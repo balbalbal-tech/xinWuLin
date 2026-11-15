@@ -1,0 +1,22 @@
+# NEW portable singleton bandage disposal
+
+This is a NEW gameplay extension, not a recovered original medicine/discard implementation. It permanently removes one personally crafted, uniquely receipted recipe-2 singleton from the current bag, for zero refund/reward and no healing. It retains task 279 unlock and ordinary-owner/activity checks, and is limited to GS100/GS204. It neither splits stacks nor discards equipment, warehouse items or arbitrary products.
+
+The explicit branch in the existing NEW bandage HUD opens a separate low-permission panel. A server-supplied item is selected and then explicitly confirmed. The portable token is not a warehouse token and cannot authorize transfer, swap or equipment operations. Existing warehouse disposal behavior remains separate.
+
+The existing discard Command, Version 1 ledger, consumed-item tombstone and historical prefix bytes are unchanged. Portable and warehouse disposal share the same exact inventory conservation and discard sequence. Full current/next-root validation, revision reservations, capacity checks and handoff-unknown fault latch remain in the actual mutation path. A new persistent schema was not introduced.
+
+Unknown outcomes retain the original portable intent and retire the captured connection without automatically resending. An explicit Check uses a separate query ID and the original mutation ID/command, without borrowing a retired token. Only a validated saved current root can establish receipt absence; before reporting absence, the service retires that character's portable tokens. This applies to a portable-origin intent, not cancellation of a pending warehouse request. Rejected/conflicting queries do not clear the unresolved intent. Local Use and the two disposal entry points do not bypass each other's pending/unknown write guards.
+
+## Verification status
+
+- Shared: direct compiler exit 0, 2026-11-15 15:48:01.957980 UTC, 9.409639 seconds; 461 pinned inputs unchanged, no remaining process group, one existing CS9236 information diagnostic, no warnings/errors. Output SHA-256 `7ab934f1d8a2b3831a9156700e3413d47edf39a935d88e11e6df34a9df8557ea` was not executed.
+- Online: direct compiler exit 0, 2026-11-15 15:53:46.360161 UTC, 34.338496 seconds; 1,248 pinned inputs unchanged, no remaining process group, two existing CS9236 information diagnostics, no warnings/errors. Output SHA-256 `53ed2e8b56228abb47d9a561f5d9acaf3add2da2f34fedb69beba822ef564034` was not executed.
+- Joint Client compilation with the independent local-map-note candidate: compiler exit 0, 2026-11-15 15:57:06.954481 UTC, 67.626003 seconds; 1,873 pinned inputs unchanged, no remaining process group, 12 existing CS9258 information diagnostics, no warnings/errors. Output SHA-256 `1c3ac579cd5d106eb557c413d45f844d7951cbe2b810e2411e7ccb2ab9a0d02f` was not executed. The standalone Pocket Client graph did not run.
+- Six grouped pure wire/schema checks: compile 0 and check 0, completed 2026-11-15 15:56:32.078335 UTC in 0.982726 seconds; all six groups passed, 172 pinned inputs unchanged, both process groups empty, no diagnostics. Check output SHA-256 `c39655318c569f1f36d57044a0b07cae95b4beccf9a46cd6f58d20367210911f`. These exercise only Shared DTO/WireJson required fields, exact command/query identity, and the fixed-name maximum-item wire budget. They do not authenticate disposal or execute the client envelope, Host, Store, UI or network.
+
+Independent source reviews covered separate capabilities, exact current-owner/session/cell/cuts, retained receipt behavior, Check/unknown handling, captured transport retirement and the GS204 reply allowlist. The generic client Send family guard was already present in the first candidate; it was not a later defect repair. Actual refinements were required item fields, observation of asynchronous send failures without UI side effects, and allowing only the new reply opcode through the GS204 outbound filter.
+
+No native UI, real connection failure, actual item deletion, Store save, recovery or full gameplay run has been performed. Layout, focus and end-to-end GS204 operation remain runtime acceptance work.
+
+The included check Program can be compiled as a .NET 8 console executable with the current Shared assembly and framework references; it uses only public Shared DTO/WireJson APIs and no private files. Actual evidence above is the direct-compiler run, not a separate project/restore run.
