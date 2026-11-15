@@ -48,3 +48,15 @@ Only loopback/isolated development servers are launched. No embedded production 
 - The source's pass-through LZ4 stub does not establish the original desktop-server compression contract
 - Original protocol bytes that cannot be inferred are not invented under legacy opcode numbers
 - No claims of mobile compatibility, original gameplay balance, production readiness or binary-server compatibility without actual verification
+
+## Phase 4 implementation snapshot (2026-11-15)
+
+The phases above remain acceptance gates, not a claim that all gates have passed. The following published increments now provide concrete implementations and recorded compilation evidence; they do not establish original-server equivalence or completion of the real gameplay acceptance gates.
+
+- Ordinary practice ([8f47afe0](https://github.com/balbalbal-tech/xinWuLin/commit/8f47afe044549630291fa68aa6116ed7e7867037)): explicit NEW basic-only repeat encounters, generation-specific receipts and capped 100 EXP per practice death. The ten locations, first-round admission and subsequent five-second wait are NEW policies, not recovered natural respawning. Skill targeting and resource refill are not granted by this feature. See [scope and evidence](../qa/ordinary-practice-20261115/README.md).
+- Headgear ([40ee4224](https://github.com/balbalbal-tech/xinWuLin/commit/40ee42240f825696ecffc76c11fcf3a263ef068a)): finite ordinary-owner equipment authority and a NEW +5 attack input are implemented. Original item metadata is not proof of a restored player-defense formula or damage reduction. See [feature boundaries](new-headgear-focus-20261114/README.md).
+- NPC continuation history ([652e0152](https://github.com/balbalbal-tech/xinWuLin/commit/652e0152a0b665444b9b584ae739c7aeb87829a7)) and its explicit HUD selection ([8a21c1a0](https://github.com/balbalbal-tech/xinWuLin/commit/8a21c1a038f60af85cf228e7f88af8a0fb103c82)) provide read-only projections of confirmed task receipts. These displays do not grant task acceptance/completion, establish missing original NPC dispatch, or prove every displayed task is currently playable.
+- World-map local waypoint markers ([b1db7904](https://github.com/balbalbal-tech/xinWuLin/commit/b1db7904e1bad5c37fc45e7e756763fcbf69a5f4)) and explicit coordinate-list copying ([bcec64ed](https://github.com/balbalbal-tech/xinWuLin/commit/bcec64edc6fc3a3c9cd2e0895b183359950c17cf)) are local presentation/convenience features. They do not introduce automatic navigation, persistent routes or new travel permission. See [marker limits](qa/world-map-waypoint-markers/README.md) and [copy limits](qa/world-map-waypoint-copy/README.md).
+
+For these increments, compilation and the specific bounded checks recorded by each feature must remain distinct from actual Godot layout/input, real network/save/reconnect behavior and a complete fresh-character playthrough. Those broader checks were not performed by this snapshot update. Historical test results elsewhere are not reclassified as fresh acceptance evidence, and unfinished original-source or world-admission dependencies remain separate work.
+
