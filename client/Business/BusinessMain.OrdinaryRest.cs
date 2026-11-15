@@ -14,8 +14,17 @@ public partial class BusinessMain
         if(_pending.ContainsKey(id))return;
         _pendingOrdinaryCrafting=new(id,op,_connectionGeneration,_authenticationGeneration,_selected,request.Generation,request,Time.GetTicksMsec());
         _pending.Add(id,new(op,_connectionGeneration,_authenticationGeneration,_selected));
+        var pending=_pendingOrdinaryCrafting;var transport=_connection;
+        int receiveGeneration=transport.CaptureReceiveLease().Generation;
+        var tracked=_pending[id];
         _craftingNotice="正在重试原休息请求，不创建新请求…";RefreshOrdinaryCrafting();
-        SendRestWire(_pendingOrdinaryCrafting!);
+        // Refresh may retire this owner or install a different pending request.
+        // Only the captured original command can cross this explicit retry boundary.
+        if(pending is null||!ReferenceEquals(pending,_pendingOrdinaryCrafting)||!ReferenceEquals(transport,_connection)||
+            !transport.Connected||transport.CaptureReceiveLease().Generation!=receiveGeneration||!CraftingCurrent(pending)||
+            !_pending.TryGetValue(id,out var current)||!ReferenceEquals(current,tracked)||
+            !Match(id,op,out var matched)||!ReferenceEquals(matched,tracked)||matched.Character!=pending.Character)return;
+        SendRestWire(pending);
     }
     private void SendRestWire(CraftingPending pending)
     {
