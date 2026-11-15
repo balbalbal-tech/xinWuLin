@@ -19,6 +19,7 @@ public sealed class NpcEconomy
 public sealed record LearningActorSeed(long Id,int Generation,int Level,int Map,IReadOnlyList<LifeSkill> Skills,int X=1607,int Y=2970,NpcEconomy? Economy=null,ActorTravelState? Travel=null);
 public sealed class LearningActor
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NpcCashHistory? CashHistory {get;set;}
     [JsonRequired] public long Id {get;set;}
     [JsonRequired] public int Generation {get;set;}
     [JsonRequired] public int Level {get;set;}
@@ -84,6 +85,7 @@ public sealed class NpcLearningService : IDisposable
     private readonly Dictionary<int,HashSet<long>> _worldMembers=[];
     private readonly Dictionary<long,Session> _sessions=[];
     private Session? _active;
+    private string? _cashEntry;
     private bool _disposed,_dirty;
     internal Action<DialogHostCall>? BeforeHostCall {get;set;}
     internal Action? BeforeSave {get;set;}
@@ -400,9 +402,9 @@ public sealed class NpcLearningService : IDisposable
     }
     private LearningResult Invoke(Session session,string entry)
     {
-        _active=session;_dirty=true;LuaResult result;
+        _active=session;_cashEntry=entry;_dirty=true;LuaResult result;
         try{result=TransferChoices.TryGetValue(entry,out var destination)?session.Vm.RunTransfer(session.Actor.Id,destination.Map,destination.X,destination.Y):session.Vm.RunDialog(session.Actor.Id,entry);}
-        finally{_active=null;}
+        finally{_active=null;_cashEntry=null;}
         string? host=session.Vm.LastHostError;DialogueView? view=result.Success?CopyView(session.View):null;
         if(!result.Success || session.View is null)CloseSession(session.Actor.Id);
         try{Save();return new(result.Success,true,result.Error,host,view);}
@@ -436,7 +438,9 @@ public sealed class NpcLearningService : IDisposable
             case 27:
                 if(call.A<=0)throw new InvalidOperationException("invalid_payment");
                 NpcEconomy payment=RequireCash(player);if(payment.Cash!.Value<call.A)return DialogHostReply.Integer(0);
-                long paymentRevision=NextRevision(player);payment.Cash-=call.A;Changed(player,session,paymentRevision);Emit(player.Id,"cash",[],[],value:-call.A);return DialogHostReply.Integer(1);
+                var paymentReceipt=PrepareCashReceipt(player,-call.A);
+                long paymentRevision=NextRevision(player);payment.Cash-=call.A;Changed(player,session,paymentRevision);
+                if(paymentReceipt is not null)player.CashHistory!.Receipts.Add(paymentReceipt);Emit(player.Id,"cash",[],[],value:-call.A);return DialogHostReply.Integer(1);
             case 28:
                 CheckSkillRequest(call.A,call.B);LifeSkill current=RequireSkill(player);
                 if(call.C!=99||current.Level>99)throw new InvalidOperationException("unsupported_skill_maximum");
@@ -469,8 +473,10 @@ public sealed class NpcLearningService : IDisposable
                 Emit(player.Id,"skill-forgotten",[],[],3,recipes:removed);return DialogHostReply.Integer(1);
             case 35:
                 if(call.A<=0)throw new InvalidOperationException("invalid_refund");NpcEconomy refund=RequireCash(player);
+                var refundReceipt=PrepareCashReceipt(player,call.A);
                 long refunded=checked(refund.Cash!.Value+call.A),refundRevision=NextRevision(player);
-                refund.Cash=refunded;Changed(player,session,refundRevision);Emit(player.Id,"cash",[],[],value:call.A);return DialogHostReply.Integer(1);
+                refund.Cash=refunded;Changed(player,session,refundRevision);
+                if(refundReceipt is not null)player.CashHistory!.Receipts.Add(refundReceipt);Emit(player.Id,"cash",[],[],value:call.A);return DialogHostReply.Integer(1);
             case 36:
                 RequireTravel(player);session.Options.Clear();session.View=null;session.InteractionCleaned=true;
                 Emit(player.Id,"interaction-cleared",[],[]);return DialogHostReply.Nil; // VM remains borrowed until Invoke returns.
@@ -527,13 +533,33 @@ public sealed class NpcLearningService : IDisposable
     private static ActorTravelState? OwnTravel(ActorTravelState? t)=>t is null?null:new(){FightState=t.FightState,PartyId=t.PartyId,InteractionDomain=t.InteractionDomain};
     private static NpcEconomy RequireCash(LearningActor player)=>player.Economy?.Cash is null?throw new InvalidOperationException("cash_state_unknown"):player.Economy;
     private static LifeSkill RequireSkill(LearningActor player)=>player.Skills.TryGetValue(3,out LifeSkill? value)?value:throw new InvalidOperationException("required_skill_missing");
+    private NpcCashReceipt? PrepareCashReceipt(LearningActor player,long delta)
+    {
+        if(player.CashHistory is not{} history)return null; // Preserve old/default behavior byte-for-byte.
+        var receipt=NpcCashLedger.Prepare(history,player.Id,player.Generation,player.Revision,
+            RequireCash(player).Cash!.Value,delta,_state.NextSequence,_cashEntry??"",Hash(Encoding.UTF8.GetBytes((_active?.Id??"")+":"+(_active?.Revision??0).ToString(CultureInfo.InvariantCulture)+":"+(_cashEntry??""))));
+        // The existing event and ledger share the actor's next save, never a
+        // separately committed append. Check all bounded event constraints first.
+        var e=new LearningEvent(_state.NextSequence,player.Id,"cash","",[],Value:delta);
+        if(_state.Events.Count>=EventWindow||EventBytes(e)>MaximumEventBytes)
+            throw new InvalidOperationException("npc_cash_event_reservation");
+        return receipt;
+    }
     private static long NextRevision(LearningActor player)=>checked(player.Revision+1);
     private static void Changed(LearningActor player,Session session,long next){player.Revision=next;session.ActorRevision=next;}
     private string? EntryAdmission(LearningActor player,string entry)
     {
         int changes=TransferChoices.ContainsKey(entry)?3:entry switch{"LearnYes"=>1,"update_max_skill_level_ensure"=>2,"forget_now"=>3,"server-position"=>1,_=>0};
         if(player.Revision>long.MaxValue-changes)return "revision_admission_refused";
-        if(ActorDataBytes(_state)>MaximumActorDataBytes-ActorGrowthReserveBytes)return "actor_data_budget_exceeded";
+        int cashReserve=0;
+        if(player.CashHistory is{} history&&NpcCashLedger.EntryChangesCash(entry))
+        {
+            NpcCashLedger.Validate(history,player.Id,player.Generation,player.Revision);
+            if(!NpcCashLedger.HasEntryRoom(history))return "npc_cash_history_capacity";
+            cashReserve=NpcCashLedger.ReservedBytesPerEntry;
+            history.Receipts.EnsureCapacity(history.Receipts.Count+2);
+        }
+        if(ActorDataBytes(_state)>MaximumActorDataBytes-ActorGrowthReserveBytes-cashReserve)return "actor_data_budget_exceeded";
         if(IsTransfer(entry)&&PartyDataBytes(_state)>MaximumPartyDataBytes-PartyGrowthReserveBytes)return "party_data_budget_exceeded";
         return null;
     }
@@ -665,6 +691,7 @@ public sealed class NpcLearningService : IDisposable
         foreach(var pair in state.Actors)
         {
             LearningActor a=pair.Value;
+            if(a?.CashHistory is{} history)NpcCashLedger.Validate(history,a.Id,a.Generation,a.Revision);
             if(a is null||a.Id!=pair.Key||a.Id<=0||a.Generation<=0||a.Level<1||a.Map<=0||a.Revision<1||a.Potential is <0 or >int.MaxValue||a.Skills is null||a.Skills.Count>7)throw new InvalidDataException("learning_actor_state");
             foreach(var skill in a.Skills)if(skill.Value is null||skill.Key!=skill.Value.Id||skill.Key is <1 or >7||skill.Value.Level is <1 or >99||skill.Value.Maximum<skill.Value.Level||skill.Value.Maximum>99)throw new InvalidDataException("learning_skill_state");
             if(a.Economy is NpcEconomy e && (e.Cash is <0 || e.Skill3Recipes is {Count:>256} || (e.Skill3Recipes is not null && (e.Skill3Recipes.Any(id=>id<=0)||e.Skill3Recipes.Distinct().Count()!=e.Skill3Recipes.Count||(!a.Skills.ContainsKey(3)&&e.Skill3Recipes.Count!=0)))))throw new InvalidDataException("npc_economy_state");
@@ -688,6 +715,22 @@ public sealed class NpcLearningService : IDisposable
             if(Convert.FromBase64String(e.TextBase64).Length>4096||e.ChoicesBase64.Any(x=>Convert.FromBase64String(x).Length>4096))throw new InvalidDataException("learning_event_size");
         }
         if(state.NextSequence!=sequence+1)throw new InvalidDataException("learning_event_sequence");
+        foreach(var a in state.Actors.Values)
+            if(a.CashHistory is{} history)
+            {
+                if(history.FirstEventSequence>state.NextSequence)throw new InvalidDataException("npc_cash_anchor_event");
+                foreach(var e in state.Events.Where(e=>e.Player==a.Id&&e.Kind=="cash"&&e.Sequence>=history.FirstEventSequence))
+                    if(history.Receipts.Count(r=>r.Change.EventSequence==e.Sequence)!=1)
+                        throw new InvalidDataException("npc_cash_event_missing_receipt");
+                foreach(var r in history.Receipts)
+                {
+                    if(r.Change.EventSequence>=state.NextSequence)throw new InvalidDataException("npc_cash_future_event");
+                    if(r.Change.EventSequence<state.FirstRetainedSequence)continue; // Ledger survives ordinary event archiving.
+                    var e=state.Events[checked((int)(r.Change.EventSequence-state.FirstRetainedSequence))];
+                    if(e.Player!=a.Id||e.Kind!="cash"||e.Value!=r.Change.Delta)
+                        throw new InvalidDataException("npc_cash_event_identity");
+                }
+            }
         // NEW persisted bounds: <=2 MiB exact root-formatted actor section plus
         // <=128 * 24 KiB events and small metadata remain below the 8 MiB reader.
         // 512 actor bytes are reserved before every effectful entry; the pinned
