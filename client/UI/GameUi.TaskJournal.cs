@@ -10,6 +10,16 @@ public partial class GameUi
     public event Action<StarterStoryState,int,string>? StarterJournalTalkRequested;
     private readonly OrdinaryTaskJournalFilter _journalFilter=new();
     private OptionButton? _journalFilterChoice;
+    private readonly OrdinaryJournalSearch _journalSearch = new();
+    private LineEdit? _journalSearchBox;
+    private LineEdit.TextChangedEventHandler? _journalSearchHandler;
+    private void ClearTaskJournalSearch()
+    {
+        ++_journalRenderEpoch; _journalSearch.Clear();
+        var box=_journalSearchBox; var handler=_journalSearchHandler;
+        _journalSearchBox=null; _journalSearchHandler=null;
+        if(box is not null && GodotObject.IsInstanceValid(box) && handler is not null)box.TextChanged-=handler;
+    }
     private uint _journalOwner;
     private int _journalGeneration, _journalSelected;
     private long _journalRenderEpoch, _journalHistoryRevision;
@@ -18,6 +28,8 @@ public partial class GameUi
     private OptionButton.ItemSelectedEventHandler? _journalHistoryFilterAction;
     private readonly List<(Button Button, Action Action)> _journalHistoryButtons = [];
     public int TaskJournalHistoryRowCount { get; private set; }
+    public int TaskJournalVisibleRowCount { get; private set; }
+    public int TaskJournalVisibleHistoryRowCount { get; private set; }
     private Button? _journalNavigateButton;
     private Action? _journalNavigateAction, _journalStatusLayoutAction;
     private Label? _journalStatusLabel;
@@ -27,9 +39,12 @@ public partial class GameUi
         var label = _journalStatusLabel; var layout = _journalStatusLayoutAction;
         var historyFilter = _journalHistoryFilterChoice; var historyAction = _journalHistoryFilterAction;
         var historyButtons = _journalHistoryButtons.ToArray();
+        var searchBox = _journalSearchBox; var searchHandler = _journalSearchHandler;
+        _journalSearchBox = null; _journalSearchHandler = null;
         _journalHistoryFilterChoice = null; _journalHistoryFilterAction = null; _journalHistoryButtons.Clear();
         // Publish retirement before any control setter can synchronously rebuild the journal.
         _journalNavigateButton = null; _journalNavigateAction = _journalStatusLayoutAction = null; _journalStatusLabel = null;
+        if(searchBox is not null && GodotObject.IsInstanceValid(searchBox) && searchHandler is not null)searchBox.TextChanged-=searchHandler;
         if (historyFilter is not null && GodotObject.IsInstanceValid(historyFilter) && historyAction is not null) historyFilter.ItemSelected -= historyAction;
         foreach (var old in historyButtons)
             if (GodotObject.IsInstanceValid(old.Button)) old.Button.Pressed -= old.Action;
@@ -59,7 +74,8 @@ public partial class GameUi
     private bool ResetTaskJournal()
     {
         long epoch = ++_journalRenderEpoch;
-        _journalFilter.Reset(); _journalHistorySelected = _journalHistoryPhase = 0; _journalHistoryRevision = 0; TaskJournalHistoryRowCount = 0; _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0;
+        _journalSearch.Clear();
+        _journalFilter.Reset(); _journalHistorySelected = _journalHistoryPhase = 0; _journalHistoryRevision = 0; TaskJournalHistoryRowCount = TaskJournalVisibleRowCount = TaskJournalVisibleHistoryRowCount = 0; _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0;
         return RetireJournalNavigation(epoch);
     }
     public void ShowTaskJournalNavigationPending()
@@ -75,10 +91,12 @@ public partial class GameUi
         _journalOwner = state.CharacterId; _journalGeneration = state.Generation;
         if (_journalHistoryRevision != state.Revision) { _journalHistorySelected = 0; _journalHistoryRevision = state.Revision; }
         _journalSelected = _journalFilter.Select(state);
-        var historyRows = TaskJournalModel.ContinuationRows(state, _journalHistoryPhase);
-        TaskJournalHistoryRowCount = historyRows.Count;
+        var historyRows = TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Where(r=>_journalSearch.Matches(r.TaskId,"历史·"+r.TaskId)).ToArray();
+        TaskJournalHistoryRowCount = TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Count;
+        TaskJournalVisibleHistoryRowCount = historyRows.Length;
         if (!historyRows.Any(r => r.TaskId == _journalHistorySelected)) _journalHistorySelected = 0;
-        var tasks = _journalFilter.Rows(state); TaskJournalRowCount = tasks.Count;
+        var tasks = _journalFilter.Rows(state).Where(t=>_journalSearch.Matches(t.TaskId,t.Name)).ToArray(); TaskJournalRowCount = _journalFilter.Rows(state).Count; TaskJournalVisibleRowCount = tasks.Length;
+        if(!tasks.Any(t=>t.TaskId==_journalSelected))_journalSelected=0;
         long epoch = ++_journalRenderEpoch;
         if (!RetireJournalNavigation(epoch)) return;
         if (WantedEnvelopeProbeOnly) return;
@@ -110,6 +128,21 @@ public partial class GameUi
                 ShowTaskJournal(state, npcs, true, actorName, gender);
             };
             _journalHistoryFilterAction = historyFilterAction; historyFilter.ItemSelected += historyFilterAction;
+            var search=new LineEdit{Name="TaskJournalLocalSearch",Position=new Vector2(16,48),CustomMinimumSize=new Vector2(476,32),MaxLength=64,
+                PlaceholderText="本地标题或 #任务ID；不判断资格",Text=_journalSearch.Text,TooltipText="只筛选本次已确认记录；后继无原始标题，仅按显示标记或#ID查找"};
+            p.AddChild(search);_journalSearchBox=search;
+            LineEdit.TextChangedEventHandler searchHandler=text=>{
+                if(epoch!=_journalRenderEpoch||_section!="starter-journal"||_starterBusy||!ReferenceEquals(search,_journalSearchBox)||
+                    _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||_journalHistoryRevision!=state.Revision)return;
+                if(!_journalSearch.Set(text))return;
+                string query=_journalSearch.Text;int caret=search.CaretColumn;
+                ShowTaskJournal(state,npcs,true,actorName,gender);
+                var current=_journalSearchBox;
+                bool Owns()=>_section=="starter-journal"&&_journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&_journalHistoryRevision==state.Revision&&
+                    _journalSearch.Text==query&&ReferenceEquals(current,_journalSearchBox)&&current is not null&&GodotObject.IsInstanceValid(current)&&!current.IsQueuedForDeletion();
+                if(!Owns())return;current!.GrabFocus();if(!Owns())return;current.CaretColumn=Math.Min(caret,current.Text.Length);
+            };
+            _journalSearchHandler=searchHandler;search.TextChanged+=searchHandler;
             p.SetVisible("$recommendQuest", false); p.SetVisible("$questInfo", true);
             p.SetVisible("$giveUpBtn", false); p.SetVisible("$questRewardGrid?", false);
             if (p.Object("$questListTable?") is { } table && p.GridTemplate(table) is { } group)
@@ -127,10 +160,12 @@ public partial class GameUi
                     button.Pressed += () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; if(!_journalFilter.Choose(state,task.TaskId))return; _journalSelected = task.TaskId; _journalHistorySelected = 0; ShowTaskJournal(state, npcs, true, actorName, gender); };
                 }
             }
-            if (_quest283Ui is { } quest && quest.CharacterId == state.CharacterId && quest.Generation == state.Generation && quest.PlayerRevision == state.Revision && _journalFilter.Includes(quest.Task))
+            if (_quest283Ui is {} countedQuest && countedQuest.CharacterId == state.CharacterId && countedQuest.Generation == state.Generation &&
+                countedQuest.PlayerRevision == state.Revision && _journalFilter.Includes(countedQuest.Task)) TaskJournalRowCount++;
+            if (_quest283Ui is { } quest && quest.CharacterId == state.CharacterId && quest.Generation == state.Generation && quest.PlayerRevision == state.Revision && _journalFilter.Includes(quest.Task) && _journalSearch.Matches(quest.Task.TaskId,quest.Task.Name))
             {
                 var row = p.CloneSubtree(template, grid); row.Position = template.Position + new Vector2(0, i++ * cell.Y);
-                TextIn(row, "$name", quest.Task.Name); VisibleIn(row, "$SelectOnObj", false); TaskJournalRowCount++;
+                TextIn(row, "$name", quest.Task.Name); VisibleIn(row, "$SelectOnObj", false); TaskJournalVisibleRowCount++;
                 if (FirstButton(row) is { } button)
                 {
                     button.Name = "TaskJournalRow_283"; button.TooltipText = TaskJournalModel.Status(quest.Task);
@@ -148,7 +183,7 @@ public partial class GameUi
                     Action historyAction = () => {
                         if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy ||
                             _journalOwner != state.CharacterId || _journalGeneration != state.Generation || _journalHistoryRevision != state.Revision ||
-                            !TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Any(r => r.TaskId == history.TaskId)) return;
+                            !TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Any(r => r.TaskId == history.TaskId && _journalSearch.Matches(r.TaskId,"历史·"+r.TaskId))) return;
                         _journalHistorySelected = history.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender);
                     };
                     _journalHistoryButtons.Add((button, historyAction)); button.Pressed += historyAction;
@@ -199,8 +234,8 @@ public partial class GameUi
             {
                 // No synthetic task selection or authority: only the separately confirmed history.
                 p.SetText("$questName", ""); p.SetText("$questStatus", ""); p.SetText("$questDesc", "");
-                p.SetText("$chequeReward", _journalHistoryPhase != 0 && OrdinaryContinuationJournalRules.Valid(state) && state.ContinuationJournal is { Rows.Count: > 0 }
-                    ? historyRows.Count == 0 ? "当前历史筛选无匹配；不判断任务资格。" : "请选择上方匹配的只读历史记录查看详情；不判断任务资格。"
+                p.SetText("$chequeReward", (_journalHistoryPhase != 0 || _journalSearch.Text.Length > 0) && OrdinaryContinuationJournalRules.Valid(state) && state.ContinuationJournal is { Rows.Count: > 0 }
+                    ? historyRows.Length == 0 ? "当前本地搜索/历史筛选无匹配；不判断任务资格。" : "请选择上方匹配的只读历史记录查看详情；不判断任务资格。"
                     : TaskJournalModel.ContinuationRecords(state));
                 if (p.Component<Button>("$questStatus") is {} emptyNavigate)
                 { emptyNavigate.Disabled = true; emptyNavigate.MouseFilter = Control.MouseFilterEnum.Ignore; emptyNavigate.FocusMode = Control.FocusModeEnum.None; }

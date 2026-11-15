@@ -313,13 +313,16 @@ public partial class GameUi
         if (_starterRendering || _section is not ("starter-npc" or "starter-inventory" or "starter-journal")) return;
         // Clear the local identity before notifying the controller; its local
         // close may reenter CloseModal without recursively requesting a close.
+        if (_section == "starter-journal") ClearTaskJournalSearch();
         _starterRendering = true;
         try { RetireStarterBagKeyboard();_starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
         finally { _starterRendering = false; }
     }
     public void CloseStarterStoryLocally()
     {
-        bool wasRendering = _starterRendering; _starterRendering = true;
+        bool wasRendering = _starterRendering;
+        if (_section == "starter-journal" && !wasRendering) ClearTaskJournalSearch();
+        _starterRendering = true;
         try
         {
             if (_section is "starter-npc" or "starter-inventory" or "starter-journal") CloseModal();
