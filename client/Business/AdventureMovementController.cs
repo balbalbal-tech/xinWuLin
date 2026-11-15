@@ -190,7 +190,7 @@ public partial class BusinessMain
         if (!_inAdventure || _ui.Page != "adventure") return false;
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
         { LeaveCharacter(); GetViewport().SetInputAsHandled(); return true; }
-        if (e is InputEventKey { Pressed: true, Keycode: Key.Space } && !_ui.TextFocused)
+        if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Space } && !_ui.TextFocused)
         { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }
         if (e is not InputEventMouseButton mouse || mouse.ButtonIndex != MouseButton.Left) return false;
         if (!AdventureGameplayReady || !_adventure.IsReady || _ui.ModalOpen || _ui.TextFocused || SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position))
