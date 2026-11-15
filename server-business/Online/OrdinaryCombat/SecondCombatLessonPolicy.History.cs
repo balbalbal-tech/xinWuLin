@@ -32,17 +32,17 @@ internal static partial class SecondCombatLessonPolicy
     // Independent historical replay establishes that the capture was valid. These
     // reciprocal fences additionally establish that it is THIS current history's
     // prefix, rather than a different independently valid branch with new hashes.
-    private static void ValidatePlayerHistory(StoredAdventurePlayer p,StoredAdventurePlayer old,LearningActor actor,
-        StoredActiveSkillOwner owner,StoredOrdinaryCombatLesson lesson)
+    internal static void ValidatePlayerHistory(StoredAdventurePlayer p,StoredAdventurePlayer old,LearningActor actor,
+        StoredActiveSkillOwner owner,long learnedUnixMs)
     {
-        Quest283Transactions.Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,old,actor.Revision,lesson.LearnedUnixMs);
-        HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,old,actor.Revision,lesson.LearnedUnixMs);
+        Quest283Transactions.Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,old,actor.Revision,learnedUnixMs);
+        HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);
         Quest283Transactions.Quest283SkillCompatibility.RequireExperienceFromPrefix(p,old);
         long revision=old.Revision;
         Require(p.RestCreation==old.RestCreation,"rest_creation_prefix");
-        Require(LatestRecordedTime(old,owner)<=lesson.LearnedUnixMs,"prefix_clock_fence");
+        Require(LatestRecordedTime(old,owner)<=learnedUnixMs,"prefix_clock_fence");
         Require(Hash(p.CityTour)==Hash(old.CityTour)&&Hash(p.StarterTraining)==Hash(old.StarterTraining)&&
-            FactionTravel.FactionTravelPolicy.RetainsHistory(p,old,actor.Revision,lesson.LearnedUnixMs)&&
+            FactionTravel.FactionTravelPolicy.RetainsHistory(p,old,actor.Revision,learnedUnixMs)&&
             p.Inventory.NextInstanceId>=old.Inventory.NextInstanceId,"player_source_prefix");
         var growth=old.OrdinaryGrowth?.Receipts;
         Require(growth is null||growth.All(x=>x.Timer.Completed),"prefix_growth_pending");
@@ -61,7 +61,7 @@ internal static partial class SecondCombatLessonPolicy
             Prefix(p.OrdinaryGrowth.Receipts,previousGrowth.Receipts,"growth_receipt_prefix");
         }
         foreach(var receipt in (p.OrdinaryGrowth?.Receipts??[]).Skip(growth?.Count??0))
-            Require(receipt.ExpectedPlayerRevision>revision&&receipt.ExpectedActorRevision>actor.Revision&&receipt.AcceptedUnixMs>=lesson.LearnedUnixMs,"growth_after_lesson");
+            Require(receipt.ExpectedPlayerRevision>revision&&receipt.ExpectedActorRevision>actor.Revision&&receipt.AcceptedUnixMs>=learnedUnixMs,"growth_after_lesson");
         if(old.OrdinaryCrafting is{} previousCraft)
         {
             Require(previousCraft.Receipts.All(x=>x.Status!="pending")&&(previousCraft.RestReceipts??[]).All(x=>x.Status!="pending")&&p.OrdinaryCrafting is not null,"craft_owner_prefix");
@@ -73,9 +73,9 @@ internal static partial class SecondCombatLessonPolicy
         else if(p.OrdinaryCrafting is{} newCraft)
             Require(newCraft.AdoptionPlayerRevision>revision&&newCraft.AdoptionActorRevision>actor.Revision,"craft_adoption_after_lesson");
         foreach(var receipt in (p.OrdinaryCrafting?.Receipts??[]).Skip(old.OrdinaryCrafting?.Receipts.Count??0))
-            Require(receipt.ExpectedPlayerRevision>revision&&receipt.ExpectedActorRevision>actor.Revision&&receipt.StartedUnixMs>=lesson.LearnedUnixMs,"craft_after_lesson");
+            Require(receipt.ExpectedPlayerRevision>revision&&receipt.ExpectedActorRevision>actor.Revision&&receipt.StartedUnixMs>=learnedUnixMs,"craft_after_lesson");
         foreach(var rest in (p.OrdinaryCrafting?.RestReceipts??[]).Skip(old.OrdinaryCrafting?.RestReceipts?.Count??0))
-            Require(rest.Start.PlayerRevision>revision&&rest.Start.ActorRevision>actor.Revision&&rest.StartedUtcMs>=lesson.LearnedUnixMs,"rest_after_lesson");
+            Require(rest.Start.PlayerRevision>revision&&rest.Start.ActorRevision>actor.Revision&&rest.StartedUtcMs>=learnedUnixMs,"rest_after_lesson");
         if(old.OrdinaryStorage is{} previousStorage)
         {
             Require(p.OrdinaryStorage is not null,"storage_owner_prefix");
@@ -90,7 +90,7 @@ internal static partial class SecondCombatLessonPolicy
         else if(p.HeadgearUse is{} hat)Require(hat.ExpectedPlayerRevision>revision&&hat.ExpectedActorRevision>actor.Revision,"headgear_after_lesson");
         if(old.OrdinaryProgression is not null)Require(Hash(p.OrdinaryProgression)==Hash(old.OrdinaryProgression),"progression_prefix");
         else if(p.OrdinaryProgression is{} progression)
-            Require(progression.ExpectedPlayerRevision>revision&&progression.ExpectedActorRevision>actor.Revision&&progression.AcceptedUnixMs>=lesson.LearnedUnixMs,"progression_after_lesson");
+            Require(progression.ExpectedPlayerRevision>revision&&progression.ExpectedActorRevision>actor.Revision&&progression.AcceptedUnixMs>=learnedUnixMs,"progression_after_lesson");
         ValidateTownHistory(p,old);
         var previous=old.NoviceHunting;
         if(previous is not null)
@@ -122,12 +122,12 @@ internal static partial class SecondCombatLessonPolicy
         {
             foreach(var x in novice.Acceptances.Where(x=>previous?.Acceptances.ContainsKey(x.Key)!=true))Require(x.Value>revision,"novice_acceptance_after_lesson");
             foreach(var x in novice.Completions.Where(x=>previous?.Completions.ContainsKey(x.Key)!=true))Require(x.Value.Revision>revision,"novice_completion_after_lesson");
-            foreach(var x in novice.Hits.Skip(previous?.Hits.Count??0))Require(x.Revision>revision&&x.UnixMs>=lesson.LearnedUnixMs,"novice_hit_after_lesson");
+            foreach(var x in novice.Hits.Skip(previous?.Hits.Count??0))Require(x.Revision>revision&&x.UnixMs>=learnedUnixMs,"novice_hit_after_lesson");
             if(novice.Combat is{} live)
             {
                 if(previous?.Combat is null)Require(live.PromotionRevision>revision&&live.PrefixPlayer.Revision>revision,"live_promotion_after_lesson");
                 foreach(var x in live.Receipts.Skip(previous?.Combat?.Receipts.Count??0))
-                    Require(x.Revisions.PlayerBefore>revision&&x.Revisions.ActorBefore>actor.Revision&&x.Revisions.ActiveBefore>owner.Revision&&x.UnixMs>=lesson.LearnedUnixMs,"live_receipt_after_lesson");
+                    Require(x.Revisions.PlayerBefore>revision&&x.Revisions.ActorBefore>actor.Revision&&x.Revisions.ActiveBefore>owner.Revision&&x.UnixMs>=learnedUnixMs,"live_receipt_after_lesson");
             }
         }
     }

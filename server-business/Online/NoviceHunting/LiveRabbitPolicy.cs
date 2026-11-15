@@ -182,7 +182,7 @@ internal static class LiveRabbitPolicy
         Require(s.Whole!.Casts.Any(c => ReferenceEquals(c, cast)) && cast.Slots.Any(x => ReferenceEquals(x, slot)) &&
             cast.Status == "pending" && slot.Status == "pending" && s.PendingCastId == cast.CastId &&
             cast.Intent.RabbitTarget == Reference(p, localId) && cast.Intent.TargetId == localId && cast.Intent.TargetGeneration == 1 &&
-            PlayableSkillRegistry.Owned(s,cast.Intent.SkillId,1) && cast.Intent.SkillLevel == 1 && cast.Intent.CasterGeneration == p.CharacterGeneration &&
+            PlayableSkillRegistry.Owned(s,cast.Intent.SkillId,cast.Intent.SkillLevel) && cast.Intent.SkillLevel == OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(s,cast.Intent.SkillId,cast.Intent.CastSequence) && cast.Intent.CasterGeneration == p.CharacterGeneration &&
             cast.CasterPosition == p.Position && cast.Intent.CastSequence == s.LastCastSequence &&
             cast.CastId == $"{cast.Intent.SkillId}-{id}-{p.CharacterGeneration}-{cast.Intent.CastSequence}" &&
             cast.Intent.PositionRevision + 1 <= p.Revision && cast.Intent.ExpectedRevision + 1 <= s.Revision &&
@@ -196,13 +196,13 @@ internal static class LiveRabbitPolicy
             cast.Slots.Single(x => x.Slot == 1).Status == "resolved", "skill_stage_order");
         var auth = new RabbitCastAuthorization(ReceiptReference(p, a, localId), cast.CastId, cast.Intent.CastSequence,
             cast.AcceptedMs, checked(cast.Intent.PositionRevision + 1), cast.RabbitAdmissionActorRevision, checked(cast.Intent.ExpectedRevision + 1));
-        var sub = slot.Slot == 3 ? LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(cast.Intent.SkillId), 1), RabbitCombatPolicy.Profile, s.Whole.ByteSeed) : null;
-        var row = PlayableSkillRegistry.Row(sub?.SelectedSkill ?? cast.Intent.SkillId, 1);
+        var sub = slot.Slot == 3 ? LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(cast.Intent.SkillId), cast.Intent.SkillLevel), RabbitCombatPolicy.Profile, s.Whole.ByteSeed) : null;
+        var row = PlayableSkillRegistry.Row(sub?.SelectedSkill ?? cast.Intent.SkillId, cast.Intent.SkillLevel);
         OrdinaryHeadgearDamage.ValidateCast(state,id,s,cast);
         var impact = LuohanSource.Resolve(row, OrdinaryHeadgearDamage.Profile(RabbitCombatPolicy.Profile,cast.HeadgearFocus), p.NoviceHunting.Rabbits.Single(r => r.Id == localId).Hp, s.Whole.ProbabilitySeed);
         var source = new RabbitSourceReceipt(auth, slot.Slot, slot.DueMs, row, sub, impact);
         var receipt = ApplyDamage(p, a, s, localId, now, impact.Damage?.Damage ?? 0, source,cast.HeadgearFocus);
-        slot.ResolvedMs = now; slot.Status = "resolved"; slot.StageSkill = row.SkillId; slot.DispatchLevel = 1;
+        slot.ResolvedMs = now; slot.Status = "resolved"; slot.StageSkill = row.SkillId; slot.DispatchLevel = cast.Intent.SkillLevel;
         slot.Source = row; slot.Sub = sub; slot.Impact = impact;
         s.Whole.ProbabilitySeed = impact.SeedAfter; if (sub is not null) s.Whole.ByteSeed = sub.SeedAfter;
         return receipt;
@@ -324,9 +324,9 @@ internal static class LiveRabbitPolicy
                 else
                 {
                     Require(roots.TryGetValue(source.Cast.CastId, out var root) && root.Cast == source.Cast && children.Add(source.Cast.CastId) && source.Selection is not null, "skill_child");
-                    Require(source.Selection == LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill), 1), RabbitCombatPolicy.Profile, source.Selection.SeedBefore), "skill_selection");
+                    Require(source.Selection == LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill), OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(p.Ordinary35Upgrade,rootSkill,source.Cast.Sequence)), RabbitCombatPolicy.Profile, source.Selection.SeedBefore), "skill_selection");
                 }
-                var row = PlayableSkillRegistry.Row(source.Selection?.SelectedSkill ?? rootSkill, 1);
+                var row = PlayableSkillRegistry.Row(source.Selection?.SelectedSkill ?? rootSkill, OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(p.Ordinary35Upgrade,rootSkill,source.Cast.Sequence));
                 OrdinaryHeadgearDamage.ValidateCut(p,r.HeadgearFocus,source.Cast.AdmissionActorRevision-1,source.Cast.AdmissionPlayerRevision-1,source.Cast.AcceptedMs);
                 var impact = LuohanSource.Resolve(row, OrdinaryHeadgearDamage.Profile(RabbitCombatPolicy.Profile,r.HeadgearFocus), hp[target.LocalId], source.Impact.SeedBefore);
                 Require(source.Row == row && source.Impact == impact, "skill_source_replay");
@@ -369,6 +369,8 @@ internal static class LiveRabbitPolicy
     private static void ValidateExperience(StoredAdventurePlayer p, StoredLiveRabbitCombat c)
     {
         var changes = new List<(long Revision, long? Before, long? After, long Cost)>();
+        if(p.Ordinary35Upgrade is{} upgrade&&upgrade.ExpectedPlayerRevision>=c.PrefixPlayer.Revision)
+            changes.Add((checked(upgrade.ExpectedPlayerRevision+1),upgrade.ExperienceBefore,upgrade.ExperienceAfter,0));
         foreach (var r in c.Receipts) changes.Add((r.Revisions.PlayerAfter, r.ExperienceBefore, r.ExperienceAfter, 0));
         foreach (var q in p.NoviceHunting!.Completions.Values.Where(q => q.Revision > c.PrefixPlayer.Revision))
             changes.Add((q.Revision, q.ExpBefore, q.ExpAfter, 0));
@@ -499,9 +501,16 @@ internal static class LiveRabbitPolicy
         knownActorChanges=knownActorChanges.Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.ActorChanges(p));
         knownPlayerChanges=knownPlayerChanges.Concat((p.HeadgearFocus?.Receipts??[]).Select(r=>r.PlayerRevisionAfter));
         knownActorChanges=knownActorChanges.Concat((p.HeadgearFocus?.Receipts??[]).Select(r=>r.ActorRevisionAfter));
+        if(p.Ordinary35Upgrade is{} upgrade)
+        {
+            knownPlayerChanges=knownPlayerChanges.Append(checked(upgrade.ExpectedPlayerRevision+1));
+            knownActorChanges=knownActorChanges.Append(checked(upgrade.ExpectedActorRevision+1));
+        }
+        knownActorChanges=knownActorChanges.Concat((a.CashHistory?.Receipts??[]).Select(x=>x.Change.ActorRevisionAfter));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));
+        if(s.Ordinary35Upgrade is{} upgraded&&upgraded.ExpectedCombatRevision>=c.Promotion.ActiveRevision)usedActive.Add(checked(upgraded.ExpectedCombatRevision+1));
         var previousCast = prefix.Whole.Casts.LastOrDefault();
         foreach (var cast in w.Casts.Skip(prefix.Whole.Casts.Count))
         {
@@ -555,7 +564,7 @@ internal static class LiveRabbitPolicy
                 cast.Intent.PositionRevision + 1 == source.Cast.AdmissionPlayerRevision && cast.Intent.ExpectedRevision + 1 == source.Cast.AdmissionActiveRevision &&
                 cast.RabbitAdmissionActorRevision == source.Cast.AdmissionActorRevision && slot.Status == "resolved" &&
                 slot.RequestedSkill == (source.Slot == 1 ? cast.Intent.SkillId : PlayableSkillRegistry.Child(cast.Intent.SkillId)) && slot.DueMs == source.DueMs && slot.ResolvedMs == receipt.UnixMs &&
-                slot.StageSkill == source.Row.SkillId && slot.DispatchLevel == 1 && slot.Source == source.Row && slot.Sub == source.Selection && slot.Impact == source.Impact &&
+                slot.StageSkill == source.Row.SkillId && slot.DispatchLevel == cast.Intent.SkillLevel && slot.Source == source.Row && slot.Sub == source.Selection && slot.Impact == source.Impact &&
                 receipt.HeadgearFocus==cast.HeadgearFocus &&
                 cast.Events.Any(e => e.StageSlot == source.Slot && e.Kind is "Damage" or "Miss") &&
                 cast.Events.Where(e => e.StageSlot == source.Slot && e.Kind != "FetterExpired").All(e => e.Revision == v.ActiveAfter &&

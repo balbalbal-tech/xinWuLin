@@ -337,6 +337,10 @@ internal sealed class WantedTurnInService : IDisposable
         if (profiles is null || profiles.Count > MaximumProfiles) throw new InvalidDataException("wanted_turnin_store_schema");
         foreach (var (id, p) in profiles)
         {
+            // The finite ordinary35 upgrade has a closed cash-owner domain.
+            // Import validates detached proposals before publishing these profiles.
+            if(state.AdventurePlayers.TryGetValue(id,out var ordinary)&&ordinary.Ordinary35Upgrade is not null)
+                throw new InvalidDataException("wanted_ordinary35_upgrade_owner_unsupported");
             if (p is null || id == 0 || p.CharacterId != id || !state.Characters.TryGetValue(id, out var character) ||
                 !state.Gameplay.Actors.TryGetValue(id, out var actor) || p.CharacterGeneration != actor.Generation ||
                 !state.Wanted.TryGetValue(id, out var a) || !TokenValid(p.AssignmentId) || p.AssignmentId != a.AssignmentId ||

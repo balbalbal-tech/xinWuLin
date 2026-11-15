@@ -51,6 +51,7 @@ internal sealed partial class ActiveSkillService
             AdventureNavigation.Distance(AdventureNavigation.Project(r.LearnedPosition),CityTourContacts.Npcs.Single(n=>n.Key=="martial-teacher").Position)<=AdventureNavigation.InteractionRadius&&s.Target.Position==StarterTrainingPolicy.Position(3)&&
             SecondCombatLessonPolicy.OwnershipValid(s),"ordinary_lesson_receipt");
         SecondCombatLessonPolicy.Validate(state,id,s);
+        Ordinary35UpgradePolicy.Validate(state,id,s);
         // Normal runtime never rewrites the player's admission identity/sect,
         // progression receipts or five attributes to match a mature QA profile.
     }

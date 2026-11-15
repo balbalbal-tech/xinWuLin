@@ -62,6 +62,7 @@ public sealed record OrdinaryBasicAttackState
 }
 public sealed record OrdinaryCombatState:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Ordinary35UpgradeView? Upgrade35{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public MobileEquipmentInspection? EquipmentInspection{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryBasicAttackState? BasicAttack{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
@@ -99,3 +100,5 @@ public sealed record OrdinaryCombatReply:Versioned
     public string Code{get;init;}="";
     public OrdinaryCombatState? State{get;init;}
 }
+
+// NEW finite paid local lesson, not the original Route4 teacher path.

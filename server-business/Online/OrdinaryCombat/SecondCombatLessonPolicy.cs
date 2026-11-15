@@ -31,10 +31,13 @@ internal static partial class SecondCombatLessonPolicy
     private static void Require([DoesNotReturnIf(false)] bool condition,string code){if(!condition)throw new InvalidDataException("second_lesson_"+code);}
     internal static bool OwnershipValid(StoredActiveSkillOwner s)=>
         s.OrdinaryTraining is not null && s.Learned is not null &&
-        s.Learned.Count==(s.SecondLesson is null?1:2) && s.Learned.GetValueOrDefault(35) is {Id:35,BaseLevel:1,EffectiveLevel:1} &&
+        s.Learned.Count==(s.SecondLesson is null?1:2) && s.Learned.GetValueOrDefault(35) is {Id:35} first &&
+        first.BaseLevel==Ordinary35UpgradePolicy.CurrentLevel(s)&&first.EffectiveLevel==first.BaseLevel&&Ordinary35UpgradePolicy.ReferenceShape(s)&&
         (s.SecondLesson is null||s.SecondLesson is{Version:2,PolicyId:Id}&&s.Learned.GetValueOrDefault(36) is {Id:36,BaseLevel:1,EffectiveLevel:1});
     internal static bool LearnedExtension(StoredActiveSkillOwner current,StoredActiveSkillOwner prefix)=>
-        Hash(current.Learned)==Hash(prefix.Learned)&&Hash(current.SecondLesson)==Hash(prefix.SecondLesson) || prefix.SecondLesson is null && current.SecondLesson is not null &&
+        Hash(current.Learned)==Hash(prefix.Learned)&&Hash(current.SecondLesson)==Hash(prefix.SecondLesson)&&Hash(current.Ordinary35Upgrade)==Hash(prefix.Ordinary35Upgrade) ||
+        Ordinary35UpgradePolicy.RetainsLearnedPrefix(current,prefix) ||
+        prefix.Ordinary35Upgrade is null&&current.Ordinary35Upgrade is null&&prefix.SecondLesson is null && current.SecondLesson is not null &&
         OwnershipValid(prefix)&&OwnershipValid(current)&&current.SecondLesson.PrefixOwner.Revision>=prefix.Revision;
     internal static StoredSecondCombatLesson Capture(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner s,StoredOrdinaryCombatLesson receipt)
     {
@@ -90,6 +93,6 @@ internal static partial class SecondCombatLessonPolicy
                 cast.Events.All(e=>e.Revision>before.Revision+1&&e.ServerTimeMs>=r.LearnedUnixMs&&
                     (e.RabbitTarget is null||e.PlayerRevision>old.Revision)),"post_lesson_cast_fence");
         ActiveSkillService.ValidateSecondLessonLegacy(state,id,old,actor,before);
-        ValidatePlayerHistory(p,old,actor,before,r);
+        ValidatePlayerHistory(p,old,actor,before,r.LearnedUnixMs);
     }
 }

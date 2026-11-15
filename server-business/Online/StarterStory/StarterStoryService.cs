@@ -220,6 +220,7 @@ internal sealed partial class StarterStoryService
             List<StarterStoryEffect> effects = [];
             stage(next, player, actor, effects);
             player.Revision = checked(player.Revision + 1); actor.Revision = checked(actor.Revision + 1);
+            OrdinaryCombat.Ordinary35UpgradeCashTail.Capture(player,actor,heldActor.Economy!.Cash!.Value,heldActor.Revision);
             BusinessStore.Validate(next); Validate(next);MobileTaskFlowPolicy.Validate(next,mobileTaskFlow);
             if (!OnlineSnapshotCapacity.CanCommitStaged(next, OnlineSnapshotCapacity.ProtectedBytes(state)) || !OnlineSnapshotCapacity.CanAdmitActor(next, 0))
                 return Rejected("starter_snapshot_capacity");
@@ -231,6 +232,7 @@ internal sealed partial class StarterStoryService
                 if(++published != 1) { commitContractFailed = true; return; }
                 heldPlayer.Tasks = player.Tasks; heldPlayer.Inventory = player.Inventory; heldPlayer.CityTour = player.CityTour; heldPlayer.StarterTraining = player.StarterTraining; heldPlayer.StarterTown = player.StarterTown; heldPlayer.NoviceHunting = player.NoviceHunting; heldPlayer.OrdinaryStorage = player.OrdinaryStorage; heldPlayer.HeadgearUse = player.HeadgearUse;
                 heldPlayer.MobileTaskFlow=player.MobileTaskFlow;
+                heldPlayer.Ordinary35CashCheckpoints=player.Ordinary35CashCheckpoints;
                 heldPlayer.Experience = player.Experience; heldPlayer.Revision = player.Revision;
                 heldActor.Economy!.Cash = actor.Economy!.Cash; heldActor.Revision = actor.Revision;
 

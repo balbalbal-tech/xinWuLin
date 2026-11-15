@@ -38,7 +38,7 @@ internal sealed partial class ActiveSkillService
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;bool mixed=p.NoviceHunting?.Combat is not null;
         if(mixed)LiveRabbitPolicy.ValidateOwner(state,id);
         RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
-            s.Revision<=(s.SecondLesson is null?3:4)+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
+            s.Revision<=(s.SecondLesson is null?3:4)+(s.Ordinary35Upgrade is null?0:1)+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
             (ordinary?OrdinaryCombat.SecondCombatLessonPolicy.OwnershipValid(s):s.SecondLesson is null&&s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
             s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:>=1 and <=7,EffectiveLevel:>=1 and <=7}&&
             p.CombatResources is{MaxGas:10}&&p.CombatResources.Policy==s.Policy&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&
@@ -62,7 +62,7 @@ internal sealed partial class ActiveSkillService
             long targetId=rabbit?i!.RabbitTarget!.LocalId:t!.Id;
             int targetGeneration=rabbit?1:t!.Generation,targetMax=rabbit?50:q.TargetMaxHp;
             hp=rabbit?LiveRabbitPolicy.HpAtRevision(p,(int)targetId,i!.PositionRevision):practiceHp;
-            RequireWhole(i is not null&&i.CastSequence==++sequence&&(i.SkillId==35||i.SkillId==36&&PlayableSkillRegistry.Owned(s,36,i.SkillLevel))&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==1)&&
+            RequireWhole(i is not null&&i.CastSequence==++sequence&&(i.SkillId==35||i.SkillId==36&&PlayableSkillRegistry.Owned(s,36,i.SkillLevel))&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(s,i.SkillId,i.CastSequence))&&
                 i.CasterGeneration==s.Generation&&i.TargetId==targetId&&i.TargetGeneration==targetGeneration&&i.Version==1&&i.RequestId==""&&
                 i.ExpectedRevision>0&&i.TargetRevision>0&&(!ordinary||i.MovementSession is{Length:OrdinaryCombatContract.MovementSessionHexLength}&&i.MovementSession.All(char.IsAsciiHexDigit)&&
                 i.PositionRevision>s.OrdinaryTraining!.ExpectedPlayerRevision&&i.PositionRevision<p.Revision)&&cast.CastId==$"{i.SkillId}-{id}-{s.Generation}-{sequence}"&&cast.IntentSha256==Fingerprint(i)&&
@@ -88,7 +88,7 @@ internal sealed partial class ActiveSkillService
                         (child?slot.StageSkill==0&&slot.DispatchLevel==0&&slot.Source is null:slot.StageSkill==i.SkillId&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root),"unresolved_slot");
                     continue;
                 }
-                RequireWhole(!foundPending&&slot.ResolvedMs>=slot.DueMs&&slot.DispatchLevel is >=1 and <=7&&(!ordinary||slot.DispatchLevel==1)&&PlayableSkillRegistry.StageValid(i.SkillId,slot.StageSkill)&&slot.Source==PlayableSkillRegistry.Row(slot.StageSkill,slot.DispatchLevel),"slot_dispatch");
+                RequireWhole(!foundPending&&slot.ResolvedMs>=slot.DueMs&&slot.DispatchLevel is >=1 and <=7&&(!ordinary||slot.DispatchLevel==i.SkillLevel)&&PlayableSkillRegistry.StageValid(i.SkillId,slot.StageSkill)&&slot.Source==PlayableSkillRegistry.Row(slot.StageSkill,slot.DispatchLevel),"slot_dispatch");
                 if(child)
                 {
                     var sub=LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(i.SkillId),slot.DispatchLevel),q,bytes);

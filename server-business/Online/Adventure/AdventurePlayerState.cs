@@ -63,6 +63,10 @@ internal sealed class StoredAdventurePlayer
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Quest295Transactions.StoredQuest295? Quest295 { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryCombat.StoredOrdinary35Upgrade? Ordinary35Upgrade { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<OrdinaryCombat.Ordinary35CashCheckpoint>? Ordinary35CashCheckpoints { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.FactionTravel.StoredFactionTravel? FactionTravel { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.HeadgearFocus.StoredHeadgearFocus? HeadgearFocus { get; set; }

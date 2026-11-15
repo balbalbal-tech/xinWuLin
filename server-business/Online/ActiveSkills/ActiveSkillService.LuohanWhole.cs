@@ -215,7 +215,7 @@ internal sealed partial class ActiveSkillService
             {
                 // Current level supplied by the owner at actual dispatch; no
                 // alleged permanent original level snapshot is introduced.
-                slot.DispatchLevel=s.Learned[cast.Intent.SkillId].EffectiveLevel;
+                slot.DispatchLevel=s.OrdinaryTraining is null?s.Learned[cast.Intent.SkillId].EffectiveLevel:cast.Intent.SkillLevel;
                 slot.Sub=LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(cast.Intent.SkillId),slot.DispatchLevel),w.Profile,w.ByteSeed);
                 w.ByteSeed=slot.Sub.SeedAfter;slot.StageSkill=slot.Sub.SelectedSkill;slot.Source=PlayableSkillRegistry.Row(slot.StageSkill,slot.DispatchLevel);
                 EmitWhole(state,s,cast,slot,"StageDispatched","alive",0,t.Hp,t.Hp,now);

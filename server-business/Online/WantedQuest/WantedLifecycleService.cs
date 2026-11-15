@@ -665,6 +665,10 @@ internal sealed partial class WantedLifecycleService : IDisposable
         if (profiles is null || profiles.Count > MaximumProfiles) throw new InvalidDataException("wanted_lifecycle_store_schema");
         foreach (var (id, p) in profiles)
         {
+            // The finite ordinary35 upgrade has a closed cash-owner domain.
+            // Import validates detached proposals before publishing these profiles.
+            if(state.AdventurePlayers.TryGetValue(id,out var ordinary)&&ordinary.Ordinary35Upgrade is not null)
+                throw new InvalidDataException("wanted_ordinary35_upgrade_owner_unsupported");
             if (p is null || id == 0 || p.CharacterId != id || !state.Characters.TryGetValue(id, out var character) || !state.Gameplay.Actors.TryGetValue(id, out var actor) ||
                 p.CharacterGeneration != actor.Generation || p.ProfileGeneration is < 1 or > int.MaxValue || p.Revision is < 1 or > MaximumRevision ||
                 state.Wanted.ContainsKey(id) || state.WantedTurnIns.ContainsKey(id) ||

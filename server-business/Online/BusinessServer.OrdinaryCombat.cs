@@ -12,9 +12,9 @@ public sealed partial class BusinessServer
     private readonly bool _ordinaryCombatEnabled;
     private bool _ordinaryCombatFaulted;
     private sealed record CombatLessonContact(uint CharacterId,int Generation,long Owner,string MovementSession,long PositionRevision,
-        long ActorRevision,long PlayerRevision,string Token,long Expires,long Started,int SkillId=35);
+        long ActorRevision,long PlayerRevision,string Token,long Expires,long Started,int SkillId=35,bool Upgrade35=false);
     private readonly Dictionary<long,CombatLessonContact> _combatLessonContacts=[];
-    private static bool OrdinaryCombatOpcode(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild;
+    private static bool OrdinaryCombatOpcode(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild or Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit;
     private bool OrdinaryCombatOwner(Peer peer,out uint id)
     {
         id=peer.Character??0;
@@ -64,13 +64,14 @@ public sealed partial class BusinessServer
         bool second=owned&&learned!.SecondLesson is null;bool selectedSecond=second&&valid&&contact!.SkillId==36;
         string code=owned&&!selectedSecond?"ordinary_combat_already_learned":OrdinaryCombatAdmission(peer,true);
         return new(){CharacterId=id,Generation=a.Generation,ActorRevision=a.Revision,PlayerRevision=p.Revision,Enabled=_ordinaryCombatEnabled,Saved=AllBusinessSaved,
-            CanLearn=(!owned||selectedSecond)&&valid&&code.Length==0,OfferedSkillId=second?36:null,Code=code,PolicyId=OrdinaryCombatTrainingPolicy.Id,CombatNamespace=OrdinaryCombatTrainingPolicy.Namespace,
+            Upgrade35=Ordinary35UpgradeViewFor(peer,id,valid?contact:null),CanLearn=(!owned||selectedSecond)&&valid&&code.Length==0,OfferedSkillId=second?36:null,Code=code,PolicyId=OrdinaryCombatTrainingPolicy.Id,CombatNamespace=OrdinaryCombatTrainingPolicy.Namespace,
             Provenance=OrdinaryCombatTrainingPolicy.Provenance+(learned?.SecondLesson is null?"":" "+SecondCombatLessonPolicy.Provenance),MovementSession=move?.Session??"",PositionRevision=move?.PositionRevision??0,
-            LearningToken=valid&&(!owned||selectedSecond)?contact!.Token:"",ContactExpiresUnixMs=valid?contact!.Expires:0,
+            LearningToken=valid&&(!owned||selectedSecond)?contact!.Token:"",ContactExpiresUnixMs=valid&&(!owned||selectedSecond)?contact!.Expires:0,
             Learned=owned?learned!.Learned.Values.OrderBy(x=>x.Id).ToArray():[],Combat=owned?ActiveSkillView(peer,id):null};
     }
     private void HandleOrdinaryCombat(Peer peer,Packet packet,string requestId)
     {
+        if(packet.Opcode is Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit){HandleOrdinary35Upgrade(peer,packet,requestId);return;}
         if(peer.MobileBootstrap){HandleMobilePracticeLesson(peer,packet,requestId);return;}
         if(packet.Opcode==OrdinaryCombatOp.Rebuild)
         {Read<OrdinaryCombatRebuildRequest>(packet);Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=false,Saved=AllBusinessSaved,Code="mobile_practice_rebuild_only"});return;}

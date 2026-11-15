@@ -311,6 +311,10 @@ internal sealed class WantedDialogueService : IDisposable
         var identities = new HashSet<long>(); var ids = new HashSet<string>(StringComparer.Ordinal);
         foreach (var (id, a) in assignments)
         {
+            // The finite ordinary35 upgrade has a closed cash-owner domain.
+            // Import validates detached proposals before publishing these profiles.
+            if(state.AdventurePlayers.TryGetValue(id,out var ordinary)&&ordinary.Ordinary35Upgrade is not null)
+                throw new InvalidDataException("wanted_ordinary35_upgrade_owner_unsupported");
             if (a is null || id == 0 || a.CharacterId != id || !state.Characters.ContainsKey(id) || !state.Gameplay.Actors.TryGetValue(id, out var actor) ||
                 a.CharacterGeneration != actor.Generation || !TokenValid(a.AssignmentId) || !ids.Add(a.AssignmentId) || a.Revision is <1 or >MaximumRevision ||
                 a.ProvenanceKind is not ("trusted-existing-state" or "new-test-fixture") || !MetadataText(a.ProvenanceDescription, 512) ||

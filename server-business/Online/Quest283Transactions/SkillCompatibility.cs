@@ -122,9 +122,12 @@ internal static class Quest283SkillCompatibility
         if(p.Quest283 is null&&prefix.Quest283 is null)return;
         Require(ReplayExperience(p,prefix.Revision,p.Revision,prefix.Experience)==p.Experience,"prefix_experience_tail");
     }
+    internal static void RequireUpgradeExperienceTail(StoredAdventurePlayer p,long afterRevision,long experience)
+    {Require(ReplayExperience(p,afterRevision,p.Revision,experience)==p.Experience,"upgrade_experience_tail");}
     private static long ReplayExperience(StoredAdventurePlayer p,long afterRevision,long throughRevision,long experience)
     {
         List<(long Revision,long? Before,long? After,long Cost)> events=[];
+        if(p.Ordinary35Upgrade is{} upgrade)events.Add((checked(upgrade.ExpectedPlayerRevision+1),upgrade.ExperienceBefore,upgrade.ExperienceAfter,0));
         foreach(var q in p.StarterTown?.Completions.Values.AsEnumerable()??[])events.Add((q.PlayerRevision,q.ExperienceBefore,q.ExperienceAfter,0));
         foreach(var q in p.NoviceHunting?.Completions.Values.AsEnumerable()??[])events.Add((q.Revision,q.ExpBefore,q.ExpAfter,0));
         foreach(var r in p.NoviceHunting?.Rabbits??[])if(r.DeathRevision>0)events.Add((r.DeathRevision,r.ExperienceBefore,r.ExperienceAfter,0));

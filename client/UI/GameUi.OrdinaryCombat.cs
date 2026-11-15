@@ -6,7 +6,8 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     public event Action? OrdinarySkillsOpenRequested,OrdinaryCombatLearnRequested,OrdinaryCombatCastRequested;
-    public event Action<StarterStoryMenu>? OrdinaryCombatLessonRequested;
+    public event Action<StarterStoryMenu>? OrdinaryCombatLessonRequested,Ordinary35UpgradeOpenRequested;
+    public event Action? Ordinary35UpgradeRequested;
     public event Action<StarterStoryMenu,int>? OrdinaryCombatSkillLessonRequested;
     public event Action<int>? OrdinaryCombatSkillCastRequested;
     private SourcePrefabView? _ordinarySkillBar,_ordinarySkillPanel;
@@ -97,7 +98,7 @@ public partial class GameUi
             row.Visible=_ordinarySkillOwned;
             if(_ordinarySkillOwned)
             {
-                TextIn(row,"$skillName","罗汉拳 · 1级");TextIn(row,"$skillInfo","NEW本地教学 · 已保存\n点击查看，原技能栏施放");
+                TextIn(row,"$skillName",$"罗汉拳 · {_ordinaryCombatUi?.Upgrade35?.CurrentLevel??1}级");TextIn(row,"$skillInfo","NEW本地教学 · 已保存\n点击查看，原技能栏施放");
                 SpriteIn(row,"$skillIcon",SourceIcons.Get("UI_Skill:luo_han_quan"));
                 if(FirstButton(row)is {} b)
                 {
@@ -128,7 +129,7 @@ public partial class GameUi
             TextIn(page,"$SpellDetail","男性体型1 · 原腿法动作\n36主段：原受击效果与音效\n179/180：仅逻辑阶段\n与罗汉拳共用怒气和冷却\n每次消耗1，学习不补充怒气");
             ReflowOrdinarySkillDetails(p,page);return;
         }
-        TextIn(page,"$SpellName","罗汉拳");TextIn(page,"$SpellUseLevel","1级 · 已学习");
+        TextIn(page,"$SpellName","罗汉拳");TextIn(page,"$SpellUseLevel",$"{_ordinaryCombatUi?.Upgrade35?.CurrentLevel??1}级 · 已学习");
         TextIn(page,"$SpellDesc","NEW本地教学\n选中目标后，点击技能栏施放。");
         TextIn(page,"$SpellDetail","男性体型1 · 原动作\n35主段：原动作与受击效果\n177/178：仅逻辑阶段\n子技能特效尚未绑定\nNEW练习怒气：每次消耗1\n练习怒气不会自动补充");
         ReflowOrdinarySkillDetails(p,page);
@@ -171,10 +172,10 @@ public partial class GameUi
         _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
         string targetText=target is null?"当前目标不可用":$"{(target.RabbitTarget is not null?"小白兔":"练习目标")} {target.Hp}/{target.MaxHp}";
-        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳1级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice;
+        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳{state.SkillLevel}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
         slot.Visible=_ordinarySkillOwned;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n177/178子特效未恢复";
-        TextIn(slot,"$level","1");TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");
+        TextIn(slot,"$level",(state?.SkillLevel??1).ToString());TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");
         VisibleIn(slot,"$SpellCD",remaining>0);
         if(state is not null)
         {
@@ -207,7 +208,20 @@ public partial class GameUi
         var options=new List<(string Text,string Name,Action Action,bool Available)>();
         if(OrdinaryCombatEnvelope.Learned(state,lessonSkillId))options.Add(("查看已学武功","OrdinaryCombatViewOwned",()=>OrdinarySkillsOpenRequested?.Invoke(),true));
         else options.Add((lessonSkillId==36?"学习迦叶腿1级（免费）":"学习罗汉拳1级（免费）",lessonSkillId==36?"OrdinaryCombatLearn36":"OrdinaryCombatLearn",()=>OrdinaryCombatLearnRequested?.Invoke(),!busy&&state is {CanLearn:true,Saved:true}&&state.OfferedSkillId==(lessonSkillId==36?36:null)));
+        if(lessonSkillId==35&&OrdinaryCombatEnvelope.Learned(state,36)&&state?.Upgrade35 is {Completed:false})
+            options.Add(("查看罗汉拳2级教学","Ordinary35UpgradeOpen",()=>Ordinary35UpgradeOpenRequested?.Invoke(menu),!busy));
         options.Add(("离开","OrdinaryCombatLessonClose",CloseModal,true));
+        RenderStarterDialogue(menu,text,options);
+    }
+    public void ShowOrdinary35Upgrade(StarterStoryMenu menu,OrdinaryCombatState? state,bool busy,string notice)
+    {
+        if(Page!="adventure")return;
+        _starterMenu=menu;_starterBusy=busy;
+        string text="罗汉拳2级（NEW有限教学）\n先完成罗汉拳和迦叶腿两课；角色15级，消耗经验1500、现金750。\n此入口替代原Route4教师路径，不加入门派，不开放其他技能升级；当前有限经验来源尚不足以达到所需等级。\n"+notice;
+        var options=new List<(string Text,string Name,Action Action,bool Available)>();
+        if(state?.Upgrade35 is {Completed:true})options.Add(("查看已学武功","Ordinary35UpgradeOwned",()=>OrdinarySkillsOpenRequested?.Invoke(),true));
+        else options.Add(("确认消耗并升至2级","Ordinary35UpgradeCommit",()=>Ordinary35UpgradeRequested?.Invoke(),!busy&&state is {Saved:true,Upgrade35:{CanUpgrade:true}}));
+        options.Add(("离开","Ordinary35UpgradeClose",CloseModal,true));
         RenderStarterDialogue(menu,text,options);
     }
     public void ResetOrdinaryCombatUi()
