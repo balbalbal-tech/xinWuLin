@@ -170,6 +170,16 @@ public partial class GameUi
             displayStatus += "\n" + cancelled;
             status += "\n" + cancelled;
         }
+        // Historical completion from this confirmed snapshot, never an inventory location claim.
+        if (!busy && fresh && !_craftingQueueActive && state is { Pending: null,
+            LastReceipt: { Status: "completed", Code: "", ItemInstanceId: > 0 } completed } &&
+            OrdinaryCraftingDefinitions.KnownId(completed.RecipeId) &&
+            completed.CraftRequestId is { Length: > 0 and <= 128 })
+        {
+            string history=$"上次确认制作完成 · {OrdinaryCraftingDefinitions.Recipe(completed.RecipeId).Name} · 实例{completed.ItemInstanceId}\n历史记录，不代表当前仍在行囊";
+            displayStatus += "\n" + history;
+            status += "\n" + history;
+        }
         if (_craftingCountAdjustment.Length>0)
         { displayStatus=_craftingCountAdjustment+"\n"+displayStatus; status=_craftingCountAdjustment+"\n"+status; }
         // This field belongs to this admitted crafting reply; never borrow a storage view.
