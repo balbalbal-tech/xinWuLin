@@ -296,7 +296,13 @@ public partial class GameUi
             else
             {
                 // No synthetic task selection or authority: only the separately confirmed history.
-                p.SetText("$questName", ""); p.SetText("$questStatus", ""); p.SetText("$questDesc", "");
+                p.SetText("$questName", ""); p.SetText("$questStatus", "");
+                bool hasOrdinaryRecords = state.Tasks.Count > 0 || (_quest283Ui is {} knownQuest &&
+                    knownQuest.CharacterId == state.CharacterId && knownQuest.Generation == state.Generation && knownQuest.PlayerRevision == state.Revision);
+                p.SetText("$questDesc", TaskJournalVisibleRowCount == 0
+                    ? (hasOrdinaryRecords ? "普通任务记录在当前搜索/阶段筛选下无匹配。" : "此快照未列出普通任务记录；不判断任务资格。") +
+                      "\n可用搜索框清空按钮清除搜索，并将阶段选为‘全部记录’；后继历史另选‘全部后继历史’。仅改变本地显示。"
+                    : "");
                 p.SetText("$chequeReward", (_journalHistoryPhase != 0 || _journalSearch.Text.Length > 0) && OrdinaryContinuationJournalRules.Valid(state) && state.ContinuationJournal is { Rows.Count: > 0 }
                     ? historyRows.Length == 0 ? "当前本地搜索/历史筛选无匹配；不判断任务资格。" : "请选择上方匹配的只读历史记录查看详情；不判断任务资格。"
                     : TaskJournalModel.ContinuationRecords(state));
