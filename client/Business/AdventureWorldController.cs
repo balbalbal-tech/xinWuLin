@@ -28,6 +28,7 @@ public partial class BusinessMain
     {
         if (_pendingAdventureWorld is { } id) _pending.Remove(id);
         _pendingAdventureWorld = null; _adventureWorld = null; _adventureWorldElapsed = 0; _pendingAdventureWorldSession = "";
+        _ui?.ResetOrdinaryNpcMinimap();
     }
     private bool CanSendAdventureWorld() => LegacyGameplayEnabled && OrdinarySkillRecoveryAllowsWorld && _inAdventure && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is not null && _pendingAdventureWorld is null;
@@ -63,6 +64,7 @@ public partial class BusinessMain
         if (world.RequestId.Length > 0) { _pending.Remove(world.RequestId); _pendingAdventureWorld = null; }
         world = Quest283WorldObserved(OrdinaryGrowthWorldObserved(world));
         _adventureWorld = world;
+        long npcMinimapEpoch = _adventureEpoch;
         ObserveCombatTestWorld(world);
         // World polling can establish a recovered persistence state even if no
         // position tick occurred. Keep command ownership and busy untouched.
@@ -80,6 +82,9 @@ public partial class BusinessMain
         StarterStoryMovementObserved(); Quest283MovementObserved();
         StarterTrainingMovementObserved(); NoviceHuntingMovementObserved(); OrdinaryCombatMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.ApplyWorld(world);
+        // Observe only the still-current admitted world; this callback is last.
+        if (npcMinimapEpoch == _adventureEpoch && ReferenceEquals(world, _adventureWorld))
+            _ui.ObserveOrdinaryNpcMinimap(world);
     }
     private void AdventureWorldActionFailure(ActionResult result)
     {

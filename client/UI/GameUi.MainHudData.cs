@@ -12,6 +12,7 @@ public partial class GameUi
     private uint _hudActor;
     private int _hudGeneration;
     private long _hudTaskRevision = -1;
+    private long _hudLocationRenderEpoch;
     private Label? _hudTaskName, _hudTaskDetail;
     private TextureRect? _hudSelfMarker, _hudMinimapTexture;
     private AtlasTexture? _hudMinimapRegion;
@@ -49,18 +50,24 @@ public partial class GameUi
     }
     private void UpdateAdventureHudLocation(BusinessActorState actor, AdventureMovementState movement)
     {
-        HideOrdinaryRabbitMinimap();
-        if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) { ResetOrdinaryRabbitMinimap(); return; }
-        UpdateAdventureHudPortrait(actor);
-        ObserveAdventureHudHistoryOwner(actor,movement);
+        long locationRender=++_hudLocationRenderEpoch;
+        var locationTexture=_hudMinimapTexture;var locationRegion=_hudMinimapRegion;var locationMarker=_hudSelfMarker;
+        bool SameLocationRender()=>locationRender==_hudLocationRenderEpoch&&
+            ReferenceEquals(locationTexture,_hudMinimapTexture)&&ReferenceEquals(locationRegion,_hudMinimapRegion)&&
+            ReferenceEquals(locationMarker,_hudSelfMarker);
+        HideOrdinaryNpcMinimap();if(!SameLocationRender())return;
+        HideOrdinaryRabbitMinimap();if(!SameLocationRender())return;
+        if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) { ResetOrdinaryRabbitMinimap(); if(!SameLocationRender())return; ResetOrdinaryNpcMinimap(); if(!SameLocationRender())return; return; }
+        UpdateAdventureHudPortrait(actor);if(!SameLocationRender())return;
+        ObserveAdventureHudHistoryOwner(actor,movement);if(!SameLocationRender())return;
         if(_hudTaskSelection.ObserveOwner(actor.CharacterId,actor.Generation,movement.GsMap,movement.ClientMap,movement.Session,actor.Adventure?.Revision??0))
-        {_hudTaskNpcs=[];RenderAdventureTaskSelection();}
-        if (_hudSelfMarker is not { } marker || !GodotObject.IsInstanceValid(marker)) { ResetOrdinaryRabbitMinimap(); return; }
+        {_hudTaskNpcs=[];RenderAdventureTaskSelection();if(!SameLocationRender())return;}
+        if (_hudSelfMarker is not { } marker || !GodotObject.IsInstanceValid(marker)) { ResetOrdinaryRabbitMinimap(); if(!SameLocationRender())return; ResetOrdinaryNpcMinimap(); if(!SameLocationRender())return; return; }
         if (movement.GsMap != 100 || movement.ClientMap != 10025)
         {
-            ResetOrdinaryRabbitMinimap();
+            ResetOrdinaryRabbitMinimap(); if(!SameLocationRender())return; ResetOrdinaryNpcMinimap(); if(!SameLocationRender())return;
             long render = _hudHistoryEpoch; var title = _hudTaskName; var detail = _hudTaskDetail;
-            bool Current() => Page == "adventure" && render == _hudHistoryEpoch && actor.CharacterId == _hudActor && actor.Generation == _hudGeneration &&
+            bool Current() => SameLocationRender() && Page == "adventure" && render == _hudHistoryEpoch && actor.CharacterId == _hudActor && actor.Generation == _hudGeneration &&
                 ReferenceEquals(title, _hudTaskName) && ReferenceEquals(detail, _hudTaskDetail);
             marker.Visible = false; if (!Current()) return;
             if (_hudMinimapTexture is { } hidden && GodotObject.IsInstanceValid(hidden))
@@ -81,8 +88,10 @@ public partial class GameUi
         var (u,v) = OrdinaryMinimapRatios(movement.Position.X,movement.Position.Z);
         marker.Visible = movement.ClientMap == 10025 && movement.CharacterId == _hudActor && movement.CharacterGeneration == _hudGeneration &&
             movement.Position.IsFinite && u is >= 0 and <= 1 && v is >= 0 and <= 1;
+        if(!SameLocationRender()||!GodotObject.IsInstanceValid(marker)||marker.IsQueuedForDeletion())return;
         if (_hudMinimapTexture is { } texture && GodotObject.IsInstanceValid(texture))
-        { texture.Visible = marker.Visible; if (texture.GetParent() is Control map) map.Visible = marker.Visible; }
+        { texture.Visible = marker.Visible; if(!SameLocationRender()||!GodotObject.IsInstanceValid(texture)||texture.IsQueuedForDeletion())return;
+          if (texture.GetParent() is Control map) {map.Visible = marker.Visible;if(!SameLocationRender())return;} }
         if (marker.Visible && _hudMinimapRegion is { } region)
         {
             // Algebraically equivalent to MiniMapForm.RefreshHeroPos val2:
@@ -92,10 +101,16 @@ public partial class GameUi
             var origin = (point - MinimapSize / 2).Clamp(Vector2.Zero, MinimapNativeTextureSize - MinimapSize);
             var pixelScale = region.Atlas.GetSize() / MinimapNativeTextureSize;
             region.Region = new Rect2(origin * pixelScale, MinimapSize * pixelScale);
+            if(!SameLocationRender())return;
             marker.Position = point - origin - marker.Size / 2;
+            if(!SameLocationRender())return;
             ObserveOrdinaryRabbitMinimapFrame(movement,origin);
+            if(!SameLocationRender()||Page!="adventure"||actor.CharacterId!=_hudActor||actor.Generation!=_hudGeneration||
+                !GodotObject.IsInstanceValid(locationTexture)||locationTexture!.IsQueuedForDeletion()||
+                !GodotObject.IsInstanceValid(region)||region.Region!=new Rect2(origin*pixelScale,MinimapSize*pixelScale))return;
+            ObserveOrdinaryNpcMinimapFrame(movement,origin);
         }
-        else ResetOrdinaryRabbitMinimap();
+        else { ResetOrdinaryRabbitMinimap(); if(!SameLocationRender())return; ResetOrdinaryNpcMinimap(); if(!SameLocationRender())return; }
     }
     private void BindAdventureHudTaskTracker(Control regions)
     {
@@ -179,7 +194,8 @@ public partial class GameUi
     }
     private void ResetAdventureHudData()
     {
-        ResetOrdinaryRabbitMinimap();
+        ++_hudLocationRenderEpoch;
+        ResetOrdinaryRabbitMinimap(); ResetOrdinaryNpcMinimap();
         ResetAdventureHudHistory();
         if(_hudTaskChoice is{} choice&&GodotObject.IsInstanceValid(choice)&&_hudTaskChoiceHandler is{} handler)choice.ItemSelected-=handler;
         _hudTaskChoice=null;_hudTaskChoiceHandler=null;_hudTaskSelection.Reset();_hudTaskNpcs=[];
