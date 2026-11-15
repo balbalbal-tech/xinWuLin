@@ -6,9 +6,14 @@ public sealed partial class BusinessServer
 {
     private bool TryReplayPractice(Peer peer,StarterStoryCaller caller,ushort op,string requestId,NoviceHuntingAttackRequest command)
     {
-        if(op is not (OrdinaryPracticeOp.Begin or NoviceHuntingOp.Attack))return false;
+        if(op is not (OrdinaryPracticeOp.Begin or NoviceHuntingOp.Attack or OrdinaryPracticeOp.ClaimGrant))return false;
         var p=_store.State.AdventurePlayers[caller.CharacterId];if(p.OrdinaryPractice is not{} history)return false;
         string hash=OrdinaryPracticePolicy.CommandHash(command.Session,command.ExpectedRevision,command.TargetId,command.TargetGeneration,command.Version);
+        if(history.Grant is{} grant&&(op==OrdinaryPracticeOp.ClaimGrant||grant.RequestId==requestId))
+        {
+            bool exact=op==OrdinaryPracticeOp.ClaimGrant&&grant.RequestId==requestId&&grant.RequestSha256==hash;
+            SendNoviceHuntingReply(peer,op,requestId,exact,exact?"practice_grant_replayed":"practice_grant_already_claimed",caller);return true;
+        }
         foreach(var r in history.Rounds)
         {
             if(r.RequestId==requestId)

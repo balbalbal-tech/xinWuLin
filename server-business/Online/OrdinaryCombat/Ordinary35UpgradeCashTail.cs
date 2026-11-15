@@ -39,6 +39,12 @@ internal static class Ordinary35UpgradeCashTail
         var receipts=TaskReceipts(player).Where(r=>r.Revision==player.Revision).ToArray();
         if(receipts.Length==0)
         {
+            if(player.OrdinaryPractice?.Grant is{} grant&&grant.ExpectedPlayerRevision+1==player.Revision)
+            {
+                if(grant.ExpectedActorRevision!=priorActorRevision||actor.Revision!=priorActorRevision+1||grant.CashBefore!=priorCash||grant.CashAfter!=actor.Economy?.Cash)
+                    throw new InvalidDataException("practice_grant_cash_capture");
+                return;
+            }
             if(actor.Economy?.Cash!=priorCash)throw new InvalidDataException("ordinary35_cash_unrecorded_task");
             return;
         }
@@ -70,6 +76,8 @@ internal static class Ordinary35UpgradeCashTail
             previousPlayer=task.PlayerRevisionAfter;
             changes.Add(new(task.ActorRevisionBefore,task.ActorRevisionAfter,task.CashBefore,task.CashAfter));
         }
+        if(player.OrdinaryPractice?.Grant is{} grant)
+            changes.Add(new(grant.ExpectedActorRevision,checked(grant.ExpectedActorRevision+1),grant.CashBefore,grant.CashAfter));
         foreach(var receipt in npc.Receipts)
             changes.Add(new(receipt.Change.ActorRevisionBefore,receipt.Change.ActorRevisionAfter,receipt.Change.CashBefore,receipt.Change.CashAfter));
         if(actor.Economy?.Cash is not{} actualCash)throw new InvalidDataException("ordinary35_cash_balance");

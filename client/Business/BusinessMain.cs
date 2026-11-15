@@ -45,6 +45,7 @@ public partial class BusinessMain : Node
         InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
         _ui.OrdinaryPracticeBeginRequested+=BeginOrdinaryPractice;
         _ui.OrdinaryPracticeV2BeginRequested+=BeginOrdinaryPracticeV2;
+        _ui.OrdinaryPracticeGrantRequested+=ClaimOrdinaryPracticeGrant;
         InitializeTraining();
         InitializeWanted();
         InitializeWantedTurnIn();
@@ -214,7 +215,7 @@ public partial class BusinessMain : Node
         CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message);
     }
 
-    private void RetireUnknownLegacyMove(GameConnection expected,long connection,long authentication,bool stopping=false)
+    private void RetireUnknownLegacyMove(GameConnection expected,long connection,long authentication,bool stopping=false,string? message=null)
     {
         if(!ReferenceEquals(_connection,expected)||_connectionGeneration!=connection||_authenticationGeneration!=authentication)return;
         // Publish a fresh disconnected owner before any UI retirement callbacks.
@@ -234,9 +235,9 @@ public partial class BusinessMain : Node
         _station?.Clear(false);if(!Current())return;_stationClick.Cancel();
         _authPending=false;
         _ui.ResetBusinessUi();if(!Current())return;
-        _ui.ShowBusinessLogin(stopping
+        _ui.ShowBusinessLogin(message??(stopping
             ? "停止请求结果未知，已退出当前连接。请手动重新登录核对位置；未重发停止，也不代表服务器已停止。"
-            : "行走请求结果未知，已退出当前连接。请手动重新登录核对位置；未自动重发行走，也不代表服务器已停止。");
+            : "行走请求结果未知，已退出当前连接。请手动重新登录核对位置；未自动重发行走，也不代表服务器已停止。"));
     }
 
     public override void _Process(double delta)
@@ -251,7 +252,9 @@ public partial class BusinessMain : Node
         if (!ProcessConnectionKeepalive()) return;
         if (!ProcessLegacyMoveDeadline()) return;
         ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283(); ProcessCombatTest();
-        ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
+        ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining();
+        if(!ProcessNoviceHunting()||!ReferenceEquals(connection,_connection)||generation!=_connectionGeneration)return;
+        ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
         _adventure.SetNoviceHuntingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
     }

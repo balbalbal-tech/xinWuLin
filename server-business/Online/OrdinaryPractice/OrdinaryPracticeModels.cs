@@ -8,6 +8,7 @@ namespace Jianxia2.BusinessHost.OrdinaryPractice;
 // remain generation1; this history never rewrites or awards them again.
 internal sealed class StoredOrdinaryPractice
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredPracticeGrant? Grant{get;set;}
     [JsonRequired]public int Version{get;set;}=OrdinaryPracticeContract.Version;
     [JsonRequired]public string PolicyId{get;set;}=OrdinaryPracticeContract.Id;
     [JsonRequired]public uint CharacterId{get;set;}

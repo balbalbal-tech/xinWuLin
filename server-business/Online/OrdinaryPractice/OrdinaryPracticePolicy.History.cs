@@ -9,7 +9,7 @@ internal static partial class OrdinaryPracticePolicy
         (p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>r.Hits.Where(h=>h.HpAfter==0).Select(h=>new PracticeDeath(h.ExpectedPlayerRevision,h.ExperienceBefore,h.ExperienceAfter))
             .Concat((r.SkillTimeline?.Impacts??[]).Where(h=>h.HpAfter==0).Select(h=>new PracticeDeath(h.ExpectedPlayerRevision,h.ExperienceBefore,h.ExperienceAfter))));
     internal static IEnumerable<long> Times(StoredAdventurePlayer p)=>
-        (p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>new[]{r.StartedUnixMs}.Concat(r.Hits.Select(h=>h.UnixMs)).Concat((r.SkillTimeline?.Impacts??[]).Select(h=>h.UnixMs)));
+        (p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>new[]{r.StartedUnixMs}.Concat(r.Hits.Select(h=>h.UnixMs)).Concat((r.SkillTimeline?.Impacts??[]).Select(h=>h.UnixMs))).Concat(p.OrdinaryPractice?.Grant is{} grant?new[]{grant.AcceptedUnixMs}:Array.Empty<long>());
     private static void Require([DoesNotReturnIf(false)] bool ok,string reason){if(!ok)throw new InvalidDataException("ordinary_practice_"+reason);}
     internal static void ValidateHistory(StoredAdventurePlayer p,long actorRevision)
     {
@@ -53,12 +53,13 @@ internal static partial class OrdinaryPracticePolicy
     }
     internal static void RequireRetainedPrefix(StoredAdventurePlayer p,StoredAdventurePlayer old,long actorCut,long atTime)
     {
+        OrdinaryPracticeGrantPolicy.RequirePrefix(p,old,actorCut,atTime);
         var before=old.OrdinaryPractice;var current=p.OrdinaryPractice;
         if(current is null){Require(before is null,"prefix_removed");return;}
         if(before is not null)
         {
             Require(current.Rounds.Count>=before.Rounds.Count,"prefix_round_count");
-            var retained=Copy(current);retained.Rounds=Copy(before.Rounds);
+            var retained=Copy(current);retained.Rounds=Copy(before.Rounds);retained.Grant=before.Grant;
             Require(Hash(retained)==Hash(before),"prefix_owner");
         }
         for(int i=0;i<current.Rounds.Count;i++)

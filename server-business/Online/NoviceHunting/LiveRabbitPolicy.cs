@@ -520,6 +520,8 @@ internal static class LiveRabbitPolicy
         knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
+        if(p.OrdinaryPractice?.Grant is{} practiceGrant)
+            Require(usedPlayer.Add(checked(practiceGrant.ExpectedPlayerRevision+1))&&usedActor.Add(checked(practiceGrant.ExpectedActorRevision+1)),"practice_grant_revision_collision");
         foreach(var impact in (p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>r.SkillTimeline?.Impacts??[]).Where(x=>x.SkillSource is not null))
             Require(usedActive.Add(checked(impact.SkillSource!.CombatRevisionBefore+1)),"practice_skill_active_collision");
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));

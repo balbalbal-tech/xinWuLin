@@ -14,7 +14,7 @@ public sealed partial class BusinessServer
     private readonly Dictionary<long, NoviceHuntingSession> _noviceHuntingSessions = [];
     private sealed record NoviceHuntingSession(string Token, uint CharacterId, int Generation, long Revision,
         AdventurePosition Position, string MovementSession, long Started, long ExpiresUnixMs);
-    private static bool NoviceHuntingOpcode(ushort op) => op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup or OrdinaryPracticeOp.Begin;
+    private static bool NoviceHuntingOpcode(ushort op) => op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup or OrdinaryPracticeOp.Begin or OrdinaryPracticeOp.ClaimGrant;
     private bool NoviceHuntingEnabled => _starterStoryEnabled && _starterStory?.NoviceHuntingEnabled == true;
     private string? NoviceHuntingAdmission(StarterStoryCaller caller)
     {
@@ -49,6 +49,8 @@ public sealed partial class BusinessServer
         StarterStory.StarterStoryReply result;NoviceHuntingRecovery? recovery=null;
         if((packet.Opcode==NoviceHuntingOp.Attack||packet.Opcode==OrdinaryPracticeOp.Begin)&&_activeSkills?.HasPending(caller.CharacterId)==true)
             result=new(false,AllBusinessSaved,"active_cast_pending",null,[]);
+        else if(packet.Opcode==OrdinaryPracticeOp.ClaimGrant)
+            result=_starterStory!.ClaimPracticeGrant(caller,requestId,command,_adventureMovement!.State(caller.CharacterId,peer.Id)!.Session);
         else if(packet.Opcode==OrdinaryPracticeOp.Begin&&command.Version==2&&!RabbitHostEnabled)
             result=new(false,AllBusinessSaved,"practice_skill_scope_unavailable",null,[]);
         else if(packet.Opcode==OrdinaryPracticeOp.Begin)

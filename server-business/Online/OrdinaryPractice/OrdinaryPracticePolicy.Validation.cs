@@ -12,6 +12,7 @@ internal static partial class OrdinaryPracticePolicy
             if(p.OrdinaryPractice is not{} r)continue;
             Require(OrdinaryCombat.Ordinary35UpgradePolicy.OwnerDomain(state,id)&&state.Gameplay.Actors.ContainsKey(id),"owner_domain");
             ValidateHistory(p,state.Gameplay.Actors[id].Revision);
+            OrdinaryPracticeGrantPolicy.Validate(state,p);
             int remaining=OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(p)+FactionTravel.FactionTravelPolicy.ReservedRevisions(p);
             Require(p.Revision<=AdventureInitialPolicy.MaximumRevision-remaining&&state.Gameplay.Actors[id].Revision<=long.MaxValue-remaining,"revision_reserve");
             var first=r.Rounds[0];

@@ -1,0 +1,62 @@
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.ActiveSkills;
+using Jianxia2.BusinessHost.Quest283Transactions;
+using Jianxia2.BusinessScripts;
+namespace Jianxia2.BusinessHost.OrdinaryPractice;
+internal static class OrdinaryPracticeGrantClock
+{
+    // Independent of rabbit promotion: raw-basic first-ten owners must also reject
+    // a forged grant sharing any existing producer's real player or actor revision.
+    internal static void RequireDistinct(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner s,StoredPracticeGrant grant)
+    {
+        var knownPlayerChanges = p.NoviceHunting!.Acceptances.Values.Concat(p.NoviceHunting.Completions.Values.Select(q => q.Revision))
+            .Concat(p.NoviceHunting.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision))
+            .Concat((p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedPlayerRevision + 1)))
+            .Concat((p.OrdinaryGrowth?.Receipts ?? []).Where(g => g.Timer.Completed).Select(g => g.Timer.CompletedPlayerRevision))
+            .Concat((p.OrdinaryCrafting?.Receipts ?? []).Select(r => checked(r.ExpectedPlayerRevision + 1)))
+            .Concat((p.OrdinaryCrafting?.Receipts ?? []).Where(r => r.Status != "pending").Select(r => r.TerminalPlayerRevision))
+            .Concat((p.OrdinaryStorage?.Receipts ?? []).Select(r => checked(r.ExpectedPlayerRevision + 1)))
+            .Concat(new[] { p.HeadgearUse is { } hat ? checked(hat.ExpectedPlayerRevision + 1) : 0,
+                p.OrdinaryProgression is { } progression ? checked(progression.ExpectedPlayerRevision + 1) : 0,
+                p.OrdinaryStorage?.AdoptionRevision ?? 0,
+                s.SecondLesson is{} lesson?checked(lesson.Receipt.ExpectedPlayerRevision+1):0 });
+        var knownActorChanges = (p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedActorRevision + 1))
+            .Concat((p.OrdinaryGrowth?.Receipts ?? []).Where(g => g.Timer.Completed).Select(g => g.Timer.CompletedActorRevision))
+            .Concat((p.OrdinaryCrafting?.Receipts ?? []).Select(r => checked(r.ExpectedActorRevision + 1)))
+            .Concat((p.OrdinaryCrafting?.Receipts ?? []).Where(r => r.Status != "pending").Select(r => r.TerminalActorRevision))
+            .Concat((p.OrdinaryStorage?.Receipts ?? []).Select(r => checked(r.ExpectedActorRevision + 1)))
+            .Concat(new[] { p.HeadgearUse is { } headgear ? checked(headgear.ExpectedActorRevision + 1) : 0,
+                p.OrdinaryProgression is { } profile ? checked(profile.ExpectedActorRevision + 1) : 0,
+                s.SecondLesson is{} second?checked(second.Receipt.ExpectedActorRevision+1):0 });
+        knownPlayerChanges = knownPlayerChanges.Concat(Quest283SkillCompatibility.Receipts(p).Select(q => q.PlayerRevision));
+        knownActorChanges = knownActorChanges.Concat(Quest283SkillCompatibility.Receipts(p).Select(q => q.ActorRevision));
+        knownPlayerChanges=knownPlayerChanges.Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.PlayerChanges(p));
+        knownActorChanges=knownActorChanges.Concat(OrdinaryCrafting.OrdinaryCraftingRestHistory.ActorChanges(p));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.HeadgearFocus?.Receipts??[]).Select(r=>r.PlayerRevisionAfter));
+        knownActorChanges=knownActorChanges.Concat((p.HeadgearFocus?.Receipts??[]).Select(r=>r.ActorRevisionAfter));
+        if(p.Ordinary35Upgrade is{} upgrade)
+        {
+            knownPlayerChanges=knownPlayerChanges.Append(checked(upgrade.ExpectedPlayerRevision+1));
+            knownActorChanges=knownActorChanges.Append(checked(upgrade.ExpectedActorRevision+1));
+        }
+        knownActorChanges=knownActorChanges.Concat((a.CashHistory?.Receipts??[]).Select(x=>x.Change.ActorRevisionAfter));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
+        knownActorChanges=knownActorChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>new[]{checked(r.ExpectedPlayerRevision+1)}.Concat(r.Hits.Select(h=>checked(h.ExpectedPlayerRevision+1))).Concat((r.SkillTimeline?.Impacts??[]).Select(h=>checked(h.ExpectedPlayerRevision+1)))));
+        knownActorChanges=knownActorChanges.Concat((p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>new[]{checked(r.ExpectedActorRevision+1)}.Concat(r.Hits.Select(h=>checked(h.ExpectedActorRevision+1))).Concat((r.SkillTimeline?.Impacts??[]).Select(h=>checked(h.ExpectedActorRevision+1)))));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.OrdinaryStorage?.BagMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
+        knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.BagMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
+        knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
+        knownPlayerChanges=knownPlayerChanges.Concat(s.Whole!.Casts.SelectMany(c=>c.Events).Select(e=>e.PlayerRevision));
+        knownActorChanges=knownActorChanges.Concat(s.Whole.Casts.SelectMany(c=>new[]{c.RabbitAdmissionActorRevision,c.PracticeAdmissionActorRevision,c.HeadgearFocus is{} f?checked(f.ActorRevision+1):0}));
+        if(p.NoviceHunting?.Combat is{} combat)
+        {knownPlayerChanges=knownPlayerChanges.Concat(combat.Receipts.Select(x=>x.Revisions.PlayerAfter));knownActorChanges=knownActorChanges.Concat(combat.Receipts.Select(x=>x.Revisions.ActorAfter));}
+        knownPlayerChanges=knownPlayerChanges.Concat(OrdinaryDummyRenewalPolicy.Receipts(s).Select(r=>checked(r.Intent.ExpectedPlayerRevision+1)))
+            .Concat(OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Select(r=>checked(r.Intent.ExpectedPlayerRevision+1)));
+        knownActorChanges=knownActorChanges.Concat(OrdinaryDummyRenewalPolicy.Receipts(s).Select(r=>checked(r.Intent.ExpectedActorRevision+1)))
+            .Concat(OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Select(r=>checked(r.Intent.ExpectedActorRevision+1)));
+        if(knownPlayerChanges.Contains(checked(grant.ExpectedPlayerRevision+1))||knownActorChanges.Contains(checked(grant.ExpectedActorRevision+1)))
+            throw new InvalidDataException("practice_grant_revision_collision");
+    }
+}
