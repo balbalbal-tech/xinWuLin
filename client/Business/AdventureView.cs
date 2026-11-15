@@ -197,11 +197,12 @@ internal partial class AdventureView : Node3D
     }
     public override void _Process(double delta)
     {
-        if (_mobileMode) { ProcessMobileCamera(); return; }
-        if (!IsReady || _camera is null || _player is null) return;
+        if (_mobileMode) { RenderOrdinarySparringVisual(); ProcessMobileCamera(); return; }
+        if (!IsReady || _camera is null || _player is null) { RenderOrdinarySparringVisual(); return; }
         Vector3 focus=ActiveSkillCameraFocus(_player.Position);
         _camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z);
         UpdateActiveSkillLabelPosition();
+        RenderOrdinarySparringVisual();
         ProcessStarterTrainingVisual(delta); ProcessNoviceHuntingVisual(delta);
     }
     internal Vector2? ScreenPoint(Vec3 position) => IsReady && _camera is not null && _map is not null ? _camera.UnprojectPosition(_map.RenderActorPosition(position)) : null;
@@ -225,6 +226,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        ClearOrdinarySparring();
         DropMobileBootstrapActors();
         ClearStaticTransfers();
         if (!_mobileMode)

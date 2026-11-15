@@ -1,0 +1,34 @@
+using System.Text.Json;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+internal static class OrdinarySparringEnvelope
+{
+ internal static bool Id(string? v)=>v is{Length:32}&&v.All(char.IsAsciiHexDigit);
+ internal static bool Valid(OrdinarySparringState? s)
+ {
+  if(s is null||s.Version!=1||s.PolicyId!=OrdinarySparringContract.Policy||s.CharacterId==0||s.Generation<1||s.ActorRevision<1||s.PlayerRevision<1||s.PositionRevision!=s.PlayerRevision||!Id(s.MovementSession)||
+   s.HitCount is<0 or>5||s.PlayerMaxHp!=100||s.PlayerHp!=100-5*Math.Min(s.HitCount,4)||s.Code is null||s.Code.Length>256||s.ServerUnixMs<0||s.NextAttackUnixMs<0||s.Completed!=(s.HitCount==5)||
+   !s.Enrolled&&(s.HitCount!=0||s.Target is not null||s.NextAttackUnixMs!=0||s.CanAttack)||s.CanBegin&&(!s.Saved||s.Enrolled||s.Code!="")||s.CanAttack&&(!s.Saved||!s.Enrolled||s.Completed||s.Code!=""||s.ServerUnixMs<s.NextAttackUnixMs))return false;
+  return !s.Enrolled||s.Target is{} t&&Id(t.EncounterId)&&t.Generation==1&&t.Position.IsFinite&&t.MaxHp==50&&t.Hp==50-s.HitCount*10;
+ }
+ internal static bool Follows(OrdinarySparringState next,OrdinarySparringState? before)
+ {
+  if(!Valid(next))return false;if(before is null)return true;
+  return next.CharacterId==before.CharacterId&&next.Generation==before.Generation&&next.ActorRevision>=before.ActorRevision&&next.PlayerRevision>=before.PlayerRevision&&next.PositionRevision>=before.PositionRevision&&
+   (!before.Enrolled||next.Enrolled&&next.Target!.EncounterId==before.Target!.EncounterId&&next.Target.Generation==before.Target.Generation&&next.Target.Position==before.Target.Position)&&next.HitCount>=before.HitCount&&
+   ((next.Enrolled==before.Enrolled&&next.HitCount==before.HitCount)||next.ActorRevision>before.ActorRevision&&next.PlayerRevision>before.PlayerRevision);
+ }
+ internal static bool TryRead(Packet packet,out OrdinarySparringReply? reply)
+ {
+  reply=null;try
+  {
+   if(packet.Opcode!=OrdinarySparringOp.Reply||packet.Payload.Length>16384)return false;
+   using var doc=JsonDocument.Parse(packet.Payload);
+   if(!AdventureEnvelope.Object(doc.RootElement,"version","requestId","requestOp","accepted","saved","wasReplay","code","state"))return false;
+   var r=packet.Json<OrdinarySparringReply>();
+   if(r.Version!=1||!Id(r.RequestId)||r.RequestOp is not(OrdinarySparringOp.Read or OrdinarySparringOp.Begin or OrdinarySparringOp.Attack)||r.Code is null||r.Code.Length>256||r.Accepted&&r.State is null||r.State is{} s&&(!Valid(s)||s.Saved!=r.Saved))return false;
+   reply=r;return true;
+  }
+  catch(Exception e)when(e is JsonException or InvalidOperationException or FormatException or OverflowException){return false;}
+ }
+}

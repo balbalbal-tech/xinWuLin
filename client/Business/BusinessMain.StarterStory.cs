@@ -214,7 +214,11 @@ public partial class BusinessMain
         }
         if (_starterStoryView == "npc")
         {
-            if (reply.Menu is { } shown) _ui.ShowStarterStoryMenu(shown, actor.Name, reply.State?.StarterTown);
+            if (reply.Menu is { } shown)
+            {
+                _ui.ShowStarterStoryMenu(shown, actor.Name, reply.State?.StarterTown);if(!ReplyCurrent())return;
+                _ui.ObserveOrdinarySparringMenu(shown);if(!ReplyCurrent())return;
+            }
             else { CloseStarterStory(false); _ui.SetAdventureNotice("交谈已结束，请重新与附近的人交谈"); }
         }
         else if (_starterStoryView == "journal" && reply.State is { } journal)

@@ -177,7 +177,8 @@ internal sealed class AdventureCreationService
                 r.RequestSha256 != (r.HeadgearFocusBirth is{} hBirth?HeadgearBirthPolicy.RequestDigest(r.Name,r.AppearanceId,r.Gender,player.PolicyId,player.PolicyVersion,hBirth.Intent):r.Quest293Birth is { } qBirth?Quest293BirthPolicy.RequestDigest(r.Name,r.AppearanceId,r.Gender,player.PolicyId,player.PolicyVersion,qBirth.Identity):OrdinaryRestCreationPolicy.RequestDigest(r.Name, r.AppearanceId, r.Gender, player.PolicyId, player.PolicyVersion, r.RestCreation?.Intent)))
                 throw new InvalidDataException("adventure_creation_receipt_schema");
         }
-        if (SectionBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");
+        OrdinarySparring.OrdinarySparringPolicy.Validate(state);
+        if (SectionBytes(state) + OrdinarySparring.OrdinarySparringPolicy.ReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");
     }
     internal static int SectionBytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(new { state.AdventurePlayers, state.AdventureCreations }, BusinessStore.Json).Length;
     internal static void ValidateInventory(StoredAdventureInventory? inventory, int level, bool allowMobileMedicine=false, bool allowRootMedicine=false, bool allowHeadgearFocus=false)

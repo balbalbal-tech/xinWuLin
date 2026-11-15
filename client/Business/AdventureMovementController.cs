@@ -23,6 +23,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureMovement(bool preserveCombatSkills = false)
     {
+        RetireOrdinarySparring();
         RetireCombatTest(preserveCombatSkills);
         CancelStaticTransferSelection();
         RetireQuest283(); RetireFactionTravel(); RetirePathMovement();

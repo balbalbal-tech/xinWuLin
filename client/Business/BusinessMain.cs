@@ -42,7 +42,7 @@ public partial class BusinessMain : Node
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeAdventure(); InitializeFactionTravel(); InitializeQuest283();
-        InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
+        InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage(); InitializeOrdinarySparring();
         _ui.OrdinaryPracticeBeginRequested+=BeginOrdinaryPractice;
         _ui.OrdinaryPracticeV2BeginRequested+=BeginOrdinaryPracticeV2;
         _ui.OrdinaryPracticeGrantRequested+=ClaimOrdinaryPracticeGrant;
@@ -114,6 +114,7 @@ public partial class BusinessMain : Node
         if (IsStarterStoryOpcode(opcode) && !CanSendStarterStory(opcode)) return;
         if (opcode is >= Quest283Op.StateRequest and <= Quest283Op.Changed) return; // Dedicated immutable request owner.
         // Ordinary growth owns an immutable request ID across lost-reply retries.
+        if (opcode is >= OrdinarySparringOp.Read and <= OrdinarySparringOp.Reply) return;
         if (opcode is >= OrdinaryStorageOp.Open and <= OrdinaryBagEmptyMoveOp.Reply) return;
         if (opcode is >= OrdinaryCraftingOp.StateRequest and <= OrdinaryCraftingOp.Changed) return;
         if (opcode is >= OrdinaryGrowthOp.StateRequest and <= OrdinaryGrowthOp.Changed) return;
@@ -268,6 +269,7 @@ public partial class BusinessMain : Node
         ProcessActiveSkillCooldown(); ProcessOrdinaryCombat();
         if(!ReferenceEquals(connection,_connection)||generation!=_connectionGeneration)return;
         ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining();
+        if(!ProcessOrdinarySparring()||!ReferenceEquals(connection,_connection)||generation!=_connectionGeneration)return;
         if(!ProcessNoviceHunting()||!ReferenceEquals(connection,_connection)||generation!=_connectionGeneration)return;
         ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
@@ -370,6 +372,7 @@ public partial class BusinessMain : Node
             case OrdinaryBandageDiscardOp.Reply: HandleOrdinaryBandageDiscardPacket(packet); break;
             case OrdinaryBagEmptyMoveOp.Reply: HandleOrdinaryBagEmptyMovePacket(packet); break;
             case OrdinaryBagMoveOp.Reply: HandleOrdinaryBagMovePacket(packet); break;
+            case OrdinarySparringOp.Reply: HandleOrdinarySparring(packet); break;
             case OrdinaryStorageOp.Reply: HandleOrdinaryStoragePacket(packet); break;
             case OrdinaryCraftingOp.Reply:
             case OrdinaryCraftingOp.Changed: HandleOrdinaryCraftingPacket(packet); break;

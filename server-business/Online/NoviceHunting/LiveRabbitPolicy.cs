@@ -482,6 +482,7 @@ internal static class LiveRabbitPolicy
         HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         OrdinaryStorage.OrdinaryBandageDiscardPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
         OrdinaryStorage.OrdinaryBagEmptyMovePolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
+        OrdinarySparring.OrdinarySparringPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         var knownPlayerChanges = p.NoviceHunting!.Acceptances.Values.Concat(p.NoviceHunting.Completions.Values.Select(q => q.Revision))
             .Concat(p.NoviceHunting.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision))
             .Concat((p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedPlayerRevision + 1)))
@@ -522,6 +523,8 @@ internal static class LiveRabbitPolicy
         knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
+        foreach(var health in OrdinarySparring.OrdinarySparringPolicy.Changes(p).Where(x=>x.Player>=c.PromotionRevision))
+            Require(usedPlayer.Add(health.Player)&&usedActor.Add(health.Actor),"sparring_revision_collision");
         if(p.Ordinary36Upgrade is{} secondUpgrade)
             Require(usedPlayer.Add(checked(secondUpgrade.ExpectedPlayerRevision+1))&&usedActor.Add(checked(secondUpgrade.ExpectedActorRevision+1)),"ordinary36_revision_collision");
         if(p.OrdinaryPractice?.Grant is{} practiceGrant)
