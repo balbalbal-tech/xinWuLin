@@ -142,6 +142,8 @@ public partial class BusinessMain : Node
         if (IsWantedLifecycleOpcode(opcode) && !CanSendWantedLifecycle(opcode)) return;
         if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
         string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
+        var starterStoryFence=IsStarterStoryOpcode(opcode)&&opcode!=StarterStoryOp.Close
+            ?CaptureStarterStorySend(opcode,request):null;
         var ordinaryCastFence=opcode==ActiveSkillOp.Cast&&_ordinaryActiveSkill&&request is ActiveSkillCastRequest castRequest
             ?CaptureOrdinaryCastSend(castRequest):null;
         var paid36Transport=opcode==Ordinary36UpgradeOp.Commit?_connection:null;
@@ -150,13 +152,14 @@ public partial class BusinessMain : Node
         _pending.Add(id, new(opcode, _connectionGeneration, _authenticationGeneration,
             request is CharacterSelectRequest selection ? selection.CharacterId : _selected));
         if(ordinaryCastFence is not null)ordinaryCastFence.Owner=_pending[id];
+        if(starterStoryFence is not null)starterStoryFence.Owner=_pending[id];
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose) { _pendingDialogue = id; _ui.SetBusinessBusy(true); }
         if (opcode == Op.CharacterSelect) { _pendingSelection = id; _ui.SetBusinessBusy(true); }
         if (opcode == BusinessOp.EventsRequest) _pendingEvents = id;
         TrackAdventureCreationRequest(id, opcode);
         TrackAdventureMovementRequest(id, opcode);
         TrackAdventureWorldRequest(id, opcode);
-        TrackStarterStoryRequest(id, opcode, request);
+        TrackStarterStoryRequest(id, opcode, request,starterStoryFence);
         TrackStarterTrainingRequest(id, opcode, request); TrackNoviceHuntingRequest(id, opcode, request);
         TrackCombatSkillRequest(id, opcode); TrackActiveSkillRequest(id, opcode,ordinaryCastFence); TrackOrdinaryCombatRequest(id, opcode);
         TrackTrainingRequest(id, opcode);
@@ -167,6 +170,12 @@ public partial class BusinessMain : Node
         TrackWantedWarrantRequest(id, opcode);
         TrackWantedRecoveryRequest(id, opcode);
         TrackPlayerGrowthRequest(id, opcode);
+        if(starterStoryFence is not null)
+        {
+            if(!StarterStorySendCurrent(starterStoryFence))
+            {RetireUnsentStarterStory(starterStoryFence);return;}
+            _ = starterStoryFence.Transport.SendAsync(opcode,request);return;
+        }
         if(ordinaryCastFence is not null)
         {
             if(!OrdinaryCastSendCurrent(ordinaryCastFence))

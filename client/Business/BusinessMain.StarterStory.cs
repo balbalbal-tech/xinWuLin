@@ -54,7 +54,7 @@ public partial class BusinessMain
     private bool CanSendStarterStory(ushort opcode) => !_combatTestMode && QuanzhouGameplayReady && _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is { Moving: false, Saved: true } movement &&
         movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingQuest283 is null && _pendingStarterStory is null && _pendingStarterTraining is null && _pendingNoviceHunting is null;
-    private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request)
+    private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request, StarterStorySendFence? sendFence = null)
     {
         if (!IsStarterStoryOpcode(opcode)) return;
         var movement = _adventureMovement!;
@@ -62,6 +62,8 @@ public partial class BusinessMain
         _pendingStarterStory = new(id, opcode, _starterStoryEpoch, _selected, _cachedBusinessState!.Generation, movement.Session,
             movement.PositionRevision, request is StarterStoryCommand command ? command.ExpectedRevision : request is StarterStoryOpenRequest open ? open.ExpectedRevision : request is StarterTownTeamRequest team ? team.ExpectedRevision : 0,
             request is StarterStoryCommand commandToken ? commandToken.Session : "", request is StarterStoryOpenRequest npc ? npc.NpcKey : _starterStoryReply?.Menu?.NpcKey ?? "", Time.GetTicksMsec(),equipment?.InstanceId??0,equipment?.ItemGeneration??0);
+        // Capture this request before the first synchronous UI callback.
+        if(sendFence is not null)sendFence.Pending=_pendingStarterStory;
         _ui.SetStarterStoryBusy(true);
     }
     private void RequestStarterStoryState() { if (CanSendStarterStory(StarterStoryOp.StateRequest)) Send(StarterStoryOp.StateRequest, new EmptyRequest()); }
