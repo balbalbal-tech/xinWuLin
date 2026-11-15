@@ -81,7 +81,7 @@ public partial class NewRecordedQuestJournalView:Control
    source.Object("$giveUpBtn")?.Hide();refresh.Hide();
    var footer=new HBoxContainer{Name="SourceQuestJournalReadFooter",Position=footerBounds.Position,Size=footerBounds.Size};footerOwner.AddChild(footer);
    refresh=new Button{Text="刷新记录",FocusMode=FocusModeEnum.All,SizeFlagsHorizontal=SizeFlags.ExpandFill,ClipText=true,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis};footer.AddChild(refresh);
-   refresh.TooltipText="显式只读刷新，不放弃、接取或提交任务。";
+   refresh.TooltipText="显式只读刷新，不放弃、接取或提交任务。\n日志按钮持有焦点时按 Ctrl+Shift+C 请求复制当前选中记录摘要；不复制输入框内容或发送任务操作。";
    refresh.Pressed+=()=>{if(own==generation&&IsOpen&&current()&&!refresh.Disabled)read();};
    mapPreview=new Button{Name="SourceQuestJournalMapPreview",Text="地图查看",FocusMode=FocusModeEnum.All,SizeFlagsHorizontal=SizeFlags.ExpandFill,ClipText=true,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,Disabled=true};footer.AddChild(mapPreview);
    mapPreview.TooltipText="仅查看当前记录对应的来源NPC配置点，不走路、传送、接取或提交。已接取的击杀/地点目标暂不支持此入口。";
@@ -144,6 +144,8 @@ public partial class NewRecordedQuestJournalView:Control
  }
  public override void _UnhandledKeyInput(InputEvent input)
  {
+  if(input is InputEventKey{Pressed:true,Echo:false,CtrlPressed:true,ShiftPressed:true,AltPressed:false,MetaPressed:false,Keycode:Key.C})
+  {CopySelectedRecordedQuest();return;}
   // NEW local shortcut; the ordinary three-state click cycle remains unchanged.
   if(input is InputEventKey{Pressed:true,Echo:false,CtrlPressed:true,AltPressed:false,MetaPressed:false,ShiftPressed:false,Keycode:Key.Backspace})
   {
@@ -165,6 +167,31 @@ public partial class NewRecordedQuestJournalView:Control
   if(!IsOpen||!current()||!ReferenceEquals(detailScroll,scroll)||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion())return;
   float page=Math.Max(1,scroll.Size.Y*.8f);
   scroll.SetOffset(key.Keycode switch{Key.Home=>0,Key.End=>scroll.Maximum,Key.Pageup=>scroll.Offset-page,_=>scroll.Offset+page});
+ }
+ // NEW explicit local export of the selected confirmed fact, never a task capability.
+ void CopySelectedRecordedQuest()
+ {
+  var proof=shown;var row=proof?.Rows.SingleOrDefault(x=>x.QuestId==selected);
+  var panel=source;var button=refresh;var focus=GetViewport().GuiGetFocusOwner();
+  long own=generation,revision=rowRevision;
+  bool Current()=>own==generation&&revision==rowRevision&&IsOpen&&lastStatus=="Confirmed"&&
+   ReferenceEquals(source,panel)&&ReferenceEquals(shown,proof)&&proof is{Accepted:true,ExecutionEnabled:false,Scope:not null}&&
+   row is not null&&selected==row.QuestId&&ReferenceEquals(proof.Rows.SingleOrDefault(x=>x.QuestId==selected),row)&&
+   panel is not null&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&panel.IsVisibleInTree()&&
+   button is not null&&ReferenceEquals(refresh,button)&&GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&
+   focus is Button{Disabled:false}&&GodotObject.IsInstanceValid(focus)&&!focus.IsQueuedForDeletion()&&focus.IsVisibleInTree()&&IsAncestorOf(focus)&&
+   GetViewport().GuiGetFocusOwner()==focus&&
+   !(search is{} edit&&GodotObject.IsInstanceValid(edit)&&!edit.IsQueuedForDeletion()&&edit.HasImeText());
+  // current() can retire this view; recheck all captured presentation references after it.
+  if(!Current()||!current()||!Current())return;
+  string text=FormattableString.Invariant($"NEW 上次确认任务记录 {row!.QuestId} · {title(row.QuestId)}\n上次确认状态：{NewRecordedQuestJournalPresentation.RecordedPhase(row.Category)}\n上次确认进度：{(row.Progress<0?"未知":row.Progress.ToString(System.Globalization.CultureInfo.InvariantCulture))}/{row.TargetCount}\n上次确认存档版本：{proof!.Scope!.StoreRevision}\n只读记录，不表示当前可接取或提交，不执行任务或领取奖励。");
+  GetViewport().SetInputAsHandled();
+  if(!Current()||!current()||!Current())return;
+  if(!DisplayServer.HasFeature(DisplayServer.Feature.Clipboard))
+  {button!.TooltipText="当前环境不支持剪贴板；未复制。\nCtrl+Shift+C 只请求复制当前确认记录，不执行任务。";return;}
+  DisplayServer.ClipboardSet(text);
+  if(!Current()||!current()||!Current())return;
+  button!.TooltipText="已请求复制当前选中记录摘要。\n显式只读刷新不执行任务；Ctrl+Shift+C 可再次复制确认记录。";
  }
  void FocusFirstSearchResult()
  {
