@@ -1,0 +1,7 @@
+# Explicit learned-skill detail focus
+
+The existing “view learned skills” action in a lesson or upgrade panel now selects that panel's skill (35 or 36) before opening the existing skill page. It no longer unintentionally retains another skill's previous detail selection.
+
+This is a local UI change only. It does not learn or upgrade a skill, submit payment, cast, change eligibility, or add network requests. Automatic snapshots do not select a detail. Existing ownership validation still falls back from unavailable skill 36 to 35; unknown or retired state does not guarantee a skill 36 view. Existing NEW progression guidance is retained.
+
+Source review passed for the three explicit actions and existing dialogue guards. The five-source joint Client type compile passed on 2026-11-15 at 09:42:44.114375 UTC (61.502 seconds), with 1,684 C# sources and 1,857 unchanged pinned inputs; exit 0, no errors or warnings, 12 pre-existing informational diagnostics, and no remaining process-group members. Input manifest SHA-256: `5489b43750bb0742e3f8a9a85cb33cdbfbc00c0d2f16b66fdd4359dd4fe32f3d`. Output SHA-256: `afebe5e92607f6a44f11978eadf4314a023cde83cb930fffcd55d4aa6315feab` (not executed). The joint graph also included independently packaged bandage empty-state, journal focus and note-to-waypoint changes; those sources are not included here. Native UI, input and networking have not been executed for this change.

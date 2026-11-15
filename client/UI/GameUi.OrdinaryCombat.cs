@@ -75,6 +75,13 @@ public partial class GameUi
                 foreach(var button in Tree(_page).OfType<Button>().Where(b=>b.Name==name))button.Visible=false;
         if(OrdinarySkillsOpen)RenderOrdinarySkills();
     }
+    // Only an explicit lesson/upgrade "view learned skill" click changes detail intent.
+    // The existing render path still checks ownership and falls back from unavailable 36.
+    private void OpenOrdinaryLearnedSkill(int skillId)
+    {
+        _ordinaryDetailSkill=skillId==36?36:35;
+        OrdinarySkillsOpenRequested?.Invoke();
+    }
     public void ShowOrdinarySkills()
     {
         if(Page!="adventure")return;
@@ -210,7 +217,7 @@ public partial class GameUi
         string text="罗汉拳基础练习（NEW本地教学）\n完成基础训练后可免费学习1级，仅当前男性体型1。此教学不加入门派，也不替代原少林学习路线。\n"+notice;
         if(lessonSkillId==36)text="迦叶腿第二课（NEW免费本地教学）\n需完成基础训练并已学罗汉拳1级，仅当前男性体型1。学习不补充怒气。本课不替代原少林等级、经验和银两条件。\n"+notice;
         var options=new List<(string Text,string Name,Action Action,bool Available)>();
-        if(OrdinaryCombatEnvelope.Learned(state,lessonSkillId))options.Add(("查看已学武功","OrdinaryCombatViewOwned",()=>OrdinarySkillsOpenRequested?.Invoke(),true));
+        if(OrdinaryCombatEnvelope.Learned(state,lessonSkillId))options.Add(("查看已学武功","OrdinaryCombatViewOwned",()=>OpenOrdinaryLearnedSkill(lessonSkillId),true));
         else options.Add((lessonSkillId==36?"学习迦叶腿1级（免费）":"学习罗汉拳1级（免费）",lessonSkillId==36?"OrdinaryCombatLearn36":"OrdinaryCombatLearn",()=>OrdinaryCombatLearnRequested?.Invoke(),!busy&&state is {CanLearn:true,Saved:true}&&state.OfferedSkillId==(lessonSkillId==36?36:null)));
         if(lessonSkillId==35&&OrdinaryCombatEnvelope.Learned(state,36)&&state?.Upgrade35 is {Completed:false})
             options.Add(("查看罗汉拳2级教学","Ordinary35UpgradeOpen",()=>Ordinary35UpgradeOpenRequested?.Invoke(menu),!busy));
@@ -250,7 +257,7 @@ public partial class GameUi
         _starterMenu=menu;_starterBusy=busy;
         string text="罗汉拳2级（NEW有限教学）\n先完成罗汉拳和迦叶腿两课；角色15级，消耗经验1500、现金750。\n此入口替代原Route4教师路径，不加入门派，不开放其他技能升级；已有NEW练功经验来源，但完整成长过程及保存容量尚未实机验收。\n"+notice;
         var options=new List<(string Text,string Name,Action Action,bool Available)>();
-        if(state?.Upgrade35 is {Completed:true})options.Add(("查看已学武功","Ordinary35UpgradeOwned",()=>OrdinarySkillsOpenRequested?.Invoke(),true));
+        if(state?.Upgrade35 is {Completed:true})options.Add(("查看已学武功","Ordinary35UpgradeOwned",()=>OpenOrdinaryLearnedSkill(35),true));
         else options.Add(("确认消耗并升至2级","Ordinary35UpgradeCommit",()=>Ordinary35UpgradeRequested?.Invoke(),!busy&&state is {Saved:true,Upgrade35:{CanUpgrade:true}}));
         options.Add(("离开","Ordinary35UpgradeClose",CloseModal,true));
         RenderStarterDialogue(menu,text,options);
@@ -262,7 +269,7 @@ public partial class GameUi
         string text="迦叶腿2级（NEW有限教学）\n需已完成两课及罗汉拳2级；角色18级，消耗经验2000、现金1000。\n这是泉州武师的NEW本地入口，不表示原Route4或技能34已开放，也不要求先领取练功补助。升级不重置32次施放上限、不补充怒气。是否可升级以服务器本次确认状态为准；结果未知时等待权威状态，不重复付款。\n"+notice;
         var options=new List<(string Text,string Name,Action Action,bool Available)>();
         if(state is {Saved:true,Upgrade36:{Completed:true}})
-            options.Add(("查看已学武功","Ordinary36UpgradeOwned",()=>OrdinarySkillsOpenRequested?.Invoke(),!busy));
+            options.Add(("查看已学武功","Ordinary36UpgradeOwned",()=>OpenOrdinaryLearnedSkill(36),!busy));
         else options.Add(("确认消耗2000经验、1000现金并升至2级","Ordinary36UpgradeCommit",()=>Ordinary36UpgradeRequested?.Invoke(),!busy&&state is {Saved:true,Upgrade36:{Completed:false,CanUpgrade:true}}));
         options.Add(("离开","Ordinary36UpgradeClose",CloseModal,true));
         RenderStarterDialogue(menu,text,options);
