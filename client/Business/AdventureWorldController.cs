@@ -28,6 +28,7 @@ public partial class BusinessMain
     {
         if (_pendingAdventureWorld is { } id) _pending.Remove(id);
         _pendingAdventureWorld = null; _adventureWorld = null; _adventureWorldElapsed = 0; _pendingAdventureWorldSession = "";
+        _ui?.ResetOrdinarySceneNpcList();
         _ui?.ResetOrdinaryNpcMinimap();
     }
     private bool RetireWorldReadForExplicitMapReload(string? expected)
@@ -54,6 +55,7 @@ public partial class BusinessMain
     { if (CanSendAdventureWorld()) Send(AdventureOp.WorldRequest, new EmptyRequest()); }
     private void ProcessAdventureWorld(double delta)
     {
+        ObserveOrdinarySceneNpcList();
         if (!LegacyGameplayEnabled) return;
         if (!_inAdventure) return;
         _adventureWorldElapsed += delta;

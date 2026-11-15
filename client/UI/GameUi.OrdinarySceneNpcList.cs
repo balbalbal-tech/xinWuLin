@@ -1,0 +1,70 @@
+using Godot;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.UI;
+public partial class GameUi
+{
+    private string _sceneNpcIdentity="";
+    private long _sceneNpcEpoch;
+    private Button? _sceneNpcEntry;
+    private VBoxContainer? _sceneNpcPanel;
+    private Func<AdventureWorldState?>? _sceneNpcRead;
+    private Action<AdventureWorldState,string>? _sceneNpcGo;
+    private static bool SceneNpcLive(Node? n)=>n is not null&&GodotObject.IsInstanceValid(n)&&!n.IsQueuedForDeletion()&&n.IsInsideTree();
+    public void ResetOrdinarySceneNpcList()
+    {
+        ++_sceneNpcEpoch;_sceneNpcIdentity="";_sceneNpcRead=null;_sceneNpcGo=null;
+        var entry=_sceneNpcEntry;var panel=_sceneNpcPanel;_sceneNpcEntry=null;_sceneNpcPanel=null;
+        if(SceneNpcLive(entry))entry!.QueueFree();
+        if(SceneNpcLive(panel))panel!.QueueFree();
+    }
+    public void ObserveOrdinarySceneNpcList(string identity,Func<AdventureWorldState?> read,Action<AdventureWorldState,string> go)
+    {
+        if(Page!="adventure")return;
+        if(_sceneNpcIdentity!=identity)ResetOrdinarySceneNpcList();
+        _sceneNpcIdentity=identity;_sceneNpcRead=read;_sceneNpcGo=go;
+        if(SceneNpcLive(_sceneNpcEntry))return;
+        long epoch=++_sceneNpcEpoch;
+        var button=new Button{Text="NEW 场景人物",TooltipText="当前已确认可交互人物；明确选择后才前往并交谈。",FocusMode=Control.FocusModeEnum.All};
+        Ui.Anchor(button,LayoutPreset.TopRight,new(-270,364),new(246,30));
+        _sceneNpcEntry=button;
+        button.Pressed+=()=>
+        {
+            if(epoch!=_sceneNpcEpoch||!ReferenceEquals(button,_sceneNpcEntry)||!SceneNpcLive(button)||!button.IsVisibleInTree()||Page!="adventure"||ModalOpen)return;
+            if(_sceneNpcPanel is{} old)
+            {_sceneNpcPanel=null;if(SceneNpcLive(old))old.QueueFree();return;}
+            ShowOrdinarySceneNpcList(epoch,button);
+        };
+        AddChild(button);
+    }
+    private void ShowOrdinarySceneNpcList(long epoch,Button entry)
+    {
+        var snapshot=_sceneNpcRead?.Invoke();if(snapshot is null)return;
+        var rows=snapshot.Npcs.Where(n=>n.InteractionImplemented).OrderBy(n=>n.Name,StringComparer.Ordinal).ThenBy(n=>n.Key,StringComparer.Ordinal).ToArray();
+        var panel=new VBoxContainer{MouseFilter=Control.MouseFilterEnum.Stop};
+        Ui.Anchor(panel,LayoutPreset.TopRight,new(-270,402),new(246,150));
+        var title=Ui.Wrap("已确认场景人物（不是任务资格）",12,Ui.Muted);panel.AddChild(title);
+        var choice=new OptionButton{CustomMinimumSize=new(246,30),FocusMode=Control.FocusModeEnum.All};
+        foreach(var npc in rows)choice.AddItem(npc.Name+(npc.CanContact?" · 身旁":" · 需靠近"));
+        if(rows.Length==0)choice.AddItem("暂无已确认可交互人物");
+        choice.Disabled=rows.Length==0;panel.AddChild(choice);
+        var go=new Button{Text="前往并交谈",Disabled=rows.Length==0,FocusMode=Control.FocusModeEnum.All,
+            TooltipText="复用现有靠近/交谈；不直接传送、不接取或交付。空格取消行走。"};panel.AddChild(go);
+        var hint=Ui.Wrap("仅依据上次确认列表；变化后重新打开。",12,Ui.Muted);panel.AddChild(hint);
+        bool Current()=>epoch==_sceneNpcEpoch&&Page=="adventure"&&ReferenceEquals(entry,_sceneNpcEntry)&&
+            ReferenceEquals(panel,_sceneNpcPanel)&&SceneNpcLive(panel)&&panel.IsVisibleInTree()&&SceneNpcLive(choice)&&SceneNpcLive(go)&&
+            ReferenceEquals(panel.GetParent(),this)&&ReferenceEquals(choice.GetParent(),panel)&&ReferenceEquals(go.GetParent(),panel);
+        go.Pressed+=()=>
+        {
+            if(!Current()||go.Disabled||ModalOpen||choice.Selected<0||choice.Selected>=rows.Length)return;
+            var action=_sceneNpcGo;if(action is null)return;
+            string key=rows[choice.Selected].Key;
+            // Close only this local presentation before the existing movement/contact workflow.
+            _sceneNpcPanel=null;panel.QueueFree();
+            if(epoch!=_sceneNpcEpoch||!ReferenceEquals(entry,_sceneNpcEntry)||!SceneNpcLive(entry)||Page!="adventure")return;
+            action(snapshot,key);
+        };
+        if(epoch!=_sceneNpcEpoch||!ReferenceEquals(entry,_sceneNpcEntry)||!SceneNpcLive(entry)||Page!="adventure")
+        {panel.QueueFree();return;}
+        _sceneNpcPanel=panel;AddChild(panel);
+    }
+}
