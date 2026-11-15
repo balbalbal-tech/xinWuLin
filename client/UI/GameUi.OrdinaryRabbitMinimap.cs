@@ -1,4 +1,5 @@
 using Godot;
+using System.Globalization;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.UI;
 
@@ -92,6 +93,7 @@ public partial class GameUi
         {
             layer=new Control{Name="OrdinaryRabbitMinimap",MouseFilter=MouseFilterEnum.Ignore,Size=MinimapSize,Visible=false};
             var legend=Ui.Label("NEW兔点：最近接收，非实时",10,Colors.Green);
+            legend.Name="OrdinaryRabbitMinimapLegend";
             legend.MouseFilter=MouseFilterEnum.Ignore;legend.Position=new(0,MinimapSize.Y-16);
             layer.AddChild(legend); // Complete detached content before a tree callback can take over.
             _rabbitMinimapLayer=layer;
@@ -99,6 +101,22 @@ public partial class GameUi
             if(!CurrentLayer())return;
         }
         if(!CurrentLayer())return;
+        bool Selected(NoviceHuntingTarget target)=>_rabbitMinimapSelection is{} choice&&choice.Character==state.CharacterId&&
+            choice.CharacterGeneration==state.CharacterGeneration&&choice.MovementSession==state.MovementSession&&
+            choice.Round>1&&choice.Round==state.Practice?.Generation&&choice.Round==target.Generation&&choice.Target==target.TargetId;
+        if(layer.GetNodeOrNull<Label>("OrdinaryRabbitMinimapLegend") is{} currentLegend&&Live(currentLegend))
+        {
+            var selectedTarget=state.Targets.FirstOrDefault(t=>Selected(t)&&t.GsMap==100&&t.ClientMap==10025&&t.Hp>0&&t.Position.IsFinite);
+            string text="NEW兔点：最近接收，非实时";
+            if(selectedTarget is not null)
+            {
+                double dx=(double)selectedTarget.Position.X-movement.Position.X,dz=(double)selectedTarget.Position.Z-movement.Position.Z;
+                double distance=Math.Sqrt(dx*dx+dz*dz);
+                if(double.IsFinite(distance))text="已选"+selectedTarget.TargetId+" 上次确认X/Z距 "+distance.ToString("F1",CultureInfo.InvariantCulture)+"（非实时）";
+            }
+            currentLegend.Text=text;
+            if(!CurrentLayer()||!Live(currentLegend)||!ReferenceEquals(currentLegend.GetParent(),layer))return;
+        }
         var visible=new HashSet<(int,int)>();
         foreach(var target in state.Targets)
         {
@@ -118,9 +136,7 @@ public partial class GameUi
             bool CurrentDot()=>CurrentLayer()&&Live(dot)&&ReferenceEquals(dot.GetParent(),layer)&&
                 _rabbitMinimapDots.TryGetValue(key,out var now)&&ReferenceEquals(now,dot);
             if(!CurrentDot())return;
-            bool selected=_rabbitMinimapSelection is{} choice&&choice.Character==state.CharacterId&&
-                choice.CharacterGeneration==state.CharacterGeneration&&choice.MovementSession==state.MovementSession&&
-                choice.Round>1&&choice.Round==state.Practice?.Generation&&choice.Round==target.Generation&&choice.Target==target.TargetId;
+            bool selected=Selected(target);
             dot.Text=(selected?"◆":"▪")+target.TargetId+(selected?" 已选（普攻）":"");if(!CurrentDot())return;
             dot.AddThemeColorOverride("font_color",selected?Colors.Gold:Colors.Green);if(!CurrentDot())return;
             dot.Position=at;if(!CurrentDot())return;
