@@ -16,11 +16,26 @@ public partial class ConfiguredWorldMapView
   var box=new VBoxContainer{Name="WorldMapWindowPlaceNotes"};column.AddChild(box);
   box.AddChild(Ui.Wrap("NEW 本窗口地点便签（最多 8 项，关闭清空；只读，不是持久收藏）",14,Ui.Muted));
   bool Live(Control c)=>Current(generation)&&ReferenceEquals(catalog,_state.Catalog)&&owner==_state.OwnerEpoch&&currentMap==_state.CurrentMapId&&GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c);
+  if(!Live(box))return;
+  var filterRow=new HBoxContainer();box.AddChild(filterRow);
+  if(!Live(box)||!Live(filterRow))return;
+  var filter=new LineEdit{Name="WorldMapPlaceNoteFilter",PlaceholderText="按便签名称筛选",MaxLength=24,SizeFlagsHorizontal=SizeFlags.ExpandFill,
+   TooltipText="仅筛选本窗口便签名称；不切图或更改坐标。刷新重建后恢复全部。"};filterRow.AddChild(filter);
+  if(!Live(filterRow)||!Live(filter))return;
+  _placeNoteNameInputs.Add(filter);
+  var clearFilter=new Button{Text="清空筛选",FocusMode=FocusModeEnum.All};filterRow.AddChild(clearFilter);
+  if(!Live(filterRow)||!Live(filter)||!Live(clearFilter))return;
+  var filterHint=Ui.Wrap("",13,Ui.Muted);box.AddChild(filterHint);
+  if(!Live(filterHint)||!Live(filter))return;
+  var noteSnapshot=_placeNotes.Items.ToArray();
+  var filterRows=new List<(WorldMapPlaceNotes.Note Note,HFlowContainer Row)>();
+  long filterRevision=0;
   var scroll=new ScrollContainer{CustomMinimumSize=new(0,96),HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};box.AddChild(scroll);
   var list=new VBoxContainer{SizeFlagsHorizontal=SizeFlags.ExpandFill};scroll.AddChild(list);
-  foreach(var note in _placeNotes.Items)
+  foreach(var note in noteSnapshot)
   {
    var row=new HFlowContainer();list.AddChild(row);
+   filterRows.Add((note,row));
    row.AddChild(Ui.Label($"{note.Name} · 图 {note.Map} · {note.X.ToString("R",CultureInfo.InvariantCulture)}, {note.Z.ToString("R",CultureInfo.InvariantCulture)}",14));
    var open=new Button{Text="查看地图并填草稿",FocusMode=FocusModeEnum.All,
     TooltipText="同一正在查看地图只填只读草稿，保留路点；跨图查看会重建窗口并清空本地路点。不自动定位或移动。"};row.AddChild(open);
@@ -89,5 +104,28 @@ public partial class ConfiguredWorldMapView
    var remove=new Button{Text="删除",FocusMode=FocusModeEnum.All};row.AddChild(remove);
    remove.Pressed+=()=>{if(Live(remove)&&_placeNotes.Contains(note)){_placeNotes.Remove(note);BuildWindow();}};
   }
+  bool CurrentFilter()=>Live(filter)&&Live(clearFilter)&&Live(filterRow)&&Live(filterHint)&&Live(list)&&
+   ReferenceEquals(filter.GetParent(),filterRow)&&ReferenceEquals(clearFilter.GetParent(),filterRow)&&
+   _placeNotes.Items.Count==noteSnapshot.Length&&noteSnapshot.All(n=>_placeNotes.Contains(n));
+  bool OwnedRow(HFlowContainer row)=>GodotObject.IsInstanceValid(row)&&!row.IsQueuedForDeletion()&&row.IsInsideTree()&&ReferenceEquals(row.GetParent(),list);
+  void ApplyFilter()
+  {
+   if(!CurrentFilter())return;
+   long revision=++filterRevision;string query=filter.Text.Trim();int shown=0;
+   foreach(var entry in filterRows)
+   {
+    if(revision!=filterRevision||!CurrentFilter()||!OwnedRow(entry.Row))return;
+    bool match=entry.Note.Name.Contains(query,StringComparison.OrdinalIgnoreCase);
+    entry.Row.Visible=match;
+    if(revision!=filterRevision||!CurrentFilter()||!OwnedRow(entry.Row))return;
+    if(match)shown++;
+   }
+   filterHint.Text=shown==0?"没有匹配的便签；清空筛选可查看全部。":$"显示 {shown}/{noteSnapshot.Length} 项本窗口便签";
+  }
+  if(!CurrentFilter())return;
+  filter.TextChanged+=_=>ApplyFilter();
+  filter.FocusExited+=()=>QueuePendingResize(generation);
+  clearFilter.Pressed+=()=>{if(CurrentFilter())filter.Text="";};
+  ApplyFilter();
  }
 }
