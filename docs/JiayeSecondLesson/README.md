@@ -4,7 +4,7 @@ This candidate adds a **NEW, free local training lesson**, after genuine task273
 
 ## Current published status (2026-11-15)
 
-Commit `97918008` published the separate [limited NEW ordinary35 paid L1→L2 foundation](../ordinary35-paid-upgrade/README.md). It requires character level15, EXP1500 and copper750; it does not grant Route4, upgrade36, enable unlimited skill levels or restore original native acquisition. The finite currently implemented reward path still lacks enough earned EXP to reach15 and pay this upgrade; the proposed repeat-training loop is not yet implemented. The earlier source-review statement “unpublished at this review point” below is historical, not the current release status. Its original-source distinctions and the historical test scopes remain unchanged.
+Commit `97918008` published the separate [limited NEW ordinary35 paid L1→L2 foundation](../ordinary35-paid-upgrade/README.md). It requires character level15, EXP1500 and copper750; it does not grant Route4, upgrade36, enable unlimited skill levels or restore original native acquisition. Commit `dc8bb9e0` subsequently published [NEW skill-enabled repeat practice V2](../ordinary-practice-skills-v2/README.md), extending the finite earned-EXP path. This does not restore original spawning or reward rules, prove that a complete real saved progression fits the snapshot-capacity limits, or implement36 L1→L2. The earlier source-review statement “unpublished at this review point” below is historical, not the current release status. Its original-source distinctions and the historical test scopes remain unchanged.
 
 ## Source clarification: initial acquisition is not the L1 → L2 prerequisite check (2026-11-15)
 
