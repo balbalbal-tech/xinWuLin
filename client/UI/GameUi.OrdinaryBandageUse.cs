@@ -48,7 +48,7 @@ public partial class GameUi
         var regions=_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions");
         if(!BandageUseLive(regions)||WantedEnvelopeProbeOnly)return;
         long epoch=_bandageUseEpoch;
-        var button=new Button{Name="OrdinaryBandageUseOpen",Text="NEW绷带",TooltipText="显式读取本人自制绷带；不需要重新开启制作或仓管。不自动消耗。",MouseFilter=MouseFilterEnum.Stop};
+        var button=new Button{Name="OrdinaryBandageUseOpen",Text="NEW绷带",TooltipText="显式读取本人自制绷带；不需要重新开启制作或仓管。不自动消耗。",MouseFilter=MouseFilterEnum.Stop,FocusMode=FocusModeEnum.All};
         Ui.Anchor(button,LayoutPreset.BottomRight,new(-218,-156),new(100,32));
         bool Current()=>epoch==_bandageUseEpoch&&Page=="adventure"&&_bandageUseOwner==characterId&&_bandageUseGeneration==generation&&_bandageUseSession==movementSession&&
             ReferenceEquals(button,_bandageUseEntry)&&BandageUseLive(button)&&button.IsInsideTree()&&button.IsVisibleInTree();
@@ -66,7 +66,7 @@ public partial class GameUi
         _bandageUseNotice=notice;_bandageUseSelected=null;_bandageUseArmed=false;
         RenderBandageUsePanel();
     }
-    private void RenderBandageUsePanel()
+    private void RenderBandageUsePanel(bool restoreChoiceFocus=false)
     {
         // Entry survives each local render; only total owner/session retirement changes its epoch.
         ++_bandageUseRender;RetireBandageUsePanel();
@@ -85,7 +85,7 @@ public partial class GameUi
             var empty=Ui.Wrap("上次确认：行囊中没有可选的自制绷带。此列表不含仓库中或已消耗的物品，不代表从未制作。",14);
             empty.TooltipText=empty.Text;box.AddChild(empty);
         }
-        var choice=new OptionButton{Name="OrdinaryBandageUseItems",Disabled=_bandageUseBusy||_bandageUseUnknown||!_bandageUseFresh||state is null||state.Items.Count==0};
+        var choice=new OptionButton{Name="OrdinaryBandageUseItems",FocusMode=FocusModeEnum.All,Disabled=_bandageUseBusy||_bandageUseUnknown||!_bandageUseFresh||state is null||state.Items.Count==0};
         choice.AddItem(confirmedEmpty?"没有可选绷带，可手动刷新核实":"选择服务器确认的绷带");
         if(state is not null)foreach(var item in state.Items)choice.AddItem($"格{item.BagCell} · {item.Name} · #{item.InstanceId}");
         int selectedIndex=state is null||_bandageUseSelected is null?-1:state.Items.ToList().FindIndex(x=>ReferenceEquals(x,_bandageUseSelected));
@@ -94,13 +94,13 @@ public partial class GameUi
         {
             if(!Current()||!ReferenceEquals(choice,_bandageUseChoice)||!BandageUseLive(choice)||choice.Disabled||_bandageUseBusy||_bandageUseUnknown)return;
             _bandageUseSelected=state is not null&&index>0&&index<=state.Items.Count?state.Items[(int)index-1]:null;
-            _bandageUseArmed=false;RenderBandageUsePanel();
+            _bandageUseArmed=false;RenderBandageUsePanel(choice.HasFocus());
         };
         choice.ItemSelected+=choose;
         var buttons=new List<Button>();var handlers=new List<(Button,Action)>();
         void Add(string text,bool enabled,Action action)
         {
-            var button=new Button{Text=text,Disabled=!enabled};buttons.Add(button);box.AddChild(button);
+            var button=new Button{Text=text,Disabled=!enabled,FocusMode=FocusModeEnum.All};buttons.Add(button);box.AddChild(button);
             Action click=()=>{if(!Current()||!BandageUseLive(button)||button.Disabled)return;action();};button.Pressed+=click;handlers.Add((button,click));
         }
         bool Lock()
@@ -113,7 +113,7 @@ public partial class GameUi
         Add(_bandageUseArmed?"确认消耗此件绷带":"使用所选绷带…",!_bandageUseBusy&&!_bandageUseUnknown&&_bandageUseFresh&&state is{Saved:true,CanUse:true}&&selectedItem is not null&&selectedIndex>=0,()=>
         {
             if(!ReferenceEquals(selectedItem,_bandageUseSelected))return;
-            if(!_bandageUseArmed){_bandageUseArmed=true;RenderBandageUsePanel();return;}
+            if(!_bandageUseArmed){_bandageUseArmed=true;RenderBandageUsePanel(buttons[0].HasFocus());return;}
             _bandageUseArmed=false;if(Lock())OrdinaryBandageUseRequested?.Invoke(state!,selectedItem!);
         });
         Add("刷新库存与生命",!_bandageUseBusy&&!_bandageUseUnknown,()=>{if(!Lock())return;if(state is null)OrdinaryBandageUseOpenRequested?.Invoke();else OrdinaryBandageUseRefreshRequested?.Invoke(state);});
@@ -124,5 +124,10 @@ public partial class GameUi
         regions!.AddChild(box);
         if(!Current())return;
         if(BandageUseLive(_bandageUseEntry)){_bandageUseEntry!.Disabled=_bandageUseBusy;}
+        // Rebuilding retires the focused native control. Return to the selector, never
+        // directly to the armed confirm button: another explicit Tab is required.
+        if(restoreChoiceFocus&&Current()&&ReferenceEquals(choice,_bandageUseChoice)&&BandageUseLive(choice)&&
+           !choice.Disabled&&_bandageUseFresh&&!_bandageUseBusy&&!_bandageUseUnknown)
+            choice.GrabFocus(); // No writes after synchronous focus callbacks.
     }
 }
