@@ -1,10 +1,11 @@
 # Jianxia2 → Godot client and local authoritative server
 
-## Current checkpoint (2026-11-15, through `ba7f4a0e`)
+## Current checkpoint (2026-11-15, through `ec658696`)
 
 - Published ordinary NEW retaliation has a separate [source/AI boundary](ordinary-practice-retaliation/SOURCE-BOUNDARY.md); it is not recovered GS aggro or natural respawning.
 - [Published single-encounter lethal training](ordinary-lethal-training/README.md) adds explicit NEW death and one HP0→1, LifeSequence1→2 revival, scoped to a new ordinary character and new save.
 - [Published early Gas recovery](ordinary-early-gas/README.md) adds one explicit NEW Gas0→10 credit while skill35 is L1; it does not reset or increase the shared 32-cast limit, change the default Configured mode, or establish original GS recovery mechanics or real gameplay acceptance.
+- The existing ordinary NPC/task and recipe-1 crafting flow gains [NEW surplus-loaf disposal](ordinary-loaf-discard/README.md) only after verified task282 completion: explicitly read the current bag, select one uniquely crafted singleton, and confirm permanent removal with no refund or healing. Original task-consumed items remain protected; this does not add an EmptyMove vacancy witness or restore original GS item-use/disposal rules.
 - Seven explicit read entry points now refresh the actor projection: [item, early Gas and quest reads](read-authority-sync/README.md) and [retaliation, lethal training and sparring reads](training-read-authority-sync/README.md). This is a source-reviewed synchronization fix, not acceptance of all entry points or real gameplay.
 - These entries require the explicit ordinary Business profile; they are not the default Configured gameplay mode.
 - Source review, bounded pure checks and type compilation do not establish real Host/Store/network/Godot/native acceptance or original GS death penalties and resurrection locations.
