@@ -17,6 +17,8 @@ public partial class ConfiguredWorldMapView
         var add=new Button{Name="WorldMapWaypointAdd",Text="加入路点"};actions.AddChild(add);
         var undo=new Button{Name="WorldMapWaypointUndo",Text="撤销末点",Disabled=true};actions.AddChild(undo);
         var clear=new Button{Name="WorldMapWaypointClear",Text="清空路点",Disabled=true};actions.AddChild(clear);
+        var copy=new Button{Name="WorldMapWaypointsCopy",Text="复制全部路点",Disabled=true};actions.AddChild(copy);
+        copy.TooltipText="仅点击时复制当前图ID、编号和X/Z；不读取剪贴板，不导航或保存。";
         var notice=Ui.Wrap("尚无路点。",14,Ui.Muted);panel.AddChild(notice);
         var rows=new VBoxContainer();panel.AddChild(rows);
         long rowsGeneration=0;
@@ -25,7 +27,7 @@ public partial class ConfiguredWorldMapView
             _state.CurrentMapId==map.MapId&&_state.SelectedMapId==map.MapId&&_state.OwnerEpoch==owner&&
             ExperimentalMapAllowed(map.MapId)&&ReferenceEquals(parent,_content)&&Live(parent)&&Live(panel)&&
             panel.IsVisibleInTree()&&ReferenceEquals(panel.GetParent(),parent)&&Live(xInput)&&Live(zInput)&&
-            Live(actions)&&Live(rows)&&Live(notice)&&Live(add)&&Live(undo)&&Live(clear);
+            Live(actions)&&Live(rows)&&Live(notice)&&Live(add)&&Live(undo)&&Live(clear)&&Live(copy);
         bool Sender(Button b)=>CurrentPlan()&&Live(b)&&b.IsVisibleInTree()&&!b.Disabled;
         var renderMarkers=CreateLocalWaypointMarkers(map,CurrentPlan);
         void Refresh()
@@ -35,6 +37,7 @@ public partial class ConfiguredWorldMapView
             add.Disabled=points.Count>=8;if(!CurrentPlan()||revision!=rowsGeneration)return;
             undo.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             clear.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
+            copy.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             foreach(Node child in rows.GetChildren())
             {
                 rows.RemoveChild(child);
@@ -86,6 +89,20 @@ public partial class ConfiguredWorldMapView
                 x<map.MinX||x>map.MaxX||z<map.MinZ||z>map.MaxZ)
             {notice.Text="请先输入当前地图范围内的有限坐标；未加入路点。";return;}
             points.Add(new(x,z));Refresh();
+        };
+        copy.Pressed+=()=>
+        {
+            if(!Sender(copy)||!ReferenceEquals(copy.GetParent(),actions)||points.Count is <1 or >8)return;
+            long revision=rowsGeneration;var snapshot=points.ToArray();
+            string text="map:"+map.MapId.ToString(CultureInfo.InvariantCulture)+"\n"+
+                string.Join("\n",snapshot.Select((p,i)=>(i+1).ToString(CultureInfo.InvariantCulture)+
+                    ". X:"+p.X.ToString("R",CultureInfo.InvariantCulture)+" Z:"+p.Z.ToString("R",CultureInfo.InvariantCulture)));
+            if(!Sender(copy)||revision!=rowsGeneration)return;
+            if(!DisplayServer.HasFeature(DisplayServer.Feature.Clipboard))
+            {notice.Text="当前显示环境不支持剪贴板；未复制。";return;}
+            DisplayServer.ClipboardSet(text);
+            if(CurrentPlan()&&revision==rowsGeneration)
+                notice.Text=$"已请求复制 {snapshot.Length} 个本地路点；不是可达路线或已执行步行。";
         };
         undo.Pressed+=()=>{if(!Sender(undo)||points.Count==0)return;points.RemoveAt(points.Count-1);Refresh();};
         clear.Pressed+=()=>{if(!Sender(clear))return;points.Clear();Refresh();};
