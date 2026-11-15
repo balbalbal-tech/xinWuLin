@@ -43,6 +43,7 @@ public sealed class WorldMapNoteStore
                 {observations[key]=new(false,null,true);return new(Outcome.Invalid);}
                 observations[key]=new(false,Digest(bytes),false);return new(Outcome.Loaded,notes);
             }
+            catch(InvalidDataException){observations[key]=new(false,null,true);return new(Outcome.Invalid);}
             catch(IOException){observations[key]=new(false,null,true);return new(Outcome.Unknown);}
             catch(UnauthorizedAccessException){observations[key]=new(false,null,true);return new(Outcome.Unknown);}
         }
@@ -56,6 +57,7 @@ public sealed class WorldMapNoteStore
             if(key is null||!current())return new(Outcome.Stale);
             if(!WorldMapNoteDocumentCodec.TryEncode(owner,map,notes,allowed,out var bytes))return new(Outcome.Invalid);
             string path=Path.Combine(directory,key),temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+            bool replacementAttempted=false;
             try
             {
                 var prior=ReadBounded(path);
@@ -79,6 +81,7 @@ public sealed class WorldMapNoteStore
                 if(observed.Missing!=(recheck is null)||recheck is not null&&Digest(recheck)!=observed.Digest)
                     return new(Outcome.Changed);
                 // Not a cross-process compare-and-swap: external non-cooperating writers remain possible.
+                replacementAttempted=true;
                 if(observed.Missing)File.Move(temporary,path,false);
                 else File.Replace(temporary,path,null);
                 var confirmed=ReadBounded(path);
@@ -87,6 +90,8 @@ public sealed class WorldMapNoteStore
                 observations[key]=new(false,Digest(bytes),false);
                 return current()?new(Outcome.Saved):new(Outcome.Stale);
             }
+            catch(InvalidDataException)
+            {observations[key]=new(false,null,true);return new(replacementAttempted?Outcome.Unknown:Outcome.Invalid);}
             catch(IOException){observations[key]=new(false,null,true);return new(Outcome.Unknown);}
             catch(UnauthorizedAccessException){observations[key]=new(false,null,true);return new(Outcome.Unknown);}
             finally
