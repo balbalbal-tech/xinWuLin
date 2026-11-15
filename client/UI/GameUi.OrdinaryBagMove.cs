@@ -30,7 +30,7 @@ public partial class GameUi
         cell.Text.Text=_storageArrange?"结束整理":"整理位置";cell.Text.Visible=true;
         VisibleIn(cell.Root,"$itemObj",false);VisibleIn(cell.Root,"$icon",false);
         cell.Button.Disabled=_storageUiBusy||!_storageUiFresh||_storageUiState?.BagMoveEnabled!=true||(_storageUiState.BagMoveRevision>=OrdinaryBagMoveRules.MaximumReceipts&&(_storageUiState.BagEmptyMoveRevision>=OrdinaryBagEmptyMoveRules.MaximumReceipts||_storageUiState.BagEmptyMoveEligibleCells.Count==0));
-        cell.Button.TooltipText="NEW 先选已取回且可追溯的单件，再选另一件交换；或移入刚由存入/丢弃/移位腾出的见证空格。只认紧接上次已保存操作的空格，其余空格不可用。不拆堆、不合并、不移动装备或箱内物品。";
+        cell.Button.TooltipText="NEW 先选已取回且可追溯的单件，再选另一件交换；或移入刚由已验证操作腾出的见证空格。只认紧接上次已保存操作的空格，其余空格不可用。不拆堆、不合并、不移动装备或箱内物品。";
     }
     private void StorageBagMoveCellPressed(StorageCell cell,OrdinaryStorageState? state,OrdinaryStorageItem? item,long epoch)
     {

@@ -7,7 +7,8 @@ namespace Jianxia2.BusinessHost.OrdinaryStorage;
 internal static class OrdinaryBagMoveReplay
 {
     private const int Unknown=-1,Consumed=-2,Equipped=-3;
-    private sealed record Event(long Revision,string Kind,long Instance,int Cell,int Box=0,OrdinaryBagMoveCommand? Move=null,string Batch="",OrdinaryBagEmptyMoveCommand? EmptyMove=null);
+    internal sealed record UseVacancy(string RequestId,long InstanceId,long PlayerAfter,long ActorAfter,int Cell);
+    private sealed record Event(long Revision,string Kind,long Instance,int Cell,int Box=0,OrdinaryBagMoveCommand? Move=null,string Batch="",OrdinaryBagEmptyMoveCommand? EmptyMove=null,OrdinaryBandageUse.BandageUseReceipt? BandageUse=null);
     internal static bool Movable(StoredAdventurePlayer p,long id)
     {
         var item=p.Inventory.Items.GetValueOrDefault(id)??p.NoviceHunting?.Completions.Values.SelectMany(c=>c.Consumed).SingleOrDefault(x=>x.InstanceId==id)??HeadgearPolicy.Consumed(p,id)??OrdinaryBandageDiscardPolicy.Consumed(p,id)??OrdinaryBandageUse.OrdinaryBandageUsePolicy.Consumed(p,id);
@@ -15,9 +16,14 @@ internal static class OrdinaryBagMoveReplay
     }
     internal static HashSet<long> Ready(StoredAdventurePlayer p)=>Replay(p,false).Where(x=>x.Value>=0).Select(x=>x.Key).ToHashSet();
     internal static void Validate(StoredAdventurePlayer p)=>Replay(p,true);
-    private static Dictionary<long,int> Replay(StoredAdventurePlayer p,bool verifyCurrent)
+    internal static IReadOnlyList<UseVacancy> UseVacancies(StoredAdventurePlayer p)
+    {
+        List<UseVacancy> witnesses=[];Replay(p,false,witnesses);return witnesses.AsReadOnly();
+    }
+    private static Dictionary<long,int> Replay(StoredAdventurePlayer p,bool verifyCurrent,List<UseVacancy>? capturedUses=null)
     {
         var ledger=p.OrdinaryStorage;if(ledger is null)return [];
+        List<UseVacancy> useVacancies=capturedUses??[];
         List<Event> events=[];
         foreach(var t in ledger.Receipts)events.Add(new(t.ExpectedPlayerRevision+1,t.Deposit?"deposit":"withdraw",t.InstanceId,t.BagSlot,t.StorageSlot));
         foreach(var m in ledger.BagMoves?.Receipts??[])events.Add(new(m.Command.ExpectedPlayerRevision+1,"move",m.Command.SourceInstance,m.Command.SourceCell,Move:m.Command));
@@ -26,7 +32,7 @@ internal static class OrdinaryBagMoveReplay
         foreach(var c in p.NoviceHunting!.Completions.Values)
             foreach(var i in c.Consumed)events.Add(new(c.Revision,"consume",i.InstanceId,-1,Batch:"novice:"+c.Task));
         if(p.HeadgearUse is{} use)events.Add(new(use.ExpectedPlayerRevision+1,"consume",use.Consumed.InstanceId,use.BagCell,Batch:"headgear-use"));
-        foreach(var u in p.BandageUses?.Receipts??[])events.Add(new(u.Command.ExpectedPlayerRevision+1,"consume",u.Command.InstanceId,u.Command.BagCell,Batch:"bandage-use:"+u.RequestId));
+        foreach(var u in p.BandageUses?.Receipts??[])events.Add(new(u.Command.ExpectedPlayerRevision+1,"consume",u.Command.InstanceId,u.Command.BagCell,Batch:"bandage-use:"+u.RequestId,BandageUse:u));
         foreach(var d in p.BandageDiscards?.Receipts??[])events.Add(new(d.Command.ExpectedPlayerRevision+1,"consume",d.Command.InstanceId,d.Command.BagCell,Batch:"bandage-discard:"+d.RequestId));
         Dictionary<long,int> locations=[];
         void Require(bool value,string code){if(!value)throw new InvalidDataException("bag_move_replay_"+code);}
@@ -59,11 +65,20 @@ internal static class OrdinaryBagMoveReplay
                     Require(old==Equipped,"unequip_preimage");locations[e.Instance]=e.Cell;break;
                 case "consume":
                     if(old==Unknown)break;
-                    Require(old>=0&&(e.Cell<0||old==e.Cell),"consume_preimage");locations[e.Instance]=Consumed;break;
+                    Require(old>=0&&(e.Cell<0||old==e.Cell),"consume_preimage");
+                    if(e.BandageUse is{} used)
+                    {
+                        // A receipt's self-reported cell is not a witness without the
+                        // preceding withdrawal/location replay. Unknown never reaches here.
+                        Require(old==used.Command.BagCell&&e.Instance==used.Command.InstanceId&&used.Consumed.InstanceId==e.Instance,"use_vacancy_identity");
+                        useVacancies.Add(new(used.RequestId,e.Instance,e.Revision,checked(used.Command.ExpectedActorRevision+1),old));
+                    }
+                    locations[e.Instance]=Consumed;break;
                 case "empty-move":
                     var empty=e.EmptyMove!;
+                    Require(OrdinaryBagEmptyMoveRules.Shape(empty)&&empty.ExpectedPlayerRevision<e.Revision,"empty_move_shape_cut");
                     Require(movable&&old==empty.SourceCell,"empty_move_source_preimage");Empty(empty.SourceCell,empty.SourceInstance);
-                    Require(OrdinaryBagEmptyMovePolicy.VacancyAt(p,empty.ExpectedPlayerRevision,empty.ExpectedActorRevision,empty.TargetCell),"unwitnessed_empty_cell");
+                    Require(OrdinaryBagEmptyMovePolicy.VacancyAt(p,empty.ExpectedPlayerRevision,empty.ExpectedActorRevision,empty.TargetCell,useVacancies),"unwitnessed_empty_cell");
                     Empty(empty.TargetCell);locations[empty.SourceInstance]=empty.TargetCell;break;
                 case "move":
                     var q=e.Move!;
