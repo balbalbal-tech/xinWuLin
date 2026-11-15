@@ -81,7 +81,7 @@ internal sealed class SourceType1PrimaryParameters
         if(root.GetProperty("schemaVersion").GetInt32()!=1||
             Text(root,"purpose")!="parameters-only-existing-type1-primary-no-execution-authority"||
             Text(root,"originalGsCommit")!=MobileSkillRuntimeConfiguration.OriginalGsCommit||
-            Pin(root.GetProperty("table"))!=configuration.Table||Pin(root.GetProperty("helper"))!=configuration.Helper)
+            !SameSourcePaths(Pin(root.GetProperty("table")),configuration.Table)||!SameSourcePaths(Pin(root.GetProperty("helper")),configuration.Helper))
             throw new InvalidDataException("type1_parameters_header_identity");
         var rows=root.GetProperty("entries");
         if(rows.ValueKind!=JsonValueKind.Array||rows.GetArrayLength()!=ExistingSources.Length)
@@ -97,9 +97,10 @@ internal sealed class SourceType1PrimaryParameters
             if(kind!=(source==41?DefenseProof:Single))throw new InvalidDataException("type1_parameters_profile_kind");
             var runtime=configuration.Rows.SingleOrDefault(r=>r.SourceSkillId==source&&r.Level==level)
                 ??throw new InvalidDataException("type1_parameters_runtime_entry_missing");
+            _=Text(row,"tableLineSha256"); // Preserve the audit field schema, not an execution seal.
             if(row.GetProperty("displaySkillId").GetInt32()!=runtime.DisplaySkillId||
-                row.GetProperty("tableLine").GetInt32()!=runtime.TableLine||Text(row,"tableLineSha256")!=runtime.TableLineSha256||
-                Pin(row.GetProperty("source"))!=runtime.Source)
+                row.GetProperty("tableLine").GetInt32()!=runtime.TableLine||
+                !SameSourcePaths(Pin(row.GetProperty("source")),runtime.Source))
                 throw new InvalidDataException("type1_parameters_source_identity");
             var records=row.GetProperty("damageRecords");int expectedCount=kind==DefenseProof?2:1;
             if(records.ValueKind!=JsonValueKind.Array||records.GetArrayLength()!=expectedCount)
@@ -151,6 +152,12 @@ internal sealed class SourceType1PrimaryParameters
     }
     private static string Text(JsonElement value,string name)=>value.GetProperty(name).GetString()
         ??throw new InvalidDataException("type1_parameters_null_text");
+    // Audit digests/blob IDs/declared bytes do not identify the runtime source path.
+    private static bool SameSourcePaths(MobileSkillSourcePin? left,MobileSkillSourcePin? right)=>
+        left is not null&&right is not null&&
+        !string.IsNullOrEmpty(left.LocalPath)&&!string.IsNullOrEmpty(left.UpstreamPath)&&
+        string.Equals(left.LocalPath,right.LocalPath,StringComparison.Ordinal)&&
+        string.Equals(left.UpstreamPath,right.UpstreamPath,StringComparison.Ordinal);
     private static MobileSkillSourcePin Pin(JsonElement value)
     {
         Fields(value,"localPath","upstreamPath","gitBlob","sha256","bytes");

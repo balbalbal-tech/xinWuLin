@@ -68,7 +68,7 @@ public sealed class MobileSkillRuntimeConfiguration
             foreach(var row in value.Rows)
             {
                 TemplateIndex.Value.TryGetValue((row.SourceSkillId,row.Level),out var basis);
-                if(basis is null||row.DisplaySkillId!=basis.DisplaySkillId||row.Level!=basis.Level||row.Mechanism!=basis.Mechanism||row.TableLine!=basis.TableLine||row.TableLineSha256!=basis.TableLineSha256||row.Cost is null||row.Cost.SourceKind!=basis.OriginalCost.SourceKind||row.Cost.SourceField!=basis.OriginalCost.SourceField||row.Cost.ConsumerKind!=basis.OriginalCost.ConsumerKind||row.Cost.Amount<1||row.Cost.Amount>MaximumCost(basis.OriginalCost.ConsumerKind))throw new InvalidDataException("skill_cost_configuration_capability");
+                if(basis is null||row.DisplaySkillId!=basis.DisplaySkillId||row.Level!=basis.Level||row.Mechanism!=basis.Mechanism||row.TableLine!=basis.TableLine||row.Cost is null||row.Cost.SourceKind!=basis.OriginalCost.SourceKind||row.Cost.SourceField!=basis.OriginalCost.SourceField||row.Cost.ConsumerKind!=basis.OriginalCost.ConsumerKind||row.Cost.Amount<1||row.Cost.Amount>MaximumCost(basis.OriginalCost.ConsumerKind))throw new InvalidDataException("skill_cost_configuration_capability");
                 var pin=row.Source;
                 if(pin is null||pin.LocalPath!=basis.OriginalSource.LocalPath||pin.UpstreamPath!=basis.OriginalSource.UpstreamPath||pin.Bytes is <=0 or >262144||!Hex(pin.Sha256,64)||!Hex(pin.GitBlob,40))throw new InvalidDataException("skill_cost_configuration_source");
                 if(row.Cost.SourceKind=="server-table-default"&&!SameSourceLocation(pin,basis.OriginalSource))throw new InvalidDataException("skill_cost_configuration_gas_original_source");

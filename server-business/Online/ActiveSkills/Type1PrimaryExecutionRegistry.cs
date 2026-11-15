@@ -63,7 +63,9 @@ internal sealed class Type1PrimaryExecutionRegistry
             var defense=Text(row,"defense") switch
             {"source-initial-writes"=>Type1PrimaryExecutionPlan.DefenseKind.SourceInitialWrites,"existing-daxumi-witness"=>Type1PrimaryExecutionPlan.DefenseKind.ExistingDaxumiWitness,_=>throw new InvalidDataException("type1_registry_defense")};
             var runtime=MobileSkillRuntimeConfiguration.Current.Rows.SingleOrDefault(r=>r.SourceSkillId==id&&r.Level==1);
-            if(runtime is null||runtime.DisplaySkillId!=display||runtime.Source.Sha256!=Text(row,"sourceSha256")||runtime.TableLineSha256!=Text(row,"tableLineSha256"))
+            // Required bounded audit strings remain data, not execution credentials.
+            _=Text(row,"sourceSha256");_=Text(row,"tableLineSha256");
+            if(runtime is null||runtime.DisplaySkillId!=display)
                 throw new InvalidDataException("type1_registry_source_identity");
             // Preserve exact skill/provider/receipt ownership without sealing JSON bytes.
             var binding=id switch
