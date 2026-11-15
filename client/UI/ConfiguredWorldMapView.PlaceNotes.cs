@@ -22,10 +22,21 @@ public partial class ConfiguredWorldMapView
   {
    var row=new HFlowContainer();list.AddChild(row);
    row.AddChild(Ui.Label($"{note.Name} · 图 {note.Map} · {note.X.ToString("R",CultureInfo.InvariantCulture)}, {note.Z.ToString("R",CultureInfo.InvariantCulture)}",14));
-   var open=new Button{Text="查看地图并填草稿",FocusMode=FocusModeEnum.All};row.AddChild(open);
+   var open=new Button{Text="查看地图并填草稿",FocusMode=FocusModeEnum.All,
+    TooltipText="同一正在查看地图只填只读草稿，保留路点；跨图查看会重建窗口并清空本地路点。不自动定位或移动。"};row.AddChild(open);
+   if(!Live(row)||!Live(open))return;
+   var fillHint=Ui.Wrap("",13,Ui.Muted);row.AddChild(fillHint);
+   if(!Live(row)||!Live(open)||!Live(fillHint))return;
    open.Pressed+=()=>
    {
     if(!Live(open)||!_placeNotes.Contains(note)||!ExperimentalMapAllowed(note.Map)||catalog.Find(note.Map) is null)return;
+    if(_detail&&_state.SelectedMapId==note.Map)
+    {
+     bool filled=_coordinateInspectNoteFill?.Invoke(note)==true;
+     if(Live(open)&&Live(fillHint)&&_placeNotes.Contains(note))
+      fillHint.Text=filled?"已填入同图草稿，路点保留；尚未定位。":"当前只读输入不可用，未重建窗口；路点未因本操作清空。";
+     return; // Never fall back to a destructive rebuild after a stale fill callback.
+    }
     Select(note.Map);
     if(!IsOpen||!_detail||_state.SelectedMapId!=note.Map||!ReferenceEquals(catalog,_state.Catalog)||owner!=_state.OwnerEpoch||currentMap!=_state.CurrentMapId)return;
     // Text only: no marker, pan restoration, entity selection, request or automatic locate.

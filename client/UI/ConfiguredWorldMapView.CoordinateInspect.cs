@@ -11,7 +11,8 @@ public partial class ConfiguredWorldMapView
         internal string X="",Z="",NoteName="";
     }
     private CoordinateInspectDraft? _coordinateInspectDraft;
-    private void ClearCoordinateInspectDraft()=>_coordinateInspectDraft=null;
+    private Func<WorldMapPlaceNotes.Note,bool>? _coordinateInspectNoteFill;
+    private void ClearCoordinateInspectDraft(){_coordinateInspectDraft=null;_coordinateInspectNoteFill=null;}
     private void RetireInvalidCoordinateInspectDraft()
     {
         if(_coordinateInspectDraft is{} draft&&(!IsOpen||!ReferenceEquals(draft.Catalog,_state.Catalog)||
@@ -23,6 +24,8 @@ public partial class ConfiguredWorldMapView
     private bool CoordinateInspectHasFocus()=>_coordinateInspectFocus?.Invoke()==true;
     private void BuildCoordinateInspect(OriginalWorldMapLocalMap projection,ScrollContainer scroll,Panel marker,Vector2 size,long generation)
     {
+        if(!Current(generation))return;
+        _coordinateInspectNoteFill=null;
         if(_content is not{} content||_state.Catalog is not{} catalog||projection.MapId!=_state.SelectedMapId)return;
         uint currentMap=_state.CurrentMapId;long owner=_state.OwnerEpoch;
         RetireInvalidCoordinateInspectDraft();
@@ -43,6 +46,20 @@ public partial class ConfiguredWorldMapView
             _state.CurrentMapId==currentMap&&_state.OwnerEpoch==owner&&_state.SelectedMapId==projection.MapId&&ExperimentalMapAllowed(projection.MapId)&&
             ReferenceEquals(content,_content)&&ReferenceEquals(projection,_detailImageMap)&&ReferenceEquals(scroll,_detailImageScroll)&&ReferenceEquals(marker,_detailEntityPreview)&&
             Live(content)&&Live(row)&&Live(x)&&Live(z)&&Live(locate)&&Live(hint)&&Live(scroll)&&GodotObject.IsInstanceValid(marker)&&!marker.IsQueuedForDeletion()&&marker.IsInsideTree()&&IsAncestorOf(marker)&&!locate.Disabled;
+        if(!CurrentInputs()||!ReferenceEquals(draft,_coordinateInspectDraft))return;
+        _coordinateInspectNoteFill=note=>
+        {
+            bool CurrentNote()=>CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)&&
+                note.Map==projection.MapId&&_placeNotes.Contains(note);
+            if(!CurrentNote()||!double.IsFinite(note.X)||!double.IsFinite(note.Z)||
+                note.X<projection.MinX||note.X>projection.MaxX||note.Z<projection.MinZ||note.Z>projection.MaxZ)return false;
+            x.Text=note.X.ToString("R",System.Globalization.CultureInfo.InvariantCulture);
+            if(!CurrentNote())return false;
+            z.Text=note.Z.ToString("R",System.Globalization.CultureInfo.InvariantCulture);
+            if(!CurrentNote())return false;
+            hint.Text="已填入本图便签坐标；保留本地路点。尚未定位，不移动或传送。";
+            return CurrentNote();
+        };
         x.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.X=text;hint.Text=pending;}};
         z.TextChanged+=text=>{if(CurrentInputs()&&ReferenceEquals(draft,_coordinateInspectDraft)) {draft.Z=text;hint.Text=pending;}};
         var confirmed=new Button{Name="WorldMapFillConfirmedPosition",Text="填入上次确认位置（只读）",Disabled=projection.MapId!=currentMap};
