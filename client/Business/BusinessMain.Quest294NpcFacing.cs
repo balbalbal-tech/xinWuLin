@@ -12,7 +12,10 @@ public partial class BusinessMain
     {
         if(key is not (FactionTravelAssets.XuanmingKey or FactionTravelAssets.HuogongKey))
         {RetireQuest294NpcRead();return false;}
-        if(_quest294State is not {Saved:true,Identity:not null} saved||saved.CharacterId!=_selected||saved.Generation!=_cachedBusinessState?.Generation)return false;
+        bool knownState=_quest294State is {Saved:true,Identity:not null} saved&&saved.CharacterId==_selected&&saved.Generation==_cachedBusinessState?.Generation;
+        // A real advertised Huogong contact can explicitly reopen its read-only
+        // continuation after reconnect. Do not steal Xuanming's earlier293 route.
+        if(!knownState&&key!=FactionTravelAssets.HuogongKey)return false;
         // Presence-only/disabled projection follows the original path unchanged.
         if(_adventureWorld?.Npcs.SingleOrDefault(n=>n.Key==key) is not {InteractionImplemented:true} npc)return false;
         if(!Quest283Owner||!npc.CanContact||!FactionTravelAssets.NpcValid(npc,204)||FactionTravelAssets.SourceSpawnId(npc)!=(key==FactionTravelAssets.XuanmingKey?15285u:15288u)||

@@ -1,0 +1,54 @@
+{
+  "production_source_sha256": "a7ba58c3df397fd9eb7c423c384e36fe24ea14fd5ab4198d42792a57873f4128",
+  "selector_run": {
+    "started_utc": "2026-11-15T00:42:13.422266+00:00",
+    "elapsed_seconds": 0.9448886690006475,
+    "stages": [
+      {
+        "stage": "compile",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": [],
+        "leader_reaped": true
+      },
+      {
+        "stage": "pure",
+        "exit_code": 0,
+        "timeout": false,
+        "group_remaining": [],
+        "leader_reaped": true
+      }
+    ],
+    "inputs_unchanged": true,
+    "scope": "Exact before/after294 NPC selector prefix with real Shared DTOs. Outer selected-owner/key constants/cleanup facade only; retained full authority tail verified byte-identical, not executed. No Main/Host/Store/network/native execution."
+  },
+  "selector_input_manifest_sha256": "a182f23931974648f7efbb47fb5ce2dcf7514d13bfb87ceba1731b5a3cd0805c",
+  "full_client_combination": {
+    "source_count": 1646,
+    "input_count": 1820,
+    "input_manifest_sha256": "31796081b09ca1f581e5e8e94e9de5504329c5b550a29e6282d7cbf241698193",
+    "result": {
+      "started_utc": "2026-11-15T00:46:49.689333+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed": 56.8512173679992,
+      "pid": 6,
+      "remaining": [],
+      "inputs_unchanged": true,
+      "output_sha256": "db65eda1be2f2e2409c5c925148acee3445c09f4a8d70814d9384665efff8ad2",
+      "scope": "client type compile only; output never executed"
+    },
+    "diagnostics": {
+      "errors": 0,
+      "warnings": 0,
+      "info_CS9258": 12,
+      "stderr_bytes": 0
+    },
+    "scope": "Exact cold source over published baseline plus separate Growth13 Shared/Client overlays. No Growth production source included here. Type-only, product output not executed."
+  },
+  "check_sources": {
+    "Program.cs": "caaac125c017d3715d661ae4afe92db1a38afe3a9a9e915932498e9787f63210",
+    "SelectorCuts.cs": "4e4ecf2b33157c81b56e4416854cfc071c5c79058b0782595065ddbba8ae7a51"
+  },
+  "known_blocker": "Independent ordinary Shaolin 4NPC envelope budget; held repair excluded. Do not enable294/295 yet."
+}
