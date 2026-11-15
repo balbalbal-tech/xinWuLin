@@ -13,6 +13,10 @@ public partial class BusinessMain
     private bool _rabbitTrainingNeedsRefresh;
     private ulong _rabbitTrainingNextRefreshMs;
     private int _rabbitPressedTarget;
+    private NoviceHuntingClickIntent? _rabbitPressedIntent;
+    private sealed record NoviceHuntingClickIntent(long Connection,long Authentication,long Epoch,
+        uint Character,int Generation,string MovementSession,int Target,int TargetGeneration,
+        PracticeTargetRef? PracticeTarget,bool Alive,bool Loot);
     private NoviceHuntingSkillHandoff? _rabbitSkillHandoff;
     private sealed record NoviceHuntingSkillHandoff(long ActiveEpoch,long OrdinaryEpoch,uint Character,int Generation,string MovementSession,long BeforeRevision,long AfterRevision);
     private readonly SourceClickGesture _rabbitTrainingClick=new();
@@ -206,11 +210,29 @@ public partial class BusinessMain
         if(mouse.Pressed)
         {
             if(!_adventure.TryNoviceHuntingTarget(mouse.Position,out int target))return false;
+            var snapshot=_rabbitTrainingState;
+            var pressedShown=snapshot?.Targets.SingleOrDefault(t=>t.TargetId==target);
+            _rabbitPressedIntent=snapshot is not null&&pressedShown is not null?new(
+                _connectionGeneration,_authenticationGeneration,_rabbitTrainingEpoch,snapshot.CharacterId,
+                snapshot.CharacterGeneration,snapshot.MovementSession,target,pressedShown.Generation,pressedShown.PracticeTarget,
+                pressedShown.Hp>0,pressedShown.LootAvailable):null;
             _rabbitPressedTarget=target;_rabbitTrainingClick.Begin(mouse,GetViewport().GetScreenTransform());GetViewport().SetInputAsHandled();return true;
         }
         if(_rabbitPressedTarget==0)return false;
-        int pressed=_rabbitPressedTarget;_rabbitPressedTarget=0;
-        if(_rabbitTrainingClick.TryRelease(mouse)&&_adventure.TryNoviceHuntingTarget(mouse.Position,out int released)&&released==pressed)
+        int pressed=_rabbitPressedTarget;var intent=_rabbitPressedIntent;
+        _rabbitPressedTarget=0;_rabbitPressedIntent=null;
+        // A held attack click must not become a pickup when an earlier accepted
+        // attack kills this same life. HP/position refreshes alone do not retire it.
+        bool sameIntent=intent is not null&&intent.Connection==_connectionGeneration&&
+            intent.Authentication==_authenticationGeneration&&intent.Epoch==_rabbitTrainingEpoch&&
+            intent.Character==_selected&&intent.Generation==_cachedBusinessState?.Generation&&
+            _rabbitTrainingState is{} state&&state.CharacterId==intent.Character&&
+            state.CharacterGeneration==intent.Generation&&state.MovementSession==intent.MovementSession&&
+            _adventureMovement?.Session==intent.MovementSession&&
+            state.Targets.SingleOrDefault(t=>t.TargetId==intent.Target) is{} shown&&
+            shown.Generation==intent.TargetGeneration&&shown.PracticeTarget==intent.PracticeTarget&&
+            (shown.Hp>0)==intent.Alive&&shown.LootAvailable==intent.Loot;
+        if(_rabbitTrainingClick.TryRelease(mouse)&&sameIntent&&_adventure.TryNoviceHuntingTarget(mouse.Position,out int released)&&released==pressed)
         {var previous=_pendingNoviceHunting;AttackNoviceHuntingTarget(pressed);ObservePracticeBasicClick(pressed,previous);}
         GetViewport().SetInputAsHandled();return true;
     }

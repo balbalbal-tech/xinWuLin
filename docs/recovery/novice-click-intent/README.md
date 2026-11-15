@@ -1,0 +1,9 @@
+# Preserve a novice-rabbit click's action intent
+
+On the basic hunting input path, a second mouse press can occur while an earlier basic attack awaits its reply. If that accepted attack kills the same rabbit before release, the old implementation looked up the current loot flag and could turn the held attack click into Pickup. The dead actor remains hit-testable, so this is a source-traced ordinary interaction, not a synthetic UI callback claim.
+
+The press now records connection/authentication/owner/session, target generation and practice reference, plus alive/loot semantics. Release requires the same identity and action semantics before calling the unchanged attack/pickup method. It consumes an invalidated gesture without sending an attack or pickup. A new click on a corpse still uses the existing pickup flow. HP amounts, positions and revisions are not frozen by this check: ordinary same-life updates that preserve the action semantics remain valid.
+
+Existing round-change gesture retirement is preserved. This does not change rewards, server permissions, previously submitted requests, skill limits or cooldowns. It does not claim the ordinary skill-specific mouse path had the same defect.
+
+Both independent source reviewers traced the accepted-basic-reply interaction and reviewed the single-source change. The joint Client csc-only check started at 2026-11-15T13:14:14.715834+00:00 and completed in 62.050 seconds with exit 0. All 1864 input pins were unchanged and the compiler process group was empty. Input manifest SHA256: `5a02689df7dc46988f2ee1f82bcf3e7448d12f8f2e9768641d16e5d1d77312e2`; DLL SHA256: `9e545a47796c6f2bb1bbc04db85fe87760ec23a77f16cc44b3b97ec4be9cdf69`. This graph included the separately packaged central cold-reload handling and novice click-intent fix. The DLL was not executed. No native mouse-event or live-server scenario was executed.
