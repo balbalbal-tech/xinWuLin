@@ -239,7 +239,9 @@ public partial class BusinessMain
         {
             long equipmentFocus=pending is null?0:StarterEquipmentFocus.From(reply,pending.Id,pending.Opcode,pending.ItemInstanceId,
                 pending.ItemGeneration,pending.Character,pending.Generation,pending.Revision,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-            _ui.ShowStarterInventory(inventory, context,equipmentFocus>0?equipmentFocus:TakeOrdinaryCraftingProduct(reply,pending));
+            long selectedFocus=equipmentFocus>0?equipmentFocus:TakeOrdinaryCraftingProduct(reply,pending);
+            if(!ReplyCurrent())return;
+            _ui.ShowStarterInventory(inventory, context,selectedFocus);
         }
         if(!ReplyCurrent())return;
         if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear)
