@@ -12,7 +12,7 @@ public partial class ConfiguredWorldMapView
         var catalog=_state.Catalog;long owner=_state.OwnerEpoch;
         var points=new List<LocalWaypoint>();
         var panel=new VBoxContainer{Name="WorldMapLocalWaypoints"};parent.AddChild(panel);
-        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。选择只填坐标，仍需点击前往；刷新、关闭或换图会清空。",14,Ui.Muted));
+        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。可上移/下移调整参考顺序；选择只填坐标，仍需点击前往；刷新、关闭或换图会清空。",14,Ui.Muted));
         var actions=new HFlowContainer();panel.AddChild(actions);
         var add=new Button{Name="WorldMapWaypointAdd",Text="加入路点"};actions.AddChild(add);
         var undo=new Button{Name="WorldMapWaypointUndo",Text="撤销末点",Disabled=true};actions.AddChild(undo);
@@ -58,9 +58,25 @@ public partial class ConfiguredWorldMapView
                 var remove=new Button{Name="WorldMapWaypointRemove_"+number,Text="删除"};row.AddChild(remove);
                 if(!CurrentPlan()||revision!=rowsGeneration||!Live(row)||!Live(remove))return;
                 remove.TooltipText="只删除此本地路点，不停止或发起步行。";
+                var up=new Button{Name="WorldMapWaypointUp_"+number,Text="上移",Disabled=i==0};row.AddChild(up);
+                if(!CurrentPlan()||revision!=rowsGeneration||!Live(row)||!Live(up))return;
+                var down=new Button{Name="WorldMapWaypointDown_"+number,Text="下移",Disabled=i==points.Count-1};row.AddChild(down);
+                if(!CurrentPlan()||revision!=rowsGeneration||!Live(row)||!Live(down))return;
+                up.TooltipText=down.TooltipText="只调整本地参考顺序和编号，不自动步行。";
                 bool CurrentRow(Button sender)=>revision==rowsGeneration&&Sender(sender)&&Live(row)&&
                     ReferenceEquals(row.GetParent(),rows)&&ReferenceEquals(sender.GetParent(),row)&&
                     points.Any(p=>ReferenceEquals(p,point));
+                void Move(Button sender,int offset)
+                {
+                    if(!CurrentRow(sender))return;
+                    int index=points.FindIndex(p=>ReferenceEquals(p,point));
+                    int destination=index+offset;
+                    if(index<0||destination<0||destination>=points.Count)return;
+                    (points[index],points[destination])=(points[destination],points[index]);
+                    Refresh(); // Retires all old row callbacks before rebuilding numbers/markers.
+                }
+                up.Pressed+=()=>Move(up,-1);
+                down.Pressed+=()=>Move(down,1);
                 choose.Pressed+=()=>
                 {
                     if(!CurrentRow(choose))return;
