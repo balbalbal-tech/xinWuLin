@@ -202,7 +202,10 @@ public partial class GameUi
         _ordinarySkillCanCast=canCast&&selected&&_ordinarySkillOwned&&state is not null&&ActiveSkillEnvelope.Owns(state,35);
         _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
-        string targetText=target is null?"当前目标不可用":$"{(target.RabbitTarget is not null?"小白兔":"练习目标")} {target.Hp}/{target.MaxHp}";
+        // NEW identity from the exact admitted target; never infer a next target or round.
+        string targetName=target?.PracticeTarget is{} practice?$"技能练功目标 #{practice.LocalId} · 第{practice.RoundGeneration}轮":
+            target?.RabbitTarget is not null?"小白兔":"练习目标";
+        string targetText=target is null?"当前目标不可用":$"{(selected?"已选中":"未选中")} · {targetName} {target.Hp}/{target.MaxHp}";
         // Confirmed selected-target snapshot only; no inferred duration or event replay.
         if(selected&&target is {Lifecycle:"alive",Hp:>0,FetterCount:>0})targetText+=" · 束缚（上次确认）";
         string capacity=OrdinaryCastCapacityText(state);
