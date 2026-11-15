@@ -4,11 +4,14 @@ namespace Jianxia2.Client.UI;
 
 public partial class ConfiguredWorldMapView
 {
+    private Func<WorldMapPlaceNotes.Note,bool>? _placeNoteWaypointAdd;
     private sealed record LocalWaypoint(double X,double Z);
     // NEW local order reference. Never invokes PointWalkRequested or builds a route.
     private void BuildLocalWaypoints(Container parent,OriginalWorldMapLocalMap map,long generation,
         LineEdit xInput,LineEdit zInput,Action disarm)
     {
+        if(!Current(generation))return;
+        _placeNoteWaypointAdd=null;
         var catalog=_state.Catalog;long owner=_state.OwnerEpoch;
         var points=new List<LocalWaypoint>();
         LocalWaypoint[]? previousEdit=null; // One bounded local snapshot, never a submitted movement queue.
@@ -166,5 +169,14 @@ public partial class ConfiguredWorldMapView
         };
         undo.Pressed+=()=>{if(!Sender(undo)||points.Count==0)return;RememberEdit();points.RemoveAt(points.Count-1);Refresh();};
         clear.Pressed+=()=>{if(!Sender(clear)||points.Count==0)return;RememberEdit();points.Clear();Refresh();};
+        if(!CurrentPlan())return;
+        _placeNoteWaypointAdd=note=>
+        {
+            if(!CurrentPlan()||!_placeNotes.Contains(note)||note.Map!=map.MapId||points.Count>=8||
+                !double.IsFinite(note.X)||!double.IsFinite(note.Z)||Math.Abs(note.X)>100000||Math.Abs(note.Z)>100000||
+                note.X<map.MinX||note.X>map.MaxX||note.Z<map.MinZ||note.Z>map.MaxZ)return false;
+            RememberEdit();points.Add(new(note.X,note.Z));Refresh();
+            return CurrentPlan(); // No coordinate inputs, armed movement or network actions are touched.
+        };
     }
 }

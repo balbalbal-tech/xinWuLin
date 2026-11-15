@@ -6,7 +6,7 @@ public partial class ConfiguredWorldMapView
  private readonly WorldMapPlaceNotes _placeNotes=new();
  private readonly List<LineEdit> _placeNoteNameInputs=new();
  private bool PlaceNoteNameHasFocus()=>_placeNoteNameInputs.Any(c=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c)&&c.HasFocus());
- private void ClearPlaceNotes(){_placeNotes.Clear();_placeNoteNameInputs.Clear();}
+ private void ClearPlaceNotes(){_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteNameInputs.Clear();}
  private void BuildPlaceNotes(VBoxContainer column,long generation,WorldMapCatalog catalog)
  {
   _placeNoteNameInputs.Clear();
@@ -42,6 +42,21 @@ public partial class ConfiguredWorldMapView
     // Text only: no marker, pan restoration, entity selection, request or automatic locate.
     _coordinateInspectDraft=new(catalog,note.Map,currentMap,owner){X=note.X.ToString("R",CultureInfo.InvariantCulture),Z=note.Z.ToString("R",CultureInfo.InvariantCulture)};
     BuildWindow();
+   };
+
+   var addPoint=new Button{Name="WorldMapPlaceNoteWaypoint_"+note.Id,Text="加入本图路点",
+    Disabled=!_detail||note.Map!=_state.CurrentMapId||note.Map!=_state.SelectedMapId,
+    TooltipText="仅把此便签加入当前本地图参考路点（最多8点）；不切图、不改步行输入、不发送步行。"};
+   if(!Live(row)||!Live(fillHint))return;
+   row.AddChild(addPoint);
+   if(!Live(row)||!Live(addPoint)||!ReferenceEquals(addPoint.GetParent(),row))return;
+   addPoint.Pressed+=()=>
+   {
+    bool CurrentNote()=>Live(row)&&Live(addPoint)&&Live(fillHint)&&!addPoint.Disabled&&
+     ReferenceEquals(addPoint.GetParent(),row)&&_detail&&note.Map==_state.CurrentMapId&&note.Map==_state.SelectedMapId&&_placeNotes.Contains(note);
+    if(!CurrentNote())return;
+    bool added=_placeNoteWaypointAdd?.Invoke(note)==true;
+    if(CurrentNote())fillHint.Text=added?"已加入本地参考路点；未发送步行。":"当前路点不可用、已满或坐标超范围；未切图或发送步行。";
    };
    // HFlow keeps existing rename/delete controls at their natural size when wrapping.
    var copy=new Button{Name="WorldMapPlaceNoteCopy_"+note.Id,Text="复制便签",FocusMode=FocusModeEnum.All,
