@@ -2,6 +2,10 @@
 
 This candidate adds a **NEW, free local training lesson**, after genuine task273 completion and the existing GS35L1 lesson. It is not original Shaolin admission or native GS36 acquisition. The latter still requires native level15, skill34 effective level2, EXP2000 and cash1000; this lesson neither grants those prerequisites nor charges those costs.
 
+## Current published status (2026-11-15)
+
+Commit `97918008` published the separate [limited NEW ordinary35 paid L1→L2 foundation](../ordinary35-paid-upgrade/README.md). It requires character level15, EXP1500 and copper750; it does not grant Route4, upgrade36, enable unlimited skill levels or restore original native acquisition. The finite currently implemented reward path still lacks enough earned EXP to reach15 and pay this upgrade; the proposed repeat-training loop is not yet implemented. The earlier source-review statement “unpublished at this review point” below is historical, not the current release status. Its original-source distinctions and the historical test scopes remain unchanged.
+
 ## Source clarification: initial acquisition is not the L1 → L2 prerequisite check (2026-11-15)
 
 This is a source-only clarification of the first paragraph, not a new gameplay release or a repeat of the historical tests below. The existing ordinary lessons grant free GS35L1 and GS36L1 under NEW local authority. They do not establish the original Shaolin teacher route. The proposed paid ordinary35 L1→L2 extension remains a separate, unpublished design at this review point; no36 upgrade or automatic Route4 admission follows from it.
