@@ -184,6 +184,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
+        _captureZoomWaypoints=null;_restoreZoomWaypoints=null;
         ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;_portalIntentNotice=null;_runtimeSnapshotPoint=null;_runtimeSnapshotActions=null;
         _submitUniqueMapSearch=null;
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
@@ -758,6 +759,7 @@ public partial class ConfiguredWorldMapView : Control
     // outline. No locate, movement, or travel request is issued.
     private void RebuildLocalZoom(long generation,WorldMapCatalog? catalog)
     {
+        var waypointDraft=_captureZoomWaypoints?.Invoke();
         var portalFilterDraft=PreserveExplicitLocalDrafts(generation,catalog);
         var point=_detailEntityPointRatio;
         WorldMapLocalScrollTarget? center=null;
@@ -765,6 +767,8 @@ public partial class ConfiguredWorldMapView : Control
             WorldMapLocalZoom.TryViewportCenter(_detailImageSize.X,_detailImageSize.Y,
                 old.GetHScrollBar().Page,old.GetVScrollBar().Page,old.ScrollHorizontal,old.ScrollVertical,out var ratio))center=ratio;
         BuildWindow(portalFilterDraft);
+        if(!Current(generation+1)||!_detail||_detailImageMap is null)return;
+        if(waypointDraft is not null)_restoreZoomWaypoints?.Invoke(waypointDraft);
         if(!Current(generation+1)||!_detail||_detailImageMap is null)return;
         if(point is{} outline&&_detailEntityPreview is{} marker&&GodotObject.IsInstanceValid(marker)&&marker.IsInsideTree())
         {marker.Position=outline*_detailImageSize-marker.Size/2;marker.Visible=true;_detailEntityPointRatio=outline;}

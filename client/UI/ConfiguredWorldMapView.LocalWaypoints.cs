@@ -6,19 +6,23 @@ public partial class ConfiguredWorldMapView
 {
     private Func<WorldMapPlaceNotes.Note,bool>? _placeNoteWaypointAdd;
     private sealed record LocalWaypoint(double X,double Z);
+    private sealed record ZoomWaypointDraft(WorldMapCatalog Catalog,uint Map,long Owner,long Generation,(double X,double Z)[] Points);
+    private Func<ZoomWaypointDraft?>? _captureZoomWaypoints;
+    private Action<ZoomWaypointDraft>? _restoreZoomWaypoints;
     // NEW local order reference. Never invokes PointWalkRequested or builds a route.
     private void BuildLocalWaypoints(Container parent,OriginalWorldMapLocalMap map,long generation,
         LineEdit xInput,LineEdit zInput,Action disarm)
     {
         if(!Current(generation))return;
         _placeNoteWaypointAdd=null;
+        _captureZoomWaypoints=null;_restoreZoomWaypoints=null;
         var catalog=_state.Catalog;long owner=_state.OwnerEpoch;
         var points=new List<LocalWaypoint>();
         LocalWaypoint? lastFilledPoint=null; // Reference identity, not a movement selection.
         LocalWaypoint[]? previousEdit=null; // One bounded local snapshot, never a submitted movement queue.
         void RememberEdit()=>previousEdit=points.Select(p=>new LocalWaypoint(p.X,p.Z)).ToArray();
         var panel=new VBoxContainer{Name="WorldMapLocalWaypoints"};parent.AddChild(panel);
-        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。可上移/下移调整参考顺序；选择只填坐标，仍需点击前往；刷新、关闭或换图会清空。",14,Ui.Muted));
+        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。可上移/下移调整参考顺序；选择只填坐标，仍需点击前往；NEW：同图显式缩放保留坐标与顺序；普通刷新、关闭或换图会清空。",14,Ui.Muted));
         var actions=new HFlowContainer();panel.AddChild(actions);
         var add=new Button{Name="WorldMapWaypointAdd",Text="加入路点"};actions.AddChild(add);
         var undo=new Button{Name="WorldMapWaypointUndo",Text="撤销末点",Disabled=true};actions.AddChild(undo);
@@ -190,6 +194,19 @@ public partial class ConfiguredWorldMapView
         undo.Pressed+=()=>{if(!Sender(undo)||points.Count==0)return;RememberEdit();points.RemoveAt(points.Count-1);Refresh();};
         clear.Pressed+=()=>{if(!Sender(clear)||points.Count==0)return;RememberEdit();points.Clear();Refresh();};
         if(!CurrentPlan())return;
+        // Explicit zoom alone transfers bounded values, never old controls, actions or movement intent.
+        _captureZoomWaypoints=()=>CurrentPlan()&&catalog is not null&&points.Count<=8
+            ?new ZoomWaypointDraft(catalog,map.MapId,owner,generation,points.Select(p=>(p.X,p.Z)).ToArray()):null;
+        _restoreZoomWaypoints=saved=>
+        {
+            if(!CurrentPlan()||!ReferenceEquals(saved.Catalog,catalog)||saved.Map!=map.MapId||saved.Owner!=owner||
+                saved.Generation+1!=generation||points.Count!=0||saved.Points.Length>8||
+                saved.Points.Any(p=>!double.IsFinite(p.X)||!double.IsFinite(p.Z)||Math.Abs(p.X)>100000||Math.Abs(p.Z)>100000||
+                    p.X<map.MinX||p.X>map.MaxX||p.Z<map.MinZ||p.Z>map.MaxZ))return;
+            points.AddRange(saved.Points.Select(p=>new LocalWaypoint(p.X,p.Z)));
+            // Undo history and last-fill identity deliberately restart with this fresh view.
+            Refresh();
+        };
         _placeNoteWaypointAdd=note=>
         {
             if(!CurrentPlan()||!_placeNotes.Contains(note)||note.Map!=map.MapId||points.Count>=8||
