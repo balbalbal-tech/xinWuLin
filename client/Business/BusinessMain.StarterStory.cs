@@ -224,7 +224,7 @@ public partial class BusinessMain
             {
                 _ui.SetJournalTalkReturn(_journalTalkOrigin is{} origin&&JournalTalkOriginCurrent(origin)&&shown.NpcKey==origin.NpcKey?ReturnFromJournalTalk:null);
                 if(!ReplyCurrent())return;
-                _ui.ShowStarterStoryMenu(shown, actor.Name, reply.State?.StarterTown);if(!ReplyCurrent())return;
+                _ui.ShowStarterStoryMenu(shown, actor.Name, reply.State?.StarterTown,reply.State);if(!ReplyCurrent())return;
                 _ui.ObserveOrdinarySparringMenu(shown);if(!ReplyCurrent())return;
             }
             else { CloseStarterStory(false); _ui.SetAdventureNotice("交谈已结束，请重新与附近的人交谈"); }

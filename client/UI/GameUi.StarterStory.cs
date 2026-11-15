@@ -14,6 +14,8 @@ public partial class GameUi
     public void SetJournalTalkReturn(Action<StarterStoryMenu>? action)=>_journalTalkReturn=action;
     private StarterStoryMenu? _starterMenu;
     private StarterTownStoryState? _starterTown;
+    private StarterStoryMenu? _starterProgressMenu;
+    private StarterStoryState? _starterProgressState;
     private StarterStoryState? _starterInventory;
     private StarterStoryInventoryContext? _starterInventoryContext;
     private readonly List<Button> _starterButtons = [];
@@ -52,12 +54,18 @@ public partial class GameUi
         if(!Current())return;
         if(_section=="starter-inventory")RefreshStarterBagKeyboard();
     }
-    public void ShowStarterStoryMenu(StarterStoryMenu menu, string actor, StarterTownStoryState? town = null)
+    public void ShowStarterStoryMenu(StarterStoryMenu menu, string actor, StarterTownStoryState? town = null, StarterStoryState? confirmedState = null)
     {
         if (Page != "adventure") return;
         // Preserve an uncommitted page on identical server publication. A Changed
         // echo must not restart reading after every successful reply.
         if (ReferenceEquals(menu, _starterMenu) || _starterMenu?.Session == menu.Session && _section == "starter-npc") return;
+        if(confirmedState is not null)
+        {
+            _starterProgressMenu=menu;
+            _starterProgressState=confirmedState.CharacterId==menu.CharacterId&&confirmedState.Generation==menu.Generation&&confirmedState.Revision==menu.Revision?confirmedState:null;
+        }
+        else if(!ReferenceEquals(menu,_starterProgressMenu)){_starterProgressMenu=null;_starterProgressState=null;}
         _starterMenu = menu; _starterTown = town; _starterActorName = actor; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
         var options = new List<(string Text, string Name, Action Action, bool Available)>();
         foreach (var task in menu.Tasks)
@@ -66,6 +74,10 @@ public partial class GameUi
             bool finish = task.Accepted;
             if ((finish ? task.ToNpcKey : task.FromNpcKey) != menu.NpcKey || !finish && !task.CanAccept) continue;
             string text = task.Name + (finish ? task.CanFinish ? "（完成）" : "（进行中）" : "（接受）");
+            if(task.TaskId==279&&task.Accepted&&!task.Completed&&ReferenceEquals(menu,_starterProgressMenu)&&
+                _starterProgressState is {} progress&&progress.NoviceHunting?.HeldVerifiedTailCount is int held&&held is >=0 and <=5&&
+                progress.Tasks.Any(t=>t.TaskId==279&&t.Accepted==task.Accepted&&t.Completed==task.Completed&&t.ObjectiveMet==task.ObjectiveMet))
+                text+=" · 上次确认兔尾 "+held+"/5（修订"+progress.Revision+"）";
             options.Add((text, "StarterTask_" + task.TaskId, () => BeginStarterDialogue(menu, task, finish), finish ? task.CanFinish : task.CanAccept));
         }
         if (town?.Adopted == true)
@@ -379,7 +391,7 @@ public partial class GameUi
         if (_starterRendering || _section is not ("starter-npc" or "starter-inventory" or "starter-journal")) return;
         // Clear the local identity before notifying the controller; its local
         // close may reenter CloseModal without recursively requesting a close.
-        _journalTalkReturn=null;ClearStarterCraftReturn();
+        _journalTalkReturn=null;ClearStarterCraftReturn();_starterProgressMenu=null;_starterProgressState=null;
         if (_section == "starter-journal") ClearTaskJournalSearch();
         _starterRendering = true;
         try { RetireStarterBagKeyboard();_starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
@@ -387,7 +399,7 @@ public partial class GameUi
     }
     public void CloseStarterStoryLocally()
     {
-        _journalTalkReturn=null;ClearStarterCraftReturn();
+        _journalTalkReturn=null;ClearStarterCraftReturn();_starterProgressMenu=null;_starterProgressState=null;
         bool wasRendering = _starterRendering;
         if (_section == "starter-journal" && !wasRendering) ClearTaskJournalSearch();
         _starterRendering = true;
