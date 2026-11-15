@@ -1,7 +1,8 @@
 namespace Jianxia2.Shared;
 public static class NoviceHuntingOp { public const ushort StateRequest=2160,Attack=2161,Pickup=2162,Reply=2163,Changed=2164; }
 public sealed record NoviceHuntingAttackRequest:Versioned { public string Session {get;init;}=""; public long ExpectedRevision {get;init;} public int TargetId {get;init;} public int TargetGeneration {get;init;} }
-public sealed record NoviceHuntingTarget(int TargetId,int Generation,string Name,int GsMap,int ClientMap,Vec3 Position,int Hp,int MaxHp,bool LootAvailable,bool PickedUp);
+public sealed record NoviceHuntingTarget(int TargetId,int Generation,string Name,int GsMap,int ClientMap,Vec3 Position,int Hp,int MaxHp,bool LootAvailable,bool PickedUp)
+{ [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public PracticeTargetRef? PracticeTarget{get;init;} }
 public sealed record NoviceHuntingState {
  [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public OrdinaryPracticeState? Practice {get;init;}
  public uint CharacterId {get;init;} public int CharacterGeneration {get;init;} public long Revision {get;init;} public long PositionRevision {get;init;}

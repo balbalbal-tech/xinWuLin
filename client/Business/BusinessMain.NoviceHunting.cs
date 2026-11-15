@@ -81,7 +81,7 @@ public partial class BusinessMain
         var target=s.Targets.SingleOrDefault(t=>t.TargetId==id);
         if(target is null || target.Hp==0&&!target.LootAvailable){_ui.SetAdventureNotice("这座小白兔已击倒");return;}
         if(Vec3.Distance(_adventureMovement!.Position,target.Position)>s.AttackRange){_ui.SetAdventureNotice("请点击地面走近小白兔，再点击小白兔攻击");return;}
-        Send(target.LootAvailable?NoviceHuntingOp.Pickup:NoviceHuntingOp.Attack,new NoviceHuntingAttackRequest{Session=s.Session,ExpectedRevision=s.Revision,TargetId=id,TargetGeneration=target.Generation});
+        Send(target.LootAvailable?NoviceHuntingOp.Pickup:NoviceHuntingOp.Attack,new NoviceHuntingAttackRequest{Version=s.Practice?.Version==2?2:1,Session=s.Session,ExpectedRevision=s.Revision,TargetId=id,TargetGeneration=target.Generation});
     }
     private void HandleNoviceHuntingPacket(Packet packet)
     {
@@ -125,7 +125,7 @@ public partial class BusinessMain
         if(!changed && reply.Accepted && !reply.WasReplay && pending!.Opcode==NoviceHuntingOp.Attack && state is not null &&
             _rabbitTrainingState?.Targets.SingleOrDefault(t=>t.TargetId==pending.TargetId) is {} before &&
             state.Targets.SingleOrDefault(t=>t.TargetId==pending.TargetId) is {} after && before.Generation==pending.TargetGeneration && after.Generation==before.Generation &&
-            before.Hp>0 && before.Hp-after.Hp==(state.DamagePolicyId==NoviceHuntingEnvelope.DamagePolicy?Math.Min(10,before.Hp):10))replayTarget=pending.TargetId;
+            before.Hp>0 && before.Hp-after.Hp==(state.DamagePolicyId==NoviceHuntingEnvelope.DamagePolicy||state.Practice?.Version==2?Math.Min(10,before.Hp):10))replayTarget=pending.TargetId;
         if(ownAttackAdvance&&reply.Saved&&state is not null&&pending is not null)
             _rabbitSkillHandoff=new(_activeSkillEpoch,_ordinaryCombatEpoch,state.CharacterId,state.CharacterGeneration,state.MovementSession,pending.Revision,state.Revision);
         if(!changed){_pending.Remove(reply.RequestId);_pendingNoviceHunting=null;}
@@ -141,15 +141,19 @@ public partial class BusinessMain
         }
         if(state is not null)
         {
+            long publishEpoch=_rabbitTrainingEpoch;var previousHunting=_rabbitTrainingState;uint publishOwner=_selected;
             _rabbitTrainingNextRefreshMs=0;
             if((state.Practice?.Generation??1)!=(_rabbitTrainingState?.Practice?.Generation??1))
-            {_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();CancelOrdinaryTargetGesture();_ordinaryRabbitSelection=null;_ordinaryTargetSelected=false;_activeSkillReceipts.Clear();_adventure.SetOrdinaryActiveSkillSelection(false);}
+            {_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();CancelOrdinaryTargetGesture();_ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=null;_ordinaryTargetSelected=false;_activeSkillReceipts.Clear();_adventure.SetOrdinaryActiveSkillSelection(false);}
+            if(publishEpoch!=_rabbitTrainingEpoch||publishOwner!=_selected||!ReferenceEquals(previousHunting,_rabbitTrainingState))return;
             _rabbitTrainingState=state;ObservePracticeBasicSelection(state);
             long minimapEpoch=_rabbitTrainingEpoch;
             _ui.ObserveOrdinaryRabbitMinimap(state);
             if(minimapEpoch!=_rabbitTrainingEpoch || !ReferenceEquals(_rabbitTrainingState,state))return;
             _ui.ObserveOrdinaryPractice(state,false,reply.Accepted?"":NoviceHuntingNotice(reply.Code));
+            if(minimapEpoch!=_rabbitTrainingEpoch||!ReferenceEquals(_rabbitTrainingState,state))return;
             if(!WantedEnvelopeProbeOnly)_adventure.ApplyNoviceHunting(state,replayTarget);
+            if(minimapEpoch!=_rabbitTrainingEpoch||!ReferenceEquals(_rabbitTrainingState,state))return;
             if(state.Adopted && !_ui.ModalOpen && _starterStoryReply?.State?.Tasks.Any(t=>t.TaskId==279&&t.Accepted&&!t.Completed)==true)_ui.SetAdventureNotice($"收集兔尾 · 已拾取 {state.Targets.Count(t=>t.PickedUp)}/5 · 临时规则：普通攻击最多10，间隔0.7秒；倒地后点击拾取");
         }
         NoviceHuntingObservedForQa?.Invoke(reply);

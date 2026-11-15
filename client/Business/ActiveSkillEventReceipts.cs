@@ -23,7 +23,7 @@ internal sealed class ActiveSkillEventReceipts
         int hp=history[0].HpBefore;
         foreach(var e in history)
             if(!TryAdmit(e,ref hp,e.Kind=="Cast"))return false;
-        return hp==ActiveSkillEnvelope.TargetFor(state,history[0].RabbitTarget)?.Hp&&!_completed.Contains(state.PendingCastId)&&!_stopped.Contains(state.PendingCastId);
+        return hp==ActiveSkillEnvelope.TargetFor(state,history[0].RabbitTarget,history[0].PracticeTarget)?.Hp&&!_completed.Contains(state.PendingCastId)&&!_stopped.Contains(state.PendingCastId);
     }
     internal bool TryAdmit(ActiveSkillEvent e,ref int hp,bool liveCast=false)
     {
@@ -35,7 +35,7 @@ internal sealed class ActiveSkillEventReceipts
             _casts.Add(e.CastId,e);_lastEvent[e.CastId]=e.EventId;return true;
         }
         if(!_casts.TryGetValue(e.CastId,out var cast)||e.EventId<=_lastEvent[e.CastId]||e.TargetId!=cast.TargetId||e.TargetGeneration!=cast.TargetGeneration||
-            e.RootSkillId!=cast.RootSkillId||e.RabbitTarget!=cast.RabbitTarget||e.PlayerRevision<cast.PlayerRevision||e.CasterId!=cast.CasterId||e.CasterGeneration!=cast.CasterGeneration||e.CompatibilityPolicy!=cast.CompatibilityPolicy||!whole&&e.SkillLevel!=cast.SkillLevel)return false;
+            e.RootSkillId!=cast.RootSkillId||e.RabbitTarget!=cast.RabbitTarget||e.PracticeTarget!=cast.PracticeTarget||e.PlayerRevision<cast.PlayerRevision||e.CasterId!=cast.CasterId||e.CasterGeneration!=cast.CasterGeneration||e.CompatibilityPolicy!=cast.CompatibilityPolicy||!whole&&e.SkillLevel!=cast.SkillLevel)return false;
         if(e.Kind=="FetterExpired")
         {
             if(e.HpBefore!=hp||e.HpAfter!=hp)return false;

@@ -10,6 +10,7 @@ internal static class OrdinaryPracticeContract
 }
 internal sealed class StoredPracticeRound
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredPracticeSkillTimeline? SkillTimeline{get;set;}
     [JsonRequired]public int Generation{get;set;}
     [JsonRequired]public string RequestId{get;set;}="";
     [JsonRequired]public string RequestSha256{get;set;}="";

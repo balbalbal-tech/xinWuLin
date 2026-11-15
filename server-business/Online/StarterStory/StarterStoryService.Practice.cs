@@ -11,27 +11,30 @@ internal sealed partial class StarterStoryService
         var round=OrdinaryPracticePolicy.Last(p);int generation=round?.Generation??1;
         string code=OrdinaryPracticePolicy.BeginCode(state,p,view.ServerUnixMs,generation+1);
         var health=OrdinaryPracticePolicy.Health(p);
-        var result=view with{Practice=new(1,OrdinaryPracticeContract.Id,generation,round is null?0:health.Count(h=>h==0),
-            round?.CompletedUnixMs>0?checked(round.CompletedUnixMs+OrdinaryPracticeContract.RoundWaitMs):0,code.Length==0,code)};
+        var result=view with{Practice=new(round?.SkillTimeline is null?1:2,round?.SkillTimeline?.PolicyId??OrdinaryPracticeContract.Id,generation,round is null?0:health.Count(h=>h==0),
+            round?.CompletedUnixMs>0?checked(round.CompletedUnixMs+OrdinaryPracticeContract.RoundWaitMs):0,code.Length==0,code){BeginRequestSha256=round?.SkillTimeline is null?null:round.RequestSha256,
+            CanBeginSkills=OrdinaryPracticePolicy.BeginCode(state,p,view.ServerUnixMs,generation+1,true).Length==0,
+            SkillCode=OrdinaryPracticePolicy.BeginCode(state,p,view.ServerUnixMs,generation+1,true)}};
         if(round is null)return result;
-        return result with{NextAttackUnixMs=round.Hits.Count==0?0:checked(round.Hits[^1].UnixMs+OrdinaryPracticeContract.CooldownMs),
+        return result with{NextAttackUnixMs=LastPracticeBasicTime(round)==0?0:checked(LastPracticeBasicTime(round)+OrdinaryPracticeContract.CooldownMs),
             Targets=Enumerable.Range(1,10).Select(id=>new NoviceHuntingTarget(id,generation,"练功兔（NEW）",100,AdventureNavigation.ClientMap,
-                AdventureNavigation.Project(NoviceContacts.RabbitPosition(id)),health[id-1],50,false,false)).ToArray()};
+                AdventureNavigation.Project(NoviceContacts.RabbitPosition(id)),health[id-1],50,false,false){PracticeTarget=round.SkillTimeline is null?null:OrdinaryPracticeSkillPolicy.Reference(p,round,id)}).ToArray()};
     }
     internal StarterStoryReply BeginPractice(StarterStoryCaller caller,string requestId,NoviceHuntingAttackRequest command,string movement)
     {
         long now=time.GetUtcNow().ToUnixTimeMilliseconds();
-        return Execute(caller,command.ExpectedRevision,(p,a)=>OrdinaryPracticePolicy.BeginCode(state,p,now,command.TargetGeneration),
+        return Execute(caller,command.ExpectedRevision,(p,a)=>OrdinaryPracticePolicy.BeginCode(state,p,now,command.TargetGeneration,command.Version==2),
             (next,p,a,effects)=>{OrdinaryPracticePolicy.StageBegin(next,p.CharacterId,requestId,command,movement,now);
-                effects.Add(new("practice-round",command.TargetGeneration,0,10,"NEW basic-only practice; original task history unchanged"));});
+                effects.Add(new("practice-round",command.TargetGeneration,0,10,command.Version==2?"NEW skill-enabled practice; original task history unchanged":"NEW basic-only practice; original task history unchanged"));});
     }
     internal StarterStoryReply AttackPractice(StarterStoryCaller caller,string requestId,NoviceHuntingAttackRequest command,string movement)
     {
         long now=time.GetUtcNow().ToUnixTimeMilliseconds();
         return Execute(caller,command.ExpectedRevision,(p,a)=>PracticeAttackCode(p,command,now),(next,p,a,effects)=>
         {long before=p.Experience;OrdinaryPracticePolicy.StageHit(next,p.CharacterId,requestId,command,movement,now);
-         effects.Add(new("practice-hit",command.TargetId,before,p.Experience,"NEW basic-only training reward, no task/drop replay"));});
+         effects.Add(new("practice-hit",command.TargetId,before,p.Experience,"NEW training reward, no task/drop replay"));});
     }
+    private static long LastPracticeBasicTime(StoredPracticeRound r)=>r.SkillTimeline is null?r.Hits.LastOrDefault()?.UnixMs??0:r.SkillTimeline.Impacts.LastOrDefault(x=>x.BasicSource is not null)?.UnixMs??0;
     private string PracticeAttackCode(StoredAdventurePlayer p,NoviceHuntingAttackRequest command,long now)
     {
         string busy=OrdinaryPracticePolicy.BusyCode(p);if(busy.Length>0)return busy;
@@ -44,7 +47,7 @@ internal sealed partial class StarterStoryService
         var point=NoviceContacts.RabbitPosition(command.TargetId);
         if(p.Hp<=0||p.Position.Map!=point.Map||!navigation.Contains(point)||!navigation.ContainsSegment(p.Position,point)||
             AdventureNavigation.Distance(AdventureNavigation.Project(p.Position),AdventureNavigation.Project(point))>1.5)return "rabbit_out_of_range";
-        long last=round.Hits.LastOrDefault()?.UnixMs??0;
+        long last=LastPracticeBasicTime(round);
         return last>0&&now<checked(last+OrdinaryPracticeContract.CooldownMs)?"rabbit_cooldown":"";
     }
 }

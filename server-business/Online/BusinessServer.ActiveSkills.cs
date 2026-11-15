@@ -25,7 +25,7 @@ public sealed partial class BusinessServer
             _adventureMovement?.State(id,peer.Id)?.Moving==true?"active_movement_active":
             _npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation))?"active_other_interaction_active":OrdinaryCastFence(peer,id,request);
         if(code.Length==0&&!retry)code=RabbitHostCastFence(peer,id,request);
-        if(code.Length==0&&!retry&&(request.RabbitTarget is not null||_store.State.AdventurePlayers[id].NoviceHunting?.Combat is not null))
+        if(code.Length==0&&!retry&&(request.RabbitTarget is not null||request.PracticeTarget is not null||_store.State.AdventurePlayers[id].OrdinaryPractice?.Rounds.Any(r=>r.SkillTimeline is not null)==true||_store.State.AdventurePlayers[id].NoviceHunting?.Combat is not null))
         {try{EnsureWholeHostContext(id);}catch(IOException){code="whole_proposal_save_pending";}}
         var reply=code.Length>0?new ActiveSkillReply{Accepted=false,Saved=AllBusinessSaved,Code=code,State=_activeSkills?.Snapshot(id)}:
             _activeSkills!.Cast(id,request);

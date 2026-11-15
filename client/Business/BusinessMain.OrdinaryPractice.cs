@@ -26,13 +26,15 @@ public partial class BusinessMain
         {ConnectionLost("无法确认练功请求后的保存状态，已停止本连接；重新登录后读取同一轮，不会自动重发开始或攻击。");return false;}
         return true;
     }
-    private void BeginOrdinaryPractice(NoviceHuntingState shown)
+    private void BeginOrdinaryPractice(NoviceHuntingState shown)=>BeginOrdinaryPractice(shown,false);
+    private void BeginOrdinaryPracticeV2(NoviceHuntingState shown)=>BeginOrdinaryPractice(shown,true);
+    private void BeginOrdinaryPractice(NoviceHuntingState shown,bool skills)
     {
-        if(!ReferenceEquals(shown,_rabbitTrainingState)||shown.Practice is not{CanBegin:true} practice||
+        if(!ReferenceEquals(shown,_rabbitTrainingState)||shown.Practice is not{} practice||(skills?!practice.CanBeginSkills:!practice.CanBegin)||
             shown.CharacterId!=_selected||shown.CharacterGeneration!=_cachedBusinessState?.Generation||!CanSendNoviceHunting(OrdinaryPracticeOp.Begin))
         {_ui.ObserveOrdinaryPractice(_rabbitTrainingState,_pendingNoviceHunting is not null,"状态已变化，请等待同步后重新点击");return;}
         // Explicit UI action only. A state refresh never resends this intent.
-        Send(OrdinaryPracticeOp.Begin,new NoviceHuntingAttackRequest{Session=shown.Session,ExpectedRevision=shown.Revision,TargetId=0,TargetGeneration=checked(practice.Generation+1)});
+        Send(OrdinaryPracticeOp.Begin,new NoviceHuntingAttackRequest{Version=skills?2:1,Session=shown.Session,ExpectedRevision=shown.Revision,TargetId=0,TargetGeneration=checked(practice.Generation+1)});
         _ui.ObserveOrdinaryPractice(_rabbitTrainingState,_pendingNoviceHunting is not null,"开始请求尚待服务器确认");
     }
 }

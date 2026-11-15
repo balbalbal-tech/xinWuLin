@@ -9,6 +9,7 @@ internal sealed partial class ActiveSkillService
             wholeUnsavedAdmission is not null)return false;
         if(!state.ActiveSkills.TryGetValue(id,out var owner))return true;
         return owner.PendingCastId.Length==0&&owner.Target.FetterCount==0&&
+            (state.AdventurePlayers[id].OrdinaryPractice?.Rounds.All(r=>r.SkillTimeline is null||r.SkillTimeline.Facets.Values.All(f=>f.FetterCount==0))??true)&&
             (state.AdventurePlayers[id].NoviceHunting?.Combat?.Targets.Values.All(t=>t.FetterCount==0)??true);
     }
     // After a travel transaction has published under the same gate. This only

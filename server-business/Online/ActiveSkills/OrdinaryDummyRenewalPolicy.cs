@@ -22,9 +22,10 @@ internal static class OrdinaryDummyRenewalPolicy
     internal static long TargetRevisionAt(StoredActiveSkillOwner s,StoredAdventurePlayer p,long combatCut)
     {
         long mixedAfter=p.NoviceHunting?.Combat?.PrefixOwner.LastCastSequence??long.MaxValue;
-        var mutations=s.Whole!.Casts.Where(c=>c.Intent.RabbitTarget is null).SelectMany(c=>c.Events.Where(e=>
+        long skillRoundCut=p.OrdinaryPractice?.Rounds.FirstOrDefault(r=>r.SkillTimeline is not null)?.ExpectedPlayerRevision??long.MaxValue;
+        var mutations=s.Whole!.Casts.Where(c=>c.Intent.RabbitTarget is null&&c.Intent.PracticeTarget is null).SelectMany(c=>c.Events.Where(e=>
             e.Revision<=combatCut&&(e.Kind is "Damage" or "Miss" or "StageDispatched" or "StageRejected" or "FetterExpired"||
-                c.Intent.CastSequence<=mixedAfter&&e.Kind=="Interrupted"&&e.TerminalReason=="target_changed"))).Select(e=>e.Revision).Distinct().LongCount();
+                c.Intent.CastSequence<=mixedAfter&&c.Intent.PositionRevision<skillRoundCut&&e.Kind=="Interrupted"&&e.TerminalReason=="target_changed"))).Select(e=>e.Revision).Distinct().LongCount();
         return 1+mutations+Receipts(s).Count(r=>r.Intent.ExpectedCombatRevision<combatCut);
     }
     internal static void ValidateShape(OnlineState state,uint id,StoredActiveSkillOwner s)

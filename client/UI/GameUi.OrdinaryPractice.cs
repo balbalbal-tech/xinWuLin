@@ -6,10 +6,11 @@ public partial class GameUi
 {
     // NEW ordinary-owner practice, not the separate two-player replay screen.
     public event Action<NoviceHuntingState>? OrdinaryPracticeBeginRequested;
+    public event Action<NoviceHuntingState>? OrdinaryPracticeV2BeginRequested;
     private VBoxContainer? _ordinaryPracticeBox;
     private Label? _ordinaryPracticeText;
-    private Button? _ordinaryPracticeBegin;
-    private Action? _ordinaryPracticePressed;
+    private Button? _ordinaryPracticeBegin,_ordinaryPracticeV2Begin;
+    private Action? _ordinaryPracticePressed,_ordinaryPracticeV2Pressed;
     private NoviceHuntingState? _ordinaryPracticeShown;
     private bool _ordinaryPracticeBusy;
     private long _ordinaryPracticeUiEpoch;
@@ -36,10 +37,13 @@ public partial class GameUi
     public void ResetOrdinaryPracticeUi()
     {
         ++_ordinaryPracticeUiEpoch;
+        var v2=_ordinaryPracticeV2Begin;var v2Handler=_ordinaryPracticeV2Pressed;
+        _ordinaryPracticeV2Begin=null;_ordinaryPracticeV2Pressed=null;
         var box=_ordinaryPracticeBox;var button=_ordinaryPracticeBegin;var pressed=_ordinaryPracticePressed;
         _ordinaryPracticeBox=null;_ordinaryPracticeText=null;_ordinaryPracticeBegin=null;
         _ordinaryPracticePressed=null;_ordinaryPracticeShown=null;_ordinaryPracticeBusy=false;
         if(button is not null&&GodotObject.IsInstanceValid(button)&&pressed is not null)button.Pressed-=pressed;
+        if(v2 is not null&&GodotObject.IsInstanceValid(v2)&&v2Handler is not null)v2.Pressed-=v2Handler;
         if(box is not null&&GodotObject.IsInstanceValid(box)&&!box.IsQueuedForDeletion())box.QueueFree();
     }
     public void ObserveOrdinaryPractice(NoviceHuntingState? state,bool busy,string notice="")
@@ -54,6 +58,9 @@ public partial class GameUi
         }
         // Retire before any setter that could emit a synchronous focus signal.
         var epoch=++_ordinaryPracticeUiEpoch;
+        var previousV2=_ordinaryPracticeV2Begin;var previousV2Handler=_ordinaryPracticeV2Pressed;
+        _ordinaryPracticeV2Pressed=null;
+        if(previousV2 is not null&&GodotObject.IsInstanceValid(previousV2)&&previousV2Handler is not null)previousV2.Pressed-=previousV2Handler;
         var previousButton=_ordinaryPracticeBegin;var previousHandler=_ordinaryPracticePressed;
         _ordinaryPracticePressed=null;_ordinaryPracticeShown=state;_ordinaryPracticeBusy=busy;
         if(previousButton is not null&&GodotObject.IsInstanceValid(previousButton)&&previousHandler is not null)previousButton.Pressed-=previousHandler;
@@ -66,30 +73,33 @@ public partial class GameUi
             var regions=_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions");
             if(regions is null||!GodotObject.IsInstanceValid(regions)||regions.IsQueuedForDeletion())return;
             var box=new VBoxContainer{Name="OrdinaryPractice",CustomMinimumSize=new Vector2(310,0)};
-            var text=Ui.Wrap("",15);text.Name="OrdinaryPracticeStatus";text.MaxLinesVisible=5;text.ClipText=true;
+            var text=Ui.Wrap("",15);text.Name="OrdinaryPracticeStatus";text.MaxLinesVisible=4;text.ClipText=true;
             var button=new Button{Name="OrdinaryPracticeBegin",Disabled=true};
             // Finish the detached subtree before publishing any partially built owner.
-            box.AddChild(text);box.AddChild(button);
+            var skills=new Button{Name="OrdinaryPracticeV2Begin",Disabled=true};
+            box.AddChild(text);box.AddChild(button);box.AddChild(skills);
             Ui.Anchor(box,LayoutPreset.TopLeft,new Vector2(500,268),new Vector2(310,150));
             if(epoch!=_ordinaryPracticeUiEpoch||!ReferenceEquals(_ordinaryPracticeShown,state)||Page!="adventure"||
                 !GodotObject.IsInstanceValid(regions)||regions.IsQueuedForDeletion())
             {box.QueueFree();return;}
-            _ordinaryPracticeBox=box;_ordinaryPracticeText=text;_ordinaryPracticeBegin=button;
+            _ordinaryPracticeBox=box;_ordinaryPracticeText=text;_ordinaryPracticeBegin=button;_ordinaryPracticeV2Begin=skills;
             regions.AddChild(box); // EnterTree/Ready may synchronously retire or replace this render.
             if(epoch!=_ordinaryPracticeUiEpoch||!ReferenceEquals(_ordinaryPracticeShown,state)||
                 !ReferenceEquals(_ordinaryPracticeBox,box)||!GodotObject.IsInstanceValid(box)||box.IsQueuedForDeletion())return;
         }
-        var panel=_ordinaryPracticeBox!;var label=_ordinaryPracticeText!;var begin=_ordinaryPracticeBegin!;
+        var panel=_ordinaryPracticeBox!;var label=_ordinaryPracticeText!;var begin=_ordinaryPracticeBegin!;var skillsBegin=_ordinaryPracticeV2Begin!;
         bool Current()=>epoch==_ordinaryPracticeUiEpoch&&ReferenceEquals(_ordinaryPracticeShown,state)&&
             ReferenceEquals(_ordinaryPracticeBox,panel)&&Page=="adventure"&&
             GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&
-            GodotObject.IsInstanceValid(label)&&GodotObject.IsInstanceValid(begin);
+            GodotObject.IsInstanceValid(label)&&GodotObject.IsInstanceValid(begin)&&!begin.IsQueuedForDeletion()&&
+            GodotObject.IsInstanceValid(skillsBegin)&&!skillsBegin.IsQueuedForDeletion();
         if(!Current())return;
         var p=state.Practice!;
         int alive=state.Targets.Count(t=>t.Hp>0);
         string round=p.Generation<=1?"尚未开始NEW练功":$"练功轮次 {p.Generation-1}";
-        label.Text=$"NEW · 普通练功（仅基本击打）\n{round} · 当前存活 {alive}/{state.Targets.Count}\n本轮已确认击倒 {p.CompletedLives} · 规则每生命100经验\n"+
-            (busy?"请求处理中":p.CanBegin?"服务器上次确认可开始；点击时仍会复核":$"上次确认未允许开始：{OrdinaryPracticeReason(p.Code)}")+"\n"+notice;
+        string mode=p.Generation<=1?"尚无练功轮":p.Version==2?"技能练功轮（NEW）":"基本击打轮（NEW）";
+        label.Text=$"{mode}\n{round} · 当前存活 {alive}/{state.Targets.Count}\n本轮已确认击倒 {p.CompletedLives} · 规则每生命100经验\n"+
+            (busy?"请求处理中":p.CanBegin?"上次确认可开基本轮；点击仍复核":$"基本轮上次未允许：{OrdinaryPracticeReason(p.Code)}")+"\n"+notice;
         if(!Current())return;
         label.TooltipText=label.Text;
         if(!Current())return;
@@ -105,8 +115,27 @@ public partial class GameUi
             // Fence duplicate presses before calling a controller that may synchronously retire this UI.
             _ordinaryPracticeBusy=true;begin.Disabled=true;
             if(!Current())return;
+            skillsBegin.Disabled=true;
+            if(!Current())return;
             OrdinaryPracticeBeginRequested?.Invoke(state);
         };
         _ordinaryPracticePressed=pressed;begin.Pressed+=pressed;
+        skillsBegin.Text="技能练功新轮（NEW）";
+        if(!Current())return;
+        skillsBegin.TooltipText="仅显式开始新的Version2轮，不转换当前轮。需服务器核实两次教学和35二级等条件；已有Gas32仅按既有能力使用，本入口不发放技能。\n"+
+            (p.CanBeginSkills?"服务器上次确认可申请，点击时仍复核。":"上次确认未允许："+OrdinaryPracticeReason(p.SkillCode));
+        if(!Current())return;
+        skillsBegin.Disabled=busy||!p.CanBeginSkills;
+        if(!Current())return;
+        Action skillsPressed=()=>
+        {
+            if(!Current()||_ordinaryPracticeBusy||skillsBegin.Disabled||!skillsBegin.IsVisibleInTree()||!p.CanBeginSkills)return;
+            _ordinaryPracticeBusy=true;skillsBegin.Disabled=true;
+            if(!Current())return;
+            begin.Disabled=true;
+            if(!Current())return;
+            OrdinaryPracticeV2BeginRequested?.Invoke(state);
+        };
+        _ordinaryPracticeV2Pressed=skillsPressed;skillsBegin.Pressed+=skillsPressed;
     }
 }

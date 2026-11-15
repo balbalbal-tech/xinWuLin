@@ -44,6 +44,7 @@ public partial class BusinessMain : Node
         InitializeAdventure(); InitializeFactionTravel(); InitializeQuest283();
         InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
         _ui.OrdinaryPracticeBeginRequested+=BeginOrdinaryPractice;
+        _ui.OrdinaryPracticeV2BeginRequested+=BeginOrdinaryPracticeV2;
         InitializeTraining();
         InitializeWanted();
         InitializeWantedTurnIn();

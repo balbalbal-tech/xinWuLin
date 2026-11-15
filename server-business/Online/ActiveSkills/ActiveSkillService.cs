@@ -77,7 +77,7 @@ internal sealed partial class ActiveSkillService
             DummyRenewals=s?.DummyRenewals is null?null:OrdinaryDummyRenewalPolicy.Receipts(s).Select(r=>new OrdinaryDummyRenewalView(r.Intent.TargetGeneration+1,r.Intent.CastSequenceCut,r.AcceptedUnixMs,r.Intent.ExpectedActorRevision,r.Intent.ExpectedPlayerRevision,r.Intent.ExpectedCombatRevision)).ToArray(),
             CasterPosition=p is null?new():FactionTravel.AdventureMapCatalog.Project(p.Position),NextCastSequence=(s?.LastCastSequence??0)+1,
             CooldownUntilMs=s?.CooldownUntilMs??0,ServerTimeMs=Now,PendingCastId=s?.PendingCastId??"",PendingImpactAtMs=s?.Whole is not null?WholeNextDue(s):pending?.ImpactAtMs??0,
-            RabbitTargets=supportedMap?RabbitTargetSnapshots(state,id):[],LastEventId=s?.LastEventId??0,Target=t is null?null:new(t.Id,t.Generation,t.Revision,t.ModelResource,t.Hp,t.MaxHp,t.Lifecycle,
+            RabbitTargets=supportedMap?RabbitTargetSnapshots(state,id):[],PracticeTargets=supportedMap?PracticeTargetSnapshots(state,id):null,LastEventId=s?.LastEventId??0,Target=t is null?null:new(t.Id,t.Generation,t.Revision,t.ModelResource,t.Hp,t.MaxHp,t.Lifecycle,
                 AdventureNavigation.Project(t.Position),t.FetterCount,t.StateFlags,t.FetterDeadlineMs),Events=!supportedMap?[]:s?.Whole is not null?WholeSnapshotEvents(s):s?.Events.TakeLast(32).ToArray()??[]};
     }
     private ActiveSkillReply Reply(uint id,bool accepted,string code,IReadOnlyList<ActiveSkillEvent>? events=null,bool replay=false)=>

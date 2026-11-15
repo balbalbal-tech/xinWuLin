@@ -38,7 +38,7 @@ public sealed partial class BusinessServer
             SendNoviceHuntingReply(peer, packet.Opcode, requestId, true, "", caller); return;
         }
         var command = (NoviceHuntingAttackRequest)request;
-        if((packet.Opcode==OrdinaryPracticeOp.Begin||_store.State.AdventurePlayers[caller!.CharacterId].OrdinaryPractice is not null)&&(command.Version!=1||!OrdinaryPracticePolicy.RequestValid(requestId)))
+        if((packet.Opcode==OrdinaryPracticeOp.Begin||_store.State.AdventurePlayers[caller!.CharacterId].OrdinaryPractice is not null)&&(command.Version is not (1 or 2)||!OrdinaryPracticePolicy.RequestValid(requestId)))
         {SendNoviceHuntingReply(peer,packet.Opcode,requestId,false,"ordinary_practice_command_invalid",caller);return;}
         // Durable receipt lookup precedes session expiry. A reconnect never creates a second life for the same accepted command.
         if(TryReplayPractice(peer,caller!,packet.Opcode,requestId,command))return;
@@ -49,6 +49,8 @@ public sealed partial class BusinessServer
         StarterStory.StarterStoryReply result;NoviceHuntingRecovery? recovery=null;
         if((packet.Opcode==NoviceHuntingOp.Attack||packet.Opcode==OrdinaryPracticeOp.Begin)&&_activeSkills?.HasPending(caller.CharacterId)==true)
             result=new(false,AllBusinessSaved,"active_cast_pending",null,[]);
+        else if(packet.Opcode==OrdinaryPracticeOp.Begin&&command.Version==2&&!RabbitHostEnabled)
+            result=new(false,AllBusinessSaved,"practice_skill_scope_unavailable",null,[]);
         else if(packet.Opcode==OrdinaryPracticeOp.Begin)
             result=_starterStory!.BeginPractice(caller,requestId,command,_adventureMovement!.State(caller.CharacterId,peer.Id)!.Session);
         else if(player.OrdinaryPractice is not null)
@@ -68,7 +70,8 @@ public sealed partial class BusinessServer
         if (result.Accepted&&result.Saved)
         {
             var capture = peer.Capture; peer.Capture = null;
-            try { if(player.NoviceHunting?.Combat is not null){if(packet.Opcode==NoviceHuntingOp.Attack)PublishActiveSkillMutations();else Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,caller.CharacterId));} PublishStarterStoryChanged(peer); PublishNoviceHuntingChanged(peer); State(peer, ""); PublishAdventureWorlds(); }
+            try { if(player.OrdinaryPractice?.Rounds.Any(r=>r.SkillTimeline is not null)==true&&_store.State.ActiveSkills.ContainsKey(caller.CharacterId))Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,caller.CharacterId));
+                else if(player.NoviceHunting?.Combat is not null){if(packet.Opcode==NoviceHuntingOp.Attack)PublishActiveSkillMutations();else Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,caller.CharacterId));} PublishStarterStoryChanged(peer); PublishNoviceHuntingChanged(peer); State(peer, ""); PublishAdventureWorlds(); }
             finally { peer.Capture = capture; }
         }
     }
@@ -116,6 +119,7 @@ public sealed partial class BusinessServer
     {
         if (caller is null || NoviceHuntingAdmission(caller) is not null) return null;
         var view = _starterStory!.HuntingView(caller); if (view is null) return null;
+        if(view.Practice is{} practice&&!RabbitHostEnabled)view=view with{Practice=practice with{CanBeginSkills=false,SkillCode="practice_skill_scope_unavailable"}};
         var player = _store.State.AdventurePlayers[caller.CharacterId];
         var movement = _adventureMovement!.State(caller.CharacterId, peer.Id)!;
         // Before adoption/after turn-in the state is readable but has no mutation token.

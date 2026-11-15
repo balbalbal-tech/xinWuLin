@@ -36,6 +36,7 @@ internal static class OrdinaryHeadgearDamage
             snap.ActorRevision<=owner.OrdinaryTraining.ExpectedActorRevision||snap.ActorRevision>=a.Revision||
             snap.PlayerRevision!=cast.Intent.PositionRevision||snap.PlayerRevision>=p.Revision||
             cast.Intent.RabbitTarget is not null&&snap.ActorRevision+1!=cast.RabbitAdmissionActorRevision||
+            cast.Intent.PracticeTarget is not null&&snap.ActorRevision+1!=cast.PracticeAdmissionActorRevision||
             (p.HeadgearFocus?.Receipts??[]).Any(x=>x.ActorRevisionAfter==snap.ActorRevision+1||x.PlayerRevisionAfter==snap.PlayerRevision+1))throw Bad("cast_fence");
         ValidateCut(p,snap,snap.ActorRevision,cast.Intent.PositionRevision,cast.AcceptedMs);
     }

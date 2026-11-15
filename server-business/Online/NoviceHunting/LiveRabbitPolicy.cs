@@ -514,10 +514,14 @@ internal static class LiveRabbitPolicy
         knownActorChanges=knownActorChanges.Concat((a.CashHistory?.Receipts??[]).Select(x=>x.Change.ActorRevisionAfter));
         knownPlayerChanges=knownPlayerChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
         knownActorChanges=knownActorChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>new[]{checked(r.ExpectedPlayerRevision+1)}.Concat(r.Hits.Select(h=>checked(h.ExpectedPlayerRevision+1))).Concat((r.SkillTimeline?.Impacts??[]).Select(h=>checked(h.ExpectedPlayerRevision+1)))));
+        knownActorChanges=knownActorChanges.Concat((p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>new[]{checked(r.ExpectedActorRevision+1)}.Concat(r.Hits.Select(h=>checked(h.ExpectedActorRevision+1))).Concat((r.SkillTimeline?.Impacts??[]).Select(h=>checked(h.ExpectedActorRevision+1)))));
         knownPlayerChanges=knownPlayerChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
         knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
+        foreach(var impact in (p.OrdinaryPractice?.Rounds??[]).SelectMany(r=>r.SkillTimeline?.Impacts??[]).Where(x=>x.SkillSource is not null))
+            Require(usedActive.Add(checked(impact.SkillSource!.CombatRevisionBefore+1)),"practice_skill_active_collision");
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));
         if(s.Ordinary35Upgrade is{} upgraded&&upgraded.ExpectedCombatRevision>=c.Promotion.ActiveRevision)usedActive.Add(checked(upgraded.ExpectedCombatRevision+1));
         foreach(var renewal in OrdinaryDummyRenewalPolicy.Receipts(s).Skip(OrdinaryDummyRenewalPolicy.Count(prefix)))
@@ -535,6 +539,11 @@ internal static class LiveRabbitPolicy
                 (previousCast is null || previousCast.Status == "completed" && cast.AcceptedMs >= previousCast.CompletedMs &&
                     intent.ExpectedRevision >= previousCast.Events.Last(e => e.Kind == "Completed").Revision), "cast_admission_revision");
             previousCast = cast;
+            if(intent.PracticeTarget is not null)
+            {
+                Require(cast.RabbitAdmissionActorRevision==0&&cast.PracticeAdmissionActorRevision>c.Promotion.ActorRevision&&cast.PracticeAdmissionActorRevision<=a.Revision&&usedActor.Add(cast.PracticeAdmissionActorRevision),"practice_skill_actor_cut");
+                continue;
+            }
             if (intent.RabbitTarget is null)
             {
                 Require(cast.RabbitAdmissionActorRevision == 0, "practice_actor_field");

@@ -59,12 +59,14 @@ internal sealed partial class ActiveSkillService
         uint probability=w.InitialProbabilitySeed,bytes=w.InitialByteSeed;List<ActiveSkillEvent> all=[];
         foreach(var cast in w.Casts!)
         {
-            var i=cast.Intent;bool rabbit=i?.RabbitTarget is not null;
+            var i=cast.Intent;bool rabbit=i?.RabbitTarget is not null;bool skillPractice=i?.PracticeTarget is not null;
+            RequireWhole(!(rabbit&&skillPractice),"exclusive_target_domain");
+            if(skillPractice)ValidatePracticeCastIdentity(state,id,s,cast);
             RequireWhole(!rabbit||mixed,"rabbit_scope_promotion_required");
             if(rabbit)RequireWhole(i!.RabbitTarget!.LocalId is >=1 and <=10&&i.RabbitTarget==LiveRabbitPolicy.Reference(p,i.RabbitTarget.LocalId),"rabbit_typed_reference");
-            long targetId=rabbit?i!.RabbitTarget!.LocalId:t!.Id;
-            int targetGeneration=rabbit?1:practiceGeneration,targetMax=rabbit?50:q.TargetMaxHp;
-            hp=rabbit?LiveRabbitPolicy.HpAtRevision(p,(int)targetId,i!.PositionRevision):practiceHp;
+            long targetId=skillPractice?i!.PracticeTarget!.LocalId:rabbit?i!.RabbitTarget!.LocalId:t!.Id;
+            int targetGeneration=skillPractice?i!.PracticeTarget!.RoundGeneration:rabbit?1:practiceGeneration,targetMax=rabbit||skillPractice?50:q.TargetMaxHp;
+            hp=skillPractice?OrdinaryPractice.OrdinaryPracticeSkillPolicy.HpBefore(p,i!.PracticeTarget!,i.PositionRevision):rabbit?LiveRabbitPolicy.HpAtRevision(p,(int)targetId,i!.PositionRevision):practiceHp;
             RequireWhole(i is not null&&i.CastSequence==++sequence&&(i.SkillId==35||i.SkillId==36&&PlayableSkillRegistry.Owned(s,36,i.SkillLevel))&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==OrdinaryCombat.Ordinary35UpgradePolicy.LevelAt(s,i.SkillId,i.CastSequence))&&
                 i.CasterGeneration==s.Generation&&i.TargetId==targetId&&i.TargetGeneration==targetGeneration&&i.Version==1&&i.RequestId==""&&
                 i.ExpectedRevision>0&&i.TargetRevision>0&&(!ordinary||i.MovementSession is{Length:OrdinaryCombatContract.MovementSessionHexLength}&&i.MovementSession.All(char.IsAsciiHexDigit)&&
@@ -102,7 +104,7 @@ internal sealed partial class ActiveSkillService
                 {RequireWhole(slot.Impact is null&&cast.TerminalReason=="child_target_rejected","rejected_slot");kinds.Add("StageRejected");}
                 else
                 {
-                    var expected=LuohanSource.Resolve(slot.Source!,OrdinaryHeadgearDamage.Profile(rabbit?RabbitCombatPolicy.Profile:q,cast.HeadgearFocus),hp,probability);RequireWhole(slot.Impact==expected,"impact_arithmetic");probability=expected.SeedAfter;
+                    var expected=LuohanSource.Resolve(slot.Source!,OrdinaryHeadgearDamage.Profile(rabbit||skillPractice?RabbitCombatPolicy.Profile:q,cast.HeadgearFocus),hp,probability);RequireWhole(slot.Impact==expected,"impact_arithmetic");probability=expected.SeedAfter;
                     if(expected.Damage is{} d)
                     {
                         kinds.Add("Damage");kinds.Add("Hurt");
@@ -127,8 +129,8 @@ internal sealed partial class ActiveSkillService
             foreach(var e in cast.Events)
             {
                 RequireWhole(e.EventId>prev&&e.ServerTimeMs>=time&&e.EventId<=s.LastEventId&&e.CastId==cast.CastId&&e.CasterId==id&&e.CasterGeneration==s.Generation&&
-                    e.TargetId==targetId&&e.TargetGeneration==targetGeneration&&e.RabbitTarget==i.RabbitTarget&&
-                    (rabbit?e.PlayerRevision>0&&e.PlayerRevision<=p.Revision:e.PlayerRevision==0)&&e.RootSkillId==i.SkillId&&e.SkillLevel is >=1 and <=7&&PlayableSkillRegistry.StageValid(i.SkillId,e.StageSkillId)&&
+                    e.TargetId==targetId&&e.TargetGeneration==targetGeneration&&e.RabbitTarget==i.RabbitTarget&&e.PracticeTarget==i.PracticeTarget&&
+                    (rabbit||skillPractice?e.PlayerRevision>0&&e.PlayerRevision<=p.Revision:e.PlayerRevision==0)&&e.RootSkillId==i.SkillId&&e.SkillLevel is >=1 and <=7&&PlayableSkillRegistry.StageValid(i.SkillId,e.StageSkillId)&&
                     e.SourcePresentationId==PlayableSkillRegistry.Presentation(i.SkillId,e.StageSkillId)&&e.CompatibilityPolicy==s.Policy&&e.Revision>=1&&e.Revision<=s.Revision&&
                     e.GasBefore==cast.GasBefore&&e.GasAfter==cast.GasAfter&&e.HpBefore>=0&&e.HpBefore<=targetMax&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&
                     e.ImpactId==(e.StageSlot==0?"":$"{cast.CastId}:{e.StageSlot}")&&e.StateFlags is 0 or 2&&e.FetterCount is >=0 and <=96,"event");
@@ -162,7 +164,7 @@ internal sealed partial class ActiveSkillService
                 }
                 prev=e.EventId;time=e.ServerTimeMs;all.Add(e);
             }
-            if(!rabbit)
+            if(!rabbit&&!skillPractice)
             {
                 practiceHp=hp;
                 if(hp==0&&cast.Events.LastOrDefault(e=>e.Kind=="Death") is{} death)practiceDeathTime=death.ServerTimeMs;
@@ -175,29 +177,43 @@ internal sealed partial class ActiveSkillService
             s.Events!.SequenceEqual(all.OrderBy(e=>e.EventId).TakeLast(128))&&s.CooldownUntilMs==(w.Casts!.Count==0?0:lastAccepted+q.Clock.CooldownMs)&&
             w.Casts.Count(c=>c.Status=="pending")== (s.PendingCastId.Length==0?0:1)&&
             (s.PendingCastId.Length==0||w.Casts.Any(c=>c.CastId==s.PendingCastId&&c.Status=="pending")),"authority_replay");
-        if(mixed)
+        if(mixed||p.OrdinaryPractice?.Rounds.Any(r=>r.SkillTimeline is not null)==true)
         {
             long playerFloor=0,activeFloor=0;
             foreach(var e in all.OrderBy(e=>e.EventId))
             {
                 RequireWhole(e.Revision>=activeFloor,"mixed_event_active_revision_order");activeFloor=e.Revision;
-                long? observed=e.RabbitTarget is not null?e.PlayerRevision:
+                long? observed=e.RabbitTarget is not null||e.PracticeTarget is not null?e.PlayerRevision:
                     e.Kind=="Cast"?w.Casts.Single(c=>c.CastId==e.CastId).Intent.PositionRevision+1:null;
                 if(observed is long revision)
                 {RequireWhole(revision>=playerFloor&&revision<=p.Revision,"mixed_event_player_revision_order");playerFloor=revision;}
             }
         }
-        var byTarget=new Dictionary<int,Dictionary<string,long>>();
+        var byTarget=new Dictionary<(int,int),Dictionary<string,long>>();
         foreach(var e in all.OrderBy(e=>e.EventId))
         {
-            int key=e.RabbitTarget?.LocalId??0;
+            var key=e.PracticeTarget is{} pr?(pr.LocalId,pr.RoundGeneration):(e.RabbitTarget?.LocalId??0,1);
             if(!byTarget.TryGetValue(key,out var liveFetters)){liveFetters=[];byTarget.Add(key,liveFetters);}
             if(e.Kind=="FetterApplied")RequireWhole(liveFetters.TryAdd(e.ImpactId,e.ServerTimeMs+q.Clock.FetterMs),"status_duplicate_application");
             if(e.Kind=="FetterExpired")RequireWhole(liveFetters.Remove(e.ImpactId,out long deadline)&&e.ServerTimeMs>=deadline,"status_expiry_order");
             if(e.Kind=="Death"||e.Kind=="Interrupted"&&e.TerminalReason is "external_target_death" or "target_despawned")liveFetters.Clear();
             RequireWhole(e.FetterCount==liveFetters.Count&&e.StateFlags==(liveFetters.Count==0?0:2)&&e.FetterDeadlineMs==(liveFetters.Count==0?0:liveFetters.Values.Max()),"event_status_projection");
         }
-        var practiceFetters=byTarget.GetValueOrDefault(0)??[];
+        foreach(var round in p.OrdinaryPractice?.Rounds??[])
+        {
+            if(round.SkillTimeline is null)continue;
+            foreach(var pair in round.SkillTimeline.Facets)
+            {
+                var facet=pair.Value;var expected=byTarget.GetValueOrDefault((pair.Key,round.Generation))??[];
+                if(OrdinaryPractice.OrdinaryPracticeSkillPolicy.CurrentHealth(round)[pair.Key-1]==0)expected.Clear();
+                RequireWhole(facet.Fetters.OrderBy(f=>f.CastId).SequenceEqual(expected.Select(f=>new StoredFetterApplication(f.Key,f.Value)).OrderBy(f=>f.CastId))&&
+                    facet.FetterCount==expected.Count&&facet.StateFlags==(expected.Count==0?0:2)&&facet.FetterDeadlineMs==(expected.Count==0?0:expected.Values.Max()),"practice_fetter_authority");
+                long count=round.SkillTimeline.Impacts.Count(x=>x.Target.LocalId==pair.Key);
+                count+=all.Where(e=>e.PracticeTarget is{} target&&target.RoundGeneration==round.Generation&&target.LocalId==pair.Key&&e.Kind is "FetterExpired" or "StageRejected").Select(e=>e.Revision).Distinct().Count();
+                RequireWhole(facet.Revision==1+count,"practice_target_revision");
+            }
+        }
+        var practiceFetters=byTarget.GetValueOrDefault((0,1))??[];
         if(t.Hp==0||!w.TargetPresent)practiceFetters.Clear();
         RequireWhole(t.Fetters.OrderBy(f=>f.CastId).SequenceEqual(practiceFetters.Select(f=>new StoredFetterApplication(f.Key,f.Value)).OrderBy(f=>f.CastId)),"fetter_authority");
         if(mixed)
@@ -205,7 +221,7 @@ internal sealed partial class ActiveSkillService
             foreach(var rabbit in p.NoviceHunting!.Rabbits)
             {
                 var facet=p.NoviceHunting.Combat!.Targets[rabbit.Id];
-                var expected=byTarget.GetValueOrDefault(rabbit.Id)??[];
+                var expected=byTarget.GetValueOrDefault((rabbit.Id,1))??[];
                 if(rabbit.Hp==0)expected.Clear();
                 RequireWhole(facet.Fetters.OrderBy(f=>f.CastId).SequenceEqual(expected.Select(f=>new StoredFetterApplication(f.Key,f.Value)).OrderBy(f=>f.CastId))&&
                     facet.FetterCount==expected.Count&&facet.StateFlags==(expected.Count==0?0:2)&&facet.FetterDeadlineMs==(expected.Count==0?0:expected.Values.Max()),"rabbit_fetter_authority");

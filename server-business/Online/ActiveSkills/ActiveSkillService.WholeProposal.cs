@@ -49,7 +49,7 @@ internal sealed class WholeProposalIdentity
     {
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var s=state.ActiveSkills[id];
         return [state,state.Gameplay,state.AdventurePlayers,state.Gameplay.Actors,p,a,state.ActiveSkills,s,
-            state.ActiveSkillWorld,p.NoviceHunting,p.CombatResources,s.Whole,s.Target,
+            state.ActiveSkillWorld,p.NoviceHunting,p.OrdinaryPractice,p.CombatResources,s.Whole,s.Target,
             ..state.ActiveSkills.OrderBy(x=>x.Key).Select(x=>(object)x.Value)];
     }
     internal WholeProposalIdentity(OnlineState state,uint id)=>anchors=Observe(state,id).Select(x=>x is null?null:new WeakReference<object>(x)).ToArray();
@@ -150,7 +150,7 @@ internal sealed partial class ActiveSkillService
             var nextActor = next.Gameplay.Actors[proposal.CharacterId];
             var gameplay=state.Gameplay;var players=state.AdventurePlayers;var actors=gameplay.Actors;
             var heldOwners=state.ActiveSkills;var heldOwner=heldOwners[proposal.CharacterId];var heldWorld=state.ActiveSkillWorld;
-            var heldHunting=player.NoviceHunting;var heldResources=player.CombatResources;
+            var heldHunting=player.NoviceHunting;var heldPractice=player.OrdinaryPractice;var heldResources=player.CombatResources;
             // Value-equal graph replacement is still an identity change. It must
             // not redirect publication into a no-longer-canonical player/actor.
             void ValidateHeldIdentity()
@@ -160,13 +160,14 @@ internal sealed partial class ActiveSkillService
                     !ReferenceEquals(players[proposal.CharacterId],player)||!ReferenceEquals(actors[proposal.CharacterId],actor)||
                     !ReferenceEquals(state.ActiveSkills,heldOwners)||!ReferenceEquals(heldOwners[proposal.CharacterId],heldOwner)||
                     !ReferenceEquals(state.ActiveSkillWorld,heldWorld)||!ReferenceEquals(player.NoviceHunting,heldHunting)||
-                    !ReferenceEquals(player.CombatResources,heldResources))throw new InvalidOperationException("whole_proposal_canonical_identity_changed");
+                    !ReferenceEquals(player.OrdinaryPractice,heldPractice)||!ReferenceEquals(player.CombatResources,heldResources))throw new InvalidOperationException("whole_proposal_canonical_identity_changed");
                 if(proposal.Context is not null)RequireWholeProposalContext(proposal);
             }
             var success = new WholeTransitionApplyResult(true, true, "");
             store.WritePreparedWholeTransition(next, proposal.BeforeSha256,ValidateHeldIdentity);
             // No allocations, delegates, validation or user callbacks below.
             player.NoviceHunting = nextPlayer.NoviceHunting;
+            player.OrdinaryPractice = nextPlayer.OrdinaryPractice;
             player.Experience = nextPlayer.Experience;
             player.Revision = nextPlayer.Revision;
             actor.Revision = nextActor.Revision;

@@ -19,6 +19,30 @@ internal static class OrdinaryPracticeRoundRules
                 throw new InvalidDataException("ordinary_practice_round_order");
             player=checked(round.ExpectedPlayerRevision+1);actor=checked(round.ExpectedActorRevision+1);time=round.StartedUnixMs;
             hp=Enumerable.Repeat(OrdinaryPracticeContract.Hp,OrdinaryPracticeContract.Targets).ToArray();
+            if(round.SkillTimeline is{} skills)
+            {
+                if(skills.Version!=2||skills.PolicyId!="new-ordinary-skill-practice-round-v2"||skills.PendingImpactCommands is <0 or >3||round.Hits.Count!=0||skills.Facets.Count!=10||!skills.Facets.Keys.Order().SequenceEqual(Enumerable.Range(1,10)))
+                    throw new InvalidDataException("practice_skill_round_schema");
+                // Outer policy checks the immutable character/creation reference.
+                var identity=skills.Impacts.FirstOrDefault()?.Target;
+                if(identity is not null)
+                {
+                    hp=OrdinaryPracticeSkillRules.Replay(skills,identity,player,actor,time,maximumPlayerRevision,maximumActorRevision,Jianxia2.BusinessHost.StarterStory.StarterStoryPolicy.ExperienceCap);
+                    foreach(var impact in skills.Impacts)
+                    {
+                        if(impact.BasicSource is not null)
+                        {
+                            if(lastHit>0&&impact.UnixMs<checked(lastHit+OrdinaryPracticeContract.CooldownMs)||!requests.Add(impact.RequestId))
+                                throw new InvalidDataException("practice_skill_basic_order");
+                            lastHit=impact.UnixMs;
+                        }
+                        player=checked(impact.ExpectedPlayerRevision+1);actor=checked(impact.ExpectedActorRevision+1);time=impact.UnixMs;
+                    }
+                }
+                completed=hp.All(x=>x==0)?time:0;
+                if(round.CompletedUnixMs!=completed)throw new InvalidDataException("practice_skill_completion");
+                continue;
+            }
             foreach(var hit in round.Hits)
             {
                 if(hit is null||hit.Generation!=generation||hit.LocalId is <1 or >OrdinaryPracticeContract.Targets||

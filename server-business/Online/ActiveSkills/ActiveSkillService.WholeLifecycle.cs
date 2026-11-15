@@ -126,7 +126,7 @@ internal sealed partial class ActiveSkillService
             throw new InvalidOperationException("whole_proposal_session_stale");
 
         if(change is WholeLifecycleChange.TargetDeath or WholeLifecycleChange.TargetDespawn&&
-            state.ActiveSkills[id].Whole!.Casts.Any(c=>c.CastId==state.ActiveSkills[id].PendingCastId&&c.Intent.RabbitTarget is not null))
+            state.ActiveSkills[id].Whole!.Casts.Any(c=>c.CastId==state.ActiveSkills[id].PendingCastId&&(c.Intent.RabbitTarget is not null||c.Intent.PracticeTarget is not null)))
             throw new InvalidOperationException("rabbit_target_lifecycle_owned_by_novice");
         string beforeSha = PreparedWholeTransition.Fingerprint(state);
         if (!IsSaved && pendingWholeProposal is null && !wholeLifecyclePending &&

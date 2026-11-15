@@ -64,6 +64,7 @@ internal sealed class StoredLuohanWhole
 }
 internal sealed class StoredLuohanCast
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long PracticeAdmissionActorRevision {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public HeadgearFocus.HeadgearCombatSnapshot? HeadgearFocus { get; set; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long RabbitAdmissionActorRevision { get; set; }
     [JsonRequired] public string CastId { get; set; } = "";

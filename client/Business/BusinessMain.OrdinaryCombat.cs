@@ -13,6 +13,7 @@ public partial class BusinessMain
     private bool _ordinaryCombatFresh,_ordinaryCombatNeedsRefresh;
     private bool _ordinaryActiveSkill,_ordinaryTargetSelected,_ordinaryTargetPressed;
     private OwnedRabbitTargetRef? _ordinaryRabbitSelection,_ordinaryPressedRabbit;
+    private PracticeTargetRef? _ordinaryPracticeSkillSelection,_ordinaryPressedPractice;
     private bool _ordinaryPressedWasSelected,_ordinaryPointerDown,_ordinaryRepeatedDown;
     private long _ordinaryPressedEpoch,_ordinaryPressedSequence,_ordinaryPressedPlayerRevision,_ordinaryPressedTargetRevision;
     private long _ordinaryCombatEpoch;
@@ -63,7 +64,7 @@ public partial class BusinessMain
     {
         _ordinaryCombatEpoch++;_gasRecoveryPending=null;_ui.SetOrdinaryGasRecoveryBusy(false);_dummyRenewalPending=null;_ui.SetOrdinaryDummyRenewalBusy(false);
         if(_pendingOrdinaryCombat is {} p)_pending.Remove(p.Id);
-        _pendingOrdinaryCombat=null;_ordinaryLessonMenu=null;_ordinaryLessonSkillId=null;_ordinaryUpgradeLesson=false;_ordinaryCombatFresh=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;CancelOrdinaryTargetGesture();
+        _pendingOrdinaryCombat=null;_ordinaryLessonMenu=null;_ordinaryLessonSkillId=null;_ordinaryUpgradeLesson=false;_ordinaryCombatFresh=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=null;CancelOrdinaryTargetGesture();
         if(_ordinaryActiveSkill)CloseActiveSkills();
         if(_ordinaryCombatState?.Enabled==true)_ordinaryCombatNeedsRefresh=true;
         _ui?.ObserveOrdinaryCombat(null);
@@ -184,16 +185,16 @@ public partial class BusinessMain
         _activeSkillOpen=true;_ordinaryActiveSkill=true;
         Send(ActiveSkillOp.StateRequest,new EmptyRequest());
     }
-    private ActiveSkillTarget? CurrentActiveSkillTarget(ActiveSkillState s)=>ActiveSkillEnvelope.TargetFor(s,_ordinaryRabbitSelection);
+    private ActiveSkillTarget? CurrentActiveSkillTarget(ActiveSkillState s)=>ActiveSkillEnvelope.TargetFor(s,_ordinaryRabbitSelection,_ordinaryPracticeSkillSelection);
     private bool CanObserveOrdinaryActiveAdvance(ActiveSkillState state)=>_ordinaryCombatState is {} owned&&_activeSkillState is {} old&&
         _adventureMovement is {Moving:false,Saved:true} movement&&state.Saved&&state.MovementSession==movement.Session&&
         state.CasterPosition==movement.Position&&state.PlayerRevision==owned.PlayerRevision+1&&state.PositionRevision==owned.PositionRevision+1&&
         state.Revision==old.Revision+1&&state.LastEventId>old.LastEventId&&state.Events.Any(e=>e.EventId>old.LastEventId&&
-            (old.PendingCastId.Length>0&&e.CastId==old.PendingCastId||e.Kind=="FetterExpired"&&e.RabbitTarget is not null)&&e.PlayerRevision==state.PlayerRevision);
+            (old.PendingCastId.Length>0&&e.CastId==old.PendingCastId||e.Kind=="FetterExpired"&&(e.RabbitTarget is not null||e.PracticeTarget is not null))&&e.PlayerRevision==state.PlayerRevision);
     private bool CanObserveOrdinaryRabbitProjectionAdvance(ActiveSkillState state)=>_ordinaryCombatState is {} owned&&_activeSkillState is {} old&&
         _adventureMovement is {Moving:false,Saved:true} movement&&state.Saved&&state.MovementSession==movement.Session&&state.CasterPosition==movement.Position&&
         state.PlayerRevision==owned.PlayerRevision+1&&state.PositionRevision==owned.PositionRevision+1&&state.Revision==old.Revision&&
-        state.LastEventId==old.LastEventId&&state.RabbitTargets.Count>0&&
+        state.LastEventId==old.LastEventId&&(state.RabbitTargets.Count>0||state.PracticeTargets is{Count:>0})&&
         (_pendingNoviceHunting is {Opcode:NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup} pending&&NoviceHuntingOwnerCurrent(pending)||
          _rabbitSkillHandoff is {} acknowledged&&acknowledged.ActiveEpoch==_activeSkillEpoch&&acknowledged.OrdinaryEpoch==_ordinaryCombatEpoch&&
          acknowledged.Character==state.CharacterId&&acknowledged.Generation==state.Generation&&acknowledged.MovementSession==state.MovementSession&&
@@ -232,7 +233,7 @@ public partial class BusinessMain
         _ui.UpdateOrdinaryCombatCastFeedback(s,remaining,_ordinaryTargetSelected,canCast,feedback,jiayeFeedback,target);
     }
     private void CancelOrdinaryTargetGesture()
-    {_ordinaryTargetPressed=false;_ordinaryPressedRabbit=null;_ordinaryPressedWasSelected=false;_ordinaryTargetClick.Cancel();}
+    {_ordinaryTargetPressed=false;_ordinaryPressedRabbit=null;_ordinaryPressedPractice=null;_ordinaryPressedWasSelected=false;_ordinaryTargetClick.Cancel();}
     private void ObserveOrdinaryTargetInput(InputEvent input)
     {
         _ordinaryTargetClick.Observe(input,GetViewport().GetScreenTransform());
@@ -252,6 +253,16 @@ public partial class BusinessMain
         var target=current.RabbitTargets.SingleOrDefault(t=>t.EntityId==id&&t.Generation==shown.Generation&&t.Lifecycle=="alive");
         if(target?.RabbitTarget is not {} admitted||hunting.Admission279Revision>0&&admitted.Admission279Revision!=hunting.Admission279Revision)return false;
         rabbit=admitted;return true;
+    }
+    private bool TryOrdinaryPracticeSkillAt(Vector2 screen,ActiveSkillState current,out PracticeTargetRef? target)
+    {
+        target=null;
+        if(!_adventure.TryNoviceHuntingTarget(screen,out int id)||_rabbitTrainingState is not{Adopted:true,Practice.Version:2} hunting||
+            hunting.CharacterId!=current.CharacterId||hunting.CharacterGeneration!=current.Generation||hunting.MovementSession!=current.MovementSession||
+            hunting.PositionRevision!=current.PositionRevision||hunting.Targets.SingleOrDefault(t=>t.TargetId==id) is not{Hp:>0,PracticeTarget:not null} shown)return false;
+        var admitted=ActiveSkillEnvelope.TargetFor(current,null,shown.PracticeTarget);
+        if(admitted is not{Lifecycle:"alive"}||!ActiveSkillEnvelope.ValidPracticeReference(admitted.PracticeTarget))return false;
+        target=admitted.PracticeTarget;return true;
     }
     private bool OrdinaryCombatInput(InputEvent input)
     {
@@ -286,33 +297,34 @@ public partial class BusinessMain
         if(mouse.Pressed)
         {
             bool isRabbit=TryOrdinaryRabbitAt(mouse.Position,current,out var rabbit);
-            if(!isRabbit&&!_adventure.TryOrdinaryActiveSkillTarget(mouse.Position))return false;
-            _ordinaryTargetPressed=true;_ordinaryPressedRabbit=rabbit;_ordinaryPressedEpoch=_activeSkillEpoch;
+            bool isPractice=TryOrdinaryPracticeSkillAt(mouse.Position,current,out var practice);
+            if(!isRabbit&&!isPractice&&!_adventure.TryOrdinaryActiveSkillTarget(mouse.Position))return false;
+            _ordinaryTargetPressed=true;_ordinaryPressedRabbit=rabbit;_ordinaryPressedPractice=practice;_ordinaryPressedEpoch=_activeSkillEpoch;
             _ordinaryPressedSequence=current.NextCastSequence;_ordinaryPressedPlayerRevision=current.PlayerRevision;
-            _ordinaryPressedTargetRevision=ActiveSkillEnvelope.TargetFor(current,rabbit)?.Revision??0;
-            _ordinaryPressedWasSelected=_ordinaryTargetSelected&&_ordinaryRabbitSelection==rabbit;
+            _ordinaryPressedTargetRevision=ActiveSkillEnvelope.TargetFor(current,rabbit,practice)?.Revision??0;
+            _ordinaryPressedWasSelected=_ordinaryTargetSelected&&_ordinaryRabbitSelection==rabbit&&_ordinaryPracticeSkillSelection==practice;
             if(!_ordinaryRepeatedDown&&!mouse.DoubleClick&&current.Saved&&current.PendingCastId.Length==0&&_pendingActiveSkill is null&&_pendingNoviceHunting is null)_ordinaryTargetClick.Begin(mouse,GetViewport().GetScreenTransform());
             GetViewport().SetInputAsHandled();return true;
         }
         if(!ownedRelease)return false;
-        var pressed=_ordinaryPressedRabbit;bool wasSelected=_ordinaryPressedWasSelected;long epoch=_ordinaryPressedEpoch;
+        var pressed=_ordinaryPressedRabbit;var pressedPractice=_ordinaryPressedPractice;bool wasSelected=_ordinaryPressedWasSelected;long epoch=_ordinaryPressedEpoch;
         bool click=_ordinaryTargetClick.TryRelease(mouse);CancelOrdinaryTargetGesture();
-        bool matches=pressed is null?_adventure.TryOrdinaryActiveSkillTarget(mouse.Position):TryOrdinaryRabbitAt(mouse.Position,current,out var released)&&released==pressed;
-        if(click&&matches&&epoch==_activeSkillEpoch&&current.NextCastSequence==_ordinaryPressedSequence&&current.PlayerRevision==_ordinaryPressedPlayerRevision&&ActiveSkillEnvelope.TargetFor(current,pressed)?.Revision==_ordinaryPressedTargetRevision&&current.Saved&&current.PendingCastId.Length==0&&_pendingActiveSkill is null&&_pendingNoviceHunting is null)
+        bool matches=pressedPractice is not null?TryOrdinaryPracticeSkillAt(mouse.Position,current,out var releasedPractice)&&releasedPractice==pressedPractice:pressed is null?_adventure.TryOrdinaryActiveSkillTarget(mouse.Position):TryOrdinaryRabbitAt(mouse.Position,current,out var released)&&released==pressed;
+        if(click&&matches&&epoch==_activeSkillEpoch&&current.NextCastSequence==_ordinaryPressedSequence&&current.PlayerRevision==_ordinaryPressedPlayerRevision&&ActiveSkillEnvelope.TargetFor(current,pressed,pressedPractice)?.Revision==_ordinaryPressedTargetRevision&&current.Saved&&current.PendingCastId.Length==0&&_pendingActiveSkill is null&&_pendingNoviceHunting is null)
         {
-            if(pressed is not null&&wasSelected&&_ordinaryRabbitSelection==pressed)
+            if((pressed is not null||pressedPractice is not null)&&wasSelected&&_ordinaryPracticeSkillSelection==pressedPractice&&_ordinaryRabbitSelection==pressed)
             {
                 // NEW temporary rule: only a separate later gesture invokes basic attack.
-                AttackNoviceHuntingTarget(pressed.LocalId);
+                AttackNoviceHuntingTarget(pressed?.LocalId??pressedPractice!.LocalId);
             }
-            else if(_adventure.PrepareActiveSkill(current,pressed))
+            else if(_adventure.PrepareActiveSkill(current,pressed,pressedPractice))
             {
                 ClearPracticeBasicSelection();
                 if(epoch!=_activeSkillEpoch||!ReferenceEquals(_activeSkillState,current)||!OrdinaryActiveSkillCurrent(current))
                 {GetViewport().SetInputAsHandled();return true;}
-                _ordinaryRabbitSelection=pressed;_ordinaryTargetSelected=true;_activeSkillReceipts.Clear();
+                _ordinaryRabbitSelection=pressed;_ordinaryPracticeSkillSelection=pressedPractice;_ordinaryTargetSelected=true;_activeSkillReceipts.Clear();
                 _adventure.SyncActiveSkillSnapshot(current,true);RefreshOrdinaryCombatCast();
-                _ui.SetAdventureNotice(pressed is null?"已选中练习目标 · 点击原技能栏武功施放":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击");
+                _ui.SetAdventureNotice(pressedPractice is not null?"已选中技能练功兔（NEW） · 键1/2施放已有武功；再次单独点击普通攻击":pressed is null?"已选中练习目标 · 点击原技能栏武功施放":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击");
             }
         }
         GetViewport().SetInputAsHandled();return true;

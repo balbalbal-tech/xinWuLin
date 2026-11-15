@@ -8,13 +8,14 @@ internal static class ActiveSkillEnvelope
 {
     private static bool Text(string? value,int max=256)=>value is not null && value.Length<=max;
     private static bool Vector(JsonElement x)=>AdventureEnvelope.Object(x,"x","y","z") && x.EnumerateObject().All(p=>p.Value.TryGetSingle(out float f)&&float.IsFinite(f));
-    private static bool EventShape(JsonElement e)=>OptionalObject(e,["rabbitTarget","playerRevision"],"eventId","castId","kind","rootSkillId","stageSkillId","skillLevel","sourcePresentationId","casterId","casterGeneration","targetId","targetGeneration","revision","lifecycle","serverTimeMs","damage","hpBefore","hpAfter","gasBefore","gasAfter","fetterCount","stateFlags","fetterDeadlineMs","compatibilityPolicy","impactId","stageSlot","terminalReason")&&(!e.TryGetProperty("rabbitTarget",out var r)||RabbitShape(r));
+    private static bool EventShape(JsonElement e)=>OptionalObject(e,["rabbitTarget","practiceTarget","playerRevision"],"eventId","castId","kind","rootSkillId","stageSkillId","skillLevel","sourcePresentationId","casterId","casterGeneration","targetId","targetGeneration","revision","lifecycle","serverTimeMs","damage","hpBefore","hpAfter","gasBefore","gasAfter","fetterCount","stateFlags","fetterDeadlineMs","compatibilityPolicy","impactId","stageSlot","terminalReason")&&(!e.TryGetProperty("rabbitTarget",out var r)||RabbitShape(r))&&(!e.TryGetProperty("practiceTarget",out var pr)||PracticeShape(pr));
     private static bool EventsShape(JsonElement x)=>x.ValueKind==JsonValueKind.Array&&x.GetArrayLength()<=128&&x.EnumerateArray().All(EventShape);
     internal static bool StateShape(JsonElement s)
     {
-        if(!OptionalObject(s,["rabbitTargets","learnedSkills","dummyRenewals","gasRecoveries"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
+        if(!OptionalObject(s,["practiceTargets","rabbitTargets","learnedSkills","dummyRenewals","gasRecoveries"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
         if(s.TryGetProperty("learnedSkills",out var learned)&&!LearnedShape(learned))return false;
         if(!OrdinaryDummyRenewalEnvelope.Shape(s)||!OrdinaryGasRecoveryEnvelope.Shape(s))return false;
+        if(s.TryGetProperty("practiceTargets",out var training)&&!(training.ValueKind==JsonValueKind.Array&&training.GetArrayLength()<=42&&training.EnumerateArray().All(TargetShape)))return false;
         var t=s.GetProperty("target");return (t.ValueKind==JsonValueKind.Null||TargetShape(t))&&(!s.TryGetProperty("rabbitTargets",out var rabbits)||rabbits.ValueKind==JsonValueKind.Array&&rabbits.GetArrayLength()<=10&&rabbits.EnumerateArray().All(TargetShape));
     }
     // Backwards-compatible optional extensions are still exact-shape checked.
@@ -30,13 +31,21 @@ internal static class ActiveSkillEnvelope
     internal static bool Owns(ActiveSkillState state,int skill)=>skill==35&&state.Enabled||skill==36&&Ordinary(state)&&BothSkills(state.LearnedSkills);
     internal static string SkillName(int skill)=>skill==36?"迦叶腿":"罗汉拳";
     private static bool RabbitShape(JsonElement r)=>r.ValueKind==JsonValueKind.Null||AdventureEnvelope.Object(r,"policyId","kind","characterId","characterGeneration","admission279Revision","localId","targetGeneration","gsMap","clientMap");
-    private static bool TargetShape(JsonElement t)=>OptionalObject(t,["rabbitTarget"],"entityId","generation","revision","modelResource","hp","maxHp","lifecycle","position","fetterCount","stateFlags","fetterDeadlineMs")&&Vector(t.GetProperty("position"))&&(!t.TryGetProperty("rabbitTarget",out var r)||RabbitShape(r));
+    private static bool TargetShape(JsonElement t)=>OptionalObject(t,["rabbitTarget","practiceTarget"],"entityId","generation","revision","modelResource","hp","maxHp","lifecycle","position","fetterCount","stateFlags","fetterDeadlineMs")&&Vector(t.GetProperty("position"))&&(!t.TryGetProperty("rabbitTarget",out var r)||RabbitShape(r))&&(!t.TryGetProperty("practiceTarget",out var pr)||PracticeShape(pr));
+    internal static bool PracticeShape(JsonElement r)=>r.ValueKind==JsonValueKind.Null||AdventureEnvelope.Object(r,"characterId","characterGeneration","creationSha256","roundGeneration","beginRequestSha256","localId");
+    internal static bool ValidPracticeReference(PracticeTargetRef? r)=>r is{CharacterId:>0,CharacterGeneration:>0,RoundGeneration:>=2,LocalId:>=1 and <=10,CreationSha256.Length:64,BeginRequestSha256.Length:64}&&r.CreationSha256.All(Uri.IsHexDigit)&&r.BeginRequestSha256.All(Uri.IsHexDigit);
+    private static bool ValidPracticeTarget(ActiveSkillTarget t,ActiveSkillState s)=>t.RabbitTarget is null&&ValidPracticeReference(t.PracticeTarget)&&t.PracticeTarget is{} r&&
+        r.CharacterId==s.CharacterId&&r.CharacterGeneration==s.Generation&&t.EntityId==r.LocalId&&t.Generation==r.RoundGeneration&&t.Revision>0&&t.ModelResource==10025&&t.MaxHp==50&&t.Hp is >=0 and <=50&&t.Lifecycle==(t.Hp==0?"dead":"alive")&&
+        t.Position==new Vec3(64+(r.LocalId-1)%5,0,75+(r.LocalId-1)/5)&&t.FetterCount is >=0 and <=96&&t.StateFlags is 0 or 2&&t.FetterDeadlineMs>=0;
+    private static bool EventTargetValid(ActiveSkillEvent e)=>e.PracticeTarget is{} p?
+        e.RabbitTarget is null&&ValidPracticeReference(p)&&p.CharacterId==e.CasterId&&p.CharacterGeneration==e.CasterGeneration&&p.LocalId==e.TargetId&&p.RoundGeneration==e.TargetGeneration&&e.PlayerRevision>0&&e.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&e.SkillLevel==(e.RootSkillId==35?2:1):
+        (e.RabbitTarget is null?e.PlayerRevision==0:ValidRabbitReference(e.RabbitTarget)&&e.PlayerRevision>0&&e.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&e.SkillLevel is 1 or 2&&e.RabbitTarget.CharacterId==e.CasterId&&e.RabbitTarget.CharacterGeneration==e.CasterGeneration&&e.RabbitTarget.LocalId==e.TargetId&&e.RabbitTarget.TargetGeneration==e.TargetGeneration);
     internal const string RabbitPolicy="new-owned-gs35-novice-rabbit-v1";
     internal static bool ValidRabbitReference(OwnedRabbitTargetRef? r)=>r is {PolicyId:RabbitPolicy,Kind:"owned-novice-rabbit",CharacterId:>0,CharacterGeneration:>0,Admission279Revision:>0,LocalId:>=1 and <=10,TargetGeneration:1,GsMap:100,ClientMap:10025};
-    internal static ActiveSkillTarget? TargetFor(ActiveSkillState s,OwnedRabbitTargetRef? r)=>r is null?s.Target:s.RabbitTargets.SingleOrDefault(t=>t.RabbitTarget==r);
-    internal static bool SameTarget(ActiveSkillEvent e,ActiveSkillTarget t)=>e.TargetId==t.EntityId&&e.TargetGeneration==t.Generation&&e.RabbitTarget==t.RabbitTarget;
-    internal static uint RenderId(ActiveSkillTarget t)=>t.RabbitTarget is {} r?checked((uint)(910000+r.LocalId)):checked((uint)t.EntityId);
-    private static bool ValidRabbitTarget(ActiveSkillTarget t,ActiveSkillState s)=>t is not null&&ValidRabbitReference(t.RabbitTarget)&&t.RabbitTarget is {} r&&
+    internal static ActiveSkillTarget? TargetFor(ActiveSkillState s,OwnedRabbitTargetRef? r,PracticeTargetRef? practice=null)=>r is not null&&practice is not null?null:practice is not null?s.PracticeTargets?.SingleOrDefault(t=>t.PracticeTarget==practice):r is null?s.Target:s.RabbitTargets.SingleOrDefault(t=>t.RabbitTarget==r);
+    internal static bool SameTarget(ActiveSkillEvent e,ActiveSkillTarget t)=>e.TargetId==t.EntityId&&e.TargetGeneration==t.Generation&&e.RabbitTarget==t.RabbitTarget&&e.PracticeTarget==t.PracticeTarget;
+    internal static uint RenderId(ActiveSkillTarget t)=>t.PracticeTarget is{} pr?checked((uint)(910000+pr.LocalId)):t.RabbitTarget is {} r?checked((uint)(910000+r.LocalId)):checked((uint)t.EntityId);
+    private static bool ValidRabbitTarget(ActiveSkillTarget t,ActiveSkillState s)=>t is not null&&t.PracticeTarget is null&&ValidRabbitReference(t.RabbitTarget)&&t.RabbitTarget is {} r&&
         r.CharacterId==s.CharacterId&&r.CharacterGeneration==s.Generation&&r.Admission279Revision<=s.PlayerRevision&&t.EntityId==r.LocalId&&t.Generation==r.TargetGeneration&&
         t.Revision>0&&t.ModelResource==10025&&t.MaxHp==50&&t.Hp is >=0 and <=50&&t.Lifecycle==(t.Hp==0?"dead":"alive")&&t.Position.IsFinite&&
         t.Position==new Vec3(64+(r.LocalId-1)%5,0,75+(r.LocalId-1)/5)&&t.FetterCount is >=0 and <=96&&t.StateFlags is 0 or 2&&t.FetterDeadlineMs>=0;
@@ -59,9 +68,9 @@ internal static class ActiveSkillEnvelope
         return e.StageSlot>0&&e.ImpactId==$"{e.CastId}:{e.StageSlot}";
     }
     internal static bool Valid(ActiveSkillEvent e)=>e is not null&&e.EventId>0&&Text(e.CastId,128)&&e.CastId.Length>0&&e.RootSkillId is 35 or 36&&Metadata(e)&&
-        (e.RabbitTarget is null?e.PlayerRevision==0:ValidRabbitReference(e.RabbitTarget)&&e.PlayerRevision>0&&e.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&e.SkillLevel is 1 or 2&&e.RabbitTarget.CharacterId==e.CasterId&&e.RabbitTarget.CharacterGeneration==e.CasterGeneration&&e.RabbitTarget.LocalId==e.TargetId&&e.RabbitTarget.TargetGeneration==e.TargetGeneration)&&
+        EventTargetValid(e)&&
         e.CasterId>0&&e.CasterGeneration>0&&e.TargetId is >0 and <=uint.MaxValue&&e.TargetGeneration>0&&e.Revision>0&&e.ServerTimeMs>=0&&
-        e.Damage>=0&&e.HpBefore>=0&&e.HpBefore<=(e.RabbitTarget is not null?50:Whole(e.CompatibilityPolicy)?10000:120)&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&e.GasBefore is >=0 and <=10&&e.GasAfter>=0&&e.GasAfter<=e.GasBefore&&
+        e.Damage>=0&&e.HpBefore>=0&&e.HpBefore<=(e.RabbitTarget is not null||e.PracticeTarget is not null?50:Whole(e.CompatibilityPolicy)?10000:120)&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&e.GasBefore is >=0 and <=10&&e.GasAfter>=0&&e.GasAfter<=e.GasBefore&&
         e.FetterCount>=0&&e.FetterCount<=(Whole(e.CompatibilityPolicy)?96:32)&&e.StateFlags is 0 or 2&&e.FetterDeadlineMs>=0&&
         (e.Kind switch {
             "Cast"=>e.Lifecycle=="casting"&&e.Damage==0&&e.HpBefore==e.HpAfter,
@@ -78,13 +87,14 @@ internal static class ActiveSkillEnvelope
         if(s.Version!=1||!Text(s.MovementSession,64)||s.PositionRevision<0||!Text(s.RequestId,128)||s.CharacterId==0||s.Generation<=0||s.Revision<0||s.PlayerRevision<0||!Text(s.Code)||!Text(s.Provenance,2048)||!Text(s.CompatibilityPolicy)||
             s.Hp<0||s.MaxHp<s.Hp||s.Gas is <0||s.MaxGas is <0||s.Gas>s.MaxGas||!s.CasterPosition.IsFinite||s.NextCastSequence<0||s.CooldownUntilMs<0||s.ServerTimeMs<0||
             !Text(s.PendingCastId,128)||s.PendingImpactAtMs<0||s.LastEventId<0||s.Events is null||s.Events.Count>128||s.RabbitTargets is null||s.RabbitTargets.Count is not(0 or 10))return false;
+        if(s.PracticeTargets is{} practiceTargets&&(practiceTargets.Count is <1 or >42||!Ordinary(s)||s.SkillLevel!=2||practiceTargets.Any(t=>!ValidPracticeTarget(t,s))||practiceTargets.Select(t=>t.PracticeTarget).Distinct().Count()!=practiceTargets.Count))return false;
         if(Ordinary(s)&&(s.SkillLevel==2&&(!BothSkills(s.LearnedSkills)||s.LearnedSkills![0].EffectiveLevel!=2)||s.LearnedSkills is {} learned&&(!BothSkills(learned)||learned[0].EffectiveLevel!=s.SkillLevel)))return false;
         if(!OrdinaryDummyRenewalEnvelope.Valid(s)||!OrdinaryGasRecoveryEnvelope.Valid(s))return false;
         if(s.LearnedSkills is not null&&(!BothSkills(s.LearnedSkills)||!Ordinary(s)))return false;
         if(!s.Enabled)return !s.IsolatedQaProfile&&s.Target is null&&s.CompatibilityPolicy==""&&s.Events.Count==0&&s.LastEventId==0&&s.PendingCastId==""&&s.PendingImpactAtMs==0&&s.RabbitTargets.Count==0;
         if(s.IsolatedQaProfile&&s.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract)return false;
         if(s.NextCastSequence<=0||(!s.IsolatedQaProfile&&!Ordinary(s))||s.Revision<=0||s.PlayerRevision<=0||s.MaxHp<=0||s.Gas is null or >10||s.MaxGas!=10||s.SkillId!=35||(Whole(s.CompatibilityPolicy)?s.SkillLevel is <1 or >7:s.SkillLevel!=1||s.CompatibilityPolicy!=ActiveSkillVisualAdapter.Contract)||s.Target is not{} t)return false;
-        if(t.RabbitTarget is not null||t.EntityId is <=0 or >uint.MaxValue||t.Generation<=0||t.Revision<=0||t.ModelResource!=10001||t.Hp<0||(Whole(s.CompatibilityPolicy)?t.MaxHp is <1 or >10000:t.MaxHp!=120)||t.Hp>t.MaxHp||(t.Lifecycle!=(t.Hp==0?"dead":"alive")&&!(Whole(s.CompatibilityPolicy)&&t.Lifecycle=="despawned"))||!t.Position.IsFinite||(t.FetterCount<0||t.FetterCount>(Whole(s.CompatibilityPolicy)?96:32))||t.StateFlags is not(0 or 2)||t.FetterDeadlineMs<0)return false;
+        if(t.RabbitTarget is not null||t.PracticeTarget is not null||t.EntityId is <=0 or >uint.MaxValue||t.Generation<=0||t.Revision<=0||t.ModelResource!=10001||t.Hp<0||(Whole(s.CompatibilityPolicy)?t.MaxHp is <1 or >10000:t.MaxHp!=120)||t.Hp>t.MaxHp||(t.Lifecycle!=(t.Hp==0?"dead":"alive")&&!(Whole(s.CompatibilityPolicy)&&t.Lifecycle=="despawned"))||!t.Position.IsFinite||(t.FetterCount<0||t.FetterCount>(Whole(s.CompatibilityPolicy)?96:32))||t.StateFlags is not(0 or 2)||t.FetterDeadlineMs<0)return false;
         if(s.RabbitTargets.Count>0&&(!Ordinary(s)||s.RabbitTargets.Any(r=>!ValidRabbitTarget(r,s))||
             !s.RabbitTargets.Select(r=>r.EntityId).Order().SequenceEqual(Enumerable.Range(1,10).Select(i=>(long)i))||
             s.RabbitTargets.Select(r=>r.RabbitTarget!.Admission279Revision).Distinct().Count()!=1))return false;
@@ -92,8 +102,8 @@ internal static class ActiveSkillEnvelope
         foreach(var e in s.Events)
         {
             if(e is null)return false;
-            var eventTarget=TargetFor(s,e.RabbitTarget);
-            if(eventTarget is null||!Valid(e)||!Owns(s,e.RootSkillId)||Ordinary(s)&&e.RootSkillId==35&&e.SkillLevel>s.SkillLevel||e.CompatibilityPolicy!=s.CompatibilityPolicy||(!Whole(s.CompatibilityPolicy)&&e.SkillLevel!=s.SkillLevel)||e.HpBefore>eventTarget.MaxHp||e.PlayerRevision>s.PlayerRevision||e.EventId<=previous||e.EventId>s.LastEventId||e.Revision>s.Revision||e.CasterId!=s.CharacterId||e.CasterGeneration!=s.Generation||!OrdinaryDummyRenewalEnvelope.EventMatches(s,e,eventTarget))return false;
+            var eventTarget=TargetFor(s,e.RabbitTarget,e.PracticeTarget);
+            if(eventTarget is null||!Valid(e)||!Owns(s,e.RootSkillId)||Ordinary(s)&&e.RootSkillId==35&&e.SkillLevel>s.SkillLevel||e.CompatibilityPolicy!=s.CompatibilityPolicy||(!Whole(s.CompatibilityPolicy)&&e.SkillLevel!=s.SkillLevel)||e.HpBefore>eventTarget.MaxHp||e.PlayerRevision>s.PlayerRevision||e.EventId<=previous||e.EventId>s.LastEventId||e.Revision>s.Revision||e.CasterId!=s.CharacterId||e.CasterGeneration!=s.Generation||!(e.PracticeTarget is not null?SameTarget(e,eventTarget):OrdinaryDummyRenewalEnvelope.EventMatches(s,e,eventTarget)))return false;
             previous=e.EventId;
         }
         if((s.PendingCastId.Length==0)!=(s.PendingImpactAtMs==0))return false;
@@ -101,7 +111,7 @@ internal static class ActiveSkillEnvelope
         {
             var pending=s.Events.Where(e=>e.CastId==s.PendingCastId).ToArray();
             var starts=pending.Where(e=>e.Kind=="Cast").ToArray();
-            var pendingTarget=starts.Length==1?TargetFor(s,starts[0].RabbitTarget):null;
+            var pendingTarget=starts.Length==1?TargetFor(s,starts[0].RabbitTarget,starts[0].PracticeTarget):null;
             if(pendingTarget is null||pendingTarget.Lifecycle!="alive"||s.NextCastSequence<=1||starts.Length!=1||s.PendingCastId!=$"{starts[0].RootSkillId}-{s.CharacterId}-{s.Generation}-{s.NextCastSequence-1}"||
                 starts[0].GasAfter!=s.Gas||s.PendingImpactAtMs<=starts[0].ServerTimeMs)return false;
             if(Whole(s.CompatibilityPolicy))
@@ -119,12 +129,18 @@ internal static class ActiveSkillEnvelope
     // player revisions may arrive in either order; status facets are skill-only.
     internal static bool AgreesWithHunting(ActiveSkillState active,NoviceHuntingState? hunting)
     {
+        if(hunting?.Practice?.Version==2&&active.PlayerRevision==hunting.Revision)
+        {
+            if(active.CharacterId!=hunting.CharacterId||active.Generation!=hunting.CharacterGeneration||active.MovementSession!=hunting.MovementSession||
+                hunting.Targets.Any(t=>t.PracticeTarget is null||TargetFor(active,null,t.PracticeTarget) is not{} target||target.Hp!=t.Hp))return false;
+        }
         if(hunting is null||active.RabbitTargets.Count==0)return true;
         if(active.CharacterId!=hunting.CharacterId||active.Generation!=hunting.CharacterGeneration||active.MovementSession!=hunting.MovementSession||
             hunting.Admission279Revision>0&&active.RabbitTargets.Any(t=>t.RabbitTarget!.Admission279Revision!=hunting.Admission279Revision))return false;
         if(active.PlayerRevision!=hunting.Revision)return true;
         if(hunting.Practice is{Generation:>1})return hunting.QuestCompleted&&active.PositionRevision==hunting.PositionRevision&&
-            active.RabbitTargets.All(t=>t.Generation==1&&t.Hp==0); // original domain remains dead; practice lives are not skill targets.
+            active.RabbitTargets.All(t=>t.Generation==1&&t.Hp==0)&&
+            (hunting.Practice.Version!=2||hunting.Targets.All(t=>t.PracticeTarget is not null&&TargetFor(active,null,t.PracticeTarget) is{} a&&a.Hp==t.Hp)); // Original domain remains immutable; V2 is separate.
         return active.PositionRevision==hunting.PositionRevision&&active.RabbitTargets.All(t=>hunting.Targets.Any(r=>r.TargetId==t.EntityId&&r.Generation==t.Generation&&r.Hp==t.Hp));
     }
     private static bool RabbitStatusOnlyAdvance(ActiveSkillState current,ActiveSkillState previous)
@@ -132,10 +148,10 @@ internal static class ActiveSkillEnvelope
         if(current.PlayerRevision!=previous.PlayerRevision||current.PositionRevision!=previous.PositionRevision)return false;
         var fresh=current.Events.Where(e=>e.EventId>previous.LastEventId).ToArray();
         if(fresh.Length==0||current.Revision-previous.Revision!=fresh.Length||current.LastEventId-previous.LastEventId!=fresh.Length)return false;
-        return fresh.All(e=>e.Kind=="FetterExpired"&&e.RabbitTarget is not null&&e.PlayerRevision==current.PlayerRevision&&
-            e.HpBefore==e.HpAfter&&previous.Events.Any(a=>a.Kind=="FetterApplied"&&a.CastId==e.CastId&&a.ImpactId==e.ImpactId&&a.RabbitTarget==e.RabbitTarget&&
+        return fresh.All(e=>e.Kind=="FetterExpired"&&(e.RabbitTarget is not null||e.PracticeTarget is not null)&&e.PlayerRevision==current.PlayerRevision&&
+            e.HpBefore==e.HpAfter&&previous.Events.Any(a=>a.Kind=="FetterApplied"&&a.CastId==e.CastId&&a.ImpactId==e.ImpactId&&a.RabbitTarget==e.RabbitTarget&&a.PracticeTarget==e.PracticeTarget&&
                 a.EventId<e.EventId&&a.FetterDeadlineMs<=e.ServerTimeMs)&&
-            !previous.Events.Any(a=>a.Kind=="FetterExpired"&&a.ImpactId==e.ImpactId&&a.RabbitTarget==e.RabbitTarget));
+            !previous.Events.Any(a=>a.Kind=="FetterExpired"&&a.ImpactId==e.ImpactId&&a.RabbitTarget==e.RabbitTarget&&a.PracticeTarget==e.PracticeTarget));
     }
     internal static bool Follows(ActiveSkillState current,ActiveSkillState? previous,uint character,int generation)
     {
@@ -147,6 +163,17 @@ internal static class ActiveSkillEnvelope
         if(current.Revision<previous.Revision||current.PlayerRevision<previous.PlayerRevision||current.LastEventId<previous.LastEventId||current.ServerTimeMs<previous.ServerTimeMs||current.CooldownUntilMs<previous.CooldownUntilMs)return false;
         if(current.Target is{} t&&previous.Target is{} old&&(t.EntityId!=old.EntityId||t.Revision<old.Revision||!OrdinaryDummyRenewalEnvelope.Follows(current,previous)))return false;
         if(!OrdinaryGasRecoveryEnvelope.Follows(current,previous))return false;
+        foreach(var oldPractice in previous.PracticeTargets??[])
+        {
+            var target=TargetFor(current,null,oldPractice.PracticeTarget);
+            if(target is null)
+            {
+                if(current.Events.Any(e=>e.PracticeTarget==oldPractice.PracticeTarget)||current.PlayerRevision<=previous.PlayerRevision)return false;
+                continue;
+            }
+            if(target.Hp>oldPractice.Hp||target.Revision<oldPractice.Revision||target.Revision==oldPractice.Revision&&target!=oldPractice)return false;
+            if(target!=oldPractice&&current.PlayerRevision==previous.PlayerRevision&&!RabbitStatusOnlyAdvance(current,previous))return false;
+        }
         bool statusOnly=RabbitStatusOnlyAdvance(current,previous);
         foreach(var oldRabbit in previous.RabbitTargets)
         {

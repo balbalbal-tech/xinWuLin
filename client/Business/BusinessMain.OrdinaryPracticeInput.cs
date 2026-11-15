@@ -22,7 +22,7 @@ public partial class BusinessMain
             _rabbitTrainingState is not{Practice.Generation:>1} state||pending.TargetGeneration!=state.Practice.Generation)return;
         // An explicit basic-practice selection must not retain a separate skill target.
         // Retire only local selection/gesture; never cancel or replay an accepted cast.
-        _ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;CancelOrdinaryTargetGesture();
+        _ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=null;CancelOrdinaryTargetGesture();
         var selection=new PracticeBasicSelection(state.CharacterId,state.CharacterGeneration,state.Practice.Generation,id,state.MovementSession);
         _practiceBasicSelection=selection;
         bool Current()=>ReferenceEquals(_practiceBasicSelection,selection)&&ReferenceEquals(_rabbitTrainingState,state)&&ReferenceEquals(_pendingNoviceHunting,pending)&&NoviceHuntingOwnerCurrent(pending);

@@ -8,11 +8,14 @@ public sealed partial class BusinessServer
     {
         if(op is not (OrdinaryPracticeOp.Begin or NoviceHuntingOp.Attack))return false;
         var p=_store.State.AdventurePlayers[caller.CharacterId];if(p.OrdinaryPractice is not{} history)return false;
-        string hash=OrdinaryPracticePolicy.CommandHash(command.Session,command.ExpectedRevision,command.TargetId,command.TargetGeneration);
+        string hash=OrdinaryPracticePolicy.CommandHash(command.Session,command.ExpectedRevision,command.TargetId,command.TargetGeneration,command.Version);
         foreach(var r in history.Rounds)
         {
             if(r.RequestId==requestId)
             {bool exact=op==OrdinaryPracticeOp.Begin&&r.RequestSha256==hash;
+             SendNoviceHuntingReply(peer,op,requestId,exact,exact?"":"ordinary_practice_request_conflict",caller);return true;}
+            foreach(var h in r.SkillTimeline?.Impacts??[])if(h.BasicSource is not null&&h.RequestId==requestId)
+            {bool exact=op==NoviceHuntingOp.Attack&&h.RequestSha256==hash;
              SendNoviceHuntingReply(peer,op,requestId,exact,exact?"":"ordinary_practice_request_conflict",caller);return true;}
             foreach(var h in r.Hits)if(h.RequestId==requestId)
             {bool exact=op==NoviceHuntingOp.Attack&&h.RequestSha256==hash;

@@ -12,6 +12,7 @@ public sealed record OwnedRabbitTargetRef(string PolicyId,string Kind,uint Chara
 
 public sealed record ActiveSkillCastRequest:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public PracticeTargetRef? PracticeTarget{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OwnedRabbitTargetRef? RabbitTarget{get;init;}
     // Preserve historical QA intent hashes when these optional ordinary fences
     // were absent. Real ordinary casts must provide both through host admission.
@@ -29,6 +30,7 @@ public sealed record ActiveSkillCastRequest:Versioned
 public sealed record ActiveSkillTarget(long EntityId,int Generation,long Revision,int ModelResource,
     int Hp,int MaxHp,string Lifecycle,Vec3 Position,int FetterCount,int StateFlags,long FetterDeadlineMs)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public PracticeTargetRef? PracticeTarget{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OwnedRabbitTargetRef? RabbitTarget{get;init;}
 }
 
@@ -43,6 +45,7 @@ public sealed record ActiveSkillEvent(long EventId,string CastId,string Kind,
     int Damage,int HpBefore,int HpAfter,int GasBefore,int GasAfter,
     int FetterCount,int StateFlags,long FetterDeadlineMs,string CompatibilityPolicy)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public PracticeTargetRef? PracticeTarget{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OwnedRabbitTargetRef? RabbitTarget{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long PlayerRevision{get;init;}
     public string ImpactId { get; init; } = "";
@@ -83,6 +86,7 @@ public sealed record ActiveSkillState:Versioned
     public long LastEventId{get;init;}
     public ActiveSkillTarget? Target{get;init;}
     public IReadOnlyList<ActiveSkillTarget> RabbitTargets{get;init;}=[];
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<ActiveSkillTarget>? PracticeTargets{get;init;}
     public IReadOnlyList<ActiveSkillEvent> Events{get;init;}=[];
 }
 public sealed record ActiveSkillReply:Versioned

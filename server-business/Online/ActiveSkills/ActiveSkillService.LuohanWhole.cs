@@ -33,11 +33,15 @@ internal sealed partial class ActiveSkillService
     private static ActiveSkillEvent[] WholeSnapshotEvents(StoredActiveSkillOwner s)
     {
         var required=s.PendingCastId.Length==0?Array.Empty<ActiveSkillEvent>():s.Whole!.Casts.Single(c=>c.CastId==s.PendingCastId).Events.ToArray();
+        // V2 carries a full life reference and a matching target directory.
+        // Bound optional history to16 (pending prefixes have <=16 events);
+        // persistent cast history and the 32-cast admission cap are unchanged.
+        int historyLimit=s.Whole!.Casts.Any(c=>c.Intent.PracticeTarget is not null)?16:32;
         var keep=required.ToDictionary(e=>e.EventId);
         foreach(var e in s.Events.AsEnumerable().Reverse())
         {
             if(keep.ContainsKey(e.EventId))continue;
-            if(keep.Count>=32)break;
+            if(keep.Count>=historyLimit)break;
             keep[e.EventId]=e;
             if(WireJson.Encode(keep.Values.ToArray()).Length>24*1024){keep.Remove(e.EventId);break;}
         }
@@ -57,20 +61,22 @@ internal sealed partial class ActiveSkillService
         if(!checkpoint)return Reply(id,false,"active_save_pending");
         string code=WholeProfileCode(id,s);if(code.Length>0)return Reply(id,false,code);
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;var q=w.Profile;long now=Now;
-        bool rabbit=request.RabbitTarget is not null;
+        bool rabbit=request.RabbitTarget is not null;bool practiceSkill=request.PracticeTarget is not null;
+        string practiceCode=PracticeCastCode(state,id,request);if(practiceCode.Length>0)return Reply(id,false,practiceCode);
+        var selected=new WholeTarget(state,id,request.RabbitTarget,request.PracticeTarget);
         string rabbitCode=RabbitCastCode(state,id,request);if(rabbitCode.Length>0)return Reply(id,false,rabbitCode);
-        int targetHp=rabbit?p.NoviceHunting!.Rabbits.Single(r=>r.Id==request.RabbitTarget!.LocalId).Hp:t.Hp;
-        var targetPosition=rabbit?NoviceContacts.RabbitPosition(request.RabbitTarget!.LocalId):t.Position;
+        int targetHp=selected.Hp;
+        var targetPosition=selected.Position;
         if(!PlayableSkillRegistry.Owned(s,request.SkillId,request.SkillLevel))return Reply(id,false,"active_whole_skill_level_conflict");
         if(request.CastSequence!=s.LastCastSequence+1)return Reply(id,false,"active_cast_sequence_gap");
         if(s.LastCastSequence>=32)return Reply(id,false,"active_round_cast_capacity");
         if(request.ExpectedRevision!=s.Revision||request.CasterGeneration!=s.Generation)return Reply(id,false,"active_revision_conflict");
-        if(!rabbit&&(request.TargetId!=t.Id||request.TargetGeneration!=t.Generation||request.TargetRevision!=t.Revision))return Reply(id,false,"active_target_fence_conflict");
-        if(!rabbit&&(!w.TargetPresent||t.Lifecycle!="alive"||t.Hp<=0))return Reply(id,false,"active_target_dead");
+        if(!rabbit&&!practiceSkill&&(request.TargetId!=t.Id||request.TargetGeneration!=t.Generation||request.TargetRevision!=t.Revision))return Reply(id,false,"active_target_fence_conflict");
+        if(!rabbit&&!practiceSkill&&(!w.TargetPresent||t.Lifecycle!="alive"||t.Hp<=0))return Reply(id,false,"active_target_dead");
         if(s.PendingCastId.Length>0)return Reply(id,false,"active_cast_pending");
         if(s.SecondLesson is{} second&&now<second.Receipt.LearnedUnixMs)return Reply(id,false,"active_clock_regressed");
         if(now<s.CooldownUntilMs)return Reply(id,false,"active_cooldown");
-        if((rabbit||p.NoviceHunting?.Combat is not null)&&w.Casts.SelectMany(c=>c.Events).Any(e=>e.ServerTimeMs>now))return Reply(id,false,"active_clock_regressed");
+        if((rabbit||practiceSkill||p.NoviceHunting?.Combat is not null)&&w.Casts.SelectMany(c=>c.Events).Any(e=>e.ServerTimeMs>now))return Reply(id,false,"active_clock_regressed");
         if(!WholeInRange(p.Position,targetPosition,PlayableSkillRegistry.Row(request.SkillId,request.SkillLevel).UseRange))return Reply(id,false,"active_new_target_range_policy");
         if(s.Revision>AdventureInitialPolicy.MaximumRevision-96||t.Revision>AdventureInitialPolicy.MaximumRevision-96||
             p.Revision>AdventureInitialPolicy.MaximumRevision-8||a.Revision>AdventureInitialPolicy.MaximumRevision-8||state.ActiveSkillWorld!.Revision>1_000_000_000-96)
@@ -80,16 +86,24 @@ internal sealed partial class ActiveSkillService
         _ = checked(now+clock.CooldownMs);_ = checked(now+clock.ChildTwoMainMs+clock.FetterMs);
         int gas=p.CombatResources!.Gas,cost=ActiveSkillArithmetic.GasCost(1,q.GasReduction,q.GasPercent,gas);
         if(cost>gas)return Reply(id,false,"active_gas_insufficient");
-        int newReserve=PendingWholeReserve(request.SkillLevel<5?2:3);
+        int slotsNeeded=request.SkillLevel<5?2:3;
+        if(practiceSkill)
+        {
+            int existing=OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(p)+FactionTravel.FactionTravelPolicy.ReservedRevisions(p);
+            if(p.Revision>AdventureInitialPolicy.MaximumRevision-existing-slotsNeeded-1||a.Revision>long.MaxValue-existing-slotsNeeded-1)
+                return Reply(id,false,"practice_skill_revision_reserved");
+        }
+        int newReserve=PendingWholeReserve(slotsNeeded);
+        if(practiceSkill)newReserve=checked(newReserve+(int)(slotsNeeded*OrdinaryPractice.OrdinaryPracticePolicy.HitReserveBytes));
         if(!OnlineSnapshotCapacity.CanAdmit(state,2*SnapshotReserveBytes+newReserve)||
             !OnlineSnapshotCapacity.CanAdmitActiveSkill(state,2*SnapshotReserveBytes,newReserve))
             return Reply(id,false,"active_snapshot_capacity");
         // All arithmetic/time admission checks precede mutation. Neither RNG draws
         // nor a source child call repeats the root-only resource debit.
         var headgear=OrdinaryHeadgearDamage.Capture(state,id,s,now);
-        var source=PlayableSkillRegistry.Row(request.SkillId,request.SkillLevel);_ = LuohanSource.Resolve(source,OrdinaryHeadgearDamage.Profile(rabbit?RabbitCombatPolicy.Profile:q,headgear),targetHp,w.ProbabilitySeed);
+        var source=PlayableSkillRegistry.Row(request.SkillId,request.SkillLevel);_ = LuohanSource.Resolve(source,OrdinaryHeadgearDamage.Profile(rabbit||practiceSkill?RabbitCombatPolicy.Profile:q,headgear),targetHp,w.ProbabilitySeed);
         long childDue=checked(now+(source.MissileCount==1?clock.ChildOneMainMs:clock.ChildTwoMainMs));
-        var cast=new StoredLuohanCast{CastId=$"{request.SkillId}-{id}-{s.Generation}-{request.CastSequence}",Intent=request with{RequestId=""},IntentSha256=fingerprint,
+        var cast=new StoredLuohanCast{PracticeAdmissionActorRevision=practiceSkill?checked(a.Revision+1):0,CastId=$"{request.SkillId}-{id}-{s.Generation}-{request.CastSequence}",Intent=request with{RequestId=""},IntentSha256=fingerprint,
             HeadgearFocus=headgear,AcceptedMs=now,CasterPosition=p.Position,GasBefore=gas,GasAfter=gas-cost,GasCost=cost};
         for(int n=0;n<source.MissileCount;n++)cast.Slots.Add(new(){Slot=n+1,DueMs=checked(now+clock.FirstImpactMs+n*clock.MainSpacingMs),RequestedSkill=request.SkillId,StageSkill=request.SkillId,DispatchLevel=request.SkillLevel,Source=source});
         cast.Slots.Add(new(){Slot=3,DueMs=childDue,RequestedSkill=PlayableSkillRegistry.Child(request.SkillId)});
@@ -102,6 +116,7 @@ internal sealed partial class ActiveSkillService
             promoted=capacityClone.AdventurePlayers[id].NoviceHunting;
         }
         if(rabbit){if(promoted is not null)p.NoviceHunting=promoted;cast.RabbitAdmissionActorRevision=checked(a.Revision+1);}
+        if(practiceSkill){var timeline=OrdinaryPractice.OrdinaryPracticeSkillPolicy.Resolve(p,request.PracticeTarget!).SkillTimeline!;timeline.PendingCastId=cast.CastId;timeline.PendingImpactCommands=cast.Slots.Count;}
         p.CombatResources.Gas=cast.GasAfter;p.Revision++;a.Revision++;s.Revision++;
         s.LastCastSequence=request.CastSequence;s.PendingCastId=cast.CastId;s.CooldownUntilMs=checked(now+clock.CooldownMs);w.Casts.Add(cast);
         EmitWhole(state,s,cast,null,"Cast","casting",0,targetHp,targetHp,now);state.ActiveSkillWorld!.Revision++;
@@ -120,12 +135,13 @@ internal sealed partial class ActiveSkillService
         var t=CastTarget(state,s,c);int root=c.Intent.SkillId,stage=slot?.StageSkill??root;
         var e=new ActiveSkillEvent(++s.LastEventId,c.CastId,kind,root,stage,slot?.DispatchLevel??c.Intent.SkillLevel,PlayableSkillRegistry.Presentation(root,stage),
             s.CharacterId,s.Generation,t.Id,t.Generation,s.Revision,lifecycle,now,damage,before,after,c.GasBefore,c.GasAfter,t.FetterCount,t.StateFlags,t.FetterDeadlineMs,s.Policy)
-            {ImpactId=slot is null?"":$"{c.CastId}:{slot.Slot}",StageSlot=slot?.Slot??0,TerminalReason=reason,RabbitTarget=c.Intent.RabbitTarget,PlayerRevision=t.IsRabbit?t.PlayerRevision:0};
+            {ImpactId=slot is null?"":$"{c.CastId}:{slot.Slot}",StageSlot=slot?.Slot??0,TerminalReason=reason,RabbitTarget=c.Intent.RabbitTarget,PracticeTarget=c.Intent.PracticeTarget,PlayerRevision=t.IsExternal?t.PlayerRevision:0};
         s.Events.Add(e);while(s.Events.Count>128)s.Events.RemoveAt(0);c.Events.Add(e);return e;
     }
     private static void CompleteWhole(OnlineState state,StoredActiveSkillOwner s,StoredLuohanCast cast,long now,string reason,bool interrupted)
     {
         if(cast.Status!="pending")return;
+        if(cast.Intent.PracticeTarget is{} pr){var timeline=OrdinaryPractice.OrdinaryPracticeSkillPolicy.Resolve(state.AdventurePlayers[s.CharacterId],pr).SkillTimeline!;timeline.PendingCastId="";timeline.PendingImpactCommands=0;}
         var target=CastTarget(state,s,cast);
         // A backward wall-clock adjustment must not corrupt accepted history.
         now=Math.Max(now,cast.Events.Count==0?cast.AcceptedMs:cast.Events[^1].ServerTimeMs);
@@ -169,7 +185,7 @@ internal sealed partial class ActiveSkillService
     private static bool StageWholeTargetUnavailable(OnlineState state,uint id,bool death,long now)
     {
         if(!state.ActiveSkills.TryGetValue(id,out var s)||s.Whole is not{} w)return false;
-        if(s.PendingCastId.Length>0&&w.Casts.Single(c=>c.CastId==s.PendingCastId).Intent.RabbitTarget is not null)
+        if(s.PendingCastId.Length>0&&w.Casts.Single(c=>c.CastId==s.PendingCastId).Intent is{} held&&(held.RabbitTarget is not null||held.PracticeTarget is not null))
             throw new InvalidOperationException("rabbit_target_lifecycle_owned_by_novice");
         if(death?w.ExternalTargetDeath:!w.TargetPresent)return false;
         s.Revision++;s.Target.Revision++;
@@ -186,7 +202,7 @@ internal sealed partial class ActiveSkillService
     private bool TickWhole(uint id,StoredActiveSkillOwner s,long now)=>AdvanceWholeTransition(state,id,s,now,false);
     internal static bool AdvanceWholeTransition(OnlineState state,uint id,StoredActiveSkillOwner s,long now,bool oneTransition)
     {
-        if(state.AdventurePlayers[id].NoviceHunting?.Combat is not null)return AdvanceMixedWholeTransition(state,id,s,now);
+        if(state.AdventurePlayers[id].NoviceHunting?.Combat is not null||state.AdventurePlayers[id].OrdinaryPractice?.Rounds.Any(r=>r.SkillTimeline is not null)==true)return AdvanceMixedWholeTransition(state,id,s,now);
         var w=s.Whole!;var t=s.Target;bool changed=false;
         foreach(var expiry in t.Fetters.Where(f=>f.DeadlineMs<=now).ToArray())
         {

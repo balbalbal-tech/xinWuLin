@@ -11,6 +11,13 @@ public sealed partial class BusinessServer
     private bool RabbitHostEnabled=>_ordinaryCombatEnabled&&NoviceHuntingEnabled;
     private string RabbitHostCastFence(Peer peer,uint id,ActiveSkillCastRequest request)
     {
+        if(request.PracticeTarget is{} practice)
+        {
+            if(request.RabbitTarget is not null||!RabbitHostEnabled||!ActiveSkillService.PracticeSkillOwner(_store.State,id))return "practice_skill_scope_unavailable";
+            if(practice.LocalId is <1 or >10)return "practice_skill_target_stale";
+            var player=_store.State.AdventurePlayers[id];var point=NoviceContacts.RabbitPosition(practice.LocalId);
+            return _adventureNavigation?.Contains(point)==true&&_adventureNavigation.ContainsSegment(player.Position,point)?"":"rabbit_out_of_range";
+        }
         if(request.RabbitTarget is null)return "";
         if(!RabbitHostEnabled)return "rabbit_skill_not_enabled";
         if(!ActiveSkillService.RabbitScopeEligible(_store.State,id))return "rabbit_skill_scope_unavailable";

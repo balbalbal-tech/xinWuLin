@@ -10,12 +10,25 @@ internal sealed partial class ActiveSkillService
     // source deadlines are overdue. A caller must re-resolve all IDs after apply.
     private static bool AdvanceMixedWholeTransition(OnlineState state,uint id,StoredActiveSkillOwner owner,long now)
     {
+        bool protectedPractice=owner.Whole!.Casts.Any(c=>c.CastId==owner.PendingCastId&&c.Intent.PracticeTarget is not null)||
+            state.AdventurePlayers[id].OrdinaryPractice?.Rounds.Any(r=>r.SkillTimeline?.Facets.Values.Any(f=>f.FetterCount>0)==true)==true;
+        long before=protectedPractice?OnlineSnapshotCapacity.ProtectedBytes(state):0;
+        bool changed=AdvanceMixedWholeTransitionCore(state,id,owner,now);
+        if(changed&&protectedPractice&&OnlineSnapshotCapacity.ProtectedBytes(state)>before)
+            throw new InvalidDataException("practice_skill_transition_reservation_growth");
+        return changed;
+    }
+    private static bool AdvanceMixedWholeTransitionCore(OnlineState state,uint id,StoredActiveSkillOwner owner,long now)
+    {
         var p=state.AdventurePlayers[id];var whole=owner.Whole!;
-        var refs=new List<OwnedRabbitTargetRef?>{null};
-        refs.AddRange(p.NoviceHunting!.Rabbits.OrderBy(r=>r.Id).Select(r=>LiveRabbitPolicy.Reference(p,r.Id)));
-        foreach(var reference in refs)
+        var targets=new List<WholeTarget>{new(state,id,null)};
+        if(p.NoviceHunting?.Combat is not null)
+            targets.AddRange(p.NoviceHunting.Rabbits.OrderBy(r=>r.Id).Select(r=>new WholeTarget(state,id,LiveRabbitPolicy.Reference(p,r.Id))));
+        foreach(var round in p.OrdinaryPractice?.Rounds??[])
+            if(round.SkillTimeline is not null)
+                targets.AddRange(Enumerable.Range(1,10).Select(local=>new WholeTarget(state,id,null,OrdinaryPractice.OrdinaryPracticeSkillPolicy.Reference(p,round,local))));
+        foreach(var target in targets)
         {
-            var target=new WholeTarget(state,id,reference);
             var expiry=target.Fetters.FirstOrDefault(f=>f.DeadlineMs<=now);
             if(expiry is null)continue;
             owner.Revision++;target.Revision++;
@@ -29,14 +42,14 @@ internal sealed partial class ActiveSkillService
         if(owner.PendingCastId.Length==0)return false;
         var pending=whole.Casts.Single(c=>c.CastId==owner.PendingCastId);var t=CastTarget(state,owner,pending);
         string reason=p.Hp<=0?"owner_dead":p.CharacterGeneration!=owner.Generation?"owner_changed":
-            p.Position.Map!=pending.CasterPosition.Map?"map_changed":!t.IsRabbit&&!whole.TargetPresent?"target_despawned":t.Hp<=0?"external_target_death":
+            p.Position.Map!=pending.CasterPosition.Map?"map_changed":!t.IsExternal&&!whole.TargetPresent?"target_despawned":t.Hp<=0?"external_target_death":
             whole.Profile.Clock.CancelOnMovement&&p.Position!=pending.CasterPosition?"movement":WholeProfileCode(state,id,owner).Length>0?"owner_changed":"";
         if(reason.Length>0)
         {
             owner.Revision++;
-            if(!t.IsRabbit&&t.Hp<=0&&!whole.ExternalTargetDeath)
+            if(!t.IsExternal&&t.Hp<=0&&!whole.ExternalTargetDeath)
             {whole.ExternalTargetDeath=true;t.Lifecycle="dead";whole.TargetLifecycle.Add(new("external_target_death",now,0,0,pending.CastId));}
-            if(t.Hp<=0||!t.IsRabbit&&!whole.TargetPresent)ClearWholeFetters(t);
+            if(t.Hp<=0||!t.IsExternal&&!whole.TargetPresent)ClearWholeFetters(t);
             CompleteWhole(state,owner,pending,now,reason,true);return true;
         }
         var due=pending.Slots.FirstOrDefault(s=>s.Status=="pending"&&s.DueMs<=now);
@@ -44,7 +57,18 @@ internal sealed partial class ActiveSkillService
         if(due.RequestedSkill==pending.Intent.SkillId&&!WholeInRange(p.Position,t.Position,PlayableSkillRegistry.Row(pending.Intent.SkillId,pending.Intent.SkillLevel).UseRange))
         {owner.Revision++;CompleteWhole(state,owner,pending,now,"target_changed",true);return true;}
         int before=t.Hp;LuohanImpactTrace result;
-        if(t.IsRabbit)
+        if(t.IsPractice)
+        {
+            var impact=StagePracticeSkillDamage(state,id,pending,due,now);
+            if(PlayableSkillRegistry.IsChild(due.RequestedSkill))EmitWhole(state,owner,pending,due,"StageDispatched","alive",0,before,before,now);
+            if(impact is null)
+            {
+                EmitWhole(state,owner,pending,due,"StageRejected","alive",0,before,before,now,"child_target_rejected");
+                CompleteWhole(state,owner,pending,now,"child_target_rejected",false);return true;
+            }
+            result=impact;
+        }
+        else if(t.IsRabbit)
         {
             // This mutates only the private detached snapshot. The typed damage
             // composer owns HP/death/EXP, receipt, RNG, slot and +1 revisions.

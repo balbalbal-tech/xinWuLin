@@ -14,29 +14,38 @@ internal sealed partial class ActiveSkillService
         private readonly StoredAdventurePlayer player;
         private readonly StoredRabbit? rabbit;
         private readonly StoredRabbitCombatFacet? facet;
+        private readonly OrdinaryPractice.StoredPracticeRound? skillRound;
+        private readonly OrdinaryPractice.StoredPracticeSkillFacet? skillFacet;
+        internal readonly PracticeTargetRef? PracticeReference;
         internal readonly OwnedRabbitTargetRef? Reference;
-        internal WholeTarget(OnlineState state,uint id,OwnedRabbitTargetRef? reference)
+        internal WholeTarget(OnlineState state,uint id,OwnedRabbitTargetRef? reference,PracticeTargetRef? practiceReference=null)
         {
             var owner=state.ActiveSkills[id]; practice=owner.Target;player=state.AdventurePlayers[id]; Reference=reference;
+            if(reference is not null&&practiceReference is not null)throw new InvalidDataException("active_target_domain_conflict");
+            PracticeReference=practiceReference;
+            skillRound=practiceReference is null?null:OrdinaryPractice.OrdinaryPracticeSkillPolicy.Resolve(player,practiceReference);
+            skillFacet=practiceReference is null?null:skillRound!.SkillTimeline!.Facets[practiceReference.LocalId];
             rabbit=reference is null?null:player.NoviceHunting!.Rabbits.Single(r=>r.Id==reference.LocalId);
             facet=reference is null?null:player.NoviceHunting!.Combat!.Targets[reference.LocalId];
         }
         internal bool IsRabbit=>rabbit is not null;
-        internal long Id=>rabbit?.Id??practice.Id;
-        internal int Generation=>rabbit is null?practice.Generation:1;
-        internal int MaxHp=>rabbit is null?practice.MaxHp:50;
-        internal int Hp{get=>rabbit?.Hp??practice.Hp;set{if(rabbit is null)practice.Hp=value;else rabbit.Hp=value;}}
-        internal long Revision{get=>facet?.Revision??practice.Revision;set{if(facet is null)practice.Revision=value;else facet.Revision=value;}}
-        internal string Lifecycle{get=>rabbit is null?practice.Lifecycle:rabbit.Hp==0?"dead":"alive";set{if(rabbit is null)practice.Lifecycle=value;}}
-        internal AdventurePosition Position=>rabbit is null?practice.Position:NoviceContacts.RabbitPosition(rabbit.Id);
-        internal List<StoredFetterApplication> Fetters=>facet?.Fetters??practice.Fetters;
-        internal int FetterCount{get=>facet?.FetterCount??practice.FetterCount;set{if(facet is null)practice.FetterCount=value;else facet.FetterCount=value;}}
-        internal int StateFlags{get=>facet?.StateFlags??practice.StateFlags;set{if(facet is null)practice.StateFlags=value;else facet.StateFlags=value;}}
-        internal long FetterDeadlineMs{get=>facet?.FetterDeadlineMs??practice.FetterDeadlineMs;set{if(facet is null)practice.FetterDeadlineMs=value;else facet.FetterDeadlineMs=value;}}
+        internal bool IsPractice=>PracticeReference is not null;
+        internal bool IsExternal=>IsRabbit||IsPractice;
+        internal long Id=>PracticeReference?.LocalId??rabbit?.Id??practice.Id;
+        internal int Generation=>PracticeReference?.RoundGeneration??(rabbit is null?practice.Generation:1);
+        internal int MaxHp=>IsPractice?50:rabbit is null?practice.MaxHp:50;
+        internal int Hp{get=>IsPractice?OrdinaryPractice.OrdinaryPracticeSkillPolicy.CurrentHealth(skillRound!)[PracticeReference!.LocalId-1]:rabbit?.Hp??practice.Hp;set{if(IsPractice){if(value!=Hp)throw new InvalidOperationException("practice_hp_requires_receipt");}else if(rabbit is null)practice.Hp=value;else rabbit.Hp=value;}}
+        internal long Revision{get=>skillFacet?.Revision??facet?.Revision??practice.Revision;set{if(skillFacet is not null)skillFacet.Revision=value;else if(facet is null)practice.Revision=value;else facet.Revision=value;}}
+        internal string Lifecycle{get=>IsPractice?(Hp==0?"dead":"alive"):rabbit is null?practice.Lifecycle:rabbit.Hp==0?"dead":"alive";set{if(!IsPractice&&rabbit is null)practice.Lifecycle=value;}}
+        internal AdventurePosition Position=>IsPractice?NoviceContacts.RabbitPosition(PracticeReference!.LocalId):rabbit is null?practice.Position:NoviceContacts.RabbitPosition(rabbit.Id);
+        internal List<StoredFetterApplication> Fetters=>skillFacet?.Fetters??facet?.Fetters??practice.Fetters;
+        internal int FetterCount{get=>skillFacet?.FetterCount??facet?.FetterCount??practice.FetterCount;set{if(skillFacet is not null)skillFacet.FetterCount=value;else if(facet is null)practice.FetterCount=value;else facet.FetterCount=value;}}
+        internal int StateFlags{get=>skillFacet?.StateFlags??facet?.StateFlags??practice.StateFlags;set{if(skillFacet is not null)skillFacet.StateFlags=value;else if(facet is null)practice.StateFlags=value;else facet.StateFlags=value;}}
+        internal long FetterDeadlineMs{get=>skillFacet?.FetterDeadlineMs??facet?.FetterDeadlineMs??practice.FetterDeadlineMs;set{if(skillFacet is not null)skillFacet.FetterDeadlineMs=value;else if(facet is null)practice.FetterDeadlineMs=value;else facet.FetterDeadlineMs=value;}}
         internal long PlayerRevision=>player.Revision;
     }
     private static WholeTarget CastTarget(OnlineState state,StoredActiveSkillOwner owner,StoredLuohanCast cast)
-        =>new(state,owner.CharacterId,cast.Intent.RabbitTarget);
+        =>new(state,owner.CharacterId,cast.Intent.RabbitTarget,cast.Intent.PracticeTarget);
     private static void ClearWholeFetters(WholeTarget target)
     {target.Fetters.Clear();target.FetterCount=0;target.StateFlags=0;target.FetterDeadlineMs=0;}
     internal static bool RabbitScopeEligible(OnlineState state,uint id)

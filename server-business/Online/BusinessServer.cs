@@ -949,7 +949,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();
         if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);if(ObserveUnpublishedRecovery())return;old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
         p.WholeSelectionEpoch=checked(++_wholeSelectionEpoch);p.Character=c.Id;_selected[c.Id]=p.Id;
-        if(_store.State.AdventurePlayers.GetValueOrDefault(c.Id)?.Position.Map==100&&(_activeSkills?.HasWholeProposalContext(c.Id)==true||_store.State.AdventurePlayers.GetValueOrDefault(c.Id)?.NoviceHunting?.Combat is not null))
+        if(_store.State.AdventurePlayers.GetValueOrDefault(c.Id)?.Position.Map==100&&(_activeSkills?.HasWholeProposalContext(c.Id)==true||_store.State.AdventurePlayers.GetValueOrDefault(c.Id)?.NoviceHunting?.Combat is not null||_store.State.AdventurePlayers.GetValueOrDefault(c.Id)?.OrdinaryPractice?.Rounds.Any(r=>r.SkillTimeline is not null)==true))
         {try{EnsureWholeHostContext(c.Id);}catch(IOException){_selected.Remove(c.Id);p.Character=null;Result(p,Op.CharacterSelect,id,false,"whole_proposal_save_pending");return;}}
         if(ObserveUnpublishedRecovery())return;
         // This optional capability restriction belongs ONLY to validated adventure
