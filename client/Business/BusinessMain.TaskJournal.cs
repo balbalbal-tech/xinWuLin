@@ -3,6 +3,23 @@ namespace Jianxia2.Client.Business;
 
 public partial class BusinessMain
 {
+    private sealed record JournalTalkOrigin(long Connection,long Authentication,long Epoch,uint Character,int Generation,string MovementSession,string NpcKey);
+    private JournalTalkOrigin? _journalTalkOrigin;
+    private bool JournalTalkOriginCurrent(JournalTalkOrigin origin)=>ReferenceEquals(origin,_journalTalkOrigin)&&
+        origin.Connection==_connectionGeneration&&origin.Authentication==_authenticationGeneration&&origin.Epoch==_starterStoryEpoch&&
+        origin.Character==_selected&&origin.Generation==_cachedBusinessState?.Generation&&
+        _authenticated&&!_leaving&&_inAdventure&&_ui.Page=="adventure"&&_starterStoryView=="npc"&&
+        _adventureMovement is {Saved:true,Moving:false} m&&m.Session==origin.MovementSession&&m.CharacterGeneration==origin.Generation;
+    private void ReturnFromJournalTalk(StarterStoryMenu menu)
+    {
+        if(_journalTalkOrigin is not{} origin||!JournalTalkOriginCurrent(origin)||menu.NpcKey!=origin.NpcKey||
+            !ReferenceEquals(menu,_starterStoryReply?.Menu)||!CurrentStarterMenuMatches(menu)||
+            menu.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()||
+            !TaskJournalReadAvailable||!CanSendStarterStory(StarterStoryOp.StateRequest))return;
+        // Existing explicit read obtains a new snapshot. The journal filter already
+        // retains its prior selection, and never restores a missing/filtered row.
+        OpenTaskJournal();
+    }
     // The short RPC must settle; an acknowledged server crafting timer does
     // not block this read-only journal and is never cancelled by it.
     private bool TaskJournalReadAvailable => _pendingOrdinaryCrafting is null && _pendingOrdinaryStorage is null &&
@@ -30,7 +47,15 @@ public partial class BusinessMain
         // If the displayed talk action has become stale, do NOT fall back to
         // movement or remember an automatic conversation for a later reply.
         if(contact is null||contact.Key!=npcKey||!contact.CanContact)return;
+        long connection=_connectionGeneration,authentication=_authenticationGeneration,epoch=_starterStoryEpoch;
+        var movement=_adventureMovement;
         OpenStarterNpc(contact.Key); // Existing live contact/session/admission path.
+        if(connection==_connectionGeneration&&authentication==_authenticationGeneration&&
+            ReferenceEquals(movement,_adventureMovement)&&movement is not null&&
+            displayed.CharacterId==_selected&&displayed.Generation==_cachedBusinessState?.Generation&&
+            _starterStoryEpoch==epoch+1&&_starterStoryView=="npc"&&_starterNpcIntent==contact.Key&&
+            _pendingStarterStory is {Opcode:StarterStoryOp.StateRequest})
+            _journalTalkOrigin=new(connection,authentication,_starterStoryEpoch,displayed.CharacterId,displayed.Generation,movement.Session,contact.Key);
     }
     private void NavigateTaskJournal(StarterStoryState displayed, int taskId)
     {

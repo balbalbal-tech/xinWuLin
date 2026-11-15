@@ -34,6 +34,7 @@ public partial class BusinessMain
     }
     private void CloseStarterStory(bool notify = true)
     {
+        _journalTalkOrigin=null;_ui?.SetJournalTalkReturn(null);
         if (!LegacyGameplayEnabled) return;
         CloseQuest283();
         if (notify) CancelNpcApproach();
@@ -216,6 +217,8 @@ public partial class BusinessMain
         {
             if (reply.Menu is { } shown)
             {
+                _ui.SetJournalTalkReturn(_journalTalkOrigin is{} origin&&JournalTalkOriginCurrent(origin)&&shown.NpcKey==origin.NpcKey?ReturnFromJournalTalk:null);
+                if(!ReplyCurrent())return;
                 _ui.ShowStarterStoryMenu(shown, actor.Name, reply.State?.StarterTown);if(!ReplyCurrent())return;
                 _ui.ObserveOrdinarySparringMenu(shown);if(!ReplyCurrent())return;
             }

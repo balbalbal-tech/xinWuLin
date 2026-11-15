@@ -10,6 +10,8 @@ public partial class GameUi
     public event Action<StarterStoryMenu>? StarterTeacherOtherRequested;
     public event Action<StarterStoryMenu, bool>? StarterTeamRequested;
     public event Action<StarterStoryInventoryContext, StarterStoryItemState, bool>? StarterStoryEquipmentRequested;
+    private Action<StarterStoryMenu>? _journalTalkReturn;
+    public void SetJournalTalkReturn(Action<StarterStoryMenu>? action)=>_journalTalkReturn=action;
     private StarterStoryMenu? _starterMenu;
     private StarterTownStoryState? _starterTown;
     private StarterStoryState? _starterInventory;
@@ -30,11 +32,24 @@ public partial class GameUi
         Bind("$AttributeBtn", () => StarterStoryInventoryRequested?.Invoke(), "StarterOpenEquipment", "装备 · F3");
         Bind("$taskBtn", () => StarterJournalRequested?.Invoke(), "StarterOpenJournal", "任务日志 · F6（NEW快捷键）；附近交谈 · E");
     }
+    private long _starterBusyUpdate;
     public void SetStarterStoryBusy(bool busy)
     {
+        long update=++_starterBusyUpdate,dialogue=_starterDialogueEpoch;
+        var panel=_sourcePanel;var menu=_starterMenu;string section=_section;
         _starterBusy = busy;
-        foreach (var button in _starterButtons.Where(GodotObject.IsInstanceValid)) button.Disabled = busy || button.HasMeta("starter_unavailable");
+        bool Current()=>update==_starterBusyUpdate&&dialogue==_starterDialogueEpoch&&_starterBusy==busy&&
+            ReferenceEquals(panel,_sourcePanel)&&ReferenceEquals(menu,_starterMenu)&&section==_section;
+        foreach (var button in _starterButtons.ToArray())
+        {
+            if(!Current())return;
+            if(!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_starterButtons.Contains(button))continue;
+            button.Disabled=busy||button.HasMeta("starter_unavailable");
+            if(!Current())return;
+        }
+        if(!Current())return;
         RefreshOrdinaryGrowthHud();
+        if(!Current())return;
         if(_section=="starter-inventory")RefreshStarterBagKeyboard();
     }
     public void ShowStarterStoryMenu(StarterStoryMenu menu, string actor, StarterTownStoryState? town = null)
@@ -95,6 +110,16 @@ public partial class GameUi
     }
     private void RenderStarterDialogue(StarterStoryMenu menu, string sourceText, IReadOnlyList<(string Text, string Name, Action Action, bool Available)> options)
     {
+        var returnToJournal=_journalTalkReturn;
+        if(returnToJournal is not null)
+        {
+            var withReturn=options.ToList();
+            withReturn.Add(("返回任务记录（重新确认状态）","StarterReturnToJournal",()=>
+            {
+                if(ReferenceEquals(returnToJournal,_journalTalkReturn)&&ReferenceEquals(menu,_starterMenu))returnToJournal(menu);
+            },true));
+            options=withReturn;
+        }
         long renderedEpoch = ++_starterDialogueEpoch;
         StarterStoryText = sourceText;
         if (WantedEnvelopeProbeOnly) return;
@@ -313,6 +338,7 @@ public partial class GameUi
         if (_starterRendering || _section is not ("starter-npc" or "starter-inventory" or "starter-journal")) return;
         // Clear the local identity before notifying the controller; its local
         // close may reenter CloseModal without recursively requesting a close.
+        _journalTalkReturn=null;
         if (_section == "starter-journal") ClearTaskJournalSearch();
         _starterRendering = true;
         try { RetireStarterBagKeyboard();_starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
@@ -320,6 +346,7 @@ public partial class GameUi
     }
     public void CloseStarterStoryLocally()
     {
+        _journalTalkReturn=null;
         bool wasRendering = _starterRendering;
         if (_section == "starter-journal" && !wasRendering) ClearTaskJournalSearch();
         _starterRendering = true;
