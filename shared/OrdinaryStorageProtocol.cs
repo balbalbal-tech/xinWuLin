@@ -23,6 +23,10 @@ public sealed record OrdinaryStorageItem(long InstanceId,int Generation,string N
 }
 public sealed record OrdinaryStorageState(uint CharacterId,int Generation,long ActorRevision,long PlayerRevision,string PolicyId,string Session,int Capacity,bool Unlocked,IReadOnlyList<OrdinaryStorageItem> Stored,IReadOnlyList<OrdinaryStorageItem> Depositable)
 {
+    // NEW arrangement history counter; absent in older replies means no arrangements.
+    public long BagMoveRevision {get;init;}
+    public bool BagMoveEnabled {get;init;}
+    public IReadOnlyList<long> BagMoveEligibleInstances {get;init;}=[];
     [JsonRequired] public IReadOnlyList<OrdinaryStorageItem> BagItems {get;init;}=[];
 }
 public sealed record OrdinaryStorageReply : Versioned

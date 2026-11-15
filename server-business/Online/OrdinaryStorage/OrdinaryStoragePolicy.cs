@@ -13,6 +13,7 @@ internal sealed class StoredOrdinaryStorage
     [JsonRequired] public int Generation {get;set;}
     [JsonRequired] public long Completion279Revision {get;set;}
     [JsonRequired] public long AdoptionRevision {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredBagMoveLedger? BagMoves {get;set;}
     [JsonRequired] public List<StorageReceipt> Receipts {get;set;}=[];
 }
 internal sealed record StorageReceipt([property:JsonRequired]string RequestId,[property:JsonRequired]int Generation,
@@ -44,7 +45,7 @@ internal static class OrdinaryStoragePolicy
     }
     internal static int ReservedRevisions(StoredAdventurePlayer p)=>(p.Inventory.StorageSlots?.Count(id=>id!=0)??0)+((OrdinaryCraftingPolicy.Pending(p) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(p) is not null)?1:0)+(p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is {Completed:false}?1:0);
     internal static long ReserveBytes(OnlineState s)=>s.AdventurePlayers.Values.Sum(p=>(long)(p.Inventory.StorageSlots?.Count(id=>id!=0)??0)*1024);
-    private static void ValidateItemTimeline(StoredAdventurePlayer p,StorageReceipt r)
+    internal static void ValidateItemTimeline(StoredAdventurePlayer p,StorageReceipt r)
     {
         var consumed=p.NoviceHunting!.Completions.Values.SingleOrDefault(c=>c.Consumed.Any(i=>i.InstanceId==r.InstanceId));
         var item=p.Inventory.Items.GetValueOrDefault(r.InstanceId)??consumed?.Consumed.Single(i=>i.InstanceId==r.InstanceId)??Headgear.HeadgearPolicy.Consumed(p,r.InstanceId);
@@ -80,6 +81,7 @@ internal static class OrdinaryStoragePolicy
             if(b.Version!=1||b.PolicyId!=Id||b.CharacterId!=p.CharacterId||b.Generation!=p.CharacterGeneration||!Unlocked(p)||
                 b.Completion279Revision!=p.NoviceHunting!.Completions[279].Revision||b.AdoptionRevision<b.Completion279Revision||b.AdoptionRevision>p.Revision||
                 p.Inventory.StorageSlots is not {Count:Capacity}||b.Receipts is null||b.Receipts.Count+p.Inventory.StorageSlots.Count(id=>id!=0)>MaximumReceipts)throw new InvalidDataException("storage_schema");
+            OrdinaryBagMovePolicy.Validate(s,p,b);
             int reserve=ReservedRevisions(p);
             if(p.Revision>AdventureInitialPolicy.MaximumRevision-reserve||s.Gameplay.Actors[p.CharacterId].Revision>long.MaxValue-reserve)throw new InvalidDataException("storage_withdrawal_revision_reserve");
             HashSet<string> ids=[];long last=b.AdoptionRevision-1,lastActor=0;Dictionary<long,int> locations=[];

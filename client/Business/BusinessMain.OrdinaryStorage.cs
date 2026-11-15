@@ -12,9 +12,10 @@ public partial class BusinessMain
     private ulong _storageNextRefresh;
     private sealed record StoragePending(string Id,ushort Opcode,long Epoch,long Connection,long Authentication,uint Character,int Generation,Versioned Request,ulong Sent);
     internal Action<OrdinaryStorageReply>? OrdinaryStorageObservedForQa{get;set;}
-    private static bool IsOrdinaryStorageRequest(ushort op)=>op is OrdinaryStorageOp.Open or OrdinaryStorageOp.Transfer;
+    private static bool IsOrdinaryStorageRequest(ushort op)=>op is OrdinaryStorageOp.Open or OrdinaryStorageOp.Transfer or OrdinaryBagMoveOp.Move;
     private void InitializeOrdinaryStorage()
     {
+        _ui.OrdinaryBagMoveRequested+=MoveOrdinaryBag;
         _ui.OrdinaryStorageOpenRequested+=OpenOrdinaryStorage;
         _ui.OrdinaryStorageTransferRequested+=TransferOrdinaryStorage;
         _ui.OrdinaryStorageCloseRequested+=RetireOrdinaryStorage;
@@ -53,7 +54,7 @@ public partial class BusinessMain
     }
     private void TransferOrdinaryStorage(OrdinaryStorageState context,OrdinaryStorageItem item,bool deposit)
     {
-        if(!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||!ReferenceEquals(context,_ordinaryStorageState)||_pendingOrdinaryStorage is not null||
+        if(BagMoveUnresolved||!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||!ReferenceEquals(context,_ordinaryStorageState)||_pendingOrdinaryStorage is not null||
             _pending.Count>=32||StorageForeignBusy||item.Quantity!=1||
             !(deposit?context.Depositable:context.Stored).Contains(item))return;
         QueueOrdinaryStorage(OrdinaryStorageOp.Transfer,new OrdinaryStorageRequest{RequestId=Guid.NewGuid().ToString("N"),Session=context.Session,
@@ -89,7 +90,7 @@ public partial class BusinessMain
         OrdinaryStorageObservedForQa?.Invoke(reply);RefreshOrdinaryStorage();
         if(reply.Accepted&&reply.RequestOpcode==OrdinaryStorageOp.Transfer)InvalidateOrdinaryGrowthConditions();
     }
-    private void RefreshOrdinaryStorage()=>_ui.ShowOrdinaryStorage(_ordinaryStorageState,_pendingOrdinaryStorage is not null||StorageForeignBusy,StorageFresh&&StorageContact&&_pending.Count<32,_storageNotice);
+    private void RefreshOrdinaryStorage()=>_ui.ShowOrdinaryStorage(_ordinaryStorageState,_pendingOrdinaryStorage is not null||StorageForeignBusy||BagMoveUnresolved,StorageFresh&&StorageContact&&_pending.Count<32,_storageNotice);
     private void ProcessOrdinaryStorage()
     {
         if (!LegacyGameplayEnabled) return;
@@ -101,6 +102,7 @@ public partial class BusinessMain
             if(!StorageCurrent(p)){RetireOrdinaryStorage();return;}
             if(now-p.Sent>=4000&&_connection.Connected){_pendingOrdinaryStorage=p with{Sent=now};_=_connection.SendAsync(p.Opcode,p.Request);}
         }
+        else if(BagMoveUnresolved&&now>=_storageNextRefresh)RetryOrdinaryBagMove();
         else if(!_storageUnavailable&&!StorageFresh&&now>=_storageNextRefresh)SendOrdinaryStorageOpen();
         RefreshOrdinaryStorage();
     }

@@ -29,16 +29,18 @@ public partial class GameUi
         inline.AddChild(confirm);inline.AddChild(cancel);_storageSelectionConfirm=confirm;_storageSelectionCancel=cancel;
         confirm.Pressed+=()=>
         {
+            if(_storageArrange){ConfirmStorageBagMove(panel);return;}
             if(!StorageSelectionPanelCurrent(panel)||confirm.Disabled||_storageUiBusy||!_storageUiFresh||
                 _storageSelection is not {} selected||!selected.Matches(_storageUiState,_storageBagPage,_storageRenderEpoch))return;
             ClearStorageSelection();ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice); // Consume local selection before invoking existing controller.
             OrdinaryStorageTransferRequested?.Invoke(selected.Context,selected.Item,selected.Deposit);
         };
-        cancel.Pressed+=()=>{if(!StorageSelectionPanelCurrent(panel)||cancel.Disabled)return;ClearStorageSelection();ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice);};
+        cancel.Pressed+=()=>{if(!StorageSelectionPanelCurrent(panel)||cancel.Disabled)return;_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice);};
     }
     private void RefreshStorageSelection()
     {
         if(_storageSelectionLabel is null||_storageSelectionConfirm is null||_storageSelectionCancel is null)return;
+        if(_storageArrange){RefreshStorageBagMoveSelection();return;}
         bool valid=StorageSelectionPanelCurrent(_storagePanel)&&!_storageUiBusy&&_storageUiFresh&&
             _storageSelection is {} s&&s.Matches(_storageUiState,_storageBagPage,_storageRenderEpoch);
         if(!valid)ClearStorageSelection();
@@ -47,6 +49,7 @@ public partial class GameUi
             $"NEW 待{(selected.Deposit?"存入":"取回")}：{selected.Item.Name} ×1\n{(selected.Deposit?"行囊":"储物箱")}第{selected.Item.Slot+1}格 · 实例{selected.Item.InstanceId}";
         _storageSelectionLabel.TooltipText=_storageSelectionLabel.Text;
         _storageSelectionConfirm.Text=selected is null?"确认存取1件":selected.Deposit?"确认存入1件":"确认取回1件";
+        _storageSelectionCancel.Text="取消选择";
         _storageSelectionConfirm.Disabled=!valid;_storageSelectionCancel.Disabled=selected is null;
     }
 }

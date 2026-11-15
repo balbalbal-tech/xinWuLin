@@ -77,7 +77,7 @@ public partial class GameUi
             _storageBagNext=p.Bind("$pageNext",()=>ChangeOrdinaryStorageBagPage(1),"OrdinaryStorageBagNext");
             _storageBagPrevious=p.Bind("$pagePervious",()=>ChangeOrdinaryStorageBagPage(-1),"OrdinaryStorageBagPrevious");
             foreach(var button in new[]{_storageBagNext,_storageBagPrevious})if(button?.GetParent() is Control owner)owner.Modulate=Colors.White;
-            BindStorageSelection(p);BindStorageSearch(p);
+            BindStorageSelection(p);BindStorageSearch(p);BindStorageBagMove(p);
             ShowOrdinaryStorage(null,false,false,"");
         }
         finally{_storageRendering=false;}
@@ -98,6 +98,7 @@ public partial class GameUi
     }
     private void StorageItemPressed(StorageCell cell,OrdinaryStorageState? context,OrdinaryStorageItem? item,long epoch)
     {
+        if(_storageArrange){StorageBagMoveCellPressed(cell,context,item,epoch);return;}
         long gesture=cell.GestureEpoch;cell.GestureEpoch=0;
         if(!OrdinaryStorageOpen||_storageUiBusy||!_storageUiFresh||epoch!=_storageRenderEpoch||gesture!=0&&gesture!=epoch||
             context is null||!ReferenceEquals(context,_storageUiState)||item is null||item.Quantity!=1||
@@ -109,6 +110,7 @@ public partial class GameUi
     }
     public void ShowOrdinaryStorage(OrdinaryStorageState? state,bool busy,bool fresh,string notice)
     {
+        if(!ReferenceEquals(_storageUiState,state)||busy||!fresh)ClearStorageBagMoveCells();
         ObserveStorageSearchOwner(state);
         if(!ReferenceEquals(_storageUiState,state)||busy||!fresh)_storageSearchIndex=0;
         bool rebind=!ReferenceEquals(_storageUiState,state)||_storageRenderedPage!=_storageBagPage;
@@ -125,6 +127,7 @@ public partial class GameUi
         if(_storageBagPrevious is not null)_storageBagPrevious.Disabled=busy||_storageBagPage==0;
         foreach(var cell in _storageCells)
         {
+            if(cell.Warehouse&&cell.Index==24){RenderStorageArrangeButton(cell);continue;}
             int slot=cell.Warehouse||!cell.Expansion?cell.Index:30+_storageBagPage*30+cell.Index;
             bool unavailable=slot>=(cell.Warehouse?24:64);
             var item=unavailable||state is null?null:(cell.Warehouse?state.Stored:state.BagItems).SingleOrDefault(i=>i.Slot==slot);
@@ -139,11 +142,11 @@ public partial class GameUi
                 long epoch=_storageRenderEpoch;var context=state;var boundItem=item;
                 cell.Callback=()=>StorageItemPressed(cell,context,boundItem,epoch);cell.Button.Pressed+=cell.Callback;
             }
-            bool eligible=item is not null&&(cell.Warehouse||state!.Depositable.Contains(item));
+            bool eligible=_storageArrange?!cell.Warehouse&&item is not null&&state!.BagMoveEligibleInstances.Contains(item.InstanceId):item is not null&&(cell.Warehouse||state!.Depositable.Contains(item));
             cell.Button.Disabled=busy||!fresh||unavailable||!eligible;
             cell.Text.Text=unavailable?"未开放":item is null?"":item.Name+(item.Quantity>1?$"\n×{item.Quantity}":"");cell.Text.Visible=true;
             cell.Button.TooltipText=unavailable?(cell.Warehouse?"NEW临时规则仅开放前24格；此原版格子暂不可用":"当前不可用"):item is null?"空格 / 无可存取物品":
-                item.Name+"\n"+(!eligible?"此物品/堆叠暂不支持存取":cell.Warehouse?"选择后确认取回行囊":"选择后确认存入储物箱")+$" · 数量{item.Quantity}\nNEW物品控制器 · 服务端确认后生效";
+                item.Name+"\n"+(_storageArrange&&!eligible?"需先从仓库取回且来源可追溯；原starter武器缺装备位置历史，不支持整理":!eligible?"此物品/堆叠暂不支持存取":cell.Warehouse?"选择后确认取回行囊":"选择后确认存入储物箱")+$" · 数量{item.Quantity}\nNEW物品控制器 · 服务端确认后生效";
             if(item is not null&&StorageVerifiedIcon(item)is {} icon)
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
                 TextIn(cell.Root,"$num",item.Quantity.ToString());VisibleIn(cell.Root,"$num",item.Quantity>1);}
@@ -169,7 +172,7 @@ public partial class GameUi
     public void ResetOrdinaryStorage()
     {
         bool previous=_storageRendering;_storageRendering=true;
-        try{ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
+        try{_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
         finally{_storageRendering=previous;}
     }
 }

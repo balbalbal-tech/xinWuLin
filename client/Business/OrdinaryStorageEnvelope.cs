@@ -16,14 +16,7 @@ internal static class OrdinaryStorageEnvelope
             var state=root.GetProperty("state");
             if(state.ValueKind!=JsonValueKind.Null)
             {
-                if(!AdventureEnvelope.Object(state,"characterId","generation","actorRevision","playerRevision","policyId","session","capacity","unlocked","stored","depositable","bagItems"))return false;
-                foreach(string key in new[]{"stored","depositable","bagItems"})
-                {
-                    var items=state.GetProperty(key);
-                    if(items.ValueKind!=JsonValueKind.Array||items.GetArrayLength()>(key=="stored"?24:64))return false;
-                    foreach(var item in items.EnumerateArray())
-                        if(!AdventureEnvelope.Object(item,"instanceId","generation","name","slot","weight","genre","detail","particular","quantity","sourceCatalogSha256"))return false;
-                }
+                if(!StateShape(state))return false;
             }
             var parsed=packet.Json<OrdinaryStorageReply>();
             if(parsed.Version!=1||parsed.RequestId is not {Length:>0 and <=128}||parsed.Code is not {Length:<=256}||
@@ -33,9 +26,25 @@ internal static class OrdinaryStorageEnvelope
         }
         catch(Exception e)when(e is JsonException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException){return false;}
     }
+    internal static bool StateShape(JsonElement state)
+    {
+        string[] keys=["characterId","generation","actorRevision","playerRevision","policyId","session","capacity","unlocked","stored","depositable","bagItems"];
+        if(state.TryGetProperty("bagMoveRevision",out _))keys=[..keys,"bagMoveRevision"];
+        if(state.TryGetProperty("bagMoveEnabled",out _))keys=[..keys,"bagMoveEnabled"];
+        if(state.TryGetProperty("bagMoveEligibleInstances",out _))keys=[..keys,"bagMoveEligibleInstances"];
+        if(!AdventureEnvelope.Object(state,keys))return false;
+        foreach(string key in new[]{"stored","depositable","bagItems"})
+        {
+            var items=state.GetProperty(key);
+            if(items.ValueKind!=JsonValueKind.Array||items.GetArrayLength()>(key=="stored"?24:64))return false;
+            foreach(var item in items.EnumerateArray())
+                if(!AdventureEnvelope.Object(item,"instanceId","generation","name","slot","weight","genre","detail","particular","quantity","sourceCatalogSha256"))return false;
+        }
+        return true;
+    }
     internal static bool Valid(OrdinaryStorageState s)=>s.CharacterId>0&&s.Generation>0&&s.ActorRevision>0&&s.PlayerRevision>0&&
         s.PolicyId==Policy&&s.Session is {Length:32}&&s.Session.All(c=>char.IsAsciiHexDigit(c)&&!char.IsAsciiLetterUpper(c))&&
-        s.Capacity==24&&s.Unlocked&&s.Stored is {Count:<=24}&&s.Depositable is {Count:<=64}&&s.BagItems is {Count:<=64}&&
+        s.BagMoveEligibleInstances is{Count:<=64}&&s.BagMoveEligibleInstances.Distinct().Count()==s.BagMoveEligibleInstances.Count&&s.BagMoveEligibleInstances.All(id=>s.Depositable.Any(i=>i.InstanceId==id))&&s.BagMoveRevision is >=0 and <=OrdinaryBagMoveRules.MaximumReceipts&&s.Capacity==24&&s.Unlocked&&s.Stored is {Count:<=24}&&s.Depositable is {Count:<=64}&&s.BagItems is {Count:<=64}&&
         s.Stored.All(i=>ItemValid(i)&&i.Slot<24&&i.Quantity==1)&&s.BagItems.All(ItemValid)&&
         s.Depositable.All(i=>ItemValid(i)&&i.Quantity==1&&s.BagItems.Contains(i))&&
         s.Stored.Select(i=>i.Slot).Distinct().Count()==s.Stored.Count&&s.BagItems.Select(i=>i.Slot).Distinct().Count()==s.BagItems.Count&&
@@ -44,6 +53,6 @@ internal static class OrdinaryStorageEnvelope
     private static bool ItemValid(OrdinaryStorageItem? item)=>item is {InstanceId:>0,Generation:1,Name.Length:>0 and <=256,Slot:>=0 and <64,Weight:>=0,Genre:>=0,Detail:>=0,Particular:>0,Quantity:>0,SourceCatalogSha256.Length:64}&&
         item.SourceCatalogSha256.All(c=>char.IsAsciiHexDigit(c)&&!char.IsAsciiLetterUpper(c));
     internal static bool SameContents(OrdinaryStorageState a,OrdinaryStorageState b)=>
-        a.Capacity==b.Capacity&&a.Unlocked==b.Unlocked&&a.PolicyId==b.PolicyId&&
+        a.BagMoveEligibleInstances.Order().SequenceEqual(b.BagMoveEligibleInstances.Order())&&a.BagMoveEnabled==b.BagMoveEnabled&&a.BagMoveRevision==b.BagMoveRevision&&a.Capacity==b.Capacity&&a.Unlocked==b.Unlocked&&a.PolicyId==b.PolicyId&&
         a.Stored.OrderBy(i=>i.Slot).SequenceEqual(b.Stored.OrderBy(i=>i.Slot))&&a.Depositable.OrderBy(i=>i.Slot).SequenceEqual(b.Depositable.OrderBy(i=>i.Slot))&&a.BagItems.OrderBy(i=>i.Slot).SequenceEqual(b.BagItems.OrderBy(i=>i.Slot));
 }

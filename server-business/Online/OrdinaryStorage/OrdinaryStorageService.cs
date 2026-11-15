@@ -6,7 +6,7 @@ using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.OrdinaryStorage;
 internal sealed record StorageCaller(uint CharacterId,int Generation,string Account,long OwnerToken);
 internal sealed record StorageResult(bool Accepted,bool Saved,string Code,bool WasReplay=false);
-internal sealed class OrdinaryStorageService
+internal sealed partial class OrdinaryStorageService
 {
     private readonly OnlineState state;
     private readonly Func<StorageCaller,string?> authorize;
@@ -35,13 +35,14 @@ internal sealed class OrdinaryStorageService
         return new(c.CharacterId,c.Generation,a.Revision,p.Revision,OrdinaryStoragePolicy.Id,session.Token,24,true,
             (p.Inventory.StorageSlots??[]).Select((id,slot)=>(id,slot)).Where(x=>x.id!=0).Select(x=>Item(x.id,x.slot)).ToArray(),
             p.Inventory.BagSlots.Select((id,slot)=>(id,slot)).Where(x=>x.id!=0&&OrdinaryStoragePolicy.Admitted(p,p.Inventory.Items[x.id])).Select(x=>Item(x.id,x.slot)).ToArray())
-            {BagItems=p.Inventory.BagSlots.Select((id,slot)=>(id,slot)).Where(x=>x.id!=0).Select(x=>Item(x.id,x.slot)).ToArray()};
+            {BagMoveEligibleInstances=OrdinaryBagMovePolicy.OrdinaryOwner(state,p)?OrdinaryBagMoveReplay.Ready(p).Order().ToArray():[],BagMoveEnabled=OrdinaryBagMovePolicy.OrdinaryOwner(state,p),BagMoveRevision=p.OrdinaryStorage?.BagMoves?.Receipts.Count??0,BagItems=p.Inventory.BagSlots.Select((id,slot)=>(id,slot)).Where(x=>x.id!=0).Select(x=>Item(x.id,x.slot)).ToArray()};
     }
     internal StorageResult Transfer(StorageCaller c,OrdinaryStorageRequest q)
     {
         if(!Owner(c,out var held,out var actor,out var code))return Reject(code);
         if(!OrdinaryCraftingPolicy.RequestValid(q.RequestId)||q.Generation!=c.Generation||q.Quantity!=1||q.ItemGeneration!=1||q.InstanceId<1||q.ExpectedActorRevision<1||q.ExpectedPlayerRevision<1)return Reject("storage_request_invalid");
         code=Gate(c,held);if(code.Length!=0){Invalidate(c.OwnerToken);return Reject(code);}
+        if(held.OrdinaryStorage?.BagMoves?.Receipts.Any(r=>r.RequestId==q.RequestId)==true)return Reject("storage_request_id_conflict");
         var prior=held.OrdinaryStorage?.Receipts.SingleOrDefault(r=>r.RequestId==q.RequestId);
         if(prior is not null)
         {
