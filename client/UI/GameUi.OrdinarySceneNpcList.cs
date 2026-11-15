@@ -10,6 +10,10 @@ public partial class GameUi
     private Func<AdventureWorldState?>? _sceneNpcRead;
     private Action<AdventureWorldState,string>? _sceneNpcGo;
     private static bool SceneNpcLive(Node? n)=>n is not null&&GodotObject.IsInstanceValid(n)&&!n.IsQueuedForDeletion()&&n.IsInsideTree();
+    // Native GUI handles activation/navigation first; these are not list commands.
+    // Keep Space/Enter/Tab/Escape untouched, including the existing explicit Stop fallback.
+    private static bool SceneNpcGameplayKey(InputEvent input)=>input is InputEventKey key&&
+        key.Keycode is Key.Key0 or Key.Key1 or Key.Key2 or Key.Key3 or Key.Key4 or Key.E;
     public void ResetOrdinarySceneNpcList()
     {
         ++_sceneNpcEpoch;_sceneNpcIdentity="";_sceneNpcRead=null;_sceneNpcGo=null;
@@ -34,6 +38,11 @@ public partial class GameUi
             {_sceneNpcPanel=null;if(SceneNpcLive(old))old.QueueFree();return;}
             ShowOrdinarySceneNpcList(epoch,button);
         };
+        button.GuiInput+=input=>
+        {
+            if(SceneNpcGameplayKey(input)&&epoch==_sceneNpcEpoch&&ReferenceEquals(button,_sceneNpcEntry)&&
+                SceneNpcLive(button)&&button.IsVisibleInTree()&&button.HasFocus()&&Page=="adventure")button.AcceptEvent();
+        };
         AddChild(button);
     }
     private void ShowOrdinarySceneNpcList(long epoch,Button entry)
@@ -53,6 +62,14 @@ public partial class GameUi
         bool Current()=>epoch==_sceneNpcEpoch&&Page=="adventure"&&ReferenceEquals(entry,_sceneNpcEntry)&&
             ReferenceEquals(panel,_sceneNpcPanel)&&SceneNpcLive(panel)&&panel.IsVisibleInTree()&&SceneNpcLive(choice)&&SceneNpcLive(go)&&
             ReferenceEquals(panel.GetParent(),this)&&ReferenceEquals(choice.GetParent(),panel)&&ReferenceEquals(go.GetParent(),panel);
+        choice.GuiInput+=input=>{if(SceneNpcGameplayKey(input)&&Current()&&choice.HasFocus())choice.AcceptEvent();};
+        go.GuiInput+=input=>{if(SceneNpcGameplayKey(input)&&Current()&&go.HasFocus())go.AcceptEvent();};
+        var popup=choice.GetPopup();
+        popup.WindowInput+=input=>
+        {
+            if(SceneNpcGameplayKey(input)&&Current()&&GodotObject.IsInstanceValid(popup)&&
+                !popup.IsQueuedForDeletion()&&popup.Visible&&ReferenceEquals(choice.GetPopup(),popup))popup.SetInputAsHandled();
+        };
         go.Pressed+=()=>
         {
             if(!Current()||go.Disabled||ModalOpen||choice.Selected<0||choice.Selected>=rows.Length)return;
