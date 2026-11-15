@@ -115,9 +115,9 @@ public partial class GameUi
         if(rebind||busy||!fresh)ClearStorageSelection();
         _storageUiState=state;_storageUiBusy=busy;_storageUiFresh=fresh;_storageUiNotice=notice;
         string status=busy?"等待服务器确认…":notice=="点击行囊物品存入，点击箱中物品取出"?"选择物品，再确认存入 / 取出":notice.Length>0?notice:!fresh?"正在同步…":"选择物品，再确认存入 / 取出";
-        OrdinaryStorageText=$"NEW · 储物箱可用24格（原版布局35格）\n{status}";
+        OrdinaryStorageText=OrdinaryStorageCapacityText.Header(state,busy,fresh)+$"\n{status}";
         if(!OrdinaryStorageOpen||_storagePanel is not {} p||!GodotObject.IsInstanceValid(p))return;
-        if(_storageStatusLabel is not null)_storageStatusLabel.Text=OrdinaryStorageText;
+        if(_storageStatusLabel is not null){_storageStatusLabel.Text=OrdinaryStorageText;_storageStatusLabel.TooltipText=OrdinaryStorageText+"\n原版布局35格，NEW仅开放24格。数量来自上次服务器回包；负重与最终存取仍由服务器核对。";}
         if(_storageBagPageLabel is not null)_storageBagPageLabel.Text=$"已有行囊第{(_storageBagPage==0?"31–60":"61–64")}格 · 选择物品，再确认存入\n扩容/解锁功能尚未开放";
         p.SetText("$pageLbl",($"{_storageBagPage+1} / 2"));
         if(_storageBagNext is not null)_storageBagNext.Disabled=busy||_storageBagPage==1;
