@@ -26,6 +26,7 @@ public partial class BusinessMain
     private bool FactionTravelAllowsOpcode(ushort opcode)
     {
         if (opcode is Op.CharacterLeave or Op.Logout or AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest) return !TravelGeometrySuppressed || opcode is Op.CharacterLeave or Op.Logout;
+        if(opcode==OrdinaryMapChatOp.Send)return OrdinaryMapChatAllowed();
         if (!AdventureGameplayReady) return false;
         if (opcode is AdventureMovementOp.Move or AdventureMovementOp.Stop) return true;
         return QuanzhouGameplayReady;

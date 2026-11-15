@@ -173,6 +173,9 @@ public sealed partial class BusinessServer
     }
     private bool TravelAllowsBusiness(Peer peer,uint id,ushort op)
     {
+        // Missing selection is denied by chat admission, not this legacy caller
+        // (its refusal message indexes an existing travel selection).
+        if(op==OrdinaryMapChatOp.Send)return !_travelSelections.ContainsKey(peer.Id)||TryOrdinaryMapChatScope(peer,out _);
         if(!_travelSelections.TryGetValue(peer.Id,out var selection)||!selection.Enabled)return true;
         if(CombatTestOpcode(op)||TravelOpcode(op)||Quest283Opcode(op)||Quest293Opcode(op)||Quest294Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
         if(!selection.Ready)return false;
