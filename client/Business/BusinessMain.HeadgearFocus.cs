@@ -59,7 +59,7 @@ public partial class BusinessMain
         OrdinaryHeadgearFocusWireState reply;
         try{reply=packet.Json<OrdinaryHeadgearFocusWireState>();}catch(JsonException){return;}
         if(reply.Version==1&&reply.RequestId==w.Id&&reply.State is{CharacterId:0,Code.Length:>0})
-        {RetireHeadgearWire();if(w.Ui==_ui.CombatTestNavigationRevision)_ui.SetStatus("头饰状态不可用："+reply.State.Code,true);return;}
+        {RetireHeadgearWire();if(w.Ui==_ui.CombatTestNavigationRevision)_ui.SetStatus("头饰状态不可用："+HeadgearFocusReason(reply.State.Code),true);return;}
         if(reply.Version!=1||reply.RequestId!=w.Id||!HeadgearFocusAttempt.Valid(reply.State)||reply.State.CharacterId!=w.Character||reply.State.Generation!=w.Generation)return;
         RetireHeadgearWire();if(w.Ui!=_ui.CombatTestNavigationRevision)return;
         _headgearView=reply.State;ShowHeadgearFocus("上次服务端确认状态；资格在实际请求时重新检查。");
@@ -72,6 +72,27 @@ public partial class BusinessMain
         if(wire.Version!=1||wire.RequestId!=w.Id||wire.Reply is not{} reply||reply.Request!=_headgearAttempt.Command||!HeadgearFocusAttempt.Valid(reply.State))return;
         bool settled=_headgearAttempt.Settle(_adventureAccount,reply);RetireHeadgearWire();
         if(reply.State.CharacterId!=w.Character||reply.State.Generation!=w.Generation||w.Ui!=_ui.CombatTestNavigationRevision)return;
-        _headgearView=reply.State;ShowHeadgearFocus(settled?(reply.Outcome==OrdinaryHeadgearFocusOutcome.Committed?"原操作已持久确认；下方为当前状态。":"原操作未执行："+reply.Code):"结果未确认；保留原操作标识。");
+        _headgearView=reply.State;ShowHeadgearFocus(settled?(reply.Outcome==OrdinaryHeadgearFocusOutcome.Committed?"原操作已持久确认；下方为当前状态。":"原操作未执行："+HeadgearFocusReason(reply.Code)):"结果未确认；保留原操作标识。");
     }
+    // Explain only a reported server rejection; this is not an eligibility check or retry decision.
+    private static string HeadgearFocusReason(string code)
+    {
+        string? detail=code switch
+        {
+            "headgear_disabled" => "当前服务未开放头饰查询或穿脱入口；不表示已持久装备效果被撤销",
+            "headgear_fresh_character_required" or "headgear_owner_or_birth_required" => "需要当前角色对应的明确头饰出生授权，不能为旧角色补领",
+            "headgear_ordinary_owner_required" => "当前普通角色会话不可用，请确认角色连接状态",
+            "headgear_revision_stale" or "headgear_location_stale" => "角色版本或物品位置已变化，请重新读取头饰状态后再选择操作",
+            "headgear_other_save_pending" => "其他操作尚未完成保存，请等待确认后重新读取",
+            "headgear_pending_activity" => "角色当前状态或已有活动不允许穿脱，请先等待技能、制作、休息或成长操作确认",
+            "headgear_item_not_eligible" => "物品身份、来源或所需等级未通过校验；不能仅据此确定是哪项条件",
+            "headgear_bag_required" => "装备前头饰必须在行囊而非仓库；卸下时行囊须有空格，请核对当前位置和空格",
+            "headgear_operation_conflict" => "原操作标识与已保存内容不一致，未提交新的穿脱操作",
+            "headgear_history_full" or "headgear_revision_exhausted" or "headgear_snapshot_capacity" => "本次操作所需记录容量不足，重复请求不会增加容量",
+            "headgear_clock_unsupported" => "服务器时间与已保存历史不一致，暂不能确认新的穿脱",
+            _ => null
+        };
+        return detail is null ? code : detail+"（"+code+"）";
+    }
+
 }
