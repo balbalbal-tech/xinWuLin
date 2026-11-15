@@ -32,6 +32,24 @@ public partial class ConfiguredWorldMapView
     _coordinateInspectDraft=new(catalog,note.Map,currentMap,owner){X=note.X.ToString("R",CultureInfo.InvariantCulture),Z=note.Z.ToString("R",CultureInfo.InvariantCulture)};
     BuildWindow();
    };
+   // HFlow keeps existing rename/delete controls at their natural size when wrapping.
+   var copy=new Button{Name="WorldMapPlaceNoteCopy_"+note.Id,Text="复制便签",FocusMode=FocusModeEnum.All,
+    TooltipText="仅点击时复制此便签名称、地图ID和X/Z；不切图、不读取剪贴板、不移动。"};row.AddChild(copy);
+   if(!Live(row)||!Live(copy)||!ReferenceEquals(copy.GetParent(),row))return;
+   var copyHint=Ui.Wrap("",13,Ui.Muted);row.AddChild(copyHint);
+   if(!Live(row)||!Live(copy)||!Live(copyHint)||!ReferenceEquals(copyHint.GetParent(),row))return;
+   copy.Pressed+=()=>
+   {
+    bool CurrentNote()=>Live(row)&&Live(copy)&&!copy.Disabled&&Live(copyHint)&&
+     ReferenceEquals(copy.GetParent(),row)&&ReferenceEquals(copyHint.GetParent(),row)&&_placeNotes.Contains(note);
+    if(!CurrentNote())return;
+    if(!DisplayServer.HasFeature(DisplayServer.Feature.Clipboard))
+    {copyHint.Text="当前显示环境不支持剪贴板；未复制。";return;}
+    string text=note.Name+" · map:"+note.Map.ToString(CultureInfo.InvariantCulture)+
+     " X:"+note.X.ToString("R",CultureInfo.InvariantCulture)+" Z:"+note.Z.ToString("R",CultureInfo.InvariantCulture);
+    DisplayServer.ClipboardSet(text);
+    if(CurrentNote())copyHint.Text="已请求复制此便签。";
+   };
    var nameInput=new LineEdit{Name="WorldMapPlaceNoteRename_"+note.Id,Text=note.Name,MaxLength=24,CustomMinimumSize=new(160,0),TooltipText="NEW：只修改这项本窗口便签名称，不改变地图或坐标。"};row.AddChild(nameInput);_placeNoteNameInputs.Add(nameInput);
    var rename=new Button{Text="改名",FocusMode=FocusModeEnum.All};row.AddChild(rename);
    var renameHint=Ui.Wrap("",13,Ui.Muted);row.AddChild(renameHint);
