@@ -29,6 +29,7 @@ public partial class MapLoader : Node3D
     private Vector2[] _navVertices = Array.Empty<Vector2>();
     private int[] _navIndices = Array.Empty<int>();
     private readonly Dictionary<string, Texture2D> _textures = new();
+    private readonly HashSet<Texture2D> _borrowedTextures = new(ReferenceEqualityComparer.Instance);
     private readonly List<ArrayMesh> _meshes = new();
     private readonly List<Material> _materials = new();
     private double _animationTime;
@@ -145,6 +146,7 @@ public partial class MapLoader : Node3D
                 var imported = ResourceLoader.Load<Texture2D>(path);
                 if (imported is null) throw new InvalidOperationException("Map texture is missing from export: " + path);
                 // Cached imported wrappers are borrowed, not independently disposable.
+                _borrowedTextures.Add(imported);
                 _textures.Add(texture.Name, imported);
             }
             yield return 1; // One texture; not a time bound.
@@ -175,8 +177,10 @@ public partial class MapLoader : Node3D
         foreach (var mesh in _meshes) mesh.Dispose();
         foreach (var material in _materials) material.Dispose();
         if(_stagedResourceOwnership){foreach(var texture in _stagedOwnedTextures)texture.Dispose();}
-        else foreach (var texture in _textures.Values) texture.Dispose();
+        else foreach (var texture in _textures.Values)
+            if (!_borrowedTextures.Contains(texture)) texture.Dispose();
         _stagedOwnedTextures.Clear();_stagedResourceOwnership=false;
+        _borrowedTextures.Clear();
         _textures.Clear(); _meshes.Clear(); _materials.Clear(); _sourceAnimations.Clear(); _animationTime = 0;
     }
 
