@@ -2,6 +2,18 @@
 
 静态核对基线：`xinWuLin@1e366703b6a5400902528e3dd58743ba9c85c749`；原版：`gs@5988037fa7f800370581c30c23d3b12a37655a9c`。本增量只定位转职入口、现有持久化依赖和最小下一步。未修改生产代码，未运行Lua、原GS、SDK、Host或游戏。逐文件身份、原字节重算和行证据见 [evidence.json](evidence.json)。
 
+## 后续发布状态（2026-11-15，固定至 `92be13e769e07106667810811f86e6b6205363c5`）
+
+本节更新下面 2026-11-11 的“当前/下一步”状态，不改写其原版证据与历史验证范围。**发布源码、类型编译和有限纯检查不等于真实角色可玩或原版验收。**
+
+- **293–295 不再只是计划。** 当前已有默认关闭、同一有限出生身份的接受/完成事务、真实收据、经验尾链、Host 与客户端接线。[293](https://github.com/balbalbal-tech/xinWuLin/tree/92be13e769e07106667810811f86e6b6205363c5/server-business/Online/Quest293Transactions)、[294](https://github.com/balbalbal-tech/xinWuLin/tree/92be13e769e07106667810811f86e6b6205363c5/server-business/Online/Quest294Transactions)、[295及验证边界](https://github.com/balbalbal-tech/xinWuLin/tree/92be13e769e07106667810811f86e6b6205363c5/tests/Quest295Continuation)。这不表示已完成后续296–302、Route4或技能学习链。
+- **294/295 暂勿启用。** 服务端少林场景可提供第四个伙工头，但本固定版本客户端 World NPC 数量预算仍为三；独立预算修复尚未发布。已发布的冷缓存伙工头只读入口不绕过此阻断。真实保存、冷加载、重放、联机与原生流程仍未验收。
+- **普通成长不再以12为实现上限。** [显式 v2 基础能力及验证](https://github.com/balbalbal-tech/xinWuLin/blob/92be13e769e07106667810811f86e6b6205363c5/qa/new-ordinary-growth-through48/README.md)支持同一普通角色至48；旧 wire1 与历史入派窗口仍限12，升13前须有已验证的入派账本。现有有限经验来源不足以达到11级，所以48不是当前玩法可达等级；不授经验、不自动改Route、不开放39/42。旧v1收据及来源身份保留，v2容器迁移有独立前缀兼容。Lua桥只编译、链接并静态核符号，未执行回调或真实存档迁移。
+- **装备与物品也有独立增量。** [头饰来源差距](../../source-gap-headgear-defense/README.md)所述12/4仍只是原字段证据；已发布的有限头饰采用明确NEW的+5攻击输入，不宣称减伤或原公式等价。合法制作绷带已能被普通行囊接纳，并可按[精确制作收据进入既有仓库](../../ORDINARY-BANDAGE-STORAGE.md)；不代表治疗已实现。仓库只核新增revision时序，未实际运行Store或原生存取。
+- **仍须保持身份域隔离。** 普通角色现有35/36学习账本、Route0成长和上述任务链不能借用Mobile的39/42试点权限。原302、教师路线门与39→42学习条件继续按下文及既有专题分别核对。未发布的后继日志和其他候选不计入本节完成范围。
+
+---
+
 ## 原版入口在哪里
 
 原任务表第257行名为“加入流派-少林武宗”，ID302，玄慈接取、玄苦交付；奖励761确实调用 `SetPlayerRoute(4)`，不是根据“武宗/武僧”名称猜ID。玄苦技能脚本第98–102行则先要求Faction1/Route4才显示学习入口。它是转职后的教师门，不是授予Route4的实现。[原任务行](https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_main.txt#L257) · [Route4奖励](https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L654) · [玄苦](https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua#L98-L102)。
