@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>preview</LangVersion><Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup>
+  <Target Name="RequireSharedAssembly" BeforeTargets="ResolveReferences"><Error Condition="'$(SharedAssemblyPath)' == '' Or !Exists('$(SharedAssemblyPath)')" Text="Set SharedAssemblyPath to the matching prebuilt Jianxia2.Shared.dll." /></Target>
+  <ItemGroup><Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath><Private>true</Private></Reference>
+    <Compile Include="../../server-business/Online/OrdinaryStorage/OrdinaryBagMoveReplay.cs" Link="OrdinaryBagMoveReplay.cs" />
+    <Compile Include="../../server-business/Online/OrdinaryStorage/OrdinaryBagEmptyMovePolicy.cs" Link="OrdinaryBagEmptyMovePolicy.cs" />
+  </ItemGroup>
+</Project>

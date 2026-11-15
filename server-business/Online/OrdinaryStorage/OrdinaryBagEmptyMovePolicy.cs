@@ -13,19 +13,19 @@ internal static class OrdinaryBagEmptyMovePolicy
 {
  // A just-vacated cell is proved by an actual preceding mutation, never sparse absence.
  internal static bool VacancyAt(StoredAdventurePlayer p,long playerCut,long actorCut,int cell)=>
-  VacancyAt(p,playerCut,actorCut,cell,OrdinaryBagMoveReplay.UseVacancies(p));
+  VacancyAt(p,playerCut,actorCut,cell,OrdinaryBagMoveReplay.ConsumptionVacancies(p));
  // Replay calls only this overload with its already-processed prefix, never itself.
- internal static bool VacancyAt(StoredAdventurePlayer p,long playerCut,long actorCut,int cell,IReadOnlyList<OrdinaryBagMoveReplay.UseVacancy> useVacancies)
+ internal static bool VacancyAt(StoredAdventurePlayer p,long playerCut,long actorCut,int cell,IReadOnlyList<OrdinaryBagMoveReplay.ConsumptionVacancy> consumptionVacancies)
  {
   int witnesses=(p.OrdinaryStorage?.Receipts??[]).Count(r=>r.Deposit&&r.BagSlot==cell&&r.ExpectedPlayerRevision==playerCut-1&&r.ExpectedActorRevision==actorCut-1);
   witnesses+=(p.BandageDiscards?.Receipts??[]).Count(r=>r.Command.BagCell==cell&&r.Command.ExpectedPlayerRevision==playerCut-1&&r.Command.ExpectedActorRevision==actorCut-1);
   witnesses+=(p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Count(r=>r.Command.SourceCell==cell&&r.Command.ExpectedPlayerRevision==playerCut-1&&r.Command.ExpectedActorRevision==actorCut-1);
-  witnesses+=useVacancies.Count(w=>w.Cell==cell&&w.PlayerAfter==playerCut&&w.ActorAfter==actorCut);
+  witnesses+=consumptionVacancies.Count(w=>w.Cell==cell&&w.PlayerAfter==playerCut&&w.ActorAfter==actorCut);
   return witnesses==1;
  }
  internal static int[] Vacancies(StoredAdventurePlayer p,long actorRevision)
  {
-  var uses=OrdinaryBagMoveReplay.UseVacancies(p);
+  var uses=OrdinaryBagMoveReplay.ConsumptionVacancies(p);
   return Enumerable.Range(0,p.Inventory.BagSlots.Count)
    .Where(c=>p.Inventory.BagSlots[c]==0&&VacancyAt(p,p.Revision,actorRevision,c,uses)).ToArray();
  }
@@ -33,7 +33,7 @@ internal static class OrdinaryBagEmptyMovePolicy
  {
   if(storage.EmptyMoves is not{} ledger)return;
   if(!OrdinaryBagMovePolicy.OrdinaryOwner(s,p)||ledger.Version!=2||ledger.Receipts is not {Count:>0 and <=OrdinaryBagEmptyMoveRules.MaximumReceipts})throw Bad("schema");
-  var uses=OrdinaryBagMoveReplay.UseVacancies(p);
+  var uses=OrdinaryBagMoveReplay.ConsumptionVacancies(p);
   long previousPlayer=0,previousActor=0;int n=0;HashSet<string> ids=[];
   foreach(var r in ledger.Receipts)
   {
