@@ -54,6 +54,9 @@ public partial class GameUi
             GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&button.IsVisibleInTree()&&!button.Disabled;
         Control.GuiInputEventHandler input=e=>
         {
+            if(e is InputEventKey {Pressed:true,Echo:false,Keycode:Key.F,CtrlPressed:true} find&&
+                !find.AltPressed&&!find.MetaPressed&&!find.ShiftPressed&&Current()&&button.HasFocus())
+            { FocusJournalSearchFromRow(button,epoch);return; }
             if(e is not InputEventKey {Pressed:true,Echo:false} k||k.AltPressed||k.CtrlPressed||k.MetaPressed||k.ShiftPressed||
                 k.Keycode is not (Key.Up or Key.Down or Key.Home or Key.End)||!Current()||!button.HasFocus())return;
             var visible=_journalKeyRows.Where(r=>GodotObject.IsInstanceValid(r.Button)&&!r.Button.IsQueuedForDeletion()&&r.Button.IsVisibleInTree()&&!r.Button.Disabled).ToArray();
@@ -71,6 +74,25 @@ public partial class GameUi
         };
         _journalKeyRows.Add(new(key,button,select,input));button.GuiInput+=input;
         // NEW Home/End and arrow handling apply only to focused visible rows; search/filter keys are untouched.
+    }
+    private void FocusJournalSearchFromRow(Button row,long epoch)
+    {
+        uint owner=_journalOwner;int generation=_journalGeneration;long revision=_journalHistoryRevision;
+        var search=_journalSearchBox;var panel=_sourcePanel;
+        bool CurrentSearch()=>epoch==_journalRenderEpoch&&Page=="adventure"&&_section=="starter-journal"&&!_starterBusy&&
+            owner==_journalOwner&&generation==_journalGeneration&&revision==_journalHistoryRevision&&
+            ReferenceEquals(panel,_sourcePanel)&&panel is not null&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&
+            panel.IsInsideTree()&&panel.IsVisibleInTree()&&ReferenceEquals(search,_journalSearchBox)&&
+            search is not null&&GodotObject.IsInstanceValid(search)&&!search.IsQueuedForDeletion()&&
+            search.IsInsideTree()&&search.IsVisibleInTree()&&search.Editable&&panel.IsAncestorOf(search)&&!search.HasImeText()&&
+            GodotObject.IsInstanceValid(row)&&!row.IsQueuedForDeletion()&&row.IsInsideTree()&&row.IsVisibleInTree()&&
+            !row.Disabled&&panel.IsAncestorOf(row)&&_journalKeyRows.Any(r=>ReferenceEquals(r.Button,row));
+        if(!CurrentSearch()||!row.HasFocus())return;
+        row.AcceptEvent();
+        if(!CurrentSearch()||!row.HasFocus())return;
+        search!.GrabFocus();
+        if(!CurrentSearch()||!search.HasFocus())return;
+        search.SelectAll(); // Text/filters/selection unchanged; no writes after the focus/selection signals.
     }
     private void RunJournalRowSelection(string key,long epoch,Action select,bool arrow=false)
     {
