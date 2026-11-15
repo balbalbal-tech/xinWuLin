@@ -39,7 +39,7 @@ public partial class BusinessMain
     private void ReturnFromJournalTalk(StarterStoryMenu menu)
     {
         if(_journalTalkOrigin is not{} origin||!JournalTalkOriginCurrent(origin)||menu.NpcKey!=origin.NpcKey||
-            !ReferenceEquals(menu,_starterStoryReply?.Menu)||!CurrentStarterMenuMatches(menu)||
+            !CurrentStarterMenuMatches(menu)||_starterStoryReply?.Menu?.NpcKey!=menu.NpcKey||
             menu.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()||
             !TaskJournalReadAvailable||!CanSendStarterStory(StarterStoryOp.StateRequest))return;
         // Existing explicit read obtains a new snapshot. The journal filter already

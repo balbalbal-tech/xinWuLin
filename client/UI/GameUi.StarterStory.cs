@@ -11,7 +11,8 @@ public partial class GameUi
     public event Action<StarterStoryMenu, bool>? StarterTeamRequested;
     public event Action<StarterStoryInventoryContext, StarterStoryItemState, bool>? StarterStoryEquipmentRequested;
     private Action<StarterStoryMenu>? _journalTalkReturn;
-    public void SetJournalTalkReturn(Action<StarterStoryMenu>? action)=>_journalTalkReturn=action;
+    public void SetJournalTalkReturn(Action<StarterStoryMenu>? action)
+    { if(_journalTalkReturn!=action)_journalTalkReturn=action; }
     private StarterStoryMenu? _starterMenu;
     private StarterTownStoryState? _starterTown;
     private StarterStoryMenu? _starterProgressMenu;
