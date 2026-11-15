@@ -65,5 +65,7 @@ public sealed partial class BusinessServer
   Send(peer,OrdinaryRetaliationOp.Reply,new OrdinaryRetaliationReply{RequestId=requestId,RequestOp=packet.Opcode,Accepted=result.Accepted,Saved=result.Saved&&AllBusinessSaved,
    WasReplay=result.Replayed,Outcome=outcome,OriginalRequestId=original,ControlSequence=sequence,RequestedSessionId=sessionId,RequestedSessionStopped=stopped,
    Code=result.Code,State=view,Acknowledgement=ack});
+  // Walking advances actor cuts without BusinessOp.State; Read must refresh that cache.
+  if(packet.Opcode==OrdinaryRetaliationOp.Read&&result.Accepted)State(peer,"");
  }
 }

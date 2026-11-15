@@ -52,5 +52,7 @@ public sealed partial class BusinessServer
    WasReplay=result.Replayed,Outcome=result.Outcome,OriginalRequestId=original,ControlSequence=sequence,RequestedEncounterId=encounter,
    RequestedEncounterStopped=packet.Opcode==OrdinaryLethalTrainingOp.Pause&&result.Accepted&&view is not null&&view.EncounterId==encounter&&view.ActiveEncounterId!=encounter,
    Code=result.Code,State=view,Acknowledgement=ack});
+  // Refresh authority after Read without starting, resuming, or reviving the encounter.
+  if(packet.Opcode==OrdinaryLethalTrainingOp.Read&&result.Accepted)State(peer,"");
  }
 }

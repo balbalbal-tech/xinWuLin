@@ -51,6 +51,8 @@ public sealed partial class BusinessServer
    else (accepted,replay,code)=CommitSparring(peer,q,packet.Opcode);
   }
   Send(peer,OrdinarySparringOp.Reply,new OrdinarySparringReply{RequestId=requestId,RequestOp=packet.Opcode,Accepted=accepted,Saved=AllBusinessSaved,WasReplay=replay,Code=code,State=SparringView(peer)});
+  // The typed read alone cannot refresh the actor cut used by subsequent actions.
+  if(accepted&&packet.Opcode==OrdinarySparringOp.Read)State(peer,"");
   if(accepted&&!replay&&packet.Opcode!=OrdinarySparringOp.Read&&peer.Character is uint changed)
   {InvalidateStarterSessions(peer);State(peer,"");PublishAdventureWorlds();}
  }
