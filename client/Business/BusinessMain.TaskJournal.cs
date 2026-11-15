@@ -61,6 +61,16 @@ public partial class BusinessMain
         CloseActiveSkills(); CloseCombatSkills(); CloseStarterStory();
         _starterStoryView = "journal"; RequestStarterStoryState();
     }
+    private void RefreshTaskJournal(StarterStoryState displayed)
+    {
+        // One explicit read of the current journal, not the F6 open/close toggle.
+        // Do not close/reopen or reset local search/selection/scroll to obtain a new snapshot.
+        if(_starterStoryView!="journal"||!ReferenceEquals(displayed,_starterStoryReply?.State)||
+            displayed.CharacterId!=_selected||displayed.Generation!=_cachedBusinessState?.Generation)return;
+        if(!TaskJournalReadAvailable||!CanSendStarterStory(StarterStoryOp.StateRequest))
+        {_ui.SetAdventureNotice("请先停止行走并等待当前操作结束，再点击重新读取；未发送请求。");return;}
+        RequestStarterStoryState(); // Existing exact pending/busy/timeout/close lifetime and fresh reply checks.
+    }
     private void TalkTaskJournal(StarterStoryState displayed,int taskId,string npcKey)
     {
         // An explicit current-row action, never a deferred navigation arrival.

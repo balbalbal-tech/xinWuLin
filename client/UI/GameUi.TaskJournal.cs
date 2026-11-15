@@ -6,6 +6,9 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     public event Action? StarterJournalRequested;
+    public event Action<StarterStoryState>? StarterJournalRefreshRequested;
+    private Button? _journalRefreshButton;
+    private Action? _journalRefreshAction;
     public event Action<StarterStoryState,int,string>? StarterJournalTrackedTaskRequested;
     public event Action<StarterStoryState, int>? StarterJournalNavigateRequested;
     public event Action<StarterStoryState,int>? StarterJournalNoviceTargetRequested;
@@ -13,6 +16,34 @@ public partial class GameUi
     public event Action<StarterStoryState,int,string>? StarterJournalTalkRequested;
     private Action? _journalNoviceAvailability;
     public void RefreshTaskJournalNoviceTarget()=>_journalNoviceAvailability?.Invoke();
+    private void BindTaskJournalRefresh(SourcePrefabView panel,StarterStoryState state,long epoch)
+    {
+        bool Current()=>epoch==_journalRenderEpoch&&Page=="adventure"&&_section=="starter-journal"&&
+            ReferenceEquals(panel,_sourcePanel)&&_journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&
+            _journalHistoryRevision==state.Revision&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&panel.IsInsideTree()&&panel.IsVisibleInTree();
+        if(!Current())return;
+        var old=_journalRefreshButton;var oldAction=_journalRefreshAction;
+        _journalRefreshButton=null;_journalRefreshAction=null;
+        if(old is not null)
+        {
+            _starterButtons.Remove(old);
+            if(GodotObject.IsInstanceValid(old))
+            {if(oldAction is not null)old.Pressed-=oldAction;if(!old.IsQueuedForDeletion())old.QueueFree();}
+        }
+        if(!Current())return;
+        var button=new Button{Name="TaskJournalExplicitRead",Text="重新读取任务记录",Position=new(508,8),CustomMinimumSize=new(190,32),FocusMode=Control.FocusModeEnum.All,ZIndex=10,Disabled=_starterBusy};
+        button.TooltipText="NEW：显式读取一次服务器任务快照；保留本地筛选和搜索，不自动移动、交谈、接取或提交。";
+        panel.AddChild(button);
+        if(!Current()){if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.QueueFree();return;}
+        Action action=()=>
+        {
+            if(!Current()||_starterBusy||!ReferenceEquals(button,_journalRefreshButton)||!GodotObject.IsInstanceValid(button)||
+                button.IsQueuedForDeletion()||!button.IsInsideTree()||!button.IsVisibleInTree()||button.Disabled||!panel.IsAncestorOf(button))return;
+            StarterJournalRefreshRequested?.Invoke(state); // Last operation; the existing busy setter may replace the panel.
+        };
+        _journalRefreshButton=button;_journalRefreshAction=action;_starterButtons.Add(button);button.Pressed+=action;
+    }
+
     private readonly OrdinaryTaskJournalFilter _journalFilter=new();
     private OptionButton? _journalFilterChoice;
     private readonly OrdinaryJournalSearch _journalSearch = new();
@@ -408,6 +439,7 @@ public partial class GameUi
             if (p.Object("$questInfo") is { } info) p.ReflowSourceTable(info);
             if (p.Object("Scroll View") is { } left) p.MakePanelScroll(left, "TaskJournalListScroll", true)?.SetOffset(leftOffset);
             if (p.Object("$rightScrollView") is { } right) p.MakePanelScroll(right, "TaskJournalDetailScroll", true)?.SetOffset(rightOffset);
+            BindTaskJournalRefresh(p,state,epoch);
         }
         finally { _starterRendering = false; }
     }
