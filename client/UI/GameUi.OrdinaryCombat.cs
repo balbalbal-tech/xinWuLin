@@ -173,7 +173,7 @@ public partial class GameUi
         string targetText=target is null?"当前目标不可用":$"{(target.RabbitTarget is not null?"小白兔":"练习目标")} {target.Hp}/{target.MaxHp}";
         OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳1级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
-        slot.Visible=_ordinarySkillOwned;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标\n177/178子特效未恢复";
+        slot.Visible=_ordinarySkillOwned;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n177/178子特效未恢复";
         TextIn(slot,"$level","1");TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");
         VisibleIn(slot,"$SpellCD",remaining>0);
         if(state is not null)
@@ -191,7 +191,7 @@ public partial class GameUi
             bool owned=OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36);
             bool available=_ordinaryJiayeCanCast;
             string detail=(state is null?"等待战斗状态同步":$"迦叶腿1级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+jiayeNotice;
-            jiaye.Visible=owned;jiaye.TooltipText=detail+"\nNEW第二课 · 与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";
+            jiaye.Visible=owned;jiaye.TooltipText=detail+"\nNEW第二课 · 选中目标后按2或点击图标\n与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";
             TextIn(jiaye,"$level","1");TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");VisibleIn(jiaye,"$SpellCD",remaining>0);
             if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;mask.QueueRedraw();}
             foreach(var button in _ordinaryJiayeButtons){button.Disabled=!available;button.TooltipText=jiaye.TooltipText;}

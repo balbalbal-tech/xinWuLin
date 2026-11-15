@@ -230,6 +230,20 @@ public partial class BusinessMain
         {
             if(key.Keycode==Key.F5){OpenOrdinarySkills();GetViewport().SetInputAsHandled();return true;}
             if(key.Keycode==Key.Escape&&_ui.OrdinarySkillsOpen){_ui.CloseModal();GetViewport().SetInputAsHandled();return true;}
+            // NEW keyboard adapter for the existing ordinary HUD, not a second
+            // binding/target-selection system. Keep all existing cast authority.
+            if(!_combatTestMode&&!_ui.ModalOpen&&_ordinaryActiveSkill&&HasOrdinaryCombatOwnership&&
+                !key.CtrlPressed&&!key.AltPressed&&!key.ShiftPressed&&!key.MetaPressed)
+            {
+                int skillId=key.Keycode switch{Key.Key1=>35,Key.Key2=>36,_=>0};
+                if(skillId!=0&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatState,skillId))
+                {
+                    // Own this unmodified key even when the existing cast gate
+                    // rejects cooldown, missing target, pending reply or gas.
+                    GetViewport().SetInputAsHandled();
+                    CastActiveSkill(skillId);RefreshOrdinaryCombatCast("");return true;
+                }
+            }
         }
         if(!_ordinaryActiveSkill||input is not InputEventMouseButton{ButtonIndex:MouseButton.Left} mouse||_ui.ModalOpen||SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position))return false;
         // A gesture owned by this feature is consumed even if its owner/target dies
