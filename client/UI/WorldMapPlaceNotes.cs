@@ -29,4 +29,17 @@ public sealed class WorldMapPlaceNotes
  }
  public bool Contains(Note note)=>items.Any(n=>ReferenceEquals(n,note));
  public bool Remove(Note note){int i=items.FindIndex(n=>ReferenceEquals(n,note));if(i<0)return false;items.RemoveAt(i);return true;}
+ // Atomically replace only this map's notes after validating the entire imported value set.
+ public bool TryImport(object source,long ownerEpoch,uint current,IReadOnlyList<WorldMapSavedNote> values,Func<uint,double,double,bool> allowed)
+ {
+  if(!ReferenceEquals(catalog,source)||owner!=ownerEpoch||currentMap!=current||values.Count>8)return false;
+  var replacement=values.Select(n=>new WorldMapSavedNote(n.Name,n.X,n.Z)).ToArray();
+  var positions=new HashSet<(double,double)>();
+  if(replacement.Any(n=>string.IsNullOrWhiteSpace(n.Name)||n.Name.Length>24||n.Name!=n.Name.Trim()||n.Name.Any(char.IsControl)||
+   !double.IsFinite(n.X)||!double.IsFinite(n.Z)||Math.Abs(n.X)>100000||Math.Abs(n.Z)>100000||!positions.Add((n.X,n.Z))||!allowed(current,n.X,n.Z)))return false;
+  var retained=items.Where(n=>n.Map!=current).ToList();
+  if(retained.Count+replacement.Length>8)return false;
+  retained.AddRange(replacement.Select(n=>new Note(++nextId,current,n.Name,n.X,n.Z)));
+  items.Clear();items.AddRange(retained);return true;
+ }
 }

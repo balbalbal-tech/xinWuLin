@@ -103,6 +103,8 @@ public partial class NewConfiguredWorldMain
   if(options?.OrdinaryLobbyEnabled!=true)return;
   if(!LobbyCurrent||lobbyWire is null||lobbyLease is null||lobbyJoining is null||!lobbyWire.ObserveAdmittedGameplayJoin(lobbyLease,lobbyJoining,admitted))throw new InvalidDataException("lobby_actual_join_not_admitted");
   lobbyAdmittedCharacter=lobbyJoining.Character;
+  worldMap.BindPersistentNoteOwner(new WorldMapNoteOwner(WorldMapNoteDocumentCodec.Mode,
+   lobbyJoining.Request.DirectoryId,lobbyJoining.Character.SlotId,lobbyJoining.Character.CharacterId));
   lobbyFlights.Clear();lobbyJoining=null;lobbyCreator.Clear();lobbySelector.Clear();lobbyActions.Hide();
  }
  private void RefreshLobby()
@@ -121,6 +123,7 @@ public partial class NewConfiguredWorldMain
  }
  private void RetireLobby()
  {
+  worldMap?.BindPersistentNoteOwner(null);
   travelResults.Retire();RetireOrdinaryWarningSession();
   if(lobbyLease is not null)lobbyWire?.Disconnect(lobbyLease);
   lobbyAdmittedCharacter=null;lobbyLease=null;lobbyTransport=null;lobbyJoining=null;lobbyFlights.Clear();

@@ -7,14 +7,14 @@ public partial class ConfiguredWorldMapView
  private readonly List<LineEdit> _placeNoteNameInputs=new();
  private bool PlaceNoteNameHasFocus()=>_placeNoteNameInputs.Any(c=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c)&&c.HasFocus());
  private void ClearPlaceNotes(){_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteNameInputs.Clear();}
- private void BuildPlaceNotes(VBoxContainer column,long generation,WorldMapCatalog catalog)
+ private void BuildPlaceNoteRows(VBoxContainer column,long generation,WorldMapCatalog catalog)
  {
   _placeNoteNameInputs.Clear();
   _placeNotes.Bind(catalog,_state.OwnerEpoch,_state.CurrentMapId);
   if(_placeNotes.Items.Count==0)return;
   long owner=_state.OwnerEpoch;uint currentMap=_state.CurrentMapId;
   var box=new VBoxContainer{Name="WorldMapWindowPlaceNotes"};column.AddChild(box);
-  box.AddChild(Ui.Wrap("NEW 本窗口地点便签（最多 8 项，关闭清空；只读，不是持久收藏）",14,Ui.Muted));
+  box.AddChild(Ui.Wrap("NEW 地点便签草稿（最多 8 项，关闭清空；仅显式本机保存可留存）",14,Ui.Muted));
   bool Live(Control c)=>Current(generation)&&ReferenceEquals(catalog,_state.Catalog)&&owner==_state.OwnerEpoch&&currentMap==_state.CurrentMapId&&GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c);
   if(!Live(box))return;
   var filterRow=new HBoxContainer();box.AddChild(filterRow);
