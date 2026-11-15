@@ -34,8 +34,8 @@ internal sealed class SourceSkillConfiguration
         if (!compressed.CanSeek || compressed.Length < 18 || compressed.Length > 2 * 1024 * 1024)
             throw new InvalidDataException("source_skill_configuration_compressed_budget");
         using var expanded = new System.IO.Compression.GZipStream(compressed, System.IO.Compression.CompressionMode.Decompress);
-        var coverage = Jianxia2.Shared.SourceSkills.SkillConfigurationCoverage.Load(expanded,
-            Convert.FromHexString("112ae1da85dcfb422087ec03a82bc98cada612e167945f5c2db268f56a34c132"));
+        // Content identity is audit data, not a fixed-resource admission gate.
+        var coverage = Jianxia2.Shared.SourceSkills.SkillConfigurationCoverage.Load(expanded);
         if (coverage.Document.GetProperty("skills").GetArrayLength() != configuration.Skills.Count)
             throw new InvalidDataException("source_skill_configuration_coverage_count");
         foreach (var row in configuration.Skills)

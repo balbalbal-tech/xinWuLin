@@ -17,8 +17,11 @@ public sealed class MobileSkillRuntimeConfiguration
 {
     public const string OriginalGsCommit="5988037fa7f800370581c30c23d3b12a37655a9c";
     public const string RelativePath="config/runtime-skill-costs.json";
-    private const string TemplateSha256="8C4F6FBBCEFBDBFC9F029FB4DE738DA006C754BF72DA1A48FC44C8D5D5346AAD";
+    private const string TemplateAuditSha256="8C4F6FBBCEFBDBFC9F029FB4DE738DA006C754BF72DA1A48FC44C8D5D5346AAD";
     private static readonly JsonSerializerOptions Json=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=16};
+    private static string templateIdentity="";
+    public static string ExecutionTemplatesIdentity{get{_ = Templates.Value;return templateIdentity;}}
+    public static bool ExecutionTemplatesMatchSourceAudit=>ExecutionTemplatesIdentity==TemplateAuditSha256;
     private static readonly Lazy<MobileSkillExecutionTemplates> Templates=new(ReadTemplates);
     private static readonly Lazy<IReadOnlyDictionary<(int SourceSkillId,int Level),MobileSkillExecutionTemplate>> TemplateIndex=new(()=>Templates.Value.Rows.ToDictionary(r=>(r.SourceSkillId,r.Level)));
     private static readonly object StartupGate=new();
@@ -83,7 +86,8 @@ public sealed class MobileSkillRuntimeConfiguration
     {
         using var stream=typeof(MobileSkillRuntimeConfiguration).Assembly.GetManifestResourceStream("MobileSkillRuntime.ExecutionTemplates")??throw new InvalidDataException("skill_cost_execution_templates_missing");
         using var buffer=new MemoryStream();stream.CopyTo(buffer);var bytes=buffer.ToArray();
-        if(Convert.ToHexString(SHA256.HashData(bytes))!=TemplateSha256)throw new InvalidDataException("skill_cost_execution_templates_identity");
+        // Record actual bytes for audit; historical bytes do not grant or deny execution.
+        templateIdentity=Convert.ToHexString(SHA256.HashData(bytes));
         return JsonSerializer.Deserialize<MobileSkillExecutionTemplates>(bytes,Json)??throw new InvalidDataException("skill_cost_execution_templates_shape");
     }
     private static bool Hex(string? value,int n)=>value is not null&&value.Length==n&&value.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');

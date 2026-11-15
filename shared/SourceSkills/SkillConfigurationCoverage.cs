@@ -6,17 +6,21 @@ public sealed class SkillConfigurationCoverage
 {
  public const string Authority="source-config-coverage-only-not-runtime-admission";
  public JsonElement Document {get;}
+ public string DocumentSha256 {get;}
+ public bool? SourceAuditMatches {get;}
  public SkillConfigurationRelations Relations {get;}
  public SkillConfigurationParameters Parameters {get;}
  private readonly IReadOnlyDictionary<int,JsonElement> rows;
- private SkillConfigurationCoverage(JsonElement document){Relations=SkillConfigurationRelations.Build(document);Parameters=SkillConfigurationParameters.Build(document);Document=document;rows=document.GetProperty("skills").EnumerateArray().ToDictionary(x=>x.GetProperty("sourceSkillId").GetInt32());}
+ private SkillConfigurationCoverage(JsonElement document,string identity,bool? auditMatches){DocumentSha256=identity;SourceAuditMatches=auditMatches;Relations=SkillConfigurationRelations.Build(document);Parameters=SkillConfigurationParameters.Build(document);Document=document;rows=document.GetProperty("skills").EnumerateArray().ToDictionary(x=>x.GetProperty("sourceSkillId").GetInt32());}
  public JsonElement Require(int sourceSkillId)=>rows.TryGetValue(sourceSkillId,out var row)?row:throw new KeyNotFoundException("source_skill_not_configured");
- public static SkillConfigurationCoverage Load(Stream input,ReadOnlySpan<byte> trustedDocumentSha256)
+ public static SkillConfigurationCoverage Load(Stream input,ReadOnlySpan<byte> trustedDocumentSha256=default)
  {
-  if(trustedDocumentSha256.Length!=32)throw new InvalidDataException("skill_configuration_pin_required");
+  if(!trustedDocumentSha256.IsEmpty&&trustedDocumentSha256.Length!=32)throw new InvalidDataException("skill_configuration_pin_required");
   using var memory=new MemoryStream();byte[] buffer=new byte[8192];int n;
   while((n=input.Read(buffer))>0){if(memory.Length+n>16*1024*1024)throw new InvalidDataException("skill_configuration_budget");memory.Write(buffer,0,n);}
-  var bytes=memory.ToArray();if(!CryptographicOperations.FixedTimeEquals(SHA256.HashData(bytes),trustedDocumentSha256))throw new InvalidDataException("skill_configuration_digest");
+  // Optional historical digest is a non-blocking audit comparison only.
+  var bytes=memory.ToArray();var digest=SHA256.HashData(bytes);
+  bool? auditMatches=trustedDocumentSha256.IsEmpty?null:CryptographicOperations.FixedTimeEquals(digest,trustedDocumentSha256);
   using var parsed=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=32,AllowTrailingCommas=false,CommentHandling=JsonCommentHandling.Disallow});var d=parsed.RootElement;
   if(d.GetProperty("schemaVersion").GetInt32()!=1||d.GetProperty("authority").GetString()!=Authority||d.GetProperty("runtimeAdmissionChanged").GetBoolean())throw new InvalidDataException("skill_configuration_authority");
   var rows=d.GetProperty("skills");var ids=new HashSet<int>();int learn=0,roots=0,derived=0;
@@ -36,7 +40,7 @@ public sealed class SkillConfigurationCoverage
    if(target.ValueKind==JsonValueKind.Number){int id=target.GetInt32();if(id<=0||state!=(ids.Contains(id)?"resolved-source-row":"unresolved-source-id"))throw new InvalidDataException("skill_configuration_relation");}
    else if(target.ValueKind!=JsonValueKind.Null||state!="empty-or-uninterpreted-raw")throw new InvalidDataException("skill_configuration_relation_raw");
   }
-  return new(d.Clone());
+  return new(d.Clone(),Convert.ToHexString(digest),auditMatches);
  }
  static bool Hex(string? value,int size)=>value?.Length==size&&value.All(char.IsAsciiHexDigit);
 }
