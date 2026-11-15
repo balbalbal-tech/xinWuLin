@@ -174,7 +174,7 @@ internal sealed partial class OrdinaryCraftingService
             return new(true, true, "");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        { if (published != 0) faulted = true; return Reject(faulted ? "craft_commit_contract_failed" : "craft_save_failed", false); }
+        { if (handoff || published != 0) faulted = true; return Reject(faulted ? "craft_commit_contract_failed" : "craft_save_failed", false); }
         catch (Exception e) when (e is InvalidDataException or InvalidOperationException or OverflowException or JsonException)
         { if (handoff || published != 0) faulted = true; return Reject(faulted ? "craft_commit_contract_failed" : "craft_admission_failed", !faulted); }
         finally { executing = false; }

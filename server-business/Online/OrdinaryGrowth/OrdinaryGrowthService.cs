@@ -179,9 +179,8 @@ internal sealed class OrdinaryGrowthService
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            // Production commit only throws these before replacement. A custom
-            // commit that throws after publication violates the explicit contract.
-            if (published != 0) contractFailed = true;
+            // After handoff, an I/O failure does not prove the durable replacement was absent.
+            if (handoff || published != 0) contractFailed = true;
             return Reject(contractFailed ? "ordinary_growth_commit_contract_failed" : "ordinary_growth_save_failed", false);
         }
         catch (Exception error) when (error is InvalidDataException or InvalidOperationException or OverflowException or JsonException)
