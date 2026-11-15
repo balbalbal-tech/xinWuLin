@@ -21,7 +21,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null,string? ConfiguredWeaponCombatAdmissionPath=null,bool CombatTestSkillRangeEnabled=false,bool OrdinaryRestEnabled=false,bool Quest293Enabled=false,bool Quest294Enabled=false,bool HeadgearFocusEnabled=false);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null,string? ConfiguredWeaponCombatAdmissionPath=null,bool CombatTestSkillRangeEnabled=false,bool OrdinaryRestEnabled=false,bool Quest293Enabled=false,bool Quest294Enabled=false,bool HeadgearFocusEnabled=false,bool Quest295Enabled=false);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -57,7 +57,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool OtherNonMovementBusinessSaved=>_headgearFocus?.PublicationFaulted!=true&&_quest294?.PublicationFaulted!=true&&_quest293?.PublicationFaulted!=true&&_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
+    private bool OtherNonMovementBusinessSaved=>_headgearFocus?.PublicationFaulted!=true&&_quest295?.PublicationFaulted!=true&&_quest294?.PublicationFaulted!=true&&_quest293?.PublicationFaulted!=true&&_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
     private bool NonMovementBusinessSaved=>OtherNonMovementBusinessSaved&&(_ordinaryGrowth?.IsSaved??true)&&(_ordinaryCrafting?.IsSaved??true);
     private bool OtherBusinessSaved=>OtherNonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private bool AllBusinessSaved=>!_unpublishedRecoveryRequired&&!UnpublishedStateSignaled&&NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
@@ -107,6 +107,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _quest293Enabled=options.Quest293Enabled;
         _quest294Enabled=options.Quest294Enabled;
         if(_quest294Enabled&&!_quest293Enabled)throw new InvalidDataException("quest294_requires_quest293");
+        _quest295Enabled=options.Quest295Enabled;
+        if(_quest295Enabled&&!_quest294Enabled)throw new InvalidDataException("quest295_requires_quest294");
         if(_quest293Enabled&&(!options.Quest283Enabled||!options.FactionTravelEnabled||options.MobileBootstrap is not null||options.ConfiguredWeaponCombatAdmissionPath is not null||options.CombatTestEnabled))throw new InvalidDataException("quest293_ordinary_fresh_profile_required");
         if(_quest283Enabled&&(!options.StarterStoryEnabled||options.StarterStoryRoot is null||options.NoviceHuntingRoot is null||options.ShaolinNavigationPath is null))
             throw new InvalidDataException("quest283_requires_story_novice_shaolin_sources");
@@ -284,6 +286,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 if(_adventureCreation is null||_starterStory?.NoviceHuntingEnabled!=true)throw new InvalidDataException("headgear_creation_sources_required");
                 _headgearFocus=new(_store,HeadgearFocusAuthority,TravelSourcesSaved,_time);
                 _adventureCreation.HeadgearFocusEnabled=true;
+            }
+            if(_quest295Enabled)
+            {
+                var source295=Quest295Transactions.Quest295SourceCatalog.Load(Path.Combine(options.StarterStoryRoot!,"original"));
+                Quest295Transactions.Quest295Validation.RequireLoadedSource(source295);
+                _quest295=new(_store,source295,(caller,full)=>_peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?Quest295Authority(owner,caller.CharacterId,full):"not_selected",(caller,action)=>Quest295Contact(caller.CharacterId,action),TravelSourcesSaved,_time);
             }
             if(options.OrdinaryStorageEnabled)
             {
@@ -584,6 +592,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(HeadgearFocusOpcode(packet.Opcode)){HandleHeadgearFocus(p,cid,packet,id);return;}
             if(Quest293Opcode(packet.Opcode)){HandleQuest293(p,cid,packet,id);return;}
             if(Quest294Opcode(packet.Opcode)){HandleQuest294(p,cid,packet,id);return;}
+            if(Quest295Opcode(packet.Opcode)){HandleQuest295(p,cid,packet,id);return;}
             // Story has its own synchronous read-only admission for every shared
             // dirty producer and transition. It never checkpoints a denied request.
             if(packet.Opcode is PathMovementOp.Negotiate or PathMovementOp.Heartbeat){HandleAdventurePath(p,cid,packet);return;}

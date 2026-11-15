@@ -46,13 +46,13 @@ internal sealed partial class StarterStoryService
         int trainingSlot = ActiveSlot(p, 273);
         StarterTrainingPolicy.Validate(p, Complete(p, 273), trainingSlot);
         long allBits = sequence.Where(id=>id<280).Aggregate(0L, (mask, id) => mask | StarterStoryPolicy.CompletionMask(id));
-        if ((p.Tasks.GetValueOrDefault(3017) & ~((p.Quest283 is null ? 7L : 15L) | (p.Quest293 is null ? 0L : 8192L) | (p.Quest294 is null ? 0L : 16384L))) != 0 || (p.Tasks[3016] & ~allBits) != 0 || p.Tasks[2956] != 0 &&
+        if ((p.Tasks.GetValueOrDefault(3017) & ~((p.Quest283 is null ? 7L : 15L) | (p.Quest293 is null ? 0L : 8192L) | (p.Quest294 is null ? 0L : 16384L) | (p.Quest295 is null ? 0L : 32768L))) != 0 || (p.Tasks[3016] & ~allBits) != 0 || p.Tasks[2956] != 0 &&
             (p.Tasks[2956] is < int.MinValue or > int.MaxValue || !sequence.Contains((int)p.Tasks[2956])) ||
             p.Tasks[3359] < 0 || p.Tasks[3359] > sequence.Count || p.Tasks[3378] is < int.MinValue or > int.MaxValue ||
             Enumerable.Range(2978, 30).Any(id => p.Tasks[id] != 0 && !(trainingSlot != 0 && (id == trainingSlot + 10 || id == trainingSlot + 20)))) throw new InvalidDataException("starter_task_domain");
         //293 owns a separate source statistic (3360), not another increment of3359.
         // Its exact active slot/receipt/bit is checked by Quest293Validation.
-        var active = Enumerable.Range(2968, 10).Select(id => p.Tasks[id]).Where(value => value != 0 && !(p.Quest293 is not null && value == 293) && !(p.Quest294 is not null && value == 294)).ToArray();
+        var active = Enumerable.Range(2968, 10).Select(id => p.Tasks[id]).Where(value => value != 0 && !(p.Quest293 is not null && value == 293) && !(p.Quest294 is not null && value == 294) && !(p.Quest295 is not null && value == 295)).ToArray();
         if (active.Length > 1 || active.Any(id => id < int.MinValue || id > int.MaxValue || !sequence.Contains((int)id)) ||
             active.Any(id => Complete(p, checked((int)id)))) throw new InvalidDataException("starter_active_task_domain");
         int completed = sequence.Count(id => Complete(p, id));

@@ -1,0 +1,158 @@
+{
+  "production_base": "40ee42240f825696ecffc76c11fcf3a263ef068a",
+  "production_files": 28,
+  "source_manifest_sha256": "6f9b125e4b4914136fd3c1dd01b538fa68c6a5915e47aa7c31d93cc51e4e0c3f",
+  "known_blocker": "Do not enable294/295: published ordinary Shaolin4NPC World rejected by client <=3 budget. Independent repair excluded.",
+  "runs": [
+    {
+      "kind": "source/catalog/checkpoints pure",
+      "started_utc": "2026-11-14T23:50:31.564773+00:00",
+      "elapsed_seconds": 1.2394714439997188,
+      "compiler_exit_code": 0,
+      "stages": [
+        {
+          "stage": "compile",
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true
+        },
+        {
+          "stage": "pure",
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true
+        }
+      ],
+      "inputs_unchanged": true,
+      "source_count": 8,
+      "input_manifest_sha256": "e495aa0486d27959566116ac010f6501d05fbebd15fb88401b5336f6874a4c06",
+      "output_sha256": null,
+      "process_group_remaining": null,
+      "scope": "Actual pure six-file295 SourceCatalog.Load and SourceDelta plus actual293/294/295 zero-balance checkpoints; real ResourceAssetBytes; explicit XP policy facade only. No receipt/transaction/Store/Host/Main/Godot or game/API artifact execution."
+    },
+    {
+      "kind": "actual DTO wire and extracted Client predicates",
+      "started_utc": "2026-11-15T00:10:22.551481+00:00",
+      "elapsed_seconds": 1.0450895120002315,
+      "compiler_exit_code": 0,
+      "stages": [
+        {
+          "stage": "compile",
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true
+        },
+        {
+          "stage": "pure",
+          "exit_code": 0,
+          "timeout": false,
+          "group_remaining": [],
+          "leader_reaped": true
+        }
+      ],
+      "inputs_unchanged": true,
+      "source_count": 3,
+      "input_manifest_sha256": "866c185c5d9d7f2808e2f8594afc02ed9e9e8d2b19c18d88ef6ef4c33ea4d419",
+      "output_sha256": null,
+      "process_group_remaining": null,
+      "scope": "Actual295 DTO plus actual Shared052718ff WireJson/Packet; exact extracted client wire predicates, outer w expected identity facade only. No BusinessMain/Host/Store/receipt/transaction/Godot execution, no authority or native claim."
+    },
+    {
+      "kind": "full Shared direct type compile",
+      "started_utc": "2026-11-15T00:21:13.089241+00:00",
+      "elapsed_seconds": 9.152297495000312,
+      "compiler_exit_code": 0,
+      "stages": null,
+      "inputs_unchanged": true,
+      "source_count": 280,
+      "input_manifest_sha256": "21db909b4facc2e71080e7701736f01f9b285ee7eef918bbe8f7a91eb7d77a19",
+      "output_sha256": "663d9a593deb378813d2f5a97292afdba35ef57a3c3b90f1ce490c349caad3c6",
+      "process_group_remaining": [],
+      "scope": "Shared direct type compile only; no generated artifact execution"
+    },
+    {
+      "kind": "full Client direct type compile",
+      "started_utc": "2026-11-15T00:23:11.552405+00:00",
+      "elapsed_seconds": 58.60504269200101,
+      "compiler_exit_code": 0,
+      "stages": null,
+      "inputs_unchanged": true,
+      "source_count": 1646,
+      "input_manifest_sha256": "4f35266a167bba07c10c5cc7d9ea544ab0fb6a885479b41dd332c0c2c3c43bcb",
+      "output_sha256": "48b50a89844ea91be54f795b93eaf48f237dc0c05b7ab1f85e23aee806377369",
+      "process_group_remaining": [],
+      "scope": "Client direct type compile only; no generated artifact execution"
+    }
+  ],
+  "online_recovered": {
+    "observed_utc": "2026-11-15T00:28:13.253358+00:00",
+    "compiler_exit_code": 0,
+    "compiler_exit_evidence": "p.wait completed; runner entered sha(out) branch guarded by code==0; wrapper then failed on incorrect expected output path",
+    "wrapper_exit_code": 1,
+    "wrapper_error": "FileNotFoundError due -out: path copy oversight; actual compiler output had overwritten former headgear type artifact",
+    "elapsed_seconds": null,
+    "original_process_group_result": null,
+    "original_process_group_note": "not persisted before wrapper failure; not retroactively asserted empty",
+    "current_process_observation": {
+      "dotnet": [],
+      "scope": "current execution process namespace only; not proof of original process group snapshot"
+    },
+    "source_count": 935,
+    "input_count": 1193,
+    "input_manifest_sha256": "337c425737b19e18016f9e22d0cdfe0788629e9370edf333765b390c8f3e30fa",
+    "inputs_unchanged": true,
+    "diagnostics": {
+      "errors": 0,
+      "warnings": 0,
+      "info_CS9236": 1,
+      "stderr_bytes": 0
+    },
+    "output_sha256": "45efdedcfb5ebee6cea8c99b24940b9e5c3a25bc8ceaebae0279057ff4436108",
+    "copy_sha256_matches": true,
+    "assembly": {
+      "quest295_types": [
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295BalanceCheckpoint",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295History",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295ReceiptData",
+        "Jianxia2.BusinessHost.Quest295Transactions.StoredQuest295Receipt",
+        "Jianxia2.BusinessHost.Quest295Transactions.StoredQuest295",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295ReceiptCodec",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295SourceFile",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295SourceReference",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295SourceCatalog",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295Delta",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295SourceDelta",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295Caller",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295Result",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295Transaction",
+        "Jianxia2.BusinessHost.Quest295Transactions.Quest295Validation"
+      ],
+      "assembly_name": "Jianxia2.BusinessHost",
+      "version": "0.0.0.0",
+      "culture": "",
+      "module_name": "Jianxia2.BusinessHost.dll",
+      "mvid": "8a36f1a0-a071-4125-8923-8cc81c6122f8",
+      "metadata_only": true
+    },
+    "scope": "C# type compilation only. No product artifact loaded or executed. No actual transaction/native acceptance. Prior headgear DLL output overwritten; original headgear source/remote commit/logs unchanged."
+  },
+  "check_source_sha256": {
+    "ClientWirePredicates.cs": "54a2bfbf122659f287c6d0d3d01925591b0e2ec21bea0ac614191a718c1747cf",
+    "SourceChecks.cs": "211d9549fbee44bb83bf1b76d253245d5e7eec6789099a17354a0bfe5b74d4ac",
+    "WireChecks.cs": "223e32dc3ac6cc11d9a29bbab1c5e25455cd959ee4cb83fd7e01404a88937626",
+    "XpPolicyFacade.cs": "5be29da23a95702c1d31d285b8402d9bf04ed127dfe8e7948ab457812396296d"
+  },
+  "not_run": [
+    "full MSBuild/publish",
+    "embedded-resource packaging",
+    "actual Store/receipt transaction",
+    "Host startup",
+    "BusinessMain lifecycle or UI execution",
+    "native assets/UI acceptance",
+    "real network/end-to-end gameplay"
+  ],
+  "runtime_gate_note": "No fixed byte hash/length source-config gate added; protocol and save/receipt integrity checks remain."
+}

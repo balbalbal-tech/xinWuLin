@@ -36,7 +36,7 @@ internal static class Quest294Validation
             Check(q.Acceptance,OrdinaryQuest294Action.Accept,"",p,actor.Revision,birth,prerequisite.Sha256);
             var a=q.Acceptance.Data;
             if(a.Request.PlayerRevision<prerequisite.Data.PlayerRevision||a.Request.ActorRevision<prerequisite.Data.ActorRevision||
-                a.UnixMs<prerequisite.Data.UnixMs||p.Tasks.GetValueOrDefault(3360)!=a.CounterAfter)
+                a.UnixMs<prerequisite.Data.UnixMs||p.Tasks.GetValueOrDefault(3360)!=(p.Quest295?.Acceptance.Data.CounterAfter??a.CounterAfter))
                 throw new InvalidDataException("quest294_prerequisite_order");
             int active=Enumerable.Range(2968,10).Count(slot=>p.Tasks[slot]==294);
             if(q.Completion is null)

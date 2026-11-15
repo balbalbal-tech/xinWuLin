@@ -140,6 +140,8 @@ internal static class Quest283Policy
             events.Add((successor.PlayerRevision, successor.ExperienceBefore, successor.ExperienceAfter, 0));
         if(p.Quest294?.Completion?.Data is { } successor294)
             events.Add((successor294.PlayerRevision,successor294.ExperienceBefore,successor294.ExperienceAfter,0));
+        if(p.Quest295?.Completion?.Data is { } successor295)
+            events.Add((successor295.PlayerRevision,successor295.ExperienceBefore,successor295.ExperienceAfter,0));
         if (events.Any(e => e.Revision <= accept.PlayerRevision || e.Revision > p.Revision) || events.Select(e => e.Revision).Distinct().Count() != events.Count)
             throw new InvalidDataException("quest283_experience_event_order");
         long expected = accept.ExperienceAfter;
@@ -148,16 +150,20 @@ internal static class Quest283Policy
             (observed.PlayerRevision,observed.ExperienceBefore,observed.ExperienceAfter),accept.PlayerRevision,p.Revision);
         var observed294=p.Quest294?.Acceptance.Data;
         var checkpoint294=new Quest294Transactions.Quest294BalanceCheckpoint(observed294 is null?null:(observed294.PlayerRevision,observed294.ExperienceBefore,observed294.ExperienceAfter),accept.PlayerRevision,p.Revision);
+        var observed295=p.Quest295?.Acceptance.Data;
+        var checkpoint295=new Quest295Transactions.Quest295BalanceCheckpoint(observed295 is null?null:(observed295.PlayerRevision,observed295.ExperienceBefore,observed295.ExperienceAfter),accept.PlayerRevision,p.Revision);
         foreach (var e in events.OrderBy(e => e.Revision))
         {
             checkpoint.Before(e.Revision,expected);
             checkpoint294.Before(e.Revision,expected);
+            checkpoint295.Before(e.Revision,expected);
             if (e.Before is { } before && before != expected) throw new InvalidDataException("quest283_experience_chain");
             expected = e.After ?? checked(expected - e.Cost);
             if (expected < 0) throw new InvalidDataException("quest283_experience_insufficient");
         }
         checkpoint.Complete(expected);
         checkpoint294.Complete(expected);
+        checkpoint295.Complete(expected);
         if (p.Experience != expected) throw new InvalidDataException("quest283_experience_tail");
     }
 }

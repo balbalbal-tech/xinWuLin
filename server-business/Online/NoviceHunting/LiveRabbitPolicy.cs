@@ -387,16 +387,20 @@ internal static class LiveRabbitPolicy
         var checkpoint=new Quest293Transactions.Quest293BalanceCheckpoint(observed is null?null:(observed.PlayerRevision,observed.ExperienceBefore,observed.ExperienceAfter),c.PrefixPlayer.Revision,p.Revision);
         var observed294=p.Quest294?.Acceptance.Data;
         var checkpoint294=new Quest294Transactions.Quest294BalanceCheckpoint(observed294 is null?null:(observed294.PlayerRevision,observed294.ExperienceBefore,observed294.ExperienceAfter),c.PrefixPlayer.Revision,p.Revision);
+        var observed295=p.Quest295?.Acceptance.Data;
+        var checkpoint295=new Quest295Transactions.Quest295BalanceCheckpoint(observed295 is null?null:(observed295.PlayerRevision,observed295.ExperienceBefore,observed295.ExperienceAfter),c.PrefixPlayer.Revision,p.Revision);
         foreach (var x in changes.OrderBy(x => x.Revision))
         {
             checkpoint.Before(x.Revision,exp);
             checkpoint294.Before(x.Revision,exp);
+            checkpoint295.Before(x.Revision,exp);
             if (x.Before is { } before) { Require(before == exp, "experience_before"); exp = x.After!.Value; }
             else { Require(exp >= x.Cost, "experience_spend"); exp = checked(exp - x.Cost); }
             Require(exp is >= 0 and <= StarterStoryPolicy.ExperienceCap, "experience_domain");
         }
         checkpoint.Complete(exp);
         checkpoint294.Complete(exp);
+        checkpoint295.Complete(exp);
         Require(p.Experience == exp, "canonical_experience");
     }
 

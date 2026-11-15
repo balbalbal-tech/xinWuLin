@@ -70,11 +70,13 @@ public partial class BusinessMain
     {if(_quest294Wire is { } w)_pending.Remove(w.Id);_quest294ReadCurrent=null;_quest294Wire=null;_quest294Send=null;}
     private void RetireQuest294()
     {
+        RetireQuest295();
         ++_quest294Epoch;RetireQuest294NpcRead();RetireQuest294Wire();_quest294State=null;_ui?.RetireQuest294Ui();
         if(_quest294Mutation is not null)_quest294Unknown=true;
     }
     private void ProcessQuest294()
     {
+        ProcessQuest295();
         if(_quest294Wire is not { } w)return;
         if(!Quest294Current(w)){RetireQuest294();return;}
         if(w.Opcode==OrdinaryQuest294Op.Read&&(_ui.CombatTestNavigationRevision!=w.UiRevision||!Quest294NpcReadCurrent(w)||_quest294ReadCurrent?.Invoke()!=true))

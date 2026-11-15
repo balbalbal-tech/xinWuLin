@@ -42,6 +42,7 @@ public partial class BusinessMain
         _ui.Quest283NavigateRequested += NavigateQuest283Journal;
         _ui.Quest293Requested += OpenQuest293;
         _ui.Quest294Requested += OpenQuest294;
+        _ui.Quest295Requested += OpenQuest295;
     }
     private void RetireQuest283()
     {
