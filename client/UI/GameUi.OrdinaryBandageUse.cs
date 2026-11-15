@@ -11,6 +11,19 @@ public partial class GameUi
     private int _bandageUseGeneration;
     private string _bandageUseSession="";
     private long _bandageUseEpoch,_bandageUseRender;
+    private long _bandageReadSelectionTicket;
+    public long OrdinaryBandageReadSelectionTicket=>_bandageReadSelectionTicket;
+    public bool OrdinaryBandageReadSelectionCurrent(long ticket)=>ticket==_bandageReadSelectionTicket&&
+        Page=="adventure"&&BandageUseLive(_bandageUsePanel)&&_bandageUsePanel!.IsInsideTree()&&_bandageUsePanel.IsVisibleInTree();
+    public void DismissOrdinaryBandageReadSelection(long ticket)
+    {
+        if(!OrdinaryBandageReadSelectionCurrent(ticket))return;
+        long epoch=_bandageUseEpoch;
+        _bandageUseBusy=false;_bandageUseSelected=null;_bandageUseArmed=false;
+        RetireBandageUsePanel();
+        if(epoch==_bandageUseEpoch&&_bandageReadSelectionTicket==ticket+1&&BandageUseLive(_bandageUseEntry))
+            _bandageUseEntry!.Disabled=false;
+    }
     private Button? _bandageUseEntry;
     private Action? _bandageUseEntryHandler;
     private VBoxContainer? _bandageUsePanel;
@@ -36,6 +49,7 @@ public partial class GameUi
     }
     private void RetireBandageUsePanel()
     {
+        ++_bandageReadSelectionTicket;
         _invalidateBandageProjection=null;
         var panel=_bandageUsePanel;var handlers=_bandageUseHandlers.ToArray();var choice=_bandageUseChoice;var selected=_bandageUseChoiceHandler;
         _bandageUsePanel=null;_bandageUseHandlers.Clear();_bandageUseChoice=null;_bandageUseChoiceHandler=null;
@@ -71,13 +85,13 @@ public partial class GameUi
         "bandage_use_history_full"=>"本人物的绷带使用记录已达上限，当前不能继续使用。（"+code+"）",
         _=>code??""
     };
-    public void ShowOrdinaryBandageUse(OrdinaryBandageUseState? state,bool busy,bool fresh,bool unknown,string notice)
+    public void ShowOrdinaryBandageUse(OrdinaryBandageUseState? state,bool busy,bool fresh,bool unknown,string notice,OrdinaryBandageUseItem? preferred=null)
     {
         if(Page!="adventure"||_bandageUseOwner==0)return;
         if(state is not null&&(state.CharacterId!=_bandageUseOwner||state.Generation!=_bandageUseGeneration||state.MovementSession!=_bandageUseSession))return;
         if(state is not null&&_bandageUseState is{} old&&(state.ActorRevision<old.ActorRevision||state.PlayerRevision<old.PlayerRevision||state.UseRevision<old.UseRevision))return;
         _bandageUseState=state;_bandageUseBusy=busy;_bandageUseFresh=fresh;_bandageUseUnknown=unknown;
-        _bandageUseNotice=notice;_bandageUseSelected=null;_bandageUseArmed=false;
+        _bandageUseNotice=notice;_bandageUseSelected=fresh&&!busy&&!unknown&&preferred is not null&&state?.Items.Any(x=>ReferenceEquals(x,preferred))==true?preferred:null;_bandageUseArmed=false;
         RenderBandageUsePanel();
     }
     private void RenderBandageUsePanel(bool restoreChoiceFocus=false)
@@ -140,7 +154,7 @@ public partial class GameUi
             if(epoch==_bandageUseEpoch&&heldRender==_bandageUseRender&&ReferenceEquals(state,_bandageUseState)&&Page=="adventure"&&_bandageUseOwner!=0)
                 OrdinaryBandagePocketDiscardOpenRequested?.Invoke();
         });
-        Add("关闭面板",true,()=>{_bandageUseSelected=null;_bandageUseArmed=false;RetireBandageUsePanel();});
+        Add("关闭面板",true,()=>DismissOrdinaryBandageReadSelection(_bandageReadSelectionTicket));
         if(epoch!=_bandageUseEpoch||!ReferenceEquals(state,_bandageUseState)||!BandageUseLive(regions)){foreach(var(b,h)in handlers)b.Pressed-=h;choice.ItemSelected-=choose;box.QueueFree();return;}
         _bandageUsePanel=box;_bandageUseHandlers.AddRange(handlers);_bandageUseChoice=choice;_bandageUseChoiceHandler=choose;
         _invalidateBandageProjection=(expected,sourceCurrent)=>

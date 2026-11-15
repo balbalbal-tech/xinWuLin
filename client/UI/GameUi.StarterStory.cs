@@ -337,6 +337,15 @@ public partial class GameUi
         button.GuiInput += input => { if (StarterCanEquip(item) && input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && CurrentStarterBag(panel,context,epoch)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
         _starterButtons.Add(button);
     }
+    public event Action<StarterStoryInventoryContext,StarterStoryItemState>? StarterBandageReadRequested;
+    // Description matching only makes a read shortcut discoverable; the server proves ownership/use eligibility.
+    private static bool StarterBandageReadDescription(StarterStoryItemState item) =>
+        item is {InstanceId:>0,Generation:1,Genre:1,Detail:0,Particular:1,Quantity:1,BagCell:>=0 and<64,EquipmentSlot:0};
+    public bool StarterBandageReadSourceCurrent(StarterStoryInventoryContext context,StarterStoryItemState item) =>
+        !_starterBusy&&CurrentStarterBag(_starterBagPanel,context,_starterBagKeyboardEpoch,true)&&
+        context.ExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&StarterBandageReadDescription(item)&&
+        _starterInventory is {} state&&state.CharacterId==context.CharacterId&&state.Generation==context.Generation&&state.Revision==context.Revision&&
+        state.Items.Any(x=>ReferenceEquals(x,item))&&state.Items.Count(x=>x.InstanceId==item.InstanceId)==1;
     private void OpenStarterItem(StarterStoryItemState item, StarterStoryInventoryContext context)
     {
         if (_sourceItemTip is not null && GodotObject.IsInstanceValid(_sourceItemTip)) _sourceItemTip.QueueFree();
@@ -347,8 +356,8 @@ public partial class GameUi
         var back=tip.Bind("$closeBg",()=>{if(!TipCurrent())return;CloseStarterBagDetails(tip,context,epoch,origin);},"StarterItemDetailsBack")
             ??throw new InvalidDataException("starter_source_item_close");
         back.Disabled=false;back.TooltipText="返回背包 · Esc（不使用或变更物品）";
-        // Return owns initial focus. Only the already-authorized training-weapon
-        // action below joins its modal keyboard cycle; use/other gear stays unchanged.
+        // Return owns initial focus. The training-weapon action and the explicit bandage read
+        // shortcut join its modal keyboard cycle; other gear stays unchanged.
         foreach(var (_,b) in tip.Buttons())b.FocusMode=FocusModeEnum.None;
         back.FocusMode=FocusModeEnum.All;back.FocusNext=back.GetPath();back.FocusPrevious=back.GetPath();
         RefreshStarterBagKeyboard();back.GrabFocus();
@@ -359,6 +368,27 @@ public partial class GameUi
         if(StarterVerifiedIcon(item) is {} verified){tip.SetVisible("$itemIcon",true);SpriteIn(tip,"$itemIcon",SourceIcons.Get(verified));}
         var grid = tip.Object("$btnGrid?") ?? throw new InvalidDataException("starter_source_item_actions");
         var template = tip.GridTemplate(grid) ?? grid.GetChildren().OfType<Control>().First(c => c.HasMeta("unity_name")); template.Visible = false;
+        if(StarterBandageReadDescription(item))
+        {
+            tip.SetText("$itemFlagInfo","核对后仍需明确选择并确认使用");
+            var readAction=tip.CloneSubtree(template,grid);TextIn(readAction,"$name","核对使用绷带（不消耗）");
+            var readButton=FirstButton(readAction)??throw new InvalidDataException("starter_bandage_read_button");
+            readButton.Name="StarterReadBandage_"+item.InstanceId;
+            var panel=_starterBagPanel;var state=_starterInventory;
+            readButton.Pressed+=()=>
+            {
+                if(!TipCurrent()||!StarterBandageReadSourceCurrent(context,item))return;
+                CloseStarterBagDetails(tip,context,epoch,origin);
+                // Closing returns keyboard focus and may synchronously replace the inventory.
+                if(!CurrentStarterBag(panel,context,epoch)||!ReferenceEquals(state,_starterInventory)||!StarterBandageReadSourceCurrent(context,item))return;
+                StarterBandageReadRequested?.Invoke(context,item);
+            };
+            readButton.FocusMode=FocusModeEnum.All;
+            readButton.FocusNext=back.GetPath();readButton.FocusPrevious=back.GetPath();
+            back.FocusNext=readButton.GetPath();back.FocusPrevious=readButton.GetPath();
+            readButton.TooltipText="只读取当前绷带资格，不消耗、不自动确认使用 · Tab切换，Enter/Space核对";
+            _starterButtons.Add(readButton);SetStarterStoryBusy(_starterBusy);return;
+        }
         if(StarterCanUseHeadgear(item))
         {
             tip.SetText("$itemDes","NEW固定基础，不自动装备\n限外观1011/10212；原资料不直接加成\n原Body及额外参数待证");
