@@ -29,6 +29,7 @@ public partial class GameUi
     {
         ResetAdventureHudData(); _hudActor = actor.CharacterId; _hudGeneration = actor.Generation;
         UpdateAdventureHudPortrait(actor);
+        BindShaolinRelativePosition(actor,regions);
         var map = new Control { Name = "AdventureHudMiniMap", Visible = false, MouseFilter = MouseFilterEnum.Stop, ClipContents = true, TooltipText = "泉州小地图（只读）" };
         regions.AddChild(map); Ui.Anchor(map, LayoutPreset.TopRight, new(-270, 112), MinimapSize);
         _hudMinimapRegion = new AtlasTexture { Atlas = ImageTexture.CreateFromImage(Image.LoadFromFile(ProjectSettings.GlobalizePath("res://assets/ui/source/minimap/25.png"))), FilterClip = true };
@@ -57,6 +58,7 @@ public partial class GameUi
             ReferenceEquals(locationTexture,_hudMinimapTexture)&&ReferenceEquals(locationRegion,_hudMinimapRegion)&&
             ReferenceEquals(locationMarker,_hudSelfMarker);
         ObserveOrdinaryPositionCopy(actor,movement,locationRender);if(!SameLocationRender())return;
+        ObserveShaolinRelativePosition(actor,movement);if(!SameLocationRender())return;
         HideOrdinaryNpcMinimap();if(!SameLocationRender())return;
         HideOrdinaryRabbitMinimap();if(!SameLocationRender())return;
         if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) { ResetOrdinaryRabbitMinimap(); if(!SameLocationRender())return; ResetOrdinaryNpcMinimap(); if(!SameLocationRender())return; return; }
@@ -206,6 +208,7 @@ public partial class GameUi
     private void ResetAdventureHudData()
     {
         ++_hudLocationRenderEpoch;_hudJournalMovementSession="";
+        ResetShaolinRelativePosition();
         ResetOrdinaryPositionCopy();
         ResetOrdinaryRabbitMinimap(); ResetOrdinaryNpcMinimap();
         ResetAdventureHudHistory();
