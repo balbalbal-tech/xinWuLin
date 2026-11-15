@@ -78,8 +78,15 @@ public partial class BusinessMain
         if((op is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel) && !_restMutation.Begin(_adventureAccount,_selected,op,(OrdinaryCraftingCommand)request))return;
         _pendingOrdinaryCrafting = new(id,op,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,request,Time.GetTicksMsec());
         _pending.Add(id,new(op,_connectionGeneration,_authenticationGeneration,_selected));
+        var pending=_pendingOrdinaryCrafting;var connection=_connection;
+        int wireGeneration=connection.CaptureReceiveLease().Generation;
         _craftingNotice = "等待服务器确认…"; RefreshOrdinaryCrafting();
-        if(op is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel)SendRestWire(_pendingOrdinaryCrafting!);else _ = _connection.SendAsync(op,request);
+        // Rendering can synchronously retire an owner/panel or replace pending work.
+        // Never send a retired command, or reread a newer pending as this rest request.
+        if(pending is null||!ReferenceEquals(pending,_pendingOrdinaryCrafting)||!ReferenceEquals(connection,_connection)||
+            !connection.Connected||connection.CaptureReceiveLease().Generation!=wireGeneration||!CraftingCurrent(pending)||
+            !Match(id,op,out var requestOwner)||requestOwner.Character!=pending.Character)return;
+        if(op is OrdinaryRestOp.Start or OrdinaryRestOp.Cancel)SendRestWire(pending);else _ = connection.SendAsync(op,request);
     }
     private void HandleOrdinaryCraftingPacket(Packet packet)
     {

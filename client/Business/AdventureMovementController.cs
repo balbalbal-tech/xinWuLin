@@ -11,7 +11,7 @@ public partial class BusinessMain
     private AdventureMovementPending? _pendingAdventureMovement;
     private long _adventureEpoch, _adventureSequence;
     private bool _inAdventure, _adventureStopQueued;
-    private sealed record AdventureMovementPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation, string Session);
+    private sealed record AdventureMovementPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation, string Session, long SentMs=0, long Connection=0, long Authentication=0, Jianxia2.Client.Networking.GameConnection? Transport=null);
     private static bool IsAdventureMovementOpcode(ushort opcode) => opcode is AdventureMovementOp.StateRequest or AdventureMovementOp.Move or AdventureMovementOp.Stop;
 
     private void InitializeAdventureMovement()
@@ -41,7 +41,20 @@ public partial class BusinessMain
     {
         if (!IsAdventureMovementOpcode(opcode)) return;
         if (opcode == AdventureMovementOp.Move) { InvalidateOrdinaryCombat(); CloseStarterStory(); InvalidateStarterTraining(); InvalidateNoviceHunting(); CloseActiveSkills(); }
-        _pendingAdventureMovement = new(id, opcode, _adventureEpoch, _selected, _cachedBusinessState!.Generation, _adventureMovement?.Session ?? "");
+        _pendingAdventureMovement = new(id, opcode, _adventureEpoch, _selected, _cachedBusinessState!.Generation, _adventureMovement?.Session ?? "",System.Environment.TickCount64,_connectionGeneration,_authenticationGeneration,_connection);
+    }
+    // A live control heartbeat does not acknowledge a gameplay Move. Never replay
+    // an unknown command or infer that a later World snapshot cancelled it.
+    private bool ProcessLegacyMoveDeadline()
+    {
+        if(_pendingAdventureMovement is not {Opcode:AdventureMovementOp.Move,Transport:not null} pending||
+            pending.Epoch!=_adventureEpoch||pending.Character!=_selected||pending.Generation!=_cachedBusinessState?.Generation||
+            pending.Connection!=_connectionGeneration||pending.Authentication!=_authenticationGeneration||
+            !ReferenceEquals(pending.Transport,_connection))return true;
+        long now=System.Environment.TickCount64;
+        if(now<pending.SentMs||now-pending.SentMs<30000)return true;
+        RetireUnknownLegacyMove(pending.Transport,pending.Connection,pending.Authentication);
+        return false; // No continuation of this frame's old owner, even after UI reentry.
     }
     private void RequestAdventureMovementState()
     { if (CanSendAdventureMovement(AdventureMovementOp.StateRequest)) Send(AdventureMovementOp.StateRequest, new EmptyRequest()); }

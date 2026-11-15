@@ -213,6 +213,29 @@ public partial class BusinessMain : Node
         CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message);
     }
 
+    private void RetireUnknownLegacyMove(GameConnection expected,long connection,long authentication)
+    {
+        if(!ReferenceEquals(_connection,expected)||_connectionGeneration!=connection||_authenticationGeneration!=authentication)return;
+        // Publish a fresh disconnected owner before any UI retirement callbacks.
+        // Dispose only the captured transport, never a later reentrant connection.
+        var replacement=new GameConnection();_connection=replacement;
+        long retiredConnection=++_connectionGeneration,retiredAuthentication=++_authenticationGeneration;
+        _keepalive.Retire();_pending.Clear();
+        _authenticated=_logoutPending=_leaving=false;_authPending=true;
+        _pendingDialogue=_pendingSelection=_pendingEvents=null;_selected=0;_eventCursor=0;
+        expected.Dispose();
+        bool Current()=>ReferenceEquals(_connection,replacement)&&_connectionGeneration==retiredConnection&&_authenticationGeneration==retiredAuthentication;
+        // Local-only ticket/intent retirement; deliberately bypass automatic travel resume.
+        CancelFactionTravelRecovery(true);if(!Current())return;
+        RetireAdventure();if(!Current())return;
+        RetireWanted();if(!Current())return;
+        RetireTraining(clearBusinessState:true);if(!Current())return;
+        _station?.Clear(false);if(!Current())return;_stationClick.Cancel();
+        _authPending=false;
+        _ui.ResetBusinessUi();if(!Current())return;
+        _ui.ShowBusinessLogin("行走请求结果未知，已退出当前连接。请手动重新登录核对位置；未自动重发行走，也不代表服务器已停止。");
+    }
+
     public override void _Process(double delta)
     {
         if (_configuredWorldEntry || _worldProfileRejected) return;
@@ -223,6 +246,7 @@ public partial class BusinessMain : Node
             Handle, () => ConnectionLost());
         if (received.Stop is ReceiveDrainStop.Closed or ReceiveDrainStop.OwnerChanged) return;
         if (!ProcessConnectionKeepalive()) return;
+        if (!ProcessLegacyMoveDeadline()) return;
         ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283(); ProcessCombatTest();
         ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);

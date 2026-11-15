@@ -176,14 +176,29 @@ public partial class BusinessMain
             if (!changed && pending?.Opcode == StarterStoryOp.Open && menu.NpcKey != pending.NpcKey) return;
             if (changed && menu.Session != _starterStoryReply?.Menu?.Session) return;
         }
+        // Retire the matched pending before UI callbacks, but never let those
+        // callbacks transfer this old reply into a newly opened view or owner.
+        long replyEpoch=_starterStoryEpoch,replyConnection=_connectionGeneration,replyAuthentication=_authenticationGeneration;
+        uint replyOwner=_selected;int replyGeneration=actor.Generation;
+        string replyView=_starterStoryView,replyIntent=_starterNpcIntent;
+        var expectedReply=_starterStoryReply;
+        bool ReplyCurrent()=>replyEpoch==_starterStoryEpoch&&replyConnection==_connectionGeneration&&replyAuthentication==_authenticationGeneration&&
+            _selected==replyOwner&&_cachedBusinessState?.Generation==replyGeneration&&_authenticated&&!_leaving&&_inAdventure&&
+            _ui.Page=="adventure"&&ReferenceEquals(movement,_adventureMovement)&&_starterStoryView==replyView&&_starterNpcIntent==replyIntent&&
+            _pendingStarterStory is null&&ReferenceEquals(expectedReply,_starterStoryReply);
         if (!changed) { _pending.Remove(reply.RequestId); _pendingStarterStory = null; _ui.SetStarterStoryBusy(false); }
+        if(!ReplyCurrent())return;
         // An unsolicited update may revoke existing ownership, never create it.
         if (changed && _starterStoryView == "" || movement.Moving)
             reply = reply with { Menu = null, InventoryContext = null };
-        _starterStoryReply = reply; if (reply.State is { } growthPlayer) OrdinaryGrowthStoryObserved(growthPlayer);
+        _starterStoryReply = reply;expectedReply=reply; if (reply.State is { } growthPlayer) OrdinaryGrowthStoryObserved(growthPlayer);
+        if(!ReplyCurrent())return;
         if (reply.State?.Tasks.Any(t => t.TaskId == 282 && t.Completed) == true && _quest283State?.PlayerRevision != reply.State.Revision) _quest283RefreshWanted = true;
-        StarterTrainingStoryObserved(reply); NoviceHuntingStoryObserved(reply); StarterStoryObservedForQa?.Invoke(reply);
+        StarterTrainingStoryObserved(reply);if(!ReplyCurrent())return;
+        NoviceHuntingStoryObserved(reply);if(!ReplyCurrent())return;
+        StarterStoryObservedForQa?.Invoke(reply);if(!ReplyCurrent())return;
         _ui.ObserveAdventureHudTasks(reply, _adventureWorld?.Npcs ?? []);
+        if(!ReplyCurrent())return;
         if (!reply.Accepted || !reply.Saved)
         {
             // Background Changed while walking may revoke an already-closed story view.
@@ -210,6 +225,7 @@ public partial class BusinessMain
                 pending.ItemGeneration,pending.Character,pending.Generation,pending.Revision,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
             _ui.ShowStarterInventory(inventory, context,equipmentFocus>0?equipmentFocus:TakeOrdinaryCraftingProduct(reply,pending));
         }
+        if(!ReplyCurrent())return;
         if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear)
         {
             string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", StarterStoryOp.TeacherOther => "已与武师交谈", StarterStoryOp.TeamCreate => "队伍已建立", StarterStoryOp.TeamDisband => "队伍已解散", StarterStoryOp.UseHeadgear => "NEW固定基础头饰已领取（未装备）", _ => "装备已卸下" };
