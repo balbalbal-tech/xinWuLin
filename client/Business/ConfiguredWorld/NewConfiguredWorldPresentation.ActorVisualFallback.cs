@@ -11,9 +11,21 @@ public partial class NewConfiguredWorldPresentation
         catch (Exception error) when (IsAssetFailure(error))
         { return Array.Empty<MobileBootstrapAssets.ModelClosure>(); }
     }
-    private static NewConfiguredMeshChoice AssetFailureChoice(Exception error) =>
-        NewConfiguredPresentationPolicy.Fallback(error.Message.StartsWith("configured_visual_structure:", StringComparison.Ordinal)
-            ? error.Message : "missing_or_invalid_model_asset");
+    private static NewConfiguredMeshChoice AssetFailureChoice(Exception error)
+    {
+        string kind = error is FileNotFoundException or DirectoryNotFoundException ? "missing" :
+            error is UnauthorizedAccessException ? "access" : error is InvalidDataException or ArgumentException ? "invalid" : "read";
+        // Full exception is diagnostic metadata only. Never render a path or arbitrary message.
+        return NewConfiguredPresentationPolicy.Fallback("model_asset_failure:" + kind + "\n" + error);
+    }
+    private static string ConfiguredVisualName(string name, NewConfiguredMeshChoice choice)
+    {
+        if (!choice.IsFallback || !choice.Reason.StartsWith("model_asset_failure:", StringComparison.Ordinal)) return name;
+        string detail = choice.Reason.StartsWith("model_asset_failure:missing\n", StringComparison.Ordinal) ? "模型文件缺失" :
+            choice.Reason.StartsWith("model_asset_failure:access\n", StringComparison.Ordinal) ? "模型读取被拒绝" :
+            choice.Reason.StartsWith("model_asset_failure:invalid\n", StringComparison.Ordinal) ? "模型内容或结构无效" : "模型读取失败";
+        return name + "\n" + detail + "，使用替代外观";
+    }
 
     private static void ValidateConfiguredBody(ActorView actor, NewConfiguredMeshChoice choice)
     {
@@ -37,10 +49,11 @@ public partial class NewConfiguredWorldPresentation
             try
             {
                 actor.InitializeConfiguredMissingBody(row.EntityId, choice.ModelPath);
-                actor.SetMeta("configured_visual_reason", "canonical_wulai_unavailable:" + error.Message);
+                actor.SetMeta("configured_visual_reason", "canonical_wulai_unavailable:" + error);
+                actor.SetMeta("configured_visual_source_reason", choice.Reason);
                 actor.SetMeta("configured_visual_similarity", "unknown_body_missing");
                 var color = row.Role is "monster" or "Monster" or "CombatMonster" ? new Color("ffd29c") : new Color("b6f5b9");
-                actor.AddChild(new Label3D { Name = "SourceIdentityName", Text = row.Name,
+                actor.AddChild(new Label3D { Name = "SourceIdentityName", Text = row.Name + "\n替代模型不可用，仅显示名称",
                     Font = font, FontSize = 25, PixelSize = ActorOverheadHealthBar.SourcePixelSize,
                     Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
                     RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 2,

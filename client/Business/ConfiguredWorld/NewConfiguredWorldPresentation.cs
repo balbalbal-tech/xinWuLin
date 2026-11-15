@@ -168,7 +168,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
             if (!choice.IsFallback && NewConfiguredPresentationPolicy.ConfiguredCatalogBinding(row) is { } sourceBinding)
                 actor.SetSourceScale(sourceBinding.SourceScale);
             // Deliberately no health/target/combat changes from the fallback model.
-            actor.AddChild(new Label3D { Name = "SourceIdentityName", Text = row.Name,
+            actor.AddChild(new Label3D { Name = "SourceIdentityName", Text = ConfiguredVisualName(row.Name, choice),
                 Font = font, FontSize = 25, PixelSize = ActorOverheadHealthBar.SourcePixelSize,
                 Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
                 RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 2,
