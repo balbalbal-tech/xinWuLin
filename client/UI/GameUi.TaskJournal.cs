@@ -35,6 +35,7 @@ public partial class GameUi
     private Label? _journalStatusLabel;
     private bool RetireJournalNavigation(long epoch)
     {
+        RetireJournalRowKeys();
         var button = _journalNavigateButton; var action = _journalNavigateAction;
         var label = _journalStatusLabel; var layout = _journalStatusLayoutAction;
         var historyFilter = _journalHistoryFilterChoice; var historyAction = _journalHistoryFilterAction;
@@ -157,7 +158,9 @@ public partial class GameUi
                 if (FirstButton(slot) is { } button)
                 {
                     button.Name = "TaskJournalRow_" + task.TaskId; button.TooltipText = TaskJournalModel.Status(task);
-                    button.Pressed += () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; if(!_journalFilter.Choose(state,task.TaskId))return; _journalSelected = task.TaskId; _journalHistorySelected = 0; ShowTaskJournal(state, npcs, true, actorName, gender); };
+                    Action select = () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; if(!_journalFilter.Choose(state,task.TaskId))return; _journalSelected = task.TaskId; _journalHistorySelected = 0; ShowTaskJournal(state, npcs, true, actorName, gender); };
+                    BindJournalRowKeys(button,epoch,select);
+                    button.Pressed += () => RunJournalRowSelection("TaskJournalRow_"+task.TaskId,epoch,select);
                 }
             }
             if (_quest283Ui is {} countedQuest && countedQuest.CharacterId == state.CharacterId && countedQuest.Generation == state.Generation &&
@@ -169,6 +172,7 @@ public partial class GameUi
                 if (FirstButton(row) is { } button)
                 {
                     button.Name = "TaskJournalRow_283"; button.TooltipText = TaskJournalModel.Status(quest.Task);
+                    BindJournalRowKeys(button,epoch,null);
                     button.Pressed += () => { if (epoch == _journalRenderEpoch && _section == "starter-journal" && !_starterBusy) Quest283JournalRequested?.Invoke(); };
                 }
             }
@@ -186,7 +190,9 @@ public partial class GameUi
                             !TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Any(r => r.TaskId == history.TaskId && _journalSearch.Matches(r.TaskId,"历史·"+r.TaskId))) return;
                         _journalHistorySelected = history.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender);
                     };
-                    _journalHistoryButtons.Add((button, historyAction)); button.Pressed += historyAction;
+                    BindJournalRowKeys(button,epoch,historyAction);
+                    Action selectedHistory = () => RunJournalRowSelection("TaskJournalHistoryRow_"+history.TaskId,epoch,historyAction);
+                    _journalHistoryButtons.Add((button, selectedHistory)); button.Pressed += selectedHistory;
                 }
             }
             var selected = tasks.SingleOrDefault(t => t.TaskId == _journalSelected);

@@ -1,0 +1,62 @@
+using Godot;
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    private sealed record JournalKeyRow(string Key,Button Button,Action? Select,Control.GuiInputEventHandler Input);
+    private readonly List<JournalKeyRow> _journalKeyRows=[];
+    private void RetireJournalRowKeys()
+    {
+        var old=_journalKeyRows.ToArray();_journalKeyRows.Clear();
+        foreach(var row in old)
+            if(GodotObject.IsInstanceValid(row.Button))row.Button.GuiInput-=row.Input;
+    }
+    private void BindJournalRowKeys(Button button,long epoch,Action? select)
+    {
+        button.FocusMode=Control.FocusModeEnum.Click; // Explicit pointer focus; do not add rows to the existing Tab cycle.
+        string key=button.Name.ToString();
+        bool Current()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&!_starterBusy&&
+            GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&button.IsVisibleInTree()&&!button.Disabled;
+        Control.GuiInputEventHandler input=e=>
+        {
+            if(e is not InputEventKey {Pressed:true,Echo:false} k||k.AltPressed||k.CtrlPressed||k.MetaPressed||k.ShiftPressed||
+                k.Keycode is not (Key.Up or Key.Down)||!Current()||!button.HasFocus())return;
+            var visible=_journalKeyRows.Where(r=>GodotObject.IsInstanceValid(r.Button)&&!r.Button.IsQueuedForDeletion()&&r.Button.IsVisibleInTree()&&!r.Button.Disabled).ToArray();
+            int index=Array.FindIndex(visible,r=>ReferenceEquals(r.Button,button));if(index<0)return;
+            int next=Math.Clamp(index+(k.Keycode==Key.Down?1:-1),0,visible.Length-1);
+            button.AcceptEvent();if(next==index)return;
+            var target=visible[next];
+            if(target.Select is null) { FocusJournalKeyRow(target.Button,epoch);return; } // 283 is an action, never synthesize it from an arrow.
+            RunJournalRowSelection(target.Key,epoch,target.Select,true);
+        };
+        _journalKeyRows.Add(new(key,button,select,input));button.GuiInput+=input;
+        // Arrow handling is active only on a focused row; search and filter keys are untouched.
+    }
+    private void RunJournalRowSelection(string key,long epoch,Action select,bool arrow=false)
+    {
+        if(epoch!=_journalRenderEpoch||_section!="starter-journal"||_starterBusy)return;
+        var old=_journalKeyRows.FirstOrDefault(r=>r.Key==key);
+        bool restore=arrow||old is not null&&GodotObject.IsInstanceValid(old.Button)&&old.Button.HasFocus();
+        uint owner=_journalOwner;int generation=_journalGeneration;long revision=_journalHistoryRevision;
+        select();
+        if(!restore||_journalRenderEpoch!=epoch+1||_section!="starter-journal"||_starterBusy||owner!=_journalOwner||generation!=_journalGeneration||revision!=_journalHistoryRevision)return;
+        var row=_journalKeyRows.FirstOrDefault(r=>r.Key==key);
+        if(row is null||!GodotObject.IsInstanceValid(row.Button)||row.Button.IsQueuedForDeletion()||!row.Button.IsVisibleInTree()||row.Button.Disabled)return;
+        FocusJournalKeyRow(row.Button,_journalRenderEpoch);
+    }
+    private void FocusJournalKeyRow(Button button,long epoch)
+    {
+        button.GrabFocus();
+        if(epoch!=_journalRenderEpoch||_section!="starter-journal"||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion())return;
+        for(Node? parent=button.GetParent();parent is not null;parent=parent.GetParent())
+            if(parent is SourceScrollRegion scroll&&scroll.Name=="TaskJournalListScroll")
+            {
+                var inverse=scroll.GetGlobalTransform().AffineInverse();var rect=button.GetGlobalRect();
+                float top=(inverse*rect.Position).Y,bottom=(inverse*rect.End).Y;
+                if(top<0)scroll.SetOffset(scroll.Offset+top);
+                else if(bottom>scroll.Size.Y)scroll.SetOffset(scroll.Offset+bottom-scroll.Size.Y);
+                return; // SetOffset can emit Changed; do not touch the old render afterwards.
+            }
+    }
+
+}
