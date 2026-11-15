@@ -10,12 +10,18 @@ public sealed partial class BusinessServer
         if(peer.MobileBootstrap||_ordinaryCombatFaulted||_store.SecondLessonUnpublished)return "gas_owner_unavailable";
         string code=OrdinaryCombatAdmission(peer,false);if(code.Length!=0)return code;
         if(!OrdinaryCombatOwner(peer,out uint actual)||actual!=id)return "ordinary_combat_owner_required";
+        // Saved/stopped snapshots alone do not prove the session's internal authority cut.
+        // This predicate is also repeated by the transaction's validateContext fence.
+        if(_adventureMovement?.ReadRoute(id,peer.Id) is not{AuthorityMatches:true,RemainingWaypoints.Count:0})
+            return "gas_movement_authority_stale";
         return OrdinaryGasRecoveryStage.Code(_store.State,id,_store.State.ActiveSkills[id].GasRecoveries,Now);
     }
     private void HandleOrdinaryGasRecovery(Peer peer,Packet packet,string requestId)
     {
         var request=Read<OrdinaryGasRecoveryRequest>(packet);
         var result=CommitOrdinaryGasRecovery(peer,request);
+        // A durable commit with an unpublishable movement cut is not an ordinary rejection.
+        if(ObserveUnpublishedRecovery()){SendRecoveryResult(peer,packet.Opcode,requestId);return;}
         Send(peer,OrdinaryGasRecoveryOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,
             Accepted=result.Accepted,Saved=AllBusinessSaved,WasReplay=result.Replay,Code=result.Code,
             State=peer.MobileBootstrap?null:OrdinaryCombatView(peer)});
@@ -63,7 +69,13 @@ public sealed partial class BusinessServer
                     current.PositionRevision!=request.PositionRevision||OrdinaryGasRecoveryCode(peer,id)!="")throw new InvalidOperationException("gas_context_changed");
             });
             if(published!=1||_ordinaryCombatFaulted){_ordinaryCombatFaulted=true;return(false,false,"ordinary_combat_commit_contract_failed");}
-            _adventureMovement.ObserveStoppedRevision(id,peer.Id,a.Generation,request.ExpectedPlayerRevision,p.Revision,p.Position);
+            if(!_adventureMovement.ObserveStoppedRevision(id,peer.Id,a.Generation,request.ExpectedPlayerRevision,p.Revision,p.Position))
+            {
+                // Preserve the already committed receipt; never roll it back or retry it.
+                _adventureMovement.Unbind(id,peer.Id);_ordinaryCombatFaulted=true;
+                ObserveUnpublishedRecovery();
+                return(true,false,""); // Handler emits only the sticky cold-recovery result.
+            }
             _combatLessonContacts.Remove(peer.Id);return(true,false,"");
         }
         catch(Exception e)when(e is IOException or UnauthorizedAccessException)
