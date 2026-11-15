@@ -14,6 +14,7 @@ internal sealed class StoredOrdinaryStorage
     [JsonRequired] public long Completion279Revision {get;set;}
     [JsonRequired] public long AdoptionRevision {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredBagMoveLedger? BagMoves {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredEmptyMoveLedger? EmptyMoves {get;set;}
     [JsonRequired] public List<StorageReceipt> Receipts {get;set;}=[];
 }
 internal sealed record StorageReceipt([property:JsonRequired]string RequestId,[property:JsonRequired]int Generation,
@@ -85,6 +86,7 @@ internal static class OrdinaryStoragePolicy
                 b.Completion279Revision!=p.NoviceHunting!.Completions[279].Revision||b.AdoptionRevision<b.Completion279Revision||b.AdoptionRevision>p.Revision||
                 p.Inventory.StorageSlots is not {Count:Capacity}||b.Receipts is null||b.Receipts.Count+p.Inventory.StorageSlots.Count(id=>id!=0)>MaximumReceipts)throw new InvalidDataException("storage_schema");
             OrdinaryBagMovePolicy.Validate(s,p,b);
+            OrdinaryBagEmptyMovePolicy.Validate(s,p,b);
             int reserve=ReservedRevisions(p);
             if(p.Revision>AdventureInitialPolicy.MaximumRevision-reserve||s.Gameplay.Actors[p.CharacterId].Revision>long.MaxValue-reserve)throw new InvalidDataException("storage_withdrawal_revision_reserve");
             HashSet<string> ids=[];long last=b.AdoptionRevision-1,lastActor=0;Dictionary<long,int> locations=[];

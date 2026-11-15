@@ -30,6 +30,7 @@ public partial class GameUi
         BindBandageDiscard(panel,inline);
         confirm.Pressed+=()=>
         {
+            if(_storageEmptyMoveUnknown){if(StorageSelectionPanelCurrent(panel)&&_storageEmptyMoveCanCheck&&!confirm.Disabled)OrdinaryBagEmptyMoveCheckRequested?.Invoke();return;}
             if(_storageArrange){ConfirmStorageBagMove(panel);return;}
             if(!StorageSelectionPanelCurrent(panel)||confirm.Disabled||_storageUiBusy||!_storageUiFresh||
                 _storageSelection is not {} selected||!selected.Matches(_storageUiState,_storageBagPage,_storageRenderEpoch))return;
@@ -41,6 +42,15 @@ public partial class GameUi
     private void RefreshStorageSelection()
     {
         if(_storageSelectionLabel is null||_storageSelectionConfirm is null||_storageSelectionCancel is null)return;
+        if(_storageEmptyMoveUnknown)
+        {
+            var label=_storageSelectionLabel;var confirm=_storageSelectionConfirm;var panel=_storagePanel;long epoch=_storageRenderEpoch;
+            bool Current()=>ReferenceEquals(label,_storageSelectionLabel)&&ReferenceEquals(confirm,_storageSelectionConfirm)&&ReferenceEquals(panel,_storagePanel)&&epoch==_storageRenderEpoch&&_storageEmptyMoveUnknown;
+            label.Text="移位结果未知；只能核实原来的物品与目标\n不会根据新行囊重建或自动重发移动";
+            if(!Current())return;confirm.Text="核实原移位";
+            if(!Current())return;confirm.Disabled=!StorageSelectionPanelCurrent(panel)||!_storageEmptyMoveCanCheck;
+            return;
+        }
         if(_storageArrange){RefreshStorageBagMoveSelection();return;}
         bool valid=StorageSelectionPanelCurrent(_storagePanel)&&!_storageUiBusy&&_storageUiFresh&&
             _storageSelection is {} s&&s.Matches(_storageUiState,_storageBagPage,_storageRenderEpoch);

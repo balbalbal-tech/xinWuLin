@@ -81,11 +81,13 @@ internal static partial class SecondCombatLessonPolicy
         foreach(var rest in (p.OrdinaryCrafting?.RestReceipts??[]).Skip(old.OrdinaryCrafting?.RestReceipts?.Count??0))
             Require(rest.Start.PlayerRevision>revision&&rest.Start.ActorRevision>actor.Revision&&rest.StartedUtcMs>=learnedUnixMs,"rest_after_lesson");
         OrdinaryStorage.OrdinaryBandageDiscardPolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
+        OrdinaryStorage.OrdinaryBagEmptyMovePolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
         OrdinaryStorage.OrdinaryBagMovePolicy.RequireRetainedPrefix(p,old,actor.Revision,revision);
         if(old.OrdinaryStorage is{} previousStorage)
         {
             Require(p.OrdinaryStorage is not null,"storage_owner_prefix");
             var retained=Copy(p.OrdinaryStorage);retained.Receipts=Copy(previousStorage.Receipts);
+            retained.EmptyMoves=previousStorage.EmptyMoves is null?null:Copy(previousStorage.EmptyMoves);
             retained.BagMoves=previousStorage.BagMoves is null?null:Copy(previousStorage.BagMoves);
             Require(Hash(retained)==Hash(previousStorage),"storage_owner_prefix");
             Prefix(p.OrdinaryStorage.Receipts,previousStorage.Receipts,"storage_receipt_prefix");

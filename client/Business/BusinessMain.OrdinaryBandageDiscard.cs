@@ -11,7 +11,7 @@ public partial class BusinessMain
     private bool BandageDiscardUnresolved=>_unresolvedBandageDiscard is{} u&&u.Character==_selected&&u.Generation==_cachedBusinessState?.Generation;
     private void DiscardOrdinaryBandage(OrdinaryStorageState context,OrdinaryStorageItem item)
     {
-        if(_unresolvedBandageDiscard is not null||BagMoveUnresolved||_bandageDiscardAttempts.Count>=32||!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||StorageForeignBusy||
+        if(BagEmptyMoveUnresolved||_unresolvedBandageDiscard is not null||BagMoveUnresolved||_bandageDiscardAttempts.Count>=32||!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||StorageForeignBusy||
            !ReferenceEquals(context,_ordinaryStorageState)||_pendingOrdinaryStorage is not null||_pending.Count>=32||!context.Depositable.Contains(item)||
            !context.BandageDiscardEligibleInstances.Contains(item.InstanceId))return;
         var command=new OrdinaryBandageDiscardCommand(context.Generation,context.ActorRevision,context.PlayerRevision,context.BandageDiscardRevision,item.Slot,item.InstanceId,item.Generation);

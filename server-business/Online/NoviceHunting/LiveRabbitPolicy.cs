@@ -479,6 +479,7 @@ internal static class LiveRabbitPolicy
         Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         HeadgearFocus.HeadgearFocusHistory.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         OrdinaryStorage.OrdinaryBandageDiscardPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
+        OrdinaryStorage.OrdinaryBagEmptyMovePolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
         var knownPlayerChanges = p.NoviceHunting!.Acceptances.Values.Concat(p.NoviceHunting.Completions.Values.Select(q => q.Revision))
             .Concat(p.NoviceHunting.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision))
             .Concat((p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedPlayerRevision + 1)))
@@ -513,6 +514,8 @@ internal static class LiveRabbitPolicy
         knownActorChanges=knownActorChanges.Concat((a.CashHistory?.Receipts??[]).Select(x=>x.Change.ActorRevisionAfter));
         knownPlayerChanges=knownPlayerChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
         knownActorChanges=knownActorChanges.Concat((p.BandageDiscards?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
+        knownPlayerChanges=knownPlayerChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedPlayerRevision+1)));
+        knownActorChanges=knownActorChanges.Concat((p.OrdinaryStorage?.EmptyMoves?.Receipts??[]).Select(r=>checked(r.Command.ExpectedActorRevision+1)));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));

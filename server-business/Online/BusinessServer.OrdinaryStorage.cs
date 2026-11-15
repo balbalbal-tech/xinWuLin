@@ -5,7 +5,7 @@ public sealed partial class BusinessServer
 {
     private readonly OrdinaryStorageService? _ordinaryStorage;
     internal OrdinaryStorageService? OrdinaryStorage=>_ordinaryStorage;
-    private static bool OrdinaryStorageOpcode(ushort op)=>op is OrdinaryStorageOp.Open or OrdinaryStorageOp.Transfer or OrdinaryBagMoveOp.Move or OrdinaryBandageDiscardOp.Discard;
+    private static bool OrdinaryStorageOpcode(ushort op)=>op is OrdinaryStorageOp.Open or OrdinaryStorageOp.Transfer or OrdinaryBagMoveOp.Move or OrdinaryBandageDiscardOp.Discard or OrdinaryBagEmptyMoveOp.Move;
     private StorageCaller? StorageCallerFor(Peer peer)=>CraftCaller(peer) is{} c?new(c.CharacterId,c.Generation,c.Account,c.OwnerToken):null;
     private string? StorageAdmission(StorageCaller c)
     {
@@ -16,6 +16,7 @@ public sealed partial class BusinessServer
     }
     private void HandleOrdinaryStorage(Peer peer,Packet packet,string requestId)
     {
+        if(packet.Opcode==OrdinaryBagEmptyMoveOp.Move){HandleOrdinaryBagEmptyMove(peer,packet,requestId);return;}
         if(packet.Opcode==OrdinaryBandageDiscardOp.Discard){HandleOrdinaryBandageDiscard(peer,packet,requestId);return;}
         if(packet.Opcode==OrdinaryBagMoveOp.Move){HandleOrdinaryBagMove(peer,packet,requestId);return;}
         if(packet.Opcode==OrdinaryStorageOp.Open)Read<EmptyRequest>(packet);

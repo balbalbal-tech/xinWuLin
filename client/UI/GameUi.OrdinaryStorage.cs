@@ -105,7 +105,7 @@ public partial class GameUi
             !(cell.Warehouse?context.Stored:context.Depositable).Contains(item))return;
         if(!StorageSelectionPanelCurrent(_storagePanel)||!_storageCells.Contains(cell)||
             !GodotObject.IsInstanceValid(cell.Button)||cell.Button.IsQueuedForDeletion()||cell.Button.Disabled)return;
-        _bandageDiscardArmed=null;
+        _storageArrangeGesture++;_bandageDiscardArmed=null;
         _storageSelection=OrdinaryStorageSelection.Capture(context,item,!cell.Warehouse,_storageBagPage,epoch);
         ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice);
     }
@@ -143,10 +143,10 @@ public partial class GameUi
                 long epoch=_storageRenderEpoch;var context=state;var boundItem=item;
                 cell.Callback=()=>StorageItemPressed(cell,context,boundItem,epoch);cell.Button.Pressed+=cell.Callback;
             }
-            bool eligible=_storageArrange?!cell.Warehouse&&item is not null&&state!.BagMoveEligibleInstances.Contains(item.InstanceId):item is not null&&(cell.Warehouse||state!.Depositable.Contains(item));
+            bool eligible=_storageArrange?!cell.Warehouse&&state is not null&&(item is not null?state.BagMoveEligibleInstances.Contains(item.InstanceId):state.BagEmptyMoveEligibleCells.Contains(slot)&&state.BagEmptyMoveRevision<OrdinaryBagEmptyMoveRules.MaximumReceipts):item is not null&&(cell.Warehouse||state!.Depositable.Contains(item));
             cell.Button.Disabled=busy||!fresh||unavailable||!eligible;
-            cell.Text.Text=unavailable?"未开放":item is null?"":item.Name+(item.Quantity>1?$"\n×{item.Quantity}":"");cell.Text.Visible=true;
-            cell.Button.TooltipText=unavailable?(cell.Warehouse?"NEW临时规则仅开放前24格；此原版格子暂不可用":"当前不可用"):item is null?"空格 / 无可存取物品":
+            cell.Text.Text=unavailable?"未开放":item is null?(_storageArrange&&eligible?"见证空格":""):item.Name+(item.Quantity>1?$"\n×{item.Quantity}":"");cell.Text.Visible=true;
+            cell.Button.TooltipText=unavailable?(cell.Warehouse?"NEW临时规则仅开放前24格；此原版格子暂不可用":"当前不可用"):item is null?(_storageArrange&&eligible?"NEW 仅此刚腾空格有紧接上次已保存操作的证据，可确认移入":"空格暂无完整见证，不可移入；可使用已有两件交换") :
                 item.Name+"\n"+(_storageArrange&&!eligible?"需先从仓库取回且来源可追溯；原starter武器缺装备位置历史，不支持整理":!eligible?"此物品/堆叠暂不支持存取":cell.Warehouse?"选择后确认取回行囊":"选择后确认存入储物箱")+$" · 数量{item.Quantity}\nNEW物品控制器 · 服务端确认后生效";
             if(item is not null&&StorageVerifiedIcon(item)is {} icon)
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
@@ -173,7 +173,7 @@ public partial class GameUi
     public void ResetOrdinaryStorage()
     {
         bool previous=_storageRendering;_storageRendering=true;
-        try{_bandageDiscardButton=null;_bandageDiscardArmed=null;_bandageDiscardUnknown=false;_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
+        try{_storageEmptyMoveUnknown=_storageEmptyMoveCanCheck=false;_bandageDiscardButton=null;_bandageDiscardArmed=null;_bandageDiscardUnknown=false;_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
         finally{_storageRendering=previous;}
     }
 }

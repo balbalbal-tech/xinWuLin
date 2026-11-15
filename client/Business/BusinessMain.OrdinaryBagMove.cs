@@ -11,7 +11,7 @@ public partial class BusinessMain
     private bool BagMoveUnresolved=>_unresolvedBagMove is{} u&&u.Character==_selected&&u.Generation==_cachedBusinessState?.Generation;
     private void MoveOrdinaryBag(OrdinaryStorageState context,int source,int target)
     {
-        if(BandageDiscardUnresolved||_unresolvedBagMove is not null||_bagMoveAttempts.Count>=32||!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||StorageForeignBusy||
+        if(BagEmptyMoveUnresolved||BandageDiscardUnresolved||_unresolvedBagMove is not null||_bagMoveAttempts.Count>=32||!StorageOwner||!_storageOpen||!StorageContact||!StorageFresh||StorageForeignBusy||
             !context.BagMoveEnabled||!ReferenceEquals(context,_ordinaryStorageState)||_pendingOrdinaryStorage is not null||_pending.Count>=32)return;
         var first=context.Depositable.SingleOrDefault(i=>i.Slot==source);var second=context.BagItems.SingleOrDefault(i=>i.Slot==target);
         if(first is null||!context.BagMoveEligibleInstances.Contains(first.InstanceId)||second is not null&&(!context.Depositable.Contains(second)||!context.BagMoveEligibleInstances.Contains(second.InstanceId)))return;

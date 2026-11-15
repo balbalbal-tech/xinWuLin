@@ -7,7 +7,7 @@ namespace Jianxia2.BusinessHost.OrdinaryStorage;
 internal static class OrdinaryBagMoveReplay
 {
     private const int Unknown=-1,Consumed=-2,Equipped=-3;
-    private sealed record Event(long Revision,string Kind,long Instance,int Cell,int Box=0,OrdinaryBagMoveCommand? Move=null,string Batch="");
+    private sealed record Event(long Revision,string Kind,long Instance,int Cell,int Box=0,OrdinaryBagMoveCommand? Move=null,string Batch="",OrdinaryBagEmptyMoveCommand? EmptyMove=null);
     internal static bool Movable(StoredAdventurePlayer p,long id)
     {
         var item=p.Inventory.Items.GetValueOrDefault(id)??p.NoviceHunting?.Completions.Values.SelectMany(c=>c.Consumed).SingleOrDefault(x=>x.InstanceId==id)??HeadgearPolicy.Consumed(p,id)??OrdinaryBandageDiscardPolicy.Consumed(p,id);
@@ -21,6 +21,7 @@ internal static class OrdinaryBagMoveReplay
         List<Event> events=[];
         foreach(var t in ledger.Receipts)events.Add(new(t.ExpectedPlayerRevision+1,t.Deposit?"deposit":"withdraw",t.InstanceId,t.BagSlot,t.StorageSlot));
         foreach(var m in ledger.BagMoves?.Receipts??[])events.Add(new(m.Command.ExpectedPlayerRevision+1,"move",m.Command.SourceInstance,m.Command.SourceCell,Move:m.Command));
+        foreach(var m in ledger.EmptyMoves?.Receipts??[])events.Add(new(m.Command.ExpectedPlayerRevision+1,"empty-move",m.Command.SourceInstance,m.Command.SourceCell,EmptyMove:m.Command));
         foreach(var e in p.HeadgearFocus?.Receipts??[])events.Add(new(e.PlayerRevisionAfter,e.Command.Equip?"equip":"unequip",e.Command.InstanceId,e.BagCell));
         foreach(var c in p.NoviceHunting!.Completions.Values)
             foreach(var i in c.Consumed)events.Add(new(c.Revision,"consume",i.InstanceId,-1,Batch:"novice:"+c.Task));
@@ -58,6 +59,11 @@ internal static class OrdinaryBagMoveReplay
                 case "consume":
                     if(old==Unknown)break;
                     Require(old>=0&&(e.Cell<0||old==e.Cell),"consume_preimage");locations[e.Instance]=Consumed;break;
+                case "empty-move":
+                    var empty=e.EmptyMove!;
+                    Require(movable&&old==empty.SourceCell,"empty_move_source_preimage");Empty(empty.SourceCell,empty.SourceInstance);
+                    Require(OrdinaryBagEmptyMovePolicy.VacancyAt(p,empty.ExpectedPlayerRevision,empty.ExpectedActorRevision,empty.TargetCell),"unwitnessed_empty_cell");
+                    Empty(empty.TargetCell);locations[empty.SourceInstance]=empty.TargetCell;break;
                 case "move":
                     var q=e.Move!;
                     Require(movable&&old==q.SourceCell,"source_preimage");Empty(q.SourceCell,q.SourceInstance);

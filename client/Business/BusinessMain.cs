@@ -111,7 +111,7 @@ public partial class BusinessMain : Node
         if (IsStarterStoryOpcode(opcode) && !CanSendStarterStory(opcode)) return;
         if (opcode is >= Quest283Op.StateRequest and <= Quest283Op.Changed) return; // Dedicated immutable request owner.
         // Ordinary growth owns an immutable request ID across lost-reply retries.
-        if (opcode is >= OrdinaryStorageOp.Open and <= OrdinaryBandageDiscardOp.Reply) return;
+        if (opcode is >= OrdinaryStorageOp.Open and <= OrdinaryBagEmptyMoveOp.Reply) return;
         if (opcode is >= OrdinaryCraftingOp.StateRequest and <= OrdinaryCraftingOp.Changed) return;
         if (opcode is >= OrdinaryGrowthOp.StateRequest and <= OrdinaryGrowthOp.Changed) return;
         if (IsOrdinaryCombatRequest(opcode) && !CanSendOrdinaryCombat(opcode)) return;
@@ -322,6 +322,7 @@ public partial class BusinessMain : Node
             case StarterStoryOp.Reply:
             case StarterStoryOp.Changed: HandleStarterStoryPacket(packet); break;
             case OrdinaryBandageDiscardOp.Reply: HandleOrdinaryBandageDiscardPacket(packet); break;
+            case OrdinaryBagEmptyMoveOp.Reply: HandleOrdinaryBagEmptyMovePacket(packet); break;
             case OrdinaryBagMoveOp.Reply: HandleOrdinaryBagMovePacket(packet); break;
             case OrdinaryStorageOp.Reply: HandleOrdinaryStoragePacket(packet); break;
             case OrdinaryCraftingOp.Reply:
