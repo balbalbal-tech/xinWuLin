@@ -98,9 +98,10 @@ public partial class ConfiguredWorldMapView
         saveNote.Pressed+=()=>
         {
             if(!CurrentInputs()||!Live(noteName)||!Live(saveNote)||saveNote.Disabled||confirmedNote is not{} value)return;
+            var refreshRows=_placeNoteRowsRefresh;if(refreshRows is null)return;
             _placeNotes.Bind(catalog,owner,currentMap);
             if(!_placeNotes.TryAdd(catalog,owner,currentMap,projection.MapId,noteName.Text,value.X,value.Z,out string reason)){hint.Text=reason;return;}
-            BuildWindow();
+            refreshRows(); // Note rows only; no automatic persistence or movement confirmation.
         };
         _coordinateInspectFocus=()=>Current(generation)&&Live(x)&&Live(z)&&((x.HasFocus()||z.HasFocus())||(Live(noteName)&&noteName.HasFocus()));
         noteName.FocusExited+=()=>QueuePendingResize(generation);

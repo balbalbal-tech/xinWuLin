@@ -6,8 +6,8 @@ public partial class ConfiguredWorldMapView
  private readonly WorldMapPlaceNotes _placeNotes=new();
  private readonly List<LineEdit> _placeNoteNameInputs=new();
  private bool PlaceNoteNameHasFocus()=>_placeNoteNameInputs.Any(c=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c)&&c.HasFocus());
- private void ClearPlaceNotes(){_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteNameInputs.Clear();}
- private void BuildPlaceNoteRows(VBoxContainer column,long generation,WorldMapCatalog catalog)
+ private void ClearPlaceNotes(){_placeNoteRowsRefresh=null;_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteNameInputs.Clear();}
+ private void BuildPlaceNoteRows(VBoxContainer column,long generation,WorldMapCatalog catalog,Action refreshRows)
  {
   _placeNoteNameInputs.Clear();
   _placeNotes.Bind(catalog,_state.OwnerEpoch,_state.CurrentMapId);
@@ -121,11 +121,11 @@ public partial class ConfiguredWorldMapView
    {
     if(!Live(rename)||!Live(nameInput)||!Live(renameHint)||!_placeNotes.Contains(note))return;
     if(!_placeNotes.TryRename(catalog,owner,currentMap,note,nameInput.Text,out string reason)){renameHint.Text=reason;return;}
-    BuildWindow();
+    refreshRows(); // Rebuild note rows only; preserve unrelated coordinates and local waypoints.
    };
    nameInput.FocusExited+=()=>QueuePendingResize(generation);
    var remove=new Button{Text="删除",FocusMode=FocusModeEnum.All};row.AddChild(remove);
-   remove.Pressed+=()=>{if(Live(remove)&&_placeNotes.Contains(note)){_placeNotes.Remove(note);BuildWindow();}};
+   remove.Pressed+=()=>{if(Live(remove)&&_placeNotes.Contains(note)){if(_placeNotes.Remove(note))refreshRows();}};
   }
   bool CurrentFilter()=>Live(filter)&&Live(clearFilter)&&Live(filterRow)&&Live(filterHint)&&Live(list)&&
    ReferenceEquals(filter.GetParent(),filterRow)&&ReferenceEquals(clearFilter.GetParent(),filterRow)&&

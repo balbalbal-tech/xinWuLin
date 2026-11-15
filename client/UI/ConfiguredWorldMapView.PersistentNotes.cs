@@ -2,6 +2,7 @@ using Godot;
 namespace Jianxia2.Client.UI;
 public partial class ConfiguredWorldMapView
 {
+ private Action? _placeNoteRowsRefresh;
  private WorldMapNoteOwner? _persistentNoteOwner;
  private long _persistentNoteOwnerGeneration;
  private WorldMapNoteStore? _persistentNoteStore;
@@ -15,6 +16,7 @@ public partial class ConfiguredWorldMapView
  private void BuildPlaceNotes(VBoxContainer column,long generation,WorldMapCatalog catalog)
  {
   if(!Current(generation))return;
+  _placeNoteRowsRefresh=null;
   _placeNotes.Bind(catalog,_state.OwnerEpoch,_state.CurrentMapId);
   var identity=_persistentNoteOwner;long identityGeneration=_persistentNoteOwnerGeneration;
   long owner=_state.OwnerEpoch;uint map=_state.CurrentMapId;
@@ -36,7 +38,7 @@ public partial class ConfiguredWorldMapView
    }
    var next=new VBoxContainer();column.AddChild(next);
    if(!Scope()||!GodotObject.IsInstanceValid(next)||next.IsQueuedForDeletion()||!ReferenceEquals(next.GetParent(),column))return;
-   rows=next;BuildPlaceNoteRows(next,generation,catalog);
+   rows=next;BuildPlaceNoteRows(next,generation,catalog,RefreshRows);
   }
   if(identity is not null&&WorldMapNoteDocumentCodec.FileName(identity,map)is not null)
   {
@@ -85,6 +87,8 @@ public partial class ConfiguredWorldMapView
    }
    save.Pressed+=()=>Run(false);load.Pressed+=()=>Run(true);
   }
+  if(!Scope())return;
+  _placeNoteRowsRefresh=RefreshRows; // Bound even when there are no notes, for the first explicit Add.
   RefreshRows();
  }
 }
