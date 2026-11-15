@@ -66,6 +66,8 @@ public sealed record StarterStoryState(uint CharacterId, int Generation, long Re
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TaskJournalRewardSnapshot? JournalRewards { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryContinuationJournalSnapshot? ContinuationJournal { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StarterTownStoryState? StarterTown { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NoviceHuntingStoryState? NoviceHunting {get;init;}

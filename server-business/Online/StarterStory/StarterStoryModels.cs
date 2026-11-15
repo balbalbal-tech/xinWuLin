@@ -19,6 +19,7 @@ internal sealed record StarterStoryView(uint CharacterId, int Generation, long R
     internal IReadOnlyList<Jianxia2.Shared.MobileTaskCashReceipt>? TaskCashReceipts {get;init;}
     internal IReadOnlyList<Jianxia2.Shared.SourceItemGrantReceiptView>? TaskItemReceipts {get;init;}
     internal Jianxia2.Shared.TaskJournalRewardSnapshot? JournalRewards { get; init; }
+    internal Jianxia2.Shared.OrdinaryContinuationJournalSnapshot? ContinuationJournal { get; init; }
 }
 internal sealed record StarterStoryReply(bool Accepted, bool Saved, string Code, StarterStoryView? State,
     IReadOnlyList<StarterStoryEffect> Effects);

@@ -80,6 +80,12 @@ internal static class StarterStoryEnvelope
                     Array(receipt.GetProperty("items"), item => AdventureEnvelope.Object(item,
                         "instanceId", "generation", "prizeId", "name", "quantity"), 1), 17)) return false;
         }
+        if(s.TryGetProperty("continuationJournal",out var continuation))
+        {
+            keys.Add("continuationJournal");
+            if(!AdventureEnvelope.Object(continuation,"version","characterId","generation","revision","rows")||
+                !Array(continuation.GetProperty("rows"),r=>AdventureEnvelope.Object(r,"taskId","acceptedRevision","acceptanceSha256","phase","completedRevision","completionSha256","experience"),4))return false;
+        }
         return AdventureEnvelope.Object(s, keys.ToArray());
     }
     private static bool SwitchValid(StarterStoryReply reply)
@@ -114,7 +120,7 @@ internal static class StarterStoryEnvelope
             player.Gender == "female" && state.SourceCatalogSha256 == FemaleCityCatalog);
     internal static bool StateValid(StarterStoryState s) => s.CharacterId > 0 && s.Generation > 0 && s.Revision > 0 && s.Level > 0 && s.Experience >= 0 && s.Cash >= 0 &&
         s.FreeCells is >= 0 and <= 120 && s.CurrentWeight >= 0 && s.MaximumWeight >= s.CurrentWeight && s.Task3359 >= 0 && s.Task3359 <= (s.Quest283 is not null ? 21 : s.NoviceHunting is not null ? 20 : s.StarterTown is not null ? 16 : s.StarterTraining is not null ? 11 : s.SourceCatalogSha256 is CityCatalog or FemaleCityCatalog ? 10 : 3) && s.Task3378 is >= int.MinValue and <= int.MaxValue &&
-        s.MainTaskNew1B is 0 or 1 && SourceStateValid(s) && TasksValid(s.Tasks) && TaskJournalReceiptRules.Valid(s) && TrainingStoryValid(s) && TownStoryValid(s) && NoviceStoryValid(s) && TaskSetForCatalog(s.Tasks,s.SourceCatalogSha256,s.StarterTraining is not null,s.StarterTown is not null,s.NoviceHunting is not null) && s.Items is not null && s.Items.Count <= 120 &&
+        s.MainTaskNew1B is 0 or 1 && SourceStateValid(s) && TasksValid(s.Tasks) && TaskJournalReceiptRules.Valid(s) && OrdinaryContinuationJournalRules.Valid(s) && TrainingStoryValid(s) && TownStoryValid(s) && NoviceStoryValid(s) && TaskSetForCatalog(s.Tasks,s.SourceCatalogSha256,s.StarterTraining is not null,s.StarterTown is not null,s.NoviceHunting is not null) && s.Items is not null && s.Items.Count <= 120 &&
         s.Items.Select(i => i?.InstanceId).Distinct().Count() == s.Items.Count && s.Items.All(i => i is not null && i.InstanceId > 0 && i.Generation > 0 && i.Quantity > 0 && i.BagCell >= -1 && i.EquipmentSlot >= 0 &&
             (i.BagCell >= 0) != (i.EquipmentSlot > 0) && !string.IsNullOrEmpty(i.Name) && i.Name.Length <= 128 && i.Weight >= 0 && i.RequiredLevel >= 0 && i.SourceCatalogSha256 is not null && ItemValid(i, s)) &&
         s.Items.Where(i => i.BagCell >= 0).Select(i => i.BagCell).Distinct().Count() == s.Items.Count(i => i.BagCell >= 0) &&

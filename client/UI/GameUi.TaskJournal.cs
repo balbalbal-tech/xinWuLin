@@ -79,7 +79,7 @@ public partial class GameUi
             {
                 p.SetText("$questName", selected.Name); p.SetText("$questStatus", TaskJournalModel.Detail(selected, npcs));
                 p.SetText("$questDesc", TaskJournalSource.Description(selected, actorName, gender));
-                p.SetText("$chequeReward", TaskJournalModel.EarnedRewards(state, selected));
+                p.SetText("$chequeReward", TaskJournalModel.EarnedRewards(state, selected)+TaskJournalModel.ContinuationRecords(state));
                 var shownContact=TaskJournalModel.Contact(selected,npcs);
                 bool talk=shownContact?.CanContact==true;
                 if (p.Bind("$questStatus", () => {

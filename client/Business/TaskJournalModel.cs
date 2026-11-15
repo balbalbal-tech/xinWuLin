@@ -38,4 +38,14 @@ public static class TaskJournalModel
             (contact is null ? "" : contact.CanContact ? "\n点击此处与任务人物交谈；接取与交付仍须在菜单中明确选择。" : "\n点击此处前往人物身旁；到达后按 E 交谈。") +
             (task.Accepted && !task.ObjectiveMet ? "\n前往交付人物不会自动完成任务目标。" : "");
     }
+    public static string ContinuationRecords(StarterStoryState state)
+    {
+        const string heading="\n\n后继任务独立历史（只读，上次确认）\n";
+        if(!OrdinaryContinuationJournalRules.Valid(state))return heading+"后继快照校验失败，请重新读取任务日志。";
+        if(state.ContinuationJournal is not {} snapshot)return heading+"服务器未提供后继快照；不推断任务是否接取或完成。";
+        if(snapshot.Rows.Count==0)return heading+"此快照没有已持久接取的283/293–295记录；不代表现在可以接取。";
+        return heading+string.Join("\n",snapshot.Rows.Select(r=>"任务"+r.TaskId+"："+(r.Phase=="completed"?
+            "已记录完成，实发经验+"+r.Experience+"（完成修订"+r.CompletedRevision+"）":"已记录接取（修订"+r.AcceptedRevision+"），尚无完成回执")))+
+            "\n仅列历史经验差额，不表示当前余额、现场资格或其他奖励；不会触发请求、导航或提交。";
+    }
 }
