@@ -79,8 +79,14 @@ public partial class GameUi
         var label=Ui.Wrap("NEW自制绷带 · 每次消耗一件\n"+(state is null?"尚无已确认库存。":$"上次确认 HP {state.Hp}/{state.MaxHp} · 合法绷带 {state.Items.Count} 件")+
             "\n恢复缺失生命，最多20；不是原版持续疗效。\n"+(_bandageUseUnknown?"结果未知：仅核实原请求，不得重复使用。":_bandageUseBusy?"请求处理中":!_bandageUseFresh?"状态待确认":state?.Code??"")+"\n"+_bandageUseNotice,14);
         label.MaxLinesVisible=6;label.ClipText=true;label.TooltipText=label.Text;box.AddChild(label);
-        var choice=new OptionButton{Name="OrdinaryBandageUseItems",Disabled=_bandageUseBusy||_bandageUseUnknown||!_bandageUseFresh};
-        choice.AddItem("选择服务器确认的绷带");
+        bool confirmedEmpty=state is{Saved:true}&&_bandageUseFresh&&!_bandageUseBusy&&!_bandageUseUnknown&&state.Items.Count==0;
+        if(confirmedEmpty)
+        {
+            var empty=Ui.Wrap("上次确认：行囊中没有可选的自制绷带。此列表不含仓库中或已消耗的物品，不代表从未制作。",14);
+            empty.TooltipText=empty.Text;box.AddChild(empty);
+        }
+        var choice=new OptionButton{Name="OrdinaryBandageUseItems",Disabled=_bandageUseBusy||_bandageUseUnknown||!_bandageUseFresh||state is null||state.Items.Count==0};
+        choice.AddItem(confirmedEmpty?"没有可选绷带，可手动刷新核实":"选择服务器确认的绷带");
         if(state is not null)foreach(var item in state.Items)choice.AddItem($"格{item.BagCell} · {item.Name} · #{item.InstanceId}");
         int selectedIndex=state is null||_bandageUseSelected is null?-1:state.Items.ToList().FindIndex(x=>ReferenceEquals(x,_bandageUseSelected));
         choice.Select(selectedIndex+1);box.AddChild(choice);

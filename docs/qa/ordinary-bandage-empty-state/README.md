@@ -1,0 +1,5 @@
+# Bandage list empty state
+
+The existing panel already shows its last confirmed item count. This change explains a zero-item list only for a fresh, saved reply while neither busy nor unresolved: no selectable self-crafted bandage is currently confirmed in the bag. The list excludes warehouse and consumed items; zero is not evidence that the character never crafted one. Empty selectors are disabled, and the existing explicit refresh remains unchanged.
+
+No request, item ownership, use permission, confirmation, automatic use or server logic changes. Pending/unknown states do not acquire a confirmed-empty claim. Independent source review passed. Joint Client type compile (5489 graph, 1684 sources / 1857 stable pins) passed at 2026-11-15 09:42:44.114375 UTC in 61.502 seconds, csc0, 12 existing informational diagnostics, zero warnings/errors, no remaining process-group members. The graph also included independent focus, filter and waypoint candidates, not part of this package. Application output was not executed. Native layout has not been run.
