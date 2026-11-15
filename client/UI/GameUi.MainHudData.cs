@@ -55,6 +55,7 @@ public partial class GameUi
         bool SameLocationRender()=>locationRender==_hudLocationRenderEpoch&&
             ReferenceEquals(locationTexture,_hudMinimapTexture)&&ReferenceEquals(locationRegion,_hudMinimapRegion)&&
             ReferenceEquals(locationMarker,_hudSelfMarker);
+        ObserveOrdinaryPositionCopy(actor,movement,locationRender);if(!SameLocationRender())return;
         HideOrdinaryNpcMinimap();if(!SameLocationRender())return;
         HideOrdinaryRabbitMinimap();if(!SameLocationRender())return;
         if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) { ResetOrdinaryRabbitMinimap(); if(!SameLocationRender())return; ResetOrdinaryNpcMinimap(); if(!SameLocationRender())return; return; }
@@ -195,6 +196,7 @@ public partial class GameUi
     private void ResetAdventureHudData()
     {
         ++_hudLocationRenderEpoch;
+        ResetOrdinaryPositionCopy();
         ResetOrdinaryRabbitMinimap(); ResetOrdinaryNpcMinimap();
         ResetAdventureHudHistory();
         if(_hudTaskChoice is{} choice&&GodotObject.IsInstanceValid(choice)&&_hudTaskChoiceHandler is{} handler)choice.ItemSelected-=handler;
