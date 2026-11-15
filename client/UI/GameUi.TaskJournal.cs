@@ -115,7 +115,18 @@ public partial class GameUi
             filter.ItemSelected+=index=>{
                 if(epoch!=_journalRenderEpoch||_section!="starter-journal"||_starterBusy||
                     _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||!ReferenceEquals(filter,_journalFilterChoice))return;
-                if(_journalFilter.SetMode((int)index)){ShowTaskJournal(state,npcs,true,actorName,gender);_journalFilterChoice?.GrabFocus();}
+                if(_journalFilter.SetMode((int)index))
+                {
+                    ShowTaskJournal(state,npcs,true,actorName,gender);
+                    var current=_journalFilterChoice;var currentPanel=_sourcePanel;
+                    if(_journalRenderEpoch!=epoch+1||Page!="adventure"||_section!="starter-journal"||_starterBusy||
+                        _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||_journalHistoryRevision!=state.Revision||
+                        current is null||currentPanel is null||!GodotObject.IsInstanceValid(current)||current.IsQueuedForDeletion()||
+                        !GodotObject.IsInstanceValid(currentPanel)||currentPanel.IsQueuedForDeletion()||!currentPanel.IsInsideTree()||
+                        !currentPanel.IsVisibleInTree()||!current.IsInsideTree()||!current.IsVisibleInTree()||current.Disabled||
+                        !currentPanel.IsAncestorOf(current))return;
+                    current.GrabFocus(); // Last operation: never continue writing after synchronous focus callbacks.
+                }
             };
             var historyFilter = new OptionButton { Name="TaskJournalHistoryFilter", Position=new Vector2(272,8), CustomMinimumSize=new Vector2(220,32), ZIndex=10,
                 TooltipText="独立历史筛选；不改变业务任务列表或资格" };
