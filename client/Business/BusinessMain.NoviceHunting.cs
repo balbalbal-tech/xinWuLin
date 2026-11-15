@@ -45,6 +45,7 @@ public partial class BusinessMain
     }
     private void InvalidateNoviceHunting()
     {
+        ClearPracticeBasicSelection();
         _ui?.ObserveOrdinaryRabbitMinimap(null);
         _ui?.ResetOrdinaryPracticeUi();
         _rabbitTrainingEpoch++;_rabbitSkillHandoff=null;
@@ -143,7 +144,7 @@ public partial class BusinessMain
             _rabbitTrainingNextRefreshMs=0;
             if((state.Practice?.Generation??1)!=(_rabbitTrainingState?.Practice?.Generation??1))
             {_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();CancelOrdinaryTargetGesture();_ordinaryRabbitSelection=null;_ordinaryTargetSelected=false;_activeSkillReceipts.Clear();_adventure.SetOrdinaryActiveSkillSelection(false);}
-            _rabbitTrainingState=state;
+            _rabbitTrainingState=state;ObservePracticeBasicSelection(state);
             long minimapEpoch=_rabbitTrainingEpoch;
             _ui.ObserveOrdinaryRabbitMinimap(state);
             if(minimapEpoch!=_rabbitTrainingEpoch || !ReferenceEquals(_rabbitTrainingState,state))return;
@@ -192,6 +193,7 @@ public partial class BusinessMain
     };
     private bool NoviceHuntingInput(InputEvent input)
     {
+        if(PracticeBasicShortcut(input))return true;
         if(!_inAdventure || _ui.Page!="adventure")return false;
         if(input is not InputEventMouseButton{ButtonIndex:MouseButton.Left} mouse || !_adventure.IsReady || _ui.ModalOpen || SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position))return false;
         if(mouse.Pressed)
@@ -201,7 +203,8 @@ public partial class BusinessMain
         }
         if(_rabbitPressedTarget==0)return false;
         int pressed=_rabbitPressedTarget;_rabbitPressedTarget=0;
-        if(_rabbitTrainingClick.TryRelease(mouse)&&_adventure.TryNoviceHuntingTarget(mouse.Position,out int released)&&released==pressed)AttackNoviceHuntingTarget(pressed);
+        if(_rabbitTrainingClick.TryRelease(mouse)&&_adventure.TryNoviceHuntingTarget(mouse.Position,out int released)&&released==pressed)
+        {var previous=_pendingNoviceHunting;AttackNoviceHuntingTarget(pressed);ObservePracticeBasicClick(pressed,previous);}
         GetViewport().SetInputAsHandled();return true;
     }
 }

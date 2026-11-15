@@ -1,0 +1,9 @@
+# NEW manual practice basic-attack shortcut
+
+After an explicit mouse click sends an attack at a living generation>1 practice rabbit, top-row 3 invokes one existing basic-attack request against that same selected life. It does not auto-select, pursue, repeat, retry an unknown result, pick up loot or admit a skill target. Existing pending/session/range/cooldown/server validation is unchanged. Space still stops movement; keys1/2 retain ordinary skill behavior.
+
+The local selection is fenced by character/generation, practice round, target and movement session. Invalidation, owner retirement, changed round/session or a dead/removed target clears it. Non-echo and unmodified input is handled only outside text/modal focus and outside Mobile, ConfiguredWorld and combat-test modes. The mouse selection displays a short key hint. Current admitted state, not the selection's old token/revision, supplies each existing request.
+
+Source review checked the current complete Client input graph: ordinary skill keys1/2 are earlier handlers; other key3 bindings belong to excluded modes. The published rabbit-minimap hooks and their post-Observe epoch/state guard are preserved. These are source conclusions, not physical keyboard or native UI acceptance.
+
+Final combined Client type compilation passed: 1659 sources; 2026-11-15 03:57:24 UTC, 58.907 seconds, compiler exit0, zero warnings/errors and twelve existing CS9258 informational diagnostics. All 1833 frozen inputs were unchanged and the compiler process group was empty. Output SHA256: `d8c92d20cbabd3406dbdf308b1d993fc349bdacbd4a5597dcc10b8ab0bfdc186`; the output was not executed. The graph also includes an independent headgear explanation change; that source is not included in this patch. No application, Host, Store, Lua, network session or native input workflow was executed. No claim is made about new-life skill casting or original-game keyboard equivalence.
