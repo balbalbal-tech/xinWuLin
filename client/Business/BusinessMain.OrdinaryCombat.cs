@@ -239,19 +239,45 @@ public partial class BusinessMain
         EnsureOrdinaryActiveSkill();
         if(_ordinaryActiveSkill)RefreshOrdinaryCombatCast();
     }
+    private ActiveSkillRootRangeHint? CurrentOrdinaryRootRange(ActiveSkillState? s,ActiveSkillTarget? target,int skill)
+    {
+        if(s is not{Saved:true,RootRanges:not null}||!ReferenceEquals(s,_activeSkillState)||
+            !_ordinaryActiveSkill||!_ordinaryTargetSelected||!_ordinaryCombatFresh||
+            !CanSendActiveSkill(ActiveSkillOp.StateRequest)||!OrdinaryActiveSkillCurrent(s)||
+            s.CharacterId!=_selected||s.Generation!=_cachedBusinessState?.Generation||
+            _adventureMovement is not{Moving:false,Saved:true} movement||
+            s.MovementSession!=movement.Session||s.PositionRevision!=movement.PositionRevision||
+            s.PlayerRevision!=movement.PositionRevision||target is not{Hp:>0,Lifecycle:"alive"}||
+            !ReferenceEquals(target,CurrentActiveSkillTarget(s)))return null;
+        // Index is never retained: resolve only inside the same admitted snapshot,
+        // whose target already carries the complete ordinary/rabbit/practice life.
+        return s.RootRanges.SingleOrDefault(h=>h.SkillId==skill&&ReferenceEquals(ActiveSkillEnvelope.RangeTarget(s,h),target));
+    }
     private void RefreshOrdinaryCombatCast(string notice="")
     {
         var s=_activeSkillState;
         var target=s is null?null:CurrentActiveSkillTarget(s);
         if(target?.Lifecycle!="alive"||s?.Hp<=0)_ordinaryTargetSelected=false;
-        _adventure.SetOrdinaryActiveSkillSelection(_ordinaryTargetSelected);
+        long renderEpoch=_activeSkillEpoch,connection=_connectionGeneration,authentication=_authenticationGeneration;
+        var movement=_adventureMovement;var ordinary=_ordinaryCombatState;var adventure=_adventure;
+        var rabbit=_ordinaryRabbitSelection;var practice=_ordinaryPracticeSkillSelection;bool selected=_ordinaryTargetSelected;
+        uint character=_selected;
+        bool CurrentRender()=>renderEpoch==_activeSkillEpoch&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&
+            character==_selected&&ReferenceEquals(s,_activeSkillState)&&ReferenceEquals(movement,_adventureMovement)&&
+            ReferenceEquals(ordinary,_ordinaryCombatState)&&ReferenceEquals(adventure,_adventure)&&
+            rabbit==_ordinaryRabbitSelection&&practice==_ordinaryPracticeSkillSelection&&selected==_ordinaryTargetSelected;
+        adventure.SetOrdinaryActiveSkillSelection(selected);
+        if(!CurrentRender())return;
         long remaining=_activeSkillCooldown.RemainingMs;
         bool canCast=CanSendActiveSkill(ActiveSkillOp.Cast);
         string feedback=OrdinaryCombatCastFeedback(35,s,target,remaining,canCast);
         string jiayeFeedback=OrdinaryCombatCastFeedback(36,s,target,remaining,canCast);
+        feedback+="\n"+Jianxia2.Client.UI.GameUi.OrdinarySkillRangeText(CurrentOrdinaryRootRange(s,target,35));
+        jiayeFeedback+="\n"+Jianxia2.Client.UI.GameUi.OrdinarySkillRangeText(CurrentOrdinaryRootRange(s,target,36));
         if(notice.Length>0&&notice!=feedback)feedback+="\n"+notice;
         if(notice.Length>0&&notice!=jiayeFeedback)jiayeFeedback+="\n"+notice;
-        _ui.UpdateOrdinaryCombatCastFeedback(s,remaining,_ordinaryTargetSelected,canCast,feedback,jiayeFeedback,target);
+        if(!CurrentRender())return;
+        _ui.UpdateOrdinaryCombatCastFeedback(s,remaining,_ordinaryTargetSelected,canCast,feedback,jiayeFeedback,target,CurrentRender);
     }
     private void CancelOrdinaryTargetGesture()
     {_ordinaryTargetPressed=false;_ordinaryPressedRabbit=null;_ordinaryPressedPractice=null;_ordinaryPressedWasSelected=false;_ordinaryTargetClick.Cancel();}

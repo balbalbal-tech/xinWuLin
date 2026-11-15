@@ -50,7 +50,7 @@ public sealed partial class BusinessServer
     {
         var view=_activeSkills?.Snapshot(id)??new ActiveSkillState{CharacterId=id,Generation=_store.State.Gameplay.Actors[id].Generation,Code="active_skill_not_enabled"};
         var move=_adventureMovement?.State(id,peer.Id);
-        return view with{RabbitTargets=RabbitHostEnabled?view.RabbitTargets:[],Saved=view.Saved&&AllBusinessSaved,MovementSession=move?.Session??"",PositionRevision=move?.PositionRevision??0};
+        return view with{RootRanges=RabbitHostEnabled?view.RootRanges:(view.RootRanges?.Where(h=>h.TargetKind!=1).ToArray() is{Length:>0} ranges?ranges:null),RabbitTargets=RabbitHostEnabled?view.RabbitTargets:[],Saved=view.Saved&&AllBusinessSaved,MovementSession=move?.Session??"",PositionRevision=move?.PositionRevision??0};
     }
     private OrdinaryCombatState? OrdinaryCombatView(Peer peer)
     {

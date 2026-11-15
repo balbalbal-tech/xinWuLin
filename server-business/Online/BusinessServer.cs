@@ -1034,6 +1034,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private static void Send<T>(Peer p,ushort op,T value)where T:Versioned
     {
+        value=FitOptionalRootRanges(value);
         byte[] frame=FrameCodec.EncodeJson(op,value);
         if(p.Quest283PublicationFrames is{} pending)
         {

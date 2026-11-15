@@ -189,9 +189,16 @@ public partial class GameUi
         =>UpdateOrdinaryCombatCastFeedback(state,remaining,selected,canCast,notice,notice,selectedTarget??state?.Target);
     // This production controller entry preserves its exact selected target;
     // a retired rabbit cannot silently display the unrelated training target.
-    public void UpdateOrdinaryCombatCastFeedback(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,string jiayeNotice,ActiveSkillTarget? target)
+    private long _ordinaryFeedbackRender;
+    public void UpdateOrdinaryCombatCastFeedback(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,string jiayeNotice,ActiveSkillTarget? target,Func<bool>? current=null)
     {
-        if (CombatTestSkillHudOwnsSlots) return;
+        long render=++_ordinaryFeedbackRender;
+        var shown=_ordinaryCombatUi;var heldSlot=_ordinarySkillSlot;var heldJiaye=_ordinaryJiayeSlot;
+        bool Current()=>render==_ordinaryFeedbackRender&&ReferenceEquals(shown,_ordinaryCombatUi)&&
+            ReferenceEquals(heldSlot,_ordinarySkillSlot)&&ReferenceEquals(heldJiaye,_ordinaryJiayeSlot)&&
+            (heldSlot is null||GodotObject.IsInstanceValid(heldSlot)&&!heldSlot.IsQueuedForDeletion())&&(heldJiaye is null||GodotObject.IsInstanceValid(heldJiaye)&&!heldJiaye.IsQueuedForDeletion())&&
+            !CombatTestSkillHudOwnsSlots&&(current?.Invoke()??true);
+        if(!Current())return;
         _ordinarySkillCanCast=canCast&&selected&&_ordinarySkillOwned&&state is not null&&ActiveSkillEnvelope.Owns(state,35);
         _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
@@ -199,9 +206,9 @@ public partial class GameUi
         string capacity=OrdinaryCastCapacityText(state);
         OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳{state.SkillLevel}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice+"\n"+capacity;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
-        slot.Visible=_ordinarySkillOwned;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n177/178子特效未恢复";
-        TextIn(slot,"$level",(state?.SkillLevel??1).ToString());TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");
-        VisibleIn(slot,"$SpellCD",remaining>0);
+        slot.Visible=_ordinarySkillOwned;if(!Current())return;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n177/178子特效未恢复";if(!Current())return;
+        TextIn(slot,"$level",(state?.SkillLevel??1).ToString());if(!Current())return;TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");if(!Current())return;
+        VisibleIn(slot,"$SpellCD",remaining>0);if(!Current())return;
         if(state is not null)
         {
             if(_ordinaryCooldownSequence!=state.NextCastSequence){_ordinaryCooldownSequence=state.NextCastSequence;_ordinaryCooldownDuration=0;}
@@ -209,18 +216,19 @@ public partial class GameUi
             _ordinaryCooldownDuration=Math.Max(_ordinaryCooldownDuration,Math.Max(remaining,state.CooldownUntilMs-start));
         }
         if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$SpellCD") is {} cd)
-        {cd.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;cd.QueueRedraw();}
-        foreach(var button in _ordinarySkillButtons){button.Disabled=!_ordinarySkillCanCast;button.TooltipText=slot.TooltipText;}
+        {cd.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;if(!Current())return;cd.QueueRedraw();if(!Current())return;}
+        foreach(var button in _ordinarySkillButtons.ToArray()){if(!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinarySkillButtons.Contains(button))return;button.Disabled=!_ordinarySkillCanCast;if(!Current()||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinarySkillButtons.Contains(button))return;button.TooltipText=slot.TooltipText;if(!Current())return;}
         if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon") is {} icon)icon.Modulate=_ordinarySkillCanCast?Colors.White:new Color(.45f,.45f,.45f,1);
+        if(!Current())return;
         if(_ordinaryJiayeSlot is {} jiaye&&GodotObject.IsInstanceValid(jiaye))
         {
             bool owned=OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36);
             bool available=_ordinaryJiayeCanCast;
             string detail=(state is null?"等待战斗状态同步":$"迦叶腿{_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+jiayeNotice+"\n"+capacity;
-            jiaye.Visible=owned;jiaye.TooltipText=detail+"\nNEW第二课 · 选中目标后按2或点击图标\n与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";
-            TextIn(jiaye,"$level",(_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1).ToString());TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");VisibleIn(jiaye,"$SpellCD",remaining>0);
-            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;mask.QueueRedraw();}
-            foreach(var button in _ordinaryJiayeButtons){button.Disabled=!available;button.TooltipText=jiaye.TooltipText;}
+            jiaye.Visible=owned;if(!Current())return;jiaye.TooltipText=detail+"\nNEW第二课 · 选中目标后按2或点击图标\n与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";if(!Current())return;
+            TextIn(jiaye,"$level",(_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1).ToString());if(!Current())return;TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");if(!Current())return;VisibleIn(jiaye,"$SpellCD",remaining>0);if(!Current())return;
+            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;if(!Current())return;mask.QueueRedraw();if(!Current())return;}
+            foreach(var button in _ordinaryJiayeButtons.ToArray()){if(!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinaryJiayeButtons.Contains(button))return;button.Disabled=!available;if(!Current()||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinaryJiayeButtons.Contains(button))return;button.TooltipText=jiaye.TooltipText;if(!Current())return;}
             if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$Icon") is {} picture)picture.Modulate=available?Colors.White:new Color(.45f,.45f,.45f,1);
         }
     }

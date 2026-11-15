@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssembly)</HintPath><Private>true</Private></Reference>
+    <Compile Include="Program.cs" />
+    <Compile Include="Outer.cs" />
+    <Compile Include="../../../../server-business/Online/BusinessServer.RootRangeWire.cs" Link="Production/BusinessServer.RootRangeWire.cs" />
+    <Compile Include="../../../../client/UI/GameUi.OrdinarySkillRangeDisplay.cs" Link="Production/GameUi.OrdinarySkillRangeDisplay.cs" />
+  </ItemGroup>
+  <Target Name="RequireSharedAssembly" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(SharedAssembly)' == '' Or !Exists('$(SharedAssembly)')" Text="Supply SharedAssembly as an absolute path to the matching built Jianxia2.Shared.dll." />
+  </Target>
+</Project>

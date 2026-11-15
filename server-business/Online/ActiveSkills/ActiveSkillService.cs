@@ -65,9 +65,10 @@ internal sealed partial class ActiveSkillService
     internal ActiveSkillState Snapshot(uint id)
     {
         var a=state.Gameplay.Actors[id];state.AdventurePlayers.TryGetValue(id,out var p);state.ActiveSkills.TryGetValue(id,out var s);
+        var rangeContext=CaptureRootRangeContext(p,s);
         bool supportedMap=p?.Position.Map==100;
         var t=supportedMap?s?.Target:null;var pending=s?.Casts.SingleOrDefault(c=>c.CastId==s.PendingCastId);
-        return new(){CharacterId=id,Generation=a.Generation,Revision=s?.Revision??0,PlayerRevision=p?.Revision??0,
+        return WithRootRanges(new(){CharacterId=id,Generation=a.Generation,Revision=s?.Revision??0,PlayerRevision=p?.Revision??0,
             Enabled=s is not null&&supportedMap,IsolatedQaProfile=s is not null&&s.OrdinaryTraining is null,Saved=IsSaved,Code=supportedMap?ProfileCode(id):"map_operation_unavailable",
             CompatibilityPolicy=s?.Policy??"",Provenance=s?.SecondLesson is null?s?.Provenance??"":s.Provenance+" "+OrdinaryCombat.SecondCombatLessonPolicy.Provenance,
             Hp=p?.Hp??0,MaxHp=p?.MaxHp??0,Gas=p?.CombatResources?.Gas,MaxGas=p?.CombatResources?.MaxGas,
@@ -75,10 +76,10 @@ internal sealed partial class ActiveSkillService
             LearnedSkills=s?.SecondLesson is null?null:s.Learned.Values.OrderBy(x=>x.Id).ToArray(),
             GasRecoveries=s?.GasRecoveries is null?null:OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Select(r=>new OrdinaryGasRecoveryView(r.Intent.CastSequenceCut,r.AcceptedUnixMs,r.Intent.ExpectedActorRevision,r.Intent.ExpectedPlayerRevision,r.Intent.ExpectedCombatRevision,r.GasBefore,r.GasAfter)).ToArray(),
             DummyRenewals=s?.DummyRenewals is null?null:OrdinaryDummyRenewalPolicy.Receipts(s).Select(r=>new OrdinaryDummyRenewalView(r.Intent.TargetGeneration+1,r.Intent.CastSequenceCut,r.AcceptedUnixMs,r.Intent.ExpectedActorRevision,r.Intent.ExpectedPlayerRevision,r.Intent.ExpectedCombatRevision)).ToArray(),
-            CasterPosition=p is null?new():FactionTravel.AdventureMapCatalog.Project(p.Position),NextCastSequence=(s?.LastCastSequence??0)+1,
+            CasterPosition=p is null?new():FactionTravel.AdventureMapCatalog.Project(rangeContext?.Position??p.Position),NextCastSequence=(s?.LastCastSequence??0)+1,
             CooldownUntilMs=s?.CooldownUntilMs??0,ServerTimeMs=Now,PendingCastId=s?.PendingCastId??"",PendingImpactAtMs=s?.Whole is not null?WholeNextDue(s):pending?.ImpactAtMs??0,
             RabbitTargets=supportedMap?RabbitTargetSnapshots(state,id):[],PracticeTargets=supportedMap?PracticeTargetSnapshots(state,id):null,LastEventId=s?.LastEventId??0,Target=t is null?null:new(t.Id,t.Generation,t.Revision,t.ModelResource,t.Hp,t.MaxHp,t.Lifecycle,
-                AdventureNavigation.Project(t.Position),t.FetterCount,t.StateFlags,t.FetterDeadlineMs),Events=!supportedMap?[]:s?.Whole is not null?WholeSnapshotEvents(s):s?.Events.TakeLast(32).ToArray()??[]};
+                AdventureNavigation.Project(rangeContext?.TargetPosition??t.Position),t.FetterCount,t.StateFlags,t.FetterDeadlineMs),Events=!supportedMap?[]:s?.Whole is not null?WholeSnapshotEvents(s):s?.Events.TakeLast(32).ToArray()??[]},rangeContext);
     }
     private ActiveSkillReply Reply(uint id,bool accepted,string code,IReadOnlyList<ActiveSkillEvent>? events=null,bool replay=false)=>
         new(){Accepted=accepted,Saved=IsSaved,Code=code,State=Snapshot(id),Events=events??[],WasReplay=replay};

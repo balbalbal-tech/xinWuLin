@@ -12,10 +12,11 @@ internal static class ActiveSkillEnvelope
     private static bool EventsShape(JsonElement x)=>x.ValueKind==JsonValueKind.Array&&x.GetArrayLength()<=128&&x.EnumerateArray().All(EventShape);
     internal static bool StateShape(JsonElement s)
     {
-        if(!OptionalObject(s,["practiceTargets","rabbitTargets","learnedSkills","dummyRenewals","gasRecoveries"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
+        if(!OptionalObject(s,["practiceTargets","rabbitTargets","learnedSkills","dummyRenewals","gasRecoveries","rootRanges"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
         if(s.TryGetProperty("learnedSkills",out var learned)&&!LearnedShape(learned))return false;
         if(!OrdinaryDummyRenewalEnvelope.Shape(s)||!OrdinaryGasRecoveryEnvelope.Shape(s))return false;
         if(s.TryGetProperty("practiceTargets",out var training)&&!(training.ValueKind==JsonValueKind.Array&&training.GetArrayLength()<=42&&training.EnumerateArray().All(TargetShape)))return false;
+        if(s.TryGetProperty("rootRanges",out var hints)&&!(hints.ValueKind==JsonValueKind.Null||hints.ValueKind==JsonValueKind.Array&&hints.GetArrayLength()<=106&&hints.EnumerateArray().All(h=>AdventureEnvelope.Object(h,"targetKind","targetIndex","skillId","skillLevel","useRange","inRange"))))return false;
         var t=s.GetProperty("target");return (t.ValueKind==JsonValueKind.Null||TargetShape(t))&&(!s.TryGetProperty("rabbitTargets",out var rabbits)||rabbits.ValueKind==JsonValueKind.Array&&rabbits.GetArrayLength()<=10&&rabbits.EnumerateArray().All(TargetShape));
     }
     // Backwards-compatible optional extensions are still exact-shape checked.
@@ -82,6 +83,26 @@ internal static class ActiveSkillEnvelope
             "StageDispatched" or "StageRejected"=>Whole(e.CompatibilityPolicy)&&e.Lifecycle=="alive"&&e.Damage==0&&e.HpBefore==e.HpAfter,
             "FetterApplied" or "FetterExpired"=>(e.Lifecycle is "alive" or "dead"||Whole(e.CompatibilityPolicy)&&e.Lifecycle=="despawned")&&e.Damage==0&&e.HpBefore==e.HpAfter,
             _=>false});
+    internal static ActiveSkillTarget? RangeTarget(ActiveSkillState s,ActiveSkillRootRangeHint h)=>h.TargetKind switch
+    {
+        0 when h.TargetIndex==0=>s.Target,
+        1 when h.TargetIndex>=0&&h.TargetIndex<s.RabbitTargets.Count=>s.RabbitTargets[h.TargetIndex],
+        2 when h.TargetIndex>=0&&s.PracticeTargets is{} targets&&h.TargetIndex<targets.Count=>targets[h.TargetIndex],
+        _=>null
+    };
+    private static bool ValidRootRanges(ActiveSkillState s)
+    {
+        if(s.RootRanges is null)return true;
+        if(!Ordinary(s)||s.RootRanges.Count is <1 or >106||s.RootRanges.Any(h=>h is null)||
+            s.RootRanges.Select(h=>(h.TargetKind,h.TargetIndex,h.SkillId)).Distinct().Count()!=s.RootRanges.Count)return false;
+        foreach(var h in s.RootRanges)
+        {
+            if(h is null||h.SkillId is not(35 or 36)||h.UseRange<=0||h.SkillLevel is not(1 or 2)||
+                h.SkillLevel!=(h.SkillId==35?s.SkillLevel:s.LearnedSkills?.SingleOrDefault(x=>x.Id==36)?.EffectiveLevel)||
+                RangeTarget(s,h) is not{Hp:>0,Lifecycle:"alive"})return false;
+        }
+        return true;
+    }
     internal static bool Valid(ActiveSkillState s)
     {
         if(s.Version!=1||!Text(s.MovementSession,64)||s.PositionRevision<0||!Text(s.RequestId,128)||s.CharacterId==0||s.Generation<=0||s.Revision<0||s.PlayerRevision<0||!Text(s.Code)||!Text(s.Provenance,2048)||!Text(s.CompatibilityPolicy)||
@@ -89,7 +110,7 @@ internal static class ActiveSkillEnvelope
             !Text(s.PendingCastId,128)||s.PendingImpactAtMs<0||s.LastEventId<0||s.Events is null||s.Events.Count>128||s.RabbitTargets is null||s.RabbitTargets.Count is not(0 or 10))return false;
         if(s.PracticeTargets is{} practiceTargets&&(practiceTargets.Count is <1 or >42||!Ordinary(s)||s.SkillLevel!=2||practiceTargets.Any(t=>!ValidPracticeTarget(t,s))||practiceTargets.Select(t=>t.PracticeTarget).Distinct().Count()!=practiceTargets.Count))return false;
         if(Ordinary(s)&&(s.SkillLevel==2&&(!BothSkills(s.LearnedSkills)||s.LearnedSkills![0].EffectiveLevel!=2)||s.LearnedSkills is {} learned&&(!BothSkills(learned)||learned[0].EffectiveLevel!=s.SkillLevel)))return false;
-        if(!OrdinaryDummyRenewalEnvelope.Valid(s)||!OrdinaryGasRecoveryEnvelope.Valid(s))return false;
+        if(!OrdinaryDummyRenewalEnvelope.Valid(s)||!OrdinaryGasRecoveryEnvelope.Valid(s)||!ValidRootRanges(s))return false;
         if(s.LearnedSkills is not null&&(!BothSkills(s.LearnedSkills)||!Ordinary(s)))return false;
         if(!s.Enabled)return !s.IsolatedQaProfile&&s.Target is null&&s.CompatibilityPolicy==""&&s.Events.Count==0&&s.LastEventId==0&&s.PendingCastId==""&&s.PendingImpactAtMs==0&&s.RabbitTargets.Count==0;
         if(s.IsolatedQaProfile&&s.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract)return false;

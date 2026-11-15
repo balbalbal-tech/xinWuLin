@@ -27,6 +27,8 @@ public sealed record ActiveSkillCastRequest:Versioned
     [JsonRequired] public int SkillId{get;init;}
     [JsonRequired] public int SkillLevel{get;init;}
 }
+// Read-only current snapshot projection; never cast authorization or persisted history.
+public sealed record ActiveSkillRootRangeHint(int TargetKind,int TargetIndex,int SkillId,int SkillLevel,int UseRange,bool InRange);
 public sealed record ActiveSkillTarget(long EntityId,int Generation,long Revision,int ModelResource,
     int Hp,int MaxHp,string Lifecycle,Vec3 Position,int FetterCount,int StateFlags,long FetterDeadlineMs)
 {
@@ -55,6 +57,8 @@ public sealed record ActiveSkillEvent(long EventId,string CastId,string Kind,
 
 public sealed record ActiveSkillState:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<ActiveSkillRootRangeHint>? RootRanges{get;init;}
+
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<OrdinaryDummyRenewalView>? DummyRenewals{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<OrdinaryGasRecoveryView>? GasRecoveries{get;init;}
     // Absent retains the v1 singleton SkillId/SkillLevel contract.
