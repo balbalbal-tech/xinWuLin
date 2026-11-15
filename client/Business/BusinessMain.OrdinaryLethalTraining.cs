@@ -103,9 +103,9 @@ public partial class BusinessMain
   bool unknownHere=LethalUnknownHere||LethalControlUnknownHere;
   if(unknown&&!unknownHere)notice="另一角色有未确认反击操作，请回原角色核对；此处仅可读取，不会覆盖原请求。\n"+notice;
   var status=unknownHere?LethalTrainingDisplayStatus.Unknown:s?.Status switch
-  {"active"=>LethalTrainingDisplayStatus.Active,"paused" or "exhausted"=>LethalTrainingDisplayStatus.Paused,"ended"=>LethalTrainingDisplayStatus.Closed,"dead"=>LethalTrainingDisplayStatus.Dead,"revived"=>LethalTrainingDisplayStatus.Revived,_=>LethalTrainingDisplayStatus.None};
+  {"active"=>LethalTrainingDisplayStatus.Active,"paused"=>LethalTrainingDisplayStatus.Paused,"exhausted"=>LethalTrainingDisplayStatus.Exhausted,"ended"=>LethalTrainingDisplayStatus.Closed,"dead"=>LethalTrainingDisplayStatus.Dead,"revived"=>LethalTrainingDisplayStatus.Revived,_=>LethalTrainingDisplayStatus.None};
   var view=new LethalTrainingPresentation(_selected,a.Generation,m.Session,m.GsMap,++_lethalViewRevision,
-   s?.EncounterId??_lethalControlUnknown?.Session??"",s?.Target is{} target?$"练功兔 {target.LocalId}（NEW）":"先显式选中当前技能练功兔，再读取资格",status,
+   s?.EncounterId??_lethalControlUnknown?.Session??"",s?.Target is{} target?$"练功兔 {target.LocalId}（NEW）":"尚未确认可用目标；请确认已选中当前轮存活的技能练功兔，靠近后显式读取资格",status,
    s?.PlayerHp??0,s?.PlayerMaxHp??100,s?.HitCount??0,20,busy,LethalReadReady&&!busy&&!unknownHere,
    fresh&&s!.CanBegin,LethalPauseReady,fresh&&s!.CanResume,fresh&&s!.CanEnd,fresh&&s!.CanRevive,
    !busy&&LethalReadReady&&(LethalUnknownHere||LethalControlUnknownHere),notice);

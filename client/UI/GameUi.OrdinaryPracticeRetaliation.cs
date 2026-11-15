@@ -2,7 +2,7 @@ using Godot;
 namespace Jianxia2.Client.UI;
 
 // Presentation only. No Shared protocol, opcode, target resolver or admission rule.
-public enum PracticeRetaliationDisplayStatus { None, Active, Paused, Closed, Unknown }
+public enum PracticeRetaliationDisplayStatus { None, Active, Paused, Closed, Unknown, Exhausted }
 public sealed record PracticeRetaliationPresentation(
     uint CharacterId,int Generation,string MovementSession,int GsMap,long Revision,
     string SessionId,string TargetLabel,PracticeRetaliationDisplayStatus Status,
@@ -55,7 +55,7 @@ public partial class GameUi
         if(!ReferenceEquals(view,_retaliationPresentation)||_retaliationHide is not{} hide||hide.Ticket!=hideTicket||
             hide.Owner!=view.CharacterId||hide.Generation!=view.Generation||hide.Movement!=view.MovementSession||hide.Session!=view.SessionId)return;
         _retaliationHide=null;
-        if(stopped&&!view.Busy&&(view.Status is PracticeRetaliationDisplayStatus.Paused or PracticeRetaliationDisplayStatus.Closed))
+        if(stopped&&!view.Busy&&(view.Status is PracticeRetaliationDisplayStatus.Paused or PracticeRetaliationDisplayStatus.Exhausted or PracticeRetaliationDisplayStatus.Closed))
             _retaliationVisible=false;
         RenderPracticeRetaliation();
     }
@@ -76,7 +76,7 @@ public partial class GameUi
         if(!_retaliationVisible)return;
         var box=new VBoxContainer{Name="OrdinaryPracticeRetaliationPanel",CustomMinimumSize=new(370,0),MouseFilter=MouseFilterEnum.Stop};
         Ui.Anchor(box,LayoutPreset.TopLeft,new(820,470),new(370,240));
-        var status=view.Status switch{PracticeRetaliationDisplayStatus.Active=>"活动中",PracticeRetaliationDisplayStatus.Paused=>"已暂停",PracticeRetaliationDisplayStatus.Closed=>"已结束",PracticeRetaliationDisplayStatus.Unknown=>"结果未知",_=>"尚无会话"};
+        var status=view.Status switch{PracticeRetaliationDisplayStatus.Active=>"活动中",PracticeRetaliationDisplayStatus.Paused=>"已暂停",PracticeRetaliationDisplayStatus.Exhausted=>"本次反击次数已耗尽（不可继续）",PracticeRetaliationDisplayStatus.Closed=>"已结束",PracticeRetaliationDisplayStatus.Unknown=>"结果未知",_=>"尚无会话"};
         box.AddChild(Ui.Wrap($"NEW非致死反击练功 · {status}\n上次确认：{view.TargetLabel}\n生命 {view.Hp}/{view.MaximumHp} · 已确认反击 {view.Hits}/{view.MaximumHits}\n非致死，下限1；无额外奖励。暂停不撤销已提交伤害。\n创建会话占用有限名额：每轮最多1次、每角色最多4次；永久结束不能重开。\n{view.Notice}",14));
         var buttons=new List<Button>();
         bool PanelCurrent()=>Current()&&ReferenceEquals(box,_retaliationPanel)&&RetaliationLive(box)&&box.IsInsideTree()&&box.IsVisibleInTree();
@@ -105,7 +105,7 @@ public partial class GameUi
                 _retaliationHide=(view.CharacterId,view.Generation,view.MovementSession,view.SessionId,ticket);
                 OrdinaryPracticeRetaliationPauseRequested?.Invoke(view,ticket);
             });
-        else if(view.Status is PracticeRetaliationDisplayStatus.Paused or PracticeRetaliationDisplayStatus.Closed or PracticeRetaliationDisplayStatus.None)
+        else if(view.Status is PracticeRetaliationDisplayStatus.Paused or PracticeRetaliationDisplayStatus.Exhausted or PracticeRetaliationDisplayStatus.Closed or PracticeRetaliationDisplayStatus.None)
         {
             var close=new Button{Text="收起界面（不改变会话）",Disabled=view.Busy||_retaliationSending,FocusMode=FocusModeEnum.All};box.AddChild(close);
             close.Pressed+=()=>{if(!PanelCurrent()||!RetaliationLive(close)||close.Disabled||view.Busy||_retaliationSending)return;_retaliationVisible=false;RenderPracticeRetaliation();};

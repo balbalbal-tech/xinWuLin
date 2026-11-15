@@ -62,9 +62,9 @@ public partial class BusinessMain
   bool unknownHere=RetaliationUnknownHere||RetaliationControlUnknownHere;
   if(unknown&&!unknownHere)notice="另一角色有未确认反击操作，请回原角色核对；此处仅可读取，不会覆盖原请求。\n"+notice;
   var status=unknownHere?PracticeRetaliationDisplayStatus.Unknown:s?.Status switch
-  {"active"=>PracticeRetaliationDisplayStatus.Active,"paused" or "exhausted"=>PracticeRetaliationDisplayStatus.Paused,"closed"=>PracticeRetaliationDisplayStatus.Closed,_=>PracticeRetaliationDisplayStatus.None};
+  {"active"=>PracticeRetaliationDisplayStatus.Active,"paused"=>PracticeRetaliationDisplayStatus.Paused,"exhausted"=>PracticeRetaliationDisplayStatus.Exhausted,"closed"=>PracticeRetaliationDisplayStatus.Closed,_=>PracticeRetaliationDisplayStatus.None};
   var view=new PracticeRetaliationPresentation(_selected,a.Generation,m.Session,m.GsMap,++_retaliationViewRevision,
-   s?.SessionId??_retaliationControlUnknown?.Session??"",s?.Target is{} target?$"练功兔 {target.LocalId}（NEW）":"先显式选中当前技能练功兔，再读取资格",status,
+   s?.SessionId??_retaliationControlUnknown?.Session??"",s?.Target is{} target?$"练功兔 {target.LocalId}（NEW）":"尚未确认可用目标；请确认已选中当前轮存活的技能练功兔，靠近后显式读取资格",status,
    s?.PlayerHp??0,s?.PlayerMaxHp??100,s?.HitCount??0,16,busy,RetaliationReady&&!busy&&!unknownHere,
    fresh&&s!.CanStart,RetaliationPauseReady,fresh&&s!.CanResume,fresh&&s!.CanClose,
    !busy&&RetaliationReady&&(RetaliationUnknownHere||RetaliationControlUnknownHere),notice);

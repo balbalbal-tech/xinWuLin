@@ -2,7 +2,7 @@ using Godot;
 namespace Jianxia2.Client.UI;
 
 // Presentation only. No Shared protocol, opcode, target resolver or admission rule.
-public enum LethalTrainingDisplayStatus { None, Active, Paused, Closed, Dead, Revived, Unknown }
+public enum LethalTrainingDisplayStatus { None, Active, Paused, Closed, Dead, Revived, Unknown, Exhausted }
 public sealed record LethalTrainingPresentation(
     uint CharacterId,int Generation,string MovementSession,int GsMap,long Revision,
     string EncounterId,string TargetLabel,LethalTrainingDisplayStatus Status,
@@ -55,7 +55,7 @@ public partial class GameUi
         if(!ReferenceEquals(view,_lethalPresentation)||_lethalHide is not{} hide||hide.Ticket!=hideTicket||
             hide.Owner!=view.CharacterId||hide.Generation!=view.Generation||hide.Movement!=view.MovementSession||hide.Session!=view.EncounterId)return;
         _lethalHide=null;
-        if(stopped&&!view.Busy&&(view.Status is LethalTrainingDisplayStatus.Paused or LethalTrainingDisplayStatus.Closed))
+        if(stopped&&!view.Busy&&(view.Status is LethalTrainingDisplayStatus.Paused or LethalTrainingDisplayStatus.Exhausted or LethalTrainingDisplayStatus.Closed))
             _lethalVisible=false;
         RenderLethalTraining();
     }
@@ -80,7 +80,7 @@ public partial class GameUi
         Ui.Anchor(scroll,LayoutPreset.TopLeft,new(820,506),new(370,500));
         var box=new VBoxContainer{SizeFlagsHorizontal=SizeFlags.ExpandFill,MouseFilter=MouseFilterEnum.Stop};
         scroll.AddChild(box);
-        var status=view.Status switch{LethalTrainingDisplayStatus.Active=>"活动中",LethalTrainingDisplayStatus.Paused=>"已暂停",LethalTrainingDisplayStatus.Closed=>"已结束",LethalTrainingDisplayStatus.Dead=>"已死亡",LethalTrainingDisplayStatus.Revived=>"已复苏并终结",LethalTrainingDisplayStatus.Unknown=>"结果未知",_=>"尚无会话"};
+        var status=view.Status switch{LethalTrainingDisplayStatus.Active=>"活动中",LethalTrainingDisplayStatus.Paused=>"已暂停",LethalTrainingDisplayStatus.Exhausted=>"本次反击次数已耗尽（不可继续）",LethalTrainingDisplayStatus.Closed=>"已结束",LethalTrainingDisplayStatus.Dead=>"已死亡",LethalTrainingDisplayStatus.Revived=>"已复苏并终结",LethalTrainingDisplayStatus.Unknown=>"结果未知",_=>"尚无会话"};
         box.AddChild(Ui.Wrap($"NEW一次性死亡训练 · {status}\n上次确认：{view.TargetLabel}\n生命 {view.Hp}/{view.MaximumHp} · 已确认反击 {view.Hits}/{view.MaximumHits}\n可致死至0；无额外奖励。暂停不撤销已提交伤害。\n每角色仅1次，最多20击；结束或复苏后不能重开。复苏仅恢复至1生命，不重置怒气或施放额度。\n{view.Notice}",14));
         var buttons=new List<Button>();
         bool PanelCurrent()=>Current()&&ReferenceEquals(scroll,_lethalPanel)&&LethalLive(scroll)&&scroll.IsInsideTree()&&scroll.IsVisibleInTree()&&LethalLive(box)&&ReferenceEquals(box.GetParent(),scroll);
@@ -110,7 +110,7 @@ public partial class GameUi
                 _lethalHide=(view.CharacterId,view.Generation,view.MovementSession,view.EncounterId,ticket);
                 OrdinaryLethalTrainingPauseRequested?.Invoke(view,ticket);
             });
-        else if(view.Status is LethalTrainingDisplayStatus.Paused or LethalTrainingDisplayStatus.Closed or LethalTrainingDisplayStatus.Revived or LethalTrainingDisplayStatus.None)
+        else if(view.Status is LethalTrainingDisplayStatus.Paused or LethalTrainingDisplayStatus.Exhausted or LethalTrainingDisplayStatus.Closed or LethalTrainingDisplayStatus.Revived or LethalTrainingDisplayStatus.None)
         {
             var close=new Button{Text="收起界面（不改变会话）",Disabled=view.Busy||_lethalSending,FocusMode=FocusModeEnum.All};box.AddChild(close);
             close.Pressed+=()=>{if(!PanelCurrent()||!LethalLive(close)||close.Disabled||view.Busy||_lethalSending)return;_lethalVisible=false;RenderLethalTraining();};
