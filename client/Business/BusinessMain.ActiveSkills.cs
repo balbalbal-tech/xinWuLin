@@ -19,6 +19,7 @@ public partial class BusinessMain
     {_ui.ActiveSkillsOpenRequested+=OpenActiveSkills;_ui.ActiveSkillsCloseRequested+=CloseActiveSkills;_ui.ActiveSkillCastRequested+=CastActiveSkill;}
     private void CloseActiveSkills()
     {
+        CancelOrdinarySkillPreinput("技能状态已关闭");
         RetireOrdinarySkillWait();
         _activeSkillEpoch++;_activeSkillOpen=false;_ordinaryActiveSkill=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=null;CancelOrdinaryTargetGesture();
         if(_pendingActiveSkill is{} p)_pending.Remove(p.Id);
@@ -49,6 +50,7 @@ public partial class BusinessMain
     private void CastActiveSkill()=>CastActiveSkill(35);
     private void CastActiveSkill(int skillId)
     {
+        CancelOrdinarySkillPreinput("新的手动施放取代预输入");
         if (_combatTestMode) return; // Retired ordinary HUD listeners cannot issue a test-world cast.
         if(!CanSendActiveSkill(ActiveSkillOp.Cast)||_activeSkillState is not{} s||!ActiveSkillEnvelope.Owns(s,skillId)||CurrentActiveSkillTarget(s) is not{} t)return;
         _activeRequestedSkill=skillId;

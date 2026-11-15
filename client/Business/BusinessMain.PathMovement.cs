@@ -26,6 +26,7 @@ public partial class BusinessMain
     }
     private bool TryPathMove(Vec3 destination)
     {
+        CancelOrdinarySkillPreinput("新的路径移动意图");
         if(!PathOwnsInput)return false;
         if(PathConnectionFaulted||CombatTestMutationPending)return true;
         if(AdventureGameplayReady&&destination.IsFinite&&_authenticated&&!_leaving&&_inAdventure&&_adventure.IsReady&&_adventureWorld?.Self.Hp>0)
@@ -33,7 +34,7 @@ public partial class BusinessMain
         return true;
     }
     private bool TryPathStop()
-    {if(!PathOwnsInput)return false;if(!PathConnectionFaulted&&AdventureWorldScopeReady)_pathClient?.Stop();return true;}
+    {CancelOrdinarySkillPreinput("显式路径停止");if(!PathOwnsInput)return false;if(!PathConnectionFaulted&&AdventureWorldScopeReady)_pathClient?.Stop();return true;}
     private void SendPathMovement(PathWireMessage command)
     {
         if (!LegacyGameplayEnabled) return;

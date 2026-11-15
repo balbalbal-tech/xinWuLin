@@ -87,6 +87,7 @@ public partial class BusinessMain
     internal Action<AdventureMoveRequest>? AdventureMoveRequestedForQa { get; set; }
     private void MoveAdventure(Vec3 destination)
     {
+        CancelOrdinarySkillPreinput("新的移动意图");
         if (!LegacyGameplayEnabled) return;
         CancelCombatTestNpc();
         CancelFactionTravelNavigation();
@@ -105,6 +106,7 @@ public partial class BusinessMain
     }
     private void StopAdventureMovement()
     {
+        CancelOrdinarySkillPreinput("显式停止操作");
         if (!LegacyGameplayEnabled) return;
         CancelCombatTestClickAttack("explicit_movement_stop");
         CancelCombatTestNpc();

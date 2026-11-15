@@ -71,6 +71,7 @@ public partial class BusinessMain
     }
     private void InvalidateOrdinaryCombat()
     {
+        CancelOrdinarySkillPreinput("战斗状态已退休");
         _ordinaryCombatEpoch++;_ordinary36PaymentFence=null;_gasRecoveryPending=null;_ui.SetOrdinaryGasRecoveryBusy(false);_dummyRenewalPending=null;_ui.SetOrdinaryDummyRenewalBusy(false);
         if(_pendingOrdinaryCombat is {} p)_pending.Remove(p.Id);
         _pendingOrdinaryCombat=null;_ordinaryLessonMenu=null;_ordinaryLessonSkillId=null;_ordinaryUpgradeLesson=false;_ordinaryUpgrade36Lesson=false;_ordinaryCombatFresh=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=null;CancelOrdinaryTargetGesture();
@@ -216,6 +217,7 @@ public partial class BusinessMain
         _ordinaryCombatState is {} owned&&s.MovementSession==owned.MovementSession&&(ownAdvance||s.PositionRevision==owned.PositionRevision)&&s.PlayerRevision>=owned.PlayerRevision;
     private void ProcessOrdinaryCombat()
     {
+        ProcessOrdinarySkillPreinput();
         if(!OrdinaryCombatOwner)return;
         if(ObserveOrdinaryCombatWorldLife())return;
         if(_ui.ModalOpen||_ui.TextFocused)CancelOrdinaryTargetGesture();
@@ -314,6 +316,7 @@ public partial class BusinessMain
     }
     private bool OrdinaryCombatInput(InputEvent input)
     {
+        if(OrdinarySkillPreinputKey(input))return true;
         if(OrdinaryTargetClearInput(input))return true;
         if(!OrdinaryCombatOwner||_ui.TextFocused)return false;
         if(PracticeTargetCycleInput(input))return true;

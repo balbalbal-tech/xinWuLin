@@ -286,6 +286,7 @@ public partial class BusinessMain : Node
 
     public override void _Process(double delta)
     {
+        ObserveOrdinarySkillPreinputFrame();
         if (_configuredWorldEntry || _worldProfileRejected) return;
         if (MobileBootstrapEnabled) { ProcessMobileBootstrap(delta); return; }
         if (!ProcessOrdinaryMapChat()) return;
@@ -542,7 +543,7 @@ public partial class BusinessMain : Node
         }
     }
     public override void _Input(InputEvent e)
-    { if (MobileBootstrapEnabled) { ObserveMobileNpcInput(e); return; } if (!LegacyGameplayEnabled) return; if(_ui.OrdinaryLoafDiscardOpen||OrdinaryMapChatCapturesInput()||_ui.OrdinaryEarlyGasOpen||OrdinaryEarlyGasActionBlocked||OrdinaryLethalActionBlocked)return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
+    { ObserveOrdinarySkillPreinputInput(e); if (MobileBootstrapEnabled) { ObserveMobileNpcInput(e); return; } if (!LegacyGameplayEnabled) return; if(_ui.OrdinaryLoafDiscardOpen||OrdinaryMapChatCapturesInput()||_ui.OrdinaryEarlyGasOpen||OrdinaryEarlyGasActionBlocked||OrdinaryLethalActionBlocked)return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
     public override void _UnhandledInput(InputEvent e)
     {
         if (_configuredWorldEntry || _worldProfileRejected) return;
