@@ -1,0 +1,7 @@
+# Bandage use feedback
+
+The existing confirmed status now explains five explicit server reasons in Chinese while retaining their original codes: full health, missing required health history, unfinished activity, unfinished activity/cast state, and exhausted use history. Unknown codes remain unchanged. Missing health history is not described as proof that the character is uninjured.
+
+The item selector displays bag cells using the same one-based numbering as the storage interface. Actual item references, zero-based command cells, confirmation, eligibility, nonce handling, unknown-result recovery and requests are unchanged. Busy and unknown status retain their existing priority.
+
+Source b78e27cc passed narrow independent review of the server reasons and the display-only cell correction. Joint Client-v3 type compilation passed at 2026-11-15T11:55:15.208300Z in 70.325525 seconds: compiler exit 0, no warnings/errors, 12 existing informational diagnostics. INPUTS 30fc14c9 contained 1,860 stable pins, with no remaining process group and empty stderr. Output SHA256 5b61638c34510c69f271e3a8d40d0586158167996dcd199d5c62f4d11a41f33a was not executed. The other joint candidates are not included in this package. The existing six-line label limit and full-text tooltip remain unchanged; native clipping, tooltip accessibility and interaction have not been tested. No application or Store was run.

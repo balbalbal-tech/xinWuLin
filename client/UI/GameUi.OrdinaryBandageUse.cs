@@ -57,6 +57,16 @@ public partial class GameUi
         if(epoch!=_bandageUseEpoch||!BandageUseLive(regions)){button.Pressed-=clicked;button.QueueFree();return;}
         _bandageUseEntry=button;_bandageUseEntryHandler=clicked;regions!.AddChild(button);
     }
+    // Presentation of explicit server reasons, not an independent eligibility decision.
+    private static string BandageUseReason(string? code)=>code switch
+    {
+        "bandage_use_full_health"=>"上次确认生命已满；没有恢复收益，不消耗绷带。（"+code+"）",
+        "bandage_use_health_history_required"=>"当前人物缺少此功能要求的对练健康记录；不据此判断是否受伤。（"+code+"）",
+        "bandage_use_activity_pending"=>"仍有活动尚未结束，当前不能使用绷带。（"+code+"）",
+        "bandage_use_cast_pending"=>"仍有未结束的活动或施放状态，当前不能使用绷带。（"+code+"）",
+        "bandage_use_history_full"=>"本人物的绷带使用记录已达上限，当前不能继续使用。（"+code+"）",
+        _=>code??""
+    };
     public void ShowOrdinaryBandageUse(OrdinaryBandageUseState? state,bool busy,bool fresh,bool unknown,string notice)
     {
         if(Page!="adventure"||_bandageUseOwner==0)return;
@@ -77,7 +87,7 @@ public partial class GameUi
         Ui.Anchor(box,LayoutPreset.BottomRight,new(-420,-460),new(390,290));
         bool Current()=>epoch==_bandageUseEpoch&&Page=="adventure"&&ReferenceEquals(state,_bandageUseState)&&ReferenceEquals(box,_bandageUsePanel)&&BandageUseLive(box)&&box.IsInsideTree()&&box.IsVisibleInTree();
         var label=Ui.Wrap("NEW自制绷带 · 每次消耗一件\n"+(state is null?"尚无已确认库存。":$"上次确认 HP {state.Hp}/{state.MaxHp} · 合法绷带 {state.Items.Count} 件")+
-            "\n恢复缺失生命，最多20；不是原版持续疗效。\n"+(_bandageUseUnknown?"结果未知：仅核实原请求，不得重复使用。":_bandageUseBusy?"请求处理中":!_bandageUseFresh?"状态待确认":state?.Code??"")+"\n"+_bandageUseNotice,14);
+            "\n恢复缺失生命，最多20；不是原版持续疗效。\n"+(_bandageUseUnknown?"结果未知：仅核实原请求，不得重复使用。":_bandageUseBusy?"请求处理中":!_bandageUseFresh?"状态待确认":BandageUseReason(state?.Code))+"\n"+_bandageUseNotice,14);
         label.MaxLinesVisible=6;label.ClipText=true;label.TooltipText=label.Text;box.AddChild(label);
         bool confirmedEmpty=state is{Saved:true}&&_bandageUseFresh&&!_bandageUseBusy&&!_bandageUseUnknown&&state.Items.Count==0;
         if(confirmedEmpty)
@@ -87,7 +97,7 @@ public partial class GameUi
         }
         var choice=new OptionButton{Name="OrdinaryBandageUseItems",FocusMode=FocusModeEnum.All,Disabled=_bandageUseBusy||_bandageUseUnknown||!_bandageUseFresh||state is null||state.Items.Count==0};
         choice.AddItem(confirmedEmpty?"没有可选绷带，可手动刷新核实":"选择服务器确认的绷带");
-        if(state is not null)foreach(var item in state.Items)choice.AddItem($"格{item.BagCell} · {item.Name} · #{item.InstanceId}");
+        if(state is not null)foreach(var item in state.Items)choice.AddItem($"格{item.BagCell+1} · {item.Name} · #{item.InstanceId}");
         int selectedIndex=state is null||_bandageUseSelected is null?-1:state.Items.ToList().FindIndex(x=>ReferenceEquals(x,_bandageUseSelected));
         choice.Select(selectedIndex+1);box.AddChild(choice);
         OptionButton.ItemSelectedEventHandler choose=index=>
