@@ -28,6 +28,9 @@ public partial class ConfiguredWorldMapView
         controls.AddChild(previous);controls.AddChild(next);
         if(last is not null)controls.AddChild(last);
         int page=initial.PageIndex;
+        bool PageButtonLive(Button? button)=>button is null||GodotObject.IsInstanceValid(button)&&
+            !button.IsQueuedForDeletion()&&button.IsInsideTree()&&button.IsVisibleInTree()&&
+            ReferenceEquals(button.GetParent(),controls);
         bool CurrentPage()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
             selectedMapId==_state.SelectedMapId&&ownerEpoch==_state.OwnerEpoch&&
             _experimentalPortalWalk&&ExperimentalMapAllowed(selectedMapId)&&ReferenceEquals(content,_content)&&
@@ -36,17 +39,40 @@ public partial class ConfiguredWorldMapView
             GodotObject.IsInstanceValid(label)&&!label.IsQueuedForDeletion()&&label.IsInsideTree()&&label.IsVisibleInTree()&&panel.IsAncestorOf(label)&&
             GodotObject.IsInstanceValid(controls)&&!controls.IsQueuedForDeletion()&&controls.IsInsideTree()&&panel.IsAncestorOf(controls)&&
             GodotObject.IsInstanceValid(previous)&&!previous.IsQueuedForDeletion()&&previous.IsInsideTree()&&controls.IsAncestorOf(previous)&&
-            GodotObject.IsInstanceValid(next)&&!next.IsQueuedForDeletion()&&next.IsInsideTree()&&controls.IsAncestorOf(next);
+            GodotObject.IsInstanceValid(next)&&!next.IsQueuedForDeletion()&&next.IsInsideTree()&&controls.IsAncestorOf(next)&&
+            PageButtonLive(first)&&PageButtonLive(last);
         void Shift(int delta,Button sender)
         {
             if(!CurrentPage()||!GodotObject.IsInstanceValid(sender)||sender.IsQueuedForDeletion()||sender.Disabled||
                 !sender.IsInsideTree()||!sender.IsVisibleInTree()||!controls.IsAncestorOf(sender))return;
             var result=WorldMapIncomingPortals.ReadPage(catalog,selectedMapId,_experimentalPortalWalk,_experimentalMapSet,page+delta);
             if(result.Text.Length==0)return;
+            bool keepPagingFocus=sender.HasFocus();
             page=result.PageIndex;label.Text=result.Text;
-            previous.Disabled=page==0;next.Disabled=page+1>=result.PageCount;
-            if(first is not null)first.Disabled=previous.Disabled;
-            if(last is not null)last.Disabled=next.Disabled;
+            if(!CurrentPage())return;
+            previous.Disabled=page==0;
+            if(!CurrentPage())return;
+            next.Disabled=page+1>=result.PageCount;
+            if(!CurrentPage())return;
+            if(first is not null)
+            {
+                first.Disabled=previous.Disabled;
+                if(!CurrentPage())return;
+            }
+            if(last is not null)
+            {
+                last.Disabled=next.Disabled;
+                if(!CurrentPage())return;
+            }
+            // Keep keyboard paging reachable at an edge without stealing another control's focus.
+            if(keepPagingFocus&&CurrentPage()&&GodotObject.IsInstanceValid(sender)&&
+                !sender.IsQueuedForDeletion()&&sender.IsInsideTree()&&sender.Disabled)
+            {
+                Button reverse=page==0?next:previous;
+                Control? focused=GetViewport().GuiGetFocusOwner();
+                if((focused is null||ReferenceEquals(focused,sender))&&
+                    !reverse.Disabled&&reverse.IsVisibleInTree())reverse.GrabFocus();
+            }
         }
         previous.Pressed+=()=>Shift(-1,previous);
         next.Pressed+=()=>Shift(1,next);
