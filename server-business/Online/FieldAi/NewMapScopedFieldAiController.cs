@@ -21,7 +21,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         internal long PoseRevision=1,LastHit=-1,LastStrike=-1;
         internal NewFieldAiMode Mode=target.Hp<=0?NewFieldAiMode.Dead:walkable?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation;
         internal StrikePermit? Pending;
-        internal int PatrolWaypoint;internal bool PatrolDisplaced;
+        internal int PatrolWaypoint;internal bool PatrolDisplaced;internal long PatrolResumeAt;
         internal bool ProtectNextWindup;internal int LockedStrikeCooldown;
         internal NewFieldAggroSource AggroSource;internal long AcquiredAt=-1,AggroLife=-1;
     }
@@ -308,7 +308,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 if(!targets.TryGetValue(slot.Target.Identity.EntityId,out var t)||!ReferenceEquals(t.Identity,slot.Selection.Identity)||t.Identity!=slot.Target.Identity||t.Generation<slot.Target.Generation||t.Revision<slot.Target.Revision){Retire();return false;}
                 if(t.Generation!=slot.Target.Generation)
                 {
-                    windups.Remove(t.Identity.EntityId);slot.PatrolWaypoint=0;slot.PatrolDisplaced=false;slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;slot.LockedStrikeCooldown=0;
+                    windups.Remove(t.Identity.EntityId);slot.PatrolWaypoint=0;slot.PatrolDisplaced=false;slot.PatrolResumeAt=0;slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;slot.LockedStrikeCooldown=0;
                     slot.Mode=t.Hp>0?(navigation.Contains(mapId,slot.X,slot.Z)?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation):NewFieldAiMode.Dead;Bump(slot);
                 }
                 else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);ClearAggro(slot);slot.LockedStrikeCooldown=0;SetMode(slot,NewFieldAiMode.Dead);}
@@ -346,7 +346,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
     }
     private static double Distance(double x,double z,double a,double b)=>Math.Sqrt((x-a)*(x-a)+(z-b)*(z-b));
     private static void Bump(Slot s){if(s.Settings is not null)s.PoseRevision=checked(s.PoseRevision+1);s.Pending=null;}
-    private static void SetMode(Slot s,NewFieldAiMode mode){if(s.Mode!=mode){s.Mode=mode;Bump(s);}}
-    private void Retire(){retired=true;windups.Clear();foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;s.LockedStrikeCooldown=0;ClearAggro(s);}}
+    private static void SetMode(Slot s,NewFieldAiMode mode){if(mode!=NewFieldAiMode.Idle)s.PatrolResumeAt=0;if(s.Mode!=mode){s.Mode=mode;Bump(s);}}
+    private void Retire(){retired=true;windups.Clear();foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;s.PatrolResumeAt=0;s.LockedStrikeCooldown=0;ClearAggro(s);}}
     public void Dispose(){lock(gate){if(busy)throw new InvalidOperationException("NEW_field_ai_reentrant_dispose");Retire();}}
 }
