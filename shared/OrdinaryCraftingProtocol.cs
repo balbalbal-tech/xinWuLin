@@ -33,6 +33,8 @@ public sealed record OrdinaryCraftingState(uint CharacterId, int Generation, lon
     OrdinaryCraftingPending? Pending, OrdinaryCraftingReceipt? LastReceipt, IReadOnlyList<OrdinaryCraftingOffer>? Offers = null)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryRestState? Rest {get;init;}
+    // Read-only saved inventory observation, not a reservation or crafting permission.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? BagFreeCells {get;init;}
 }
 public sealed record OrdinaryCraftingReply : Versioned
 {

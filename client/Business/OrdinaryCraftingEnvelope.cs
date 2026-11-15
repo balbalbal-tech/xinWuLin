@@ -23,6 +23,7 @@ internal static class OrdinaryCraftingEnvelope
     internal static bool Valid(OrdinaryCraftingState s) => s.CharacterId > 0 && s.Generation > 0 && s.ActorRevision >= 0 && s.PlayerRevision > 0 &&
         s.PolicyId is {Length: >0 and <=128} && s.PolicyVersion > 0 && s.Code is {Length: <=256} && s.Stamina >= 0 && s.MaximumStamina >= s.Stamina &&
         s.ReservedStamina >= 0 && s.ReservedStamina <= s.MaximumStamina && s.AvailableStamina == s.Stamina &&
+        (s.BagFreeCells is null or >=0 and <=64) &&
         OrdinaryCraftingDefinitions.KnownPolicy(s) &&
         s.Recipe == OrdinaryCraftingDefinitions.Recipe(1) && OrdinaryCraftingDefinitions.KnownOffers(s) &&
         s.CanStart == s.Offers![0].CanStart && s.Code == s.Offers[0].Code &&

@@ -172,6 +172,11 @@ public partial class GameUi
         }
         if (_craftingCountAdjustment.Length>0)
         { displayStatus=_craftingCountAdjustment+"\n"+displayStatus; status=_craftingCountAdjustment+"\n"+status; }
+        // This field belongs to this admitted crafting reply; never borrow a storage view.
+        string bagSpace=!busy&&fresh&&state?.BagFreeCells is >=0 and <=64
+            ? $"上次确认行囊空格 {state.BagFreeCells} · 不保证后续成品可入包"
+            : "行囊空格待确认";
+        displayStatus+="\n"+bagSpace;status+="\n"+bagSpace;
         OrdinaryCraftingText=$"家传技艺 · {OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).Name}\n精力 {resources.Stamina} · 消耗{OrdinaryCraftingDefinitions.Recipe(OrdinaryCraftingRecipeId).StaminaCost}\n{status}"+"\n"+OrdinaryCraftingRecipeInfo(state,busy,fresh);
         if(!OrdinaryCraftingOpen || _craftingPanel is not {} p || !GodotObject.IsInstanceValid(p)) return;
         long epoch=OrdinaryCraftingViewEpoch;

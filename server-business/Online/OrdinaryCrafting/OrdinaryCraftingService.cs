@@ -51,7 +51,7 @@ internal sealed partial class OrdinaryCraftingService
         return new(caller.CharacterId, caller.Generation, a.Revision, p.Revision, c is not null, p.RestCreation is null?OrdinaryCraftingPolicy.Id:OrdinaryRestModel.Policy, p.RestCreation is null?OrdinaryCraftingDefinitions.Version:OrdinaryRestModel.Version,
             stamina, OrdinaryCraftingPolicy.InitialStamina, pending is null ? 0 : OrdinaryCraftingPolicy.RecipeCost(pending.RecipeId), stamina, code.Length == 0, code, OrdinaryCraftingCatalog.Recipe(1),
             pending is null ? null : new(pending.RequestId, pending.StartedUnixMs, pending.DueUnixMs, pending.RecipeId),
-            last is null ? null : new(last.RequestId, last.Status, last.Code, last.ItemInstanceId, last.RecipeId), new[] { Offer(1), Offer(2) }) { Rest=RestView(caller,p,a) };
+            last is null ? null : new(last.RequestId, last.Status, last.Code, last.ItemInstanceId, last.RecipeId), new[] { Offer(1), Offer(2) }) { Rest=RestView(caller,p,a), BagFreeCells=IsSaved&&otherSaved()?p.Inventory.FreeCells:null };
     }
     internal OrdinaryCraftingResult Start(OrdinaryCraftingCaller caller, OrdinaryCraftingStartRequest request)
     {
