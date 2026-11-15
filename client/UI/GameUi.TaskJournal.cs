@@ -171,7 +171,9 @@ public partial class GameUi
                 {
                     button.Name = "TaskJournalRow_" + task.TaskId; button.TooltipText = TaskJournalModel.Status(task);
                     Action select = () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; if(!_journalFilter.Choose(state,task.TaskId))return; _journalSelected = task.TaskId; _journalHistorySelected = 0; ShowTaskJournal(state, npcs, true, actorName, gender); };
-                    BindJournalRowKeys(button,epoch,select);
+                    string copyText = $"任务{task.TaskId} · {task.Name}\n上次确认：{TaskJournalModel.Status(task)}\n快照修订：{state.Revision}\n只读记录，不表示当前可接取、交谈或提交。";
+                    button.TooltipText += "\n聚焦本行后按 Ctrl+Shift+C 请求复制只读摘要（不触发任务操作）。";
+                    BindJournalRowKeys(button,epoch,select,copyText);
                     button.Pressed += () => RunJournalRowSelection("TaskJournalRow_"+task.TaskId,epoch,select);
                 }
             }

@@ -46,7 +46,7 @@ public partial class GameUi
         };
         _journalRowEntrySearch=search;_journalRowEntryInput=input;search.GuiInput+=input;
     }
-    private void BindJournalRowKeys(Button button,long epoch,Action? select)
+    private void BindJournalRowKeys(Button button,long epoch,Action? select,string? copyText=null)
     {
         button.FocusMode=Control.FocusModeEnum.Click; // Explicit pointer focus; do not add rows to the existing Tab cycle.
         string key=button.Name.ToString();
@@ -54,6 +54,9 @@ public partial class GameUi
             GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&button.IsVisibleInTree()&&!button.Disabled;
         Control.GuiInputEventHandler input=e=>
         {
+            if(copyText is not null&&e is InputEventKey {Pressed:true,Echo:false,Keycode:Key.C,CtrlPressed:true,ShiftPressed:true} copy&&
+                !copy.AltPressed&&!copy.MetaPressed&&Current()&&button.HasFocus())
+            { CopyJournalTaskRow(button,epoch,copyText);return; }
             if(e is InputEventKey {Pressed:true,Echo:false,Keycode:Key.F,CtrlPressed:true} find&&
                 !find.AltPressed&&!find.MetaPressed&&!find.ShiftPressed&&Current()&&button.HasFocus())
             { FocusJournalSearchFromRow(button,epoch);return; }
@@ -74,6 +77,24 @@ public partial class GameUi
         };
         _journalKeyRows.Add(new(key,button,select,input));button.GuiInput+=input;
         // NEW Home/End and arrow handling apply only to focused visible rows; search/filter keys are untouched.
+    }
+    private void CopyJournalTaskRow(Button row,long epoch,string text)
+    {
+        uint owner=_journalOwner;int generation=_journalGeneration;long revision=_journalHistoryRevision;
+        var panel=_sourcePanel;
+        bool CurrentCopy()=>epoch==_journalRenderEpoch&&Page=="adventure"&&_section=="starter-journal"&&!_starterBusy&&
+            owner==_journalOwner&&generation==_journalGeneration&&revision==_journalHistoryRevision&&
+            ReferenceEquals(panel,_sourcePanel)&&panel is not null&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&
+            panel.IsInsideTree()&&panel.IsVisibleInTree()&&GodotObject.IsInstanceValid(row)&&!row.IsQueuedForDeletion()&&
+            row.IsInsideTree()&&row.IsVisibleInTree()&&!row.Disabled&&row.HasFocus()&&panel.IsAncestorOf(row)&&
+            _journalKeyRows.Any(r=>ReferenceEquals(r.Button,row));
+        if(!CurrentCopy())return;
+        row.AcceptEvent();
+        if(!CurrentCopy())return;
+        if(!DisplayServer.HasFeature(DisplayServer.Feature.Clipboard))
+        { row.TooltipText="当前平台未提供剪贴板；未复制、未触发任务操作。";return; }
+        DisplayServer.ClipboardSet(text);
+        if(CurrentCopy())row.TooltipText="已请求复制只读任务摘要；未触发任务操作。Ctrl+Shift+C 可再次请求。";
     }
     private void FocusJournalSearchFromRow(Button row,long epoch)
     {
