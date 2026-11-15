@@ -34,7 +34,18 @@ public partial class GameUi
             if(_storageArrange){ConfirmStorageBagMove(panel);return;}
             if(!StorageSelectionPanelCurrent(panel)||confirm.Disabled||_storageUiBusy||!_storageUiFresh||
                 _storageSelection is not {} selected||!selected.Matches(_storageUiState,_storageBagPage,_storageRenderEpoch))return;
-            ClearStorageSelection();ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice); // Consume local selection before invoking existing controller.
+            ClearStorageSelection(); // Consume only this explicit confirmation before synchronous rendering.
+            long gesture=_storageArrangeGesture,epoch=_storageRenderEpoch;int page=_storageBagPage;
+            var selectionPanel=_storageSelectionPanel;
+            ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice);
+            // A new selection (even selected then cancelled), page, or owner retires this confirmation.
+            // The normal same-state refresh does not advance either captured generation.
+            if(!StorageSelectionPanelCurrent(panel)||!ReferenceEquals(selectionPanel,_storageSelectionPanel)||
+                !ReferenceEquals(confirm,_storageSelectionConfirm)||!ReferenceEquals(cancel,_storageSelectionCancel)||
+                !ReferenceEquals(selected.Context,_storageUiState)||_storageUiBusy||!_storageUiFresh||
+                epoch!=_storageRenderEpoch||gesture!=_storageArrangeGesture||page!=_storageBagPage||
+                _storageArrange||_storageSelection is not null||_bandageDiscardArmed is not null||
+                !selected.Matches(_storageUiState,_storageBagPage,_storageRenderEpoch))return;
             OrdinaryStorageTransferRequested?.Invoke(selected.Context,selected.Item,selected.Deposit);
         };
         cancel.Pressed+=()=>{if(!StorageSelectionPanelCurrent(panel)||cancel.Disabled)return;_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ShowOrdinaryStorage(_storageUiState,_storageUiBusy,_storageUiFresh,_storageUiNotice);};
