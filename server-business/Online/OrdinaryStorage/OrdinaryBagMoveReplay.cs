@@ -10,7 +10,7 @@ internal static class OrdinaryBagMoveReplay
     private sealed record Event(long Revision,string Kind,long Instance,int Cell,int Box=0,OrdinaryBagMoveCommand? Move=null,string Batch="",OrdinaryBagEmptyMoveCommand? EmptyMove=null);
     internal static bool Movable(StoredAdventurePlayer p,long id)
     {
-        var item=p.Inventory.Items.GetValueOrDefault(id)??p.NoviceHunting?.Completions.Values.SelectMany(c=>c.Consumed).SingleOrDefault(x=>x.InstanceId==id)??HeadgearPolicy.Consumed(p,id)??OrdinaryBandageDiscardPolicy.Consumed(p,id);
+        var item=p.Inventory.Items.GetValueOrDefault(id)??p.NoviceHunting?.Completions.Values.SelectMany(c=>c.Consumed).SingleOrDefault(x=>x.InstanceId==id)??HeadgearPolicy.Consumed(p,id)??OrdinaryBandageDiscardPolicy.Consumed(p,id)??OrdinaryBandageUse.OrdinaryBandageUsePolicy.Consumed(p,id);
         return item is not null&&item.EquipmentSlot==0&&OrdinaryStoragePolicy.Admitted(p,item);
     }
     internal static HashSet<long> Ready(StoredAdventurePlayer p)=>Replay(p,false).Where(x=>x.Value>=0).Select(x=>x.Key).ToHashSet();
@@ -26,6 +26,7 @@ internal static class OrdinaryBagMoveReplay
         foreach(var c in p.NoviceHunting!.Completions.Values)
             foreach(var i in c.Consumed)events.Add(new(c.Revision,"consume",i.InstanceId,-1,Batch:"novice:"+c.Task));
         if(p.HeadgearUse is{} use)events.Add(new(use.ExpectedPlayerRevision+1,"consume",use.Consumed.InstanceId,use.BagCell,Batch:"headgear-use"));
+        foreach(var u in p.BandageUses?.Receipts??[])events.Add(new(u.Command.ExpectedPlayerRevision+1,"consume",u.Command.InstanceId,u.Command.BagCell,Batch:"bandage-use:"+u.RequestId));
         foreach(var d in p.BandageDiscards?.Receipts??[])events.Add(new(d.Command.ExpectedPlayerRevision+1,"consume",d.Command.InstanceId,d.Command.BagCell,Batch:"bandage-discard:"+d.RequestId));
         Dictionary<long,int> locations=[];
         void Require(bool value,string code){if(!value)throw new InvalidDataException("bag_move_replay_"+code);}

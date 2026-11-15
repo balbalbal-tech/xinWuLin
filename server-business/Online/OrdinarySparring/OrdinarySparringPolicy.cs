@@ -27,15 +27,8 @@ internal static class OrdinarySparringPolicy
   foreach(var x in h.Hits)yield return(checked(x.PlayerRevisionBefore+1),checked(x.ActorRevisionBefore+1),x.AcceptedUnixMs);
  }
  internal static IEnumerable<long> Times(StoredAdventurePlayer p)=>Changes(p).Select(x=>x.Time);
- // Sole new health producer. Birth, not arbitrary current HP, is the replay anchor.
- internal static int HpAt(StoredAdventurePlayer p,long playerCut)
- {
-  Require(playerCut>=1&&playerCut<=p.Revision,"health_cut_range");
-  int hp=AdventureInitialPolicy.InitialHp;
-  foreach(var h in p.OrdinarySparring?.Hits??[])
-   if(h.PlayerRevisionBefore<playerCut){Require(h.PlayerHpBefore==hp,"health_chain");hp=h.PlayerHpAfter;}
-  return hp;
- }
+ // Legacy entry point retained; both authenticated HP families share one birth/cut replay.
+ internal static int HpAt(StoredAdventurePlayer p,long playerCut)=>OrdinaryHealth.OrdinaryHealthHistory.HpAt(p,playerCut);
  internal static void Validate(OnlineState state)
  {
   foreach(var(id,p)in state.AdventurePlayers)
@@ -62,7 +55,7 @@ internal static class OrdinarySparringPolicy
    e.RequestSha256==IntentHash(OrdinarySparringOp.Begin,q)&&q.ExpectedActorRevision==e.ActorRevisionBefore&&q.ExpectedPlayerRevision==e.PlayerRevisionBefore,"begin_intent");
   Require(AdventureInitialPolicy.PositionDomain(e.Position)&&AdventureNavigation.Distance(AdventureNavigation.Project(e.Position),CityTour.CityTourContacts.Npcs.Single(n=>n.Key=="martial-teacher").Position)<=AdventureNavigation.InteractionRadius,"begin_contact");
   Cut(p,a,owner,e.ActorRevisionBefore,e.PlayerRevisionBefore,e.AcceptedUnixMs);
-  var ids=new HashSet<string>(StringComparer.Ordinal){e.RequestId};long ac=e.ActorRevisionBefore,pc=e.PlayerRevisionBefore,time=e.AcceptedUnixMs;int target=50,hp=100;
+  var ids=new HashSet<string>(StringComparer.Ordinal){e.RequestId};long ac=e.ActorRevisionBefore,pc=e.PlayerRevisionBefore,time=e.AcceptedUnixMs;int target=50;
   for(int i=0;i<h.Hits.Count;i++)
   {
    var x=h.Hits[i];q=x.Intent;
@@ -70,12 +63,13 @@ internal static class OrdinarySparringPolicy
     q.Generation==e.Generation&&q.EncounterId==e.EncounterId&&q.ExpectedHitCount==i&&x.RequestSha256==IntentHash(OrdinarySparringOp.Attack,q)&&q.ExpectedActorRevision==x.ActorRevisionBefore&&q.ExpectedPlayerRevision==x.PlayerRevisionBefore,"hit_intent");
    Require(x.ActorRevisionBefore>ac&&x.PlayerRevisionBefore>pc&&x.AcceptedUnixMs>=time&&(i==0||x.AcceptedUnixMs-time>=OrdinarySparringContract.CooldownMs)&&
     AdventureInitialPolicy.PositionDomain(x.Position)&&x.Position.Map==TargetPosition.Map&&AdventureNavigation.Distance(AdventureNavigation.Project(x.Position),AdventureNavigation.Project(TargetPosition))<=OrdinarySparringContract.AttackRange,"hit_order_range");
+   int hp=HpAt(p,x.PlayerRevisionBefore);
    int after=target-Math.Min(10,target);int counter=after>0?Math.Min(5,hp-1):0;
    Require(target>0&&x.TargetHpBefore==target&&x.TargetHpAfter==after&&x.PlayerHpBefore==hp&&x.CounterDamage==counter&&x.PlayerHpAfter==hp-counter&&x.PlayerHpAfter>=1,"hit_reaction");
    Cut(p,a,owner,x.ActorRevisionBefore,x.PlayerRevisionBefore,x.AcceptedUnixMs);
-   target=after;hp=x.PlayerHpAfter;ac=x.ActorRevisionBefore;pc=x.PlayerRevisionBefore;time=x.AcceptedUnixMs;
+   target=after;ac=x.ActorRevisionBefore;pc=x.PlayerRevisionBefore;time=x.AcceptedUnixMs;
   }
-  Require(p.Hp==hp&&p.Hp==HpAt(p,p.Revision),"current_health");
+  OrdinaryHealth.OrdinaryHealthHistory.Validate(p,a);
   int remaining=RemainingCommands(p);Require(p.Revision<=AdventureInitialPolicy.MaximumRevision-remaining&&a.Revision<=long.MaxValue-remaining,"reserved_revisions");
   foreach(var lesson in new[]{owner?.OrdinaryTraining,owner?.SecondLesson?.Receipt}.OfType<StoredOrdinaryCombatLesson>())
    Require(lesson.HpAtLearning==HpAt(p,lesson.ExpectedPlayerRevision),"lesson_health_cut");
@@ -86,26 +80,7 @@ internal static class OrdinarySparringPolicy
   Require(actorCut>0&&actorCut<a.Revision&&playerCut>0&&playerCut<p.Revision&&time>=p.CreatedUtc.ToUnixTimeMilliseconds()&&time<=DateTimeOffset.MaxValue.ToUnixTimeMilliseconds(),"operation_cut");
   // Historical enrollment/action domain, never a permanent current-Sect restriction.
   if(p.OrdinaryProgression is{} faction)Require(playerCut<faction.ExpectedPlayerRevision&&actorCut<faction.ExpectedActorRevision&&time<=faction.AcceptedUnixMs,"before_faction");
-  if(owner?.Whole is{} w)
-   foreach(var c in w.Casts)
-    if(c.Intent.PositionRevision<=playerCut)Require(c.Status=="completed"&&c.CompletedMs<=time&&c.Events.All(x=>x.ServerTimeMs<=time),"prior_cast_terminal");
-    else Require(c.AcceptedMs>=time,"later_cast_time");
-  void Order(long otherActor,long otherPlayer,long otherTime)
-  {Require(otherPlayer<playerCut?otherActor<actorCut&&otherTime<=time:otherPlayer>playerCut&&otherActor>actorCut&&otherTime>=time,"activity_cut_order");}
-  foreach(var g in p.OrdinaryGrowth?.Receipts??[])
-  {Order(g.ExpectedActorRevision,g.ExpectedPlayerRevision,g.AcceptedUnixMs);if(g.Timer.Completed)Order(g.Timer.CompletedActorRevision-1,g.Timer.CompletedPlayerRevision-1,g.Timer.CompletedUnixMs);}
-  foreach(var c in p.OrdinaryCrafting?.Receipts??[])
-  {Order(c.ExpectedActorRevision,c.ExpectedPlayerRevision,c.StartedUnixMs);if(c.Status!="pending")Order(c.TerminalActorRevision-1,c.TerminalPlayerRevision-1,c.TerminalUnixMs);}
-  foreach(var r in p.OrdinaryCrafting?.RestReceipts??[])
-  {Order(r.Start.ActorRevision,r.Start.PlayerRevision,r.StartedUtcMs);if(r.Status!="pending")Order(r.TerminalActorRevision-1,r.TerminalPlayerRevision-1,r.TerminalUtcMs);}
-  foreach(var lesson in new[]{owner?.OrdinaryTraining,owner?.SecondLesson?.Receipt}.OfType<StoredOrdinaryCombatLesson>())
-   Order(lesson.ExpectedActorRevision,lesson.ExpectedPlayerRevision,lesson.LearnedUnixMs);
-  foreach(var g in p.OrdinaryGrowth?.Receipts??[])
-   if(g.ExpectedPlayerRevision<playerCut)Require(g.Timer.Completed&&g.Timer.CompletedPlayerRevision<=playerCut&&g.Timer.CompletedActorRevision<=actorCut&&g.Timer.CompletedUnixMs<=time,"growth_idle_cut");
-  foreach(var c in p.OrdinaryCrafting?.Receipts??[])
-   if(c.ExpectedPlayerRevision<playerCut)Require(c.Status!="pending"&&c.TerminalPlayerRevision<=playerCut&&c.TerminalActorRevision<=actorCut&&c.TerminalUnixMs<=time,"craft_idle_cut");
-  foreach(var r in p.OrdinaryCrafting?.RestReceipts??[])
-   if(r.Start.PlayerRevision<playerCut)Require(r.Status!="pending"&&r.TerminalPlayerRevision<=playerCut&&r.TerminalActorRevision<=actorCut&&r.TerminalUtcMs<=time,"rest_idle_cut");
+  OrdinaryHealth.OrdinaryHealthHistory.RequireIdleCut(p,a,owner,actorCut,playerCut,time);
  }
  internal static void RequireRetainedPrefix(StoredAdventurePlayer p,StoredAdventurePlayer before,long actorCut,long time)
  {

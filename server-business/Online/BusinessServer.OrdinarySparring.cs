@@ -27,13 +27,13 @@ public sealed partial class BusinessServer
  }
  private OrdinarySparringState? SparringView(Peer peer)
  {
-  if(peer.MobileBootstrap||!OrdinaryCombatOwner(peer,out uint id))return null;
+  if(peer.MobileBootstrap||!OrdinaryCombatOwner(peer,out uint id)||!Ordinary36UpgradePolicy.OwnerDomain(_store.State,id)||_store.State.CombatTestWorld?.Players.ContainsKey(id)==true)return null;
   var p=_store.State.AdventurePlayers[id];var a=_store.State.Gameplay.Actors[id];var m=_adventureMovement?.State(id,peer.Id);
   if(m is null)return null;
   var h=p.OrdinarySparring;string code=SparringCode(peer,h is null);
   return new(){CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=a.Revision,PlayerRevision=p.Revision,PositionRevision=m.PositionRevision,MovementSession=m.Session,
    Saved=AllBusinessSaved,Enrolled=h is not null,Completed=h?.Hits.Count==5,CanBegin=h is null&&code=="",CanAttack=h is not null&&code=="",Code=code,
-   HitCount=h?.Hits.Count??0,PlayerHp=p.Hp,PlayerMaxHp=p.MaxHp,ServerUnixMs=Now,NextAttackUnixMs=h?.Hits.LastOrDefault() is{} last?checked(last.AcceptedUnixMs+700):0,
+   HitCount=h?.Hits.Count??0,RecoveredHpTotal=Jianxia2.BusinessHost.OrdinaryHealth.OrdinaryHealthHistory.RecoveredHpTotal(p),PlayerHp=p.Hp,PlayerMaxHp=p.MaxHp,ServerUnixMs=Now,NextAttackUnixMs=h?.Hits.LastOrDefault() is{} last?checked(last.AcceptedUnixMs+700):0,
    Target=h is null?null:new(h.Enrollment.EncounterId,1,AdventureNavigation.Project(OrdinarySparringPolicy.TargetPosition),h.Hits.LastOrDefault()?.TargetHpAfter??50,50)};
  }
  private void HandleOrdinarySparring(Peer peer,Packet packet,string requestId)
@@ -42,7 +42,12 @@ public sealed partial class BusinessServer
   if(!peer.MobileBootstrap&&OrdinaryCombatOwner(peer,out uint id))
   {
    if(packet.Opcode==OrdinarySparringOp.Read)
-   {var m=_adventureMovement?.State(id,peer.Id);accepted=q.Generation==_store.State.AdventurePlayers[id].CharacterGeneration&&m is not null&&q.MovementSession==m.Session;code=accepted?"":"sparring_read_session_stale";}
+   {
+    bool domain=Ordinary36UpgradePolicy.OwnerDomain(_store.State,id)&&_store.State.CombatTestWorld?.Players.ContainsKey(id)!=true;
+    var m=_adventureMovement?.State(id,peer.Id);
+    accepted=domain&&q.Generation==_store.State.AdventurePlayers[id].CharacterGeneration&&m is not null&&q.MovementSession==m.Session;
+    code=accepted?"":!domain?"sparring_owner_required":"sparring_read_session_stale";
+   }
    else (accepted,replay,code)=CommitSparring(peer,q,packet.Opcode);
   }
   Send(peer,OrdinarySparringOp.Reply,new OrdinarySparringReply{RequestId=requestId,RequestOp=packet.Opcode,Accepted=accepted,Saved=AllBusinessSaved,WasReplay=replay,Code=code,State=SparringView(peer)});

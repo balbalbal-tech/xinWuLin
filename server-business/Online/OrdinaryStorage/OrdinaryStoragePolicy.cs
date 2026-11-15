@@ -49,10 +49,12 @@ internal static class OrdinaryStoragePolicy
     internal static void ValidateItemTimeline(StoredAdventurePlayer p,StorageReceipt r)
     {
         var consumed=p.NoviceHunting!.Completions.Values.SingleOrDefault(c=>c.Consumed.Any(i=>i.InstanceId==r.InstanceId));
-        var item=p.Inventory.Items.GetValueOrDefault(r.InstanceId)??consumed?.Consumed.Single(i=>i.InstanceId==r.InstanceId)??Headgear.HeadgearPolicy.Consumed(p,r.InstanceId)??OrdinaryBandageDiscardPolicy.Consumed(p,r.InstanceId);
+        var item=p.Inventory.Items.GetValueOrDefault(r.InstanceId)??consumed?.Consumed.Single(i=>i.InstanceId==r.InstanceId)??Headgear.HeadgearPolicy.Consumed(p,r.InstanceId)??OrdinaryBandageDiscardPolicy.Consumed(p,r.InstanceId)??OrdinaryBandageUse.OrdinaryBandageUsePolicy.Consumed(p,r.InstanceId);
         if(item is null||!Admitted(p,item)||item.Generation!=r.ItemGeneration)throw new InvalidDataException("storage_receipt_item_unowned");
         var discarded=p.BandageDiscards?.Receipts.SingleOrDefault(x=>x.Command.InstanceId==r.InstanceId);
         if(discarded is not null&&(r.ExpectedPlayerRevision>=discarded.Command.ExpectedPlayerRevision||r.ExpectedActorRevision>=discarded.Command.ExpectedActorRevision))throw new InvalidDataException("storage_after_discard");
+        var used=p.BandageUses?.Receipts.SingleOrDefault(x=>x.Command.InstanceId==r.InstanceId);
+        if(used is not null&&(r.ExpectedPlayerRevision>=used.Command.ExpectedPlayerRevision||r.ExpectedActorRevision>=used.Command.ExpectedActorRevision))throw new InvalidDataException("storage_after_use");
         long born=0,bornActor=0;
         if(NovicePolicy.IsTail(item))born=p.NoviceHunting.Rabbits.Single(x=>x.ItemInstance==r.InstanceId).PickupRevision;
         else if(NovicePolicy.IsHeadgear(item))born=p.NoviceHunting.Completions[281].Revision;
@@ -77,6 +79,7 @@ internal static class OrdinaryStoragePolicy
     }
     internal static void Validate(OnlineState s)
     {
+        OrdinaryBandageUse.OrdinaryBandageUsePolicy.Validate(s);
         OrdinaryBandageDiscardPolicy.Validate(s); // Also reached by every frozen-player history validator.
         foreach(var p in s.AdventurePlayers.Values)
         {

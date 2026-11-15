@@ -132,6 +132,11 @@ internal static class HeadgearPolicy
             var item=discard.Consumed;
             if(!consumed.Add(item.InstanceId)||!issued.TryGetValue(item.InstanceId,out var issuer)||issuer.Revision>discard.Command.ExpectedPlayerRevision||!issuer.Matches(item))throw new InvalidDataException("headgear_discard_conservation");
         }
+        foreach(var use in p.BandageUses?.Receipts??[])
+        {
+            var item=use.Consumed;
+            if(!consumed.Add(item.InstanceId)||!issued.TryGetValue(item.InstanceId,out var issuer)||issuer.Revision>use.Command.ExpectedPlayerRevision||!issuer.Matches(item))throw new InvalidDataException("headgear_use_conservation");
+        }
         if(p.Inventory.Items.Keys.Any(id=>!issued.ContainsKey(id)||consumed.Contains(id))||issued.Keys.Any(id=>!consumed.Contains(id)&&!p.Inventory.Items.ContainsKey(id)))throw new InvalidDataException("headgear_inventory_conservation");
         foreach(var (id,item) in p.Inventory.Items)
             if(item.InstanceId!=id||!issued[id].Matches(item))throw new InvalidDataException("headgear_issuance_metadata");

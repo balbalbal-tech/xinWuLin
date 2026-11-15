@@ -22,6 +22,8 @@ internal sealed class StoredAdventurePlayer
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public OrdinarySparring.StoredOrdinarySparring? OrdinarySparring {get;set;}
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryBandageUse.StoredBandageUses? BandageUses {get;set;}
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryStorage.StoredBandageDiscards? BandageDiscards {get;set;}
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryPractice.StoredOrdinaryPractice? OrdinaryPractice { get; set; }

@@ -43,6 +43,7 @@ internal sealed partial class OrdinaryStorageService
         if(!OrdinaryCraftingPolicy.RequestValid(q.RequestId)||q.Generation!=c.Generation||q.Quantity!=1||q.ItemGeneration!=1||q.InstanceId<1||q.ExpectedActorRevision<1||q.ExpectedPlayerRevision<1)return Reject("storage_request_invalid");
         code=Gate(c,held);if(code.Length!=0){Invalidate(c.OwnerToken);return Reject(code);}
         if(held.OrdinaryStorage?.BagMoves?.Receipts.Any(r=>r.RequestId==q.RequestId)==true)return Reject("storage_request_id_conflict");
+        if(held.BandageUses?.Receipts.Any(r=>r.RequestId==q.RequestId)==true)return Reject("storage_request_id_conflict");
         if(held.BandageDiscards?.Receipts.Any(r=>r.RequestId==q.RequestId)==true)return Reject("storage_request_id_conflict");
         if(held.OrdinaryStorage?.EmptyMoves?.Receipts.Any(r=>r.RequestId==q.RequestId)==true)return Reject("storage_request_id_conflict");
         var prior=held.OrdinaryStorage?.Receipts.SingleOrDefault(r=>r.RequestId==q.RequestId);

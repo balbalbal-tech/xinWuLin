@@ -38,6 +38,8 @@ public sealed record OrdinarySparringState
  [JsonRequired] public bool CanAttack{get;init;}
  [JsonRequired] public string Code{get;init;}="";
  [JsonRequired] public int HitCount{get;init;}
+ // Sum of authenticated healing receipts, not an independent HP authority.
+ public int RecoveredHpTotal{get;init;}
  [JsonRequired] public int PlayerHp{get;init;}
  [JsonRequired] public int PlayerMaxHp{get;init;}
  [JsonRequired] public long ServerUnixMs{get;init;}

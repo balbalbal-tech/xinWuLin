@@ -17,7 +17,7 @@ internal static class OrdinaryBandageDiscardPolicy
   OrdinaryCraftingService.IsOwnedRecipeProduct(p,i)&&p.OrdinaryCrafting!.Receipts.Count(r=>r.Status=="completed"&&r.RecipeId==2&&r.ItemInstanceId==i.InstanceId)==1;
  internal static StoredAdventureItem? Consumed(StoredAdventurePlayer p,long id)=>p.BandageDiscards?.Receipts.SingleOrDefault(r=>r.Command.InstanceId==id)?.Consumed;
  internal static bool Eligible(StoredAdventurePlayer p,long id)=>p.Inventory.Items.TryGetValue(id,out var i)&&Owned(p,i)&&
-  p.Inventory.BagSlots.Count(x=>x==id)==1&&!p.Inventory.Equipment.Values.Contains(id)&&p.Inventory.StorageSlots?.Contains(id)!=true&&Consumed(p,id) is null;
+  p.Inventory.BagSlots.Count(x=>x==id)==1&&!p.Inventory.Equipment.Values.Contains(id)&&p.Inventory.StorageSlots?.Contains(id)!=true&&Consumed(p,id) is null&&OrdinaryBandageUse.OrdinaryBandageUsePolicy.Consumed(p,id) is null;
  internal static void Validate(OnlineState s)
  {
   foreach(var p in s.AdventurePlayers.Values)
@@ -29,6 +29,7 @@ internal static class OrdinaryBandageDiscardPolicy
    {
     bool live=p.Inventory.Items.ContainsKey(craft.ItemInstanceId);
     int retired=p.BandageDiscards?.Receipts.Count(x=>x.Command.InstanceId==craft.ItemInstanceId)??0;
+    retired+=p.BandageUses?.Receipts.Count(x=>x.Command.InstanceId==craft.ItemInstanceId)??0;
     if(live?retired!=0:retired!=1)throw Bad("craft_conservation");
    }
    if(p.BandageDiscards is not{} b)continue;
@@ -41,7 +42,7 @@ internal static class OrdinaryBandageDiscardPolicy
     if(q.Generation!=p.CharacterGeneration||q.ExpectedDiscardRevision!=sequence++||q.ExpectedPlayerRevision<=lastPlayer||q.ExpectedActorRevision<=lastActor||
       q.ExpectedPlayerRevision>=p.Revision||q.ExpectedActorRevision>=s.Gameplay.Actors[p.CharacterId].Revision||q.BagCell>=p.Inventory.BagSlots.Count||
       i.InstanceId!=q.InstanceId||i.Generation!=q.ItemGeneration||!consumed.Add(i.InstanceId)||!Owned(p,i)||i.InstanceId>=p.Inventory.NextInstanceId||
-      p.Inventory.Items.ContainsKey(i.InstanceId)||p.Inventory.BagSlots.Contains(i.InstanceId)||p.Inventory.Equipment.Values.Contains(i.InstanceId)||p.Inventory.StorageSlots?.Contains(i.InstanceId)==true||
+      OrdinaryBandageUse.OrdinaryBandageUsePolicy.Consumed(p,i.InstanceId) is not null||p.Inventory.Items.ContainsKey(i.InstanceId)||p.Inventory.BagSlots.Contains(i.InstanceId)||p.Inventory.Equipment.Values.Contains(i.InstanceId)||p.Inventory.StorageSlots?.Contains(i.InstanceId)==true||
       p.NoviceHunting!.Completions.Values.Any(c=>c.Consumed.Any(x=>x.InstanceId==i.InstanceId))||p.HeadgearUse?.Consumed.InstanceId==i.InstanceId)throw Bad("ownership");
     if(p.Revision==q.ExpectedPlayerRevision+1&&p.Inventory.BagSlots[q.BagCell]!=0)throw Bad("current_cell");
     var craft=p.OrdinaryCrafting!.Receipts.Single(c=>c.ItemInstanceId==i.InstanceId);

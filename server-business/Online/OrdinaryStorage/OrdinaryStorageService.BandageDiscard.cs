@@ -16,6 +16,7 @@ internal sealed partial class OrdinaryStorageService
         if(!OrdinaryCraftingPolicy.RequestValid(request.RequestId)||!OrdinaryBandageDiscardRules.Shape(q)||q.Generation!=c.Generation)return Deny("bandage_discard_invalid");
         code=Gate(c,held);if(code.Length!=0)return Deny(code);
         if(held.OrdinaryStorage?.EmptyMoves?.Receipts.Any(r=>r.RequestId==request.RequestId)==true)return Deny("storage_request_id_conflict");
+        if(held.BandageUses?.Receipts.Any(r=>r.RequestId==request.RequestId)==true)return Deny("bandage_discard_id_conflict");
         var prior=held.BandageDiscards?.Receipts.SingleOrDefault(r=>r.RequestId==request.RequestId);
         if(prior is not null)
         {

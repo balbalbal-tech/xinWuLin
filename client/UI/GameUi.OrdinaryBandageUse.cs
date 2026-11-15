@@ -1,0 +1,122 @@
+using Godot;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    public event Action? OrdinaryBandageUseOpenRequested, OrdinaryBandageUseCheckRequested;
+    public event Action<OrdinaryBandageUseState>? OrdinaryBandageUseRefreshRequested;
+    public event Action<OrdinaryBandageUseState,OrdinaryBandageUseItem>? OrdinaryBandageUseRequested;
+    private uint _bandageUseOwner;
+    private int _bandageUseGeneration;
+    private string _bandageUseSession="";
+    private long _bandageUseEpoch,_bandageUseRender;
+    private Button? _bandageUseEntry;
+    private Action? _bandageUseEntryHandler;
+    private VBoxContainer? _bandageUsePanel;
+    private OrdinaryBandageUseState? _bandageUseState;
+    private OrdinaryBandageUseItem? _bandageUseSelected;
+    private bool _bandageUseBusy,_bandageUseFresh,_bandageUseUnknown,_bandageUseArmed;
+    private string _bandageUseNotice="";
+    private readonly List<(Button Button,Action Handler)> _bandageUseHandlers=[];
+    private OptionButton? _bandageUseChoice;
+    private OptionButton.ItemSelectedEventHandler? _bandageUseChoiceHandler;
+    private static bool BandageUseLive(GodotObject? value)=>value is Node n&&GodotObject.IsInstanceValid(n)&&!n.IsQueuedForDeletion();
+    public void ResetOrdinaryBandageUse()
+    {
+        ++_bandageUseEpoch;_bandageUseOwner=0;_bandageUseGeneration=0;_bandageUseSession="";
+        _bandageUseState=null;_bandageUseSelected=null;_bandageUseBusy=_bandageUseFresh=_bandageUseUnknown=_bandageUseArmed=false;
+        _bandageUseNotice="";
+        var entry=_bandageUseEntry;var handler=_bandageUseEntryHandler;_bandageUseEntry=null;_bandageUseEntryHandler=null;
+        RetireBandageUsePanel();
+        if(BandageUseLive(entry)){if(handler is not null)entry!.Pressed-=handler;entry!.QueueFree();}
+    }
+    private void RetireBandageUsePanel()
+    {
+        var panel=_bandageUsePanel;var handlers=_bandageUseHandlers.ToArray();var choice=_bandageUseChoice;var selected=_bandageUseChoiceHandler;
+        _bandageUsePanel=null;_bandageUseHandlers.Clear();_bandageUseChoice=null;_bandageUseChoiceHandler=null;
+        foreach(var (button,handler) in handlers)if(GodotObject.IsInstanceValid(button))button.Pressed-=handler;
+        if(choice is not null&&GodotObject.IsInstanceValid(choice)&&selected is not null)choice.ItemSelected-=selected;
+        if(BandageUseLive(panel))panel!.QueueFree();
+    }
+    public void BindOrdinaryBandageUseEntry(uint characterId,int generation,string movementSession)
+    {
+        if(Page!="adventure"||characterId==0||generation<1||string.IsNullOrEmpty(movementSession)){ResetOrdinaryBandageUse();return;}
+        if(_bandageUseOwner!=characterId||_bandageUseGeneration!=generation||_bandageUseSession!=movementSession)ResetOrdinaryBandageUse();
+        _bandageUseOwner=characterId;_bandageUseGeneration=generation;_bandageUseSession=movementSession;
+        if(BandageUseLive(_bandageUseEntry))return;
+        var regions=_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions");
+        if(!BandageUseLive(regions)||WantedEnvelopeProbeOnly)return;
+        long epoch=_bandageUseEpoch;
+        var button=new Button{Name="OrdinaryBandageUseOpen",Text="NEW绷带",TooltipText="显式读取本人自制绷带；不需要重新开启制作或仓管。不自动消耗。",MouseFilter=MouseFilterEnum.Stop};
+        Ui.Anchor(button,LayoutPreset.BottomRight,new(-218,-156),new(100,32));
+        bool Current()=>epoch==_bandageUseEpoch&&Page=="adventure"&&_bandageUseOwner==characterId&&_bandageUseGeneration==generation&&_bandageUseSession==movementSession&&
+            ReferenceEquals(button,_bandageUseEntry)&&BandageUseLive(button)&&button.IsInsideTree()&&button.IsVisibleInTree();
+        Action clicked=()=>{if(!Current()||_bandageUseBusy)return;if(_bandageUseUnknown){RenderBandageUsePanel();return;}long render=_bandageUseRender;_bandageUseBusy=true;button.Disabled=true;if(Current()&&render==_bandageUseRender&&_bandageUseBusy)OrdinaryBandageUseOpenRequested?.Invoke();};
+        button.Pressed+=clicked;
+        if(epoch!=_bandageUseEpoch||!BandageUseLive(regions)){button.Pressed-=clicked;button.QueueFree();return;}
+        _bandageUseEntry=button;_bandageUseEntryHandler=clicked;regions!.AddChild(button);
+    }
+    public void ShowOrdinaryBandageUse(OrdinaryBandageUseState? state,bool busy,bool fresh,bool unknown,string notice)
+    {
+        if(Page!="adventure"||_bandageUseOwner==0)return;
+        if(state is not null&&(state.CharacterId!=_bandageUseOwner||state.Generation!=_bandageUseGeneration||state.MovementSession!=_bandageUseSession))return;
+        if(state is not null&&_bandageUseState is{} old&&(state.ActorRevision<old.ActorRevision||state.PlayerRevision<old.PlayerRevision||state.UseRevision<old.UseRevision))return;
+        _bandageUseState=state;_bandageUseBusy=busy;_bandageUseFresh=fresh;_bandageUseUnknown=unknown;
+        _bandageUseNotice=notice;_bandageUseSelected=null;_bandageUseArmed=false;
+        RenderBandageUsePanel();
+    }
+    private void RenderBandageUsePanel()
+    {
+        // Entry survives each local render; only total owner/session retirement changes its epoch.
+        ++_bandageUseRender;RetireBandageUsePanel();
+        long epoch=_bandageUseEpoch;var state=_bandageUseState;
+        var regions=_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions");
+        if(Page!="adventure"||_bandageUseOwner==0||!BandageUseLive(regions)||WantedEnvelopeProbeOnly)return;
+        var box=new VBoxContainer{Name="OrdinaryBandageUsePanel",CustomMinimumSize=new(390,0),MouseFilter=MouseFilterEnum.Stop};
+        Ui.Anchor(box,LayoutPreset.BottomRight,new(-420,-460),new(390,290));
+        bool Current()=>epoch==_bandageUseEpoch&&Page=="adventure"&&ReferenceEquals(state,_bandageUseState)&&ReferenceEquals(box,_bandageUsePanel)&&BandageUseLive(box)&&box.IsInsideTree()&&box.IsVisibleInTree();
+        var label=Ui.Wrap("NEW自制绷带 · 每次消耗一件\n"+(state is null?"尚无已确认库存。":$"上次确认 HP {state.Hp}/{state.MaxHp} · 合法绷带 {state.Items.Count} 件")+
+            "\n恢复缺失生命，最多20；不是原版持续疗效。\n"+(_bandageUseUnknown?"结果未知：仅核实原请求，不得重复使用。":_bandageUseBusy?"请求处理中":!_bandageUseFresh?"状态待确认":state?.Code??"")+"\n"+_bandageUseNotice,14);
+        label.MaxLinesVisible=6;label.ClipText=true;label.TooltipText=label.Text;box.AddChild(label);
+        var choice=new OptionButton{Name="OrdinaryBandageUseItems",Disabled=_bandageUseBusy||_bandageUseUnknown||!_bandageUseFresh};
+        choice.AddItem("选择服务器确认的绷带");
+        if(state is not null)foreach(var item in state.Items)choice.AddItem($"格{item.BagCell} · {item.Name} · #{item.InstanceId}");
+        int selectedIndex=state is null||_bandageUseSelected is null?-1:state.Items.ToList().FindIndex(x=>ReferenceEquals(x,_bandageUseSelected));
+        choice.Select(selectedIndex+1);box.AddChild(choice);
+        OptionButton.ItemSelectedEventHandler choose=index=>
+        {
+            if(!Current()||!ReferenceEquals(choice,_bandageUseChoice)||!BandageUseLive(choice)||choice.Disabled||_bandageUseBusy||_bandageUseUnknown)return;
+            _bandageUseSelected=state is not null&&index>0&&index<=state.Items.Count?state.Items[(int)index-1]:null;
+            _bandageUseArmed=false;RenderBandageUsePanel();
+        };
+        choice.ItemSelected+=choose;
+        var buttons=new List<Button>();var handlers=new List<(Button,Action)>();
+        void Add(string text,bool enabled,Action action)
+        {
+            var button=new Button{Text=text,Disabled=!enabled};buttons.Add(button);box.AddChild(button);
+            Action click=()=>{if(!Current()||!BandageUseLive(button)||button.Disabled)return;action();};button.Pressed+=click;handlers.Add((button,click));
+        }
+        bool Lock()
+        {
+            _bandageUseBusy=true;
+            foreach(var b in buttons){if(!Current()||!BandageUseLive(b))return false;b.Disabled=true;if(!Current())return false;}
+            return Current();
+        }
+        var selectedItem=_bandageUseSelected;
+        Add(_bandageUseArmed?"确认消耗此件绷带":"使用所选绷带…",!_bandageUseBusy&&!_bandageUseUnknown&&_bandageUseFresh&&state is{Saved:true,CanUse:true}&&selectedItem is not null&&selectedIndex>=0,()=>
+        {
+            if(!ReferenceEquals(selectedItem,_bandageUseSelected))return;
+            if(!_bandageUseArmed){_bandageUseArmed=true;RenderBandageUsePanel();return;}
+            _bandageUseArmed=false;if(Lock())OrdinaryBandageUseRequested?.Invoke(state!,selectedItem!);
+        });
+        Add("刷新库存与生命",!_bandageUseBusy&&!_bandageUseUnknown,()=>{if(!Lock())return;if(state is null)OrdinaryBandageUseOpenRequested?.Invoke();else OrdinaryBandageUseRefreshRequested?.Invoke(state);});
+        Add("核实原使用请求",!_bandageUseBusy&&_bandageUseUnknown,()=>{if(Lock())OrdinaryBandageUseCheckRequested?.Invoke();});
+        Add("关闭面板",true,()=>{_bandageUseSelected=null;_bandageUseArmed=false;RetireBandageUsePanel();});
+        if(epoch!=_bandageUseEpoch||!ReferenceEquals(state,_bandageUseState)||!BandageUseLive(regions)){foreach(var(b,h)in handlers)b.Pressed-=h;choice.ItemSelected-=choose;box.QueueFree();return;}
+        _bandageUsePanel=box;_bandageUseHandlers.AddRange(handlers);_bandageUseChoice=choice;_bandageUseChoiceHandler=choose;
+        regions!.AddChild(box);
+        if(!Current())return;
+        if(BandageUseLive(_bandageUseEntry)){_bandageUseEntry!.Disabled=_bandageUseBusy;}
+    }
+}
