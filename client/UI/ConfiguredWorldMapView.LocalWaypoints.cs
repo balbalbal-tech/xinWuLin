@@ -36,6 +36,8 @@ public partial class ConfiguredWorldMapView
             TooltipText="只反转本地参考编号；不自动返程、不修改已发送步行，也不证明可达。"};
         var restore=new Button{Name="WorldMapWaypointUndoEdit",Text="撤销上次编辑",Disabled=true,
             TooltipText="只恢复上一份本窗口路点坐标和顺序；不停止或改变已发送步行。仅一步，刷新/关闭失效。"};
+        var measure=new Button{Name="WorldMapWaypointMeasure",Text="计算参考长度",Disabled=true,
+            TooltipText="仅计算当前编号相邻点的平面直线长度之和；不是寻路距离、可达保证或预计行走。"};
         long rowsGeneration=0;
         bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&IsAncestorOf(c);
         bool CurrentPlan()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
@@ -51,6 +53,8 @@ public partial class ConfiguredWorldMapView
             !ReferenceEquals(actions.GetParent(),panel)) {restore.QueueFree();return;}
         actions.AddChild(restore);
         if(!CurrentPlan()||!ReferenceEquals(reverse.GetParent(),actions)||!ReferenceEquals(restore.GetParent(),actions))return;
+        actions.AddChild(measure);
+        if(!CurrentPlan()||!Live(measure)||!ReferenceEquals(measure.GetParent(),actions))return;
         panel.AddChild(fillOrigin);
         if(!CurrentPlan()||!Live(fillOrigin)||!ReferenceEquals(fillOrigin.GetParent(),panel))return;
         panel.MoveChild(fillOrigin,rows.GetIndex());
@@ -72,6 +76,7 @@ public partial class ConfiguredWorldMapView
             undo.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             clear.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
             copy.Disabled=points.Count==0;if(!CurrentPlan()||revision!=rowsGeneration)return;
+            measure.Disabled=points.Count<2;if(!CurrentPlan()||revision!=rowsGeneration)return;
             reverse.Disabled=points.Count<2;if(!CurrentPlan()||revision!=rowsGeneration)return;
             restore.Disabled=previousEdit is null;if(!CurrentPlan()||revision!=rowsGeneration)return;
             foreach(Node child in rows.GetChildren())
@@ -177,6 +182,21 @@ public partial class ConfiguredWorldMapView
             DisplayServer.ClipboardSet(text);
             if(CurrentPlan()&&revision==rowsGeneration)
                 notice.Text=$"已请求复制 {snapshot.Length} 个本地路点；不是可达路线或已执行步行。";
+        };
+        measure.Pressed+=()=>
+        {
+            if(!Sender(measure)||!ReferenceEquals(measure.GetParent(),actions)||points.Count is <2 or >8)return;
+            long revision=rowsGeneration;var snapshot=points.ToArray();double total=0;
+            for(int i=0;i<snapshot.Length;i++)
+            {
+                var point=snapshot[i];
+                if(!double.IsFinite(point.X)||!double.IsFinite(point.Z)||point.X<map.MinX||point.X>map.MaxX||point.Z<map.MinZ||point.Z>map.MaxZ)return;
+                if(i==0)continue;
+                double dx=point.X-snapshot[i-1].X,dz=point.Z-snapshot[i-1].Z;
+                total+=Math.Sqrt(dx*dx+dz*dz);
+            }
+            if(!double.IsFinite(total)||!Sender(measure)||revision!=rowsGeneration)return;
+            notice.Text=$"本次计算：{snapshot.Length} 点 / {snapshot.Length-1} 段，平面直线总长 {total.ToString("F1",CultureInfo.InvariantCulture)}（世界坐标单位）；不是寻路距离或可达保证，不会自动步行。";
         };
         reverse.Pressed+=()=>
         {
