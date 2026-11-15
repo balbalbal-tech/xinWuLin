@@ -1,5 +1,13 @@
 # Jianxia2 → Godot client and local authoritative server
 
+## Current checkpoint (2026-11-15, through `571c1e23`)
+
+- Published ordinary NEW retaliation has a separate [source/AI boundary](ordinary-practice-retaliation/SOURCE-BOUNDARY.md); it is not recovered GS aggro or natural respawning.
+- [Published single-encounter lethal training](ordinary-lethal-training/README.md) adds explicit NEW death and one HP0→1, LifeSequence1→2 revival, scoped to a new ordinary character and new save.
+- These entries require the explicit ordinary Business profile; they are not the default Configured gameplay mode.
+- Source review, bounded pure checks and type compilation do not establish real Host/Store/network/Godot/native acceptance or original GS death penalties and resurrection locations.
+- The Phase 4 acceptance gates are not claimed as passed. The fixed implementation snapshot and historical evidence below are preserved, not reclassified as current end-to-end verification.
+
 ## Source of truth
 
 Source repository: `balbalbal-tech/jianxia2`, commit `10997606fbcb870f23762487239e6a5fa9f7db72`. Destination: private `balbalbal-tech/xinWuLin`. The source is not modified.
