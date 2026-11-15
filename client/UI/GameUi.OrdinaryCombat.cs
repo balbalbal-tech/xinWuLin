@@ -101,7 +101,7 @@ public partial class GameUi
         if(!OrdinarySkillsOpen||_ordinarySkillPanel is not {} p||!GodotObject.IsInstanceValid(p)||p.Object("$jiBenPage?") is not {} page)return;
         VisibleIn(page,"$icon",false);VisibleIn(page,"$SpellChoseForm?",false);VisibleIn(page,"$SpellSkillTable",false);VisibleIn(page,"$NextDetail",false);VisibleIn(page,"$UpdataNeed",false);
         string empty=_ordinaryCombatUi is {Saved:false}?"保存待确认":_ordinaryCombatUi is {Enabled:false}?"普通教学未开放":"尚未学习武功";
-        TextIn(page,"$info",_ordinarySkillOwned?"武功 · 本地教学":empty);
+        TextIn(page,"$info",_ordinarySkillOwned?OrdinaryCastCapacityText(_ordinaryCombatUi?.Combat,true):empty);
         if(SourcePrefabView.ChildNamed(page,"$skillGrid?") is {} grid&&p.GridTemplate(grid) is {} row)
         {
             foreach(var extra in _ordinaryExtraSkillRows){if(GodotObject.IsInstanceValid(extra)){extra.GetParent()?.RemoveChild(extra);extra.QueueFree();}}
@@ -172,6 +172,19 @@ public partial class GameUi
             owner.Position=new Vector2(owner.Position.X,nextY-label.Position.Y);nextY+=height+1;
         }
     }
+    // Read-only projection of the admitted owner-wide sequence, not a cast permission.
+    private string OrdinaryCastCapacityText(ActiveSkillState? state,bool compact=false)
+    {
+        if(state is null||_ordinaryCombatUi is not {Saved:true} shown||
+            shown.CharacterId!=state.CharacterId||shown.Generation!=state.Generation||
+            shown.MovementSession!=state.MovementSession||!ActiveSkillEnvelope.Ordinary(state)||
+            state.NextCastSequence is <1 or >33)
+            return compact?"施放记录：待同步":"当前角色施放记录：等待状态同步";
+        long used=state.NextCastSequence-1,left=33-state.NextCastSequence;
+        string count=$"上次确认：已用{used}/32，余{left}"+(left==0?"（上限）":"");
+        return compact?count:"当前角色35/36合计已接受施放 · "+count+
+            "\nNEW有限记录；升级/恢复怒气不重置，剩余不代表当前可施放。";
+    }
     public void UpdateOrdinaryCombatCast(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,ActiveSkillTarget? selectedTarget=null)
         =>UpdateOrdinaryCombatCastFeedback(state,remaining,selected,canCast,notice,notice,selectedTarget??state?.Target);
     // This production controller entry preserves its exact selected target;
@@ -183,7 +196,8 @@ public partial class GameUi
         _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
         string targetText=target is null?"当前目标不可用":$"{(target.RabbitTarget is not null?"小白兔":"练习目标")} {target.Hp}/{target.MaxHp}";
-        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳{state.SkillLevel}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice;
+        string capacity=OrdinaryCastCapacityText(state);
+        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳{state.SkillLevel}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice+"\n"+capacity;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
         slot.Visible=_ordinarySkillOwned;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n177/178子特效未恢复";
         TextIn(slot,"$level",(state?.SkillLevel??1).ToString());TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");
@@ -202,7 +216,7 @@ public partial class GameUi
         {
             bool owned=OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36);
             bool available=_ordinaryJiayeCanCast;
-            string detail=(state is null?"等待战斗状态同步":$"迦叶腿{_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+jiayeNotice;
+            string detail=(state is null?"等待战斗状态同步":$"迦叶腿{_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+jiayeNotice+"\n"+capacity;
             jiaye.Visible=owned;jiaye.TooltipText=detail+"\nNEW第二课 · 选中目标后按2或点击图标\n与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";
             TextIn(jiaye,"$level",(_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1).ToString());TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");VisibleIn(jiaye,"$SpellCD",remaining>0);
             if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;mask.QueueRedraw();}
@@ -256,6 +270,7 @@ public partial class GameUi
         if(Page!="adventure")return;
         _starterMenu=menu;_starterBusy=busy;
         string text="罗汉拳2级（NEW有限教学）\n先完成罗汉拳和迦叶腿两课；角色15级，消耗经验1500、现金750。\n此入口替代原Route4教师路径，不加入门派，不开放其他技能升级；已有NEW练功经验来源，但完整成长过程及保存容量尚未实机验收。\n"+notice;
+        text+=OrdinaryUpgradeExplanation(menu,state,35);
         var options=new List<(string Text,string Name,Action Action,bool Available)>();
         if(state?.Upgrade35 is {Completed:true})options.Add(("查看已学武功","Ordinary35UpgradeOwned",()=>OpenOrdinaryLearnedSkill(35),true));
         else options.Add(("确认消耗并升至2级","Ordinary35UpgradeCommit",()=>Ordinary35UpgradeRequested?.Invoke(),!busy&&state is {Saved:true,Upgrade35:{CanUpgrade:true}}));
@@ -267,6 +282,7 @@ public partial class GameUi
         if(Page!="adventure")return;
         _starterMenu=menu;_starterBusy=busy;
         string text="迦叶腿2级（NEW有限教学）\n需已完成两课及罗汉拳2级；角色18级，消耗经验2000、现金1000。\n这是泉州武师的NEW本地入口，不表示原Route4或技能34已开放，也不要求先领取练功补助。升级不重置32次施放上限、不补充怒气。是否可升级以服务器本次确认状态为准；结果未知时等待权威状态，不重复付款。\n"+notice;
+        text+=OrdinaryUpgradeExplanation(menu,state,36);
         var options=new List<(string Text,string Name,Action Action,bool Available)>();
         if(state is {Saved:true,Upgrade36:{Completed:true}})
             options.Add(("查看已学武功","Ordinary36UpgradeOwned",()=>OpenOrdinaryLearnedSkill(36),!busy));
