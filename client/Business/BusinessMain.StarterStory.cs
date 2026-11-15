@@ -19,6 +19,7 @@ public partial class BusinessMain
         _ui.StarterJournalRequested += OpenTaskJournal;
         _ui.StarterJournalTrackedTaskRequested += OpenTrackedTaskJournal;
         _ui.StarterJournalNavigateRequested += NavigateTaskJournal;
+        _ui.StarterJournalNoviceTargetRequested += NavigateTaskJournalNoviceTarget;
         _ui.StarterJournalTalkRequested += TalkTaskJournal;
         _ui.StarterStoryInventoryRequested += OpenStarterInventory;
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
@@ -230,7 +231,7 @@ public partial class BusinessMain
         else if (_starterStoryView == "journal" && reply.State is { } journal)
         {
             int requestedTask=TakeTrackedTaskJournal(pending,journal);
-            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], selectionChanged:requestedTask>0,actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male",explicitTaskId:requestedTask);
+            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], selectionChanged:requestedTask>0,actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male",explicitTaskId:requestedTask,noviceTargetAvailable:id=>CanNavigateTaskJournalNoviceTarget(journal,id));
             if(!ReplyCurrent())return;
             if(requestedTask>0&&!journal.Tasks.Any(t=>t.TaskId==requestedTask))
                 _ui.SetAdventureNotice("新确认的任务记录中未找到所点任务；未使用旧详情");
@@ -275,7 +276,8 @@ public partial class BusinessMain
         }
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         if (_starterStoryReply?.Menu is { } menu && menu.ExpiresUnixMs <= now || _starterStoryView == "inventory" && _starterStoryReply?.InventoryContext is { } context && context.ExpiresUnixMs <= now)
-        { CloseStarterStory(); _ui.SetAdventureNotice("窗口已过期，请重新打开", true); }
+        { CloseStarterStory(); _ui.SetAdventureNotice("窗口已过期，请重新打开", true); return; }
+        if(_starterStoryView=="journal")_ui.RefreshTaskJournalNoviceTarget(); // Local eligibility projection only; no query/rebuild.
     }
     private bool StarterStoryActionMatches(ActionResult result) => _pendingStarterStory is { } pending && pending.Id == result.RequestId && pending.Opcode == result.RequestOpcode && StarterStoryOwnerCurrent(pending);
     private void StarterStoryActionFailure(ActionResult result)

@@ -8,7 +8,10 @@ public partial class GameUi
     public event Action? StarterJournalRequested;
     public event Action<StarterStoryState,int,string>? StarterJournalTrackedTaskRequested;
     public event Action<StarterStoryState, int>? StarterJournalNavigateRequested;
+    public event Action<StarterStoryState,int>? StarterJournalNoviceTargetRequested;
     public event Action<StarterStoryState,int,string>? StarterJournalTalkRequested;
+    private Action? _journalNoviceAvailability;
+    public void RefreshTaskJournalNoviceTarget()=>_journalNoviceAvailability?.Invoke();
     private readonly OrdinaryTaskJournalFilter _journalFilter=new();
     private OptionButton? _journalFilterChoice;
     private readonly OrdinaryJournalSearch _journalSearch = new();
@@ -16,7 +19,7 @@ public partial class GameUi
     private LineEdit.TextChangedEventHandler? _journalSearchHandler;
     private void ClearTaskJournalSearch()
     {
-        ++_journalRenderEpoch; _journalSearch.Clear(); RetireJournalSearchRowEntry();
+        ++_journalRenderEpoch; _journalNoviceAvailability=null; _journalSearch.Clear(); RetireJournalSearchRowEntry();
         var box=_journalSearchBox; var handler=_journalSearchHandler;
         _journalSearchBox=null; _journalSearchHandler=null;
         if(box is not null && GodotObject.IsInstanceValid(box) && handler is not null)box.TextChanged-=handler;
@@ -39,7 +42,7 @@ public partial class GameUi
     private Label? _journalStatusLabel;
     private bool RetireJournalNavigation(long epoch)
     {
-        _journalContactRefresh=null;
+        _journalContactRefresh=null;_journalNoviceAvailability=null;
         RetireJournalRowKeys();
         var button = _journalNavigateButton; var action = _journalNavigateAction;
         var label = _journalStatusLabel; var layout = _journalStatusLayoutAction;
@@ -79,7 +82,7 @@ public partial class GameUi
     public int TaskJournalRowCount { get; private set; }
     private bool ResetTaskJournal()
     {
-        long epoch = ++_journalRenderEpoch;
+        long epoch = ++_journalRenderEpoch;_journalNoviceAvailability=null;
         _journalSearch.Clear();
         _journalFilter.Reset(); _journalHistorySelected = _journalHistoryPhase = 0; _journalHistoryRevision = 0; TaskJournalHistoryRowCount = TaskJournalVisibleRowCount = TaskJournalVisibleHistoryRowCount = 0; _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0;
         return RetireJournalNavigation(epoch);
@@ -90,7 +93,7 @@ public partial class GameUi
         panel.SetText("$questStatus", "木桩目标状态尚未同步。\n已请求刷新，请稍后再次点击；不会自动攻击或交付任务。");
         if (panel.Object("$questInfo") is { } info) panel.ReflowSourceTable(info);
     }
-    public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false, string actorName = "", string gender = "male", int explicitTaskId = 0)
+    public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false, string actorName = "", string gender = "male", int explicitTaskId = 0, Func<int,bool>? noviceTargetAvailable = null)
     {
         if (Page != "adventure") return;
         if ((_journalOwner != state.CharacterId || _journalGeneration != state.Generation) && !ResetTaskJournal()) return;
@@ -108,7 +111,7 @@ public partial class GameUi
         if (!historyRows.Any(r => r.TaskId == _journalHistorySelected)) _journalHistorySelected = 0;
         var tasks = _journalFilter.Rows(state).Where(t=>_journalSearch.Matches(t.TaskId,t.Name)).ToArray(); TaskJournalRowCount = _journalFilter.Rows(state).Count; TaskJournalVisibleRowCount = tasks.Length;
         if(!tasks.Any(t=>t.TaskId==_journalSelected))_journalSelected=0;
-        long epoch = ++_journalRenderEpoch;
+        long epoch = ++_journalRenderEpoch;_journalNoviceAvailability=null;
         if (!RetireJournalNavigation(epoch)) return;
         if (WantedEnvelopeProbeOnly) return;
         float Offset(string name) => _section == "starter-journal" && _sourcePanel is not null ? SourcePrefabView.Descendants(_sourcePanel).OfType<SourceScrollRegion>().FirstOrDefault(s => s.Name == name)?.Offset ?? 0 : 0;
@@ -127,7 +130,7 @@ public partial class GameUi
                     _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||!ReferenceEquals(filter,_journalFilterChoice))return;
                 if(_journalFilter.SetMode((int)index))
                 {
-                    ShowTaskJournal(state,npcs,true,actorName,gender);
+                    ShowTaskJournal(state,npcs,true,actorName,gender,noviceTargetAvailable:noviceTargetAvailable);
                     var current=_journalFilterChoice;var currentPanel=_sourcePanel;
                     if(_journalRenderEpoch!=epoch+1||Page!="adventure"||_section!="starter-journal"||_starterBusy||
                         _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||_journalHistoryRevision!=state.Revision||
@@ -147,7 +150,7 @@ public partial class GameUi
                     _journalOwner != state.CharacterId || _journalGeneration != state.Generation || _journalHistoryRevision != state.Revision ||
                     !ReferenceEquals(historyFilter, _journalHistoryFilterChoice) || index is < 0 or > 2) return;
                 _journalHistoryPhase = (int)index; _journalHistorySelected = 0;
-                ShowTaskJournal(state, npcs, true, actorName, gender);
+                ShowTaskJournal(state, npcs, true, actorName, gender,noviceTargetAvailable:noviceTargetAvailable);
             };
             _journalHistoryFilterAction = historyFilterAction; historyFilter.ItemSelected += historyFilterAction;
             var search=new LineEdit{Name="TaskJournalLocalSearch",ClearButtonEnabled=true,Position=new Vector2(16,48),CustomMinimumSize=new Vector2(476,32),MaxLength=64,
@@ -158,7 +161,7 @@ public partial class GameUi
                     _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||_journalHistoryRevision!=state.Revision)return;
                 if(!_journalSearch.Set(text))return;
                 string query=_journalSearch.Text;int caret=search.CaretColumn;
-                ShowTaskJournal(state,npcs,true,actorName,gender);
+                ShowTaskJournal(state,npcs,true,actorName,gender,noviceTargetAvailable:noviceTargetAvailable);
                 var current=_journalSearchBox;
                 bool Owns()=>_section=="starter-journal"&&_journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&_journalHistoryRevision==state.Revision&&
                     _journalSearch.Text==query&&ReferenceEquals(current,_journalSearchBox)&&current is not null&&GodotObject.IsInstanceValid(current)&&!current.IsQueuedForDeletion();
@@ -180,7 +183,7 @@ public partial class GameUi
                 if (FirstButton(slot) is { } button)
                 {
                     button.Name = "TaskJournalRow_" + task.TaskId; button.TooltipText = TaskJournalModel.Status(task);
-                    Action select = () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; if(!_journalFilter.Choose(state,task.TaskId))return; _journalSelected = task.TaskId; _journalHistorySelected = 0; ShowTaskJournal(state, npcs, true, actorName, gender); };
+                    Action select = () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; if(!_journalFilter.Choose(state,task.TaskId))return; _journalSelected = task.TaskId; _journalHistorySelected = 0; ShowTaskJournal(state, npcs, true, actorName, gender,noviceTargetAvailable:noviceTargetAvailable); };
                     string copyText = $"任务{task.TaskId} · {task.Name}\n上次确认：{TaskJournalModel.Status(task)}\n快照修订：{state.Revision}\n只读记录，不表示当前可接取、交谈或提交。";
                     button.TooltipText += "\n聚焦本行后按 Ctrl+Shift+C 请求复制只读摘要（不触发任务操作）。";
                     BindJournalRowKeys(button,epoch,select,copyText);
@@ -212,7 +215,7 @@ public partial class GameUi
                         if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy ||
                             _journalOwner != state.CharacterId || _journalGeneration != state.Generation || _journalHistoryRevision != state.Revision ||
                             !TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Any(r => r.TaskId == history.TaskId && _journalSearch.Matches(r.TaskId,"历史·"+r.TaskId))) return;
-                        _journalHistorySelected = history.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender);
+                        _journalHistorySelected = history.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender,noviceTargetAvailable:noviceTargetAvailable);
                     };
                     BindJournalRowKeys(button,epoch,historyAction);
                     Action selectedHistory = () => RunJournalRowSelection("TaskJournalHistoryRow_"+history.TaskId,epoch,historyAction);
@@ -269,7 +272,45 @@ public partial class GameUi
             else if (selected is not null)
             {
                 p.SetText("$questName", selected.Name); p.SetText("$questStatus", TaskJournalModel.Detail(selected, npcs));
-                p.SetText("$questDesc", TaskJournalSource.Description(selected, actorName, gender));
+                string description=TaskJournalSource.Description(selected,actorName,gender);
+                bool noviceObjective=TaskJournalModel.UsesNoviceTargets(selected);
+                if(noviceObjective)description="【NEW：点击前往已确认狩猎目标】\n优先尚未拾取的兔尾，否则前往存活兔子；不预测掉落。到达后仍须自行攻击或拾取。\n\n"+description;
+                p.SetText("$questDesc",description);
+                if(noviceObjective)
+                {
+                    bool ObjectiveCurrent()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&!_starterBusy&&
+                        ReferenceEquals(_sourcePanel,p)&&_journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&
+                        _journalSelected==selected.TaskId&&GodotObject.IsInstanceValid(p)&&!p.IsQueuedForDeletion();
+                    Button? objectiveButton=null;
+                    Action objectiveAction=()=>{
+                        if(!ObjectiveCurrent()||objectiveButton is null||!GodotObject.IsInstanceValid(objectiveButton)||
+                            objectiveButton.IsQueuedForDeletion()||!objectiveButton.IsVisibleInTree()||objectiveButton.Disabled||!p.IsAncestorOf(objectiveButton))return;
+                        if(noviceTargetAvailable?.Invoke(selected.TaskId)!=true){objectiveButton.Disabled=true;return;}
+                        StarterJournalNoviceTargetRequested?.Invoke(state,selected.TaskId);
+                    };
+                    if(p.Component<Label>("$questDesc") is{} objectiveLabel&&objectiveLabel.GetParent() is Control objectiveParent)
+                    {
+                        if(!ObjectiveCurrent()||!GodotObject.IsInstanceValid(objectiveParent)||objectiveParent.IsQueuedForDeletion())return;
+                        objectiveButton=new Button{Name="Task279ObjectiveNavigate",Flat=true,MouseFilter=Control.MouseFilterEnum.Stop,
+                            FocusMode=Control.FocusModeEnum.All,ZIndex=Math.Clamp(objectiveLabel.ZIndex+1,-4096,4096),ZAsRelative=objectiveLabel.ZAsRelative};
+                        objectiveButton.Pressed+=objectiveAction;
+                        objectiveParent.AddChild(objectiveButton);
+                        if(!ObjectiveCurrent())return;
+                        bool Live()=>ObjectiveCurrent()&&GodotObject.IsInstanceValid(objectiveButton)&&!objectiveButton.IsQueuedForDeletion()&&
+                            GodotObject.IsInstanceValid(objectiveLabel)&&!objectiveLabel.IsQueuedForDeletion()&&p.IsAncestorOf(objectiveButton)&&ReferenceEquals(objectiveButton.GetParent(),objectiveParent);
+                        if(!Live())return;
+                        void RefreshObjectiveAvailability(){if(!Live())return;bool available=noviceTargetAvailable?.Invoke(selected.TaskId)==true;if(!Live())return;if(objectiveButton.Disabled==available)objectiveButton.Disabled=!available;}
+                        _journalNoviceAvailability=RefreshObjectiveAvailability;
+                        objectiveButton.MouseEntered+=RefreshObjectiveAvailability;
+                        objectiveButton.FocusEntered+=RefreshObjectiveAvailability;
+                        RefreshObjectiveAvailability();if(!Live())return;
+                        objectiveButton.FocusMode=Control.FocusModeEnum.All;if(!Live())return;
+                        objectiveButton.TooltipText="NEW：前往已确认兔尾或存活兔子；仅移动，不自动攻击、拾取或交谈。上方任务人物动作保留。状态不可用时请重新打开任务日志核对。";
+                        if(!Live())return;
+                        void FitObjective(){if(!Live())return;objectiveButton.Position=objectiveLabel.Position;if(!Live())return;objectiveButton.Size=objectiveLabel.Size;}
+                        objectiveLabel.ItemRectChanged+=FitObjective;FitObjective();if(!Live())return;
+                    }
+                }
                 p.SetText("$chequeReward", TaskJournalModel.EarnedRewards(state, selected));
                 var shownContact=TaskJournalModel.Contact(selected,npcs);
                 bool talk=shownContact?.CanContact==true;

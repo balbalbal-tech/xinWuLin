@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Static reproduction project; the checked run used an isolated csc input graph, not this project. -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><LangVersion>12</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath><Private>true</Private></Reference>
+    <Compile Include="../../client/Business/Task279NoviceNavigation.cs" Link="Task279NoviceNavigation.cs" />
+    <Compile Include="../../client/Business/TaskJournalModel.cs" Link="TaskJournalModel.cs" />
+    <Compile Include="../../client/Business/NoviceHuntingEnvelope.cs" Link="NoviceHuntingEnvelope.cs" />
+  </ItemGroup>
+  <Target Name="RequireSharedAssembly" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(SharedAssemblyPath)' == ''" Text="Supply SharedAssemblyPath pointing to an already-authorized Jianxia2.Shared.dll; this project does not build Shared." />
+    <Error Condition="'$(SharedAssemblyPath)' != '' and !Exists('$(SharedAssemblyPath)')" Text="SharedAssemblyPath does not exist." />
+  </Target>
+</Project>

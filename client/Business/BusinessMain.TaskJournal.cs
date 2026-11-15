@@ -83,6 +83,29 @@ public partial class BusinessMain
             _pendingStarterStory is {Opcode:StarterStoryOp.StateRequest})
             _journalTalkOrigin=new(connection,authentication,_starterStoryEpoch,displayed.CharacterId,displayed.Generation,movement.Session,contact.Key);
     }
+    private bool CanNavigateTaskJournalNoviceTarget(StarterStoryState displayed,int taskId)=>
+        _starterStoryView=="journal"&&_ui.TaskJournalSelection==taskId&&TaskJournalReadAvailable&&
+        ReferenceEquals(displayed,_starterStoryReply?.State)&&CanSendStarterStory(StarterStoryOp.StateRequest)&&
+        CanSendAdventureMovement(AdventureMovementOp.Move)&&
+        Task279NoviceNavigation.Resolve(displayed,taskId,_adventureWorld,_adventureMovement,_rabbitTrainingState).CanNavigate;
+    private void NavigateTaskJournalNoviceTarget(StarterStoryState displayed,int taskId)
+    {
+        if(_starterStoryView!="journal"||_ui.TaskJournalSelection!=taskId||!TaskJournalReadAvailable||
+            !ReferenceEquals(displayed,_starterStoryReply?.State)||!CanSendStarterStory(StarterStoryOp.StateRequest)||
+            !CanSendAdventureMovement(AdventureMovementOp.Move))return;
+        var world=_adventureWorld;var movement=_adventureMovement;var hunting=_rabbitTrainingState;
+        var objective=Task279NoviceNavigation.Resolve(displayed,taskId,world,movement,hunting);
+        if(!objective.CanNavigate){_ui.SetAdventureNotice("狩猎目标尚无可用的当前确认位置，请重新打开任务日志核对后再次明确点击；不会自动移动");return;}
+        var transport=_connection;long connection=_connectionGeneration,authentication=_authenticationGeneration;
+        long epoch=_starterStoryEpoch;
+        bool Current()=>ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&
+            _selected==displayed.CharacterId&&_cachedBusinessState?.Generation==displayed.Generation&&
+            ReferenceEquals(world,_adventureWorld)&&ReferenceEquals(movement,_adventureMovement)&&ReferenceEquals(hunting,_rabbitTrainingState);
+        CloseStarterStory();
+        if(!Current()||_starterStoryEpoch!=epoch+1||_starterStoryView!=""||!CanSendAdventureMovement(AdventureMovementOp.Move))return;
+        MoveAdventure(objective.Destination!.Position);
+        // Movement and any attack/pickup remain separate explicit player actions.
+    }
     private void NavigateTaskJournal(StarterStoryState displayed, int taskId)
     {
         // Retired row callbacks and cross-character displays cannot navigate.

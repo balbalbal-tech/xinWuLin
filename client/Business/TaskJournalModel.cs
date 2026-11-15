@@ -11,6 +11,8 @@ public static class TaskJournalModel
         task.Accepted ? task.ObjectiveMet ? "目标已达成 · 待交付" : "进行中" : "未接取";
     public static bool UsesPracticeTargets(StarterStoryTaskState task) =>
         task.TaskId == 273 && task.Accepted && !task.Completed && !task.ObjectiveMet;
+    public static bool UsesNoviceTargets(StarterStoryTaskState task) =>
+        task.TaskId == 279 && task.Accepted && !task.Completed && !task.ObjectiveMet;
     public static string ContactKey(StarterStoryTaskState task) => task.Completed || UsesPracticeTargets(task) ? "" : task.Accepted ? task.ToNpcKey : task.FromNpcKey;
     public static AdventureVisibleNpc? Contact(StarterStoryTaskState task, IReadOnlyList<AdventureVisibleNpc> npcs) =>
         npcs.SingleOrDefault(n => n.Key == ContactKey(task) && n.InteractionImplemented && n.Position.IsFinite);
