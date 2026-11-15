@@ -7,7 +7,7 @@ public partial class BusinessMain
     private bool PracticeTargetCycleInput(InputEvent input)
     {
         if(input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Key4} key||
-            key.CtrlPressed||key.AltPressed||key.ShiftPressed||key.MetaPressed||_combatTestMode||MobileBootstrapEnabled||
+            key.CtrlPressed||key.AltPressed||key.MetaPressed||_combatTestMode||MobileBootstrapEnabled||
             _configuredWorldEntry||!_inAdventure||_ui.Page!="adventure"||_ui.TextFocused||_ui.ModalOpen||
             !_ordinaryActiveSkill||!HasOrdinaryCombatOwnership||_rabbitTrainingState is not{Adopted:true,Practice.Version:2} hunting)return false;
         GetViewport().SetInputAsHandled();
@@ -29,7 +29,9 @@ public partial class BusinessMain
             .OrderBy(t=>t.TargetId).ToArray();
         if(alive.Length==0){_ui.SetAdventureNotice("当前确认的技能练功轮已没有存活目标；不会自动开始下一轮");return true;}
         int current=_ordinaryPracticeSkillSelection?.LocalId??(_practiceBasicSelection is{} basic&&basic.Round==hunting.Practice.Generation?basic.Target:0);
-        var chosen=alive.FirstOrDefault(t=>t.TargetId>current)??alive[0];var next=chosen.PracticeTarget!;long epoch=_activeSkillEpoch;
+        // NEW Shift+4 reverses the same explicit, authenticated target list.
+        var chosen=key.ShiftPressed?(alive.LastOrDefault(t=>t.TargetId<current)??alive[^1]):
+            (alive.FirstOrDefault(t=>t.TargetId>current)??alive[0]);var next=chosen.PracticeTarget!;long epoch=_activeSkillEpoch;
         var expectedPractice=_ordinaryPracticeSkillSelection;var expectedRabbit=_ordinaryRabbitSelection;
         var expectedBasic=_practiceBasicSelection;bool expectedSelected=_ordinaryTargetSelected;
         bool Current()=>epoch==_activeSkillEpoch&&ReferenceEquals(active,_activeSkillState)&&ReferenceEquals(hunting,_rabbitTrainingState)&&
@@ -45,7 +47,7 @@ public partial class BusinessMain
         _ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=next;_ordinaryTargetSelected=true;expectedRabbit=null;expectedPractice=next;expectedSelected=true;_activeSkillReceipts.Clear();
         _adventure.SyncActiveSkillSnapshot(active,true);if(!Current())return true;
         RefreshOrdinaryCombatCast();if(!Current())return true;
-        _ui.SetAdventureNotice($"已选技能练功兔 {next.LocalId} · 1/2施放已有武功，4选择下一只；不会自动攻击或靠近；0解除目标");
+        _ui.SetAdventureNotice($"已选技能练功兔 {next.LocalId} · 1/2施放已有武功，4下一只 / Shift+4上一只；不会自动攻击或靠近；0解除目标");
         return true;
     }
 }
