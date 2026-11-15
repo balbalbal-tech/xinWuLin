@@ -162,8 +162,25 @@ public partial class BusinessMain
     private void RetryFactionTravelLoad()
     {
         if (!TravelOwner || _pendingTravel is not null || _travelState is not { Phase: "loading" } state || !TravelStateCurrent(state)) return;
-        _ui.CloseFactionTravelLocally(); _adventure.Clear(false);
-        if (!WantedEnvelopeProbeOnly) _adventure.Apply(_cachedBusinessState!, _adventureMovement!, _authenticationGeneration, state.MapEpoch);
+        var transport=_connection;long connection=_connectionGeneration,authentication=_authenticationGeneration;
+        long travelEpoch=_travelEpoch,adventureEpoch=_adventureEpoch;
+        uint character=_selected;var actor=_cachedBusinessState;var movement=_adventureMovement;
+        string? worldRead=_pendingAdventureWorld;
+        bool CurrentReload()=>ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&
+            authentication==_authenticationGeneration&&travelEpoch==_travelEpoch&&adventureEpoch==_adventureEpoch&&
+            character==_selected&&ReferenceEquals(actor,_cachedBusinessState)&&ReferenceEquals(movement,_adventureMovement)&&
+            ReferenceEquals(state,_travelState)&&TravelStateCurrent(state)&&_pendingTravel is null&&
+            _pendingAdventureWorld==worldRead;
+        _ui.CloseFactionTravelLocally();
+        if(!CurrentReload())return;
+        _adventure.Clear(false);
+        if(!CurrentReload())return;
+        if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor!, movement!, authentication, state.MapEpoch);
+        if(!CurrentReload())return;
+        // Explicit reload needs a fresh World for the rebuilt actors. Retire only
+        // this read, never a movement/transfer command or any Saved authority.
+        if(!RetireWorldReadForExplicitMapReload(worldRead))return;
+        RequestAdventureWorld();
     }
     private void MaybeReadyFactionTravel()
     {

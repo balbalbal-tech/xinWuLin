@@ -30,6 +30,17 @@ public partial class BusinessMain
         _pendingAdventureWorld = null; _adventureWorld = null; _adventureWorldElapsed = 0; _pendingAdventureWorldSession = "";
         _ui?.ResetOrdinaryNpcMinimap();
     }
+    private bool RetireWorldReadForExplicitMapReload(string? expected)
+    {
+        if(_pendingAdventureWorld!=expected)return false;
+        if(expected is null)return true;
+        if(_adventureMovement is not{} movement||_cachedBusinessState is not{} actor||
+            _pendingAdventureWorldEpoch!=_adventureEpoch||_pendingAdventureWorldGeneration!=actor.Generation||
+            _pendingAdventureWorldSession!=movement.Session||
+            !Match(expected,AdventureOp.WorldRequest,out var pending)||pending.Character!=_selected)return false;
+        _pending.Remove(expected);_pendingAdventureWorld=null;
+        return true;
+    }
     private bool CanSendAdventureWorld() => LegacyGameplayEnabled && OrdinarySkillRecoveryAllowsWorld && _inAdventure && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is not null && _pendingAdventureWorld is null;
     private void TrackAdventureWorldRequest(string id, ushort opcode)
