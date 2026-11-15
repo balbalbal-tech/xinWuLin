@@ -38,6 +38,19 @@ public static class TaskJournalModel
             (contact is null ? "" : contact.CanContact ? "\n点击此处与任务人物交谈；接取与交付仍须在菜单中明确选择。" : "\n点击此处前往人物身旁；到达后按 E 交谈。") +
             (task.Accepted && !task.ObjectiveMet ? "\n前往交付人物不会自动完成任务目标。" : "");
     }
+    // Separate local history projection. Never feeds Tasks, command eligibility or navigation.
+    public static IReadOnlyList<OrdinaryContinuationJournalRow> ContinuationRows(StarterStoryState state, int phaseFilter)
+        => OrdinaryContinuationJournalRules.Valid(state) && state.ContinuationJournal is {} snapshot && phaseFilter is >= 0 and <= 2
+            ? snapshot.Rows.Where(r => phaseFilter == 0 || r.Phase == (phaseFilter == 1 ? "accepted" : "completed")).ToArray() : [];
+    public static string ContinuationDetail(StarterStoryState state, int taskId)
+    {
+        var row = ContinuationRows(state, 0).SingleOrDefault(r => r.TaskId == taskId);
+        if (row is null) return "此快照未提供选定历史；不判断任务资格。";
+        return "任务" + row.TaskId + "独立历史（只读，上次确认）\n" +
+            "接取修订：" + row.AcceptedRevision + "\n接取收据：" + row.AcceptanceSha256 +
+            (row.Phase == "completed" ? "\n完成修订：" + row.CompletedRevision + "\n完成收据：" + row.CompletionSha256 + "\n完成实发经验：+" + row.Experience : "\n尚无完成回执。") +
+            "\n不是当前任务资格或余额，不触发读取、导航、接取或提交。";
+    }
     public static string ContinuationRecords(StarterStoryState state)
     {
         const string heading="\n\n后继任务独立历史（只读，上次确认）\n";
