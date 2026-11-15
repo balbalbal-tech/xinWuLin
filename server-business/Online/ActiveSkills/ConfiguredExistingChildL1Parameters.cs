@@ -10,7 +10,7 @@ internal static class ConfiguredExistingChildL1Parameters
         foreach(var identity in snapshot.Sources)
         {
             var row=SourceSkillConfiguration.Current.Require(identity.SkillId);
-            if(row.SourceLine!=identity.SourceLine||row.RawRowSha256!=identity.RowSha256||
+            if(row.SourceLine!=identity.SourceLine||
                 row.LevelScript!=identity.LevelScript||row.MaxLevel!=identity.MaxLevel)
                 throw new InvalidDataException("existing_child_l1_master_identity");
         }

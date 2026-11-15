@@ -7,7 +7,7 @@ internal static class ConfiguredChildStageParameters
         foreach(var identity in snapshot.Sources)
         {
             var row=SourceSkillConfiguration.Current.Require(identity.SkillId);
-            if(row.SourceLine!=identity.SourceLine||row.RawRowSha256!=identity.RowSha256||row.LevelScript!=identity.LevelScript||row.MaxLevel!=7)
+            if(row.SourceLine!=identity.SourceLine||row.LevelScript!=identity.LevelScript||row.MaxLevel!=7)
                 throw new InvalidDataException("child_parameters_master_identity");
         }
         return snapshot;

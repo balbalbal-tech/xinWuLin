@@ -21,7 +21,7 @@ internal static class RuntimeSkillCostSource
         {
             if(row.TableLine<=1||row.TableLine>lines.Count)throw new InvalidDataException("skill_cost_source_table_line");
             var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(row.SourceSkillId);
-            if(sourceRow.SourceLine!=row.TableLine||sourceRow.RawRowSha256!=row.TableLineSha256||!sourceRow.MaxLevel.HasValue||row.Level<1||row.Level>sourceRow.MaxLevel.Value||sourceRow.LevelScript!="\\"+row.Source.UpstreamPath.Replace('/','\\'))throw new InvalidDataException("skill_cost_source_level_domain");
+            if(sourceRow.SourceLine!=row.TableLine||!sourceRow.MaxLevel.HasValue||row.Level<1||row.Level>sourceRow.MaxLevel.Value||sourceRow.LevelScript!="\\"+row.Source.UpstreamPath.Replace('/','\\'))throw new InvalidDataException("skill_cost_source_level_domain");
             var script=Pinned(row.Source);
             int actual=row.Cost.SourceKind switch
             {
@@ -69,7 +69,7 @@ internal static class RuntimeSkillCostSource
             return ReadConfiguredLevel(sourceSkillId,level);
         var anchors=configuration.Rows.Where(r=>r.SourceSkillId==sourceSkillId).ToArray();
         if(anchors.Length==0)throw new NotSupportedException("skill_level_source_not_configured");
-        if(anchors.Select(r=>(r.TableLine,r.TableLineSha256,r.Source)).Distinct().Count()!=1)
+        if(anchors.Select(r=>(r.TableLine,r.Source.LocalPath,r.Source.UpstreamPath)).Distinct().Count()!=1)
             throw new InvalidDataException("skill_level_source_ambiguous_pin");
         var definition=ActiveSkills.SourceSkillConfiguration.Current.Require(sourceSkillId);
         if(!definition.MaxLevel.HasValue||definition.MaxLevel.Value is <1 or >1000||level<1||level>definition.MaxLevel.Value)
@@ -83,7 +83,7 @@ internal static class RuntimeSkillCostSource
         var configuration=MobileSkillRuntimeConfiguration.Current;
         int sourceSkillId=row.SourceSkillId;
         var source=ActiveSkills.SourceSkillConfiguration.Current.Require(sourceSkillId);
-        if(!source.MaxLevel.HasValue||level<1||level>source.MaxLevel.Value||source.SourceLine!=row.TableLine||source.RawRowSha256!=row.TableLineSha256||
+        if(!source.MaxLevel.HasValue||level<1||level>source.MaxLevel.Value||source.SourceLine!=row.TableLine||
             source.LevelScript!="\\"+row.Source.UpstreamPath.Replace('/','\\'))
             throw new InvalidDataException("skill_level_source_catalog_identity");
         string root=Path.Combine(AppContext.BaseDirectory,"config/runtime-skill-sources");

@@ -13,7 +13,7 @@ internal sealed class ConfiguredSkillResourceCost
     private ConfiguredSkillResourceCost(MobileSkillRuntimeRow row)
     {
         var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(row.SourceSkillId);
-        if(sourceRow.SourceLine!=row.TableLine||sourceRow.RawRowSha256!=row.TableLineSha256)
+        if(sourceRow.SourceLine!=row.TableLine)
             throw new InvalidOperationException("configured_skill_source_row_identity");
         source=row.SourceSkillId;display=row.DisplaySkillId;level=row.Level;Kind=row.Cost.ConsumerKind;Amount=row.Cost.Amount;Identity=MobileSkillRuntimeConfiguration.Current.Identity;
     }
