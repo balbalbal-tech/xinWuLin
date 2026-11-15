@@ -50,10 +50,14 @@ public partial class GameUi
     {
         button.FocusMode=Control.FocusModeEnum.Click; // Explicit pointer focus; do not add rows to the existing Tab cycle.
         string key=button.Name.ToString();
+        if(select is not null)button.TooltipText+="\n已选中本行时按→聚焦详情操作；不自动执行。";
         bool Current()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&!_starterBusy&&
             GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&button.IsVisibleInTree()&&!button.Disabled;
         Control.GuiInputEventHandler input=e=>
         {
+            if(select is not null&&e is InputEventKey {Pressed:true,Echo:false,Keycode:Key.Right} detail&&
+                !detail.CtrlPressed&&!detail.ShiftPressed&&!detail.AltPressed&&!detail.MetaPressed&&Current()&&button.HasFocus())
+            { FocusJournalDetailFromRow(button,key,epoch);return; }
             if(copyText is not null&&e is InputEventKey {Pressed:true,Echo:false,Keycode:Key.C,CtrlPressed:true,ShiftPressed:true} copy&&
                 !copy.AltPressed&&!copy.MetaPressed&&Current()&&button.HasFocus())
             { CopyJournalTaskRow(button,epoch,copyText);return; }
@@ -77,6 +81,29 @@ public partial class GameUi
         };
         _journalKeyRows.Add(new(key,button,select,input));button.GuiInput+=input;
         // NEW Home/End and arrow handling apply only to focused visible rows; search/filter keys are untouched.
+    }
+    private void FocusJournalDetailFromRow(Button row,string key,long epoch)
+    {
+        uint owner=_journalOwner;int generation=_journalGeneration;long revision=_journalHistoryRevision;
+        var panel=_sourcePanel;var target=_journalNavigateButton;
+        int ordinary=_journalSelected,history=_journalHistorySelected;
+        bool MatchesSelection()=>history!=0?key=="TaskJournalHistoryRow_"+history:
+            ordinary!=283&&key=="TaskJournalRow_"+ordinary;
+        bool CurrentDetail()=>epoch==_journalRenderEpoch&&Page=="adventure"&&_section=="starter-journal"&&!_starterBusy&&
+            owner==_journalOwner&&generation==_journalGeneration&&revision==_journalHistoryRevision&&
+            ordinary==_journalSelected&&history==_journalHistorySelected&&MatchesSelection()&&
+            ReferenceEquals(panel,_sourcePanel)&&panel is not null&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&
+            panel.IsInsideTree()&&panel.IsVisibleInTree()&&ReferenceEquals(target,_journalNavigateButton)&&
+            target is not null&&GodotObject.IsInstanceValid(target)&&!target.IsQueuedForDeletion()&&
+            target.IsInsideTree()&&target.IsVisibleInTree()&&!target.Disabled&&target.FocusMode==Control.FocusModeEnum.All&&panel.IsAncestorOf(target)&&
+            GodotObject.IsInstanceValid(row)&&!row.IsQueuedForDeletion()&&row.IsInsideTree()&&row.IsVisibleInTree()&&!row.Disabled&&
+            panel.IsAncestorOf(row)&&_journalKeyRows.Any(r=>ReferenceEquals(r.Button,row)&&r.Key==key&&r.Select is not null);
+        if(!CurrentDetail()||!row.HasFocus())return;
+        row.AcceptEvent();
+        if(!CurrentDetail()||!row.HasFocus())return;
+        target!.GrabFocus();
+        if(!CurrentDetail()||!target.HasFocus())return;
+        // Focus only. Existing Pressed guards own any later explicit action.
     }
     private void CopyJournalTaskRow(Button row,long epoch,string text)
     {
