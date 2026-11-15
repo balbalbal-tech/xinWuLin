@@ -80,6 +80,7 @@ public partial class ConfiguredWorldMapView
             _dispatchingPoint=request;
             try{PointWalkRequested?.Invoke(request);}finally{_dispatchingPoint=null;}
         };
+        BuildLocalWaypoints(_content,projection,generation,xInput,zInput,()=>armed=null);
         _coordinateRefresh=Refresh;Refresh();
     }
 }
