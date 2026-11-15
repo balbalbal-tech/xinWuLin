@@ -129,7 +129,7 @@ public partial class GameUi
                 ShowTaskJournal(state, npcs, true, actorName, gender);
             };
             _journalHistoryFilterAction = historyFilterAction; historyFilter.ItemSelected += historyFilterAction;
-            var search=new LineEdit{Name="TaskJournalLocalSearch",Position=new Vector2(16,48),CustomMinimumSize=new Vector2(476,32),MaxLength=64,
+            var search=new LineEdit{Name="TaskJournalLocalSearch",ClearButtonEnabled=true,Position=new Vector2(16,48),CustomMinimumSize=new Vector2(476,32),MaxLength=64,
                 PlaceholderText="本地标题或 #任务ID；不判断资格",Text=_journalSearch.Text,TooltipText="只筛选本次已确认记录；后继无原始标题，仅按显示标记或#ID查找"};
             p.AddChild(search);_journalSearchBox=search;
             LineEdit.TextChangedEventHandler searchHandler=text=>{

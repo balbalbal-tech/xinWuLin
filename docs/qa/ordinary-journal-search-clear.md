@@ -1,0 +1,5 @@
+# Ordinary journal search clear button
+
+Enables the existing LineEdit clear button for the local task/history search. Clearing uses the existing TextChanged path and its owner, generation, revision, render and control-reference guards; it adds no requests or task actions. The production change is one property initializer. Independent source review passed.
+
+Combined Client type compilation passed on 2026-11-15 at 07:12:13.808007 UTC (62.383 seconds): csc exit 0, no warnings or errors, 12 pre-existing informational diagnostics. The combined graph included other independent candidates; this package includes none of their changes. The exact production SHA-256 11b9a4a2a7a3b5ecf93a7490bad8cf11a57efee8b43b2da6cb2ddc5324e56e5c was verified in the input manifest. Input manifest SHA-256 6f9d0817a45927cb0d556877a92477355d0a6c559e5ee9edbeaa9f6c696a7608 remained unchanged; the recorded process group was empty. Output SHA-256 f50cbcdfddbdcf952c358b5fe9b64b59fc14f4f246ba03113b28fc8a2324030b was not executed. No standalone compilation or new test fixture was run. Native icon visibility, pointer behavior and actual template layout remain untested.
