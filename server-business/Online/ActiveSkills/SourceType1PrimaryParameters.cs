@@ -78,9 +78,9 @@ internal sealed class SourceType1PrimaryParameters
         if(Encoding.UTF8.GetByteCount(json) is <1 or >MaximumBytes)throw new InvalidDataException("type1_parameters_size");
         using var doc=JsonDocument.Parse(json,new JsonDocumentOptions{MaxDepth=16});var root=doc.RootElement;
         Fields(root,"schemaVersion","purpose","originalGsCommit","table","helper","entries");
+        _=Text(root,"originalGsCommit");
         if(root.GetProperty("schemaVersion").GetInt32()!=1||
             Text(root,"purpose")!="parameters-only-existing-type1-primary-no-execution-authority"||
-            Text(root,"originalGsCommit")!=MobileSkillRuntimeConfiguration.OriginalGsCommit||
             !SameSourcePaths(Pin(root.GetProperty("table")),configuration.Table)||!SameSourcePaths(Pin(root.GetProperty("helper")),configuration.Helper))
             throw new InvalidDataException("type1_parameters_header_identity");
         var rows=root.GetProperty("entries");
