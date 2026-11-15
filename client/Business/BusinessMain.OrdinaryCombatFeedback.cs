@@ -7,7 +7,15 @@ public partial class BusinessMain
     // existing cast gates, not a second permission system or server prediction.
     private string OrdinaryCombatCastFeedback(int skill,ActiveSkillState? state,ActiveSkillTarget? target,long remaining,bool canCast)
     {
-        if(OrdinaryCombatDeathBlocked||state is {Hp:<=0})return "角色已倒地，等待服务器确认恢复";
+        if(OrdinaryCombatDeathBlocked||state is {Hp:<=0})
+        {
+            if(LethalOwner&&(LethalUnknownHere||LethalControlUnknownHere))
+                return "死亡训练结果尚未确认，请在死亡训练面板按提示核对；不会自动重试复苏";
+            if(LethalOwner&&_cachedBusinessState?.Adventure is {Hp:<=0}&&_lethalState is {Saved:true,Status:"dead"} death&&LethalStateOwner(death))
+                return _lethalPending is not null?"等待死亡训练请求确认，请勿重复操作":
+                    "NEW死亡训练已确认倒地；请在死亡训练面板显式复苏。复苏仅恢复到1点生命，不重置武功施放次数";
+            return "角色已倒地，等待服务器确认恢复";
+        }
         if(!_connection.Connected||!_authenticated)return "连接未就绪，等待服务器重新同步";
         if(_ordinarySkillRecovery is {} recovery&&OrdinarySkillRecoveryCurrent(recovery))return OrdinarySkillRecoveryNotice;
         if(!OrdinaryCombatOwner||!_activeSkillOpen||!_ordinaryActiveSkill)return "等待当前角色战斗状态同步";
