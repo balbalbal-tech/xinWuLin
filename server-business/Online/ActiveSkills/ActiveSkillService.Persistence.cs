@@ -19,7 +19,7 @@ internal sealed partial class ActiveSkillService
         foreach(var (id,s) in state.ActiveSkills)
         {
             if(s?.Whole is not null){ValidateWholeOwner(state,id,s);continue;}
-            if(s is null||s.DummyRenewals is not null||s.SecondLesson is not null||id>uint.MaxValue-3_500_000_000U||s.CharacterId!=id||s.Policy!=Policy||s.Provenance!=Provenance||
+            if(s is null||s.DummyRenewals is not null||s.GasRecoveries is not null||s.SecondLesson is not null||id>uint.MaxValue-3_500_000_000U||s.CharacterId!=id||s.Policy!=Policy||s.Provenance!=Provenance||
                 !state.Characters.TryGetValue(id,out var c)||!c.Account.StartsWith("qa35_",StringComparison.Ordinal)||
                 !state.AdventurePlayers.TryGetValue(id,out var p)||!state.Gameplay.Actors.TryGetValue(id,out var a)||
                 state.CombatSkills.ContainsKey(id)||s.Generation!=p.CharacterGeneration||s.Generation!=a.Generation||

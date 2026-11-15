@@ -20,7 +20,7 @@ public partial class BusinessMain
     private readonly SourceClickGesture _ordinaryTargetClick=new();
     private sealed record OrdinaryCombatPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long ActorRevision,long PlayerRevision,ulong Sent,int? LessonSkillId);
     internal Action<OrdinaryCombatState>? OrdinaryCombatObservedForQa{get;set;}
-    private static bool IsOrdinaryCombatRequest(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit or OrdinaryDummyRenewalOp.Renew;
+    private static bool IsOrdinaryCombatRequest(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit or OrdinaryDummyRenewalOp.Renew or OrdinaryGasRecoveryOp.Recover;
     private bool OrdinaryCombatOwner=>_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&_cachedBusinessState?.CharacterId==_selected;
     private bool HasOrdinaryCombatOwnership=>OrdinaryCombatOwner&&_ordinaryCombatFresh&&OrdinaryCombatEnvelope.Owned(_ordinaryCombatState)&&
         _ordinaryCombatState!.CharacterId==_selected&&_ordinaryCombatState.Generation==_cachedBusinessState?.Generation&&
@@ -34,6 +34,7 @@ public partial class BusinessMain
         _ui.OrdinaryCombatSkillCastRequested+=CastActiveSkill;
         _ui.OrdinaryCombatSkillLessonRequested+=OpenOrdinaryCombatLesson;
         _ui.OrdinaryDummyRenewalRequested+=RenewOrdinaryDummy;
+        _ui.OrdinaryGasRecoveryRequested+=RecoverOrdinaryGas;
         _ui.Ordinary35UpgradeOpenRequested+=OpenOrdinary35Upgrade;_ui.Ordinary35UpgradeRequested+=UpgradeOrdinary35;
     }
     private bool CanSendOrdinaryCombat(ushort op)=>!_combatTestMode&&OrdinarySkillRecoveryAllowsCombat(op)&&QuanzhouGameplayReady&&OrdinaryCombatOwner&&!OrdinaryCombatDeathBlocked&&_pendingOrdinaryCombat is null&&_pendingAdventureMovement is null&&
@@ -60,7 +61,7 @@ public partial class BusinessMain
     }
     private void InvalidateOrdinaryCombat()
     {
-        _ordinaryCombatEpoch++;_dummyRenewalPending=null;_ui.SetOrdinaryDummyRenewalBusy(false);
+        _ordinaryCombatEpoch++;_gasRecoveryPending=null;_ui.SetOrdinaryGasRecoveryBusy(false);_dummyRenewalPending=null;_ui.SetOrdinaryDummyRenewalBusy(false);
         if(_pendingOrdinaryCombat is {} p)_pending.Remove(p.Id);
         _pendingOrdinaryCombat=null;_ordinaryLessonMenu=null;_ordinaryLessonSkillId=null;_ordinaryUpgradeLesson=false;_ordinaryCombatFresh=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;CancelOrdinaryTargetGesture();
         if(_ordinaryActiveSkill)CloseActiveSkills();
@@ -147,7 +148,7 @@ public partial class BusinessMain
             if(pending is null||pending.Id!=id||pending.Opcode!=op||!OrdinaryCombatPendingCurrent(pending)||!Match(id,op,out var owner)||owner.Character!=_selected)return;
             if(op is OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit&&(_ordinaryLessonMenu is null||!CurrentStarterMenuMatches(_ordinaryLessonMenu)))return;
         }
-        bool ownLearnAdvance=reply is {Accepted:true,WasReplay:false,RequestOpcode:OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Commit or OrdinaryDummyRenewalOp.Renew}&&pending is not null&&state is not null&&
+        bool ownLearnAdvance=reply is {Accepted:true,WasReplay:false,RequestOpcode:OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Commit or OrdinaryDummyRenewalOp.Renew or OrdinaryGasRecoveryOp.Recover}&&pending is not null&&state is not null&&
             state.ActorRevision==pending.ActorRevision+1&&state.PlayerRevision==pending.PlayerRevision+1&&state.PositionRevision==state.PlayerRevision;
         if(state is not null&&!OrdinaryCombatEnvelope.Follows(state,_ordinaryCombatState,_selected,actor.Generation,movement.Session,ownLearnAdvance?state.PositionRevision:movement.PositionRevision))return;
         if(state is {Enabled:true}&&!_ordinaryCombatLife.AllowsSnapshot(OrdinaryCombatLifeOwner,state.PlayerRevision))return;
@@ -155,9 +156,9 @@ public partial class BusinessMain
             (state is null||!OrdinaryCombatEnvelope.Learned(state,pending!.LessonSkillId??35)||state.Learned.Count!=(pending.LessonSkillId==36?2:1)||state.ActorRevision<=pending!.ActorRevision||state.PlayerRevision<=pending.PlayerRevision))return;
         if(reply is {Accepted:true,WasReplay:false,RequestOpcode:Ordinary35UpgradeOp.Commit}&&
             (state is not{Upgrade35:{Completed:true,CurrentLevel:2}}||state.Learned.Count!=2||!ownLearnAdvance))return;
-        if(reply is{Accepted:true,WasReplay:false,RequestOpcode:OrdinaryDummyRenewalOp.Renew}&&!ownLearnAdvance)return;
-        if(!DummyRenewalReplyMatches(reply,state))return;
-        if(!changed){_dummyRenewalPending=null;_pending.Remove(pending!.Id);_pendingOrdinaryCombat=null;_ui.SetOrdinaryDummyRenewalBusy(false);}
+        if(reply is{Accepted:true,WasReplay:false,RequestOpcode:OrdinaryDummyRenewalOp.Renew or OrdinaryGasRecoveryOp.Recover}&&!ownLearnAdvance)return;
+        if(!DummyRenewalReplyMatches(reply,state)||!GasRecoveryReplyMatches(reply,state))return;
+        if(!changed){_gasRecoveryPending=null;_ui.SetOrdinaryGasRecoveryBusy(false);_dummyRenewalPending=null;_pending.Remove(pending!.Id);_pendingOrdinaryCombat=null;_ui.SetOrdinaryDummyRenewalBusy(false);}
         _ordinaryCombatFresh=state?.Saved==true;
         if(state is not null)
         {
@@ -208,6 +209,7 @@ public partial class BusinessMain
         {
             // Retire lost reply ownership, then read. Never replay a mutation intent.
             _pending.Remove(p.Id);_pendingOrdinaryCombat=null;_ordinaryCombatFresh=false;_ordinaryCombatNeedsRefresh=true;_ordinaryCombatNextRead=Time.GetTicksMsec()+1000;
+            if(p.Opcode==OrdinaryGasRecoveryOp.Recover){_gasRecoveryPending=null;_ui.SetOrdinaryGasRecoveryBusy(false);_ui.ObserveOrdinaryCombat(null);_ui.SetAdventureNotice("恢复练习气结果未确认，正在重新读取；不会自动重复操作");}
             if(p.Opcode==OrdinaryDummyRenewalOp.Renew){_dummyRenewalPending=null;_ui.ObserveOrdinaryCombat(null);_ui.SetAdventureNotice("更换木桩结果未确认，正在重新读取；不会自动重复操作");}
             RefreshOrdinaryCombatLesson("回复未取得，正在重新同步；不会自动重复操作");
         }

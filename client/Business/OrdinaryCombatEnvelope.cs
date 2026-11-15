@@ -42,7 +42,7 @@ internal static class OrdinaryCombatEnvelope
     {
         if(!Valid(s)||s.CharacterId!=character||s.Generation!=generation||s.Enabled&&(s.MovementSession!=movement||s.PositionRevision!=position))return false;
         if(old is null)return true;
-        if((s.Combat?.DummyRenewals is not null||old.Combat?.DummyRenewals is not null)&&(s.Combat is null||!ActiveSkillEnvelope.Follows(s.Combat,old.Combat,character,generation)))return false;
+        if((s.Combat?.DummyRenewals is not null||old.Combat?.DummyRenewals is not null||s.Combat?.GasRecoveries is not null||old.Combat?.GasRecoveries is not null)&&(s.Combat is null||!ActiveSkillEnvelope.Follows(s.Combat,old.Combat,character,generation)))return false;
         bool upgrade=old.Upgrade35?.Completed!=true&&s.Upgrade35 is {Completed:true}&&old.Learned.Count==2&&s.Learned.Count==2&&
             old.Learned[0].EffectiveLevel==1&&s.Learned[0].EffectiveLevel==2&&old.Learned[1]==s.Learned[1]&&s.ActorRevision>old.ActorRevision&&s.PlayerRevision>old.PlayerRevision;
         if(!upgrade&&old.Learned.Any(x=>!s.Learned.Contains(x))||s.Learned.Count>old.Learned.Count&&(s.ActorRevision<=old.ActorRevision||s.PlayerRevision<=old.PlayerRevision))return false;
@@ -65,13 +65,14 @@ internal static class OrdinaryCombatEnvelope
         try
         {
             using var doc=JsonDocument.Parse(p.Payload);var root=doc.RootElement;
-            if(p.Opcode is OrdinaryCombatOp.Reply or OrdinaryDummyRenewalOp.Reply)
+            if(p.Opcode is OrdinaryCombatOp.Reply or OrdinaryDummyRenewalOp.Reply or OrdinaryGasRecoveryOp.Reply)
             {
                 if(!AdventureEnvelope.Object(root,"version","requestId","requestOpcode","accepted","saved","wasReplay","code","state"))return false;
                 var value=root.GetProperty("state");if(value.ValueKind!=JsonValueKind.Null&&!Shape(value))return false;
                 var r=p.Json<OrdinaryCombatReply>();
-                if((p.Opcode==OrdinaryDummyRenewalOp.Reply)!=(r.RequestOpcode==OrdinaryDummyRenewalOp.Renew))return false;
-                if(r.Version!=1||!Text(r.RequestId,128)||r.RequestId.Length==0||r.RequestOpcode is not(OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit or OrdinaryDummyRenewalOp.Renew)||!Text(r.Code,256)||
+                if((p.Opcode==OrdinaryDummyRenewalOp.Reply)!=(r.RequestOpcode==OrdinaryDummyRenewalOp.Renew)||
+                    (p.Opcode==OrdinaryGasRecoveryOp.Reply)!=(r.RequestOpcode==OrdinaryGasRecoveryOp.Recover))return false;
+                if(r.Version!=1||!Text(r.RequestId,128)||r.RequestId.Length==0||r.RequestOpcode is not(OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit or OrdinaryDummyRenewalOp.Renew or OrdinaryGasRecoveryOp.Recover)||!Text(r.Code,256)||
                     r.Accepted&&r.State is null||r.State is {} s&&(!Valid(s)||s.RequestId.Length!=0))return false;
                 state=r.State;reply=r;return true;
             }

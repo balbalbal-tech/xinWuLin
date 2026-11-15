@@ -61,6 +61,8 @@ internal sealed class StoredActiveSkillOwner
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public StoredOrdinaryDummyRenewals? DummyRenewals {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public StoredOrdinaryGasRecoveries? GasRecoveries {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryCombat.Ordinary35UpgradeReference? Ordinary35Upgrade {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryCombat.StoredSecondCombatLesson? SecondLesson {get;set;}

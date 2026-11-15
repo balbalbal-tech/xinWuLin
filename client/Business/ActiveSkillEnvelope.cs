@@ -12,9 +12,9 @@ internal static class ActiveSkillEnvelope
     private static bool EventsShape(JsonElement x)=>x.ValueKind==JsonValueKind.Array&&x.GetArrayLength()<=128&&x.EnumerateArray().All(EventShape);
     internal static bool StateShape(JsonElement s)
     {
-        if(!OptionalObject(s,["rabbitTargets","learnedSkills","dummyRenewals"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
+        if(!OptionalObject(s,["rabbitTargets","learnedSkills","dummyRenewals","gasRecoveries"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
         if(s.TryGetProperty("learnedSkills",out var learned)&&!LearnedShape(learned))return false;
-        if(!OrdinaryDummyRenewalEnvelope.Shape(s))return false;
+        if(!OrdinaryDummyRenewalEnvelope.Shape(s)||!OrdinaryGasRecoveryEnvelope.Shape(s))return false;
         var t=s.GetProperty("target");return (t.ValueKind==JsonValueKind.Null||TargetShape(t))&&(!s.TryGetProperty("rabbitTargets",out var rabbits)||rabbits.ValueKind==JsonValueKind.Array&&rabbits.GetArrayLength()<=10&&rabbits.EnumerateArray().All(TargetShape));
     }
     // Backwards-compatible optional extensions are still exact-shape checked.
@@ -79,7 +79,7 @@ internal static class ActiveSkillEnvelope
             s.Hp<0||s.MaxHp<s.Hp||s.Gas is <0||s.MaxGas is <0||s.Gas>s.MaxGas||!s.CasterPosition.IsFinite||s.NextCastSequence<0||s.CooldownUntilMs<0||s.ServerTimeMs<0||
             !Text(s.PendingCastId,128)||s.PendingImpactAtMs<0||s.LastEventId<0||s.Events is null||s.Events.Count>128||s.RabbitTargets is null||s.RabbitTargets.Count is not(0 or 10))return false;
         if(Ordinary(s)&&(s.SkillLevel==2&&(!BothSkills(s.LearnedSkills)||s.LearnedSkills![0].EffectiveLevel!=2)||s.LearnedSkills is {} learned&&(!BothSkills(learned)||learned[0].EffectiveLevel!=s.SkillLevel)))return false;
-        if(!OrdinaryDummyRenewalEnvelope.Valid(s))return false;
+        if(!OrdinaryDummyRenewalEnvelope.Valid(s)||!OrdinaryGasRecoveryEnvelope.Valid(s))return false;
         if(s.LearnedSkills is not null&&(!BothSkills(s.LearnedSkills)||!Ordinary(s)))return false;
         if(!s.Enabled)return !s.IsolatedQaProfile&&s.Target is null&&s.CompatibilityPolicy==""&&s.Events.Count==0&&s.LastEventId==0&&s.PendingCastId==""&&s.PendingImpactAtMs==0&&s.RabbitTargets.Count==0;
         if(s.IsolatedQaProfile&&s.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract)return false;
@@ -146,6 +146,7 @@ internal static class ActiveSkillEnvelope
         if(current.IsolatedQaProfile!=previous.IsolatedQaProfile||current.MovementSession!=previous.MovementSession||current.PositionRevision<previous.PositionRevision)return false;
         if(current.Revision<previous.Revision||current.PlayerRevision<previous.PlayerRevision||current.LastEventId<previous.LastEventId||current.ServerTimeMs<previous.ServerTimeMs||current.CooldownUntilMs<previous.CooldownUntilMs)return false;
         if(current.Target is{} t&&previous.Target is{} old&&(t.EntityId!=old.EntityId||t.Revision<old.Revision||!OrdinaryDummyRenewalEnvelope.Follows(current,previous)))return false;
+        if(!OrdinaryGasRecoveryEnvelope.Follows(current,previous))return false;
         bool statusOnly=RabbitStatusOnlyAdvance(current,previous);
         foreach(var oldRabbit in previous.RabbitTargets)
         {
