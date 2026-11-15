@@ -271,6 +271,8 @@ public partial class BusinessMain
                     // Own this unmodified key even when the existing cast gate
                     // rejects cooldown, missing target, pending reply or gas.
                     GetViewport().SetInputAsHandled();
+                    if(_practiceBasicSelection is not null)
+                    {_ui.SetAdventureNotice("当前选中练功兔，仅支持数字3普通攻击；请明确选择技能目标后再施放武功");return true;}
                     CastActiveSkill(skillId);RefreshOrdinaryCombatCast("");return true;
                 }
             }
@@ -305,6 +307,9 @@ public partial class BusinessMain
             }
             else if(_adventure.PrepareActiveSkill(current,pressed))
             {
+                ClearPracticeBasicSelection();
+                if(epoch!=_activeSkillEpoch||!ReferenceEquals(_activeSkillState,current)||!OrdinaryActiveSkillCurrent(current))
+                {GetViewport().SetInputAsHandled();return true;}
                 _ordinaryRabbitSelection=pressed;_ordinaryTargetSelected=true;_activeSkillReceipts.Clear();
                 _adventure.SyncActiveSkillSnapshot(current,true);RefreshOrdinaryCombatCast();
                 _ui.SetAdventureNotice(pressed is null?"已选中练习目标 · 点击原技能栏武功施放":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击");
