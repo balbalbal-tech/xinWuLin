@@ -184,7 +184,7 @@ public partial class GameUi
     {
         if (Page != "adventure") return;
         _starterInventory = state; _starterInventoryContext = context; _starterMenu = null;
-        var located=locateInstanceId>0?state.Items.SingleOrDefault(i=>i.InstanceId==locateInstanceId&&(i.BagCell>=0||StarterCanEquip(i)&&i.EquipmentSlot==2)):null;
+        var located=locateInstanceId>0?state.Items.SingleOrDefault(i=>i.InstanceId==locateInstanceId&&(i.BagCell>=0||StarterCanEquip(i)&&i.EquipmentSlot==2||i.BagCell==-1&&i.EquipmentSlot==16)):null;
         if(located is {BagCell:>=0})_starterBagPage=OrdinaryCraftingProductLocation.Page(located.BagCell);
         if (WantedEnvelopeProbeOnly) return;
         _starterRendering = true;
@@ -251,6 +251,7 @@ public partial class GameUi
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
             BindStarterBagSearch(panel,state,context);
+            Button? locatedCapButton=null;
             // NEW supplemental row, not a claim that the source prefab has a GS slot16.
             if(panel.Object("$EquipGrid?") is Control oldCapGrid)
                 foreach(var old in oldCapGrid.GetChildren().OfType<Button>().Where(b=>b.Name.ToString()=="NewHeadgearFocusSlot16").ToArray())
@@ -262,9 +263,11 @@ public partial class GameUi
                 capGrid.AddChild(capButton);capButton.Disabled=_starterBusy;
                 capButton.Pressed+=()=>{if(!_starterBusy&&CurrentStarterBag(panel,context,keyboardEpoch))HeadgearFocusRequested?.Invoke(context,cap);};
                 RegisterStarterBagNavigation(capButton);_starterButtons.Add(capButton);
+                if(cap.InstanceId==located?.InstanceId){capButton.TooltipText="已定位装备 · "+cap.Name+" · 位置16（只定位，尚未操作）";locatedCapButton=capButton;}
             }
             RefreshStarterBagKeyboard();
             if(located is null&&!_starterBusy)_starterBagNavigation.FirstOrDefault(StarterBagCanFocus)?.GrabFocus();
+            else if(locatedCapButton is not null&&!_starterBusy&&CurrentStarterBag(panel,context,keyboardEpoch)&&ReferenceEquals(state,_starterInventory)&&StarterBagCanFocus(locatedCapButton))locatedCapButton.GrabFocus();
         }
         finally { _starterRendering = false; }
     }
