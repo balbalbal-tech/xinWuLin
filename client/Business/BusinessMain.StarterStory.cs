@@ -17,6 +17,7 @@ public partial class BusinessMain
     private void InitializeStarterStory()
     {
         _ui.StarterJournalRequested += OpenTaskJournal;
+        _ui.StarterJournalTrackedTaskRequested += OpenTrackedTaskJournal;
         _ui.StarterJournalNavigateRequested += NavigateTaskJournal;
         _ui.StarterJournalTalkRequested += TalkTaskJournal;
         _ui.StarterStoryInventoryRequested += OpenStarterInventory;
@@ -34,7 +35,7 @@ public partial class BusinessMain
     }
     private void CloseStarterStory(bool notify = true)
     {
-        _journalTalkOrigin=null;_ui?.SetJournalTalkReturn(null);
+        _hudJournalJump=null;_journalTalkOrigin=null;_ui?.SetJournalTalkReturn(null);
         if (!LegacyGameplayEnabled) return;
         CloseQuest283();
         if (notify) CancelNpcApproach();
@@ -227,7 +228,13 @@ public partial class BusinessMain
             else { CloseStarterStory(false); _ui.SetAdventureNotice("交谈已结束，请重新与附近的人交谈"); }
         }
         else if (_starterStoryView == "journal" && reply.State is { } journal)
-            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male");
+        {
+            int requestedTask=TakeTrackedTaskJournal(pending,journal);
+            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], selectionChanged:requestedTask>0,actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male",explicitTaskId:requestedTask);
+            if(!ReplyCurrent())return;
+            if(requestedTask>0&&!journal.Tasks.Any(t=>t.TaskId==requestedTask))
+                _ui.SetAdventureNotice("新确认的任务记录中未找到所点任务；未使用旧详情");
+        }
         else if (_starterStoryView == "inventory" && reply.State is { } inventory && reply.InventoryContext is { } context)
         {
             long equipmentFocus=pending is null?0:StarterEquipmentFocus.From(reply,pending.Id,pending.Opcode,pending.ItemInstanceId,

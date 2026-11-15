@@ -6,6 +6,7 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     private readonly OrdinaryTaskHudSelection _hudTaskSelection=new();
+    private string _hudJournalMovementSession="";
     private OptionButton? _hudTaskChoice;
     private OptionButton.ItemSelectedEventHandler? _hudTaskChoiceHandler;
     private IReadOnlyList<AdventureVisibleNpc> _hudTaskNpcs=[];
@@ -60,6 +61,7 @@ public partial class GameUi
         HideOrdinaryRabbitMinimap();if(!SameLocationRender())return;
         if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) { ResetOrdinaryRabbitMinimap(); if(!SameLocationRender())return; ResetOrdinaryNpcMinimap(); if(!SameLocationRender())return; return; }
         UpdateAdventureHudPortrait(actor);if(!SameLocationRender())return;
+        _hudJournalMovementSession=movement.Session;
         ObserveAdventureHudHistoryOwner(actor,movement);if(!SameLocationRender())return;
         if(_hudTaskSelection.ObserveOwner(actor.CharacterId,actor.Generation,movement.GsMap,movement.ClientMap,movement.Session,actor.Adventure?.Revision??0))
         {_hudTaskNpcs=[];RenderAdventureTaskSelection();if(!SameLocationRender())return;}
@@ -145,7 +147,15 @@ public partial class GameUi
         {
             row.Reparent(tracker, false); row.Visible = true; row.Disabled = false; row.ZAsRelative = true; row.ZIndex = 1;
             row.Name = "AdventureHudTaskOpen"; row.FocusMode = FocusModeEnum.None; row.TooltipText = "打开任务日志"; row.MouseFilter = MouseFilterEnum.Stop; Ui.Anchor(row, LayoutPreset.TopLeft, Vector2.Zero, new(352, 48));
-            row.Pressed += () => StarterJournalRequested?.Invoke();
+            uint boundOwner=_hudActor;int boundGeneration=_hudGeneration;var boundChoice=_hudTaskChoice;
+            row.Pressed += () => {
+                if(Page!="adventure"||_hudActor!=boundOwner||_hudGeneration!=boundGeneration||!ReferenceEquals(boundChoice,_hudTaskChoice)||
+                    !GodotObject.IsInstanceValid(row)||row.IsQueuedForDeletion()||!row.IsVisibleInTree()||row.Disabled)return;
+                if(_hudHistorySelection.Selected is null&&_hudTaskSelection.InScope&&_hudTaskSelection.State is{} state&&
+                    _hudTaskSelection.SelectedTask is{} task&&task.TaskId!=283&&_hudJournalMovementSession.Length>0)
+                    StarterJournalTrackedTaskRequested?.Invoke(state,task.TaskId,_hudJournalMovementSession);
+                else StarterJournalRequested?.Invoke();
+            };
         }
     }
     public void ObserveAdventureHudTasks(StarterStoryReply reply, IReadOnlyList<AdventureVisibleNpc> npcs)
@@ -195,7 +205,7 @@ public partial class GameUi
     }
     private void ResetAdventureHudData()
     {
-        ++_hudLocationRenderEpoch;
+        ++_hudLocationRenderEpoch;_hudJournalMovementSession="";
         ResetOrdinaryPositionCopy();
         ResetOrdinaryRabbitMinimap(); ResetOrdinaryNpcMinimap();
         ResetAdventureHudHistory();

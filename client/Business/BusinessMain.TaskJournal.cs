@@ -3,6 +3,32 @@ namespace Jianxia2.Client.Business;
 
 public partial class BusinessMain
 {
+    private sealed record HudJournalJump(StarterStoryPending Pending,long Connection,long Authentication,int GsMap,int ClientMap,int TaskId);
+    private HudJournalJump? _hudJournalJump;
+    private void OpenTrackedTaskJournal(StarterStoryState shown,int taskId,string session)
+    {
+        _hudJournalJump=null;
+        if(_starterStoryView=="journal"||!TaskJournalReadAvailable||!CanSendStarterStory(StarterStoryOp.StateRequest)||
+            shown.CharacterId!=_selected||shown.Generation!=_cachedBusinessState?.Generation||_adventureMovement?.Session!=session||
+            !shown.Tasks.Any(t=>t.TaskId==taskId)||taskId==283)return;
+        long connection=_connectionGeneration,authentication=_authenticationGeneration,epoch=_starterStoryEpoch;
+        int gsMap=_adventureMovement!.GsMap,clientMap=_adventureMovement.ClientMap;
+        OpenTaskJournal(); // Existing one explicit StateRequest; no new query or deferred mutation.
+        if(connection==_connectionGeneration&&authentication==_authenticationGeneration&&_starterStoryEpoch==epoch+1&&
+            _starterStoryView=="journal"&&_selected==shown.CharacterId&&_cachedBusinessState?.Generation==shown.Generation&&
+            _adventureMovement?.Session==session&&_adventureMovement.GsMap==gsMap&&_adventureMovement.ClientMap==clientMap&&_pendingStarterStory is{Opcode:StarterStoryOp.StateRequest} pending&&
+            pending.Character==shown.CharacterId&&pending.Generation==shown.Generation&&pending.MovementSession==session)
+            _hudJournalJump=new(pending,connection,authentication,gsMap,clientMap,taskId);
+    }
+    private int TakeTrackedTaskJournal(StarterStoryPending? pending,StarterStoryState state)
+    {
+        if(_hudJournalJump is not{} jump||!ReferenceEquals(jump.Pending,pending))return 0;
+        _hudJournalJump=null;
+        return jump.Connection==_connectionGeneration&&jump.Authentication==_authenticationGeneration&&
+            _starterStoryView=="journal"&&pending!.Epoch==_starterStoryEpoch&&pending.Character==_selected&&
+            state.CharacterId==pending.Character&&state.Generation==pending.Generation&&_cachedBusinessState?.Generation==pending.Generation&&
+            _adventureMovement?.Session==pending.MovementSession&&_adventureMovement.GsMap==jump.GsMap&&_adventureMovement.ClientMap==jump.ClientMap?jump.TaskId:0;
+    }
     private sealed record JournalTalkOrigin(long Connection,long Authentication,long Epoch,uint Character,int Generation,string MovementSession,string NpcKey);
     private JournalTalkOrigin? _journalTalkOrigin;
     private bool JournalTalkOriginCurrent(JournalTalkOrigin origin)=>ReferenceEquals(origin,_journalTalkOrigin)&&

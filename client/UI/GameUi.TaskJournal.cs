@@ -6,6 +6,7 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     public event Action? StarterJournalRequested;
+    public event Action<StarterStoryState,int,string>? StarterJournalTrackedTaskRequested;
     public event Action<StarterStoryState, int>? StarterJournalNavigateRequested;
     public event Action<StarterStoryState,int,string>? StarterJournalTalkRequested;
     private readonly OrdinaryTaskJournalFilter _journalFilter=new();
@@ -85,13 +86,18 @@ public partial class GameUi
         panel.SetText("$questStatus", "木桩目标状态尚未同步。\n已请求刷新，请稍后再次点击；不会自动攻击或交付任务。");
         if (panel.Object("$questInfo") is { } info) panel.ReflowSourceTable(info);
     }
-    public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false, string actorName = "", string gender = "male")
+    public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false, string actorName = "", string gender = "male", int explicitTaskId = 0)
     {
         if (Page != "adventure") return;
         if ((_journalOwner != state.CharacterId || _journalGeneration != state.Generation) && !ResetTaskJournal()) return;
         _journalOwner = state.CharacterId; _journalGeneration = state.Generation;
         if (_journalHistoryRevision != state.Revision) { _journalHistorySelected = 0; _journalHistoryRevision = state.Revision; }
-        _journalSelected = _journalFilter.Select(state);
+        if(explicitTaskId>0)
+        {
+            _journalFilter.Reset();_journalSearch.Clear();_journalHistorySelected=0;_journalHistoryPhase=0;
+            _journalFilter.Choose(state,explicitTaskId);
+        }
+        _journalSelected = explicitTaskId>0&&!state.Tasks.Any(t=>t.TaskId==explicitTaskId)?0:_journalFilter.Select(state);
         var historyRows = TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Where(r=>_journalSearch.Matches(r.TaskId,"历史·"+r.TaskId)).ToArray();
         TaskJournalHistoryRowCount = TaskJournalModel.ContinuationRows(state, _journalHistoryPhase).Count;
         TaskJournalVisibleHistoryRowCount = historyRows.Length;
