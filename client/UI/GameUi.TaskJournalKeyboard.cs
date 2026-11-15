@@ -7,9 +7,44 @@ public partial class GameUi
     private readonly List<JournalKeyRow> _journalKeyRows=[];
     private void RetireJournalRowKeys()
     {
+        RetireJournalSearchRowEntry();
         var old=_journalKeyRows.ToArray();_journalKeyRows.Clear();
         foreach(var row in old)
             if(GodotObject.IsInstanceValid(row.Button))row.Button.GuiInput-=row.Input;
+    }
+    private LineEdit? _journalRowEntrySearch;
+    private Control.GuiInputEventHandler? _journalRowEntryInput;
+    private void RetireJournalSearchRowEntry()
+    {
+        var search=_journalRowEntrySearch;var input=_journalRowEntryInput;
+        _journalRowEntrySearch=null;_journalRowEntryInput=null;
+        if(search is not null&&GodotObject.IsInstanceValid(search)&&input is not null)search.GuiInput-=input;
+    }
+    private void BindJournalSearchRowEntry(LineEdit search,long epoch)
+    {
+        // A retired render must not unsubscribe the replacement search's input handler.
+        if(epoch!=_journalRenderEpoch||!ReferenceEquals(search,_journalSearchBox)||
+            !GodotObject.IsInstanceValid(search)||search.IsQueuedForDeletion())return;
+        RetireJournalSearchRowEntry();
+        uint owner=_journalOwner;int generation=_journalGeneration;long revision=_journalHistoryRevision;
+        bool Current()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&!_starterBusy&&
+            owner==_journalOwner&&generation==_journalGeneration&&revision==_journalHistoryRevision&&
+            ReferenceEquals(search,_journalSearchBox)&&GodotObject.IsInstanceValid(search)&&!search.IsQueuedForDeletion()&&
+            search.IsInsideTree()&&search.IsVisibleInTree()&&IsAncestorOf(search)&&search.HasFocus();
+        if(epoch!=_journalRenderEpoch||!ReferenceEquals(search,_journalSearchBox)||
+            !GodotObject.IsInstanceValid(search)||search.IsQueuedForDeletion())return;
+        Control.GuiInputEventHandler input=e=>
+        {
+            if(e is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Down} key||
+                key.AltPressed||key.CtrlPressed||key.MetaPressed||key.ShiftPressed||!Current()||search.HasImeText())return;
+            var target=_journalKeyRows.FirstOrDefault(r=>GodotObject.IsInstanceValid(r.Button)&&!r.Button.IsQueuedForDeletion()&&
+                r.Button.IsInsideTree()&&r.Button.IsVisibleInTree()&&IsAncestorOf(r.Button)&&!r.Button.Disabled);
+            if(target is null)return;
+            search.AcceptEvent();
+            if(!Current()||!_journalKeyRows.Contains(target))return;
+            FocusJournalKeyRow(target.Button,epoch); // Focus only: never invoke Select, Pressed or the special 283 action.
+        };
+        _journalRowEntrySearch=search;_journalRowEntryInput=input;search.GuiInput+=input;
     }
     private void BindJournalRowKeys(Button button,long epoch,Action? select)
     {
@@ -51,8 +86,14 @@ public partial class GameUi
     }
     private void FocusJournalKeyRow(Button button,long epoch)
     {
+        uint owner=_journalOwner;int generation=_journalGeneration;long revision=_journalHistoryRevision;
+        bool CurrentFocus()=>epoch==_journalRenderEpoch&&_section=="starter-journal"&&!_starterBusy&&
+            owner==_journalOwner&&generation==_journalGeneration&&revision==_journalHistoryRevision&&
+            GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&button.IsInsideTree()&&
+            button.IsVisibleInTree()&&IsAncestorOf(button)&&!button.Disabled&&_journalKeyRows.Any(r=>ReferenceEquals(r.Button,button));
+        if(!CurrentFocus())return;
         button.GrabFocus();
-        if(epoch!=_journalRenderEpoch||_section!="starter-journal"||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion())return;
+        if(!CurrentFocus()||!button.HasFocus())return;
         for(Node? parent=button.GetParent();parent is not null;parent=parent.GetParent())
             if(parent is SourceScrollRegion scroll&&scroll.Name=="TaskJournalListScroll")
             {

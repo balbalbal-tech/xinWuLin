@@ -15,7 +15,7 @@ public partial class GameUi
     private LineEdit.TextChangedEventHandler? _journalSearchHandler;
     private void ClearTaskJournalSearch()
     {
-        ++_journalRenderEpoch; _journalSearch.Clear();
+        ++_journalRenderEpoch; _journalSearch.Clear(); RetireJournalSearchRowEntry();
         var box=_journalSearchBox; var handler=_journalSearchHandler;
         _journalSearchBox=null; _journalSearchHandler=null;
         if(box is not null && GodotObject.IsInstanceValid(box) && handler is not null)box.TextChanged-=handler;
@@ -130,7 +130,7 @@ public partial class GameUi
             };
             _journalHistoryFilterAction = historyFilterAction; historyFilter.ItemSelected += historyFilterAction;
             var search=new LineEdit{Name="TaskJournalLocalSearch",ClearButtonEnabled=true,Position=new Vector2(16,48),CustomMinimumSize=new Vector2(476,32),MaxLength=64,
-                PlaceholderText="本地标题或 #任务ID；不判断资格",Text=_journalSearch.Text,TooltipText="只筛选本次已确认记录；后继无原始标题，仅按显示标记或#ID查找"};
+                PlaceholderText="本地标题或 #任务ID；不判断资格",Text=_journalSearch.Text,TooltipText="只筛选本次已确认记录；后继无原始标题，仅按显示标记或#ID查找；搜索框按↓进入首个可见行（只聚焦）"};
             p.AddChild(search);_journalSearchBox=search;
             LineEdit.TextChangedEventHandler searchHandler=text=>{
                 if(epoch!=_journalRenderEpoch||_section!="starter-journal"||_starterBusy||!ReferenceEquals(search,_journalSearchBox)||
@@ -144,6 +144,7 @@ public partial class GameUi
                 if(!Owns())return;current!.GrabFocus();if(!Owns())return;current.CaretColumn=Math.Min(caret,current.Text.Length);
             };
             _journalSearchHandler=searchHandler;search.TextChanged+=searchHandler;
+            BindJournalSearchRowEntry(search,epoch);
             p.SetVisible("$recommendQuest", false); p.SetVisible("$questInfo", true);
             p.SetVisible("$giveUpBtn", false); p.SetVisible("$questRewardGrid?", false);
             if (p.Object("$questListTable?") is { } table && p.GridTemplate(table) is { } group)
