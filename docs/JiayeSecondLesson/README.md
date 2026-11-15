@@ -2,6 +2,25 @@
 
 This candidate adds a **NEW, free local training lesson**, after genuine task273 completion and the existing GS35L1 lesson. It is not original Shaolin admission or native GS36 acquisition. The latter still requires native level15, skill34 effective level2, EXP2000 and cash1000; this lesson neither grants those prerequisites nor charges those costs.
 
+## Source clarification: initial acquisition is not the L1 → L2 prerequisite check (2026-11-15)
+
+This is a source-only clarification of the first paragraph, not a new gameplay release or a repeat of the historical tests below. The existing ordinary lessons grant free GS35L1 and GS36L1 under NEW local authority. They do not establish the original Shaolin teacher route. The proposed paid ordinary35 L1→L2 extension remains a separate, unpublished design at this review point; no36 upgrade or automatic Route4 admission follows from it.
+
+The fixed Shaolin 玄苦 teacher text at `gs@5988037fa7f800370581c30c23d3b12a37655a9c`, `script/中原一区/少林/npc/玄苦.lua`, is identified by original Git blob `bb9a06191ce2131ccdeaadbd0004fd435ca76f04` (2247 bytes). The inspected UTF-8 transcription is not claimed to reproduce the original GBK bytes. Its nodes are:
+
+| Skill | Initial acquisition node | Next-level character requirement | Prerequisite for initial acquisition |
+| --- | --- | --- | --- |
+| 35 | character12, EXP1500 | character15 for skillL2 | skill34 effectiveL1 |
+| 36 | character15, EXP2000 | character18 for skillL2 | skill34 effectiveL2 |
+
+The teacher's `main` lines98–102 admits Faction1 and Route4 before `master_main(1,4)`. The shared `faction_head.lua` (Git blob `41aaa67efcbdd2a1e4daff4051a553be533edc31`) lines599–615 also constructs the normal teacher menu under its faction/route checks. These are script-entry conditions, not proof that the current ordinary local lesson owner has attained Route4.
+
+Crucially, the shared original `script/global/技能树操作.lua` (local resource `skill_tree.lua`, Git blob `f29dd8887093ed360db3112f39abd7e5b8ec1c94`) lines3–4 returns success from `Calfroskill` immediately when `HaveLearnedSkill(id)==1`. Its skill34 table prerequisites are therefore not rechecked on this already-learned upgrade path. Do not describe the proposed35 L1→L2 design as removing a mandatory original *upgrade* skill34 check. It still uses a NEW ordinary owner and entry instead of the original teacher/faction route.
+
+The same helper lines26–35 calculate EXP from the **current** skill level `s`: `floor(firstEXP + (s-1)*s*secondNodeEXP/2)`. At `s=1` the extra term is zero. Thus35 L1→L2 costs EXP1500 and copper750, not EXP1200/copper600;36 L1→L2 costs EXP2000 and copper1000, not EXP1500/copper750. Character-level eligibility separately uses `LinearValue(s+1, 2, ...)`, hence15/18. Reputation is displayed but the actual reputation rejection branch in `canlearnskill` lines47–60 is commented out; table values alone do not prove that gate executes.
+
+In `yeslearn`, lines119–127 call `ModifyExp(-needExp)`, then `Pay(floor(needExp/2))`, then `LearnSkill` or `LevelUpSkill`. This proves Lua call order only. The native setters, payment failure handling and storage atomicity have not been independently established here. A NEW receipt-based upgrade must prove its own cash/EXP/history consistency for the same fresh character; it cannot borrow atomicity from these calls or from the old lesson test counts. Ordinary growth's implemented level48 ceiling also does not supply the missing gameplay EXP, teacher route or skill progression automatically.
+
 ## Authority and boundaries
 
 - The existing authenticated martial-teacher contact, selected owner, movement session, generation and exact actor/player revisions are required. Learning grants only GS36 base/effective L1.
