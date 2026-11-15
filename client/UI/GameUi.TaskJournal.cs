@@ -13,9 +13,36 @@ public partial class GameUi
     private uint _journalOwner;
     private int _journalGeneration, _journalSelected;
     private long _journalRenderEpoch;
+    private Button? _journalNavigateButton;
+    private Action? _journalNavigateAction, _journalStatusLayoutAction;
+    private Label? _journalStatusLabel;
+    private bool RetireJournalNavigation(long epoch)
+    {
+        var button = _journalNavigateButton; var action = _journalNavigateAction;
+        var label = _journalStatusLabel; var layout = _journalStatusLayoutAction;
+        // Publish retirement before any control setter can synchronously rebuild the journal.
+        _journalNavigateButton = null; _journalNavigateAction = _journalStatusLayoutAction = null; _journalStatusLabel = null;
+        if (label is not null && GodotObject.IsInstanceValid(label) && layout is not null) label.ItemRectChanged -= layout;
+        if (button is null || !GodotObject.IsInstanceValid(button)) return epoch == _journalRenderEpoch;
+        if (action is not null) button.Pressed -= action;
+        if (button.IsQueuedForDeletion()) return epoch == _journalRenderEpoch;
+        bool Current() => epoch == _journalRenderEpoch && GodotObject.IsInstanceValid(button) && !button.IsQueuedForDeletion();
+        if (!Current()) return false;
+        button.Disabled = true;
+        if (!Current()) return false;
+        button.MouseFilter = Control.MouseFilterEnum.Ignore;
+        if (!Current()) return false;
+        button.FocusMode = Control.FocusModeEnum.None;
+        return Current();
+    }
     public int TaskJournalSelection => _journalSelected;
     public int TaskJournalRowCount { get; private set; }
-    private void ResetTaskJournal() { _journalFilter.Reset(); _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0; ++_journalRenderEpoch; }
+    private bool ResetTaskJournal()
+    {
+        long epoch = ++_journalRenderEpoch;
+        _journalFilter.Reset(); _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0;
+        return RetireJournalNavigation(epoch);
+    }
     public void ShowTaskJournalNavigationPending()
     {
         if (Page != "adventure" || _section != "starter-journal" || _sourcePanel is not { } panel) return;
@@ -25,11 +52,12 @@ public partial class GameUi
     public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false, string actorName = "", string gender = "male")
     {
         if (Page != "adventure") return;
-        if (_journalOwner != state.CharacterId || _journalGeneration != state.Generation) ResetTaskJournal();
+        if ((_journalOwner != state.CharacterId || _journalGeneration != state.Generation) && !ResetTaskJournal()) return;
         _journalOwner = state.CharacterId; _journalGeneration = state.Generation;
         _journalSelected = _journalFilter.Select(state);
         var tasks = _journalFilter.Rows(state); TaskJournalRowCount = tasks.Count;
         long epoch = ++_journalRenderEpoch;
+        if (!RetireJournalNavigation(epoch)) return;
         if (WantedEnvelopeProbeOnly) return;
         float Offset(string name) => _section == "starter-journal" && _sourcePanel is not null ? SourcePrefabView.Descendants(_sourcePanel).OfType<SourceScrollRegion>().FirstOrDefault(s => s.Name == name)?.Offset ?? 0 : 0;
         float leftOffset = Offset("TaskJournalListScroll"), rightOffset = selectionChanged ? 0 : Offset("TaskJournalDetailScroll");
@@ -47,7 +75,7 @@ public partial class GameUi
                     _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||!ReferenceEquals(filter,_journalFilterChoice))return;
                 if(_journalFilter.SetMode((int)index)){ShowTaskJournal(state,npcs,true,actorName,gender);_journalFilterChoice?.GrabFocus();}
             };
-            p.SetVisible("$recommendQuest", false); p.SetVisible("$questInfo", _journalSelected != 0);
+            p.SetVisible("$recommendQuest", false); p.SetVisible("$questInfo", true);
             p.SetVisible("$giveUpBtn", false); p.SetVisible("$questRewardGrid?", false);
             if (p.Object("$questListTable?") is { } table && p.GridTemplate(table) is { } group)
             { TextIn(group, "$name", "任务记录"); VisibleIn(group, "$showBtn", false); VisibleIn(group, "$hideBtn", true); }
@@ -82,13 +110,15 @@ public partial class GameUi
                 p.SetText("$chequeReward", TaskJournalModel.EarnedRewards(state, selected)+TaskJournalModel.ContinuationRecords(state));
                 var shownContact=TaskJournalModel.Contact(selected,npcs);
                 bool talk=shownContact?.CanContact==true;
-                if (p.Bind("$questStatus", () => {
+                Action navigateAction = () => {
                     if(epoch!=_journalRenderEpoch||_section!="starter-journal"||_starterBusy||
                         _journalOwner!=state.CharacterId||_journalGeneration!=state.Generation||_journalSelected!=selected.TaskId)return;
                     if(talk)StarterJournalTalkRequested?.Invoke(state,selected.TaskId,shownContact!.Key);
                     else StarterJournalNavigateRequested?.Invoke(state,selected.TaskId);
-                }, "TaskJournalNavigate") is { } navigate)
+                };
+                if (p.Bind("$questStatus", navigateAction, "TaskJournalNavigate") is { } navigate)
                 {
+                    _journalNavigateButton = navigate; _journalNavigateAction = navigateAction;
                     navigate.Disabled = !TaskJournalModel.UsesPracticeTargets(selected) && TaskJournalModel.Contact(selected, npcs) is null;
                     navigate.TooltipText = TaskJournalModel.UsesPracticeTargets(selected) ? "前往尚未击倒的木桩；只走路，不会自动攻击" : talk ? "与当前身旁的任务人物交谈（不自动接取或提交）" : "前往当前泉州场景中的任务人物";
                     if (p.Component<Label>("$questStatus") is { } status)
@@ -100,9 +130,18 @@ public partial class GameUi
                             if (!GodotObject.IsInstanceValid(navigate) || navigate.IsQueuedForDeletion()) return;
                             navigate.Position = status.Position; navigate.Size = status.Size;
                         }
+                        _journalStatusLabel = status; _journalStatusLayoutAction = FitStatusHitbox;
                         status.ItemRectChanged += FitStatusHitbox; FitStatusHitbox();
                     }
                 }
+            }
+            else
+            {
+                // No synthetic task selection or authority: only the separately confirmed history.
+                p.SetText("$questName", ""); p.SetText("$questStatus", ""); p.SetText("$questDesc", "");
+                p.SetText("$chequeReward", TaskJournalModel.ContinuationRecords(state));
+                if (p.Component<Button>("$questStatus") is {} emptyNavigate)
+                { emptyNavigate.Disabled = true; emptyNavigate.MouseFilter = Control.MouseFilterEnum.Ignore; emptyNavigate.FocusMode = Control.FocusModeEnum.None; }
             }
             if (p.Object("$rewardTable") is { } rewards) p.ReflowSourceTable(rewards);
             if (p.Object("$questInfo") is { } info) p.ReflowSourceTable(info);
