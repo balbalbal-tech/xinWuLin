@@ -50,6 +50,13 @@ internal static partial class SecondCombatLessonPolicy
         {
             Require(p.OrdinaryGrowth is not null,"growth_owner_prefix");
             var retained=Copy(p.OrdinaryGrowth);retained.Receipts=Copy(previousGrowth.Receipts);
+            // Only the explicit extension at the first level13 receipt may change
+            // container policy/version. Never normalize source/module or receipt data.
+            if(previousGrowth.PolicyId==OrdinaryGrowth.OrdinaryGrowthPolicy.Id&&previousGrowth.Version==1&&
+                previousGrowth.Receipts.Count is >=1 and <=11&&
+                p.OrdinaryGrowth.PolicyId==OrdinaryGrowth.OrdinaryGrowthPolicy.ExtendedId&&p.OrdinaryGrowth.Version==2&&
+                p.OrdinaryGrowth.Receipts.Count>=12&&p.OrdinaryGrowth.Receipts[11].TargetLevel==13)
+            { retained.PolicyId=previousGrowth.PolicyId;retained.Version=previousGrowth.Version; }
             Require(Hash(retained)==Hash(previousGrowth),"growth_owner_prefix");
             Prefix(p.OrdinaryGrowth.Receipts,previousGrowth.Receipts,"growth_receipt_prefix");
         }

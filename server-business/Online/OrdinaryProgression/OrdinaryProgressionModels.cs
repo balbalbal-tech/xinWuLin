@@ -57,7 +57,7 @@ internal static class OrdinaryProgressionPolicy
                 m.Generation != p.CharacterGeneration || m.Generation != a.Generation || !OrdinaryGrowthPolicy.RequestValid(m.RequestId) ||
                 m.FromSect != 0 || m.FromRoute != 0 || m.ToSect != 1 || m.ToRoute != 0 || !GrowthProfileValid(p) ||
                 state.CombatSkills.ContainsKey(id) || (state.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,id)) ||
-                receipts.Count < minimum || receipts.Count > 11 || m.HistoricalReceiptCount < minimum || m.HistoricalReceiptCount > 11 ||
+                receipts.Count < minimum || receipts.Count > OrdinaryGrowthPolicy.MaximumLevel - 1 || m.HistoricalReceiptCount < minimum || m.HistoricalReceiptCount > 11 ||
                 (receipts.Count == 0 && (growth is not null || a.Level != 1 || a.Potential != 0)) ||
                 m.HistoricalReceiptCount > receipts.Count || receipts.Any(r => r is null || r.Timer is null) ||
                 m.ExpectedActorRevision < 1 || m.ExpectedActorRevision >= a.Revision ||

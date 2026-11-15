@@ -98,8 +98,8 @@ public partial class BusinessMain
         // This is the whole intent. No character ID, EXP, level, potential or
         // combat attribute can be supplied by the client.
         string id = Guid.NewGuid().ToString("N");
-        Versioned request = opcode == OrdinaryGrowthOp.StateRequest ? new EmptyRequest { RequestId = id } :
-            new OrdinaryGrowthRequest { RequestId = id, Generation = _ordinaryGrowthGeneration,
+        Versioned request = opcode == OrdinaryGrowthOp.StateRequest ? new EmptyRequest { Version = OrdinaryGrowthWire.ExtendedVersion, RequestId = id } :
+            new OrdinaryGrowthRequest { Version = OrdinaryGrowthWire.ExtendedVersion, RequestId = id, Generation = _ordinaryGrowthGeneration,
                 ExpectedActorRevision = _ordinaryGrowthState?.ActorRevision ?? _ordinaryGrowthActorRevision,
                 ExpectedPlayerRevision = _ordinaryGrowthState?.PlayerRevision ?? _ordinaryGrowthPlayerRevision };
         _pendingOrdinaryGrowth = new(request.RequestId, opcode, _connectionGeneration, _authenticationGeneration, _selected,
@@ -185,6 +185,7 @@ public partial class BusinessMain
     {
         "ordinary_growth_experience_insufficient" or "ordinary_growth_insufficient_exp" => "经验不足",
         "ordinary_growth_level_cap" => "已达开放等级上限",
+        "ordinary_growth_progression_required" => "继续升到13级前，请先完成现有入门流程；不会自动入派或授予技能。",
         "ordinary_growth_timer_pending" => "升级计时中…",
         "ordinary_growth_actor_revision_stale" or "ordinary_growth_player_revision_stale" or "ordinary_growth_revision_stale" => "状态已变化，正在同步…",
         "ordinary_growth_movement_active" => "请先停止行走",

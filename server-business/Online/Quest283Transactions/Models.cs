@@ -53,7 +53,7 @@ internal static class Quest283Policy
             if (q.Version != 1 || q.PolicyId != Id || q.SourcePrizeSha256 != Quest283Admission.SourcePrizeSha256 ||
                 q.MainTaskSlB != 1 || q.Acceptance?.Data is not { } accepted ||
                 !AdventureInitialPolicy.ProfileValid(p) || p.Gender != "male" || p.Route != 0 || p.MaxHp != AdventureInitialPolicy.InitialHp ||
-                a.Level is < 1 or > 12 || a.Level != (p.OrdinaryGrowth?.Receipts.Count ?? 0) + 1 ||
+                a.Level is < 1 or > OrdinaryGrowthPolicy.MaximumLevel || a.Level != (p.OrdinaryGrowth?.Receipts.Count ?? 0) + 1 ||
                 a.Potential != (p.OrdinaryGrowth?.Receipts.Sum(r => r.PotentialGain) ?? 0) ||
                 state.Characters[id].ProvenanceKind != AdventureInitialPolicy.ProvenanceKind ||
                 p.NoviceHunting?.Completions.ContainsKey(282) != true || p.Tasks[3359] != 21 ||

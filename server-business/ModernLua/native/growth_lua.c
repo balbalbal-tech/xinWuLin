@@ -123,6 +123,12 @@ EXPORT int growth_lua_run_ordinary_level_up(growth_lua *r,int64_t player,int32_t
     return run_entry(r,player,target_level,0,1);
 }
 EXPORT int growth_lua_ordinary_api_version(void){return 1;}
+/* NEW same-owner extended entry. Original v1 ABI and its bound remain unchanged. */
+EXPORT int growth_lua_run_ordinary_extended_level_up(growth_lua *r,int64_t player,int32_t target_level){
+    if(target_level<13||target_level>48)return -1;
+    return run_entry(r,player,target_level,0,1);
+}
+EXPORT int growth_lua_ordinary_extended_api_version(void){return 2;}
 /* Pure startup probe: no VM, script or host operation. */
 EXPORT int growth_lua_api_version(void){return 1;}
 EXPORT const char *growth_lua_error(growth_lua *r){return r?r->error:"growth_invalid_runtime";}

@@ -69,7 +69,7 @@ public partial class GameUi
         }
         if (_section == "starter-inventory" && _ordinaryGrowthBag is { } bag && GodotObject.IsInstanceValid(bag))
         {
-            bool mapped = state is { Level: >= 1 and <= 12 } && state.Code is not ("ordinary_growth_profile_unsupported" or "ordinary_growth_history_unknown");
+            bool mapped = state is { Level: >= 1 and <= OrdinaryGrowthWire.ExtendedMaximumLevel } && state.Code is not ("ordinary_growth_profile_unsupported" or "ordinary_growth_history_unknown");
             bag.SetVisible("fighting", mapped); bag.SetVisible("charm", mapped);
             bag.SetText("fighting", mapped ? "等级" : "战力："); bag.SetText("charm", mapped ? "潜能" : "魅力：");
             if (state is not null)
@@ -114,6 +114,7 @@ public partial class GameUi
     {
         "ordinary_growth_experience_insufficient" => "经验不足",
         "ordinary_growth_level_cap" => "已达开放等级上限",
+        "ordinary_growth_progression_required" => "继续升到13级前，请先完成现有入门流程；不会自动入派或授予技能。",
         "ordinary_growth_profile_unsupported" or "ordinary_growth_history_unknown" => "当前角色暂不支持普通升级",
         "ordinary_growth_save_pending" => "保存待确认",
         "ordinary_growth_movement_active" or "adventure_movement_active" => "请先停止行走",

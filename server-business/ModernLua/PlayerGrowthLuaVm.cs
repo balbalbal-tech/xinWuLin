@@ -67,14 +67,14 @@ internal sealed class PlayerGrowthLuaVm : IDisposable
     }
     internal static void RequireOrdinaryApi()
     {
-        try { if (Native.OrdinaryApiVersion() != 1) throw new InvalidOperationException("ordinary_growth_lua_api_version"); }
+        try { if (Native.OrdinaryApiVersion() != 1 || Native.OrdinaryExtendedApiVersion() != 2) throw new InvalidOperationException("ordinary_growth_lua_api_version"); }
         catch (Exception ex) when (ex is EntryPointNotFoundException or DllNotFoundException or BadImageFormatException)
         { throw new InvalidOperationException("ordinary_growth_lua_api_unavailable", ex); }
     }
     internal LuaResult InvokeOrdinaryLevelUp(long player, int targetLevel)
     {
-        if (player <= 0 || targetLevel is < 2 or > 12) throw new ArgumentOutOfRangeException(nameof(targetLevel));
-        return Protected(() => Native.RunOrdinaryLevelUp(_handle, player, targetLevel));
+        if (player <= 0 || targetLevel is < 2 or > 48) throw new ArgumentOutOfRangeException(nameof(targetLevel));
+        return Protected(() => targetLevel <= 12 ? Native.RunOrdinaryLevelUp(_handle, player, targetLevel) : Native.RunOrdinaryExtendedLevelUp(_handle, player, targetLevel));
     }
     internal LuaResult InvokeTimer(long player)
     {
@@ -105,6 +105,8 @@ internal sealed class PlayerGrowthLuaVm : IDisposable
     {
         private const string Library = "business_lua";
         [DllImport(Library, EntryPoint = "growth_lua_ordinary_api_version", CallingConvention = CallingConvention.Cdecl)] internal static extern int OrdinaryApiVersion();
+        [DllImport(Library, EntryPoint = "growth_lua_ordinary_extended_api_version", CallingConvention = CallingConvention.Cdecl)] internal static extern int OrdinaryExtendedApiVersion();
+        [DllImport(Library, EntryPoint = "growth_lua_run_ordinary_extended_level_up", CallingConvention = CallingConvention.Cdecl)] internal static extern int RunOrdinaryExtendedLevelUp(Handle handle, long player, int targetLevel);
         [DllImport(Library, EntryPoint = "growth_lua_run_ordinary_level_up", CallingConvention = CallingConvention.Cdecl)] internal static extern int RunOrdinaryLevelUp(Handle handle, long player, int targetLevel);
         [DllImport(Library, EntryPoint = "growth_lua_create", CallingConvention = CallingConvention.Cdecl)] internal static extern IntPtr Create(Callback callback, IntPtr context, nuint limit, int budget);
         [DllImport(Library, EntryPoint = "growth_lua_api_version", CallingConvention = CallingConvention.Cdecl)] internal static extern int ApiVersion();

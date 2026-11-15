@@ -529,7 +529,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         try
         {
             using var doc=JsonDocument.Parse(packet.Payload,new(){MaxDepth=16});CheckJson(doc.RootElement);
-            if(doc.RootElement.GetProperty("version").GetInt32()!=1)throw new InvalidDataException("unsupported_version");id=doc.RootElement.GetProperty("requestId").GetString()??"";
+            int wireVersion=doc.RootElement.GetProperty("version").GetInt32();
+            if(wireVersion!=1 && !(wireVersion==OrdinaryGrowthWire.ExtendedVersion && OrdinaryGrowthOpcode(packet.Opcode) && !p.MobileBootstrap))throw new InvalidDataException("unsupported_version");id=doc.RootElement.GetProperty("requestId").GetString()??"";
             if(id.Length is <1 or >64||id.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c is not('_' or '-' or '.')))throw new InvalidDataException("invalid_request_id");
             CaptureQuest283Rpc(p,packet,id,doc.RootElement);
             if(HandleRecoveryOnly(p,packet,id))return;

@@ -55,45 +55,55 @@ internal sealed class OrdinaryGrowthService
             throw new InvalidDataException("ordinary_growth_future_clock");
     }
     private long Now => time.GetUtcNow().ToUnixTimeMilliseconds();
-    internal OrdinaryGrowthState? View(OrdinaryGrowthCaller caller)
+    internal OrdinaryGrowthState? View(OrdinaryGrowthCaller caller, int maximumLevel = OrdinaryGrowthPolicy.LegacyMaximumLevel)
     {
         if (!Owner(caller, out var player, out var actor, out _) || actor.Potential is null) return null;
-        string code = Eligibility(player, actor);
+        string code = maximumLevel > OrdinaryGrowthPolicy.LegacyMaximumLevel && state.MobileMetricRecords.ContainsKey(caller.CharacterId)
+            ? "ordinary_growth_profile_unsupported" : Eligibility(player, actor, maximumLevel);
         if (code.Length == 0) code = authorize(caller, true) ?? "";
         if (code.Length == 0 && (!otherSaved() || !IsSaved)) code = "ordinary_growth_save_pending";
         if (timerErrors.TryGetValue(caller.CharacterId, out string? timerCode)) code = timerCode;
         var timer = player.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer;
         return new(caller.CharacterId, caller.Generation, actor.Revision, player.Revision, actor.Level,
-            player.Experience, actor.Potential.Value, actor.Level is >= 1 and < OrdinaryGrowthPolicy.MaximumLevel ? catalog.Threshold(actor.Level + 1) : null,
+            player.Experience, actor.Potential.Value, actor.Level >= 1 && actor.Level < maximumLevel ? catalog.Threshold(actor.Level + 1) : null,
             code.Length == 0, code, timer is { Completed: false }, timer?.DueUnixMs ?? 0);
     }
     internal OrdinaryGrowthResult Upgrade(OrdinaryGrowthCaller caller, OrdinaryGrowthRequest request)
     {
+        if (request.Version is not (1 or 2)) return Reject("unsupported_version");
         if (executing) return Reject("ordinary_growth_reentry");
         if (contractFailed) return Reject("ordinary_growth_commit_contract_failed", false);
         if (!Owner(caller, out var player, out var actor, out string code)) return Reject(code);
+        if (request.Version == 2 && state.MobileMetricRecords.ContainsKey(caller.CharacterId)) return Reject("ordinary_growth_profile_unsupported");
         if (!OrdinaryGrowthPolicy.RequestValid(request.RequestId) || request.Generation <= 0 || request.ExpectedActorRevision < 1 || request.ExpectedPlayerRevision < 1)
             return Reject("ordinary_growth_request_invalid");
         if (request.Generation != caller.Generation) return Reject("ordinary_growth_generation_stale");
         var prior = player.OrdinaryGrowth?.Receipts.SingleOrDefault(r => r.RequestId == request.RequestId);
+        if (prior is not null && request.Version == 1 && prior.TargetLevel > OrdinaryGrowthPolicy.LegacyMaximumLevel) return Reject("unsupported_version");
         if (prior is not null)
             return prior.Generation == request.Generation && prior.ExpectedActorRevision == request.ExpectedActorRevision && prior.ExpectedPlayerRevision == request.ExpectedPlayerRevision
                 ? new(true, IsSaved && otherSaved(), "", true) : Reject("ordinary_growth_request_id_conflict");
         if (!IsSaved || !otherSaved()) return Reject("ordinary_growth_save_pending", false);
         code = authorize(caller, true) ?? ""; if (code.Length != 0) return Reject(code);
         if (request.ExpectedActorRevision != actor.Revision || request.ExpectedPlayerRevision != player.Revision) return Reject("ordinary_growth_revision_stale");
-        code = Eligibility(player, actor); if (code.Length != 0) return Reject(code);
+        int maximumLevel = OrdinaryGrowthWire.MaximumLevel(request.Version);
+        code = Eligibility(player, actor, maximumLevel); if (code.Length != 0) return Reject(code);
+        if (request.Version == 1 && actor.Level >= OrdinaryGrowthPolicy.LegacyMaximumLevel) return Reject("ordinary_growth_level_cap");
         long now = Now;
         if (now < player.CreatedUtc.ToUnixTimeMilliseconds() || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - OrdinaryGrowthPolicy.TimerDelayMs)
             return Reject("ordinary_growth_clock_unsupported");
         return Transaction(caller, player, actor, () =>
         {
             if (request.ExpectedActorRevision != actor.Revision || request.ExpectedPlayerRevision != player.Revision) return "ordinary_growth_revision_stale";
-            return Eligibility(player, actor);
+            return Eligibility(player, actor, maximumLevel);
         }, (nextPlayer, nextActor) =>
         {
             int target = checked(nextActor.Level + 1);
             nextPlayer.OrdinaryGrowth ??= new();
+            // Version transition occurs only inside the same durable upgrade proposal.
+            // Existing receipt objects and their historical hashes remain unchanged.
+            if (target > OrdinaryGrowthPolicy.LegacyMaximumLevel)
+            { nextPlayer.OrdinaryGrowth.PolicyId = OrdinaryGrowthPolicy.ExtendedId; nextPlayer.OrdinaryGrowth.Version = 2; }
             var receipt = new StoredOrdinaryGrowthReceipt { RequestId = request.RequestId, Generation = caller.Generation,
                 ExpectedActorRevision = request.ExpectedActorRevision, ExpectedPlayerRevision = request.ExpectedPlayerRevision,
                 TargetLevel = target, Cost = catalog.Threshold(target), PotentialGain = catalog.Potential(target), AcceptedUnixMs = now,
@@ -190,7 +200,7 @@ internal sealed class OrdinaryGrowthService
         string? denied = authorize(caller, false); if (denied is not null) { code = denied; return false; }
         player = p; actor = a; code = ""; return true;
     }
-    private string Eligibility(StoredAdventurePlayer player, LearningActor actor)
+    private string Eligibility(StoredAdventurePlayer player, LearningActor actor, int maximumLevel)
     {
         if (!AdventureInitialPolicy.ProfileValid(player) || actor.Potential is null ||
             state.CombatSkills.ContainsKey(player.CharacterId) || (state.ActiveSkills.ContainsKey(player.CharacterId)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,player.CharacterId)) ||
@@ -200,7 +210,9 @@ internal sealed class OrdinaryGrowthService
         if (player.Hp <= 0 || actor.Travel is not { FightState: 0 }) return "ordinary_growth_actor_unavailable";
         if (player.Inventory.Equipment.ContainsKey(11)) return "ordinary_growth_book_unsupported";
         if (player.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is { Completed: false }) return "ordinary_growth_timer_pending";
-        if (actor.Level >= OrdinaryGrowthPolicy.MaximumLevel) return "ordinary_growth_level_cap";
+        if (actor.Level >= maximumLevel) return "ordinary_growth_level_cap";
+        // Do not strand a Route0 newcomer beyond the existing <=12 admission window.
+        if (actor.Level >= OrdinaryGrowthPolicy.LegacyMaximumLevel && player.OrdinaryProgression is null) return "ordinary_growth_progression_required";
         if (actor.Level < 1) return "ordinary_growth_history_unknown";
         if (player.Experience < catalog.Threshold(actor.Level + 1)) return "ordinary_growth_experience_insufficient";
         if (actor.Potential > int.MaxValue - catalog.Potential(actor.Level + 1)) return "ordinary_growth_potential_overflow";
@@ -218,8 +230,10 @@ internal sealed class OrdinaryGrowthService
         {
             var growth = player.OrdinaryGrowth; if (growth is null) continue;
             var actor = state.Gameplay.Actors[id];
-            if (growth.PolicyId != OrdinaryGrowthPolicy.Id || growth.Version != 1 || growth.SourceSha256 != OrdinaryGrowthPolicy.SourceSha256 ||
-                growth.ModuleSha256 != VerifiedPlayerGrowthEntry.ModuleSha256 || growth.Receipts is not { Count: >= 1 and <= 11 } || growth.Receipts.Any(r => r is null) ||
+            bool legacy = growth.PolicyId == OrdinaryGrowthPolicy.Id && growth.Version == 1;
+            bool extended = growth.PolicyId == OrdinaryGrowthPolicy.ExtendedId && growth.Version == 2;
+            if ((!legacy && !extended) || extended && player.OrdinaryProgression is null || growth.SourceSha256 != OrdinaryGrowthPolicy.SourceSha256 ||
+                growth.ModuleSha256 != VerifiedPlayerGrowthEntry.ModuleSha256 || growth.Receipts is null || growth.Receipts.Count < (legacy ? 1 : OrdinaryGrowthPolicy.LegacyMaximumLevel) || growth.Receipts.Count > (legacy ? OrdinaryGrowthPolicy.LegacyMaximumLevel - 1 : OrdinaryGrowthPolicy.MaximumLevel - 1) || growth.Receipts.Any(r => r is null) ||
                 state.CombatSkills.ContainsKey(id) || (state.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,id)) || !OrdinaryProgression.OrdinaryProgressionPolicy.GrowthProfileValid(player) ||
                 actor.Level != growth.Receipts.Count + 1 || actor.Potential != growth.Receipts.Sum(r => r.PotentialGain))
                 throw new InvalidDataException("ordinary_growth_schema");

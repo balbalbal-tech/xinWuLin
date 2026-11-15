@@ -6,6 +6,9 @@ namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
     private readonly OrdinaryGrowthService? _ordinaryGrowth;
+    private sealed class OrdinaryGrowthWirePeer { internal int Version = 1; }
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<Peer, OrdinaryGrowthWirePeer> _ordinaryGrowthWire = new();
+    private int OrdinaryGrowthPeerVersion(Peer peer) => !peer.MobileBootstrap && peer.Character is uint id && !_store.State.MobileMetricRecords.ContainsKey(id) && _ordinaryGrowthWire.TryGetValue(peer, out var value) ? value.Version : 1;
     internal OrdinaryGrowthService? OrdinaryGrowth => _ordinaryGrowth;
     private readonly Dictionary<uint, string> _ordinaryGrowthTimerNotices = [];
     private bool _ordinaryGrowthRetryRecoveryNotice;
@@ -38,16 +41,22 @@ public sealed partial class BusinessServer
     }
     private void HandleOrdinaryGrowth(Peer peer, Packet packet, string requestId)
     {
-        object request = packet.Opcode == OrdinaryGrowthOp.StateRequest ? Read<EmptyRequest>(packet) : Read<OrdinaryGrowthRequest>(packet);
+        Versioned request = packet.Opcode == OrdinaryGrowthOp.StateRequest ? Read<EmptyRequest>(packet) : Read<OrdinaryGrowthRequest>(packet);
+        int version = request.Version;
+        if (version is not (1 or 2) || peer.MobileBootstrap && version != 1) throw new InvalidDataException("unsupported_version");
+        int maximumLevel = OrdinaryGrowthWire.MaximumLevel(version);
         var caller = OrdinaryCaller(peer);
+        bool extendedOwner = caller is not null && !_store.State.MobileMetricRecords.ContainsKey(caller.CharacterId);
+        if (version == 2 && extendedOwner) _ordinaryGrowthWire.GetValue(peer, _ => new()).Version = 2;
         OrdinaryGrowthResult result;
         if (_ordinaryGrowth is null) result = new(false, AllBusinessSaved, "ordinary_growth_not_enabled");
         else if (caller is null) result = new(false, AllBusinessSaved, "ordinary_growth_owner_required");
+        else if (version == 2 && !extendedOwner) result = new(false, AllBusinessSaved, "ordinary_growth_profile_unsupported");
         else if (request is OrdinaryGrowthRequest upgrade) result = _ordinaryGrowth.Upgrade(caller, upgrade);
-        else result = new(_ordinaryGrowth.View(caller) is not null, AllBusinessSaved, "");
-        Send(peer, OrdinaryGrowthOp.Reply, new OrdinaryGrowthReply { RequestId = requestId, RequestOpcode = packet.Opcode,
+        else result = new(_ordinaryGrowth.View(caller, maximumLevel) is not null, AllBusinessSaved, "");
+        Send(peer, OrdinaryGrowthOp.Reply, new OrdinaryGrowthReply { Version = version, RequestId = requestId, RequestOpcode = packet.Opcode,
             Accepted = result.Accepted, Saved = result.Saved && AllBusinessSaved, WasReplay = result.WasReplay, Code = result.Code,
-            State = caller is null ? null : _ordinaryGrowth?.View(caller) });
+            State = caller is null ? null : _ordinaryGrowth?.View(caller, maximumLevel) });
         if (packet.Opcode == OrdinaryGrowthOp.Upgrade && result.Accepted && !result.WasReplay)
         {
             InvalidateStarterSessions(peer);
@@ -68,7 +77,7 @@ public sealed partial class BusinessServer
         var original = WireJson.Decode<OrdinaryGrowthReply>(frame.AsSpan(4));
         if (packet.Opcode == OrdinaryGrowthOp.Upgrade && original.Accepted)
         { HandleOrdinaryGrowth(peer, packet, requestId); return true; }
-        Send(peer, OrdinaryGrowthOp.Reply, original with { WasReplay = true, Saved = AllBusinessSaved, State = _ordinaryGrowth?.View(caller) });
+        Send(peer, OrdinaryGrowthOp.Reply, original with { WasReplay = true, Saved = AllBusinessSaved, State = _ordinaryGrowth?.View(caller, OrdinaryGrowthWire.MaximumLevel(original.Version)) });
         return true;
     }
     private void PublishOrdinaryGrowthChanged(Peer peer)
@@ -76,8 +85,9 @@ public sealed partial class BusinessServer
         var caller = OrdinaryCaller(peer);
         if (_ordinaryGrowth is null || caller is null || OrdinaryGrowthAdmission(caller, false) is not null) return;
         var capture = peer.Capture; peer.Capture = null;
-        try { Send(peer, OrdinaryGrowthOp.Changed, new OrdinaryGrowthReply { RequestOpcode = OrdinaryGrowthOp.Changed,
-            Accepted = true, Saved = AllBusinessSaved, State = _ordinaryGrowth.View(caller) }); }
+        int version = OrdinaryGrowthPeerVersion(peer);
+        try { Send(peer, OrdinaryGrowthOp.Changed, new OrdinaryGrowthReply { Version = version, RequestOpcode = OrdinaryGrowthOp.Changed,
+            Accepted = true, Saved = AllBusinessSaved, State = _ordinaryGrowth.View(caller, OrdinaryGrowthWire.MaximumLevel(version)) }); }
         finally { peer.Capture = capture; }
     }
     private void TickOrdinaryGrowth()
