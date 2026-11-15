@@ -109,7 +109,8 @@ public partial class GameUi
     }
     public void ShowOrdinaryStorage(OrdinaryStorageState? state,bool busy,bool fresh,string notice)
     {
-        if(!ReferenceEquals(_storageUiState,state)||busy||!fresh)ResetStorageSearch();
+        ObserveStorageSearchOwner(state);
+        if(!ReferenceEquals(_storageUiState,state)||busy||!fresh)_storageSearchIndex=0;
         bool rebind=!ReferenceEquals(_storageUiState,state)||_storageRenderedPage!=_storageBagPage;
         if(rebind){_storageRenderEpoch++;_storageRenderedPage=_storageBagPage;}
         if(rebind||busy||!fresh)ClearStorageSelection();

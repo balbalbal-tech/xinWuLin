@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Shared;
 namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
@@ -6,6 +7,7 @@ public partial class GameUi
     private Button? _storageSearchNext;
     private int _storageSearchIndex;
     private bool _storageSearchResetting;
+    private (uint Character,int Generation)? _storageSearchOwner;
     private void BindStorageSearch(SourcePrefabView panel)
     {
         if(_storageSelectionPanel is not{} inline)return;
@@ -24,14 +26,24 @@ public partial class GameUi
             _storageSelection=OrdinaryStorageSelection.Capture(state,chosen.Item,chosen.Deposit,_storageBagPage,_storageRenderEpoch);
             ShowOrdinaryStorage(state,false,true,_storageUiNotice);
             // Local selection only. Enter in this input never invokes transfer.
-            input.GrabFocus();
+            if(StorageSelectionPanelCurrent(panel)&&ReferenceEquals(input,_storageSearchInput)&&
+                GodotObject.IsInstanceValid(input)&&!input.IsQueuedForDeletion()&&
+                ReferenceEquals(state,_storageUiState)&&!_storageUiBusy&&_storageUiFresh)input.GrabFocus();
         }
         next.Pressed+=Locate;input.TextSubmitted+=_=>Locate();
         RefreshStorageSearch();
     }
+    // Null/temporarily stale replies do not establish a different owner. Locate stays gated.
+    private void ObserveStorageSearchOwner(OrdinaryStorageState? state)
+    {
+        if(state is not {CharacterId:>0,Generation:>0})return;
+        var owner=(state.CharacterId,state.Generation);
+        if(_storageSearchOwner is {} prior&&prior!=owner)ResetStorageSearch();
+        _storageSearchOwner=owner;
+    }
     private void ResetStorageSearch()
     {
-        _storageSearchIndex=0;_storageSearchResetting=true;
+        _storageSearchOwner=null;_storageSearchIndex=0;_storageSearchResetting=true;
         try{if(_storageSearchInput is{} input&&GodotObject.IsInstanceValid(input)&&!input.IsQueuedForDeletion())input.Text="";}
         finally{_storageSearchResetting=false;}
     }
