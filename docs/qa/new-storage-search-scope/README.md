@@ -1,0 +1,9 @@
+# NEW scoped ordinary-storage search
+
+Two client sources only. `bag:` / `行囊:` searches current depositable bag items; `box:` / `仓库:` searches current stored items. ASCII prefixes are case-insensitive. A prefix alone lists that scope; a following name or `#instanceId` narrows it. No prefix preserves the existing combined search. Invalid IDs and duplicate instance identities remain excluded.
+
+Locating a result explicitly retires old arrangement targets and selects only the existing transfer preview. No request, transfer, disposal, item grant or permission is triggered by search or Enter. A separate confirmation remains necessary. The search retains both search and arrangement gesture guards, expected page/render epoch and exact current state/selection references across synchronous redraws. Source review checked that the normal own redraw does not invalidate itself, while a newer selection followed by cancellation cannot revive an older callback. Binding is detached before publishing/adding controls; cleanup acts only on the captured controls.
+
+Actual full Client type compile: started 2026-11-15T06:12:11.953097+00:00, elapsed 63.155s, exit 0, no timeout, 1673 sources / 1845 pins. Input SHA256 `c65467c7c5bbeb3459598217a65b388d29bc8b0bcb6a69332b87e97aecabeb40`; all inputs unchanged, process group empty. Output SHA256 `a8b2d65a897ceeb3f666c16f07598e419bf7f9d93d3360e2fd826262d3962a11`. No warnings/errors; twelve existing informational diagnostics. Output was not executed. Exact two-source hashes match the successful compiler pins. Base is the complete published witnessed-empty-cell Client graph at main 9f2cc2be; no unrelated candidate source is included.
+
+No native UI, application, network or Store execution was performed. This evidence is source review and full type compilation, not a played search/transfer acceptance test. No extra synthetic fixture was added.
