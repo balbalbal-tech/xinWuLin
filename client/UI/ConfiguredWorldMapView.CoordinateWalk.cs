@@ -83,10 +83,18 @@ public partial class ConfiguredWorldMapView
         };
         useCurrent.Pressed+=()=>
         {
-            if(!CurrentControls()||!WorldMapCoordinateDraft.TryCurrent(_state.CurrentMapId,_state.X,_state.Z,projection,out string x,out string z))return;
+            bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&
+                c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c);
+            bool CurrentFill()=>CurrentControls()&&ReferenceEquals(catalog,_state.Catalog)&&Live(row)&&
+                Live(useCurrent)&&!useCurrent.Disabled&&ReferenceEquals(useCurrent.GetParent(),row)&&
+                Live(xInput)&&Live(zInput)&&Live(hint)&&ReferenceEquals(_coordinateX,xInput)&&ReferenceEquals(_coordinateZ,zInput);
+            if(!CurrentFill()||!WorldMapCoordinateDraft.TryCurrent(_state.CurrentMapId,_state.X,_state.Z,projection,out string x,out string z))return;
             armed=null;
             _coordinateXDraft=x;_coordinateZDraft=z;
-            xInput.Text=x;zInput.Text=z;
+            xInput.Text=x;
+            if(!CurrentFill())return; // TextChanged can synchronously retire or replace these controls.
+            zInput.Text=z;
+            if(!CurrentFill())return;
             Refresh();
         };
         submit.ButtonDown+=()=>armed=CurrentControls()&&!submit.Disabled&&!_coordinateDoubleDown?_pointLocationGeneration:null;
