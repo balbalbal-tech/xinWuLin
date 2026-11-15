@@ -57,10 +57,23 @@ public partial class GameUi
         if (_hudSelfMarker is not { } marker || !GodotObject.IsInstanceValid(marker)) return;
         if (movement.GsMap != 100 || movement.ClientMap != 10025)
         {
-            marker.Visible = false;
-            if (_hudMinimapTexture is { } hidden && GodotObject.IsInstanceValid(hidden)) { hidden.Visible = false; if (hidden.GetParent() is Control map) map.Visible = false; }
-            if (_hudTaskName is { } title) title.Text = "少林";
-            if (_hudTaskDetail is { } detail) detail.Text = "后续任务尚未开放\n净圆：返回本次出发地（NEW）";
+            long render = _hudHistoryEpoch; var title = _hudTaskName; var detail = _hudTaskDetail;
+            bool Current() => Page == "adventure" && render == _hudHistoryEpoch && actor.CharacterId == _hudActor && actor.Generation == _hudGeneration &&
+                ReferenceEquals(title, _hudTaskName) && ReferenceEquals(detail, _hudTaskDetail);
+            marker.Visible = false; if (!Current()) return;
+            if (_hudMinimapTexture is { } hidden && GodotObject.IsInstanceValid(hidden))
+            {
+                hidden.Visible = false; if (!Current() || !GodotObject.IsInstanceValid(hidden)) return;
+                if (hidden.GetParent() is Control map) { map.Visible = false; if (!Current()) return; }
+            }
+            string mapName = AdventureMapProfiles.Find(movement.GsMap, movement.ClientMap)?.Name ?? "当前地图（GS " + movement.GsMap + "）";
+            string notice = (movement.GsMap, movement.ClientMap) == (204, 10007)
+                ? "后继流程依赖开关与现场交互。\n请与可交互人物明确交谈；HUD不判断接取或提交资格。"
+                : "此地图不显示泉州任务追踪。\n本提示不代表任务未开放或当前可接取。";
+            AdventureHudTaskText = mapName + "\n" + notice;
+            if (title is not null && GodotObject.IsInstanceValid(title)) { title.Text = mapName; if (!Current()) return; }
+            if (detail is not null && GodotObject.IsInstanceValid(detail))
+            { detail.Text = notice; if (!Current() || !GodotObject.IsInstanceValid(detail)) return; detail.TooltipText = AdventureHudTaskText; }
             return;
         }
         double u = (movement.Position.X - .25587499141693115) / (153.86099243164062 - .25587499141693115);
