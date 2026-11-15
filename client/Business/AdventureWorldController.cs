@@ -93,9 +93,27 @@ public partial class BusinessMain
         StarterStoryMovementObserved(); Quest283MovementObserved();
         StarterTrainingMovementObserved(); NoviceHuntingMovementObserved(); OrdinaryCombatMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.ApplyWorld(world);
-        // Observe only the still-current admitted world; this callback is last.
+        // Recheck the current admitted world before each subsequent UI projection.
         if (npcMinimapEpoch == _adventureEpoch && ReferenceEquals(world, _adventureWorld))
             _ui.ObserveOrdinaryNpcMinimap(world);
+        if(npcMinimapEpoch==_adventureEpoch&&ReferenceEquals(world,_adventureWorld))RefreshJournalWorldContacts(world);
+    }
+    private void RefreshJournalWorldContacts(AdventureWorldState world)
+    {
+        var reply=_starterStoryReply;var movement=_adventureMovement;var transport=_connection;
+        long epoch=_starterStoryEpoch,connection=_connectionGeneration,authentication=_authenticationGeneration;
+        bool Current()=>ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&
+            epoch==_starterStoryEpoch&&ReferenceEquals(reply,_starterStoryReply)&&ReferenceEquals(world,_adventureWorld)&&
+            ReferenceEquals(movement,_adventureMovement)&&LegacyGameplayEnabled&&_authenticated&&!_leaving&&_inAdventure&&
+            !TravelGeometrySuppressed&&_starterStoryView=="journal"&&_pendingStarterStory is null&&
+            reply is{Saved:true,State:{} state}&&world.Saved&&movement is{Saved:true,Moving:false}&&
+            state.CharacterId==_selected&&state.Generation==_cachedBusinessState?.Generation&&
+            world.CharacterId==state.CharacterId&&world.CharacterGeneration==state.Generation&&world.Self.Revision==state.Revision&&
+            movement.CharacterId==state.CharacterId&&movement.CharacterGeneration==state.Generation&&
+            world.Movement is{} own&&own.Session==movement.Session&&AdventureMapProfiles.Same(own,movement)&&
+            own.PositionRevision==movement.PositionRevision&&own.Position==movement.Position&&movement.GsMap==100&&
+            _ui.Page=="adventure";
+        if(Current())_ui.RefreshTaskJournalContacts(reply!.State!,world.Npcs,Current);
     }
     private void AdventureWorldActionFailure(ActionResult result)
     {

@@ -31,11 +31,15 @@ public partial class GameUi
     public int TaskJournalHistoryRowCount { get; private set; }
     public int TaskJournalVisibleRowCount { get; private set; }
     public int TaskJournalVisibleHistoryRowCount { get; private set; }
+    private Action<StarterStoryState,IReadOnlyList<AdventureVisibleNpc>,Func<bool>>? _journalContactRefresh;
+    public void RefreshTaskJournalContacts(StarterStoryState state,IReadOnlyList<AdventureVisibleNpc> npcs,Func<bool> current)
+    { if(current())_journalContactRefresh?.Invoke(state,npcs,current); }
     private Button? _journalNavigateButton;
     private Action? _journalNavigateAction, _journalStatusLayoutAction;
     private Label? _journalStatusLabel;
     private bool RetireJournalNavigation(long epoch)
     {
+        _journalContactRefresh=null;
         RetireJournalRowKeys();
         var button = _journalNavigateButton; var action = _journalNavigateAction;
         var label = _journalStatusLabel; var layout = _journalStatusLayoutAction;
@@ -293,12 +297,45 @@ public partial class GameUi
                         // rendered status label, never the whole details panel.
                         void FitStatusHitbox()
                         {
-                            if (!GodotObject.IsInstanceValid(navigate) || navigate.IsQueuedForDeletion()) return;
-                            navigate.Position = status.Position; navigate.Size = status.Size;
+                            if (!NavigationCurrent()||!GodotObject.IsInstanceValid(status)||status.IsQueuedForDeletion()) return;
+                            navigate.Position = status.Position;
+                            if(!NavigationCurrent()||!GodotObject.IsInstanceValid(status)||status.IsQueuedForDeletion())return;
+                            navigate.Size = status.Size;
                         }
                         _journalStatusLabel = status; _journalStatusLayoutAction = FitStatusHitbox;
                         status.ItemRectChanged += FitStatusHitbox; FitStatusHitbox();
                     }
+                    if(!NavigationCurrent())return;
+                    string contactDetail=TaskJournalModel.Detail(selected,npcs);
+                    long contactUpdate=0;
+                    // Keep the current controls, selection, filters and scroll regions.
+                    // This callback projects admitted NPC values, never task eligibility.
+                    _journalContactRefresh=(shown,freshNpcs,sourceCurrent)=>{
+                        long update=++contactUpdate;
+                        bool Current()=>sourceCurrent()&&NavigationCurrent()&&update==contactUpdate&&
+                            ReferenceEquals(shown,state)&&Page=="adventure"&&!_starterBusy&&
+                            _journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&
+                            _journalHistoryRevision==state.Revision&&_journalHistorySelected==0&&_journalSelected==selected.TaskId&&
+                            GodotObject.IsInstanceValid(p)&&!p.IsQueuedForDeletion()&&p.IsInsideTree()&&p.IsVisibleInTree();
+                        if(!Current())return;
+                        var next=TaskJournalModel.Contact(selected,freshNpcs);
+                        string detail=TaskJournalModel.Detail(selected,freshNpcs);
+                        bool changed=detail!=contactDetail||next?.Key!=shownContact?.Key||next?.CanContact!=shownContact?.CanContact;
+                        npcs=freshNpcs; // Existing later row/filter actions now project the same confirmed contacts.
+                        if(!changed)return;
+                        var scroll=SourcePrefabView.Descendants(p).OfType<SourceScrollRegion>().FirstOrDefault(x=>x.Name=="TaskJournalDetailScroll");
+                        float offset=scroll?.Offset??0;
+                        shownContact=next;talk=next?.CanContact==true;contactDetail=detail;
+                        p.SetText("$questStatus",detail);if(!Current())return;
+                        navigate.Disabled=!TaskJournalModel.UsesPracticeTargets(selected)&&next is null;if(!Current())return;
+                        navigate.FocusMode=navigate.Disabled?Control.FocusModeEnum.None:Control.FocusModeEnum.All;if(!Current())return;
+                        navigate.TooltipText=TaskJournalModel.UsesPracticeTargets(selected)?"前往尚未击倒的木桩；只走路，不会自动攻击":
+                            talk?"与当前身旁的任务人物交谈（不自动接取或提交）":"前往当前泉州场景中的任务人物";
+                        if(!Current())return;
+                        if(p.Object("$questInfo") is{} info)p.ReflowSourceTable(info);
+                        if(!Current())return;
+                        if(scroll is not null&&GodotObject.IsInstanceValid(scroll)&&!scroll.IsQueuedForDeletion()&&p.IsAncestorOf(scroll))scroll.SetOffset(offset);
+                    };
                 }
             }
             else
