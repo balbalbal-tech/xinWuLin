@@ -203,6 +203,8 @@ public partial class GameUi
         _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
         string targetText=target is null?"当前目标不可用":$"{(target.RabbitTarget is not null?"小白兔":"练习目标")} {target.Hp}/{target.MaxHp}";
+        // Confirmed selected-target snapshot only; no inferred duration or event replay.
+        if(selected&&target is {Lifecycle:"alive",Hp:>0,FetterCount:>0})targetText+=" · 束缚（上次确认）";
         string capacity=OrdinaryCastCapacityText(state);
         OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳{state.SkillLevel}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice+"\n"+capacity;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
