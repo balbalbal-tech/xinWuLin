@@ -14,6 +14,25 @@ public partial class GameUi
     private bool _ordinaryPracticeBusy;
     private long _ordinaryPracticeUiEpoch;
 
+    // Presentation of the last server snapshot only, never an eligibility calculation.
+    private static string OrdinaryPracticeReason(string code)=>code switch
+    {
+        "ordinary_practice_growth_pending"=>"成长流程尚在处理中",
+        "ordinary_practice_craft_pending"=>"制作流程尚在处理中",
+        "ordinary_practice_rest_pending"=>"休息流程尚在处理中",
+        "ordinary_practice_owner_domain"=>"当前角色状态不属于此普通练功范围",
+        "ordinary_practice_original_incomplete"=>"尚未确认任务279已交付且原十只兔子全部击倒",
+        "ordinary_practice_location"=>"需要角色存活并位于泉州",
+        "active_cast_pending"=>"技能施放尚在处理中",
+        "ordinary_practice_clock"=>"服务器时间尚未满足已有记录的顺序要求",
+        "rabbit_target_stale"=>"轮次状态已变化，需要等待重新同步",
+        "ordinary_practice_round_wait"=>"本轮尚未结束，或轮间等待尚未完成",
+        "ordinary_practice_record_limit"=>"已达到本练功流程的保存轮数上限",
+        "ordinary_practice_revision_reserved"=>"剩余保存版本额度不足以保留完整一轮",
+        ""=>"未提供具体原因",
+        _=>"未识别原因（诊断："+code+"）"
+    };
+
     public void ResetOrdinaryPracticeUi()
     {
         ++_ordinaryPracticeUiEpoch;
@@ -70,7 +89,7 @@ public partial class GameUi
         int alive=state.Targets.Count(t=>t.Hp>0);
         string round=p.Generation<=1?"尚未开始NEW练功":$"练功轮次 {p.Generation-1}";
         label.Text=$"NEW · 普通练功（仅基本击打）\n{round} · 当前存活 {alive}/{state.Targets.Count}\n本轮已确认击倒 {p.CompletedLives} · 规则每生命100经验\n"+
-            (busy?"请求处理中":p.CanBegin?"服务器上次确认可开始；点击时仍会复核":$"尚不可开始：{p.Code}")+"\n"+notice;
+            (busy?"请求处理中":p.CanBegin?"服务器上次确认可开始；点击时仍会复核":$"上次确认未允许开始：{OrdinaryPracticeReason(p.Code)}")+"\n"+notice;
         if(!Current())return;
         label.TooltipText=label.Text;
         if(!Current())return;
