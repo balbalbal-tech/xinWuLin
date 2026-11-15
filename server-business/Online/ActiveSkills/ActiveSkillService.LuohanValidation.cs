@@ -32,6 +32,7 @@ internal sealed partial class ActiveSkillService
         var w=s.Whole!;ValidateWholeProfile(w.Profile);var q=w.Profile;bool ordinary=s.OrdinaryTraining is not null;
         if(ordinary)ValidateOrdinaryOwnerHeader(state,id,s);
         OrdinaryDummyRenewalPolicy.ValidateShape(state,id,s);int renewals=OrdinaryDummyRenewalPolicy.Count(s);
+        OrdinaryEarlyGasRecoveryPolicy.ValidateShape(state,id,s.EarlyGasRecovery);
         OrdinaryGasRecoveryPolicy.ValidateShape(state,id,s.GasRecoveries);int recoveries=OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Count;
         RequireWhole(w.InitialByteSeed<=0xffffff&&w.ByteSeed<=0xffffff,"byte_seed_domain");
         RequireWhole(s.CharacterId==id&&(ordinary||s.Policy==LuohanWholePolicy.Id&&s.Provenance==LuohanWholePolicy.Provenance)&&
@@ -40,7 +41,7 @@ internal sealed partial class ActiveSkillService
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;bool mixed=p.NoviceHunting?.Combat is not null;
         if(mixed)LiveRabbitPolicy.ValidateOwner(state,id);
         RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
-            s.Revision<=(s.SecondLesson is null?3:4)+(s.Ordinary35Upgrade is null?0:1)+(s.Ordinary36Upgrade is null?0:1)+16*s.LastCastSequence+renewals+recoveries&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
+            s.Revision<=(s.SecondLesson is null?3:4)+(s.Ordinary35Upgrade is null?0:1)+(s.Ordinary36Upgrade is null?0:1)+16*s.LastCastSequence+renewals+recoveries+(s.EarlyGasRecovery is null?0:1)&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
             (ordinary?OrdinaryCombat.SecondCombatLessonPolicy.OwnershipValid(s):s.SecondLesson is null&&s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
             s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:>=1 and <=7,EffectiveLevel:>=1 and <=7}&&
             p.CombatResources is{MaxGas:10}&&p.CombatResources.Policy==s.Policy&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&
@@ -170,6 +171,7 @@ internal sealed partial class ActiveSkillService
                 if(hp==0&&cast.Events.LastOrDefault(e=>e.Kind=="Death") is{} death)practiceDeathTime=death.ServerTimeMs;
             }
             OrdinaryDummyRenewalPolicy.Advance(s,sequence,ref practiceGeneration,ref practiceHp,practiceDeathTime);
+            OrdinaryEarlyGasRecoveryPolicy.Advance(s.EarlyGasRecovery,s.GasRecoveries,sequence,w.Casts.Take(checked((int)sequence)).Max(c=>c.CompletedMs),ref gas);
             OrdinaryGasRecoveryPolicy.Advance(s.GasRecoveries,sequence,w.Casts.Take(checked((int)sequence)).Max(c=>c.CompletedMs),ref gas);
         }
         RequireWhole(t!.Generation==practiceGeneration&&t.Hp==(w.ExternalTargetDeath?0:practiceHp)&&p.CombatResources!.Gas==gas&&w.ProbabilitySeed==probability&&w.ByteSeed==bytes&&

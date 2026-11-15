@@ -74,6 +74,7 @@ internal sealed partial class ActiveSkillService
             Hp=p?.Hp??0,MaxHp=p?.MaxHp??0,Gas=p?.CombatResources?.Gas,MaxGas=p?.CombatResources?.MaxGas,
             SkillId=s is null?0:35,SkillLevel=s?.Learned.GetValueOrDefault(35)?.EffectiveLevel??0,
             LearnedSkills=s?.SecondLesson is null?null:s.Learned.Values.OrderBy(x=>x.Id).ToArray(),
+            EarlyGasRecovery=s?.EarlyGasRecovery is{} early?new OrdinaryEarlyGasRecoveryView(early.Intent,early.AcceptedUnixMs,early.GasBefore,early.GasAfter):null,
             GasRecoveries=s?.GasRecoveries is null?null:OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Select(r=>new OrdinaryGasRecoveryView(r.Intent.CastSequenceCut,r.AcceptedUnixMs,r.Intent.ExpectedActorRevision,r.Intent.ExpectedPlayerRevision,r.Intent.ExpectedCombatRevision,r.GasBefore,r.GasAfter)).ToArray(),
             DummyRenewals=s?.DummyRenewals is null?null:OrdinaryDummyRenewalPolicy.Receipts(s).Select(r=>new OrdinaryDummyRenewalView(r.Intent.TargetGeneration+1,r.Intent.CastSequenceCut,r.AcceptedUnixMs,r.Intent.ExpectedActorRevision,r.Intent.ExpectedPlayerRevision,r.Intent.ExpectedCombatRevision)).ToArray(),
             CasterPosition=p is null?new():FactionTravel.AdventureMapCatalog.Project(rangeContext?.Position??p.Position),NextCastSequence=(s?.LastCastSequence??0)+1,

@@ -42,7 +42,7 @@ public partial class BusinessMain : Node
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeAdventure(); InitializeFactionTravel(); InitializeQuest283();
-        InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage(); InitializeOrdinarySparring(); InitializeOrdinaryBandageUse(); InitializeOrdinaryBandagePocketDiscard(); InitializeOrdinaryMapChat(); InitializeOrdinaryRetaliation(); InitializeOrdinaryLethalTraining();
+        InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage(); InitializeOrdinarySparring(); InitializeOrdinaryBandageUse(); InitializeOrdinaryBandagePocketDiscard(); InitializeOrdinaryMapChat(); InitializeOrdinaryRetaliation(); InitializeOrdinaryLethalTraining(); InitializeOrdinaryEarlyGas();
         _ui.OrdinaryPracticeBeginRequested+=BeginOrdinaryPractice;
         _ui.OrdinaryPracticeV2BeginRequested+=BeginOrdinaryPracticeV2;
         _ui.OrdinaryPracticeGrantRequested+=ClaimOrdinaryPracticeGrant;
@@ -106,6 +106,7 @@ public partial class BusinessMain : Node
     {
         if (!LegacyGameplayEnabled) return; // Mobile control writes belong only to its facade.
         if (!_connection.Connected) { ConnectionLost(); return; }
+        if (opcode is >= OrdinaryEarlyGasOp.Read and <= OrdinaryEarlyGasOp.Reply) return; // Dedicated exact typed pending.
         if (opcode is >= OrdinaryLethalTrainingOp.Read and <= OrdinaryLethalTrainingOp.Check) return; // Dedicated exact typed pending.
         if (opcode is >= OrdinaryRetaliationOp.Read and <= OrdinaryRetaliationOp.Check) return; // Dedicated exact typed pending.
         if (IsCombatTestRequest(opcode)) return; // Dedicated immutable request owner.
@@ -269,6 +270,7 @@ public partial class BusinessMain : Node
         RetireOrdinaryMapChat();if(!Current())return;
         RetireOrdinaryRetaliation();if(!Current())return;
         RetireOrdinaryLethalTraining();if(!Current())return;
+        RetireOrdinaryEarlyGas();if(!Current())return;
         RetireWanted();if(!Current())return;
         RetireTraining(clearBusinessState:true);if(!Current())return;
         _station?.Clear(false);if(!Current())return;_stationClick.Cancel();
@@ -286,6 +288,7 @@ public partial class BusinessMain : Node
         if (!ProcessOrdinaryMapChat()) return;
         if (!ProcessOrdinaryRetaliation()) return;
         if (!ProcessOrdinaryLethalTraining()) return;
+        if (!ProcessOrdinaryEarlyGas()) return;
         var connection = _connection; long generation = _connectionGeneration;
         var received = ConnectionReceiveDispatcher.Drain(connection,
             () => ReferenceEquals(connection, _connection) && generation == _connectionGeneration,
@@ -311,6 +314,7 @@ public partial class BusinessMain : Node
         if (HandleBusinessColdReload(packet)) return;
         if (HandleOrdinaryRetaliation(packet)) return;
         if (HandleOrdinaryLethalTraining(packet)) return;
+        if (HandleOrdinaryEarlyGas(packet)) return;
         if (HandleOrdinaryMapChat(packet)) return;
         if (HandleConnectionKeepalive(packet)) return;
         if (HandleQuest283ConnectionFailure(packet)) return;
@@ -533,7 +537,7 @@ public partial class BusinessMain : Node
         }
     }
     public override void _Input(InputEvent e)
-    { if (MobileBootstrapEnabled) { ObserveMobileNpcInput(e); return; } if (!LegacyGameplayEnabled) return; if(OrdinaryMapChatCapturesInput()||OrdinaryLethalActionBlocked)return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
+    { if (MobileBootstrapEnabled) { ObserveMobileNpcInput(e); return; } if (!LegacyGameplayEnabled) return; if(OrdinaryMapChatCapturesInput()||_ui.OrdinaryEarlyGasOpen||OrdinaryEarlyGasActionBlocked||OrdinaryLethalActionBlocked)return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
     public override void _UnhandledInput(InputEvent e)
     {
         if (_configuredWorldEntry || _worldProfileRejected) return;
@@ -550,7 +554,8 @@ public partial class BusinessMain : Node
             GetViewport().SetInputAsHandled(); return;
         }
         if(OrdinaryMapChatUnhandledInput(e))return;
-        if(OrdinaryLethalActionBlocked)
+        if(_ui.HandleOrdinaryEarlyGasInput(e)){GetViewport().SetInputAsHandled();return;}
+        if(OrdinaryLethalActionBlocked||OrdinaryEarlyGasActionBlocked||_ui.OrdinaryEarlyGasOpen)
         {
             // GUI gets first refusal. Block combat/target input, not explicit stop,
             // leaving or locally closing a panel. Receipt handlers are unaffected.
@@ -571,5 +576,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { if (_configuredWorldEntry) return; if (_configuredWorldEntry || _worldProfileRejected) return; if (MobileBootstrapEnabled) { _mobileExiting = true; MobileRetireConnection(); return; } CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); RetireOrdinaryMapChat(); RetireOrdinaryRetaliation(); RetireOrdinaryLethalTraining(); }
+    public override void _ExitTree() { if (_configuredWorldEntry) return; if (_configuredWorldEntry || _worldProfileRejected) return; if (MobileBootstrapEnabled) { _mobileExiting = true; MobileRetireConnection(); return; } CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); RetireOrdinaryMapChat(); RetireOrdinaryRetaliation(); RetireOrdinaryLethalTraining(); RetireOrdinaryEarlyGas(); }
 }

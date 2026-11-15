@@ -61,6 +61,7 @@ public sealed record ActiveSkillState:Versioned
 
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<OrdinaryDummyRenewalView>? DummyRenewals{get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<OrdinaryGasRecoveryView>? GasRecoveries{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OrdinaryEarlyGasRecoveryView? EarlyGasRecovery{get;init;}
     // Absent retains the v1 singleton SkillId/SkillLevel contract.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public IReadOnlyList<CombatLearnedSkill>? LearnedSkills{get;init;}
     public string MovementSession{get;init;}="";

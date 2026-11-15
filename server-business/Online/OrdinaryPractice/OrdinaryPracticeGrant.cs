@@ -132,6 +132,9 @@ internal static class OrdinaryPracticeGrantPolicy
             Need(before?r.Intent.ExpectedCombatRevision<g.ExpectedCombatRevision&&r.Intent.ExpectedActorRevision<g.ExpectedActorRevision&&r.AcceptedUnixMs<=g.AcceptedUnixMs:
                 r.Intent.ExpectedCombatRevision>=g.ExpectedCombatRevision&&r.Intent.ExpectedActorRevision>g.ExpectedActorRevision&&r.AcceptedUnixMs>=g.AcceptedUnixMs);
         }
+        if(owner.EarlyGasRecovery is{} early)
+            Need(early.Intent.ExpectedPlayerRevision<g.ExpectedPlayerRevision&&early.Intent.ExpectedActorRevision<g.ExpectedActorRevision&&
+                early.Intent.ExpectedCombatRevision<g.ExpectedCombatRevision&&early.AcceptedUnixMs<=g.AcceptedUnixMs);
     }
     internal static void RequirePrefix(StoredAdventurePlayer current,StoredAdventurePlayer previous,long actorCut,long time)
     {

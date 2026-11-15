@@ -181,6 +181,9 @@ public sealed partial class BusinessServer
         if(!_travelSelections.TryGetValue(peer.Id,out var selection)||!selection.Enabled)return true;
         if(CombatTestOpcode(op)||TravelOpcode(op)||Quest283Opcode(op)||Quest293Opcode(op)||Quest294Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
         if(!selection.Ready)return false;
+        if(op is OrdinaryEarlyGasOp.Read or OrdinaryEarlyGasOp.Check)
+            return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
+        if(op==OrdinaryEarlyGasOp.Recover)return _store.State.AdventurePlayers[id].Position.Map==100;
         if(OrdinaryBandagePocketDiscardOpcode(op))return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;
         if(op is OrdinaryRetaliationOp.Read or OrdinaryRetaliationOp.Start or OrdinaryRetaliationOp.Pause or OrdinaryRetaliationOp.Resume or OrdinaryRetaliationOp.Close or OrdinaryRetaliationOp.Check)
             return _store.State.AdventurePlayers[id].Position.Map is 100 or 204;

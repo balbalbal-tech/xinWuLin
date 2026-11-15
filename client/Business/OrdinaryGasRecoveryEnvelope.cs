@@ -21,13 +21,14 @@ internal static class OrdinaryGasRecoveryEnvelope
     }
     internal static bool Follows(ActiveSkillState current,ActiveSkillState previous)
     {
+        if(!OrdinaryEarlyGasCreditEnvelope.Follows(current,previous))return false;
         var before=previous.GasRecoveries??[];var after=current.GasRecoveries??[];
         if(after.Count<before.Count||!after.Take(before.Count).SequenceEqual(before))return false;
         if(after.Skip(before.Count).Any(r=>r.CombatRevisionBefore<previous.Revision||r.PlayerRevisionBefore<previous.PlayerRevision||r.AcceptedUnixMs<previous.ServerTimeMs))return false;
         if(after.Count>before.Count&&(current.Revision<=previous.Revision||current.PlayerRevision<=previous.PlayerRevision||current.PositionRevision<=previous.PositionRevision))return false;
         if(!ActiveSkillEnvelope.Ordinary(current)||!ActiveSkillEnvelope.Ordinary(previous))return after.Count==0;
-        // Ordinary training owns a fixed cost of one per accepted cast. No other refill exists.
+        // Ordinary training owns a fixed cost of one per accepted cast. Both independently authenticated finite credit families are composed here.
         long casts=current.NextCastSequence-previous.NextCastSequence;
-        return casts>=0&&current.Gas==previous.Gas+10*(after.Count-before.Count)-casts;
+        return casts>=0&&current.Gas==previous.Gas+10*(after.Count-before.Count)+10*(current.EarlyGasRecovery is not null&&previous.EarlyGasRecovery is null?1:0)-casts;
     }
 }

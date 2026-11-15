@@ -12,6 +12,7 @@ internal static partial class SecondCombatLessonPolicy
         times=times.Concat(owner?.Whole?.Casts.SelectMany(c=>c.Events.Select(e=>e.ServerTimeMs))??[])
             .Concat(owner?.Whole?.TargetLifecycle.Select(x=>x.ServerTimeMs)??[])
             .Concat(owner?.GasRecoveries?.Receipts.Select(x=>x.AcceptedUnixMs)??[])
+            .Append(OrdinaryEarlyGasRecoveryPolicy.LatestTime(owner?.EarlyGasRecovery))
             .Concat(owner?.DummyRenewals?.Receipts.Select(x=>x.AcceptedUnixMs)??[])
             .Concat((p.OrdinaryGrowth?.Receipts??[]).SelectMany(x=>new[]{x.AcceptedUnixMs,x.Timer.CompletedUnixMs}))
             .Concat((p.OrdinaryCrafting?.Receipts??[]).SelectMany(x=>new[]{x.StartedUnixMs,x.TerminalUnixMs}))

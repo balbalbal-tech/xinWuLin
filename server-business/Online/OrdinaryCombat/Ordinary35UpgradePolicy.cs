@@ -70,7 +70,7 @@ internal static class Ordinary35UpgradePolicy
             owner.Whole.TargetLifecycle.Take(before.Whole.TargetLifecycle.Count).SequenceEqual(before.Whole.TargetLifecycle)&&
             owner.Whole.TargetLifecycle.Skip(before.Whole.TargetLifecycle.Count).All(x=>x.ServerTimeMs>=r.AcceptedUnixMs)&&
             (!before.Whole.ExternalTargetDeath||owner.Whole.ExternalTargetDeath)&&(before.Whole.TargetPresent||!owner.Whole.TargetPresent)&&
-            owner.Target.Id==before.Target.Id&&OrdinaryGasRecoveryPolicy.RetainsPrefix(owner.GasRecoveries,before.GasRecoveries,actor.Revision,old.Revision,before.Revision,r.AcceptedUnixMs)&&OrdinaryDummyRenewalPolicy.RetainsTargetPrefix(owner,before,actor.Revision,old.Revision,r.AcceptedUnixMs)&&owner.Target.Position==before.Target.Position&&
+            owner.Target.Id==before.Target.Id&&OrdinaryGasRecoveryPolicy.RetainsPrefix(owner.GasRecoveries,before.GasRecoveries,actor.Revision,old.Revision,before.Revision,r.AcceptedUnixMs)&&OrdinaryEarlyGasRecoveryPolicy.RetainsPrefix(owner.EarlyGasRecovery,before.EarlyGasRecovery,actor.Revision,old.Revision,before.Revision,r.AcceptedUnixMs)&&OrdinaryDummyRenewalPolicy.RetainsTargetPrefix(owner,before,actor.Revision,old.Revision,r.AcceptedUnixMs)&&owner.Target.Position==before.Target.Position&&
             owner.Target.ModelResource==before.Target.ModelResource&&owner.Target.MaxHp==before.Target.MaxHp&&
             owner.Target.Revision>=before.Target.Revision,"target_lifecycle_prefix");
         Require(owner.Whole.Casts.Count>=before.Whole.Casts.Count,"cast_count");

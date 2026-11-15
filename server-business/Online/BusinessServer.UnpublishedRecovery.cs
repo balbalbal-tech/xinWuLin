@@ -20,7 +20,7 @@ public sealed partial class BusinessServer
         if (_unpublishedRecoveryRequired) return true;
         if (!UnpublishedStateSignaled) return false;
         _unpublishedRecoveryRequired = true;
-        foreach (var peer in _peers.Values) { _ordinaryRetaliation?.Retire(peer.Id); _ordinaryLethalTraining?.Retire(peer.Id); peer.EnterRecoveryMode(); }
+        foreach (var peer in _peers.Values) { RetireOrdinaryEarlyGas(peer.Id); _ordinaryRetaliation?.Retire(peer.Id); _ordinaryLethalTraining?.Retire(peer.Id); peer.EnterRecoveryMode(); }
         return true;
     }
     private void ObserveRecoveryTick()
@@ -31,6 +31,7 @@ public sealed partial class BusinessServer
     // save, reward or world broadcast is legal in this connection-only detach.
     private void DetachPeerForRecovery(Peer peer)
     {
+        RetireOrdinaryEarlyGas(peer.Id,peer.Character);
         _ordinaryRetaliation?.Retire(peer.Id,peer.Character);
         _ordinaryLethalTraining?.Retire(peer.Id,peer.Character);
         if (peer.Character is uint id && _selected.TryGetValue(id, out long selected) && selected == peer.Id)

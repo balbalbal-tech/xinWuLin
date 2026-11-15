@@ -70,6 +70,8 @@ internal sealed class StoredActiveSkillOwner
     public OrdinaryCombat.StoredSecondCombatLesson? SecondLesson {get;set;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryCombat.StoredOrdinaryCombatLesson? OrdinaryTraining {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public StoredOrdinaryEarlyGasRecovery? EarlyGasRecovery {get;set;}
     public StoredLuohanWhole? Whole {get;set;}
     [JsonRequired] public uint CharacterId{get;set;}
     [JsonRequired] public int Generation{get;set;}

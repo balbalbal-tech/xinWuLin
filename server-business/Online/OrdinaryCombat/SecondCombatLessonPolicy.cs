@@ -78,7 +78,7 @@ internal static partial class SecondCombatLessonPolicy
             owner.Whole.TargetLifecycle.Skip(before.Whole.TargetLifecycle.Count).All(x=>x.ServerTimeMs>=r.LearnedUnixMs)&&
             (!before.Whole.ExternalTargetDeath||owner.Whole.ExternalTargetDeath)&&
             (before.Whole.TargetPresent||!owner.Whole.TargetPresent)&&owner.Target.Revision>=before.Target.Revision&&
-            owner.Target.Id==before.Target.Id&&OrdinaryGasRecoveryPolicy.RetainsPrefix(owner.GasRecoveries,before.GasRecoveries,actor.Revision,old.Revision,before.Revision,r.LearnedUnixMs)&&OrdinaryDummyRenewalPolicy.RetainsTargetPrefix(owner,before,actor.Revision,old.Revision,r.LearnedUnixMs)&&owner.Target.Position==before.Target.Position&&
+            owner.Target.Id==before.Target.Id&&OrdinaryGasRecoveryPolicy.RetainsPrefix(owner.GasRecoveries,before.GasRecoveries,actor.Revision,old.Revision,before.Revision,r.LearnedUnixMs)&&OrdinaryEarlyGasRecoveryPolicy.RetainsPrefix(owner.EarlyGasRecovery,before.EarlyGasRecovery,actor.Revision,old.Revision,before.Revision,r.LearnedUnixMs)&&OrdinaryDummyRenewalPolicy.RetainsTargetPrefix(owner,before,actor.Revision,old.Revision,r.LearnedUnixMs)&&owner.Target.Position==before.Target.Position&&
             owner.Target.ModelResource==before.Target.ModelResource&&owner.Target.MaxHp==before.Target.MaxHp,"target_lifecycle_prefix");
         Require(owner.Whole.Casts.Count>=before.Whole.Casts.Count,"cast_prefix_count");
         for(int i=0;i<before.Whole.Casts.Count;i++)

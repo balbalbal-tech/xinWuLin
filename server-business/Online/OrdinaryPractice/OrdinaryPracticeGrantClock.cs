@@ -69,9 +69,11 @@ internal static class OrdinaryPracticeGrantClock
         if(p.NoviceHunting?.Combat is{} combat)
         {knownPlayerChanges=knownPlayerChanges.Concat(combat.Receipts.Select(x=>x.Revisions.PlayerAfter));knownActorChanges=knownActorChanges.Concat(combat.Receipts.Select(x=>x.Revisions.ActorAfter));}
         knownPlayerChanges=knownPlayerChanges.Concat((s is null?Array.Empty<StoredOrdinaryDummyRenewal>():OrdinaryDummyRenewalPolicy.Receipts(s)).Select(r=>checked(r.Intent.ExpectedPlayerRevision+1)))
-            .Concat(OrdinaryGasRecoveryPolicy.Receipts(s?.GasRecoveries).Select(r=>checked(r.Intent.ExpectedPlayerRevision+1)));
+            .Concat(OrdinaryGasRecoveryPolicy.Receipts(s?.GasRecoveries).Select(r=>checked(r.Intent.ExpectedPlayerRevision+1)))
+            .Concat(s?.EarlyGasRecovery is{} earlyP?new[]{checked(earlyP.Intent.ExpectedPlayerRevision+1)}:Array.Empty<long>());
         knownActorChanges=knownActorChanges.Concat((s is null?Array.Empty<StoredOrdinaryDummyRenewal>():OrdinaryDummyRenewalPolicy.Receipts(s)).Select(r=>checked(r.Intent.ExpectedActorRevision+1)))
-            .Concat(OrdinaryGasRecoveryPolicy.Receipts(s?.GasRecoveries).Select(r=>checked(r.Intent.ExpectedActorRevision+1)));
+            .Concat(OrdinaryGasRecoveryPolicy.Receipts(s?.GasRecoveries).Select(r=>checked(r.Intent.ExpectedActorRevision+1)))
+            .Concat(s?.EarlyGasRecovery is{} earlyA?new[]{checked(earlyA.Intent.ExpectedActorRevision+1)}:Array.Empty<long>());
         knownPlayerChanges=knownPlayerChanges.Concat(new[]{s?.OrdinaryTraining is{} first?checked(first.ExpectedPlayerRevision+1):0})
             .Concat(p.StarterTown?.Acceptances.Values.AsEnumerable()??[]).Concat(p.StarterTown?.Completions.Values.Select(x=>x.PlayerRevision)??[])
             .Concat(p.StarterTown?.TeamEvents.Select(x=>x.PlayerRevision)??[]).Append(p.StarterTown?.TeacherVisitRevision??0);

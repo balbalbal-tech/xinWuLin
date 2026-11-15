@@ -568,6 +568,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(packet.Opcode==MobileTumoDemoOp.StateRequest)
             {if(p.Replies.TryGetValue(id,out var previousStateId)&&(previousStateId.Op!=packet.Opcode||previousStateId.Hash!=hash)){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}
                 Read<EmptyRequest>(packet);PublishMobileTumoState(p,id);return;}
+            if(packet.Opcode is OrdinaryEarlyGasOp.Read or OrdinaryEarlyGasOp.Recover or OrdinaryEarlyGasOp.Check){HandleOrdinaryEarlyGas(p,packet,id);return;}
             if(OrdinaryLethalTrainingOpcode(packet.Opcode)){HandleOrdinaryLethalTraining(p,packet,id);return;}
             if(OrdinaryRetaliationOpcode(packet.Opcode)){HandleOrdinaryRetaliation(p,packet,id);return;}
             if(packet.Opcode==OrdinaryMapChatOp.Send){HandleOrdinaryMapChat(p,packet,id);return;}
@@ -982,6 +983,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
+        RetireOrdinaryEarlyGas(p.Id,p.Character);
         _ordinaryRetaliation?.Retire(p.Id,p.Character);
         _ordinaryLethalTraining?.Retire(p.Id,p.Character);
         CommitMobilePracticeDeparture(p);
@@ -1155,7 +1157,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ClearReplies();Capture=null;
         }
         private static bool Map204OutboundAllowed(ushort op)=>op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult or BusinessOp.State or
-            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line or OrdinaryBandagePocketDiscardOp.Reply or OrdinaryRetaliationOp.Reply or OrdinaryRetaliationOp.Changed or OrdinaryLethalTrainingOp.Reply or OrdinaryLethalTrainingOp.Changed;
+            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line or OrdinaryBandagePocketDiscardOp.Reply or OrdinaryRetaliationOp.Reply or OrdinaryRetaliationOp.Changed or OrdinaryLethalTrainingOp.Reply or OrdinaryLethalTrainingOp.Changed or OrdinaryEarlyGasOp.Reply;
         internal bool RecoveryResponseSent;
         internal void EnterRecoveryMode()
         {

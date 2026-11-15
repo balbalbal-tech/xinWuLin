@@ -476,6 +476,7 @@ internal static class LiveRabbitPolicy
             first.Intent.ExpectedRevision + 1 == c.Promotion.ActiveRevision + 1 && first.RabbitAdmissionActorRevision == c.Promotion.ActorRevision + 1,
             "promotion_admission");
         Require(OrdinaryGasRecoveryPolicy.RetainsPrefix(s.GasRecoveries,prefix.GasRecoveries,c.PrefixActor.Revision,c.PrefixPlayer.Revision,prefix.Revision,first.AcceptedMs),"gas_recovery_prefix");
+        Require(OrdinaryEarlyGasRecoveryPolicy.RetainsPrefix(s.EarlyGasRecovery,prefix.EarlyGasRecovery,c.PrefixActor.Revision,c.PrefixPlayer.Revision,prefix.Revision,first.AcceptedMs),"early_gas_prefix");
         Require(OrdinaryDummyRenewalPolicy.RetainsTargetPrefix(s,prefix,c.PrefixActor.Revision,c.PrefixPlayer.Revision,first.AcceptedMs),"dummy_renewal_prefix");
         Require(Quest283SkillCompatibility.LatestQuestTime(c.PrefixPlayer) <= first.AcceptedMs, "quest_prefix_time");
         Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
@@ -543,6 +544,8 @@ internal static class LiveRabbitPolicy
             Require(usedPlayer.Add(checked(renewal.Intent.ExpectedPlayerRevision+1))&&usedActor.Add(checked(renewal.Intent.ExpectedActorRevision+1))&&usedActive.Add(checked(renewal.Intent.ExpectedCombatRevision+1)),"dummy_renewal_revision_collision");
         foreach(var recovery in OrdinaryGasRecoveryPolicy.Receipts(s.GasRecoveries).Skip(OrdinaryGasRecoveryPolicy.Receipts(prefix.GasRecoveries).Count))
             Require(usedPlayer.Add(checked(recovery.Intent.ExpectedPlayerRevision+1))&&usedActor.Add(checked(recovery.Intent.ExpectedActorRevision+1))&&usedActive.Add(checked(recovery.Intent.ExpectedCombatRevision+1)),"gas_recovery_revision_collision");
+        if(prefix.EarlyGasRecovery is null&&s.EarlyGasRecovery is{} early)
+            Require(usedPlayer.Add(checked(early.Intent.ExpectedPlayerRevision+1))&&usedActor.Add(checked(early.Intent.ExpectedActorRevision+1))&&usedActive.Add(checked(early.Intent.ExpectedCombatRevision+1)),"early_gas_revision_collision");
         var previousCast = prefix.Whole.Casts.LastOrDefault();
         foreach (var cast in w.Casts.Skip(prefix.Whole.Casts.Count))
         {

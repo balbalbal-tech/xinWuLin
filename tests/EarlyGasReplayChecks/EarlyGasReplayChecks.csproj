@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems><Nullable>enable</Nullable><LangVersion>preview</LangVersion></PropertyGroup>
+  <Target Name="RequireSharedAssembly" BeforeTargets="ResolveReferences"><Error Condition="'$(SharedAssemblyPath)' == '' Or !Exists('$(SharedAssemblyPath)')" Text="Pass SharedAssemblyPath to the matching, separately built Shared DLL." /></Target>
+  <ItemGroup>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath></Reference>
+    <Compile Include="Program.cs" /><Compile Include="Outer.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/OrdinaryEarlyGasRecoveryPolicy.Replay.cs" Link="OrdinaryEarlyGasRecoveryPolicy.Replay.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/OrdinaryEarlyGasRecoveryModels.cs" Link="OrdinaryEarlyGasRecoveryModels.cs" />
+    <Compile Include="../../server-business/Online/ActiveSkills/OrdinaryGasRecoveryModels.cs" Link="OrdinaryGasRecoveryModels.cs" />
+  </ItemGroup>
+</Project>
