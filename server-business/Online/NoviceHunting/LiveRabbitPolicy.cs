@@ -483,6 +483,7 @@ internal static class LiveRabbitPolicy
         OrdinaryStorage.OrdinaryBandageDiscardPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
         OrdinaryStorage.OrdinaryBagEmptyMovePolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,c.PrefixPlayer.Revision);
         OrdinarySparring.OrdinarySparringPolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
+        OrdinaryRetaliation.OrdinaryRetaliationPrefix.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         OrdinaryBandageUse.OrdinaryBandageUsePolicy.RequireRetainedPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         var knownPlayerChanges = p.NoviceHunting!.Acceptances.Values.Concat(p.NoviceHunting.Completions.Values.Select(q => q.Revision))
             .Concat(p.NoviceHunting.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision))

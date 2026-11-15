@@ -27,6 +27,7 @@ public partial class BusinessMain
     {
         if (opcode is Op.CharacterLeave or Op.Logout or AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest) return !TravelGeometrySuppressed || opcode is Op.CharacterLeave or Op.Logout;
         if(opcode==OrdinaryMapChatOp.Send)return OrdinaryMapChatAllowed();
+        if(opcode is >= OrdinaryRetaliationOp.Read and <= OrdinaryRetaliationOp.Check)return RetaliationOwner && !TravelGeometrySuppressed && !PathConnectionFaulted && _travelState is {Phase:"ready" or "disabled"} state && _adventureMovement is {} movement && FactionTravelEnvelope.Matches(state,movement) && (!state.Enabled || _adventure.ReadyFor(movement,_authenticationGeneration,state.MapEpoch));
         if (!AdventureGameplayReady) return false;
         if (opcode is AdventureMovementOp.Move or AdventureMovementOp.Stop) return true;
         return QuanzhouGameplayReady;

@@ -57,7 +57,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool OtherNonMovementBusinessSaved=>_headgearFocus?.PublicationFaulted!=true&&_quest295?.PublicationFaulted!=true&&_quest294?.PublicationFaulted!=true&&_quest293?.PublicationFaulted!=true&&_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
+    private bool OtherNonMovementBusinessSaved=>_ordinaryRetaliation?.Faulted!=true&&_headgearFocus?.PublicationFaulted!=true&&_quest295?.PublicationFaulted!=true&&_quest294?.PublicationFaulted!=true&&_quest293?.PublicationFaulted!=true&&_adventureCreation?.Faulted!=true&&_combatTest?.Faulted!=true&&!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
     private bool NonMovementBusinessSaved=>OtherNonMovementBusinessSaved&&(_ordinaryGrowth?.IsSaved??true)&&(_ordinaryCrafting?.IsSaved??true);
     private bool OtherBusinessSaved=>OtherNonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private bool AllBusinessSaved=>!_unpublishedRecoveryRequired&&!UnpublishedStateSignaled&&NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
@@ -311,6 +311,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _factionTravel=new(_store,_npc,_adventureMaps,(caller,request)=>
                 _peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?
                     TravelAuthority(owner,caller.CharacterId,request,true):"not_selected",TravelSourcesSaved,_time);
+        if(_ordinaryCombatEnabled)_ordinaryRetaliation=new(_store.State,RetaliationAuthority,
+            c=>_adventureMovement?.State(c.CharacterId,c.OwnerToken),()=>AllBusinessSaved,()=>Now,_store.CommitStarterStory,RetaliationSafeCut);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
         if(!deferred)InitializeDeferredMobile(options);
     }
@@ -510,7 +512,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         catch(Exception e){p.RecordCloseReason(MobileCloseReason.InternalException,e);throw;}
         finally
         {
-            lock(_gate){p.ReportClose();Unselect(p);_peers.Remove(p.Id);}p.Close();
+            lock(_gate){p.ReportClose();Unselect(p);_ordinaryRetaliation?.ForgetPeer(p.Id);_peers.Remove(p.Id);}p.Close();
             try{await close;}
             finally{try{await writer;}catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException){}finally{p.TransportOwner.Dispose();p.Stop.Dispose();}}
         }
@@ -564,6 +566,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(packet.Opcode==MobileTumoDemoOp.StateRequest)
             {if(p.Replies.TryGetValue(id,out var previousStateId)&&(previousStateId.Op!=packet.Opcode||previousStateId.Hash!=hash)){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}
                 Read<EmptyRequest>(packet);PublishMobileTumoState(p,id);return;}
+            if(OrdinaryRetaliationOpcode(packet.Opcode)){HandleOrdinaryRetaliation(p,packet,id);return;}
             if(packet.Opcode==OrdinaryMapChatOp.Send){HandleOrdinaryMapChat(p,packet,id);return;}
             if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayHeadgearFocus(p,packet,id)&&!ReplayMobileFemaleEquipment(p,prior)&&!ReplayCombatTest(p,packet,id,prior)&&!ReplayQuest283(p,packet,id,prior)&&!ReplayOrdinaryCombat(p,packet,id)&&!ReplayPocketDiscard(p,packet,id)&&!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
             p.Capture=[];
@@ -976,6 +979,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
+        _ordinaryRetaliation?.Retire(p.Id,p.Character);
         CommitMobilePracticeDeparture(p);
         CommitMobileBladeRootDeparture(p);
         RetireMobileSelection(p);
@@ -1147,7 +1151,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ClearReplies();Capture=null;
         }
         private static bool Map204OutboundAllowed(ushort op)=>op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult or BusinessOp.State or
-            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line or OrdinaryBandagePocketDiscardOp.Reply;
+            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed or OrdinaryMapChatOp.Reply or OrdinaryMapChatOp.Line or OrdinaryBandagePocketDiscardOp.Reply or OrdinaryRetaliationOp.Reply or OrdinaryRetaliationOp.Changed;
         internal bool RecoveryResponseSent;
         internal void EnterRecoveryMode()
         {

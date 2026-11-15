@@ -44,7 +44,7 @@ internal static class OrdinaryStoragePolicy
         p.OrdinaryStorage=new(){CharacterId=p.CharacterId,Generation=p.CharacterGeneration,Completion279Revision=p.NoviceHunting!.Completions[279].Revision,AdoptionRevision=revision};
         p.Inventory.StorageSlots=Enumerable.Repeat(0L,Capacity).ToList();
     }
-    internal static int ReservedRevisions(StoredAdventurePlayer p)=>(p.Inventory.StorageSlots?.Count(id=>id!=0)??0)+((OrdinaryCraftingPolicy.Pending(p) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(p) is not null)?1:0)+(p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is {Completed:false}?1:0)+OrdinaryPractice.OrdinaryPracticePolicy.RemainingCommands(p)+OrdinarySparring.OrdinarySparringPolicy.RemainingCommands(p);
+    internal static int ReservedRevisions(StoredAdventurePlayer p)=>(p.Inventory.StorageSlots?.Count(id=>id!=0)??0)+((OrdinaryCraftingPolicy.Pending(p) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(p) is not null)?1:0)+(p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is {Completed:false}?1:0)+OrdinaryPractice.OrdinaryPracticePolicy.RemainingCommands(p)+OrdinarySparring.OrdinarySparringPolicy.RemainingCommands(p)+OrdinaryRetaliation.OrdinaryRetaliationStructure.ReservedCommands(p.Retaliation);
     internal static long ReserveBytes(OnlineState s)=>s.AdventurePlayers.Values.Sum(p=>(long)(p.Inventory.StorageSlots?.Count(id=>id!=0)??0)*1024);
     internal static void ValidateItemTimeline(StoredAdventurePlayer p,StorageReceipt r)
     {

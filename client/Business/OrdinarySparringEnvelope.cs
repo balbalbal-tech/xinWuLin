@@ -4,10 +4,16 @@ namespace Jianxia2.Client.Business;
 internal static class OrdinarySparringEnvelope
 {
  internal static bool Id(string? v)=>v is{Length:32}&&v.All(char.IsAsciiHexDigit);
+ private static int SparringDamage(OrdinarySparringState s)=>s.SparringCounterDamageTotal??5*Math.Min(s.HitCount,4);
+ private static int RetaliationDamage(OrdinarySparringState s)=>s.RetaliationDamageTotal??0;
  internal static bool Valid(OrdinarySparringState? s)
  {
   if(s is null||s.Version!=1||s.PolicyId!=OrdinarySparringContract.Policy||s.CharacterId==0||s.Generation<1||s.ActorRevision<1||s.PlayerRevision<1||s.PositionRevision!=s.PlayerRevision||!Id(s.MovementSession)||
-   s.HitCount is<0 or>5||s.PlayerMaxHp!=100||s.RecoveredHpTotal<0||s.RecoveredHpTotal>5*Math.Min(s.HitCount,4)||s.PlayerHp!=100-5*Math.Min(s.HitCount,4)+s.RecoveredHpTotal||s.Code is null||s.Code.Length>256||s.ServerUnixMs<0||s.NextAttackUnixMs<0||s.Completed!=(s.HitCount==5)||
+   s.HitCount is<0 or>5||s.PlayerMaxHp!=100||s.SparringCounterDamageTotal.HasValue!=s.RetaliationDamageTotal.HasValue||
+   SparringDamage(s)<0||SparringDamage(s)>5*Math.Min(s.HitCount,4)||RetaliationDamage(s) is<0 or>320||
+   RetaliationDamage(s)==0&&SparringDamage(s)!=5*Math.Min(s.HitCount,4)||!s.Enrolled&&RetaliationDamage(s)!=0||
+   s.RecoveredHpTotal<0||s.RecoveredHpTotal>SparringDamage(s)+RetaliationDamage(s)||s.PlayerHp is<1 or>100||
+   s.PlayerHp!=100-SparringDamage(s)-RetaliationDamage(s)+s.RecoveredHpTotal||s.Code is null||s.Code.Length>256||s.ServerUnixMs<0||s.NextAttackUnixMs<0||s.Completed!=(s.HitCount==5)||
    !s.Enrolled&&(s.HitCount!=0||s.Target is not null||s.NextAttackUnixMs!=0||s.CanAttack)||s.CanBegin&&(!s.Saved||s.Enrolled||s.Code!="")||s.CanAttack&&(!s.Saved||!s.Enrolled||s.Completed||s.Code!=""||s.ServerUnixMs<s.NextAttackUnixMs))return false;
   return !s.Enrolled||s.Target is{} t&&Id(t.EncounterId)&&t.Generation==1&&t.Position.IsFinite&&t.MaxHp==50&&t.Hp==50-s.HitCount*10;
  }
@@ -17,7 +23,9 @@ internal static class OrdinarySparringEnvelope
   return next.CharacterId==before.CharacterId&&next.Generation==before.Generation&&next.ActorRevision>=before.ActorRevision&&next.PlayerRevision>=before.PlayerRevision&&next.PositionRevision>=before.PositionRevision&&
    (!before.Enrolled||next.Enrolled&&next.Target!.EncounterId==before.Target!.EncounterId&&next.Target.Generation==before.Target.Generation&&next.Target.Position==before.Target.Position)&&next.HitCount>=before.HitCount&&
    next.RecoveredHpTotal>=before.RecoveredHpTotal&&
-   ((next.Enrolled==before.Enrolled&&next.HitCount==before.HitCount&&next.RecoveredHpTotal==before.RecoveredHpTotal)||next.ActorRevision>before.ActorRevision&&next.PlayerRevision>before.PlayerRevision);
+   (!before.SparringCounterDamageTotal.HasValue||next.SparringCounterDamageTotal.HasValue)&&
+   SparringDamage(next)>=SparringDamage(before)&&RetaliationDamage(next)>=RetaliationDamage(before)&&
+   ((next.Enrolled==before.Enrolled&&next.HitCount==before.HitCount&&next.RecoveredHpTotal==before.RecoveredHpTotal&&SparringDamage(next)==SparringDamage(before)&&RetaliationDamage(next)==RetaliationDamage(before))||next.ActorRevision>before.ActorRevision&&next.PlayerRevision>before.PlayerRevision);
  }
  internal static bool TryRead(Packet packet,out OrdinarySparringReply? reply)
  {

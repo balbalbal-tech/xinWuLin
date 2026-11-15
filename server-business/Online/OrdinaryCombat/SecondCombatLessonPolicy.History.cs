@@ -24,6 +24,7 @@ internal static partial class SecondCombatLessonPolicy
         times=times.Concat(OrdinaryPractice.OrdinaryPracticePolicy.Times(p));
         times=times.Append(p.Ordinary36Upgrade?.AcceptedUnixMs??0);
         times=times.Concat(OrdinarySparring.OrdinarySparringPolicy.Times(p)).Concat((p.BandageUses?.Receipts??[]).Select(x=>x.AcceptedUnixMs));
+        times=times.Concat(OrdinaryRetaliation.OrdinaryRetaliationPrefix.Cuts(p.Retaliation).Select(x=>x.UnixMs));
         return times.Max();
     }
     private static void Prefix<T>(IReadOnlyList<T> current,IReadOnlyList<T> before,string code)
@@ -41,6 +42,7 @@ internal static partial class SecondCombatLessonPolicy
         StoredActiveSkillOwner? owner,long learnedUnixMs,bool practiceAnchor=false)
     {
         OrdinarySparring.OrdinarySparringPolicy.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);
+        OrdinaryRetaliation.OrdinaryRetaliationPrefix.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);
         OrdinaryBandageUse.OrdinaryBandageUsePolicy.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);
         Ordinary36UpgradePolicy.RequireRetainedPrefix(p,old,actor.Revision,owner,learnedUnixMs);
         if(!practiceAnchor)OrdinaryPractice.OrdinaryPracticePolicy.RequireRetainedPrefix(p,old,actor.Revision,learnedUnixMs);

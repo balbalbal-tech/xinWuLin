@@ -87,7 +87,8 @@ internal sealed partial class OrdinaryCraftingService
         if(!plan.Accepted)return Reject(plan.Code);
         if(plan.Replay)return new(true,IsSaved&&otherSaved(),plan.Code,true);
         if(plan.Record is null||executing||faulted||!otherSaved())return Reject("rest_commit_unavailable",false);
-        int reserve=start?2:1;
+        // A terminal spends the pending command already included in the aggregate.
+        int reserve=OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(held)+(start?2:0);
         if(actor.Revision>long.MaxValue-reserve||held.Revision>AdventureInitialPolicy.MaximumRevision-reserve)return Reject("rest_revision_exhausted");
         if(plan.NextActorRevision!=actor.Revision+1||plan.NextPlayerRevision!=held.Revision+1)return Reject("rest_proposal_revision");
         string? denial=authorize(caller,start||plan.Record.Status=="completed");if(denial is not null)return Reject(denial);

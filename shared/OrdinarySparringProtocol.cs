@@ -40,6 +40,9 @@ public sealed record OrdinarySparringState
  [JsonRequired] public int HitCount{get;init;}
  // Sum of authenticated healing receipts, not an independent HP authority.
  public int RecoveredHpTotal{get;init;}
+ // Paired authenticated family totals. Both absent retain the legacy no-retaliation projection.
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? SparringCounterDamageTotal{get;init;}
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? RetaliationDamageTotal{get;init;}
  [JsonRequired] public int PlayerHp{get;init;}
  [JsonRequired] public int PlayerMaxHp{get;init;}
  [JsonRequired] public long ServerUnixMs{get;init;}

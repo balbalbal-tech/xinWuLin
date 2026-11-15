@@ -82,9 +82,11 @@ internal sealed class FactionTravelTransaction(BusinessStore store, NpcLearningS
             if(heldPlayer.Hp<=0||heldActor.Travel is null||heldActor.Travel.PartyId is not null||
                 heldPlayer.OrdinaryGrowth?.Receipts.Any(r=>!r.Timer.Completed)==true||(OrdinaryCrafting.OrdinaryCraftingPolicy.Pending(heldPlayer) is not null || Jianxia2.BusinessHost.OrdinaryCrafting.OrdinaryCraftingRestHistory.Pending(heldPlayer) is not null))
                 return new(false,true,"busy");
-            int reserve=depart?2:1;
-            if(heldPlayer.Revision>AdventureInitialPolicy.MaximumRevision-reserve||heldActor.Revision>long.MaxValue-reserve||
-                (heldReceipts?.Count??0)>FactionTravelPolicy.MaximumReceipts-reserve)return new(false,true,"history_capacity");
+            int historyReserve=depart?2:1;
+            // Return spends the existing Away reservation; departure adds itself and its return.
+            int revisionReserve=OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(heldPlayer)+FactionTravelPolicy.ReservedRevisions(heldPlayer)+(depart?2:0);
+            if(heldPlayer.Revision>AdventureInitialPolicy.MaximumRevision-revisionReserve||heldActor.Revision>long.MaxValue-revisionReserve||
+                (heldReceipts?.Count??0)>FactionTravelPolicy.MaximumReceipts-historyReserve)return new(false,true,"history_capacity");
             long now=clock.GetUtcNow().ToUnixTimeMilliseconds();
             if(now<heldPlayer.CreatedUtc.ToUnixTimeMilliseconds()||now<(FactionTravelPolicy.Last(heldPlayer)?.Data.UnixMs??0))return new(false,true,"invalid_request");
             var destination=depart?ShaolinTravelProfile.Arrival:FactionTravelPolicy.Last(heldPlayer)!.Data.BeforePosition;

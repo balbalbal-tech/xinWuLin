@@ -15,6 +15,8 @@ internal static class OrdinaryPracticeGrantClock
         =>RequireDistinctCuts(p,a,s,playerCut,actorCut,2);
     internal static void RequireBandageUseDistinct(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner? s,long playerCut,long actorCut)
         =>RequireDistinctCuts(p,a,s,playerCut,actorCut,3);
+    internal static void RequireRetaliationDistinct(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner? s,long playerCut,long actorCut)
+        =>RequireDistinctCuts(p,a,s,playerCut,actorCut,4);
     private static void RequireDistinctCuts(StoredAdventurePlayer p,LearningActor a,StoredActiveSkillOwner? s,long playerCut,long actorCut,int family)
     {
         var knownPlayerChanges = (p.NoviceHunting?.Acceptances.Values.AsEnumerable()??[]).Concat(p.NoviceHunting?.Completions.Values.Select(q => q.Revision)??[])
@@ -76,7 +78,9 @@ internal static class OrdinaryPracticeGrantClock
         {knownPlayerChanges=knownPlayerChanges.Concat((p.BandageUses?.Receipts??[]).Select(x=>checked(x.Command.ExpectedPlayerRevision+1)));knownActorChanges=knownActorChanges.Concat((p.BandageUses?.Receipts??[]).Select(x=>checked(x.Command.ExpectedActorRevision+1)));}
         if(family!=2)
         {knownPlayerChanges=knownPlayerChanges.Concat(OrdinarySparring.OrdinarySparringPolicy.Changes(p).Select(x=>x.Player));knownActorChanges=knownActorChanges.Concat(OrdinarySparring.OrdinarySparringPolicy.Changes(p).Select(x=>x.Actor));}
+        if(family!=4)
+        {knownPlayerChanges=knownPlayerChanges.Concat(OrdinaryRetaliation.OrdinaryRetaliationPrefix.Cuts(p.Retaliation).Select(x=>checked(x.PlayerBefore+1)));knownActorChanges=knownActorChanges.Concat(OrdinaryRetaliation.OrdinaryRetaliationPrefix.Cuts(p.Retaliation).Select(x=>checked(x.ActorBefore+1)));}
         if(knownPlayerChanges.Contains(checked(playerCut+1))||knownActorChanges.Contains(checked(actorCut+1)))
-            throw new InvalidDataException(family==3?"ordinary_bandage_use_revision_collision":family==2?"ordinary_sparring_revision_collision":family==1?"ordinary36_revision_collision":"practice_grant_revision_collision");
+            throw new InvalidDataException(family==4?"ordinary_retaliation_revision_collision":family==3?"ordinary_bandage_use_revision_collision":family==2?"ordinary_sparring_revision_collision":family==1?"ordinary36_revision_collision":"practice_grant_revision_collision");
     }
 }

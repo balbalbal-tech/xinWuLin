@@ -103,6 +103,7 @@ public sealed partial class BusinessServer
                         TickCombatTestRespawns(onlineOwners);
                         if(ObserveUnpublishedRecovery())continue;
                         TickActiveSkills();
+                        TickOrdinaryRetaliation();
                         if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_activeSkills is not null&&!_activeSkills.IsSaved)continue;
                         TickCombatSkills(onlineOwners);

@@ -13,6 +13,9 @@ internal static partial class OrdinaryHealthHistory
  private static void Require(bool condition,string code){if(!condition)throw new InvalidDataException("ordinary_health_"+code);}
  private static IEnumerable<Change> Events(StoredAdventurePlayer p)
  {
+  foreach(var session in p.Retaliation?.Sessions??[])
+   foreach(var hit in session.Hits)
+    yield return new(hit.Cut.PlayerBefore,hit.Cut.ActorBefore,hit.Cut.UnixMs,hit.HpBefore,hit.HpAfter,hit.Damage,false);
   foreach(var hit in p.OrdinarySparring?.Hits??[])
    yield return new(hit.PlayerRevisionBefore,hit.ActorRevisionBefore,hit.AcceptedUnixMs,hit.PlayerHpBefore,hit.PlayerHpAfter,hit.CounterDamage,false);
   foreach(var use in p.BandageUses?.Receipts??[])
@@ -21,6 +24,8 @@ internal static partial class OrdinaryHealthHistory
  private static int Replay(StoredAdventurePlayer p,long cut,long? actorRevision)
  {
   Require(cut>=1&&cut<=p.Revision,"cut_range");
+  if(p.Retaliation is not null)
+  {OrdinaryRetaliation.OrdinaryRetaliationStructure.ValidateStructure(p.Retaliation);Require(p.OrdinarySparring is not null,"retaliation_existing_birth");}
   var events=Events(p).OrderBy(x=>x.Player).ToArray();
   if(events.Length==0){Require(p.BandageUses is null||p.BandageUses.Receipts.Count==0,"unanchored_use");return AdventureInitialPolicy.InitialHp;}
   Require(p.OrdinarySparring is not null&&p.MaxHp==AdventureInitialPolicy.InitialHp,"birth_domain");
@@ -41,7 +46,7 @@ internal static partial class OrdinaryHealthHistory
  internal static int HpAt(StoredAdventurePlayer p,long playerCut)=>Replay(p,playerCut,null);
  internal static void Validate(StoredAdventurePlayer p,LearningActor actor)
  {
-  if(p.OrdinarySparring is null&&p.BandageUses is null)return; // Old unrelated HP domains unchanged.
+  if(p.OrdinarySparring is null&&p.BandageUses is null&&p.Retaliation is null)return; // Old unrelated HP domains unchanged.
   Require(p.MaxHp==AdventureInitialPolicy.InitialHp&&p.Hp==Replay(p,p.Revision,actor.Revision),"current_hp");
  }
  internal static int RecoveredHpTotal(StoredAdventurePlayer p)
@@ -50,4 +55,15 @@ internal static partial class OrdinaryHealthHistory
   Require(p.Hp==Replay(p,p.Revision,null),"projection_hp");
   return checked((p.BandageUses?.Receipts??[]).Sum(x=>x.Restored));
  }
+ internal static int SparringCounterDamageTotal(StoredAdventurePlayer p)
+ {
+  Require(p.Hp==Replay(p,p.Revision,null),"projection_hp");
+  return checked((p.OrdinarySparring?.Hits??[]).Sum(x=>x.CounterDamage));
+ }
+ internal static int RetaliationDamageTotal(StoredAdventurePlayer p)
+ {
+  Require(p.Hp==Replay(p,p.Revision,null),"projection_hp");
+  return checked((p.Retaliation?.Sessions??[]).SelectMany(x=>x.Hits).Sum(x=>x.Damage));
+ }
+
 }

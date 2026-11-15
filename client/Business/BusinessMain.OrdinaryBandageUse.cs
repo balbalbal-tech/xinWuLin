@@ -78,6 +78,18 @@ public partial class BusinessMain
   if(pending.Op is OrdinaryBandageUseOp.Use or OrdinaryBandageUseOp.Check && CurrentBandagePending(pending))
    RetireUnknownLegacyMove(pending.Transport,pending.Connection,pending.Authentication,message:"绷带结果未确认，已停止本连接。请手动重新登录并核实原请求，不会自动重新使用。");
  }
+ private OrdinaryBandageUseState? _bandageInvalidatedProjection;
+ private void InvalidateStaleBandageProjection()
+ {
+  var state=_bandageState;var actor=_cachedBusinessState;var movement=_adventureMovement;
+  if(state is null||ReferenceEquals(state,_bandageInvalidatedProjection)||actor is null||movement is null||!BandageOwner||_bandagePending is not null||_bandageUnknown is not null||!movement.Saved||
+   state.CharacterId!=_selected||state.Generation!=actor.Generation||state.MovementSession!=movement.Session||actor.Revision<state.ActorRevision||movement.PositionRevision<state.PositionRevision||
+   actor.Revision==state.ActorRevision&&movement.PositionRevision==state.PositionRevision)return;
+  var transport=_connection;long connection=_connectionGeneration,authentication=_authenticationGeneration,epoch=_bandageEpoch;
+  bool Current()=>ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&epoch==_bandageEpoch&&
+   ReferenceEquals(state,_bandageState)&&ReferenceEquals(actor,_cachedBusinessState)&&ReferenceEquals(movement,_adventureMovement)&&state.CharacterId==_selected&&_bandagePending is null&&_bandageUnknown is null&&BandageOwner;
+  if(_ui.InvalidateOrdinaryBandageUseProjection(state,Current)&&Current())_bandageInvalidatedProjection=state;
+ }
  private bool ProcessOrdinaryBandageUse()
  {
   var transport=_connection;long connection=_connectionGeneration,authentication=_authenticationGeneration,epoch=_bandageEpoch;
@@ -88,6 +100,8 @@ public partial class BusinessMain
   }
   if(BandageOwner&&_adventureMovement is{Saved:true} movement&&_cachedBusinessState is{} actor)
    _ui.BindOrdinaryBandageUseEntry(_selected,actor.Generation,movement.Session);
+  if(!ReferenceEquals(transport,_connection)||connection!=_connectionGeneration||authentication!=_authenticationGeneration||epoch!=_bandageEpoch)return false;
+  InvalidateStaleBandageProjection();
   return ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&epoch==_bandageEpoch;
  }
 }

@@ -143,5 +143,7 @@ public sealed partial class BusinessServer
             {PublishNoviceHuntingChanged(peer);State(peer,"");PublishAdventureWorlds();}
         }
         else PublishActiveSkillMutations();
+        // A durable terminal safe cut may release one mature opportunity.
+        TickOrdinaryRetaliation();
     }
 }

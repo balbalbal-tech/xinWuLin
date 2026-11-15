@@ -42,7 +42,7 @@ public partial class BusinessMain : Node
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeAdventure(); InitializeFactionTravel(); InitializeQuest283();
-        InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage(); InitializeOrdinarySparring(); InitializeOrdinaryBandageUse(); InitializeOrdinaryBandagePocketDiscard(); InitializeOrdinaryMapChat();
+        InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage(); InitializeOrdinarySparring(); InitializeOrdinaryBandageUse(); InitializeOrdinaryBandagePocketDiscard(); InitializeOrdinaryMapChat(); InitializeOrdinaryRetaliation();
         _ui.OrdinaryPracticeBeginRequested+=BeginOrdinaryPractice;
         _ui.OrdinaryPracticeV2BeginRequested+=BeginOrdinaryPracticeV2;
         _ui.OrdinaryPracticeGrantRequested+=ClaimOrdinaryPracticeGrant;
@@ -106,6 +106,7 @@ public partial class BusinessMain : Node
     {
         if (!LegacyGameplayEnabled) return; // Mobile control writes belong only to its facade.
         if (!_connection.Connected) { ConnectionLost(); return; }
+        if (opcode is >= OrdinaryRetaliationOp.Read and <= OrdinaryRetaliationOp.Check) return; // Dedicated exact typed pending.
         if (IsCombatTestRequest(opcode)) return; // Dedicated immutable request owner.
         if (_inAdventure && !FactionTravelAllowsOpcode(opcode)) return;
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || _inWanted || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
@@ -265,6 +266,7 @@ public partial class BusinessMain : Node
         CancelFactionTravelRecovery(true);if(!Current())return;
         RetireAdventure();if(!Current())return;
         RetireOrdinaryMapChat();if(!Current())return;
+        RetireOrdinaryRetaliation();if(!Current())return;
         RetireWanted();if(!Current())return;
         RetireTraining(clearBusinessState:true);if(!Current())return;
         _station?.Clear(false);if(!Current())return;_stationClick.Cancel();
@@ -280,6 +282,7 @@ public partial class BusinessMain : Node
         if (_configuredWorldEntry || _worldProfileRejected) return;
         if (MobileBootstrapEnabled) { ProcessMobileBootstrap(delta); return; }
         if (!ProcessOrdinaryMapChat()) return;
+        if (!ProcessOrdinaryRetaliation()) return;
         var connection = _connection; long generation = _connectionGeneration;
         var received = ConnectionReceiveDispatcher.Drain(connection,
             () => ReferenceEquals(connection, _connection) && generation == _connectionGeneration,
@@ -303,6 +306,7 @@ public partial class BusinessMain : Node
     {
         if (!LegacyGameplayEnabled) return;
         if (HandleBusinessColdReload(packet)) return;
+        if (HandleOrdinaryRetaliation(packet)) return;
         if (HandleOrdinaryMapChat(packet)) return;
         if (HandleConnectionKeepalive(packet)) return;
         if (HandleQuest283ConnectionFailure(packet)) return;
@@ -554,5 +558,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { if (_configuredWorldEntry) return; if (_configuredWorldEntry || _worldProfileRejected) return; if (MobileBootstrapEnabled) { _mobileExiting = true; MobileRetireConnection(); return; } CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); RetireOrdinaryMapChat(); }
+    public override void _ExitTree() { if (_configuredWorldEntry) return; if (_configuredWorldEntry || _worldProfileRejected) return; if (MobileBootstrapEnabled) { _mobileExiting = true; MobileRetireConnection(); return; } CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); RetireOrdinaryMapChat(); RetireOrdinaryRetaliation(); }
 }

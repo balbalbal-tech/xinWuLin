@@ -226,6 +226,7 @@ internal sealed partial class BusinessStore:IDisposable
         CombatSkillService.Validate(s);
         OrdinaryPractice.OrdinaryPracticePolicy.Validate(s);
         ActiveSkillService.Validate(s);
+        OrdinaryRetaliation.OrdinaryRetaliationValidation.Validate(s);
         CombatTest.CombatTestService.Validate(s);
         CombatTestItems.CombatTestItemPolicy.Validate(s);
     }

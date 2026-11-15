@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath><Private>true</Private></Reference>
+    <Compile Include="Checks.cs" Link="Checks.cs" />
+    <Compile Include="AdventureObjectShape.cs" Link="AdventureObjectShape.cs" />
+    <Compile Include="../../client/Business/OrdinarySparringEnvelope.cs" Link="OrdinarySparringEnvelope.cs" />
+  </ItemGroup>
+  <Target Name="RequireSharedAssembly" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(SharedAssemblyPath)' == '' Or !Exists('$(SharedAssemblyPath)')" Text="Pass SharedAssemblyPath pointing to the matching, already-built Jianxia2.Shared.dll. This test does not build Shared or read its resource inputs." />
+  </Target>
+</Project>

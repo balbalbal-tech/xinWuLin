@@ -149,7 +149,8 @@ internal sealed partial class OrdinaryCraftingService
         // Terminal refunds need identity/durability, but never need a still-active
         // craft pose or NPC context. Start and successful completion use full gate.
         string? denial = authorize(caller, start || fullAdmission); if (denial is not null) return Reject(denial);
-        int reserve = start ? 2 : 1;
+        // A terminal spends the pending command already included in the aggregate.
+        int reserve = OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(held) + (start ? 2 : 0);
         if (actor.Revision > long.MaxValue - reserve || held.Revision > AdventureInitialPolicy.MaximumRevision - reserve) return Reject("craft_revision_exhausted");
         long ar = actor.Revision, pr = held.Revision; executing = true; int published = 0; bool handoff = false;
         try

@@ -91,6 +91,18 @@ public partial class BusinessMain
   if(!ReferenceEquals(_sparringPending,pending)||!CurrentSparringPending(pending))return;
   RetireUnknownLegacyMove(pending.Transport,pending.Connection,pending.Authentication,message:"对练操作结果尚未确认，已停止本连接。请手动重新登录核对；不会自动重新报名或攻击。");
  }
+ private OrdinarySparringState? _sparringInvalidatedProjection;
+ private void InvalidateStaleSparringProjection()
+ {
+  var state=_sparringState;var actor=_cachedBusinessState;var movement=_adventureMovement;
+  if(state is null||ReferenceEquals(state,_sparringInvalidatedProjection)||actor is null||movement is null||!SparringOwner||_sparringPending is not null||!movement.Saved||
+   state.CharacterId!=_selected||state.Generation!=actor.Generation||state.MovementSession!=movement.Session||actor.Revision<state.ActorRevision||movement.PositionRevision<state.PositionRevision||
+   actor.Revision==state.ActorRevision&&movement.PositionRevision==state.PositionRevision)return;
+  var transport=_connection;long connection=_connectionGeneration,authentication=_authenticationGeneration,epoch=_sparringEpoch;
+  bool Current()=>ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&epoch==_sparringEpoch&&
+   ReferenceEquals(state,_sparringState)&&ReferenceEquals(actor,_cachedBusinessState)&&ReferenceEquals(movement,_adventureMovement)&&state.CharacterId==_selected&&_sparringPending is null&&SparringOwner;
+  if(_ui.InvalidateOrdinarySparringProjection(state,Current)&&Current())_sparringInvalidatedProjection=state;
+ }
  private bool ProcessOrdinarySparring()
  {
   if(_sparringPending is{} p)
@@ -101,6 +113,8 @@ public partial class BusinessMain
   var transport=_connection;long connection=_connectionGeneration,authentication=_authenticationGeneration,epoch=_sparringEpoch;uint owner=_selected;
   if(_sparringState is{} state&&SparringOwner&&_adventureMovement is{} movement&&movement.Session==state.MovementSession&&movement.PositionRevision>=state.PositionRevision)
    _adventure.ObserveOrdinarySparring(state); // local marker rebind after World readiness; no request/authority advance
+  if(!ReferenceEquals(transport,_connection)||connection!=_connectionGeneration||authentication!=_authenticationGeneration||epoch!=_sparringEpoch||owner!=_selected)return false;
+  InvalidateStaleSparringProjection();
   return ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&epoch==_sparringEpoch&&owner==_selected;
  }
 }

@@ -18,6 +18,9 @@ public partial class GameUi
     private OrdinaryBandageUseItem? _bandageUseSelected;
     private bool _bandageUseBusy,_bandageUseFresh,_bandageUseUnknown,_bandageUseArmed;
     private string _bandageUseNotice="";
+    private Func<OrdinaryBandageUseState,Func<bool>,bool>? _invalidateBandageProjection;
+    public bool InvalidateOrdinaryBandageUseProjection(OrdinaryBandageUseState expected,Func<bool> current)
+        =>_invalidateBandageProjection?.Invoke(expected,current)==true;
     private readonly List<(Button Button,Action Handler)> _bandageUseHandlers=[];
     private OptionButton? _bandageUseChoice;
     private OptionButton.ItemSelectedEventHandler? _bandageUseChoiceHandler;
@@ -33,6 +36,7 @@ public partial class GameUi
     }
     private void RetireBandageUsePanel()
     {
+        _invalidateBandageProjection=null;
         var panel=_bandageUsePanel;var handlers=_bandageUseHandlers.ToArray();var choice=_bandageUseChoice;var selected=_bandageUseChoiceHandler;
         _bandageUsePanel=null;_bandageUseHandlers.Clear();_bandageUseChoice=null;_bandageUseChoiceHandler=null;
         foreach(var (button,handler) in handlers)if(GodotObject.IsInstanceValid(button))button.Pressed-=handler;
@@ -139,6 +143,21 @@ public partial class GameUi
         Add("关闭面板",true,()=>{_bandageUseSelected=null;_bandageUseArmed=false;RetireBandageUsePanel();});
         if(epoch!=_bandageUseEpoch||!ReferenceEquals(state,_bandageUseState)||!BandageUseLive(regions)){foreach(var(b,h)in handlers)b.Pressed-=h;choice.ItemSelected-=choose;box.QueueFree();return;}
         _bandageUsePanel=box;_bandageUseHandlers.AddRange(handlers);_bandageUseChoice=choice;_bandageUseChoiceHandler=choose;
+        _invalidateBandageProjection=(expected,sourceCurrent)=>
+        {
+            bool Still()=>sourceCurrent()&&Current()&&ReferenceEquals(expected,state)&&!_bandageUseBusy&&!_bandageUseUnknown&&
+                ReferenceEquals(choice,_bandageUseChoice)&&BandageUseLive(choice)&&BandageUseLive(label)&&BandageUseLive(buttons[0]);
+            if(!Still())return false;
+            _bandageUseFresh=false;_bandageUseArmed=false;_bandageUseSelected=null;
+            _bandageUseNotice="状态已变化，请显式读取；上次生命与库存不代表当前状态。";
+            buttons[0].Disabled=true;if(!Still())return false;
+            choice.Disabled=true;if(!Still())return false;
+            label.Text="NEW自制绷带 · 状态已变化，请显式读取\n"+
+                $"上次确认 HP {expected.Hp}/{expected.MaxHp} · 合法绷带 {expected.Items.Count} 件\n旧选择已失效；未自动读取或消费。";
+            if(!Still())return false;
+            label.TooltipText=label.Text;
+            return Still();
+        };
         regions!.AddChild(box);
         if(!Current())return;
         if(BandageUseLive(_bandageUseEntry)){_bandageUseEntry!.Disabled=_bandageUseBusy;}
