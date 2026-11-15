@@ -30,10 +30,11 @@ public partial class BusinessMain
         if(!Current())return;
         _ui.ObserveOrdinaryRabbitMinimapSelection((state.CharacterId,state.CharacterGeneration,state.Practice.Generation,id,state.MovementSession));
         if(!Current())return;
-        _ui.SetAdventureNotice($"已选练功兔 {id} · NEW：按数字3单次普通攻击；等待回包，不能长按连击");
+        _ui.SetAdventureNotice($"已选练功兔 {id} · NEW：按数字3单次普通攻击；等待回包，不能长按连击；G向上次确认位置步行");
     }
     private bool PracticeBasicShortcut(InputEvent input)
     {
+        if(PracticeApproachShortcut(input))return true;
         if(input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Key3} key||
             key.CtrlPressed||key.AltPressed||key.ShiftPressed||key.MetaPressed||_combatTestMode||MobileBootstrapEnabled||
             _configuredWorldEntry||!_inAdventure||_ui.Page!="adventure"||_ui.TextFocused||_ui.ModalOpen||

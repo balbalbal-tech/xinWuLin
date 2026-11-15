@@ -63,6 +63,7 @@ public partial class GameUi
                     label.HorizontalAlignment=HorizontalAlignment.Center;label.VerticalAlignment=VerticalAlignment.Center;
                     var bound=new StorageCell(slot,button,label,warehouse,index,expansion);_storageCells.Add(bound);
                     button.ButtonDown+=()=>bound.GestureEpoch=_storageRenderEpoch;
+                    if(!warehouse||index<24){button.FocusMode=FocusModeEnum.All;BindStorageCellKeys(bound);}
                 }
             }
             if(p.Object("$WarehouseBagForm?")is {} box)
@@ -147,7 +148,7 @@ public partial class GameUi
             cell.Button.Disabled=busy||!fresh||unavailable||!eligible;
             cell.Text.Text=unavailable?"未开放":item is null?(_storageArrange&&eligible?"见证空格":""):item.Name+(item.Quantity>1?$"\n×{item.Quantity}":"");cell.Text.Visible=true;
             cell.Button.TooltipText=unavailable?(cell.Warehouse?"NEW临时规则仅开放前24格；此原版格子暂不可用":"当前不可用"):item is null?(_storageArrange&&eligible?"NEW 仅此刚腾空格有紧接上次已保存操作的证据，可确认移入":"空格暂无完整见证，不可移入；可使用已有两件交换") :
-                item.Name+"\n"+(_storageArrange&&!eligible?"需先从仓库取回且来源可追溯；原starter武器缺装备位置历史，不支持整理":!eligible?"此物品/堆叠暂不支持存取":cell.Warehouse?"选择后确认取回行囊":"选择后确认存入储物箱")+$" · 数量{item.Quantity}\nNEW物品控制器 · 服务端确认后生效";
+                item.Name+"\n"+(_storageArrange&&!eligible?"需先从仓库取回且来源可追溯；原starter武器缺装备位置历史，不支持整理":!eligible?"此物品/堆叠暂不支持存取":cell.Warehouse?"选择后确认取回行囊":"选择后确认存入储物箱")+$" · 数量{item.Quantity}\n焦点格可按方向键定位；Enter/Space仅选择，仍需另行确认\nNEW物品控制器 · 服务端确认后生效";
             if(item is not null&&StorageVerifiedIcon(item)is {} icon)
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
                 TextIn(cell.Root,"$num",item.Quantity.ToString());VisibleIn(cell.Root,"$num",item.Quantity>1);}

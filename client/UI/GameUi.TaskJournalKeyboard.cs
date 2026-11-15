@@ -20,17 +20,22 @@ public partial class GameUi
         Control.GuiInputEventHandler input=e=>
         {
             if(e is not InputEventKey {Pressed:true,Echo:false} k||k.AltPressed||k.CtrlPressed||k.MetaPressed||k.ShiftPressed||
-                k.Keycode is not (Key.Up or Key.Down)||!Current()||!button.HasFocus())return;
+                k.Keycode is not (Key.Up or Key.Down or Key.Home or Key.End)||!Current()||!button.HasFocus())return;
             var visible=_journalKeyRows.Where(r=>GodotObject.IsInstanceValid(r.Button)&&!r.Button.IsQueuedForDeletion()&&r.Button.IsVisibleInTree()&&!r.Button.Disabled).ToArray();
             int index=Array.FindIndex(visible,r=>ReferenceEquals(r.Button,button));if(index<0)return;
-            int next=Math.Clamp(index+(k.Keycode==Key.Down?1:-1),0,visible.Length-1);
+            int next=k.Keycode switch
+            {
+                Key.Home=>0,
+                Key.End=>visible.Length-1,
+                _=>Math.Clamp(index+(k.Keycode==Key.Down?1:-1),0,visible.Length-1)
+            };
             button.AcceptEvent();if(next==index)return;
             var target=visible[next];
-            if(target.Select is null) { FocusJournalKeyRow(target.Button,epoch);return; } // 283 is an action, never synthesize it from an arrow.
+            if(target.Select is null) { FocusJournalKeyRow(target.Button,epoch);return; } // 283 is an action, never synthesize it from row navigation.
             RunJournalRowSelection(target.Key,epoch,target.Select,true);
         };
         _journalKeyRows.Add(new(key,button,select,input));button.GuiInput+=input;
-        // Arrow handling is active only on a focused row; search and filter keys are untouched.
+        // NEW Home/End and arrow handling apply only to focused visible rows; search/filter keys are untouched.
     }
     private void RunJournalRowSelection(string key,long epoch,Action select,bool arrow=false)
     {
