@@ -188,7 +188,7 @@ public partial class BusinessMain
     {
         if (!LegacyGameplayEnabled) return false;
         if (!_inAdventure || _ui.Page != "adventure") return false;
-        if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
+        if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         { LeaveCharacter(); GetViewport().SetInputAsHandled(); return true; }
         if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Space } && !_ui.TextFocused)
         { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }
