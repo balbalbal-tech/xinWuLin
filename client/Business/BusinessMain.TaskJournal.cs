@@ -83,6 +83,17 @@ public partial class BusinessMain
             _pendingStarterStory is {Opcode:StarterStoryOp.StateRequest})
             _journalTalkOrigin=new(connection,authentication,_starterStoryEpoch,displayed.CharacterId,displayed.Generation,movement.Session,contact.Key);
     }
+    private bool CanOpenTaskJournalCrafting(StarterStoryState displayed,int taskId)=>
+        taskId==282&&_starterStoryView=="journal"&&_ui.TaskJournalSelection==taskId&&TaskJournalReadAvailable&&
+        ReferenceEquals(displayed,_starterStoryReply?.State)&&CanSendStarterStory(StarterStoryOp.StateRequest)&&CraftingOwner&&
+        displayed.Tasks.Any(t=>t.TaskId==taskId&&t.Accepted&&!t.Completed&&!t.ObjectiveMet);
+    private void OpenTaskJournalCrafting(StarterStoryState displayed,int taskId)
+    {
+        if(!CanOpenTaskJournalCrafting(displayed,taskId))return;
+        // Existing explicit open/read only. Recipe 1 is the existing default;
+        // no Start/Rest/Cancel, queue replacement or inferred crafting permission.
+        OpenOrdinaryCrafting();
+    }
     private bool CanNavigateTaskJournalNoviceTarget(StarterStoryState displayed,int taskId)=>
         _starterStoryView=="journal"&&_ui.TaskJournalSelection==taskId&&TaskJournalReadAvailable&&
         ReferenceEquals(displayed,_starterStoryReply?.State)&&CanSendStarterStory(StarterStoryOp.StateRequest)&&

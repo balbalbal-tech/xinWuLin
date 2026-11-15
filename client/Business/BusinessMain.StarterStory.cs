@@ -20,6 +20,7 @@ public partial class BusinessMain
         _ui.StarterJournalTrackedTaskRequested += OpenTrackedTaskJournal;
         _ui.StarterJournalNavigateRequested += NavigateTaskJournal;
         _ui.StarterJournalNoviceTargetRequested += NavigateTaskJournalNoviceTarget;
+        _ui.StarterJournalCraftingRequested += OpenTaskJournalCrafting;
         _ui.StarterJournalTalkRequested += TalkTaskJournal;
         _ui.StarterStoryInventoryRequested += OpenStarterInventory;
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
@@ -231,7 +232,7 @@ public partial class BusinessMain
         else if (_starterStoryView == "journal" && reply.State is { } journal)
         {
             int requestedTask=TakeTrackedTaskJournal(pending,journal);
-            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], selectionChanged:requestedTask>0,actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male",explicitTaskId:requestedTask,noviceTargetAvailable:id=>CanNavigateTaskJournalNoviceTarget(journal,id));
+            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], selectionChanged:requestedTask>0,actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male",explicitTaskId:requestedTask,noviceTargetAvailable:id=>CanNavigateTaskJournalNoviceTarget(journal,id),craftingAvailable:id=>CanOpenTaskJournalCrafting(journal,id));
             if(!ReplyCurrent())return;
             if(requestedTask>0&&!journal.Tasks.Any(t=>t.TaskId==requestedTask))
                 _ui.SetAdventureNotice("新确认的任务记录中未找到所点任务；未使用旧详情");
