@@ -51,6 +51,7 @@ public partial class GameUi
     {
         if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) return;
         UpdateAdventureHudPortrait(actor);
+        ObserveAdventureHudHistoryOwner(actor,movement);
         if(_hudTaskSelection.ObserveOwner(actor.CharacterId,actor.Generation,movement.GsMap,movement.ClientMap,movement.Session,actor.Adventure?.Revision??0))
         {_hudTaskNpcs=[];RenderAdventureTaskSelection();}
         if (_hudSelfMarker is not { } marker || !GodotObject.IsInstanceValid(marker)) return;
@@ -100,6 +101,7 @@ public partial class GameUi
         main.MaxLinesVisible = 1; detail.MaxLinesVisible = 4;
         _hudTaskChoice=new OptionButton{Name="AdventureHudTaskSelection",TooltipText="只调整本地追踪，不接取、交付或移动"};
         tracker.AddChild(_hudTaskChoice);Ui.Anchor(_hudTaskChoice,LayoutPreset.TopLeft,new(0,190),new(352,36));
+        BindAdventureHudHistory(tracker);
         RenderAdventureTaskSelection();
         main.VerticalAlignment = detail.VerticalAlignment = VerticalAlignment.Top;
         main.AddThemeColorOverride("font_color", new Color("e8ce81"));
@@ -121,6 +123,7 @@ public partial class GameUi
         if (!reply.Saved || reply.State is not { } state) return;
         if (Page != "adventure" || state.CharacterId != _hudActor || state.Generation != _hudGeneration || state.Revision < _hudTaskRevision) return;
         _hudTaskRevision = state.Revision;
+        _hudHistorySelection.Observe(state);
         if(!_hudTaskSelection.Observe(state))return;
         _hudTaskNpcs=npcs;RenderAdventureTaskSelection();
     }
@@ -139,11 +142,11 @@ public partial class GameUi
             choice.Select(selected);choice.Disabled=state is null;choice.Visible=_hudTaskSelection.InScope;
             _hudTaskChoiceHandler=index=>{
                 if(Page!="adventure"||!ReferenceEquals(choice,_hudTaskChoice)||state is null||index<0||index>=ids.Count)return;
-                if(_hudTaskSelection.Choose(state,ids[(int)index]))RenderAdventureTaskSelection();
+                if(_hudTaskSelection.Choose(state,ids[(int)index])){_hudHistorySelection.ClearSelection();RenderAdventureTaskSelection();}
             };
             choice.ItemSelected+=_hudTaskChoiceHandler;
         }
-        if(!_hudTaskSelection.InScope)return; // Existing other-map HUD owns its own text.
+        if(!_hudTaskSelection.InScope){RenderAdventureHudHistory();return;} // Existing other-map HUD owns its own text.
         string name="任务追踪",detail=state is null?"任务记录等待同步":_hudTaskSelection.Selection==-1?"已取消追踪":
             _hudTaskSelection.Selection>0?"原追踪任务已完结或不可用；请明确选择其他任务":"当前没有已接任务";
         if(_hudTaskSelection.SelectedTask is{} task)
@@ -156,9 +159,11 @@ public partial class GameUi
         AdventureHudTaskText=name+"\n"+detail;
         if(_hudTaskName is{} title&&GodotObject.IsInstanceValid(title))title.Text=name;
         if(_hudTaskDetail is{} body&&GodotObject.IsInstanceValid(body)){body.Text=detail;body.TooltipText=AdventureHudTaskText;}
+        RenderAdventureHudHistory();
     }
     private void ResetAdventureHudData()
     {
+        ResetAdventureHudHistory();
         if(_hudTaskChoice is{} choice&&GodotObject.IsInstanceValid(choice)&&_hudTaskChoiceHandler is{} handler)choice.ItemSelected-=handler;
         _hudTaskChoice=null;_hudTaskChoiceHandler=null;_hudTaskSelection.Reset();_hudTaskNpcs=[];
         _hudActor = 0; _hudGeneration = 0; _hudTaskRevision = -1;
