@@ -10,8 +10,26 @@ public partial class NewConfiguredWorldMain
  private MapLoader.NewStagedNativeInstallation? nativeMapInstallation;
  private NativeMapActors? nativeMapActors;
  private long nativeMapLoadSerial;private NativeMapLoadTicket? nativeMapLoad;
+ private string? nativeMapLoadingNotice,nativeMapLoadingPriorNotice;
+ // Own only the exact text written here. A later diagnostic always wins.
+ private void SetNativeMapLoadingNotice(NativeMapLoadTicket t,string stage)
+ {
+  if(!NativeMapLoadCurrent(t)||status is null||!GodotObject.IsInstanceValid(status))return;
+  if(nativeMapLoadingNotice is not null&&status.Text!=nativeMapLoadingNotice)return;
+  if(nativeMapLoadingNotice is null)nativeMapLoadingPriorNotice=status.Text;
+  string next=$"地图 {t.Position.ClientMapId} · {stage}；尚未确认入场";
+  if(status.Text!=next)status.Text=next;
+  nativeMapLoadingNotice=next;
+ }
+ private void ClearNativeMapLoadingNotice()
+ {
+  if(nativeMapLoadingNotice is not null&&status is not null&&GodotObject.IsInstanceValid(status)&&status.Text==nativeMapLoadingNotice)
+   status.Text=nativeMapLoadingPriorNotice??"";
+  nativeMapLoadingNotice=null;nativeMapLoadingPriorNotice=null;
+ }
  private void RetireNativeMapLoading()
  {
+  ClearNativeMapLoadingNotice();
   nativeMapLoadSerial++;var old=nativeMapLoad;nativeMapLoad=null;var install=nativeMapInstallation;nativeMapInstallation=null;var actors=nativeMapActors;nativeMapActors=null;try{actors?.Dispose();}finally{try{install?.Dispose();}finally{old?.Attempt.Retire();}}
  }
  // Called only after final-page identity/duplicates validation, before any ACK.
@@ -31,7 +49,7 @@ public partial class NewConfiguredWorldMain
   var input=MapLoader.CaptureConfiguredNative(row.ResourceDirectory+"/map.json",expected);
   var attempt=new NewMapPreparationAttempt(input);var life=ordinaryLife.State;
   nativeMapLoad=new(++nativeMapLoadSerial,connection,generation,lease.Generation,configuration,populationInfo,catalogHash,populationInfo.IdentitySha256,input.SnapshotIdentity,expected,ordinaryLifeCharacter,life?.LifeSequence,life?.Scope,p,page,attempt,install,installStaged);
-  ready=false;return true;
+  ready=false;SetNativeMapLoadingNotice(nativeMapLoad,"正在准备地图数据");return true;
  }
  private bool NativeMapLoadCurrent(NativeMapLoadTicket t)
  =>!exiting&&!gracefulExitStarted&&t.Serial==nativeMapLoadSerial&&ReferenceEquals(connection,t.Transport)&&connection.Connected&&generation==t.LocalGeneration&&connection.IsReceiveGeneration(t.ReceiveGeneration)&&ReferenceEquals(configuration,t.Configuration)&&ReferenceEquals(populationInfo,t.Population)&&catalogHash==t.CatalogHash&&populationInfo?.IdentitySha256==t.PopulationHash&&navigationIdentities.TryGetValue(t.Position.ClientMapId,out var expected)&&expected==t.ExpectedNavigationIdentity&&ordinaryLifeCharacter==t.Character&&ordinaryLife.State?.LifeSequence==t.LifeSequence&&Equals(ordinaryLife.State?.Scope,t.LifeScope)&&position==t.Position&&nextPage==pages&&pages==t.FinalPage.Pages;
@@ -59,11 +77,13 @@ public partial class NewConfiguredWorldMain
    if(options?.StagedNativeMapPreparationEnabled==true)
    {
     nativeMapInstallation=MapLoader.CreateStagedNative(prepared,prepared.Input.MapPath,t.ExpectedNavigationIdentity);
-    transferred=true;return true;
+    transferred=true;SetNativeMapLoadingNotice(t,"正在分步安装地图");return true;
    }
+   SetNativeMapLoadingNotice(t,"正在挂载地图与角色");
    nativeMapLoad=null;
    t.Install(prepared); // Godot work only on this caller/main thread.
    if(!NativeMapLoadCurrent(t)||!ready||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("map_preparation_install_retired_or_timeout");
+   ClearNativeMapLoadingNotice();
    _=AcknowledgeRoster(t.FinalPage); // same existing ACK writer and admission gates
    return false;
    }finally{if(!transferred)prepared.Dispose();}
@@ -79,10 +99,11 @@ public partial class NewConfiguredWorldMain
    bool complete=install.Step();
    if(!NativeMapLoadCurrent(t)||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("staged_map_scope_or_timeout");
    if(!complete)return true;
-   if(nativeMapActors is null){nativeMapActors=new NativeMapActors(this,t,install);return true;}
+   if(nativeMapActors is null){nativeMapActors=new NativeMapActors(this,t,install);SetNativeMapLoadingNotice(t,"正在分步准备角色");return true;}
    bool actorsComplete=nativeMapActors.Step();
    if(!NativeMapLoadCurrent(t)||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("staged_actor_scope_or_timeout");
    if(!actorsComplete)return true;
+   SetNativeMapLoadingNotice(t,"正在挂载地图与角色");
    var actors=nativeMapActors;nativeMapActors=null;nativeMapInstallation=null;nativeMapLoad=null;
    using(install)
    using(actors)
@@ -90,6 +111,7 @@ public partial class NewConfiguredWorldMain
     t.InstallStaged(install,actors);
     if(!NativeMapLoadCurrent(t)||!ready||System.Environment.TickCount64-t.Attempt.Started>=100_000)throw new InvalidDataException("staged_map_mount_retired_or_timeout");
    }
+   ClearNativeMapLoadingNotice();
    _=AcknowledgeRoster(t.FinalPage);return false;
   }
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e)||e is OperationCanceledException)

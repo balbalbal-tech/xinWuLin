@@ -1,0 +1,60 @@
+{
+  "scope": "read-only loading-stage header text; exact-string protection, not token ownership",
+  "native_execution": false,
+  "known_limit": "final attachment can block; phase labels have no guaranteed repaint deadline",
+  "historical_verification": {
+    "source": {
+      "base": "e8c66d26cad8ac21f749d86717c452e7fd5a8be5",
+      "files": [
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.MapLoading.cs",
+          "before_blob": "c6126aefd4fb0498b5f47f912740b8e69863ec6e",
+          "after_blob": "54aa40019f65ce286e6e26e179df6ea33b058f1c",
+          "sha256": "e001d3da5fe60aa2159d316c353d03e029e35bddd7f4b7afabacf18d47a0bcea"
+        }
+      ]
+    },
+    "compile": {
+      "started_utc": "2026-11-14T22:52:33.664654+00:00",
+      "scope": "Full actual Client type graph, published actor11 e8c66d26 production plus loading-stage notice; original QA and official Godot generator retained. Compile-only, no Store/Host/Main/engine or output execution.",
+      "elapsed_seconds": 56.260189062000336,
+      "exit_code": 0,
+      "timeout": false,
+      "group_remaining": [],
+      "leader_reaped": true,
+      "inputs_unchanged": true,
+      "stdout_bytes": 2849,
+      "stderr_bytes": 0,
+      "output_sha256": "4fb179e11e2e15d3b59d200662068f3fb18cb811a1b245b494eaf620c938765a"
+    },
+    "input_count": 1806,
+    "input_manifest_sha256": "a5ed9b67599e05e54bacf680aab4b64aee1a4197ac43e1c0112098202957185f"
+  },
+  "source": {
+    "base": "0f0a4e43ae6557174b77e2b444fb242f05e71e39",
+    "files": [
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.MapLoading.cs",
+        "before_blob": "b68a2232172a12730939f48e976a009eeff02962",
+        "git_blob": "560f5d3e47b0ae6b39b55414aaca313fff65d5e2",
+        "sha256": "28cb26eeaf57d93890166280c921b8354a3361a2a893d60094d0c33c71b2e4aa"
+      }
+    ]
+  },
+  "compile": {
+    "started_utc": "2026-11-15T04:35:33.986661+00:00",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed": 67.65776889500194,
+    "pid": 7,
+    "remaining": [],
+    "inputs_unchanged": true,
+    "output_sha256": "5798e49599aa349594f67c684471e2d2c6b935eaf83593f171ac49fbd163a5d8",
+    "scope": "client type compile only; output never executed"
+  },
+  "input_count": 1834,
+  "source_count": 1661,
+  "input_manifest_sha256": "c7be1342ac7c003890f81390d023ff2247ef36b92cd645e383a9850f030b5597",
+  "combined_scope": "published main0f0a Client plus loading notice and note rename only; no unapproved294 budget change",
+  "new_native_execution": false
+}
