@@ -217,7 +217,32 @@ public partial class GameUi
         if(lessonSkillId==36&&OrdinaryCombatEnvelope.Learned(state,36)&&state?.Upgrade35 is {Completed:true})
             options.Add(("查看迦叶腿2级教学（NEW）","Ordinary36UpgradeOpen",()=>Ordinary36UpgradeOpenRequested?.Invoke(menu),!busy));
         options.Add(("离开","OrdinaryCombatLessonClose",CloseModal,true));
+        text+="\n\n"+OrdinaryPracticeProgressGuide(state,lessonSkillId);
         RenderStarterDialogue(menu,text,options);
+    }
+    // Read-only directions from this lesson's confirmed snapshot. Never opens an action or computes eligibility.
+    private static string OrdinaryPracticeProgressGuide(OrdinaryCombatState? state,int lessonSkillId)
+    {
+        const string title="NEW练功进度与入口（上次确认）\n";
+        const string practice="练功与一次性补助：离开对话后查看普通练功卡；开轮、技能新轮及领取均须另行点击，以卡片当前服务器状态为准。此处未读取轮次或补助状态。";
+        if(state is not {Enabled:true,Saved:true}||!OrdinaryCombatEnvelope.Valid(state))
+            return title+"尚无可用的已保存教学快照，不能据此判断是否已学习或可付费。\n"+practice;
+        bool learned35=OrdinaryCombatEnvelope.Learned(state,35),learned36=OrdinaryCombatEnvelope.Learned(state,36);
+        string levels=(learned35?$"罗汉拳：{state.Upgrade35?.CurrentLevel??1}级":"罗汉拳：此快照未记录学习")+"；"+
+            (learned36?$"迦叶腿：{state.Upgrade36?.CurrentLevel??1}级":"迦叶腿：此快照未记录学习");
+        string next;
+        if(!learned35)next="入口位置：武师的罗汉拳基础练习页；实际能否学习以该页服务器结果为准。";
+        else if(!learned36)next="入口位置：重新与武师交谈，选择‘迦叶腿第二课’；这里不代替学习条件检查。";
+        else if(state.Upgrade35 is {Completed:false})next=lessonSkillId==35?
+            "本页‘查看罗汉拳2级教学’可查看条件；查看不会付款。":
+            "入口位置：武师的罗汉拳基础练习页 → ‘查看罗汉拳2级教学’；查看不会付款。";
+        else if(state.Upgrade35 is {Completed:true}&&state.Upgrade36 is {Completed:false})next=lessonSkillId==36?
+            "本页‘查看迦叶腿2级教学（NEW）’可查看条件；查看不会付款。":
+            "入口位置：武师的迦叶腿第二课页 → ‘查看迦叶腿2级教学（NEW）’；查看不会付款。";
+        else if(state.Upgrade35 is {Completed:true}&&state.Upgrade36 is {Completed:true})
+            next="两项2级教学均有已保存确认；可用‘查看已学武功’查看，不表示其他武功已开放。";
+        else next="升级详情未完整提供；请查看现有教学页，不据缺失记录推断资格。";
+        return title+levels+"\n"+next+"\n"+practice+"\n以上是入口指引，不保证完整成长及多轮存档容量已实机验证。";
     }
     public void ShowOrdinary35Upgrade(StarterStoryMenu menu,OrdinaryCombatState? state,bool busy,string notice)
     {
