@@ -183,6 +183,7 @@ public partial class GameUi
                     !ReferenceEquals(historyFilter, _journalHistoryFilterChoice) || index is < 0 or > 2) return;
                 _journalHistoryPhase = (int)index; _journalHistorySelected = 0;
                 ShowTaskJournal(state, npcs, true, actorName, gender,noviceTargetAvailable:noviceTargetAvailable,craftingAvailable:craftingAvailable);
+                RestoreTaskJournalHistoryFilterFocus(state, epoch, (int)index);
             };
             _journalHistoryFilterAction = historyFilterAction; historyFilter.ItemSelected += historyFilterAction;
             var search=new LineEdit{Name="TaskJournalLocalSearch",ClearButtonEnabled=true,Position=new Vector2(16,48),CustomMinimumSize=new Vector2(476,32),MaxLength=64,
@@ -194,10 +195,19 @@ public partial class GameUi
                 if(!_journalSearch.Set(text))return;
                 string query=_journalSearch.Text;int caret=search.CaretColumn;
                 ShowTaskJournal(state,npcs,true,actorName,gender,noviceTargetAvailable:noviceTargetAvailable,craftingAvailable:craftingAvailable);
-                var current=_journalSearchBox;
-                bool Owns()=>_section=="starter-journal"&&_journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&_journalHistoryRevision==state.Revision&&
-                    _journalSearch.Text==query&&ReferenceEquals(current,_journalSearchBox)&&current is not null&&GodotObject.IsInstanceValid(current)&&!current.IsQueuedForDeletion();
-                if(!Owns())return;current!.GrabFocus();if(!Owns())return;current.CaretColumn=Math.Min(caret,current.Text.Length);
+                var current=_journalSearchBox;var currentPanel=_sourcePanel;
+                bool Owns()=>_journalRenderEpoch==epoch+1&&Page=="adventure"&&_section=="starter-journal"&&!_starterBusy&&
+                    _journalOwner==state.CharacterId&&_journalGeneration==state.Generation&&_journalHistoryRevision==state.Revision&&
+                    _journalSearch.Text==query&&ReferenceEquals(current,_journalSearchBox)&&ReferenceEquals(currentPanel,_sourcePanel)&&
+                    current is not null&&GodotObject.IsInstanceValid(current)&&!current.IsQueuedForDeletion()&&current.IsInsideTree()&&current.IsVisibleInTree()&&current.Editable&&
+                    currentPanel is not null&&GodotObject.IsInstanceValid(currentPanel)&&!currentPanel.IsQueuedForDeletion()&&
+                    currentPanel.IsInsideTree()&&currentPanel.IsVisibleInTree()&&currentPanel.IsAncestorOf(current)&&current.Text==query;
+                if(!Owns())return;
+                var focus=current!.GetViewport()?.GuiGetFocusOwner();
+                if(focus is not null&&!ReferenceEquals(focus,current))return;
+                current.GrabFocus();
+                if(!Owns()||!current.HasFocus())return;
+                current.CaretColumn=Math.Clamp(caret,0,current.Text.Length); // Last operation; never write after caret callbacks.
             };
             _journalSearchHandler=searchHandler;search.TextChanged+=searchHandler;
             BindJournalSearchRowEntry(search,epoch);
