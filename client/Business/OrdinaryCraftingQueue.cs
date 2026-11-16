@@ -7,6 +7,10 @@ internal sealed class OrdinaryCraftingQueue
 {
     internal const int MaximumCount = 10;
     internal const string Policy = OrdinaryCraftingDefinitions.Policy;
+    internal sealed record ConfirmedProduct(uint Character,int Generation,int RecipeId,long InstanceId,long PlayerRevision);
+    private readonly List<ConfirmedProduct> _products=[];
+    internal object ProductBatch { get; private set; } = new();
+    internal IReadOnlyList<ConfirmedProduct> ConfirmedProducts => _products.ToArray();
     internal int RecipeId { get; private set; } = 1;
     internal bool Active { get; private set; }
     internal int Requested { get; private set; }
@@ -32,7 +36,7 @@ internal sealed class OrdinaryCraftingQueue
     {
         if (Active || count < 2 || count > SelectionLimit(s) || !Known(s) || !s.CanStart || s.Code.Length != 0 || s.Pending is not null ||
             s.AvailableStamina < s.Recipe.StaminaCost || s.ActorRevision < 0 || s.PlayerRevision < 0 || s.CharacterId == 0 || s.Generation < 1) return false;
-        RecipeId=s.Recipe.Id; Requested=count; Completed=0; InitialPlayerRevision=s.PlayerRevision; _character=s.CharacterId; _generation=s.Generation;
+        ProductBatch=new(); _products.Clear(); RecipeId=s.Recipe.Id; Requested=count; Completed=0; InitialPlayerRevision=s.PlayerRevision; _character=s.CharacterId; _generation=s.Generation;
         _request=""; _requests.Clear(); _items.Clear(); _submitted=_clock=now; Active=true; Status="等待逐件提交"; return true;
     }
     internal bool Submitted(string id, OrdinaryCraftingState s, ulong now)
@@ -42,7 +46,7 @@ internal sealed class OrdinaryCraftingQueue
         { Stop("提交条件已变化"); return false; }
         _request=id; _actor=s.ActorRevision; _player=s.PlayerRevision; _submitted=now; Status="等待当前回执"; return true;
     }
-    internal void Observe(OrdinaryCraftingState? s, bool accepted, bool saved, ulong now)
+    internal void Observe(OrdinaryCraftingState? s, bool accepted, bool saved, ulong now, bool recordProduct=true)
     {
         if (!Active) return;
         if (!CheckProgress(now)) return;
@@ -60,6 +64,8 @@ internal sealed class OrdinaryCraftingQueue
         if (r is not {Status:"completed",Code:"",ItemInstanceId:>0} || r.RecipeId != RecipeId || r.CraftRequestId != _request ||
             s.ActorRevision < _actor+2 || s.PlayerRevision < _player+2 || !_items.Add(r.ItemInstanceId))
         { Stop("当前制造未确认完成"); return; }
+        // Only expose the already accepted terminal item; this list never advances the queue.
+        if(recordProduct) _products.Add(new(s.CharacterId,s.Generation,RecipeId,r.ItemInstanceId,s.PlayerRevision));
         Completed++; _request=""; _submitted=now;
         if (Completed == Requested) { Active=false; Status="全部已确认入包"; }
         else Status="当前已入包，等待下一件";
@@ -71,7 +77,7 @@ internal sealed class OrdinaryCraftingQueue
     internal void Stop(string reason)
     { if (!Active) return; Active=false; _request=""; Status=reason; }
     internal void Reset()
-    { Active=false; RecipeId=1; Requested=Completed=0; _request=""; Status=""; _requests.Clear(); _items.Clear(); }
+    { ProductBatch=new(); _products.Clear(); Active=false; RecipeId=1; Requested=Completed=0; _request=""; Status=""; _requests.Clear(); _items.Clear(); }
     private bool Current(OrdinaryCraftingState s) => Known(s) && s.CharacterId == _character && s.Generation == _generation && s.Recipe.Id == RecipeId;
     private bool CheckProgress(ulong now)
     {

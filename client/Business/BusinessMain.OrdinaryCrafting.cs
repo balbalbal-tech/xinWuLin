@@ -117,7 +117,7 @@ public partial class BusinessMain
         _craftingNotice = _craftingUnavailable ? "普通制造尚未开放" : !fresh ? "状态已变化，正在同步…" : !reply.Saved ? "保存待确认" : !reply.Accepted ? CraftingNotice(reply.Code) :
             s!.Pending is not null ? "正在制造…" : s.LastReceipt is {Status:"completed"} ? "上次已确认"+OrdinaryCraftingDefinitions.Recipe(s.LastReceipt.RecipeId).Name+"制造完成；当前持有请核对行囊" : s.LastReceipt is {Status:"cancelled"} ? "已取消制造" : "";
         CheckOrdinaryCraftingQueueOwner();
-        if (_craftingQueue.Active) _craftingQueue.Observe(fresh?OrdinaryCraftingDefinitions.Select(s,_craftingQueue.RecipeId):null,reply.Accepted,reply.Saved,Time.GetTicksMsec());
+        if (_craftingQueue.Active) _craftingQueue.Observe(fresh?OrdinaryCraftingDefinitions.Select(s,_craftingQueue.RecipeId):null,reply.Accepted,reply.Saved,Time.GetTicksMsec(),!reply.WasReplay);
         OrdinaryCraftingObservedForQa?.Invoke(reply); RefreshOrdinaryCrafting();
         if (fresh && s!.LastReceipt is {Status:"completed"}) InvalidateOrdinaryGrowthConditions();
     }
@@ -129,6 +129,8 @@ public partial class BusinessMain
         _ui.ShowOrdinaryCrafting(SelectedCraftingState,_pendingOrdinaryCrafting is not null||_restMutation.Blocked,CraftingFresh,_craftingNotice);
         _ui.ShowOrdinaryRest(_ordinaryCraftingState?.Rest,CraftingFresh,_pendingOrdinaryCrafting is not null,_craftingQueue.Active,_restMutation.Blocked,RestRetryAvailable);
         _ui.ShowRestCraftIntent(CanPlanRestCraft,_restCraftIntent.Active,_restCraftIntent.Status);
+        _ui.ObserveCraftProductHistory(_craftingQueue.ConfirmedProducts.Count,CraftProductSelectionReady()&&CraftProductBatchOwnerCurrent(_craftingQueueOwner));
+        _ui.RetireInvalidCraftProductChoices();
     }
     private void ProcessOrdinaryCrafting()
     {

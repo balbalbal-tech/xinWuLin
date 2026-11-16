@@ -8,10 +8,37 @@ public partial class BusinessMain
     private CraftProductReturn? _craftProductReturn;
     private void OpenOrdinaryCraftingProduct()
     {
-        if(!CraftingOwner || !CraftingFresh || !_ui.OrdinaryCraftingQueueView || _craftingQueue.Active ||
-            _pendingOrdinaryCrafting is not null || CombatTestOwner ||
-            OrdinaryCraftingProductLocation.From(_ordinaryCraftingState) is not {} product ||
-            !CanSendStarterStory(StarterStoryOp.StateRequest))return;
+        if(!CraftProductSelectionReady())return;
+        var last=OrdinaryCraftingProductLocation.From(_ordinaryCraftingState);
+        var batch=_craftingQueue.ProductBatch;
+        var owner=_craftingQueueOwner;
+        var products=_craftingQueue.ConfirmedProducts.ToArray();
+        bool Current()=>CraftProductSelectionReady()&&ReferenceEquals(batch,_craftingQueue.ProductBatch)&&
+            ReferenceEquals(owner,_craftingQueueOwner)&&CraftProductBatchOwnerCurrent(owner);
+        if(products.Length==0||!Current()) { if(last is not null)OpenOrdinaryCraftingProductLocation(last);return; }
+        var choices=new List<(string Label,Action Choose)>();
+        if(last is not null)choices.Add(("上次已确认成品",()=>{if(Current())OpenOrdinaryCraftingProductLocation(last);}));
+        for(int n=0;n<products.Length;n++)
+        {
+            var product=products[n];
+            choices.Add(($"本轮记录{n+1} · {OrdinaryCraftingDefinitions.Recipe(product.RecipeId).Name} · 实例{product.InstanceId}",()=>
+            {
+                if(!Current()||!_craftingQueue.ConfirmedProducts.Any(x=>ReferenceEquals(x,product)))return;
+                OpenOrdinaryCraftingProductLocation(new(product.Character,product.Generation,product.PlayerRevision,product.RecipeId,product.InstanceId));
+            }));
+        }
+        _ui.ShowCraftProductChoices(choices,Current);
+    }
+    private bool CraftProductBatchOwnerCurrent(CraftingQueueOwner? owner)=>owner is not null&&
+        ReferenceEquals(owner.Transport,_connection)&&owner.TransportGeneration==_connection.CaptureReceiveLease().Generation&&
+        owner.Connection==_connectionGeneration&&owner.Authentication==_authenticationGeneration&&
+        owner.Character==_selected&&owner.Generation==_cachedBusinessState?.Generation;
+    private bool CraftProductSelectionReady()=>CraftingOwner&&CraftingFresh&&_ui.OrdinaryCraftingQueueView&&
+        !_craftingQueue.Active&&_pendingOrdinaryCrafting is null&&!CombatTestOwner&&
+        CanSendStarterStory(StarterStoryOp.StateRequest);
+    private void OpenOrdinaryCraftingProductLocation(OrdinaryCraftingProductLocation product)
+    {
+        if(!CraftProductSelectionReady()||product.Character!=_selected||product.Generation!=_cachedBusinessState?.Generation)return;
         // Only this explicit click opens the existing read-only inventory request.
         int returnRecipe=_ui.OrdinaryCraftingRecipeId;
         if(returnRecipe is not (1 or 2))return;
