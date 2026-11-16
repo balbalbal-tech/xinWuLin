@@ -150,6 +150,7 @@ public partial class BusinessMain
         if(input is not InputEventMouseButton{ButtonIndex:MouseButton.Left} mouse || !_adventure.IsReady || _ui.ModalOpen || SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position))return false;
         if(mouse.Pressed)
         {
+            _starterPressedTarget=0;_starterTrainingClick.Cancel();
             if(!_adventure.TryStarterTrainingTarget(mouse.Position,out int target))return false;
             _starterPressedTarget=target;_starterTrainingClick.Begin(mouse,GetViewport().GetScreenTransform());GetViewport().SetInputAsHandled();return true;
         }

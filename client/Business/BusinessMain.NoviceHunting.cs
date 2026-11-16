@@ -209,6 +209,7 @@ public partial class BusinessMain
         if(input is not InputEventMouseButton{ButtonIndex:MouseButton.Left} mouse || !_adventure.IsReady || _ui.ModalOpen || SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position))return false;
         if(mouse.Pressed)
         {
+            _rabbitPressedTarget=0;_rabbitPressedIntent=null;_rabbitTrainingClick.Cancel();
             if(!_adventure.TryNoviceHuntingTarget(mouse.Position,out int target))return false;
             var snapshot=_rabbitTrainingState;
             var pressedShown=snapshot?.Targets.SingleOrDefault(t=>t.TargetId==target);
