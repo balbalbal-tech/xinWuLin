@@ -120,6 +120,7 @@ public partial class GameUi
         void Zoom(float delta)
         {
             if (!Current()) return;
+            ++_readonlyEntityLocateGeneration;
             _ordinaryReadonlyMapZoom = Math.Clamp(_ordinaryReadonlyMapZoom + delta, .5f, 2f);
             RefreshOrdinaryReadonlyMap(panel, epoch);
         }
@@ -157,6 +158,7 @@ public partial class GameUi
     {
         if (!CurrentOrdinaryReadonlyMap(panel, epoch) || _ordinaryReadonlyMapScroll is not { } scroll ||
             _ordinaryReadonlyMapCanvas is not { } canvas || _ordinaryReadonlyMapFrame is not { } frame) return;
+        ++_readonlyEntityLocateGeneration;
         var (u, v) = OrdinaryMinimapRatios(frame.X, frame.Z);
         scroll.ScrollHorizontal = Math.Max(0, (int)(u * canvas.Size.X - scroll.Size.X / 2));
         if (!CurrentOrdinaryReadonlyMap(panel, epoch) || !ReferenceEquals(frame, _ordinaryReadonlyMapFrame) || !ReferenceEquals(scroll, _ordinaryReadonlyMapScroll)) return;

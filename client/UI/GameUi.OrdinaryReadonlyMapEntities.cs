@@ -16,7 +16,7 @@ public partial class GameUi
     private NoviceHuntingState? _readonlyEntityRabbits;
     private Vector2 _readonlyEntitySize;
     private string _readonlyEntityFilter = "";
-    private long _readonlyEntityGeneration;
+    private long _readonlyEntityGeneration, _readonlyEntityLocateGeneration;
     private bool _readonlyEntityRefreshQueued;
     private static bool ReadonlyEntityPoint(double x, double z)
     {
@@ -53,8 +53,29 @@ public partial class GameUi
         OpenOrdinaryReadonlyMap();
         if (_ordinaryReadonlyMapPanel is not { } panel || _ordinaryReadonlyMapEpoch != expectedEpoch || CombatTestNavigationRevision != expectedNavigation || frame != _ordinaryReadonlyMapFrame ||
             ReadonlyNpcPoint(expectedWorld,key) != point) return false;
-        long epoch = _ordinaryReadonlyMapEpoch;
-        return CenterReadonlyMapEntity(panel,epoch,point,()=>frame == _ordinaryReadonlyMapFrame && ReadonlyNpcPoint(expectedWorld,key) == point);
+        long epoch = _ordinaryReadonlyMapEpoch, intent = ++_readonlyEntityLocateGeneration;
+        if (_ordinaryReadonlyMapScroll is not { } scroll || _ordinaryReadonlyMapCanvas is not { } canvas) return false;
+        int horizontal = scroll.ScrollHorizontal, vertical = scroll.ScrollVertical;
+        // True means one local display intention was queued, not that scrolling completed.
+        _ = CompleteReadonlyNpcLocateAfterLayout(panel,epoch,intent,frame!,expectedWorld,key,point,scroll,canvas,horizontal,vertical);
+        return true;
+    }
+    private async System.Threading.Tasks.Task CompleteReadonlyNpcLocateAfterLayout(Control panel,long epoch,long intent,
+        OrdinaryReadonlyMapFrame frame,AdventureWorldState world,string key,ReadonlyMapEntity point,
+        ScrollContainer scroll,Control canvas,int horizontal,int vertical)
+    {
+        // A real next process frame, as required for newly inserted scroll content;
+        // CallDeferred alone is not a guarantee that container layout has completed.
+        await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+        bool Current() => GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion() &&
+            intent == _readonlyEntityLocateGeneration && CurrentOrdinaryReadonlyMap(panel,epoch) &&
+            frame == _ordinaryReadonlyMapFrame && ReadonlyNpcPoint(world,key) == point &&
+            ReferenceEquals(scroll,_ordinaryReadonlyMapScroll) && ReferenceEquals(canvas,_ordinaryReadonlyMapCanvas) &&
+            ReadonlyMapLive(scroll) && ReadonlyMapLive(canvas);
+        if (!Current() || scroll.ScrollHorizontal != horizontal || scroll.ScrollVertical != vertical) return;
+        // After this call begins, the explicit center consumes the intention generation.
+        CenterReadonlyMapEntity(panel,epoch,point,()=>GodotObject.IsInstanceValid(this) &&
+            frame == _ordinaryReadonlyMapFrame && ReadonlyNpcPoint(world,key) == point);
     }
     private void BuildReadonlyMapEntities(VBoxContainer column, Control canvas, Control panel, long epoch)
     {
@@ -63,10 +84,14 @@ public partial class GameUi
         var rows = new VBoxContainer(); _readonlyEntityRows = rows; column.AddChild(rows);
         var layer = new Control { MouseFilter = MouseFilterEnum.Ignore }; _readonlyEntityLayer = layer; canvas.AddChild(layer);
         bool Current() => CurrentOrdinaryReadonlyMap(panel,epoch) && ReferenceEquals(search,_readonlyEntitySearch) && ReferenceEquals(rows,_readonlyEntityRows);
-        search.TextChanged += _ => { if (Current()) RefreshReadonlyMapEntities(); };
+        search.TextChanged += _ => { if (Current()) { ++_readonlyEntityLocateGeneration; RefreshReadonlyMapEntities(); } };
     }
     private void QueueReadonlyMapEntitiesRefresh()
     {
+        // Retire a queued locate immediately when either observation changes, before
+        // the deferred renderer runs. This writes only a local counter.
+        if (!ReferenceEquals(_readonlyEntityWorld,_npcMinimapSnapshot) || !ReferenceEquals(_readonlyEntityRabbits,_rabbitMinimapSnapshot))
+            ++_readonlyEntityLocateGeneration;
         // Do not introduce new synchronous UI callbacks into accepted-world/attack processing.
         if (_readonlyEntityRefreshQueued || _ordinaryReadonlyMapPanel is not { } panel) return;
         long epoch = _ordinaryReadonlyMapEpoch;
@@ -87,6 +112,7 @@ public partial class GameUi
         if (frame == _readonlyEntityFrame && ReferenceEquals(world,_readonlyEntityWorld) && ReferenceEquals(rabbits,_readonlyEntityRabbits) &&
             size == _readonlyEntitySize && filter == _readonlyEntityFilter) return;
         long epoch = _ordinaryReadonlyMapEpoch, generation = ++_readonlyEntityGeneration;
+        ++_readonlyEntityLocateGeneration;
         _readonlyEntityFrame = frame; _readonlyEntityWorld = world; _readonlyEntityRabbits = rabbits; _readonlyEntitySize = size; _readonlyEntityFilter = filter;
         _readonlyEntityChoice = null; _readonlyEntityLocate = null; // Retire selection before removing controls.
         bool Current() => generation == _readonlyEntityGeneration && CurrentOrdinaryReadonlyMap(panel,epoch) && frame == _ordinaryReadonlyMapFrame &&
@@ -140,6 +166,7 @@ public partial class GameUi
         choice.ItemSelected+=index=>
         {
             if(!Current()||!ReferenceEquals(choice,_readonlyEntityChoice)||!ReferenceEquals(locate,_readonlyEntityLocate))return;
+            ++_readonlyEntityLocateGeneration;
             pressed=null;selected=index>0&&index<=shown.Length?shown[(int)index-1]:null;
             locate.Disabled=selected is null;
         };
@@ -150,15 +177,16 @@ public partial class GameUi
     private bool CenterReadonlyMapEntity(Control panel,long epoch,ReadonlyMapEntity point,Func<bool> current)
     {
         if(!CurrentOrdinaryReadonlyMap(panel,epoch)||!current()||_ordinaryReadonlyMapScroll is not{} scroll||_ordinaryReadonlyMapCanvas is not{} canvas)return false;
+        long locate = ++_readonlyEntityLocateGeneration;
         var (u,v)=OrdinaryMinimapRatios(point.X,point.Z);
         scroll.ScrollHorizontal=Math.Max(0,(int)(u*canvas.Size.X-scroll.Size.X/2));
-        if(!CurrentOrdinaryReadonlyMap(panel,epoch)||!current()||!ReferenceEquals(scroll,_ordinaryReadonlyMapScroll))return false;
+        if(locate!=_readonlyEntityLocateGeneration||!CurrentOrdinaryReadonlyMap(panel,epoch)||!current()||!ReferenceEquals(scroll,_ordinaryReadonlyMapScroll))return false;
         scroll.ScrollVertical=Math.Max(0,(int)((1-v)*canvas.Size.Y-scroll.Size.Y/2));
-        return CurrentOrdinaryReadonlyMap(panel,epoch)&&current();
+        return locate==_readonlyEntityLocateGeneration&&CurrentOrdinaryReadonlyMap(panel,epoch)&&current();
     }
     private void RetireReadonlyMapEntityFields()
     {
-        ++_readonlyEntityGeneration;_readonlyEntityRefreshQueued=false;
+        ++_readonlyEntityGeneration;++_readonlyEntityLocateGeneration;_readonlyEntityRefreshQueued=false;
         _readonlyEntitySearch=null;_readonlyEntityRows=null;_readonlyEntityLayer=null;_readonlyEntityChoice=null;_readonlyEntityLocate=null;
         _readonlyEntityFrame=null;_readonlyEntityWorld=null;_readonlyEntityRabbits=null;_readonlyEntityFilter="";_readonlyEntitySize=Vector2.Zero;
     }
