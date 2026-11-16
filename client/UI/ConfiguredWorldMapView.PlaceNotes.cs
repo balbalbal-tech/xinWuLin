@@ -4,13 +4,15 @@ namespace Jianxia2.Client.UI;
 public partial class ConfiguredWorldMapView
 {
  private readonly WorldMapPlaceNotes _placeNotes=new();
+ private readonly Dictionary<long,string> _placeNoteRenameDrafts=new();
  private readonly List<LineEdit> _placeNoteNameInputs=new();
  private bool PlaceNoteNameHasFocus()=>_placeNoteNameInputs.Any(c=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c)&&c.HasFocus());
- private void ClearPlaceNotes(){_placeNoteRowsRefresh=null;_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteNameInputs.Clear();}
+ private void ClearPlaceNotes(){_placeNoteRowsRefresh=null;_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteRenameDrafts.Clear();_placeNoteNameInputs.Clear();}
  private void BuildPlaceNoteRows(VBoxContainer column,long generation,WorldMapCatalog catalog,Action refreshRows)
  {
   _placeNoteNameInputs.Clear();
   _placeNotes.Bind(catalog,_state.OwnerEpoch,_state.CurrentMapId);
+  foreach(long id in _placeNoteRenameDrafts.Keys.Where(id=>!_placeNotes.Items.Any(n=>n.Id==id)).ToArray())_placeNoteRenameDrafts.Remove(id);
   if(_placeNotes.Items.Count==0)return;
   long owner=_state.OwnerEpoch;uint currentMap=_state.CurrentMapId;
   var box=new VBoxContainer{Name="WorldMapWindowPlaceNotes"};column.AddChild(box);
@@ -126,13 +128,15 @@ public partial class ConfiguredWorldMapView
     DisplayServer.ClipboardSet(text);
     if(CurrentNote())copyHint.Text="已请求复制此便签。";
    };
-   var nameInput=new LineEdit{Name="WorldMapPlaceNoteRename_"+note.Id,Text=note.Name,MaxLength=24,CustomMinimumSize=new(160,0),TooltipText="NEW：只修改这项本窗口便签名称，不改变地图或坐标。"};row.AddChild(nameInput);_placeNoteNameInputs.Add(nameInput);
+   var nameInput=new LineEdit{Name="WorldMapPlaceNoteRename_"+note.Id,Text=_placeNoteRenameDrafts.TryGetValue(note.Id,out var renameDraft)?renameDraft:note.Name,MaxLength=24,CustomMinimumSize=new(160,0),TooltipText="NEW：只修改这项本窗口便签名称，不改变地图或坐标。"};row.AddChild(nameInput);_placeNoteNameInputs.Add(nameInput);
    var rename=new Button{Text="改名",FocusMode=FocusModeEnum.All};row.AddChild(rename);
    var renameHint=Ui.Wrap("",13,Ui.Muted);row.AddChild(renameHint);
+   nameInput.TextChanged+=text=>{if(Live(nameInput)&&_placeNotes.Contains(note)&&text.Length<=24)_placeNoteRenameDrafts[note.Id]=text;};
    void RenameNote()
    {
     if(!Live(rename)||!Live(nameInput)||!Live(renameHint)||!_placeNotes.Contains(note))return;
     if(!_placeNotes.TryRename(catalog,owner,currentMap,note,nameInput.Text,out string reason)){renameHint.Text=reason;return;}
+    _placeNoteRenameDrafts.Remove(note.Id);
     refreshRows(); // Rebuild note rows only; preserve unrelated coordinates and local waypoints.
    }
    rename.Pressed+=RenameNote;
@@ -144,7 +148,7 @@ public partial class ConfiguredWorldMapView
    };
    nameInput.FocusExited+=()=>QueuePendingResize(generation);
    var remove=new Button{Text="删除",FocusMode=FocusModeEnum.All};row.AddChild(remove);
-   remove.Pressed+=()=>{if(Live(remove)&&_placeNotes.Contains(note)){if(_placeNotes.Remove(note))refreshRows();}};
+   remove.Pressed+=()=>{if(Live(remove)&&_placeNotes.Contains(note)){if(_placeNotes.Remove(note)){_placeNoteRenameDrafts.Remove(note.Id);refreshRows();}}};
   }
   bool CurrentFilter()=>Live(filter)&&Live(clearFilter)&&Live(filterRow)&&Live(filterHint)&&Live(list)&&
    ReferenceEquals(filter.GetParent(),filterRow)&&ReferenceEquals(clearFilter.GetParent(),filterRow)&&
