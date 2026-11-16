@@ -40,6 +40,11 @@ public partial class BusinessMain
         var m=_adventureMovement!;var attack=request as NoviceHuntingAttackRequest;
         _pendingNoviceHunting=new(id,op,_rabbitTrainingEpoch,_selected,_cachedBusinessState!.Generation,m.Session,m.PositionRevision,
             _rabbitTrainingState?.Revision??0,attack?.TargetId??0,attack?.TargetGeneration??0,attack?.Session??"",Time.GetTicksMsec());
+        // Retire the scheduled read only after this exact owner has a real request slot.
+        // No post-Send write: a synchronous response or owner change may schedule a newer read.
+        if(op==NoviceHuntingOp.StateRequest&&Match(id,op,out var owner)&&owner.Character==_selected&&
+            _pendingNoviceHunting is{} tracked&&tracked.Id==id&&NoviceHuntingOwnerCurrent(tracked))
+            _rabbitTrainingNeedsRefresh=false;
     }
     private void RetireNoviceHunting()
     {
@@ -69,7 +74,7 @@ public partial class BusinessMain
     private bool NoviceHuntingOwnerCurrent(NoviceHuntingPending p)=>p.Epoch==_rabbitTrainingEpoch && p.Character==_selected && p.Generation==_cachedBusinessState?.Generation &&
         _adventureMovement is {Moving:false,Saved:true} m && m.Session==p.MovementSession && m.PositionRevision==p.PositionRevision;
     private void RequestNoviceHuntingState()
-    {if(Time.GetTicksMsec()>=_rabbitTrainingNextRefreshMs && CanSendNoviceHunting(NoviceHuntingOp.StateRequest)){_rabbitTrainingNeedsRefresh=false;Send(NoviceHuntingOp.StateRequest,new EmptyRequest());}}
+    {if(Time.GetTicksMsec()>=_rabbitTrainingNextRefreshMs && CanSendNoviceHunting(NoviceHuntingOp.StateRequest)){Send(NoviceHuntingOp.StateRequest,new EmptyRequest());}}
     private void NoviceHuntingStoryObserved(StarterStoryReply story)
     {
         if(story.State is not {NoviceHunting.Adopted:true} state || !_authenticated || state.CharacterId!=_selected || state.Generation!=_cachedBusinessState?.Generation)return;
