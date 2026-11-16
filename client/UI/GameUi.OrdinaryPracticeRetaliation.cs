@@ -17,7 +17,7 @@ public partial class GameUi
     // hideTicket is a local UI correlation only, never a mutation nonce or wire authority.
     public event Action<PracticeRetaliationPresentation,long>? OrdinaryPracticeRetaliationPauseRequested;
     private PracticeRetaliationPresentation? _retaliationPresentation;
-    private Button? _retaliationEntry;
+    private Button? _retaliationEntry,_retaliationQuickPause;
     private VBoxContainer? _retaliationPanel;
     private long _retaliationEpoch,_retaliationRender,_retaliationHideTicket;
     private (uint Owner,int Generation,string Movement,string Session,long Ticket)? _retaliationHide;
@@ -29,8 +29,8 @@ public partial class GameUi
     {
         ++_retaliationEpoch;++_retaliationRender;_retaliationPresentation=null;_retaliationHide=null;
         _retaliationVisible=_retaliationSending=false;
-        var entry=_retaliationEntry;var panel=_retaliationPanel;_retaliationEntry=null;_retaliationPanel=null;
-        if(RetaliationLive(entry))entry!.QueueFree();if(RetaliationLive(panel))panel!.QueueFree();
+        var entry=_retaliationEntry;var pause=_retaliationQuickPause;var panel=_retaliationPanel;_retaliationEntry=null;_retaliationQuickPause=null;_retaliationPanel=null;
+        if(RetaliationLive(entry))entry!.QueueFree();if(RetaliationLive(pause))pause!.QueueFree();if(RetaliationLive(panel))panel!.QueueFree();
     }
     // The controller supplies all capabilities, including availability after target death/GS204.
     public void ShowOrdinaryPracticeRetaliation(PracticeRetaliationPresentation view)
@@ -63,16 +63,39 @@ public partial class GameUi
     {
         var view=_retaliationPresentation;if(view is null)return;
         long epoch=_retaliationEpoch,render=++_retaliationRender;
-        var oldEntry=_retaliationEntry;var oldPanel=_retaliationPanel;_retaliationEntry=null;_retaliationPanel=null;
-        if(RetaliationLive(oldEntry))oldEntry!.QueueFree();if(RetaliationLive(oldPanel))oldPanel!.QueueFree();
+        var oldEntry=_retaliationEntry;var oldPause=_retaliationQuickPause;var oldPanel=_retaliationPanel;_retaliationEntry=null;_retaliationQuickPause=null;_retaliationPanel=null;
+        if(RetaliationLive(oldEntry))oldEntry!.QueueFree();if(RetaliationLive(oldPause))oldPause!.QueueFree();if(RetaliationLive(oldPanel))oldPanel!.QueueFree();
         bool Current()=>epoch==_retaliationEpoch&&render==_retaliationRender&&ReferenceEquals(view,_retaliationPresentation)&&Page=="adventure";
         var regions=_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions");
         if(!Current()||!RetaliationLive(regions)||WantedEnvelopeProbeOnly)return;
-        var entry=new Button{Name="OrdinaryPracticeRetaliationEntry",Text="NEW反击练功 · 打开会话",FocusMode=FocusModeEnum.All};
-        Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,470),new(310,32));
+        // NEW local shortcut; capabilities and pause authority remain in the controller.
+        string entryStatus=view.Status switch{PracticeRetaliationDisplayStatus.Active=>"活动中",PracticeRetaliationDisplayStatus.Paused=>"已暂停",PracticeRetaliationDisplayStatus.Exhausted=>"已耗尽",PracticeRetaliationDisplayStatus.Closed=>"已结束",PracticeRetaliationDisplayStatus.Unknown=>"结果未知",_=>"无会话"};
+        bool countsKnown=!view.Busy&&(view.Status is PracticeRetaliationDisplayStatus.Active or PracticeRetaliationDisplayStatus.Paused)&&
+            view.MaximumHits>0&&view.Hits>=0&&view.Hits<=view.MaximumHits;
+        string remaining=countsKnown?$" · 余{view.MaximumHits-view.Hits}次":"";
+        var entry=new Button{Name="OrdinaryPracticeRetaliationEntry",Text=$"NEW反击·上次{entryStatus}{remaining}",FocusMode=FocusModeEnum.All,
+            TooltipText="上次确认的会话状态；余次只是本会话已确认次数的差值，不保证仍可攻击或实际剩余时间。点击查看完整会话。"};
+        entry.AddThemeFontSizeOverride("font_size",12);
+        Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,470),new(214,32));
         entry.Pressed+=()=>{if(!Current()||!ReferenceEquals(entry,_retaliationEntry)||!RetaliationLive(entry)||!entry.IsVisibleInTree())return;
             _retaliationVisible=true;RenderPracticeRetaliation();};
         _retaliationEntry=entry;regions!.AddChild(entry);if(!Current())return;
+        var quickPause=new Button{Name="OrdinaryPracticeRetaliationQuickPause",Text="暂停反击",FocusMode=FocusModeEnum.All,
+            Disabled=view.Busy||_retaliationSending||!view.CanPause||view.Status!=PracticeRetaliationDisplayStatus.Active,
+            TooltipText="显式请求暂停同一会话；不收起、不永久结束，不撤销已提交伤害。须等待服务器确认。"};
+        Ui.Anchor(quickPause,LayoutPreset.TopLeft,new(718,470),new(92,32));
+        bool QuickCurrent()=>Current()&&ReferenceEquals(quickPause,_retaliationQuickPause)&&RetaliationLive(quickPause)&&
+            quickPause.IsInsideTree()&&quickPause.IsVisibleInTree()&&ReferenceEquals(quickPause.GetParent(),regions)&&
+            ReferenceEquals(regions,_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions"));
+        quickPause.Pressed+=()=>
+        {
+            if(!QuickCurrent()||quickPause.Disabled||view.Busy||_retaliationSending||!view.CanPause||view.Status!=PracticeRetaliationDisplayStatus.Active)return;
+            _retaliationSending=true;
+            quickPause.Disabled=true;
+            if(!QuickCurrent())return;
+            OrdinaryPracticeRetaliationPauseRequested?.Invoke(view,0);
+        };
+        _retaliationQuickPause=quickPause;regions!.AddChild(quickPause);if(!Current())return;
         if(!_retaliationVisible)return;
         var box=new VBoxContainer{Name="OrdinaryPracticeRetaliationPanel",CustomMinimumSize=new(370,0),MouseFilter=MouseFilterEnum.Stop};
         Ui.Anchor(box,LayoutPreset.TopLeft,new(820,470),new(370,240));

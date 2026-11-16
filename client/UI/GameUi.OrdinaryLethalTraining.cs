@@ -17,7 +17,7 @@ public partial class GameUi
     // hideTicket is a local UI correlation only, never a mutation nonce or wire authority.
     public event Action<LethalTrainingPresentation,long>? OrdinaryLethalTrainingPauseRequested;
     private LethalTrainingPresentation? _lethalPresentation;
-    private Button? _lethalEntry;
+    private Button? _lethalEntry,_lethalQuickPause;
     private ScrollContainer? _lethalPanel;
     private long _lethalEpoch,_lethalRender,_lethalHideTicket;
     private (uint Owner,int Generation,string Movement,string Session,long Ticket)? _lethalHide;
@@ -29,8 +29,8 @@ public partial class GameUi
     {
         ++_lethalEpoch;++_lethalRender;_lethalPresentation=null;_lethalHide=null;
         _lethalVisible=_lethalSending=false;
-        var entry=_lethalEntry;var panel=_lethalPanel;_lethalEntry=null;_lethalPanel=null;
-        if(LethalLive(entry))entry!.QueueFree();if(LethalLive(panel))panel!.QueueFree();
+        var entry=_lethalEntry;var pause=_lethalQuickPause;var panel=_lethalPanel;_lethalEntry=null;_lethalQuickPause=null;_lethalPanel=null;
+        if(LethalLive(entry))entry!.QueueFree();if(LethalLive(pause))pause!.QueueFree();if(LethalLive(panel))panel!.QueueFree();
     }
     // The controller supplies all capabilities, including availability after target death/GS204.
     public void ShowOrdinaryLethalTraining(LethalTrainingPresentation view)
@@ -63,16 +63,39 @@ public partial class GameUi
     {
         var view=_lethalPresentation;if(view is null)return;
         long epoch=_lethalEpoch,render=++_lethalRender;
-        var oldEntry=_lethalEntry;var oldPanel=_lethalPanel;_lethalEntry=null;_lethalPanel=null;
-        if(LethalLive(oldEntry))oldEntry!.QueueFree();if(LethalLive(oldPanel))oldPanel!.QueueFree();
+        var oldEntry=_lethalEntry;var oldPause=_lethalQuickPause;var oldPanel=_lethalPanel;_lethalEntry=null;_lethalQuickPause=null;_lethalPanel=null;
+        if(LethalLive(oldEntry))oldEntry!.QueueFree();if(LethalLive(oldPause))oldPause!.QueueFree();if(LethalLive(oldPanel))oldPanel!.QueueFree();
         bool Current()=>epoch==_lethalEpoch&&render==_lethalRender&&ReferenceEquals(view,_lethalPresentation)&&Page=="adventure";
         var regions=_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions");
         if(!Current()||!LethalLive(regions)||WantedEnvelopeProbeOnly)return;
-        var entry=new Button{Name="OrdinaryLethalTrainingEntry",Text="NEW一次性死亡训练 · 打开会话",FocusMode=FocusModeEnum.All};
-        Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,506),new(310,32));
+        // NEW local shortcut; capabilities and pause authority remain in the controller.
+        string entryStatus=view.Status switch{LethalTrainingDisplayStatus.Active=>"活动中",LethalTrainingDisplayStatus.Paused=>"已暂停",LethalTrainingDisplayStatus.Exhausted=>"已耗尽",LethalTrainingDisplayStatus.Closed=>"已结束",LethalTrainingDisplayStatus.Dead=>"已死亡",LethalTrainingDisplayStatus.Revived=>"已复苏",LethalTrainingDisplayStatus.Unknown=>"结果未知",_=>"无会话"};
+        bool countsKnown=!view.Busy&&(view.Status is LethalTrainingDisplayStatus.Active or LethalTrainingDisplayStatus.Paused)&&
+            view.MaximumHits>0&&view.Hits>=0&&view.Hits<=view.MaximumHits;
+        string remaining=countsKnown?$" · 余{view.MaximumHits-view.Hits}次":"";
+        var entry=new Button{Name="OrdinaryLethalTrainingEntry",Text=$"NEW死亡·上次{entryStatus}{remaining}",FocusMode=FocusModeEnum.All,
+            TooltipText="上次确认的会话状态；余次只是本会话已确认次数的差值，不保证仍可攻击或实际剩余时间。点击查看完整会话。"};
+        entry.AddThemeFontSizeOverride("font_size",12);
+        Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,506),new(214,32));
         entry.Pressed+=()=>{if(!Current()||!ReferenceEquals(entry,_lethalEntry)||!LethalLive(entry)||!entry.IsVisibleInTree())return;
             _lethalVisible=true;RenderLethalTraining();};
         _lethalEntry=entry;regions!.AddChild(entry);if(!Current())return;
+        var quickPause=new Button{Name="OrdinaryLethalTrainingQuickPause",Text="暂停反击",FocusMode=FocusModeEnum.All,
+            Disabled=view.Busy||_lethalSending||!view.CanPause||view.Status!=LethalTrainingDisplayStatus.Active,
+            TooltipText="显式请求暂停同一会话；不收起、不永久结束，不撤销已提交伤害。须等待服务器确认。"};
+        Ui.Anchor(quickPause,LayoutPreset.TopLeft,new(718,506),new(92,32));
+        bool QuickCurrent()=>Current()&&ReferenceEquals(quickPause,_lethalQuickPause)&&LethalLive(quickPause)&&
+            quickPause.IsInsideTree()&&quickPause.IsVisibleInTree()&&ReferenceEquals(quickPause.GetParent(),regions)&&
+            ReferenceEquals(regions,_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions"));
+        quickPause.Pressed+=()=>
+        {
+            if(!QuickCurrent()||quickPause.Disabled||view.Busy||_lethalSending||!view.CanPause||view.Status!=LethalTrainingDisplayStatus.Active)return;
+            _lethalSending=true;
+            quickPause.Disabled=true;
+            if(!QuickCurrent())return;
+            OrdinaryLethalTrainingPauseRequested?.Invoke(view,0);
+        };
+        _lethalQuickPause=quickPause;regions!.AddChild(quickPause);if(!Current())return;
         if(!_lethalVisible)return;
         var scroll=new ScrollContainer{Name="OrdinaryLethalTrainingPanel",MouseFilter=MouseFilterEnum.Stop,
             HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled,VerticalScrollMode=ScrollContainer.ScrollMode.Auto,FollowFocus=true};
