@@ -289,6 +289,22 @@ public partial class GameUi
                 }
             SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
             BindStarterBagSearch(panel,state,context);
+            // Read-only snapshot summary; not a new inventory capacity or admission rule.
+            var countedItems=state.Items.Where(i=>i.BagCell>=0).ToArray();
+            if(CurrentStarterBag(panel,context,keyboardEpoch)&&ReferenceEquals(state,_starterInventory)&&
+                state.FreeCells is >=0 and <=64&&countedItems.Length<=64&&state.FreeCells+countedItems.Length<=64&&
+                countedItems.All(i=>i.BagCell<64&&i.InstanceId>0)&&
+                countedItems.Select(i=>i.BagCell).Distinct().Count()==countedItems.Length&&
+                countedItems.Select(i=>i.InstanceId).Distinct().Count()==countedItems.Length&&
+                panel.Object("$MainBagForm?") is {} summaryAnchor)
+            {
+                var summary=new Label{Name="StarterBagSpaceSummary",Position=new(-225,-518),Size=new(450,44),
+                    Text=$"上次确认：空格 {state.FreeCells} · 占用 {countedItems.Length}\n快照合计 {state.FreeCells+countedItems.Length}（计算值，非可写额度）",
+                    MouseFilter=MouseFilterEnum.Ignore,AutowrapMode=TextServer.AutowrapMode.WordSmart};
+                summaryAnchor.AddChild(summary);
+                if(!CurrentStarterBag(panel,context,keyboardEpoch)||!ReferenceEquals(state,_starterInventory))
+                {if(GodotObject.IsInstanceValid(summary)&&!summary.IsQueuedForDeletion())summary.QueueFree();return;}
+            }
             if(CurrentStarterBag(panel,context,keyboardEpoch)&&ReferenceEquals(state,_starterInventory)&&panel.Object("$MainBagForm?") is{} loafAnchor)
             {
                 var loaf=new Button{Name="StarterBagLoafDiscard",Text="NEW 额外窝头丢弃 / 核对原请求",Position=new(-225,-470),Size=new(450,38),Disabled=_starterBusy,FocusMode=FocusModeEnum.All};
