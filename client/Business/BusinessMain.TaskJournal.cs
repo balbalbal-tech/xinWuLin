@@ -46,7 +46,7 @@ public partial class BusinessMain
         // Close/change-character/new navigation invalidates it; no arrival action or polling.
         OpenTrackedTaskJournal(state,taskId,movement.Session);
     }
-    private sealed record JournalTalkOrigin(long Connection,long Authentication,long Epoch,uint Character,int Generation,string MovementSession,string NpcKey);
+    private sealed record JournalTalkOrigin(long Connection,long Authentication,long Epoch,uint Character,int Generation,string MovementSession,string NpcKey,int TaskId=0);
     private JournalTalkOrigin? _journalTalkOrigin;
     private bool JournalTalkOriginCurrent(JournalTalkOrigin origin)=>ReferenceEquals(origin,_journalTalkOrigin)&&
         origin.Connection==_connectionGeneration&&origin.Authentication==_authenticationGeneration&&origin.Epoch==_starterStoryEpoch&&
@@ -59,9 +59,31 @@ public partial class BusinessMain
             !CurrentStarterMenuMatches(menu)||_starterStoryReply?.Menu?.NpcKey!=menu.NpcKey||
             menu.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()||
             !TaskJournalReadAvailable||!CanSendStarterStory(StarterStoryOp.StateRequest))return;
-        // Existing explicit read obtains a new snapshot. The journal filter already
-        // retains its prior selection, and never restores a missing/filtered row.
-        OpenTaskJournal();
+        // Explicit return obtains a fresh snapshot, never old detail or task authority.
+        // Far-contact provenance restores that task only if it is still present.
+        if(origin.TaskId>0&&_starterStoryReply?.State is{} state&&state.Tasks.Any(t=>t.TaskId==origin.TaskId))
+            OpenTrackedTaskJournal(state,origin.TaskId,origin.MovementSession);
+        else OpenTaskJournal();
+    }
+    // Attach return provenance only after this exact arrived approach opens a fresh read.
+    private void OpenApproachedTaskContact(NpcApproachIntent intent)
+    {
+        if(intent.JournalTaskId==0){OpenStarterNpc(intent.Key);return;}
+        if(intent.JournalTaskId is 283 or 294 or 295||intent.Character!=_selected||
+            intent.Generation!=_cachedBusinessState?.Generation||intent.Epoch!=_adventureEpoch||
+            intent.Connection!=_connectionGeneration||intent.Authentication!=_authenticationGeneration||
+            intent.JournalEpoch!=_starterStoryEpoch||intent.JournalNavigation!=_ui.CombatTestNavigationRevision||
+            _npcApproach is not null||_adventureMovement is not{Saved:true,Moving:false} movement||
+            movement.Session!=intent.Session||movement.GsMap!=intent.GsMap||movement.ClientMap!=intent.ClientMap||
+            _ui.Page!="adventure"||_ui.ModalOpen)return;
+        long epoch=_starterStoryEpoch;var transport=_connection;
+        OpenStarterNpc(intent.Key);
+        if(ReferenceEquals(transport,_connection)&&intent.Connection==_connectionGeneration&&intent.Authentication==_authenticationGeneration&&
+            intent.Character==_selected&&intent.Generation==_cachedBusinessState?.Generation&&
+            ReferenceEquals(movement,_adventureMovement)&&_starterStoryEpoch==epoch+1&&_starterStoryView=="npc"&&
+            _starterNpcIntent==intent.Key&&_pendingStarterStory is{Opcode:StarterStoryOp.StateRequest} pending&&
+            pending.Character==intent.Character&&pending.Generation==intent.Generation&&pending.MovementSession==intent.Session)
+            _journalTalkOrigin=new(intent.Connection,intent.Authentication,_starterStoryEpoch,intent.Character,intent.Generation,intent.Session,intent.Key,intent.JournalTaskId);
     }
     // The short RPC must settle; an acknowledged server crafting timer does
     // not block this read-only journal and is never cancelled by it.
@@ -184,7 +206,7 @@ public partial class BusinessMain
             CloseStarterStory();
             if(!Current()||_starterStoryEpoch!=epoch+1||_starterStoryView!=""||
                 _ui.CombatTestNavigationRevision!=navigation+1||_ui.ModalOpen||!CanSendAdventureMovement(AdventureMovementOp.Move))return;
-            ApproachStarterNpc(contact.Key); // Existing saved-arrival/contact path; never accept or finish a task.
+            ApproachStarterNpc(contact.Key,taskId); // Existing saved-arrival/contact path; task ID is local return provenance only.
             return;
         }
         // Send only the normal server-validated movement intent. Never teleport,

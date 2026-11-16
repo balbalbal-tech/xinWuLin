@@ -10,7 +10,7 @@ public partial class BusinessMain
     // and semantic NPC bindings remain the existing NEW replacement policies.
     private NpcApproachIntent? _npcApproach;
     private sealed record NpcApproachIntent(string Key, uint Character, int Generation,
-        long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination, NpcPathOwnership? Path = null, string LegacyRequestId = "");
+        long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination, NpcPathOwnership? Path = null, string LegacyRequestId = "", int JournalTaskId = 0, long JournalEpoch = 0, long JournalNavigation = 0);
     private sealed record NpcPathOwnership(PathMovementClientSession Owner,PathBinding Binding,long Input,
         long WorldSequence,long BaselineServiceSequence,string ConfirmationRequest="",string RouteId="",long ServiceSequence=0,ulong ConfirmationSent=0,long RouteGeneration=0);
     private bool NpcApproachForeignBusy => CombatTestMutationPending || _pendingQuest283 is not null || _pendingStarterStory is not null || _pendingStarterTraining is not null ||
@@ -30,10 +30,18 @@ public partial class BusinessMain
         if (_npcApproach is not null && _ui?.Page == "adventure") _ui.SetAdventureNotice("已取消自动交谈");
         _npcApproach = null;
     }
-    private void ApproachStarterNpc(string key)
+    private void ApproachStarterNpc(string key,int journalTaskId=0)
     {
+        long journalEpoch=_starterStoryEpoch,journalNavigation=_ui.CombatTestNavigationRevision;
+        long journalConnection=_connectionGeneration,journalAuthentication=_authenticationGeneration;
+        uint journalCharacter=_selected;int? journalGeneration=_cachedBusinessState?.Generation;
+        var journalMovement=_adventureMovement;
+        bool JournalCurrent()=>journalTaskId==0||journalEpoch==_starterStoryEpoch&&journalNavigation==_ui.CombatTestNavigationRevision&&
+            journalConnection==_connectionGeneration&&journalAuthentication==_authenticationGeneration&&
+            journalCharacter==_selected&&journalGeneration==_cachedBusinessState?.Generation&&ReferenceEquals(journalMovement,_adventureMovement);
         if (key != CombatTestContract.NpcKey) CancelCombatTestNpc();
         if (_npcApproach is { } previous && previous.Key != key) CancelNpcApproach();
+        if (!JournalCurrent())return;
         if (!AdventureGameplayReady || !_inAdventure || !_authenticated || _leaving || _ui.Page != "adventure" || _ui.ModalOpen ||
             PathConnectionFaulted || PathOwnsInput && _pathClient?.Phase != PathClientPhase.Active || NpcApproachMutationBusy || _pendingStarterStory is not null || _pendingAdventureMovement is not null ||
             _adventureMovement is not { Saved: true } movement || _cachedBusinessState is not { } actor ||
@@ -43,7 +51,15 @@ public partial class BusinessMain
         if (_npcApproach is{Path:{} pendingPath} same && same.Key==key && NpcPathOwnerCurrent(pendingPath) &&
             pendingPath.Owner.AcceptedInput?.InputSequence!=pendingPath.Input && pendingPath.Owner.LastRejectedInputSequence!=pendingPath.Input)return;
         if (npc.CanContact && !movement.Moving && (!PathOwnsInput || _pathClient is{} idlePath &&
-            (idlePath.LastInputSequence==0 || idlePath.AuthorityInputSequence==idlePath.LastInputSequence && idlePath.Authority is{Saved:true,Moving:false}))) { CancelNpcApproach(); OpenStarterNpc(key); return; }
+            (idlePath.LastInputSequence==0 || idlePath.AuthorityInputSequence==idlePath.LastInputSequence && idlePath.Authority is{Saved:true,Moving:false})))
+        {
+            CancelNpcApproach();if(!JournalCurrent())return;
+            if(journalTaskId==0)OpenStarterNpc(key);
+            else OpenApproachedTaskContact(new(key,_selected,actor.Generation,_adventureEpoch,_connectionGeneration,
+                _authenticationGeneration,movement.Session,movement.GsMap,movement.ClientMap,movement.LastSequence,npc.Position,
+                JournalTaskId:journalTaskId,JournalEpoch:journalEpoch,JournalNavigation:journalNavigation));
+            return;
+        }
         if (!CanSendAdventureMovement(AdventureMovementOp.Move)) return;
         var pathOwner=PathOwnsInput?_pathClient:null;long beforeInput=pathOwner?.LastInputSequence??0;
         // Original AutoPath keeps the NPC prototype's interaction distance.
@@ -56,7 +72,9 @@ public partial class BusinessMain
         long approachEpoch=_adventureEpoch,approachConnection=_connectionGeneration,
             approachAuthentication=_authenticationGeneration,beforeSequence=_adventureSequence;
         uint approachCharacter=_selected;
+        if(!JournalCurrent())return;
         MoveAdventure(approachPoint);
+        if(!JournalCurrent())return; // Do not attach old return provenance to a newer navigation.
         NpcPathOwnership? route=null;
         if(pathOwner is not null)
         {
@@ -77,7 +95,7 @@ public partial class BusinessMain
                 !ReferenceEquals(pending.Transport,approachTransport) || pending.Session != movement.Session) return;
         }
         _npcApproach = new(key, _selected, actor.Generation, _adventureEpoch, _connectionGeneration,
-            _authenticationGeneration, movement.Session, movement.GsMap, movement.ClientMap, route is null?_adventureSequence:movement.LastSequence, npc.Position,route,route is null?_pendingAdventureMovement!.Id:"");
+            _authenticationGeneration, movement.Session, movement.GsMap, movement.ClientMap, route is null?_adventureSequence:movement.LastSequence, npc.Position,route,route is null?_pendingAdventureMovement!.Id:"",journalTaskId,journalTaskId>0?journalEpoch:0,journalTaskId>0?journalNavigation:0);
         _ui.SetAdventureNotice("正在走向" + npc.Name + "，到达后交谈 · 空格取消");
     }
     private void RetireNpcApproachRejectedMove(string requestId)
@@ -142,7 +160,7 @@ public partial class BusinessMain
         // A fresh State→Open still performs server ownership, contact and revision
         // checks. No accept/finish, purchase or other mutation is auto-selected.
         _ui.SetAdventureNotice("已走到" + npc.Name + "身旁");
-        OpenStarterNpc(intent.Key);
+        OpenApproachedTaskContact(intent);
     }
     private bool NpcPathOwnerCurrent(NpcPathOwnership path)=>ReferenceEquals(path.Owner,_pathClient)&&
         path.Owner.Phase==PathClientPhase.Active&&path.Owner.Binding==path.Binding&&path.Owner.LastInputSequence==path.Input;
