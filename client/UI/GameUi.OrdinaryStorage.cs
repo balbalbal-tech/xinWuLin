@@ -71,8 +71,8 @@ public partial class GameUi
                 _storageStatusLabel=StorageNewLabel(box,"OrdinaryStorageNewPolicy",new(-250,449),new(510,77),22);
             if(p.Object("$MainBagForm?")is {} bag)
             {
-                StorageNewLabel(bag,"OrdinaryStorageNewBagHint",new(-250,449),new(350,77),22).Text="NEW物品存取 · 选择后确认\n此页为已有行囊第1–30格";
-                BindStorageSortPreview(p,bag);
+                StorageNewLabel(bag,"OrdinaryStorageNewBagHint",new(-250,449),new(194,77),22).Text="NEW 行囊1–30格\n选中后另行确认";
+                BindStorageSortPreview(p,bag);BindStoragePairSuggestion(p,bag);
             }
             if(p.Object("$SubBagForm?")is {} expansionRoot)
             {
@@ -157,7 +157,7 @@ public partial class GameUi
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
                 TextIn(cell.Root,"$num",item.Quantity.ToString());VisibleIn(cell.Root,"$num",item.Quantity>1);}
         }
-        RefreshStorageSelection();RefreshStorageSearch();RefreshBandageDiscard();RefreshStorageSortPreview();
+        RefreshStorageSelection();RefreshStorageSearch();RefreshBandageDiscard();RefreshStorageSortPreview();RefreshStoragePairSuggestion();
     }
     private static string? StorageVerifiedIcon(OrdinaryStorageItem item)=>(item.Genre,item.Detail,item.Particular,item.SourceCatalogSha256) switch
     {
