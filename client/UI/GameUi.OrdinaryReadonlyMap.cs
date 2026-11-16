@@ -106,7 +106,7 @@ public partial class GameUi
         _modal.AddChild(panel); Ui.Fill(panel);
         if (!Current()) return;
         panel.TreeExiting += () => RetireOrdinaryReadonlyMapIfOwned(panel, epoch);
-        var guard = new OrdinaryReadonlyMapInputGuard { IsCurrent = Current, CloseOwnPanel = () => CloseOrdinaryReadonlyMap(panel, epoch) };
+        var guard = new OrdinaryReadonlyMapInputGuard { IsCurrent = Current, CloseOwnPanel = () => CloseOrdinaryReadonlyMap(panel, epoch), TextEditing = () => Current() && ReadonlyMapLive(_readonlyEntitySearch) && ReferenceEquals(GetViewport().GuiGetFocusOwner(), _readonlyEntitySearch) };
         _ordinaryReadonlyMapInput = guard; panel.AddChild(guard);
         var veil = new ColorRect { Color = new Color(0.015f, 0.025f, 0.027f, .94f), MouseFilter = MouseFilterEnum.Stop };
         panel.AddChild(veil); Ui.Fill(veil);
@@ -126,7 +126,7 @@ public partial class GameUi
         controls.AddChild(Ui.Button("缩小", () => Zoom(-.25f)));
         controls.AddChild(Ui.Button("放大", () => Zoom(.25f)));
         controls.AddChild(Ui.Button("定位自己（只读）", () => CenterOrdinaryReadonlyMap(panel, epoch)));
-        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(980, 540), SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Stop };
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(980, 380), SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Stop };
         _ordinaryReadonlyMapScroll = scroll; column.AddChild(scroll);
         var canvas = new Control { MouseFilter = MouseFilterEnum.Ignore }; _ordinaryReadonlyMapCanvas = canvas; scroll.AddChild(canvas);
         var texture = new TextureRect { Texture = atlas, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
@@ -134,6 +134,8 @@ public partial class GameUi
         _ordinaryReadonlyMapTexture = texture; canvas.AddChild(texture); Ui.Fill(texture);
         var marker = Ui.Label("●", 20, Colors.Gold); marker.MouseFilter = MouseFilterEnum.Ignore;
         _ordinaryReadonlyMapMarker = marker; canvas.AddChild(marker);
+        if (!Current()) return;
+        BuildReadonlyMapEntities(column, canvas, panel, epoch);
         if (!Current()) return;
         RefreshOrdinaryReadonlyMap(panel, epoch);
         if (Current()) close.GrabFocus();
@@ -149,6 +151,7 @@ public partial class GameUi
         canvas.Size = shown; if (!Current()) return;
         var (u, v) = OrdinaryMinimapRatios(frame.X, frame.Z);
         marker.Position = new Vector2((float)u * shown.X - 10, (float)(1-v) * shown.Y - 10);
+        if (Current()) RefreshReadonlyMapEntities();
     }
     private void CenterOrdinaryReadonlyMap(Control panel, long epoch)
     {
@@ -174,7 +177,8 @@ public partial class GameUi
         _ordinaryReadonlyMapPanel = _ordinaryReadonlyMapCanvas = null; _ordinaryReadonlyMapScroll = null;
         _ordinaryReadonlyMapTexture = null; _ordinaryReadonlyMapMarker = null; _ordinaryReadonlyMapRegion = null;
         _ordinaryReadonlyMapAtlas = null; _ordinaryReadonlyMapInput = null;
-        if (ReadonlyMapLive(guard)) { guard!.IsCurrent = null; guard.CloseOwnPanel = null; guard.SetProcessInput(false); guard.SetProcessUnhandledInput(false); guard.SetProcessUnhandledKeyInput(false); }
+        RetireReadonlyMapEntityFields();
+        if (ReadonlyMapLive(guard)) { guard!.IsCurrent = null; guard.CloseOwnPanel = null; guard.TextEditing = null; guard.SetProcessInput(false); guard.SetProcessUnhandledInput(false); guard.SetProcessUnhandledKeyInput(false); }
         if (ReadonlyMapLive(texture)) texture!.Texture = null;
         if (ownsModal && retired == _ordinaryReadonlyMapEpoch && _ordinaryReadonlyMapPanel is null) _modal.Visible = false;
         if (ReadonlyMapLive(panel)) { panel!.GetParent()?.RemoveChild(panel); panel.QueueFree(); }

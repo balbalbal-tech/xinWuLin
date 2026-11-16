@@ -17,10 +17,12 @@ public partial class GameUi
         if(state is null)
         {
             _npcMinimapSnapshot=null;
+            QueueReadonlyMapEntitiesRefresh();
             HideOrdinaryNpcMinimap(); // Retires any old render before hiding; never shows stale points.
             return;
         }
         _npcMinimapSnapshot=state;
+        QueueReadonlyMapEntitiesRefresh();
         if(_npcMinimapMovement is{} movement)RenderOrdinaryNpcMinimap(movement,_npcMinimapOrigin);
     }
     public void ResetOrdinaryNpcMinimap()
@@ -29,6 +31,7 @@ public partial class GameUi
         var old=_npcMinimapLayer;
         _npcMinimapSnapshot=null;_npcMinimapMovement=null;
         _npcMinimapLayer=null;_npcMinimapDots.Clear();
+        QueueReadonlyMapEntitiesRefresh();
         // Retire fields first; synchronous visibility callbacks can establish a new owner.
         if(old is not null&&GodotObject.IsInstanceValid(old)&&!old.IsQueuedForDeletion())
         {old.Visible=false;if(GodotObject.IsInstanceValid(old)&&!old.IsQueuedForDeletion())old.QueueFree();}

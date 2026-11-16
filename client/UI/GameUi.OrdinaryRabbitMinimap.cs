@@ -34,10 +34,12 @@ public partial class GameUi
         if(state is null)
         {
             _rabbitMinimapSnapshot=null;
+            QueueReadonlyMapEntitiesRefresh();
             HideOrdinaryRabbitMinimap(); // Retires any old render before hiding; never shows stale points.
             return;
         }
         _rabbitMinimapSnapshot=state;
+        QueueReadonlyMapEntitiesRefresh();
         if(_rabbitMinimapMovement is{} movement)RenderOrdinaryRabbitMinimap(movement,_rabbitMinimapOrigin);
     }
     public void ResetOrdinaryRabbitMinimap()
@@ -46,6 +48,7 @@ public partial class GameUi
         var old=_rabbitMinimapLayer;
         _rabbitMinimapSnapshot=null;_rabbitMinimapMovement=null;
         _rabbitMinimapLayer=null;_rabbitMinimapDots.Clear();
+        QueueReadonlyMapEntitiesRefresh();
         // Retire fields first; synchronous visibility callbacks can establish a new owner.
         if(old is not null&&GodotObject.IsInstanceValid(old)&&!old.IsQueuedForDeletion())
         {old.Visible=false;if(GodotObject.IsInstanceValid(old)&&!old.IsQueuedForDeletion())old.QueueFree();}
