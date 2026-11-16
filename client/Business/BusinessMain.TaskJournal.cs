@@ -93,6 +93,9 @@ public partial class BusinessMain
     {
         if (_quest283View == "npc" || _pendingQuest283 is not null && _quest283View != "journal") CloseQuest283();
         if (_adventureMovement?.GsMap == 204 || _quest283State is { Phase: "accepted" or "completed" } && _starterStoryReply?.State is null) { OpenQuest283Journal(); return; }
+        // Reject a known-full table before retiring the current view. Existing close toggle remains available.
+        if (_starterStoryView != "journal" && _pending.Count >= 32)
+        { _ui.SetAdventureNotice("请等待当前操作结束，再打开任务日志"); return; }
         CancelFactionTravelNavigation();
         if (_starterStoryView == "journal") { CloseStarterStory(); return; }
         if (!TaskJournalReadAvailable || !CanSendStarterStory(StarterStoryOp.StateRequest))
