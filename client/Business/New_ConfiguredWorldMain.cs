@@ -430,14 +430,20 @@ public partial class NewConfiguredWorldMain:Node
         var p=portal.Portal;
         if(commandRevision is not null||!PortalContactReady(p))Move(p.X,p.Z,preservePortal:true);
     }
-    private void Move(double x,double z,bool preservePortal=false)
+    private long moveDispatchGeneration;
+    private void Move(double x,double z,bool preservePortal=false,Func<bool>? admission=null)
     {
+        long dispatch=++moveDispatchGeneration;
+        bool Current()=>admission is null||dispatch==moveDispatchGeneration&&admission();
+        if(!Current())return;
         worldMap?.ClearPointWalkFeedback();
+        if(!Current())return;
         if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();
+        if(!Current())return;
         CancelClickAttackForUserAction();
-        if(!PlayerHealthAllowsAction)return;
+        if(!Current()||!PlayerHealthAllowsAction)return;
         CloseNpc();
-        if(!PlayerHealthAllowsAction||!ready||travelSent||position is null)return;
+        if(!Current()||!PlayerHealthAllowsAction||!ready||travelSent||position is null)return;
         if(!preservePortal)pendingPortal=null;
         queuedMove=(x,z);FlushMove();
     }
