@@ -24,6 +24,7 @@ public partial class BusinessMain
         _ui.StarterJournalCraftingRequested += OpenTaskJournalCrafting;
         _ui.StarterJournalTalkRequested += TalkTaskJournal;
         _ui.StarterJournalMapRequested += PreviewTaskJournalContact;
+        _ui.StarterJournalRewardRequested += LocateTaskJournalReward;
         _ui.StarterMenuJournalRequested += OpenTaskJournalFromMenu;
         _ui.StarterStoryInventoryRequested += OpenStarterInventory;
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
@@ -46,7 +47,7 @@ public partial class BusinessMain
         if (notify) CancelNpcApproach();
         if (_starterStoryView.Length > 0 || _pendingStarterStory is not null) InvalidateOrdinaryGrowthConditions();
         string token = _starterStoryReply?.Menu?.Session ?? "";
-        _craftProductIntent=null;_craftProductReturn=null;
+        _craftProductIntent=null;_craftProductReturn=null;_journalRewardIntent=null;
         _starterStoryEpoch++;
         if (_pendingStarterStory is { } pending) _pending.Remove(pending.Id);
         _pendingStarterStory = null; _starterStoryView = _starterNpcIntent = _starterPressedNpc = ""; _starterNpcClick.Cancel();
@@ -63,6 +64,7 @@ public partial class BusinessMain
     private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request, StarterStorySendFence? sendFence = null)
     {
         if (!IsStarterStoryOpcode(opcode)) return;
+        _journalRewardIntent=null;
         var movement = _adventureMovement!;
         var equipment=request as StarterStoryEquipmentRequest;
         _pendingStarterStory = new(id, opcode, _starterStoryEpoch, _selected, _cachedBusinessState!.Generation, movement.Session,
@@ -246,7 +248,9 @@ public partial class BusinessMain
         {
             long equipmentFocus=pending is null?0:StarterEquipmentFocus.From(reply,pending.Id,pending.Opcode,pending.ItemInstanceId,
                 pending.ItemGeneration,pending.Character,pending.Generation,pending.Revision,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-            long selectedFocus=equipmentFocus>0?equipmentFocus:TakeOrdinaryCraftingProduct(reply,pending);
+            long rewardFocus=TakeTaskJournalReward(reply,pending);
+            if(!ReplyCurrent())return;
+            long selectedFocus=equipmentFocus>0?equipmentFocus:rewardFocus>0?rewardFocus:TakeOrdinaryCraftingProduct(reply,pending);
             if(!ReplyCurrent())return;
             var returnToCrafting=CraftProductReturnFor(inventory,context);
             if(!ReplyCurrent())return;

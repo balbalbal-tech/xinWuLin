@@ -452,6 +452,7 @@ public partial class GameUi
             BindTaskJournalRefresh(p,state,epoch);
             BindTaskJournalHudTracking(p,state,epoch);
             BindTaskJournalContactMap(p,state,npcs,epoch);
+            BindTaskJournalReward(p,state,epoch);
         }
         finally { _starterRendering = false; }
     }
