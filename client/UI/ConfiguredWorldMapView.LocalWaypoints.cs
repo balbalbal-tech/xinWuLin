@@ -9,7 +9,7 @@ public partial class ConfiguredWorldMapView
     private sealed record ZoomWaypointDraft(WorldMapCatalog Catalog,uint Map,long Owner,long Generation,(double X,double Z)[] Points);
     private Func<ZoomWaypointDraft?>? _captureZoomWaypoints;
     private Action<ZoomWaypointDraft,int>? _restoreZoomWaypoints;
-    // NEW local order reference. Never invokes PointWalkRequested or builds a route.
+    // NEW local order reference. Only the explicit single-point button dispatches a walk; never builds or runs a route queue.
     private void BuildLocalWaypoints(Container parent,OriginalWorldMapLocalMap map,long generation,
         LineEdit xInput,LineEdit zInput,Action disarm)
     {
@@ -22,7 +22,7 @@ public partial class ConfiguredWorldMapView
         LocalWaypoint[]? previousEdit=null; // One bounded local snapshot, never a submitted movement queue.
         void RememberEdit()=>previousEdit=points.Select(p=>new LocalWaypoint(p.X,p.Z)).ToArray();
         var panel=new VBoxContainer{Name="WorldMapLocalWaypoints"};parent.AddChild(panel);
-        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。可上移/下移调整参考顺序；选择只填坐标，仍需点击前往；NEW：同图显式缩放或就近排列入口保留坐标与顺序；普通刷新、关闭或换图会清空。",14,Ui.Muted));
+        panel.AddChild(Ui.Wrap("本地路点顺序（最多8点）：底图编号仅本地参考，可重叠；仅范围检查，不保证可达。可上移/下移调整参考顺序；选择只填坐标；NEW单点步行必须另点“请求走到此点”，不按列表自动执行；NEW：同图显式缩放或就近排列入口保留坐标与顺序；普通刷新、关闭或换图会清空。",14,Ui.Muted));
         var actions=new HFlowContainer();panel.AddChild(actions);
         var add=new Button{Name="WorldMapWaypointAdd",Text="加入路点"};actions.AddChild(add);
         var undo=new Button{Name="WorldMapWaypointUndo",Text="撤销末点",Disabled=true};actions.AddChild(undo);
@@ -110,6 +110,29 @@ public partial class ConfiguredWorldMapView
                 bool CurrentRow(Button sender)=>revision==rowsGeneration&&Sender(sender)&&Live(row)&&
                     ReferenceEquals(row.GetParent(),rows)&&ReferenceEquals(sender.GetParent(),row)&&
                     points.Any(p=>ReferenceEquals(p,point));
+                bool OwnerPosition()=>_state.X is double px&&_state.Z is double pz&&double.IsFinite(px)&&double.IsFinite(pz)&&
+                    px>=map.MinX&&px<=map.MaxX&&pz>=map.MinZ&&pz<=map.MaxZ;
+                if(PointWalkRequested is not null&&OwnerPosition())
+                {
+                    var walk=new Button{Name="WorldMapWaypointWalk_"+number,Text="请求走到此点",FocusMode=FocusModeEnum.All,
+                        TooltipText="NEW：只请求本图此点的一次步行，仍需现有入口与服务器核对；不自动走下一点、不标记到达、不传送。"};
+                    row.AddChild(walk);
+                    if(!CurrentRow(walk))return;
+                    bool WalkCurrent()=>CurrentRow(walk)&&OwnerPosition()&&PointWalkRequested is not null&&
+                        double.IsFinite(point.X)&&double.IsFinite(point.Z)&&Math.Abs(point.X)<=100000&&Math.Abs(point.Z)<=100000&&
+                        point.X>=map.MinX&&point.X<=map.MaxX&&point.Z>=map.MinZ&&point.Z<=map.MaxZ;
+                    long? walkArmed=null;
+                    walk.FocusExited+=()=>walkArmed=null;
+                    walk.ButtonDown+=()=>walkArmed=WalkCurrent()&&!_coordinateDoubleDown?_pointLocationGeneration:null;
+                    walk.Pressed+=()=>
+                    {
+                        long? activation=walkArmed;walkArmed=null;
+                        if(activation is null||activation!=_pointLocationGeneration||!WalkCurrent())return;
+                        var request=new WorldMapPointWalkSelection(map.MapId,owner,point.X,point.Z);
+                        _dispatchingPoint=request;
+                        try{PointWalkRequested?.Invoke(request);}finally{_dispatchingPoint=null;}
+                    };
+                }
                 void Move(Button sender,int offset)
                 {
                     if(!CurrentRow(sender))return;
