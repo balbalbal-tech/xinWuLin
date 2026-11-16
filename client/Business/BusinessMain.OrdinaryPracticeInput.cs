@@ -34,6 +34,7 @@ public partial class BusinessMain
     }
     private bool PracticeBasicShortcut(InputEvent input)
     {
+        if(PracticeBasicCycleInput(input))return true;
         if(PracticeApproachShortcut(input))return true;
         if(input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Key3} key||
             key.CtrlPressed||key.AltPressed||key.ShiftPressed||key.MetaPressed||_combatTestMode||MobileBootstrapEnabled||
