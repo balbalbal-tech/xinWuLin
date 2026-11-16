@@ -226,6 +226,7 @@ internal sealed partial class BusinessStore:IDisposable
         CombatSkillService.Validate(s);
         OrdinaryPractice.OrdinaryPracticePolicy.Validate(s);
         ActiveSkillService.Validate(s);
+        OrdinaryCombat.OrdinaryThirdLessonPolicy.Validate(s);
         OrdinaryRetaliation.OrdinaryRetaliationValidation.Validate(s);
         OrdinaryLethalTraining.OrdinaryLethalTrainingValidation.Validate(s);
         CombatTest.CombatTestService.Validate(s);
@@ -313,8 +314,10 @@ internal sealed partial class BusinessStore:IDisposable
     private bool _singleMapCommitted;
     internal void CommitSingleMapInitialization(){if(_singleMapFresh)_singleMapCommitted=true;}
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
-    private void Write(OnlineState state, string? wholeBeforeSha256 = null, Action? validateWholeContext = null)
+    private void Write(OnlineState state, string? wholeBeforeSha256 = null, Action? validateWholeContext = null, bool thirdLessonCommit = false)
     {
+        if(thirdLessonWriting != thirdLessonCommit)throw new InvalidOperationException("third_lesson_nested_write_forbidden");
+        OrdinaryCombat.OrdinaryThirdLessonPolicy.RequireRetained(State,state);
         if(_singleMapFresh&&_singleMapWrittenSha is not null&&_singleMapPlayerIdentity is null)throw new InvalidOperationException("single_map_initialize_only_no_save_mutation");
         if (SecondLessonUnpublished || WholeTransitionUnpublished || wholeTransitionPending && wholeBeforeSha256 is null)
             throw new InvalidOperationException("whole_proposal_unpublished_snapshot_write_forbidden");
@@ -337,6 +340,7 @@ internal sealed partial class BusinessStore:IDisposable
                 validateWholeContext?.Invoke();
                 if(wholeBeforeSha256 is not null)WholeTransitionReplacementAttempted=true;
                 if(secondLessonWriting)secondLessonReplacementAttempted=true;
+                if(thirdLessonWriting)thirdLessonReplacementAttempted=true;
                 bool ownedReplacement=_singleMapFresh&&_singleMapWrittenSha is not null;
                 if(ownedReplacement)RequireOwnedSingleMapReplacement();
                 else if(_singleMapPersistent)RequirePersistentLease();

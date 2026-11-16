@@ -4,11 +4,15 @@ namespace Jianxia2.BusinessHost;
 internal sealed partial class BusinessStore
 {
     internal Action? AfterSecondLessonReplace{get;set;}
-    internal bool SecondLessonUnpublished{get;private set;}
+    private bool secondLessonUnpublished;
+    // Compatibility safety signal: all existing transaction/recovery readers
+    // must also stop on a third-lesson uncertain durable write. The old setter
+    // controls only its own latch and can never clear the third-lesson latch.
+    internal bool SecondLessonUnpublished{get=>secondLessonUnpublished||ThirdLessonUnpublished;private set=>secondLessonUnpublished=value;}
     private bool secondLessonWriting,secondLessonReplacementAttempted;
     internal void CommitSecondCombatLesson(OnlineState proposal,Action publish,Action validateContext)
     {
-        if(PendingWantedMapEntry is not null||SecondLessonUnpublished||secondLessonWriting)throw new InvalidOperationException("second_lesson_transition_pending");
+        if(PendingWantedMapEntry is not null||SecondLessonUnpublished||secondLessonWriting||thirdLessonWriting)throw new InvalidOperationException("second_lesson_transition_pending");
         string before=PreparedWholeTransition.Fingerprint(State);
         void Fence(){if(PreparedWholeTransition.Fingerprint(State)!=before)throw new InvalidOperationException("second_lesson_stale_snapshot");validateContext();}
         var resolved=WantedMapEntryPersistence.RemoveResolved(proposal);Validate(proposal);ValidateHeldDomain(proposal);Fence();
