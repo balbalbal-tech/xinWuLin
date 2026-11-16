@@ -15,7 +15,10 @@ public static partial class TaskJournalSource
         string Render(string raw, string npc) => PlainText(raw.Replace("NpcName", npc, StringComparison.Ordinal)
             .Replace("PlayerName", SafeName(playerName), StringComparison.Ordinal)
             .Replace("<sex>", gender == "female" ? "女侠" : "大侠", StringComparison.Ordinal));
-        string text = "原始接取对白：\n" + (source.Accept.Length == 0 ? "原文为空。" : Render(source.Accept, source.FromNpc));
+        // Names describe the matched original record, not a current world contact.
+        string text = "原始记录接取人物：" + PlainText(source.FromNpc) + "\n原始记录交付人物：" + PlainText(source.ToNpc) +
+            "\n以上仅为原始记录，不表示人物当前在场或任务可接取、交付。\n\n原始接取对白：\n" +
+            (source.Accept.Length == 0 ? "原文为空。" : Render(source.Accept, source.FromNpc));
         if (task.Completed && source.Finish.Length > 0) text += "\n\n原始交付对白：\n" + Render(source.Finish, source.ToNpc);
         text += "\n\n原文记录；其中旧版操作与当前临时规则可能不同。";
         text += task.TaskId switch
