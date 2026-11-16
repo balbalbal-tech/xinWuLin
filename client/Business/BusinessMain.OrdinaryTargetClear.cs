@@ -19,7 +19,7 @@ public partial class BusinessMain
             _combatTestMode||MobileBootstrapEnabled||_configuredWorldEntry||!OrdinaryCombatOwner||
             _ui.TextFocused||_ui.ModalOpen||
             (!_ordinaryTargetSelected&&_ordinaryRabbitSelection is null&&_ordinaryPracticeSkillSelection is null&&
-             _practiceBasicSelection is null&&!_ordinaryTargetPressed))return false;
+             _practiceBasicSelection is null&&!_ordinaryTargetPressed&&_rabbitPressedTarget==0))return false;
         GetViewport().SetInputAsHandled();
         long epoch=_activeSkillEpoch,connection=_connectionGeneration,authentication=_authenticationGeneration;
         uint character=_selected;int? generation=_cachedBusinessState?.Generation;
@@ -29,14 +29,15 @@ public partial class BusinessMain
             _ordinaryClearedRelease=(epoch,connection,authentication,character);
         _ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;_ordinaryPracticeSkillSelection=null;
         _practiceBasicSelection=null;CancelOrdinaryTargetGesture();
-        _rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();
+        _rabbitPressedTarget=0;_rabbitPressedIntent=null;_rabbitTrainingClick.Cancel();
         _starterPressedNpc="";_starterNpcClick.Cancel();
         _adventureClick.Cancel();
         bool Current()=>render==_ordinaryTargetClearRender&&epoch==_activeSkillEpoch&&connection==_connectionGeneration&&
             authentication==_authenticationGeneration&&character==_selected&&generation==_cachedBusinessState?.Generation&&
             ReferenceEquals(state,_activeSkillState)&&ReferenceEquals(view,_adventure)&&ReferenceEquals(ui,_ui)&&
             OrdinaryCombatOwner&&!_ordinaryTargetSelected&&_ordinaryRabbitSelection is null&&
-            _ordinaryPracticeSkillSelection is null&&_practiceBasicSelection is null&&!_ordinaryTargetPressed;
+            _ordinaryPracticeSkillSelection is null&&_practiceBasicSelection is null&&!_ordinaryTargetPressed&&
+            _rabbitPressedTarget==0&&_rabbitPressedIntent is null;
         ui.ObserveOrdinaryRabbitMinimapSelection(null);if(!Current())return true;
         view.SetOrdinaryActiveSkillSelection(false);if(!Current())return true;
         RefreshOrdinaryCombatCast();if(!Current())return true;
