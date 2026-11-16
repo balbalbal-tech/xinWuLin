@@ -78,14 +78,21 @@ public partial class GameUi
     public object WriteOwnedAdventureNotice(string message)
         => WriteAdventureNotice(message, false);
     public void ReplaceOwnedAdventureNotice(object token, string message)
+        => ReplaceOwnedAdventureNotice(token, message, null);
+    public void ReplaceOwnedAdventureNotice(object token, string message, Func<bool>? stillCurrent)
     {
         // Do not introduce a synchronous UI callback into intent cancellation.
         // Recheck ownership at delivery, after any newer operation has written.
         Callable.From(() =>
         {
-            if (GodotObject.IsInstanceValid(this) && Page == "adventure" && ReferenceEquals(_adventureNoticeWrite, token))
+            if (GodotObject.IsInstanceValid(this) && Page == "adventure" && (stillCurrent is null || stillCurrent()) && ReferenceEquals(_adventureNoticeWrite, token))
                 SetAdventureNotice(message);
         }).CallDeferred();
+    }
+    public void ReplaceOwnedAdventureNoticeNow(object token, string message, Func<bool> stillCurrent)
+    {
+        if (GodotObject.IsInstanceValid(this) && Page == "adventure" && stillCurrent() && ReferenceEquals(_adventureNoticeWrite, token))
+            SetAdventureNotice(message);
     }
     private object WriteAdventureNotice(string message, bool prominent)
     {
