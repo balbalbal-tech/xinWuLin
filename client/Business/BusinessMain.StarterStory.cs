@@ -276,8 +276,9 @@ public partial class BusinessMain
         {
             bool readOnly = pending.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open;
             bool journalRead = _starterStoryView=="journal"&&pending.Opcode==StarterStoryOp.StateRequest;
+            bool inventoryRead = _starterStoryView=="inventory"&&pending.Opcode==StarterStoryOp.StateRequest;
             CloseStarterStory();
-            _ui.SetAdventureNotice(journalRead ? "任务记录读取超时，请按 F6 重新打开核对；不会自动重试" : readOnly ? "交谈响应超时，请重新与对方交谈" : "尚未收到操作结果，请重新打开窗口核对服务器状态", true);
+            _ui.SetAdventureNotice(journalRead ? "任务记录读取超时，请按 F6 重新打开核对；不会自动重试" : inventoryRead ? "背包读取超时，请按 I 或 F4 重新打开核对；不会自动重试" : readOnly ? "交谈响应超时，请重新与对方交谈" : "尚未收到操作结果，请重新打开窗口核对服务器状态", true);
             return;
         }
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
