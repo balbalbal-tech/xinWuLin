@@ -60,6 +60,10 @@ public partial class BusinessMain
         _pendingOrdinaryCombat=new(id,opcode,_ordinaryCombatEpoch,_selected,_cachedBusinessState!.Generation,m.Session,m.PositionRevision,
             _ordinaryCombatState?.ActorRevision??0,_ordinaryCombatState?.PlayerRevision??0,Time.GetTicksMsec(),_ordinaryLessonSkillId);
         if(opcode==Ordinary36UpgradeOp.Commit)_ordinary36PaymentFence=new(_pendingOrdinaryCombat,_connection,_connectionGeneration,_authenticationGeneration);
+        // A refused request slot must not consume the scheduled authority read.
+        if(opcode==OrdinaryCombatOp.StateRequest&&Match(id,opcode,out var owner)&&owner.Character==_selected&&
+            _pendingOrdinaryCombat is{} tracked&&tracked.Id==id&&OrdinaryCombatPendingCurrent(tracked))
+            _ordinaryCombatNeedsRefresh=false;
         TrackOrdinarySkillRecoveryCombat(id,opcode);
         if(opcode is OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or Ordinary35UpgradeOp.Open or Ordinary35UpgradeOp.Commit or Ordinary36UpgradeOp.Open or Ordinary36UpgradeOp.Commit)RefreshOrdinaryCombatLesson("等待服务器确认…");
     }
@@ -98,8 +102,11 @@ public partial class BusinessMain
     }
     private void RequestOrdinaryCombatState()
     {
-        if(Time.GetTicksMsec()<_ordinaryCombatNextRead||!CanSendOrdinaryCombat(OrdinaryCombatOp.StateRequest))return;
-        _ordinaryCombatNeedsRefresh=false;Send(OrdinaryCombatOp.StateRequest,new EmptyRequest());
+        ulong now=Time.GetTicksMsec();
+        if(now<_ordinaryCombatNextRead||!CanSendOrdinaryCombat(OrdinaryCombatOp.StateRequest))return;
+        // Bound admission failures too; no old timer or flag writes after Send callbacks.
+        _ordinaryCombatNextRead=now+1000;
+        Send(OrdinaryCombatOp.StateRequest,new EmptyRequest());
     }
     private void OpenOrdinarySkills()
     {
