@@ -10,6 +10,7 @@ public partial class GameUi
     public event Action<StarterStoryMenu>? StarterTeacherOtherRequested;
     public event Action<StarterStoryMenu, bool>? StarterTeamRequested;
     public event Action<StarterStoryInventoryContext, StarterStoryItemState, bool>? StarterStoryEquipmentRequested;
+    public event Action<StarterStoryMenu,int>? StarterMenuJournalRequested;
     private Action<StarterStoryMenu>? _journalTalkReturn;
     public void SetJournalTalkReturn(Action<StarterStoryMenu>? action)
     { if(_journalTalkReturn!=action)_journalTalkReturn=action; }
@@ -81,6 +82,9 @@ public partial class GameUi
                 progress.Tasks.Any(t=>t.TaskId==279&&t.Accepted==task.Accepted&&t.Completed==task.Completed&&t.ObjectiveMet==task.ObjectiveMet))
                 text+=" · 上次确认兔尾 "+held+"/5（修订"+progress.Revision+"）";
             options.Add((text, "StarterTask_" + task.TaskId, () => BeginStarterDialogue(menu, task, finish), finish ? task.CanFinish : task.CanAccept));
+            if(task.Accepted&&task.TaskId is not (283 or 294 or 295))
+                options.Add(("NEW 查看任务记录："+task.Name,"StarterTaskJournal_"+task.TaskId,
+                    ()=>StarterMenuJournalRequested?.Invoke(menu,task.TaskId),true));
         }
         if (town?.Adopted == true)
         {
@@ -483,6 +487,10 @@ public partial class GameUi
             var headgearAction=tip.CloneSubtree(template,grid);TextIn(headgearAction,"$name","核对NEW头饰");
             var headgearButton=FirstButton(headgearAction)??throw new InvalidDataException("headgear_focus_button");
             headgearButton.Pressed+=()=>{if(_starterBusy||!TipCurrent())return;HeadgearFocusRequested?.Invoke(context,item);tip.QueueFree();_sourceItemTip=null;};
+            headgearButton.FocusMode=FocusModeEnum.All;
+            headgearButton.FocusNext=back.GetPath();headgearButton.FocusPrevious=back.GetPath();
+            back.FocusNext=headgearButton.GetPath();back.FocusPrevious=headgearButton.GetPath();
+            headgearButton.TooltipText="只核对当前NEW头饰状态，不自动装备 · Tab切换，Enter/Space核对";
             _starterButtons.Add(headgearButton);SetStarterStoryBusy(_starterBusy);return;
         }
         if(item.Genre==0&&item.Detail==103)tip.SetText("$itemDes","NEW固定基础，暂不装备\n等级8 负重5 耐久25\n源外防12 内防4，均未生效");

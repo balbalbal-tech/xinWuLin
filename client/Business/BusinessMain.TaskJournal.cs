@@ -29,6 +29,23 @@ public partial class BusinessMain
             state.CharacterId==pending.Character&&state.Generation==pending.Generation&&_cachedBusinessState?.Generation==pending.Generation&&
             _adventureMovement?.Session==pending.MovementSession&&_adventureMovement.GsMap==jump.GsMap&&_adventureMovement.ClientMap==jump.ClientMap?jump.TaskId:0;
     }
+    // NEW explicit read-only shortcut from a live NPC task menu. No task mutation.
+    private void OpenTaskJournalFromMenu(StarterStoryMenu menu,int taskId)
+    {
+        if(taskId is 283 or 294 or 295||_starterStoryView!="npc"||
+            !ReferenceEquals(menu,_starterStoryReply?.Menu)||!CurrentStarterMenuMatches(menu)||
+            menu.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()||
+            !TaskJournalReadAvailable||!CanSendStarterStory(StarterStoryOp.StateRequest)||
+            _starterStoryReply?.State is not{} state||state.CharacterId!=menu.CharacterId||
+            state.Generation!=menu.Generation||state.Revision!=menu.Revision||
+            _adventureMovement is not{Saved:true,Moving:false} movement)return;
+        var task=menu.Tasks.SingleOrDefault(t=>t.TaskId==taskId);
+        if(task is not{Accepted:true,Completed:false}||task.ToNpcKey!=menu.NpcKey||
+            !state.Tasks.Any(t=>t.TaskId==taskId&&t.Accepted&&!t.Completed))return;
+        // The existing jump captures the exact new read pending and consumes it once.
+        // Close/change-character/new navigation invalidates it; no arrival action or polling.
+        OpenTrackedTaskJournal(state,taskId,movement.Session);
+    }
     private sealed record JournalTalkOrigin(long Connection,long Authentication,long Epoch,uint Character,int Generation,string MovementSession,string NpcKey);
     private JournalTalkOrigin? _journalTalkOrigin;
     private bool JournalTalkOriginCurrent(JournalTalkOrigin origin)=>ReferenceEquals(origin,_journalTalkOrigin)&&
