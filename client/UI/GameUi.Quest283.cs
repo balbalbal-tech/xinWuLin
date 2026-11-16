@@ -65,9 +65,19 @@ public partial class GameUi
             }
             if(state.Phase=="completed")
             {
+                bool CurrentSuccessor()=>epoch==_quest283JournalEpoch&&Page=="adventure"&&_section=="starter-journal"&&
+                    ReferenceEquals(state,_quest283Ui)&&ReferenceEquals(p,_sourcePanel)&&
+                    GodotObject.IsInstanceValid(p)&&!p.IsQueuedForDeletion()&&p.IsInsideTree()&&p.IsVisibleInTree();
                 p.SetVisible("$giveUpBtn",true);p.SetText("$giveUpBtn","查看293后续任务（NEW）");
-                if(p.Bind("$giveUpBtn",()=>{if(epoch==_quest283JournalEpoch&&_section=="starter-journal"&&!_starterBusy&&ReferenceEquals(state,_quest283Ui))Quest293Requested?.Invoke(state);},"Quest293ReadSuccessor") is { } next)
-                {next.FocusMode=FocusModeEnum.All;next.TooltipText="只读取293状态；不是接取或提交，仅新293角色可操作。";}
+                if(p.Bind("$giveUpBtn",()=>{if(CurrentSuccessor()&&!_starterBusy)Quest293Requested?.Invoke(state);},"Quest293ReadSuccessor") is { } next)
+                {
+                    next.Disabled=!CurrentSuccessor()||_starterBusy;
+                    if(!CurrentSuccessor())return;
+                    next.FocusMode=FocusModeEnum.All;if(!CurrentSuccessor())return;
+                    next.TooltipText="只读取293状态；不是接取或提交，仅新293角色可操作。";
+                    if(!CurrentSuccessor())return;
+                    _starterButtons.Add(next);
+                }
             }
             if (p.Object("$rewardTable") is { } rewards) p.ReflowSourceTable(rewards);
             if (p.Object("$questInfo") is { } info) p.ReflowSourceTable(info);
