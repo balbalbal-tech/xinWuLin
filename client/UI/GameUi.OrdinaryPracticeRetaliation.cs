@@ -27,6 +27,7 @@ public partial class GameUi
         a.CharacterId==b.CharacterId&&a.Generation==b.Generation&&a.MovementSession==b.MovementSession&&a.GsMap==b.GsMap;
     public void ResetOrdinaryPracticeRetaliation()
     {
+        ClearOrdinaryDetail(OrdinaryDetailKind.Retaliation);
         ++_retaliationEpoch;++_retaliationRender;_retaliationPresentation=null;_retaliationHide=null;
         _retaliationVisible=_retaliationSending=false;
         var entry=_retaliationEntry;var pause=_retaliationQuickPause;var panel=_retaliationPanel;_retaliationEntry=null;_retaliationQuickPause=null;_retaliationPanel=null;
@@ -74,10 +75,12 @@ public partial class GameUi
             view.MaximumHits>0&&view.Hits>=0&&view.Hits<=view.MaximumHits;
         string remaining=countsKnown?$" · 余{view.MaximumHits-view.Hits}次":"";
         var entry=new Button{Name="OrdinaryPracticeRetaliationEntry",Text=$"NEW反击·上次{entryStatus}{remaining}",FocusMode=FocusModeEnum.All,
-            TooltipText="上次确认的会话状态；余次只是本会话已确认次数的差值，不保证仍可攻击或实际剩余时间。点击查看完整会话。"};
+            TooltipText="上次确认的会话状态；余次只是本会话已确认次数的差值，不保证仍可攻击或实际剩余时间。点击切换详情；切换面板不暂停、不结束会话。"};
         entry.AddThemeFontSizeOverride("font_size",12);
         Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,542),new(214,32));
         entry.Pressed+=()=>{if(!Current()||!ReferenceEquals(entry,_retaliationEntry)||!RetaliationLive(entry)||!entry.IsVisibleInTree())return;
+            var chosen=SelectOrdinaryDetail(OrdinaryDetailKind.Retaliation,view.CharacterId,view.Generation,view.MovementSession,view.GsMap);
+            if(chosen is null||!Current()||!ReferenceEquals(entry,_retaliationEntry)||!OrdinaryDetailCurrent(chosen))return;
             _retaliationVisible=true;RenderPracticeRetaliation();};
         _retaliationEntry=entry;regions!.AddChild(entry);if(!Current())return;
         var quickPause=new Button{Name="OrdinaryPracticeRetaliationQuickPause",Text="暂停反击",FocusMode=FocusModeEnum.All,
@@ -96,13 +99,13 @@ public partial class GameUi
             OrdinaryPracticeRetaliationPauseRequested?.Invoke(view,0);
         };
         _retaliationQuickPause=quickPause;regions!.AddChild(quickPause);if(!Current())return;
-        if(!_retaliationVisible)return;
+        if(!_retaliationVisible||!TryOrdinaryDetail(OrdinaryDetailKind.Retaliation,view.CharacterId,view.Generation,view.MovementSession,view.GsMap,out var selection))return;
         var box=new VBoxContainer{Name="OrdinaryPracticeRetaliationPanel",CustomMinimumSize=new(370,0),MouseFilter=MouseFilterEnum.Stop};
         Ui.Anchor(box,LayoutPreset.TopLeft,new(820,470),new(370,240));
         var status=view.Status switch{PracticeRetaliationDisplayStatus.Active=>"活动中",PracticeRetaliationDisplayStatus.Paused=>"已暂停",PracticeRetaliationDisplayStatus.Exhausted=>"本次反击次数已耗尽（不可继续）",PracticeRetaliationDisplayStatus.Closed=>"已结束",PracticeRetaliationDisplayStatus.Unknown=>"结果未知",_=>"尚无会话"};
-        box.AddChild(Ui.Wrap($"NEW非致死反击练功 · {status}\n上次确认：{view.TargetLabel}\n生命 {view.Hp}/{view.MaximumHp} · 已确认反击 {view.Hits}/{view.MaximumHits}\n非致死，下限1；无额外奖励。暂停不撤销已提交伤害。\n创建会话占用有限名额：每轮最多1次、每角色最多4次；永久结束不能重开。\n{view.Notice}",14));
+        box.AddChild(Ui.Wrap($"切换面板不暂停、不结束任何会话。\nNEW非致死反击练功 · {status}\n上次确认：{view.TargetLabel}\n生命 {view.Hp}/{view.MaximumHp} · 已确认反击 {view.Hits}/{view.MaximumHits}\n非致死，下限1；无额外奖励。暂停不撤销已提交伤害。\n创建会话占用有限名额：每轮最多1次、每角色最多4次；永久结束不能重开。\n{view.Notice}",14));
         var buttons=new List<Button>();
-        bool PanelCurrent()=>Current()&&ReferenceEquals(box,_retaliationPanel)&&RetaliationLive(box)&&box.IsInsideTree()&&box.IsVisibleInTree();
+        bool PanelCurrent()=>Current()&&OrdinaryDetailCurrent(selection)&&ReferenceEquals(box,_retaliationPanel)&&RetaliationLive(box)&&box.IsInsideTree()&&box.IsVisibleInTree();
         bool Lock()
         {
             if(!PanelCurrent()||_retaliationSending||view.Busy)return false;
@@ -133,7 +136,7 @@ public partial class GameUi
             var close=new Button{Text="收起界面（不改变会话）",Disabled=view.Busy||_retaliationSending,FocusMode=FocusModeEnum.All};box.AddChild(close);
             close.Pressed+=()=>{if(!PanelCurrent()||!RetaliationLive(close)||close.Disabled||view.Busy||_retaliationSending)return;_retaliationVisible=false;RenderPracticeRetaliation();};
         }
-        if(!Current()||!RetaliationLive(regions)){box.QueueFree();return;}
+        if(!Current()||!OrdinaryDetailCurrent(selection)||!RetaliationLive(regions)){box.QueueFree();return;}
         _retaliationPanel=box;regions!.AddChild(box);
     }
 }

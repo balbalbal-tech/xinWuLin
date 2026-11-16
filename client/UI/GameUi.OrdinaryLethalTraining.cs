@@ -27,6 +27,7 @@ public partial class GameUi
         a.CharacterId==b.CharacterId&&a.Generation==b.Generation&&a.MovementSession==b.MovementSession&&a.GsMap==b.GsMap;
     public void ResetOrdinaryLethalTraining()
     {
+        ClearOrdinaryDetail(OrdinaryDetailKind.Lethal);
         ++_lethalEpoch;++_lethalRender;_lethalPresentation=null;_lethalHide=null;
         _lethalVisible=_lethalSending=false;
         var entry=_lethalEntry;var pause=_lethalQuickPause;var panel=_lethalPanel;_lethalEntry=null;_lethalQuickPause=null;_lethalPanel=null;
@@ -74,10 +75,12 @@ public partial class GameUi
             view.MaximumHits>0&&view.Hits>=0&&view.Hits<=view.MaximumHits;
         string remaining=countsKnown?$" · 余{view.MaximumHits-view.Hits}次":"";
         var entry=new Button{Name="OrdinaryLethalTrainingEntry",Text=$"NEW死亡·上次{entryStatus}{remaining}",FocusMode=FocusModeEnum.All,
-            TooltipText="上次确认的会话状态；余次只是本会话已确认次数的差值，不保证仍可攻击或实际剩余时间。点击查看完整会话。"};
+            TooltipText="上次确认的会话状态；余次只是本会话已确认次数的差值，不保证仍可攻击或实际剩余时间。点击切换详情；切换面板不暂停、不结束会话。"};
         entry.AddThemeFontSizeOverride("font_size",12);
         Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,578),new(214,32));
         entry.Pressed+=()=>{if(!Current()||!ReferenceEquals(entry,_lethalEntry)||!LethalLive(entry)||!entry.IsVisibleInTree())return;
+            var chosen=SelectOrdinaryDetail(OrdinaryDetailKind.Lethal,view.CharacterId,view.Generation,view.MovementSession,view.GsMap);
+            if(chosen is null||!Current()||!ReferenceEquals(entry,_lethalEntry)||!OrdinaryDetailCurrent(chosen))return;
             _lethalVisible=true;RenderLethalTraining();};
         _lethalEntry=entry;regions!.AddChild(entry);if(!Current())return;
         var quickPause=new Button{Name="OrdinaryLethalTrainingQuickPause",Text="暂停反击",FocusMode=FocusModeEnum.All,
@@ -96,7 +99,7 @@ public partial class GameUi
             OrdinaryLethalTrainingPauseRequested?.Invoke(view,0);
         };
         _lethalQuickPause=quickPause;regions!.AddChild(quickPause);if(!Current())return;
-        if(!_lethalVisible)return;
+        if(!_lethalVisible||!TryOrdinaryDetail(OrdinaryDetailKind.Lethal,view.CharacterId,view.Generation,view.MovementSession,view.GsMap,out var selection))return;
         var scroll=new ScrollContainer{Name="OrdinaryLethalTrainingPanel",MouseFilter=MouseFilterEnum.Stop,
             HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled,VerticalScrollMode=ScrollContainer.ScrollMode.Auto,FollowFocus=true};
         // HUD uses a minimum 1920x1080 design canvas. Bound the viewport, not dynamic text height.
@@ -104,9 +107,9 @@ public partial class GameUi
         var box=new VBoxContainer{SizeFlagsHorizontal=SizeFlags.ExpandFill,MouseFilter=MouseFilterEnum.Stop};
         scroll.AddChild(box);
         var status=view.Status switch{LethalTrainingDisplayStatus.Active=>"活动中",LethalTrainingDisplayStatus.Paused=>"已暂停",LethalTrainingDisplayStatus.Exhausted=>"本次反击次数已耗尽（不可继续）",LethalTrainingDisplayStatus.Closed=>"已结束",LethalTrainingDisplayStatus.Dead=>"已死亡",LethalTrainingDisplayStatus.Revived=>"已复苏并终结",LethalTrainingDisplayStatus.Unknown=>"结果未知",_=>"尚无会话"};
-        box.AddChild(Ui.Wrap($"NEW一次性死亡训练 · {status}\n上次确认：{view.TargetLabel}\n生命 {view.Hp}/{view.MaximumHp} · 已确认反击 {view.Hits}/{view.MaximumHits}\n可致死至0；无额外奖励。暂停不撤销已提交伤害。\n每角色仅1次，最多20击；结束或复苏后不能重开。复苏仅恢复至1生命，不重置怒气或施放额度。\n{view.Notice}",14));
+        box.AddChild(Ui.Wrap($"切换面板不暂停、不结束任何会话。\nNEW一次性死亡训练 · {status}\n上次确认：{view.TargetLabel}\n生命 {view.Hp}/{view.MaximumHp} · 已确认反击 {view.Hits}/{view.MaximumHits}\n可致死至0；无额外奖励。暂停不撤销已提交伤害。\n每角色仅1次，最多20击；结束或复苏后不能重开。复苏仅恢复至1生命，不重置怒气或施放额度。\n{view.Notice}",14));
         var buttons=new List<Button>();
-        bool PanelCurrent()=>Current()&&ReferenceEquals(scroll,_lethalPanel)&&LethalLive(scroll)&&scroll.IsInsideTree()&&scroll.IsVisibleInTree()&&LethalLive(box)&&ReferenceEquals(box.GetParent(),scroll);
+        bool PanelCurrent()=>Current()&&OrdinaryDetailCurrent(selection)&&ReferenceEquals(scroll,_lethalPanel)&&LethalLive(scroll)&&scroll.IsInsideTree()&&scroll.IsVisibleInTree()&&LethalLive(box)&&ReferenceEquals(box.GetParent(),scroll);
         bool Lock()
         {
             if(!PanelCurrent()||_lethalSending||view.Busy)return false;
@@ -138,7 +141,7 @@ public partial class GameUi
             var close=new Button{Text="收起界面（不改变会话）",Disabled=view.Busy||_lethalSending,FocusMode=FocusModeEnum.All};box.AddChild(close);
             close.Pressed+=()=>{if(!PanelCurrent()||!LethalLive(close)||close.Disabled||view.Busy||_lethalSending)return;_lethalVisible=false;RenderLethalTraining();};
         }
-        if(!Current()||!LethalLive(regions)){scroll.QueueFree();return;}
+        if(!Current()||!OrdinaryDetailCurrent(selection)||!LethalLive(regions)){scroll.QueueFree();return;}
         _lethalPanel=scroll;regions!.AddChild(scroll);
     }
 }
