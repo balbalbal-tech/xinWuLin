@@ -106,7 +106,7 @@ public partial class BusinessMain
         }
         if(state is not null&&!_activeSkillCooldown.Observe(state))return;
         if(!changed){_pending.Remove(pending!.Id);_pendingActiveSkill=null;}
-        if(state is null){RefreshActiveSkillUi("服务器拒绝："+reply?.Code);return;}
+        if(state is null){RefreshActiveSkillFailure("服务器拒绝："+reply?.Code);return;}
         if(_ordinaryActiveSkill&&ObserveOrdinaryCombatSkillLife(state)){ActiveSkillObservedForQa?.Invoke(state);return;}
         bool baseline=_activeSkillState is null;
         var fresh=state.Events.Where(e=>e.EventId>_activeSkillCursor).ToArray();
@@ -183,6 +183,21 @@ public partial class BusinessMain
         if(_ordinaryActiveSkill&&reply is {Accepted:false})_ui.SetAdventureNotice(notice);
         ActiveSkillObservedForQa?.Invoke(state);
     }
+    private void RefreshActiveSkillFailure(string message)
+    {
+        if(!_ordinaryActiveSkill){RefreshActiveSkillUi(message);return;}
+        var state=_activeSkillState;var pending=_pendingActiveSkill;
+        long epoch=_activeSkillEpoch;uint character=_selected;
+        int generation=_cachedBusinessState?.Generation??0;
+        string? movement=_adventureMovement?.Session;
+        // Persist the admitted rejection before rendering. A later callback may
+        // write a newer notice; never write this rejection again after refresh.
+        _ui.SetAdventureNotice(message);
+        if(!_ordinaryActiveSkill||!_activeSkillOpen||!OrdinaryCombatOwner||epoch!=_activeSkillEpoch||character!=_selected||
+            generation!=(_cachedBusinessState?.Generation??0)||movement!=_adventureMovement?.Session||
+            !ReferenceEquals(state,_activeSkillState)||!ReferenceEquals(pending,_pendingActiveSkill))return;
+        RefreshActiveSkillUi(message);
+    }
     private void RefreshActiveSkillUi(string message)
     {
         if(_ordinaryActiveSkill){RefreshOrdinaryCombatCast(message);return;}
@@ -208,5 +223,5 @@ public partial class BusinessMain
     };
     private bool ActiveSkillActionMatches(ActionResult result)=>_pendingActiveSkill is{} p&&p.Id==result.RequestId&&p.Opcode==result.RequestOpcode&&ActiveSkillOwnerCurrent(p);
     private void ActiveSkillActionFailure(ActionResult result)
-    {if(!IsActiveSkillRequest(result.RequestOpcode)||!ActiveSkillActionMatches(result))return;_pendingActiveSkill=null;RefreshActiveSkillUi("服务器拒绝："+result.Error);}
+    {if(!IsActiveSkillRequest(result.RequestOpcode)||!ActiveSkillActionMatches(result))return;_pendingActiveSkill=null;RefreshActiveSkillFailure("服务器拒绝："+result.Error);}
 }
