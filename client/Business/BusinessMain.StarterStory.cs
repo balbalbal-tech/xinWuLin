@@ -97,6 +97,8 @@ public partial class BusinessMain
     private void OpenStarterInventory()
     {
         if(CombatTestOwner){OpenCombatTestItems();return;}
+        // Opening needs a new read slot; keep an existing inventory close toggle unchanged.
+        if(_starterStoryView!="inventory"&&_pending.Count>=32)return;
         CancelFactionTravelNavigation(); CloseQuest283();
         CloseActiveSkills();CloseCombatSkills();
         if (_starterStoryView == "inventory") { CloseStarterStory(); return; }
