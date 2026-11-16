@@ -578,7 +578,7 @@ public partial class ConfiguredWorldMapView : Control
         npcKind.Select((int)_npcKind); npcSearchRow.AddChild(npcKind);
         var npcResults = new VBoxContainer { Name = "WorldMapEntityResults", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         _content.AddChild(npcResults);
-        void FillNpcResults(bool locateUnique = false)
+        void FillNpcResults(bool locateUnique = false,string? pagingFocus=null,Control? retiredPagingFocus=null)
         {
             if (!Current(generation)) return;
             // Retire old indices before removal. Never interpret an old ItemClicked
@@ -599,11 +599,21 @@ public partial class ConfiguredWorldMapView : Control
             if(CompactLayout){pages=new HFlowContainer();npcResults.AddChild(pages);}
             else pages=Ui.Row(npcResults);
             pages.AddChild(Ui.Label($"配置筛选 {filtered.Count}/{npcs.Length} · {_npcPage + 1}/{pageCount}", 18, Ui.Gold));
-            var prev = Ui.Button("上一页", () => { if (!CurrentRows()) return; _npcPage--; FillNpcResults(); });
+            void ChangePage(int page,Button sender)
+            {
+                if(!CurrentRows()||!GodotObject.IsInstanceValid(sender)||sender.IsQueuedForDeletion()||
+                    !sender.IsInsideTree()||!sender.IsVisibleInTree()||sender.Disabled)return;
+                bool keepFocus=sender.HasFocus();string name=sender.Name.ToString();
+                _npcPage=page;
+                FillNpcResults(pagingFocus:keepFocus?name:null,retiredPagingFocus:keepFocus?sender:null);
+            }
+            var prev = new Button{Name="WorldMapEntityPreviousPage",Text="上一页",CustomMinimumSize=new(0,46),MouseDefaultCursorShape=Control.CursorShape.PointingHand};
+            prev.Pressed+=()=>ChangePage(_npcPage-1,prev);
             prev.Disabled = _npcPage == 0; pages.AddChild(prev);
-            var next = Ui.Button("下一页", () => { if (!CurrentRows()) return; _npcPage++; FillNpcResults(); });
+            var next = new Button{Name="WorldMapEntityNextPage",Text="下一页",CustomMinimumSize=new(0,46),MouseDefaultCursorShape=Control.CursorShape.PointingHand};
+            next.Pressed+=()=>ChangePage(_npcPage+1,next);
             next.Disabled = _npcPage + 1 >= pageCount; pages.AddChild(next);
-            AddEntityPageEdges(pages,pageCount,_npcPage,CurrentRows,page=>{_npcPage=page;FillNpcResults();});
+            AddEntityPageEdges(pages,pageCount,_npcPage,CurrentRows,ChangePage);
             // Recreate only result controls. Keep the input, image and portal rows intact.
             var npcList = new ItemList { Name = "WorldMapNpcList", CustomMinimumSize = new(0, 90), SizeFlagsVertical = SizeFlags.ExpandFill, SelectMode = ItemList.SelectModeEnum.Single };
             npcResults.AddChild(npcList);
@@ -708,6 +718,17 @@ public partial class ConfiguredWorldMapView : Control
             if (visibleNpcs.Length == 0) npcList.AddItem(npcs.Length == 0
                 ? "此地图暂无已导入实体配置；不代表原版地图没有实体。"
                 : "未找到匹配配置；可点击“重置筛选”恢复本图全部配置。" );
+            // Only an explicitly focused paging control hands focus to its replacement.
+            // Filtering, pointer-only navigation and newer focus owners do not acquire it.
+            if(pagingFocus is not null&&CurrentRows())
+            {
+                var target=pages.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Name.ToString()==pagingFocus);
+                if(target is not null&&target.Disabled)target=_npcPage==0?next:prev;
+                var focused=GetViewport().GuiGetFocusOwner();
+                if(target is not null&&!target.Disabled&&GodotObject.IsInstanceValid(target)&&!target.IsQueuedForDeletion()&&
+                    target.IsInsideTree()&&target.IsVisibleInTree()&&ReferenceEquals(target.GetParent(),pages)&&
+                    (focused is null||ReferenceEquals(focused,retiredPagingFocus)))target.GrabFocus();
+            }
         }
         npcKind.ItemSelected += index =>
         {
