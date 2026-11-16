@@ -20,6 +20,7 @@ public partial class BusinessMain
         }
         // Retire only unsent local intent. Do not clear the user's selection,
         // issue a stop/cast, or cancel/replay a server-owned pending request.
+        StopPracticeRepeat(); // Focus-in never recreates this explicitly enabled local intent.
         CancelMobileCombatGesture();
         CancelMobileCombatCorpsePick();
         CancelMobileTumoGesture();

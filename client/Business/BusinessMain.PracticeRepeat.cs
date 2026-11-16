@@ -23,7 +23,7 @@ public partial class BusinessMain
     private bool PracticeRepeatCurrent(PracticeRepeat loop)=>ReferenceEquals(loop,_practiceRepeat)&&
         ReferenceEquals(loop.Selection,_practiceBasicSelection)&&loop.Connection==_connectionGeneration&&loop.Authentication==_authenticationGeneration&&
         loop.Epoch==_rabbitTrainingEpoch&&loop.Navigation==_ui.CombatTestNavigationRevision&&
-        !_combatTestMode&&!MobileBootstrapEnabled&&!_configuredWorldEntry&&OrdinaryCombatOwner&&!OrdinaryCombatDeathBlocked&&
+        !_combatTestMode&&!MobileBootstrapEnabled&&!_configuredWorldEntry&&MobileCombatWindowFocused&&OrdinaryCombatOwner&&!OrdinaryCombatDeathBlocked&&
         _authenticated&&_connection.Connected&&!_leaving&&!_ui.ModalOpen&&!_ui.TextFocused&&_ui.PracticeRepeatSurfaceCurrent&&
         _adventureMovement is{Moving:false,Saved:true,GsMap:100,ClientMap:10025} movement&&movement.Position==loop.Position&&
         movement.Session==loop.Selection.MovementSession&&movement.CharacterId==loop.Selection.Character&&movement.CharacterGeneration==loop.Selection.CharacterGeneration&&
