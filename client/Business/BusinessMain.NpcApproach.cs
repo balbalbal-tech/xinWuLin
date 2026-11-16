@@ -58,7 +58,21 @@ public partial class BusinessMain
         if (npc.CanContact && !movement.Moving && (!PathOwnsInput || _pathClient is{} idlePath &&
             (idlePath.LastInputSequence==0 || idlePath.AuthorityInputSequence==idlePath.LastInputSequence && idlePath.Authority is{Saved:true,Moving:false})))
         {
-            CancelNpcApproach();if(!JournalCurrent())return;
+            var nearWorld=_adventureWorld;var nearTransport=_connection;var nearPath=_pathClient;
+            long nearInput=nearPath?.LastInputSequence??0;
+            long nearEpoch=_adventureEpoch,nearConnection=_connectionGeneration,nearAuthentication=_authenticationGeneration;
+            long nearNavigation=_ui.CombatTestNavigationRevision,nearStory=_starterStoryEpoch;
+            uint nearCharacter=_selected;long retired=_npcApproachRetirement+1;
+            var notice=RetireNpcApproachWithNotice();
+            if(_npcApproachRetirement!=retired||_npcApproach is not null||!JournalCurrent()||
+                !ReferenceEquals(nearWorld,_adventureWorld)||!ReferenceEquals(nearTransport,_connection)||
+                !ReferenceEquals(actor,_cachedBusinessState)||!ReferenceEquals(movement,_adventureMovement)||
+                !ReferenceEquals(nearPath,_pathClient)||nearInput!=(_pathClient?.LastInputSequence??0)||PathConnectionFaulted||
+                nearCharacter!=_selected||nearEpoch!=_adventureEpoch||nearConnection!=_connectionGeneration||
+                nearAuthentication!=_authenticationGeneration||nearNavigation!=_ui.CombatTestNavigationRevision||nearStory!=_starterStoryEpoch||
+                !AdventureGameplayReady||!_inAdventure||!_authenticated||_leaving||_ui.Page!="adventure"||_ui.ModalOpen||
+                NpcApproachMutationBusy||_pendingStarterStory is not null||_pendingAdventureMovement is not null||
+                notice is not null&&!_ui.OwnsAdventureNotice(notice))return;
             if(journalTaskId==0)OpenStarterNpc(key);
             else OpenApproachedTaskContact(new(key,_selected,actor.Generation,_adventureEpoch,_connectionGeneration,
                 _authenticationGeneration,movement.Session,movement.GsMap,movement.ClientMap,movement.LastSequence,npc.Position,
