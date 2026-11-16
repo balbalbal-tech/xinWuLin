@@ -33,6 +33,10 @@ public partial class BusinessMain
         var m=_adventureMovement!;var attack=request as StarterTrainingAttackRequest;
         _pendingStarterTraining=new(id,op,_starterTrainingEpoch,_selected,_cachedBusinessState!.Generation,m.Session,m.PositionRevision,
             _starterTrainingState?.Revision??0,attack?.TargetId??0,attack?.TargetGeneration??0,attack?.Session??"");
+        // Consume the scheduled read only once this exact owner has a real request slot.
+        if(op==StarterTrainingOp.StateRequest&&Match(id,op,out var owner)&&owner.Character==_selected&&
+            _pendingStarterTraining is{} tracked&&tracked.Id==id&&StarterTrainingOwnerCurrent(tracked))
+            _starterTrainingNeedsRefresh=false;
     }
     private void RetireStarterTraining()
     {
@@ -57,7 +61,13 @@ public partial class BusinessMain
     private bool StarterTrainingOwnerCurrent(StarterTrainingPending p)=>p.Epoch==_starterTrainingEpoch && p.Character==_selected && p.Generation==_cachedBusinessState?.Generation &&
         _adventureMovement is {Moving:false,Saved:true} m && m.Session==p.MovementSession && m.PositionRevision==p.PositionRevision;
     private void RequestStarterTrainingState()
-    {if(Time.GetTicksMsec()>=_starterTrainingNextRefreshMs && CanSendStarterTraining(StarterTrainingOp.StateRequest)){_starterTrainingNeedsRefresh=false;Send(StarterTrainingOp.StateRequest,new EmptyRequest());}}
+    {
+        ulong now=Time.GetTicksMsec();
+        if(now<_starterTrainingNextRefreshMs||!CanSendStarterTraining(StarterTrainingOp.StateRequest))return;
+        // Bound refused admission attempts too; do not write an old timer after Send callbacks.
+        _starterTrainingNextRefreshMs=now+1000;
+        Send(StarterTrainingOp.StateRequest,new EmptyRequest());
+    }
     private void StarterTrainingStoryObserved(StarterStoryReply story)
     {
         if(story.State is not {StarterTraining.Adopted:true} state || !_authenticated || state.CharacterId!=_selected || state.Generation!=_cachedBusinessState?.Generation)return;
