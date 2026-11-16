@@ -25,7 +25,7 @@ public partial class BusinessMain
         if (_ordinaryCombatFresh || _pendingOrdinaryCombat is not null || _ordinaryActiveSkill ||
             _ordinaryTargetSelected || _ordinaryTargetPressed)
             InvalidateOrdinaryCombat();
-        _ui.UpdateOrdinaryCombatCast(null, 0, false, false, "角色已倒地，等待服务器确认恢复");
+        _ui.UpdateOrdinaryCombatCast(null, 0, false, false, OrdinaryCombatDeathFeedback());
     }
 
     private bool ObserveOrdinaryCombatSkillLife(ActiveSkillState state)
