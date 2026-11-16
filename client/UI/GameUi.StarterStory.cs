@@ -479,6 +479,9 @@ public partial class GameUi
             var use=tip.CloneSubtree(template,grid);TextIn(use,"$name","使用");
             var useButton=FirstButton(use)??throw new InvalidDataException("headgear_source_use_button");useButton.Name="StarterUseHeadgear_"+item.InstanceId;
             useButton.Pressed+=()=>{if(_starterBusy||!TipCurrent())return;StarterHeadgearRequested?.Invoke(context,item);tip.QueueFree();_sourceItemTip=null;};
+            useButton.FocusMode=FocusModeEnum.All;
+            useButton.FocusNext=back.GetPath();useButton.FocusPrevious=back.GetPath();
+            back.FocusNext=useButton.GetPath();back.FocusPrevious=useButton.GetPath();
             _starterButtons.Add(useButton);SetStarterStoryBusy(_starterBusy);return;
         }
         if(item.Genre==0&&item.Detail==103&&item.Particular==2&&item.SourceCatalogSha256=="d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439")
