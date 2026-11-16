@@ -179,23 +179,27 @@ public partial class BusinessMain
         string notice=recovered?"服务器战斗状态已重新同步；请重新选中目标":!state.Enabled?"当前账号没有成熟隔离验证配置":!prepared?"原动作暂不支持此角色："+_adventure.ActiveSkillDiagnostic:
             reply is{Accepted:false}?ActiveSkillNotice(reply.Code):gap?"事件历史已更新，展示已同步服务器状态":CurrentActiveSkillTarget(state)?.Lifecycle=="despawned"?"目标已离场 · 服务端确认":
             CurrentActiveSkillTarget(state)?.Lifecycle=="dead"?"目标已击倒 · 服务端确认":state.PendingCastId.Length>0?"服务器已接受施放":_ordinaryActiveSkill? $"NEW本地教学 · 练习怒气 {state.Gas}/{state.MaxGas} · 目标气血 {CurrentActiveSkillTarget(state)?.Hp}/{CurrentActiveSkillTarget(state)?.MaxHp}":"服务端气血与怒气已同步";
-        RefreshActiveSkillUi(notice);
-        if(_ordinaryActiveSkill&&reply is {Accepted:false})_ui.SetAdventureNotice(notice);
+        if(_ordinaryActiveSkill&&reply is {Accepted:false})RefreshActiveSkillFailure(notice);
+        else RefreshActiveSkillUi(notice);
         ActiveSkillObservedForQa?.Invoke(state);
     }
     private void RefreshActiveSkillFailure(string message)
     {
         if(!_ordinaryActiveSkill){RefreshActiveSkillUi(message);return;}
         var state=_activeSkillState;var pending=_pendingActiveSkill;
+        var rabbit=_ordinaryRabbitSelection;var practice=_ordinaryPracticeSkillSelection;
+        var basic=_practiceBasicSelection;bool selected=_ordinaryTargetSelected;
         long epoch=_activeSkillEpoch;uint character=_selected;
         int generation=_cachedBusinessState?.Generation??0;
         string? movement=_adventureMovement?.Session;
         // Persist the admitted rejection before rendering. A later callback may
         // write a newer notice; never write this rejection again after refresh.
-        _ui.SetAdventureNotice(message);
+        var noticeToken=_ui.WriteOwnedAdventureNotice(message);
         if(!_ordinaryActiveSkill||!_activeSkillOpen||!OrdinaryCombatOwner||epoch!=_activeSkillEpoch||character!=_selected||
             generation!=(_cachedBusinessState?.Generation??0)||movement!=_adventureMovement?.Session||
-            !ReferenceEquals(state,_activeSkillState)||!ReferenceEquals(pending,_pendingActiveSkill))return;
+            !ReferenceEquals(state,_activeSkillState)||!ReferenceEquals(pending,_pendingActiveSkill)||
+            rabbit!=_ordinaryRabbitSelection||practice!=_ordinaryPracticeSkillSelection||selected!=_ordinaryTargetSelected||
+            !ReferenceEquals(basic,_practiceBasicSelection)||!_ui.OwnsAdventureNotice(noticeToken))return;
         RefreshActiveSkillUi(message);
     }
     private void RefreshActiveSkillUi(string message)

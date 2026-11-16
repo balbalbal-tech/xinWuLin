@@ -77,6 +77,9 @@ public partial class GameUi
     { WriteAdventureNotice(message, prominent); }
     public object WriteOwnedAdventureNotice(string message)
         => WriteAdventureNotice(message, false);
+    // Pure ownership query: equal text from a newer logical write is not this notice.
+    public bool OwnsAdventureNotice(object token)
+        => GodotObject.IsInstanceValid(this) && Page == "adventure" && ReferenceEquals(_adventureNoticeWrite, token);
     public void ReplaceOwnedAdventureNotice(object token, string message)
         => ReplaceOwnedAdventureNotice(token, message, null);
     public void ReplaceOwnedAdventureNotice(object token, string message, Func<bool>? stillCurrent)
