@@ -38,6 +38,7 @@ public partial class GameUi
     public void ResetOrdinaryPracticeUi()
     {
         ++_ordinaryPracticeUiEpoch;
+        ResetPracticeRepeatButton();
         var grant=_ordinaryPracticeGrant;var grantHandler=_ordinaryPracticeGrantPressed;
         _ordinaryPracticeGrant=null;_ordinaryPracticeGrantPressed=null;
         var v2=_ordinaryPracticeV2Begin;var v2Handler=_ordinaryPracticeV2Pressed;
@@ -86,6 +87,7 @@ public partial class GameUi
             var skills=new Button{Name="OrdinaryPracticeV2Begin",Disabled=true};
             var grantButton=new Button{Name="OrdinaryPracticeGrant",Disabled=true,Visible=false};
             box.AddChild(text);box.AddChild(button);box.AddChild(skills);box.AddChild(grantButton);
+            BuildPracticeRepeatButton(box);
             Ui.Anchor(box,LayoutPreset.TopLeft,new Vector2(500,268),new Vector2(310,190));
             if(epoch!=_ordinaryPracticeUiEpoch||!ReferenceEquals(_ordinaryPracticeShown,state)||Page!="adventure"||
                 !GodotObject.IsInstanceValid(regions)||regions.IsQueuedForDeletion())
@@ -167,5 +169,6 @@ public partial class GameUi
             OrdinaryPracticeGrantRequested?.Invoke(state);
         };
         _ordinaryPracticeGrantPressed=claimPressed;claim.Pressed+=claimPressed;
+        RefreshPracticeRepeatButton();
     }
 }

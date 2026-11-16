@@ -46,6 +46,7 @@ public partial class BusinessMain : Node
         _ui.OrdinaryPracticeBeginRequested+=BeginOrdinaryPractice;
         _ui.OrdinaryPracticeV2BeginRequested+=BeginOrdinaryPracticeV2;
         _ui.OrdinaryPracticeGrantRequested+=ClaimOrdinaryPracticeGrant;
+        _ui.PracticeRepeatRequested+=TogglePracticeRepeat;
         InitializeTraining();
         InitializeWanted();
         InitializeWantedTurnIn();
@@ -543,7 +544,7 @@ public partial class BusinessMain : Node
         }
     }
     public override void _Input(InputEvent e)
-    { ObserveOrdinarySkillPreinputInput(e); if (MobileBootstrapEnabled) { ObserveMobileNpcInput(e); return; } if (!LegacyGameplayEnabled) return; if(_ui.OrdinaryLoafDiscardOpen||OrdinaryMapChatCapturesInput()||_ui.OrdinaryEarlyGasOpen||OrdinaryEarlyGasActionBlocked||OrdinaryLethalActionBlocked)return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
+    { ObservePracticeRepeatInput(e); ObserveOrdinarySkillPreinputInput(e); if (MobileBootstrapEnabled) { ObserveMobileNpcInput(e); return; } if (!LegacyGameplayEnabled) return; if(_ui.OrdinaryLoafDiscardOpen||OrdinaryMapChatCapturesInput()||_ui.OrdinaryEarlyGasOpen||OrdinaryEarlyGasActionBlocked||OrdinaryLethalActionBlocked)return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
     public override void _UnhandledInput(InputEvent e)
     {
         if (_configuredWorldEntry || _worldProfileRejected) return;

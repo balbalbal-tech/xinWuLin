@@ -45,6 +45,7 @@ public partial class BusinessMain
         if(op==NoviceHuntingOp.StateRequest&&Match(id,op,out var owner)&&owner.Character==_selected&&
             _pendingNoviceHunting is{} tracked&&tracked.Id==id&&NoviceHuntingOwnerCurrent(tracked))
             _rabbitTrainingNeedsRefresh=false;
+        TrackPracticeRepeat(id,op);
     }
     private void RetireNoviceHunting()
     {
@@ -54,6 +55,7 @@ public partial class BusinessMain
     }
     private void InvalidateNoviceHunting()
     {
+        StopPracticeRepeat();
         ClearPracticeBasicSelection();
         _ui?.ObserveOrdinaryRabbitMinimap(null);
         _ui?.ResetOrdinaryPracticeUi();
@@ -165,6 +167,7 @@ public partial class BusinessMain
             if(minimapEpoch!=_rabbitTrainingEpoch||!ReferenceEquals(_rabbitTrainingState,state))return;
             if(state.Adopted && !_ui.ModalOpen && _starterStoryReply?.State?.Tasks.Any(t=>t.TaskId==279&&t.Accepted&&!t.Completed)==true)_ui.SetAdventureNotice($"收集兔尾 · 已拾取 {state.Targets.Count(t=>t.PickedUp)}/5 · 临时规则：普通攻击最多10，间隔0.7秒；倒地后点击拾取");
         }
+        ObservePracticeRepeatReply(reply,pending,changed);
         NoviceHuntingObservedForQa?.Invoke(reply);
         if(!reply.Accepted&&!changed)_ui.SetAdventureNotice(NoviceHuntingNotice(reply.Code));
     }
@@ -188,6 +191,7 @@ public partial class BusinessMain
             practice.NextRoundUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&Time.GetTicksMsec()>=_rabbitTrainingNextRefreshMs)
         {_rabbitTrainingNeedsRefresh=true;_rabbitTrainingNextRefreshMs=Time.GetTicksMsec();}
         if(_rabbitTrainingNeedsRefresh && _pendingNoviceHunting is null){RequestNoviceHuntingState();if(!Current())return false;_rabbitTrainingNextRefreshMs=Time.GetTicksMsec()+1000;}
+        ProcessPracticeRepeat();if(!Current())return false;
         return true;
     }
     private bool NoviceHuntingActionMatches(ActionResult result)=>_pendingNoviceHunting is {} p && p.Id==result.RequestId && p.Opcode==result.RequestOpcode && NoviceHuntingOwnerCurrent(p);
