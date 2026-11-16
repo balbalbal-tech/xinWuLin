@@ -46,6 +46,29 @@ public partial class BusinessMain
         // Close/change-character/new navigation invalidates it; no arrival action or polling.
         OpenTrackedTaskJournal(state,taskId,movement.Session);
     }
+    private void PreviewTaskJournalContact(StarterStoryState shown,int taskId,AdventureWorldState expectedWorld,string key)
+    {
+        if(taskId is 283 or 294 or 295||_starterStoryView!="journal"||_ui.TaskJournalSelection!=taskId||
+            !ReferenceEquals(shown,_starterStoryReply?.State)||!ReferenceEquals(expectedWorld,_adventureWorld)||
+            _pendingStarterStory is not null||_pendingQuest283 is not null||!_authenticated||_leaving||!_inAdventure||
+            shown.CharacterId!=_selected||shown.Generation!=_cachedBusinessState?.Generation||
+            expectedWorld.CharacterId!=shown.CharacterId||expectedWorld.CharacterGeneration!=shown.Generation||
+            expectedWorld.Self.Revision!=shown.Revision||!expectedWorld.Saved||
+            _adventureMovement is not {Saved:true,Moving:false} movement)return;
+        var task=shown.Tasks.SingleOrDefault(t=>t.TaskId==taskId);
+        if(task is null||task.Completed||TaskJournalModel.Contact(task,expectedWorld.Npcs)?.Key!=key||
+            !_ui.CanPreviewOrdinaryReadonlyNpc(expectedWorld,key))return;
+        long epoch=_starterStoryEpoch,navigation=_ui.CombatTestNavigationRevision;
+        long connection=_connectionGeneration,authentication=_authenticationGeneration;var transport=_connection;
+        CloseStarterStory(false); // Local retirement only: no Close RPC, read, move or task request.
+        if(_starterStoryEpoch!=epoch+1||_ui.CombatTestNavigationRevision!=navigation+1||_ui.ModalOpen||
+            _starterStoryView.Length!=0||_pendingStarterStory is not null||connection!=_connectionGeneration||
+            authentication!=_authenticationGeneration||!ReferenceEquals(transport,_connection)||
+            !ReferenceEquals(expectedWorld,_adventureWorld)||!ReferenceEquals(movement,_adventureMovement)||
+            shown.CharacterId!=_selected||shown.Generation!=_cachedBusinessState?.Generation||
+            !_authenticated||_leaving||!_inAdventure)return;
+        _ui.OpenOrdinaryReadonlyNpc(expectedWorld,key); // Revalidates the same received snapshot; never adopts a new one.
+    }
     private sealed record JournalTalkOrigin(long Connection,long Authentication,long Epoch,uint Character,int Generation,string MovementSession,string NpcKey,int TaskId=0);
     private JournalTalkOrigin? _journalTalkOrigin;
     private bool JournalTalkOriginCurrent(JournalTalkOrigin origin)=>ReferenceEquals(origin,_journalTalkOrigin)&&

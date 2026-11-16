@@ -451,6 +451,7 @@ public partial class GameUi
             if (p.Object("$rightScrollView") is { } right) p.MakePanelScroll(right, "TaskJournalDetailScroll", true)?.SetOffset(rightOffset);
             BindTaskJournalRefresh(p,state,epoch);
             BindTaskJournalHudTracking(p,state,epoch);
+            BindTaskJournalContactMap(p,state,npcs,epoch);
         }
         finally { _starterRendering = false; }
     }

@@ -23,6 +23,7 @@ public partial class BusinessMain
         _ui.StarterJournalNoviceTargetRequested += NavigateTaskJournalNoviceTarget;
         _ui.StarterJournalCraftingRequested += OpenTaskJournalCrafting;
         _ui.StarterJournalTalkRequested += TalkTaskJournal;
+        _ui.StarterJournalMapRequested += PreviewTaskJournalContact;
         _ui.StarterMenuJournalRequested += OpenTaskJournalFromMenu;
         _ui.StarterStoryInventoryRequested += OpenStarterInventory;
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
