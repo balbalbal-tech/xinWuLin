@@ -26,6 +26,7 @@ public partial class GameUi
         _storageRendering=true;
         try
         {
+            ResetStorageSortPreview();
             _storageBagPage=0;_storageCells.Clear();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;
             if(WantedEnvelopeProbeOnly){CloseModal();_section="ordinary-storage";return;}
             var p=OpenRetainedPanel("LegacyWarehouseForm","ordinary-storage");_storagePanel=p;p.SetLegacyLayerOffset(1500);
@@ -69,7 +70,10 @@ public partial class GameUi
             if(p.Object("$WarehouseBagForm?")is {} box)
                 _storageStatusLabel=StorageNewLabel(box,"OrdinaryStorageNewPolicy",new(-250,449),new(510,77),22);
             if(p.Object("$MainBagForm?")is {} bag)
-                StorageNewLabel(bag,"OrdinaryStorageNewBagHint",new(-250,449),new(510,77),22).Text="NEW物品存取 · 选择物品，再确认存入\n此页为已有行囊第1–30格";
+            {
+                StorageNewLabel(bag,"OrdinaryStorageNewBagHint",new(-250,449),new(350,77),22).Text="NEW物品存取 · 选择后确认\n此页为已有行囊第1–30格";
+                BindStorageSortPreview(p,bag);
+            }
             if(p.Object("$SubBagForm?")is {} expansionRoot)
             {
                 expansionRoot.TooltipText="显示已有64格行囊；不提供购买扩容或解锁功能";
@@ -153,7 +157,7 @@ public partial class GameUi
             {VisibleIn(cell.Root,"$icon",true);SpriteIn(cell.Root,"$icon",SourceIcons.Get(icon));cell.Text.Visible=false;
                 TextIn(cell.Root,"$num",item.Quantity.ToString());VisibleIn(cell.Root,"$num",item.Quantity>1);}
         }
-        RefreshStorageSelection();RefreshStorageSearch();RefreshBandageDiscard();
+        RefreshStorageSelection();RefreshStorageSearch();RefreshBandageDiscard();RefreshStorageSortPreview();
     }
     private static string? StorageVerifiedIcon(OrdinaryStorageItem item)=>(item.Genre,item.Detail,item.Particular,item.SourceCatalogSha256) switch
     {
@@ -167,6 +171,7 @@ public partial class GameUi
     private void OrdinaryStorageModalClosing()
     {
         if(_storageRendering||_section!="ordinary-storage")return;
+        ResetStorageSortPreview();
         _storageRendering=true;
         try{_section="";OrdinaryStorageCloseRequested?.Invoke();}
         finally{_storageRendering=false;}
@@ -174,7 +179,7 @@ public partial class GameUi
     public void ResetOrdinaryStorage()
     {
         bool previous=_storageRendering;_storageRendering=true;
-        try{_storageEmptyMoveUnknown=_storageEmptyMoveCanCheck=false;_bandageDiscardButton=null;_bandageDiscardArmed=null;_bandageDiscardUnknown=false;_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
+        try{ResetStorageSortPreview();_storageEmptyMoveUnknown=_storageEmptyMoveCanCheck=false;_bandageDiscardButton=null;_bandageDiscardArmed=null;_bandageDiscardUnknown=false;_storageArrange=false;ClearStorageBagMoveCells();ClearStorageSelection();ResetStorageSearch();_storageSearchInput=null;_storageSearchNext=null;_storageSelectionPanel=null;_storageSelectionLabel=null;_storageSelectionConfirm=_storageSelectionCancel=null;_storageRenderEpoch++;_storageRenderedPage=-1;if(OrdinaryStorageOpen)CloseModal();if(_section=="ordinary-storage")_section="";_storagePanel=null;_storageUiState=null;_storageCells.Clear();_storageStatusLabel=_storageBagPageLabel=null;_storageBagNext=_storageBagPrevious=null;_storageUiBusy=_storageUiFresh=false;OrdinaryStorageText="";}
         finally{_storageRendering=previous;}
     }
 }
