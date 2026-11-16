@@ -9,6 +9,7 @@ public partial class BusinessMain
     // invokes NPC OnClick only after successful arrival; the rebuilt navigation
     // and semantic NPC bindings remain the existing NEW replacement policies.
     private NpcApproachIntent? _npcApproach;
+    private long _npcApproachRetirement;
     private sealed record NpcApproachIntent(string Key, uint Character, int Generation,
         long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination, NpcPathOwnership? Path = null, string LegacyRequestId = "", int JournalTaskId = 0, long JournalEpoch = 0, long JournalNavigation = 0);
     private sealed record NpcPathOwnership(PathMovementClientSession Owner,PathBinding Binding,long Input,
@@ -25,10 +26,14 @@ public partial class BusinessMain
         _pendingOrdinaryStorage is { Opcode: not OrdinaryStorageOp.Open } ||
         _pendingOrdinaryCrafting is { Opcode: not OrdinaryCraftingOp.StateRequest } || _ordinaryCraftingState?.Pending is not null ||
         _pendingOrdinaryCombat is { Opcode: not OrdinaryCombatOp.StateRequest } || _pendingActiveSkill is { Opcode: not ActiveSkillOp.StateRequest } || _pendingCombatSkill is { Opcode: not CombatSkillOp.StateRequest };
-    private void CancelNpcApproach()
+    private void CancelNpcApproach() => RetireNpcApproachWithNotice();
+    private object? RetireNpcApproachWithNotice(string? notice = null)
     {
-        if (_npcApproach is not null && _ui?.Page == "adventure") _ui.SetAdventureNotice("已取消自动交谈");
-        _npcApproach = null;
+        bool hadIntent = _npcApproach is not null;
+        _npcApproach = null; // Retire before any UI callback can install a successor.
+        _npcApproachRetirement++;
+        return (hadIntent || notice is not null) && _ui?.Page == "adventure"
+            ? _ui.WriteOwnedAdventureNotice(notice ?? "已取消自动交谈") : null;
     }
     private void ApproachStarterNpc(string key,int journalTaskId=0)
     {
@@ -65,7 +70,7 @@ public partial class BusinessMain
         // Original AutoPath keeps the NPC prototype's interaction distance.
         // The server still owns route acceptance, saved arrival and contact.
         if (_adventure.Map is not { } map || map.MapId!=movement.ClientMap || !map.TryNpcApproachDestination(movement.Position,npc.Position,out var approachPoint))
-        { CancelNpcApproach(); _ui.SetAdventureNotice("附近没有可通行的交谈位置，请换个方向靠近"); return; }
+        { RetireNpcApproachWithNotice("附近没有可通行的交谈位置，请换个方向靠近"); return; }
         // The dispatch may synchronously retire this owner or admit another move.
         // A legacy request ID is usable only if this exact one-step send survives.
         var approachTransport=_connection;
@@ -128,7 +133,7 @@ public partial class BusinessMain
             if(path.ServiceSequence==0)
             {
                 if(path.ConfirmationRequest.Length>0&&unchecked(Time.GetTicksMsec()-path.ConfirmationSent)>=5000)
-                {CancelNpcApproach();_ui.SetAdventureNotice("自动交谈确认超时，请重新选择目标");return;}
+                {RetireNpcApproachWithNotice("自动交谈确认超时，请重新选择目标");return;}
                 // Do not borrow an older pending World request. Only a fresh
                 // GUID minted after this accepted input can confirm its service.
                 if(_pendingAdventureWorld is null&&(path.ConfirmationSent==0||unchecked(Time.GetTicksMsec()-path.ConfirmationSent)>=500))RequestAdventureWorld();
@@ -153,13 +158,27 @@ public partial class BusinessMain
             worldMovement.GsMap != intent.GsMap || worldMovement.ClientMap != intent.ClientMap ||
             worldMovement.PositionRevision != movement.PositionRevision || worldMovement.LastSequence != serviceSequence ||
             worldMovement.Position != movement.Position || worldMovement.Moving || !worldMovement.Saved) return;
-        var npc = _adventureWorld.Npcs.SingleOrDefault(n => n.Key == intent.Key && n.InteractionImplemented);
-        CancelNpcApproach();
+        var world = _adventureWorld; var actor = _cachedBusinessState; var transport = _connection;
+        long navigation = _ui.CombatTestNavigationRevision, story = _starterStoryEpoch;
+        long retired = _npcApproachRetirement + 1;
+        bool ArrivalCurrent()=>_npcApproachRetirement==retired && _npcApproach is null &&
+            ReferenceEquals(world,_adventureWorld) && ReferenceEquals(actor,_cachedBusinessState) &&
+            ReferenceEquals(transport,_connection) && ReferenceEquals(movement,_adventureMovement) &&
+            intent.Character==_selected && intent.Generation==_cachedBusinessState?.Generation &&
+            intent.Epoch==_adventureEpoch && intent.Connection==_connectionGeneration && intent.Authentication==_authenticationGeneration &&
+            navigation==_ui.CombatTestNavigationRevision && story==_starterStoryEpoch &&
+            AdventureGameplayReady && _inAdventure && _authenticated && !_leaving &&
+            _ui.Page=="adventure" && !_ui.ModalOpen && !NpcApproachForeignBusy &&
+            (intent.Path is null || NpcPathOwnerCurrent(intent.Path));
+        var npc = world.Npcs.SingleOrDefault(n => n.Key == intent.Key && n.InteractionImplemented);
+        var cancelNotice = RetireNpcApproachWithNotice();
+        if(!ArrivalCurrent() || cancelNotice is null || !_ui.OwnsAdventureNotice(cancelNotice))return;
         if (npc is null || !npc.CanContact || npc.Position != intent.Destination)
         { _ui.SetAdventureNotice("尚未走到对方身旁，请重新选择路线"); return; }
         // A fresh State→Open still performs server ownership, contact and revision
         // checks. No accept/finish, purchase or other mutation is auto-selected.
-        _ui.SetAdventureNotice("已走到" + npc.Name + "身旁");
+        var arrivalNotice = _ui.WriteOwnedAdventureNotice("已走到" + npc.Name + "身旁");
+        if(!ArrivalCurrent() || !_ui.OwnsAdventureNotice(arrivalNotice))return;
         OpenApproachedTaskContact(intent);
     }
     private bool NpcPathOwnerCurrent(NpcPathOwnership path)=>ReferenceEquals(path.Owner,_pathClient)&&
