@@ -105,11 +105,11 @@ public partial class GameUi
         var p=state.Practice!;
         int alive=state.Targets.Count(t=>t.Hp>0);
         string round=p.Generation<=1?"尚未开始NEW练功":$"练功轮次 {p.Generation-1}";
-        string mode=p.Generation<=1?"尚无练功轮":p.Version==2?"技能练功轮（NEW）":"基本击打轮（NEW）";
+        string mode=p.Generation<=1?"尚无练功轮":p.Version==2?"技能练功轮（NEW）":"NEW基本轮：4仅选目标；G靠近";
         label.Text=$"{mode}\n{round} · 当前存活 {alive}/{state.Targets.Count}\n本轮已确认击倒 {p.CompletedLives} · 规则每生命100经验\n"+
             (busy?"请求处理中":p.CanBegin?"上次确认可开基本轮；点击仍复核":$"基本轮上次未允许：{OrdinaryPracticeReason(p.Code)}")+"\n"+notice;
         if(!Current())return;
-        label.TooltipText=label.Text+"\nNEW基础轮：4下一只 / Shift+4上一只，仅选择不攻击；3单次普通攻击，0解除目标。\nNEW：选中练功兔后按G，向上次确认位置发起一次步行；不追踪、不自动攻击。需等待已接受操作结束，移动后须重新选择目标。";
+        label.TooltipText=label.Text+"\nNEW基础轮：4下一只 / Shift+4上一只，仅选择不攻击；3单次普通攻击，0解除目标。\nNEW：选中练功兔后按G，向上次确认位置发起一次步行；不追踪、不自动攻击。需等待已接受操作结束。移动后等待同步，再按4重新选择；基础轮按3单次攻击，到达不会自动攻击。";
         if(!Current())return;
         begin.Text=p.Generation<=1?"显式开始练功":"显式开始下一轮";
         if(!Current())return;
