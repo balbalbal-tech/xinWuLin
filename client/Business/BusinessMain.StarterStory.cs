@@ -303,6 +303,7 @@ public partial class BusinessMain
         if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left } mouse || !_adventure.IsReady || _ui.ModalOpen || SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position)) return false;
         if (mouse.Pressed)
         {
+            _starterPressedNpc = ""; _starterNpcClick.Cancel();
             if (!_adventure.TryStarterNpc(mouse.Position, out string npc)) return false;
             _starterPressedNpc = npc; _starterNpcClick.Begin(mouse, GetViewport().GetScreenTransform()); GetViewport().SetInputAsHandled(); return true;
         }
