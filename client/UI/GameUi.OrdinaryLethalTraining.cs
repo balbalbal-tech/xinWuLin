@@ -76,14 +76,14 @@ public partial class GameUi
         var entry=new Button{Name="OrdinaryLethalTrainingEntry",Text=$"NEW死亡·上次{entryStatus}{remaining}",FocusMode=FocusModeEnum.All,
             TooltipText="上次确认的会话状态；余次只是本会话已确认次数的差值，不保证仍可攻击或实际剩余时间。点击查看完整会话。"};
         entry.AddThemeFontSizeOverride("font_size",12);
-        Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,506),new(214,32));
+        Ui.Anchor(entry,LayoutPreset.TopLeft,new(500,578),new(214,32));
         entry.Pressed+=()=>{if(!Current()||!ReferenceEquals(entry,_lethalEntry)||!LethalLive(entry)||!entry.IsVisibleInTree())return;
             _lethalVisible=true;RenderLethalTraining();};
         _lethalEntry=entry;regions!.AddChild(entry);if(!Current())return;
         var quickPause=new Button{Name="OrdinaryLethalTrainingQuickPause",Text="暂停反击",FocusMode=FocusModeEnum.All,
             Disabled=view.Busy||_lethalSending||!view.CanPause||view.Status!=LethalTrainingDisplayStatus.Active,
             TooltipText="显式请求暂停同一会话；不收起、不永久结束，不撤销已提交伤害。须等待服务器确认。"};
-        Ui.Anchor(quickPause,LayoutPreset.TopLeft,new(718,506),new(92,32));
+        Ui.Anchor(quickPause,LayoutPreset.TopLeft,new(718,578),new(92,32));
         bool QuickCurrent()=>Current()&&ReferenceEquals(quickPause,_lethalQuickPause)&&LethalLive(quickPause)&&
             quickPause.IsInsideTree()&&quickPause.IsVisibleInTree()&&ReferenceEquals(quickPause.GetParent(),regions)&&
             ReferenceEquals(regions,_adventureHud?.Object("MainWindow")?.GetNodeOrNull<Control>("AdventureHudRegions"));
