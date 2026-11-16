@@ -38,7 +38,7 @@ public partial class ConfiguredWorldMapView
             TooltipText="只恢复上一份本窗口路点坐标和顺序；不停止或改变已发送步行。仅一步，刷新/关闭失效。"};
         var measure=new Button{Name="WorldMapWaypointMeasure",Text="计算参考长度",Disabled=true,
             TooltipText="仅计算当前编号相邻点的平面直线长度之和；不是寻路距离、可达保证或预计行走。"};
-        long rowsGeneration=0;
+        long rowsGeneration=0,locateGeneration=0;
         bool Live(Control c)=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&IsAncestorOf(c);
         bool CurrentPlan()=>Current(generation)&&_detail&&ReferenceEquals(catalog,_state.Catalog)&&
             _state.CurrentMapId==map.MapId&&_state.SelectedMapId==map.MapId&&_state.OwnerEpoch==owner&&
@@ -110,6 +110,34 @@ public partial class ConfiguredWorldMapView
                 bool CurrentRow(Button sender)=>revision==rowsGeneration&&Sender(sender)&&Live(row)&&
                     ReferenceEquals(row.GetParent(),rows)&&ReferenceEquals(sender.GetParent(),row)&&
                     points.Any(p=>ReferenceEquals(p,point));
+                var locate=new Button{Name="WorldMapWaypointLocate_"+number,Text="仅定位此点",FocusMode=FocusModeEnum.All,
+                    TooltipText="NEW：只滚动本图并高亮此路点；不改坐标草稿、不保存、不移动或执行后续点。"};
+                row.AddChild(locate);
+                if(!CurrentRow(locate))return;
+                locate.Pressed+=()=>
+                {
+                    var scroll=_detailImageScroll;var marker=_detailEntityPreview;var projection=_detailImageMap;var size=_detailImageSize;
+                    long activation=++locateGeneration;
+                    bool CurrentLocate()=>activation==locateGeneration&&CurrentRow(locate)&&ReferenceEquals(projection,map)&&
+                        ReferenceEquals(projection,_detailImageMap)&&ReferenceEquals(scroll,_detailImageScroll)&&
+                        ReferenceEquals(marker,_detailEntityPreview)&&size==_detailImageSize&&scroll is not null&&marker is not null&&
+                        Live(scroll)&&scroll.IsVisibleInTree()&&Live(marker)&&IsAncestorOf(scroll)&&IsAncestorOf(marker);
+                    if(!CurrentLocate()||!WorldMapCoordinateInspect.TryLocate(map,point.X.ToString("R",CultureInfo.InvariantCulture),
+                        point.Z.ToString("R",CultureInfo.InvariantCulture),size.X,size.Y,scroll!.GetHScrollBar().Page,
+                        scroll.GetVScrollBar().Page,out var target,out _))return;
+                    RetireRouteFirstLocation();if(!CurrentLocate())return;
+                    ClearRuntimeMonsterSelection();if(!CurrentLocate())return;
+                    scroll.ScrollHorizontal=(int)target.Horizontal;if(!CurrentLocate())return;
+                    scroll.ScrollVertical=(int)target.Vertical;if(!CurrentLocate())return;
+                    marker!.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;if(!CurrentLocate())return;
+                    marker.Visible=true;if(!CurrentLocate())return;
+                    _detailEntityPointRatio=new((float)(target.X/size.X),(float)(target.Y/size.Y));
+                    for(Node? ancestor=scroll.GetParent();ancestor is not null;ancestor=ancestor.GetParent())
+                    {
+                        if(!CurrentLocate())return;
+                        if(ancestor is ScrollContainer outer)outer.EnsureControlVisible(scroll);
+                    }
+                };
                 bool OwnerPosition()=>_state.X is double px&&_state.Z is double pz&&double.IsFinite(px)&&double.IsFinite(pz)&&
                     px>=map.MinX&&px<=map.MaxX&&pz>=map.MinZ&&pz<=map.MaxZ;
                 if(PointWalkRequested is not null&&OwnerPosition())
