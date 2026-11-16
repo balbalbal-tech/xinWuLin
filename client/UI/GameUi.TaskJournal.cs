@@ -68,13 +68,13 @@ public partial class GameUi
     public int TaskJournalVisibleHistoryRowCount { get; private set; }
     private Action<StarterStoryState,IReadOnlyList<AdventureVisibleNpc>,Func<bool>>? _journalContactRefresh;
     public void RefreshTaskJournalContacts(StarterStoryState state,IReadOnlyList<AdventureVisibleNpc> npcs,Func<bool> current)
-    { if(current())_journalContactRefresh?.Invoke(state,npcs,current); }
+    { if(current())_journalContactRefresh?.Invoke(state,npcs,current); if(current())_journalContactMapRefresh?.Invoke(state,npcs,current); }
     private Button? _journalNavigateButton;
     private Action? _journalNavigateAction, _journalStatusLayoutAction;
     private Label? _journalStatusLabel;
     private bool RetireJournalNavigation(long epoch)
     {
-        _journalContactRefresh=null;_journalNoviceAvailability=null;
+        _journalContactRefresh=null;_journalContactMapRefresh=null;_journalNoviceAvailability=null;
         RetireJournalRowKeys();
         var button = _journalNavigateButton; var action = _journalNavigateAction;
         var label = _journalStatusLabel; var layout = _journalStatusLayoutAction;
