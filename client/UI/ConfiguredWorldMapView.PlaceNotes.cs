@@ -129,11 +129,18 @@ public partial class ConfiguredWorldMapView
    var nameInput=new LineEdit{Name="WorldMapPlaceNoteRename_"+note.Id,Text=note.Name,MaxLength=24,CustomMinimumSize=new(160,0),TooltipText="NEW：只修改这项本窗口便签名称，不改变地图或坐标。"};row.AddChild(nameInput);_placeNoteNameInputs.Add(nameInput);
    var rename=new Button{Text="改名",FocusMode=FocusModeEnum.All};row.AddChild(rename);
    var renameHint=Ui.Wrap("",13,Ui.Muted);row.AddChild(renameHint);
-   rename.Pressed+=()=>
+   void RenameNote()
    {
     if(!Live(rename)||!Live(nameInput)||!Live(renameHint)||!_placeNotes.Contains(note))return;
     if(!_placeNotes.TryRename(catalog,owner,currentMap,note,nameInput.Text,out string reason)){renameHint.Text=reason;return;}
     refreshRows(); // Rebuild note rows only; preserve unrelated coordinates and local waypoints.
+   }
+   rename.Pressed+=RenameNote;
+   nameInput.TextSubmitted+=_=>
+   {
+    if(!Live(rename)||!Live(nameInput)||!Live(renameHint)||!_placeNotes.Contains(note))return;
+    nameInput.AcceptEvent();
+    RenameNote();
    };
    nameInput.FocusExited+=()=>QueuePendingResize(generation);
    var remove=new Button{Text="删除",FocusMode=FocusModeEnum.All};row.AddChild(remove);
