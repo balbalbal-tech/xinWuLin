@@ -14,6 +14,7 @@ public partial class BusinessMain
     private string _quest283View = "", _quest283NpcIntent = "";
     private bool _quest283ProbeAttempted, _quest283Unavailable, _quest283RefreshWanted;
     private long _quest283Epoch;
+    private ulong _quest283NextReadAttempt;
     private ulong _quest283IntentDeadline;
     private Packet? _quest283DeferredStory;
     private string _quest283ReconcileRequest = "";
@@ -49,7 +50,7 @@ public partial class BusinessMain
     {
         RetireQuest293();
         CloseQuest283(); _quest283StarterRefreshTarget = null; _quest283State = null; _quest283ProbeAttempted = _quest283Unavailable = _quest283RefreshWanted = false;
-        _quest283DeferredStory = null; _quest283SentCommits.Clear(); _ui?.ResetQuest283Ui();
+        _quest283DeferredStory = null; _quest283SentCommits.Clear(); _quest283NextReadAttempt=0; _ui?.ResetQuest283Ui();
     }
     private void CloseQuest283()
     {
@@ -71,6 +72,7 @@ public partial class BusinessMain
     }
     private void OpenQuest283Npc(string key)
     {
+        if(_pending.Count>=32){_ui.SetAdventureNotice("请等待当前操作结束，再与任务人物交谈");return;}
         if (!CanSendQuest283() || !Quest283Envelope.NpcContact(_adventureWorld, _adventureMovement, key))
         { _ui.SetAdventureNotice(_quest283Unavailable ? "当前服务器尚未开放任务283" : "请等待场景就绪并停在对方身旁，再交谈"); return; }
         CancelFactionTravelNavigation(); CancelNpcApproach(); CloseStarterStory(); CloseActiveSkills(); CloseCombatSkills();
@@ -81,14 +83,18 @@ public partial class BusinessMain
     private void OpenQuest283Journal()
     {
         if (_quest283View == "journal") { CloseQuest283(); return; }
+        if(_pending.Count>=32){_ui.SetAdventureNotice("请等待当前操作结束，再打开任务283日志");return;}
         if (!CanSendQuest283(readOnly: true)) { _ui.SetAdventureNotice(_quest283Unavailable ? "当前服务器尚未开放任务283" : "请先停止行走并等待当前操作结束"); return; }
         CancelFactionTravelNavigation(); CancelNpcApproach(); CloseStarterStory(); CloseActiveSkills(); CloseCombatSkills();
         _quest283View = "journal"; RequestQuest283State();
     }
     private bool RequestQuest283State(bool reconcileStory = false)
     {
-        if (!CanSendQuest283(reconcileStory, readOnly: true)) return false;
-        _quest283ProbeAttempted = true; _quest283RefreshWanted = false;
+        ulong now=Time.GetTicksMsec();
+        bool background=_quest283View.Length==0&&!reconcileStory;
+        if (background&&now<_quest283NextReadAttempt || !CanSendQuest283(reconcileStory, readOnly: true)) return false;
+        // Bound unsuccessful admission attempts; never write this timer after callbacks.
+        if(background)_quest283NextReadAttempt=now+1000;
         return SendQuest283(Quest283Op.StateRequest, new Quest283StateRequest(), _quest283NpcIntent, reconcileStory);
     }
     private bool SendQuest283(ushort opcode, Versioned request, string key = "", bool reconcileStory = false)
@@ -103,6 +109,8 @@ public partial class BusinessMain
             _selected, actor.Generation, movement.Session, _travelState!.MapEpoch, movement.PositionRevision,
             _quest283State?.ActorRevision ?? actor.Revision, _quest283State?.PlayerRevision ?? _adventureWorld!.Self.Revision, key, Time.GetTicksMsec());
         _pending.Add(request.RequestId, new(opcode, _connectionGeneration, _authenticationGeneration, _selected));
+        // Consume only an actually admitted read, before the first UI/observer callback.
+        if(opcode==Quest283Op.StateRequest){_quest283ProbeAttempted=true;_quest283RefreshWanted=false;}
         if (opcode == Quest283Op.Commit)
         {
             _quest283SentCommits.Add(request.RequestId, _pendingQuest283);
