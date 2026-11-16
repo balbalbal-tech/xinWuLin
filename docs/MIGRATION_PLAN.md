@@ -71,3 +71,9 @@ The phases above remain acceptance gates, not a claim that all gates have passed
 
 For these increments, compilation and the specific bounded checks recorded by each feature must remain distinct from actual Godot layout/input, real network/save/reconnect behavior and a complete fresh-character playthrough. Those broader checks were not performed by this snapshot update. Historical test results elsewhere are not reclassified as fresh acceptance evidence, and unfinished original-source or world-admission dependencies remain separate work.
 
+## Recovery checkpoint (2026-11-16, through `5c2e4171`)
+
+- Published additions include [original-record NPC names](task-journal-source-contacts/README.md), [read-only bag-space snapshots](qa/bag-readonly-space-summary/README.md), stale press-intent cleanup, and [explicit NEW training-HUD pause controls](qa/2026-11-16-training-hud-pause.md). These are client behavior and presentation changes, not restored GS AI or new task, inventory or combat authority; pause still requires server confirmation.
+- The published feature records describe successful restored Shared/protocol type compilation and the combined Client type compilation begun at 01:09:58 UTC on 2026-11-16. These are recorded prior results, not a new build performed for this checkpoint update. The Client record covers a fixed baseline plus seven exact source overlays, not resource packaging or an unrestricted latest-main build.
+- No native layout/input, original GS, real Host/Store/network/save acceptance is added by this checkpoint. Unpublished candidates are excluded; the earlier snapshot and Phase 4 acceptance gates remain unchanged.
+
