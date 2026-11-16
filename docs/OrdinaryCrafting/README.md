@@ -4,7 +4,7 @@
 
 ## 已确认原始输入
 
-`server-business/Online/OrdinaryCrafting/Resources/source-manifest.json` 记录原文件路径、Git blob（已取得者）、字节数与 SHA256。启动时校验三个完整文件哈希和使用的字段：
+`server-business/Online/OrdinaryCrafting/Resources/source-manifest.json` 记录原文件路径、Git blob（已取得者）、字节数与 SHA256，作为来源审计。启动时不再以三个外部文件的固定整文件 SHA256 拒绝加载；仍保留每文件 2 MiB 读取上限、严格 CP936 解码与 `Require` 使用字段校验。持久化的 `SourceSha256` / `SourceCatalogSha256` 仍是既有配方、产物与完成回执的身份标记，相关存档和回执校验不变；它们不表示本次加载文件的实算摘要。使用字段如下：
 
 - recipe.txt 第2行：ID1，窝头，Belong1，所需等级1，产品(1,1,1)，StaminaCost2，ExpGain0，MakeTime54。四种材料与工具数量均空，不额外发明材料/工具门槛。
 - skills_compose.txt：族1“家传技艺”。任务282对话称“江湖技艺”，保留版本间命名差异。
