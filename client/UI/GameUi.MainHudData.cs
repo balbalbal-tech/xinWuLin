@@ -39,6 +39,7 @@ public partial class GameUi
         // A source self-position dot conveys position only, not a guessed facing.
         _hudSelfMarker = SourceIcons.View("icon_zishen", 16); _hudSelfMarker.Name = "AdventureHudSelfMarker";
         _hudSelfMarker.Size = new(16, 16); _hudSelfMarker.Visible = false; map.AddChild(_hudSelfMarker);
+        BindOrdinaryReadonlyMap(regions);
     }
     private void UpdateAdventureHudPortrait(BusinessActorState actor)
     {
@@ -57,6 +58,7 @@ public partial class GameUi
         bool SameLocationRender()=>locationRender==_hudLocationRenderEpoch&&
             ReferenceEquals(locationTexture,_hudMinimapTexture)&&ReferenceEquals(locationRegion,_hudMinimapRegion)&&
             ReferenceEquals(locationMarker,_hudSelfMarker);
+        ObserveOrdinaryReadonlyMap(actor,movement,locationRender);if(!SameLocationRender())return;
         ObserveOrdinaryPositionCopy(actor,movement,locationRender);if(!SameLocationRender())return;
         ObserveShaolinRelativePosition(actor,movement);if(!SameLocationRender())return;
         HideOrdinaryNpcMinimap();if(!SameLocationRender())return;
@@ -208,6 +210,7 @@ public partial class GameUi
     private void ResetAdventureHudData()
     {
         ++_hudLocationRenderEpoch;_hudJournalMovementSession="";
+        ResetOrdinaryReadonlyMap();
         ResetShaolinRelativePosition();
         ResetOrdinaryPositionCopy();
         ResetOrdinaryRabbitMinimap(); ResetOrdinaryNpcMinimap();
