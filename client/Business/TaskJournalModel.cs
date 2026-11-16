@@ -13,6 +13,9 @@ public static class TaskJournalModel
         task.TaskId == 273 && task.Accepted && !task.Completed && !task.ObjectiveMet;
     public static bool UsesNoviceTargets(StarterStoryTaskState task) =>
         task.TaskId == 279 && task.Accepted && !task.Completed && !task.ObjectiveMet;
+    // Only ordinary accepted task contacts use the existing explicit approach-and-talk controller.
+    public static bool UsesNpcApproach(StarterStoryTaskState task)=>task.Accepted&&!task.Completed&&
+        task.TaskId is not (283 or 294 or 295)&&!UsesPracticeTargets(task);
     public static string ContactKey(StarterStoryTaskState task) => task.Completed || UsesPracticeTargets(task) ? "" : task.Accepted ? task.ToNpcKey : task.FromNpcKey;
     public static AdventureVisibleNpc? Contact(StarterStoryTaskState task, IReadOnlyList<AdventureVisibleNpc> npcs) =>
         npcs.SingleOrDefault(n => n.Key == ContactKey(task) && n.InteractionImplemented && n.Position.IsFinite);
@@ -37,7 +40,7 @@ public static class TaskJournalModel
         if (UsesPracticeTargets(task)) return status + "\n任务目标：击败3个新手练功木桩。\n点击前往尚未击倒的木桩；到达后仍需自行点击攻击。\n状态同步中时，请稍后再次点击；不会自动攻击或交付任务。";
         var contact = Contact(task, npcs);
         return status + "\n" + (task.Accepted ? "交付人物：" : "接取人物：") + (contact?.Name ?? "当前场景未提供") +
-            (contact is null ? "" : contact.CanContact ? "\n点击此处与任务人物交谈；接取与交付仍须在菜单中明确选择。" : "\n点击此处前往人物身旁；到达后按 E 交谈。") +
+            (contact is null ? "" : contact.CanContact ? "\n点击此处与任务人物交谈；接取与交付仍须在菜单中明确选择。" : UsesNpcApproach(task) ? "\n点击此处靠近并交谈；到达经确认后仅打开菜单，不自动接取或交付。" : "\n点击此处前往人物身旁；到达后按 E 交谈。") +
             (task.Accepted && !task.ObjectiveMet ? "\n前往交付人物不会自动完成任务目标。" : "");
     }
     // Separate local history projection. Never feeds Tasks, command eligibility or navigation.

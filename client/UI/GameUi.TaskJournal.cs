@@ -381,7 +381,7 @@ public partial class GameUi
                     // Expose only this existing explicit action to Tab. Never focus or invoke it automatically.
                     navigate.FocusMode=navigate.Disabled?Control.FocusModeEnum.None:Control.FocusModeEnum.All;
                     if(!NavigationCurrent())return;
-                    navigate.TooltipText = TaskJournalModel.UsesPracticeTargets(selected) ? "前往尚未击倒的木桩；只走路，不会自动攻击" : talk ? "与当前身旁的任务人物交谈（不自动接取或提交）" : "前往当前泉州场景中的任务人物";
+                    navigate.TooltipText = TaskJournalModel.UsesPracticeTargets(selected) ? "前往尚未击倒的木桩；只走路，不会自动攻击" : talk ? "与当前身旁的任务人物交谈（不自动接取或提交）" : TaskJournalModel.UsesNpcApproach(selected) ? "靠近任务人物并交谈；仅打开菜单，不自动接取或提交" : "前往当前泉州场景中的任务人物";
                     if (p.Component<Label>("$questStatus") is { } status)
                     {
                         // NEW retained-label hitbox repair: follow only the
@@ -421,7 +421,7 @@ public partial class GameUi
                         navigate.Disabled=!TaskJournalModel.UsesPracticeTargets(selected)&&next is null;if(!Current())return;
                         navigate.FocusMode=navigate.Disabled?Control.FocusModeEnum.None:Control.FocusModeEnum.All;if(!Current())return;
                         navigate.TooltipText=TaskJournalModel.UsesPracticeTargets(selected)?"前往尚未击倒的木桩；只走路，不会自动攻击":
-                            talk?"与当前身旁的任务人物交谈（不自动接取或提交）":"前往当前泉州场景中的任务人物";
+                            talk?"与当前身旁的任务人物交谈（不自动接取或提交）":TaskJournalModel.UsesNpcApproach(selected)?"靠近任务人物并交谈；仅打开菜单，不自动接取或提交":"前往当前泉州场景中的任务人物";
                         if(!Current())return;
                         if(p.Object("$questInfo") is{} info)p.ReflowSourceTable(info);
                         if(!Current())return;

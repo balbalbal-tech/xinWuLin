@@ -172,6 +172,21 @@ public partial class BusinessMain
         }
         var contact = task is null ? null : TaskJournalModel.Contact(task, world.Npcs);
         if (contact is null) return;
+        if(task is not null&&TaskJournalModel.UsesNpcApproach(task))
+        {
+            if(_ui.TaskJournalSelection!=taskId)return;
+            var transport=_connection;var movement=_adventureMovement;
+            long epoch=_starterStoryEpoch,connection=_connectionGeneration,authentication=_authenticationGeneration;
+            long navigation=_ui.CombatTestNavigationRevision;
+            bool Current()=>ReferenceEquals(transport,_connection)&&connection==_connectionGeneration&&authentication==_authenticationGeneration&&
+                _selected==displayed.CharacterId&&_cachedBusinessState?.Generation==displayed.Generation&&
+                ReferenceEquals(world,_adventureWorld)&&ReferenceEquals(movement,_adventureMovement);
+            CloseStarterStory();
+            if(!Current()||_starterStoryEpoch!=epoch+1||_starterStoryView!=""||
+                _ui.CombatTestNavigationRevision!=navigation+1||_ui.ModalOpen||!CanSendAdventureMovement(AdventureMovementOp.Move))return;
+            ApproachStarterNpc(contact.Key); // Existing saved-arrival/contact path; never accept or finish a task.
+            return;
+        }
         // Send only the normal server-validated movement intent. Never teleport,
         // auto-talk/accept/finish, infer a missing map, or navigate a gated task.
         CloseStarterStory(); MoveAdventure(contact.Position);
