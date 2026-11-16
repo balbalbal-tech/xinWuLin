@@ -75,6 +75,7 @@ public partial class GameUi
             bool finish = task.Accepted;
             if ((finish ? task.ToNpcKey : task.FromNpcKey) != menu.NpcKey || !finish && !task.CanAccept) continue;
             string text = task.Name + (finish ? task.CanFinish ? "（完成）" : "（进行中）" : "（接受）");
+            if(finish&&!task.CanFinish)text+=" · 上次确认未满足："+StarterTaskFinishReason(task.FinishCode);
             if(task.TaskId==279&&task.Accepted&&!task.Completed&&ReferenceEquals(menu,_starterProgressMenu)&&
                 _starterProgressState is {} progress&&progress.NoviceHunting?.HeldVerifiedTailCount is int held&&held is >=0 and <=5&&
                 progress.Tasks.Any(t=>t.TaskId==279&&t.Accepted==task.Accepted&&t.Completed==task.Completed&&t.ObjectiveMet==task.ObjectiveMet))
@@ -95,6 +96,24 @@ public partial class GameUi
         options.Add(("离开", "StarterDialogueClose", CloseModal, true));
         RenderStarterDialogue(menu, "", options);
     }
+    // NEW read-only explanation of the current NPC menu's server judgement.
+    // Do not use this for journal StateRequest: its absent NPC context can yield wrong_npc.
+    private static string StarterTaskFinishReason(string code)=>code switch
+    {
+        "starter_npc_contact_required"=>"尚未满足交谈距离，请靠近后重新交谈",
+        "starter_wrong_npc"=>"需与交付人物交谈",
+        "novice_actual_items_required"=>"当前任务物品未满足交付要求，请核对任务记录与行囊",
+        "starter_inventory_reserve"=>"行囊空位不足，请整理后重新交谈",
+        "starter_equipment_required"=>"任务交付条件尚未满足，请核对任务详情和装备",
+        "starter_training_objective_required"=>"练功木桩目标尚未完成",
+        "starter_teacher_visit_required"=>"尚未完成任务要求的师父交谈",
+        "starter_team_required"=>"队伍条件尚未满足",
+        "starter_task_not_accepted"=>"尚未接取此任务",
+        "starter_task_completed"=>"此任务已有完成记录",
+        ""=>"服务器未提供具体原因，请重新交谈核对",
+        _=>"服务器原因："+code
+    };
+
     private void BeginStarterDialogue(StarterStoryMenu menu, StarterStoryTaskState task, bool finish)
     {
         if (_starterBusy || !ReferenceEquals(menu, _starterMenu)) return;
