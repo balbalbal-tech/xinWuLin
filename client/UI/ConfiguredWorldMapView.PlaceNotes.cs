@@ -5,9 +5,10 @@ public partial class ConfiguredWorldMapView
 {
  private readonly WorldMapPlaceNotes _placeNotes=new();
  private readonly Dictionary<long,string> _placeNoteRenameDrafts=new();
+ private string _placeNoteFilterDraft="";
  private readonly List<LineEdit> _placeNoteNameInputs=new();
  private bool PlaceNoteNameHasFocus()=>_placeNoteNameInputs.Any(c=>GodotObject.IsInstanceValid(c)&&!c.IsQueuedForDeletion()&&c.IsInsideTree()&&c.IsVisibleInTree()&&IsAncestorOf(c)&&c.HasFocus());
- private void ClearPlaceNotes(){_placeNoteRowsRefresh=null;_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteRenameDrafts.Clear();_placeNoteNameInputs.Clear();}
+ private void ClearPlaceNotes(){_placeNoteRowsRefresh=null;_placeNoteWaypointAdd=null;_placeNotes.Clear();_placeNoteRenameDrafts.Clear();_placeNoteFilterDraft="";_placeNoteNameInputs.Clear();}
  private void BuildPlaceNoteRows(VBoxContainer column,long generation,WorldMapCatalog catalog,Action refreshRows)
  {
   _placeNoteNameInputs.Clear();
@@ -21,8 +22,8 @@ public partial class ConfiguredWorldMapView
   if(!Live(box))return;
   var filterRow=new HBoxContainer();box.AddChild(filterRow);
   if(!Live(box)||!Live(filterRow))return;
-  var filter=new LineEdit{Name="WorldMapPlaceNoteFilter",PlaceholderText="按便签名称筛选",MaxLength=24,SizeFlagsHorizontal=SizeFlags.ExpandFill,
-   TooltipText="仅筛选本窗口便签名称；不切图或更改坐标。刷新重建后恢复全部。"};filterRow.AddChild(filter);
+  var filter=new LineEdit{Name="WorldMapPlaceNoteFilter",PlaceholderText="按便签名称筛选",Text=_placeNoteFilterDraft,MaxLength=24,SizeFlagsHorizontal=SizeFlags.ExpandFill,
+   TooltipText="NEW：仅筛选本窗口便签名称；重建保留筛选，关闭或角色/当前地图变化后清空。不切图、更改坐标或保存。"};filterRow.AddChild(filter);
   if(!Live(filterRow)||!Live(filter))return;
   _placeNoteNameInputs.Add(filter);
   var clearFilter=new Button{Text="清空筛选",FocusMode=FocusModeEnum.All};filterRow.AddChild(clearFilter);
@@ -157,7 +158,9 @@ public partial class ConfiguredWorldMapView
   void ApplyFilter()
   {
    if(!CurrentFilter())return;
-   long revision=++filterRevision;string query=filter.Text.Trim();int shown=0;
+   long revision=++filterRevision;string text=filter.Text;
+   if(text.Length>24)return;
+   _placeNoteFilterDraft=text;string query=text.Trim();int shown=0;
    foreach(var entry in filterRows)
    {
     if(revision!=filterRevision||!CurrentFilter()||!OwnedRow(entry.Row))return;
