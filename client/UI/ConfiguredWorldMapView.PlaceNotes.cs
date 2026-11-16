@@ -74,6 +74,33 @@ public partial class ConfiguredWorldMapView
     bool located=_coordinateInspectNoteLocate?.Invoke(note)==true;
     if(CurrentNote())fillHint.Text=located?"已仅定位此便签；未移动角色。":"当前只读定位不可用；未切图或发送操作。";
    };
+   // NEW explicit same-map walk; reuse the existing synchronous coordinate dispatch.
+   if(_detail&&note.Map==currentMap&&note.Map==_state.SelectedMapId&&ExperimentalMapAllowed(note.Map)&&
+      PointWalkRequested is not null&&OriginalWorldMapLocalMap.Resolve(note.Map) is{} walkProjection&&
+      double.IsFinite(note.X)&&double.IsFinite(note.Z)&&note.X>=walkProjection.MinX&&note.X<=walkProjection.MaxX&&
+      note.Z>=walkProjection.MinZ&&note.Z<=walkProjection.MaxZ&&
+      _state.X is double initialX&&_state.Z is double initialZ&&double.IsFinite(initialX)&&double.IsFinite(initialZ)&&
+      initialX>=walkProjection.MinX&&initialX<=walkProjection.MaxX&&initialZ>=walkProjection.MinZ&&initialZ<=walkProjection.MaxZ)
+   {
+    var walkNote=new Button{Name="WorldMapPlaceNoteWalk_"+note.Id,Text="请求步行到便签",FocusMode=FocusModeEnum.All,
+     TooltipText="NEW：显式请求向本图便签坐标步行；仍由现有入口和服务器核对。不会切图、传送、追踪或自动重试。"};row.AddChild(walkNote);
+    bool CurrentWalk()=>Live(row)&&Live(walkNote)&&!walkNote.Disabled&&ReferenceEquals(walkNote.GetParent(),row)&&
+     _detail&&note.Map==_state.CurrentMapId&&note.Map==_state.SelectedMapId&&_placeNotes.Contains(note)&&
+     ExperimentalMapAllowed(note.Map)&&PointWalkRequested is not null&&
+     _state.X is double px&&_state.Z is double pz&&double.IsFinite(px)&&double.IsFinite(pz)&&
+     px>=walkProjection.MinX&&px<=walkProjection.MaxX&&pz>=walkProjection.MinZ&&pz<=walkProjection.MaxZ;
+    long? walkArmed=null;
+    walkNote.FocusExited+=()=>walkArmed=null;
+    walkNote.ButtonDown+=()=>walkArmed=CurrentWalk()&&!_coordinateDoubleDown?_pointLocationGeneration:null;
+    walkNote.Pressed+=()=>
+    {
+     long? activation=walkArmed;walkArmed=null;
+     if(activation is null||activation!=_pointLocationGeneration||!CurrentWalk())return;
+     var request=new WorldMapPointWalkSelection(note.Map,owner,note.X,note.Z);
+     _dispatchingPoint=request;
+     try{PointWalkRequested?.Invoke(request);}finally{_dispatchingPoint=null;}
+    };
+   }
    var addPoint=new Button{Name="WorldMapPlaceNoteWaypoint_"+note.Id,Text="加入本图路点",
     Disabled=!_detail||note.Map!=_state.CurrentMapId||note.Map!=_state.SelectedMapId,
     TooltipText="仅把此便签加入当前本地图参考路点（最多8点）；不切图、不改步行输入、不发送步行。"};
