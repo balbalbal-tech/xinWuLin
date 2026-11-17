@@ -89,6 +89,7 @@ public sealed partial class GameServer
     private void Move(Peer peer,RuntimePlayer player,MoveRequest request)
     {
         if(player.Record.Hp<=0){Reply(peer,Op.Move,false,"dead",request.RequestId);return;}
+        if(player.PendingDemoCast is not null){Reply(peer,Op.Move,false,"cast_in_progress",request.RequestId);return;}
         if(!ValidPoint(request.Target)){Reply(peer,Op.Move,false,"invalid_destination",request.RequestId);return;}
         if(_navigation!=null&&!_navigation.Contains(request.Target.X,request.Target.Z)){Reply(peer,Op.Move,false,"not_walkable",request.RequestId);return;}
         var target=request.Target with{Y=ZoneRules.Spawn.Y};
@@ -101,6 +102,7 @@ public sealed partial class GameServer
         if(_options.UnityCombat){CastUnityBasic(peer,player,request,now);return;}
         var c=player.Record;var skill=Rules.Skills.FirstOrDefault(s=>s.Id==request.SkillId);
         if(c.Hp<=0){Reply(peer,Op.Cast,false,"dead",request.RequestId);return;}
+        if(player.PendingDemoCast is not null){Reply(peer,Op.Cast,false,"cast_in_progress",request.RequestId);return;}
         if(skill==null){Reply(peer,Op.Cast,false,"unknown_skill",request.RequestId);return;}
         if(c.Cooldowns.GetValueOrDefault(skill.Id)>now){Reply(peer,Op.Cast,false,"cooldown",request.RequestId);return;}
         if(c.Mp<skill.MpCost){Reply(peer,Op.Cast,false,"insufficient_mp",request.RequestId);return;}
@@ -112,29 +114,60 @@ public sealed partial class GameServer
         }
         else
         {
-            if(InSafeZone(c.Position)){Reply(peer,Op.Cast,false,"safe_zone",request.RequestId);return;}
             var target=_monsters.FirstOrDefault(m=>m.Id==request.TargetId);
-            if(target==null||target.Hp<=0){Reply(peer,Op.Cast,false,"invalid_target",request.RequestId);return;}
-            if(request.TargetGeneration!=0&&request.TargetGeneration!=target.Generation){Reply(peer,Op.Cast,false,"target_generation_mismatch",request.RequestId);return;}
-            if(Vec3.Distance(c.Position,target.Position)>skill.Range){Reply(peer,Op.Cast,false,"out_of_range",request.RequestId);return;}
-            if(skill.RequiresLineOfSight)
+            string targetError=ValidateDemoCastTarget(c,target,skill,request.TargetGeneration);
+            if(targetError.Length>0){Reply(peer,Op.Cast,false,targetError,request.RequestId);return;}
+            if(skill.CastTimeMs>0)
             {
-                if(_navigation is null){Reply(peer,Op.Cast,false,"line_of_sight_unavailable",request.RequestId);return;}
-                if(!_navigation.ContainsSegment(c.Position,target.Position)){Reply(peer,Op.Cast,false,"line_of_sight_blocked",request.RequestId);return;}
+                player.PendingDemoCast=new(skill.Id,target!.Id,target.Generation,now+skill.CastTimeMs,peer.Id,request.RequestId);
+                player.Destination=c.Position;player.Waypoints.Clear();
             }
-            int damage=Math.Max(1,(int)MathF.Round(Attack(c)*skill.DamageMultiplier*(1+.2f*(SkillRank(c,skill.Id)-1))));target.Hp=Math.Max(0,target.Hp-damage);
-            if(target.Hp==0)
-            {
-                target.RespawnAt=now+ZoneRules.MonsterRespawnMs;RecordMonsterKill(c,target);
-                uint lootId=_store.State.NextLootId++;_loot[lootId]=new(){Id=lootId,Position=target.Position,Name="战利品",Gold=target.Gold,ExpiresAtUnixMs=now+60000,Items=MonsterDrops(target)};
-                while(_loot.Count>256)_loot.Remove(_loot.Keys.Min());
-                AdvanceDungeonIfCleared();
-            }
+            else ApplyDemoSkillDamage(c,target!,skill,now);
         }
-        c.Mp-=skill.MpCost;c.Cooldowns[skill.Id]=now+skill.CooldownMs;c.Mounted=false;player.Destination=c.Position;player.Waypoints.Clear();
+        c.Mp-=skill.MpCost;c.Cooldowns[skill.Id]=now+skill.CooldownMs+skill.CastTimeMs;c.Mounted=false;player.Destination=c.Position;player.Waypoints.Clear();
         if(skill.HealAmount==0)player.ProtectedUntil=0;
         player.LastAction=skill.Id;player.LastActionSequence=_actionSequence=Math.Max(_actionSequence+1,now*1000);
         SavePersistentState();Reply(peer,Op.Cast,true,"",request.RequestId);
+    }
+    private string ValidateDemoCastTarget(CharacterRecord caster,RuntimeMonster? target,SkillRule skill,uint generation)
+    {
+        if(InSafeZone(caster.Position))return "safe_zone";
+        if(target is null||target.Hp<=0)return "invalid_target";
+        if(generation!=0&&generation!=target.Generation)return "target_generation_mismatch";
+        if(Vec3.Distance(caster.Position,target.Position)>skill.Range)return "out_of_range";
+        if(skill.RequiresLineOfSight)
+        {
+            if(_navigation is null)return "line_of_sight_unavailable";
+            if(!_navigation.ContainsSegment(caster.Position,target.Position))return "line_of_sight_blocked";
+        }
+        return "";
+    }
+    private void ApplyDemoSkillDamage(CharacterRecord caster,RuntimeMonster target,SkillRule skill,long now)
+    {
+        int damage=Math.Max(1,(int)MathF.Round(Attack(caster)*skill.DamageMultiplier*(1+.2f*(SkillRank(caster,skill.Id)-1))));target.Hp=Math.Max(0,target.Hp-damage);
+        if(target.Hp==0)
+        {
+            target.RespawnAt=now+ZoneRules.MonsterRespawnMs;RecordMonsterKill(caster,target);
+            uint lootId=_store.State.NextLootId++;_loot[lootId]=new(){Id=lootId,Position=target.Position,Name="战利品",Gold=target.Gold,ExpiresAtUnixMs=now+60000,Items=MonsterDrops(target)};
+            while(_loot.Count>256)_loot.Remove(_loot.Keys.Min());AdvanceDungeonIfCleared();
+        }
+    }
+    private void TickDemoSkillCasts(long now)
+    {
+        foreach(var player in _players.Values.Where(p=>InCurrentZone(p)&&p.PendingDemoCast is not null).ToArray())
+        {
+            var pending=player.PendingDemoCast!;if(pending.ImpactAtUnixMs>now)continue;
+            player.PendingDemoCast=null;
+            var skill=ZoneRules.Skills.FirstOrDefault(s=>s.Id==pending.SkillId);var target=_monsters.FirstOrDefault(m=>m.Id==pending.TargetId);
+            string error=skill is null?"unknown_skill":player.Record.Hp<=0?"dead":ValidateDemoCastTarget(player.Record,target,skill,pending.TargetGeneration);
+            if(error.Length>0||target is null)
+            {
+                if(_peers.TryGetValue(pending.PeerId,out var peer))Reply(peer,Op.Cast,false,error.Length>0?error:"invalid_target",pending.RequestId+"-impact");
+                continue;
+            }
+            if(skill is null)continue;
+            ApplyDemoSkillDamage(player.Record,target,skill,now);
+        }
     }
     private void Revive(Peer peer,RuntimePlayer player,string requestId)
     {

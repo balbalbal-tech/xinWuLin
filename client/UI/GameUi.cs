@@ -72,7 +72,8 @@ public partial class GameUi : Control
             var left=Math.Max(0,s.ReadyAtUnixMs-_snapshot.ServerUnixMs-_sinceSnapshot*1000);
             _skills[i].Text=$"{i+1}  {s.Name}"+(left>0?$"\n{left/1000:F1}秒":s.MpCost>0?$"\n内力 {s.MpCost}":"\n无需内力");
             _skills[i].Disabled=_self.Dead||left>0||_self.Mp<s.MpCost;
-            _skills[i].TooltipText=$"{s.Name} · 距离 {s.Range:0.#} · 内力 {s.MpCost}";
+            string castTime=s.CastTimeMs>0?$" · 蓄力 {s.CastTimeMs/1000f:0.0}秒":"";
+            _skills[i].TooltipText=$"{s.Name} · 距离 {s.Range:0.#} · 内力 {s.MpCost}{castTime}";
         }
     }
     private void UpdateNativeBasicCooldownHint()

@@ -32,6 +32,7 @@ public sealed partial class GameServer
                         if(player.Waypoints.Count==0)player.Destination=c.Position;
                     }
                     if(_options.UnityCombat)TickUnityCombat(now);
+                    else TickDemoSkillCasts(now);
                     foreach(var monster in _monsters)
                     {
                         if(monster.Hp<=0)

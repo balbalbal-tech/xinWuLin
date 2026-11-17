@@ -217,7 +217,8 @@ public sealed partial class GameServer : IAsyncDisposable
     }
     private static long Now=>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     private sealed record Ticket(string Account,long ExpiresAt);
-    private sealed class RuntimePlayer {public UnityTalkChallenge? NativeTalk;public NativePendingCast? NativeCast;public long NativeActionUntil;public required CharacterRecord Record;public Vec3 Destination;public Queue<Vec3> Waypoints=new();public long PeerId;public long LastChat;public long LastPotion;public long ProtectedUntil;public long LastTravel;public string LastAction="";public long LastActionSequence;public string ZoneId=>Record.ZoneId.Length>0?Record.ZoneId:"world:"+Record.MapId;}
+    private sealed class RuntimePlayer {public UnityTalkChallenge? NativeTalk;public NativePendingCast? NativeCast;public DemoPendingCast? PendingDemoCast;public long NativeActionUntil;public required CharacterRecord Record;public Vec3 Destination;public Queue<Vec3> Waypoints=new();public long PeerId;public long LastChat;public long LastPotion;public long ProtectedUntil;public long LastTravel;public string LastAction="";public long LastActionSequence;public string ZoneId=>Record.ZoneId.Length>0?Record.ZoneId:"world:"+Record.MapId;}
+    private sealed record DemoPendingCast(string SkillId,uint TargetId,uint TargetGeneration,long ImpactAtUnixMs,long PeerId,string RequestId);
     private sealed class RuntimeMonster {public uint Id,Generation=1;public Vec3 Spawn,Position;public int Hp,MaxHp,Attack,Experience,Gold,Level=1;public bool Elite,Boss;public string Name="山野劫匪",ModelPath="";public long RespawnAt,AttackReadyAt;}
     private sealed class Peer
     {
@@ -234,7 +235,7 @@ public sealed partial class GameServer : IAsyncDisposable
     {
         if(!r.Spawn.IsFinite||!float.IsFinite(r.MinX)||!float.IsFinite(r.MaxX)||!float.IsFinite(r.MinZ)||!float.IsFinite(r.MaxZ)||r.MinX>=r.MaxX||r.MinZ>=r.MaxZ||r.Spawn.X<r.MinX||r.Spawn.X>r.MaxX||r.Spawn.Z<r.MinZ||r.Spawn.Z>r.MaxZ)throw new InvalidDataException("invalid_world_bounds");
         if(!float.IsFinite(r.TickSeconds)||r.TickSeconds<0.03f||r.TickSeconds>1||!float.IsFinite(r.MoveSpeed)||r.MoveSpeed<=0||r.MoveSpeed>50||r.MaxPlayers<1||r.MaxPlayers>32||r.PlayerMaxHp<1||r.PlayerMaxMp<1||r.MonsterHp<1||r.ChatMaxLength<1||r.ChatMaxLength>500||r.Skills.Count==0)throw new InvalidDataException("invalid_game_rules");
-        if(r.Skills.Any(s=>string.IsNullOrEmpty(s.Id)||s.MpCost<0||s.CooldownMs<0||!float.IsFinite(s.Range)||s.Range<0||!float.IsFinite(s.DamageMultiplier)||s.DamageMultiplier<0||s.HealAmount<0))throw new InvalidDataException("invalid_skill_rules");
+        if(r.Skills.Any(s=>string.IsNullOrEmpty(s.Id)||s.MpCost<0||s.CooldownMs<0||s.CastTimeMs<0||s.CastTimeMs>5000||s.CastTimeMs>0&&s.HealAmount>0||!float.IsFinite(s.Range)||s.Range<0||!float.IsFinite(s.DamageMultiplier)||s.DamageMultiplier<0||s.HealAmount<0))throw new InvalidDataException("invalid_skill_rules");
         if(!float.IsFinite(r.SpawnSafeRadius)||r.SpawnSafeRadius<0||r.ReviveProtectionMs<0)throw new InvalidDataException("invalid_protection_rules");
         if(r.VisiblePlayerLimit<1||r.VisiblePlayerLimit>32||!float.IsFinite(r.AoiRadius)||r.AoiRadius<0)throw new InvalidDataException("invalid_aoi_rules");
         if(!float.IsFinite(r.MountSpeedMultiplier)||r.MountSpeedMultiplier<=0||r.MountSpeedMultiplier>5)throw new InvalidDataException("invalid_mount_rules");
