@@ -2,6 +2,7 @@ using Godot;
 using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.SkillVisual;
 using Jianxia2.Client.SkillVisual.Tumo;
+using Jianxia2.Client.SkillVisual.Wubu;
 using Jianxia2.Client.World;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
@@ -9,7 +10,7 @@ namespace Jianxia2.Client.Business;
 internal partial class AdventureView
 {
     private MobileCombatNumbers? _bladeRootNumbers;
-    private bool _bladeRootWubuGapReported, _bladeRootHurtGapReported;
+    private bool _bladeRootHurtGapReported;
     private void ClearMobileBladeRootNumbers()
     {
         if (_bladeRootNumbers is { } numbers && GodotObject.IsInstanceValid(numbers))
@@ -42,19 +43,17 @@ internal partial class AdventureView
                 ReferenceEquals(ordinaryObjects?.CurrentCombatActor(receipt.Target, receipt.TargetCreation), target),
             receipt.ImpactOrdinal, out _);
 
+        if (MobileWubuImpactReceiptPolicy.Admits(receipt.Definition.SourceSkillId,
+                receipt.Definition.DisplaySkillId, receipt.RootCombat, receipt.Definition.Level,
+                receipt.AttackResult, receipt.Damage, receipt.ImpactOrdinal))
+            PresentMobileRootWubuImpact(owner, binding, receipt, target);
+
         if (receipt.Damage <= 0) return;
         if (receipt.FinalHp > 0 && !target.Dead && !receipt.Target.Snapshot().Body.Unit.IsDead)
         {
             try { PlayMobileBladeRootLivingHurt(target, receipt.Damage, receipt.FinalHp, receipt.Target.Snapshot().Body.Unit.IsDead); }
             catch (Exception error) when (error is InvalidDataException or InvalidOperationException)
             { if (!_bladeRootHurtGapReported) { _bladeRootHurtGapReported = true; GD.PushWarning("blade_root_actual176_hurt_clip_unavailable:" + error.GetType().Name); } }
-        }
-        // Tumo1038 has no originalHit. Wubu's legacy renderer uses a documented
-        // NEW origin fallback for3 null-Sprite layers; do not claim that as sourceFX.
-        if (receipt.SkillId == 11027 && !_bladeRootWubuGapReported)
-        {
-            _bladeRootWubuGapReported = true;
-            GD.PushWarning("BladeRootCombat11027/sfx_ks_hit：Shape19 Sprite未绑定，原null发射语义未恢复；真实伤害数字照常显示。");
         }
     }
     // The production owner path above is the only dispatcher. A true return

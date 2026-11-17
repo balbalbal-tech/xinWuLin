@@ -26,7 +26,7 @@ internal partial class AdventureView
     { ClearMobileWuxiangObserverVisual(); ClearMobileWuxiangVisual(); ClearMobileSelfSupportVisual(); ClearMobileTumoOwnerVisual(); ClearMobileBladeObserverVisual(); ClearMobileBladeEnemyCombat(); }
     private void ClearMobileTumoOwnerVisual()
     {
-        ClearMobileTumoIdleHeading(); ClearMobileBladeRootNumbers();
+        ClearMobileTumoIdleHeading(); ClearMobileBladeRootNumbers(); ClearMobileRootWubuImpact();
         if (_tumoVisual is { } visual && GodotObject.IsInstanceValid(visual))
         { visual.Retire(); visual.GetParent()?.RemoveChild(visual); visual.QueueFree(); }
         _tumoVisual = null; _tumoVisualBinding = null; _tumoVisualIdentity = null; _tumoVisualRoot = 0;
@@ -34,6 +34,7 @@ internal partial class AdventureView
     }
     internal void ProcessMobileTumoDemo(MobileBootstrapClient owner)
     {
+        AdvanceMobileRootWubuImpact(owner);
         ProcessMobileWuxiangObserver(owner);
         ProcessMobileWuxiangVisual(owner);
         ProcessMobileSelfSupportVisual(owner);
