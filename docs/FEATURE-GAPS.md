@@ -36,6 +36,7 @@
 
 - [飞弹55的表值与接入边界](feature-gaps/wuying42-missile55-boundary-20261111/README.md)：五个技能表行都关联55；原子弹数、9×9范围值、五槽身份历史不能直接等同NEW三个ordinal、实际AOE或成功伤害账本。原玩家施放可达性与完整飞弹消费仍未验。
 
+- [飞弹55后续追踪（2026-11-17）](feature-gaps/wuying42-missile55-followup-20261117/README.md)：补记42/188/189的原始MissileWaitTime 5/3/3及当前碰撞观察切片；不推导单位、55运行时碰撞开关或空DamageNumLimit默认值。82183项只验证观察式移动辅助函数，不是55/42 Host测试；没有足够闭合证据加入真实碰撞伤害。
 - [C8生产者与独立模板预算](feature-gaps/missile-c8-budget-producer-20261111/README.md)：后续已定位实际skill的selector70返回值写入C8，收窄上项冻结报告当时的C8未知边界；template+58是另一预算来源。原列名13B0FD7与表virtual48仍缺闭合证据，不能把调用参数−1或空DamageNumLimit当作实际结果，也不能据此给42填入C8值。
 
 KTab数字列空值默认/转换已有第104–107节证据，沿用现有章节，不新增重复综述；已证virtual50不能替代上述待核virtual48。
