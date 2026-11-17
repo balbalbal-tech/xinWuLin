@@ -31,5 +31,27 @@ Check(!Admits(hit with { ActorKind = "unknown" }), "unknown_actor_kind_is_reject
 Check(!Admits(hit with { TargetGeneration = 0 }), "zero_target_generation_is_rejected");
 Check(!Admits(hit with { ImpactAtUnixMs = 99 }), "impact_before_event_is_rejected");
 
+var cast = new NativeCombatEvent
+{
+    Sequence = 2, Kind = "cast", ActorKind = "player", ActorId = 10, ActorGeneration = 2,
+    TargetKind = "monster", TargetId = 20, TargetGeneration = 4, SourceSpellId = 11017,
+    Animation = "act_d1_m1", AtUnixMs = 10_000, ImpactAtUnixMs = 10_500, EndsAtUnixMs = 11_000
+};
+bool AdmitsCast(NativeCombatEvent value, long after = 1, uint actorGeneration = 2, uint targetGeneration = 4,
+    long serverNow = 10_250) => NativeCombatCastAnimationAdmission.CanPlay(value, after, actorGeneration,
+    targetGeneration, serverNow, out _, out _);
+
+Check(AdmitsCast(cast), "source_11017_cast_animation_receipt_is_renderable");
+Check(!AdmitsCast(cast, after: 2), "cast_sequence_is_consumed_once");
+Check(!AdmitsCast(cast, actorGeneration: 3), "cast_from_replaced_actor_is_rejected");
+Check(!AdmitsCast(cast, targetGeneration: 5), "cast_against_replaced_target_is_rejected");
+Check(!AdmitsCast(cast with { Animation = "unknown_clip" }), "unbound_animation_is_rejected");
+Check(!AdmitsCast(cast with { SourceSpellId = 11036 }), "unbound_skill_is_rejected");
+Check(!AdmitsCast(cast with { ImpactAtUnixMs = 10_499 }), "unverified_impact_timing_is_rejected");
+Check(!AdmitsCast(cast, serverNow: 11_000), "expired_cast_is_not_replayed");
+Check(NativeCombatCastAnimationAdmission.CanPlay(cast, 1, 2, 4, 10_750,
+    out double elapsed, out double remaining) && elapsed == .75 && remaining == .25,
+    "late_receipt_seeks_to_source_time_and_keeps_remaining_action");
+
 Console.WriteLine($"PASS {cases.Count} NativeCombat event display checks");
 foreach (var item in cases) Console.WriteLine(item);

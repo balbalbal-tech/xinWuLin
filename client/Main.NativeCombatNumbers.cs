@@ -37,6 +37,17 @@ public partial class Main
         {
             uint actorGeneration = NativeActorGeneration(snapshot, receipt.ActorKind, receipt.ActorId);
             uint targetGeneration = NativeActorGeneration(snapshot, receipt.TargetKind, receipt.TargetId);
+            if (receipt.Sequence > after && NativeCombatCastAnimationAdmission.CanPlay(receipt, after,
+                    actorGeneration, targetGeneration, snapshot.ServerUnixMs, out double elapsedSeconds, out double remainingSeconds) &&
+                _actors.TryGetValue(receipt.ActorId, out var caster) &&
+                _actors.TryGetValue(receipt.TargetId, out var castTarget) &&
+                GodotObject.IsInstanceValid(caster) && !caster.IsQueuedForDeletion() && caster.IsInsideTree() && !caster.Dead &&
+                GodotObject.IsInstanceValid(castTarget) && !castTarget.IsQueuedForDeletion() && castTarget.IsInsideTree() && !castTarget.Dead)
+            {
+                caster.PlayNativeCombatCastAnimation(NativeCombatCastAnimationAdmission.SourceClip,
+                    receipt.Sequence, elapsedSeconds, remainingSeconds);
+                continue;
+            }
             if (receipt.Sequence <= after ||
                 !NativeCombatEventDisplayAdmission.CanDisplay(receipt, after, actorGeneration, targetGeneration) ||
                 !_actors.TryGetValue(receipt.TargetId, out var target) ||

@@ -66,6 +66,7 @@ public partial class ActorView : Node3D
     private readonly Dictionary<string,Node3D> _sockets=new();
     private readonly Dictionary<string,(string Path,Node3D Node)> _nativeProps=new();
     private double _actionTime;
+    private long _nativeCombatActionSequence;
     private float _heading;
     private float _desiredHeading;
     public void Initialize(uint id,string title,string path,Color nameColor,bool nativePresentation=false)
@@ -259,6 +260,24 @@ public partial class ActorView : Node3D
     {if(n is Skeleton3D s)return s;foreach(var c in n.GetChildren()){var found=FindSkeleton(c);if(found is not null)return found;}return null;}
     public void SetSelected(bool selected){if(_ring is not null)_ring.Visible=selected&&!Dead;}
     public void Action(string action,double duration=.55){if(Dead)return;_actionTime=duration;Play(action);}
+    internal bool PlayNativeCombatCastAnimation(string sourceClip,long sequence,double elapsedSeconds,double remainingSeconds)
+    {
+        if(!NativePresentation||Dead||sequence<=_nativeCombatActionSequence||sourceClip!=Jianxia2.Client.NativeCombatCastAnimationAdmission.SourceClip||
+            !double.IsFinite(elapsedSeconds)||!double.IsFinite(remainingSeconds)||elapsedSeconds<0||remainingSeconds<=0||
+            _playing is "hurt" or "death" or "k_hit_m1" or "die_m1"||_anim is null||!GodotObject.IsInstanceValid(_anim)||
+            _anim.IsQueuedForDeletion()||!_anim.IsInsideTree())return false;
+        string? actual=_anim.GetAnimationList().FirstOrDefault(name=>name==sourceClip||name.EndsWith("/"+sourceClip,StringComparison.Ordinal));
+        if(actual is null)return false;
+        var animation=_anim.GetAnimation(actual);
+        if(animation is null||!double.IsFinite(animation.Length)||animation.Length<=elapsedSeconds)return false;
+        _nativeCombatActionSequence=sequence;
+        _actionTime=remainingSeconds;
+        _anim.Stop();
+        _anim.Play(actual,0,1,false);
+        _anim.Seek(Math.Min(elapsedSeconds,animation.Length),true);
+        _playing=sourceClip;_playingSpeed=1;
+        return true;
+    }
     public void FacePoint(Vector3 p){_npcFacingOwner=null;var d=p-Position;if(d.LengthSquared()>.001f)_desiredHeading=Mathf.Atan2(-d.X,-d.Z);}
     public override void _Process(double delta)
     {
