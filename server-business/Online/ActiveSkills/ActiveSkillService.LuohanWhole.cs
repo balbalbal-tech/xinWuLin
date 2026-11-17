@@ -225,7 +225,7 @@ internal sealed partial class ActiveSkillService
             if(cast.Status!="pending")break;
             if(!changed){s.Revision++;t.Revision++;changed=true;}
             if(slot.RequestedSkill==cast.Intent.SkillId&&!WholeInRange(p.Position,t.Position,PlayableSkillRegistry.Row(cast.Intent.SkillId,cast.Intent.SkillLevel).UseRange))
-            {CompleteWhole(state,s,cast,now,"target_changed",true);break;}
+            {CompleteWhole(state,s,cast,now,"target_out_of_range",true);break;}
             slot.ResolvedMs=now;
             if(PlayableSkillRegistry.IsChild(slot.RequestedSkill))
             {

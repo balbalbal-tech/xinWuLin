@@ -9,6 +9,7 @@ var cases = new Dictionary<string, string>
     ["map_changed"] = "场景切换，施放中断",
     ["target_despawned"] = "目标离场，施放中断",
     ["target_changed"] = "目标已更换，施放中断",
+    ["target_out_of_range"] = "目标离开技能距离，施放中断",
     ["external_target_death"] = "目标已倒地，施放中断",
     ["explicit_interrupt"] = "施放已取消",
     ["child_target_rejected"] = "后续技能目标未获确认",

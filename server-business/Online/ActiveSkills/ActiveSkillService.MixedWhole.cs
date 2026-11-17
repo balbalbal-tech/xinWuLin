@@ -55,7 +55,7 @@ internal sealed partial class ActiveSkillService
         var due=pending.Slots.FirstOrDefault(s=>s.Status=="pending"&&s.DueMs<=now);
         if(due is null)return false;
         if(due.RequestedSkill==pending.Intent.SkillId&&!WholeInRange(p.Position,t.Position,PlayableSkillRegistry.Row(pending.Intent.SkillId,pending.Intent.SkillLevel).UseRange))
-        {owner.Revision++;CompleteWhole(state,owner,pending,now,"target_changed",true);return true;}
+        {owner.Revision++;CompleteWhole(state,owner,pending,now,"target_out_of_range",true);return true;}
         int before=t.Hp;LuohanImpactTrace result;
         if(t.IsPractice)
         {

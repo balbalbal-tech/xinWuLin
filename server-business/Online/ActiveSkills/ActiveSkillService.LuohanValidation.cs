@@ -121,7 +121,7 @@ internal sealed partial class ActiveSkillService
             if(cast.Status=="pending")RequireWhole(foundPending&&cast.TerminalReason==""&&cast.CompletedMs==0&&terminal.Length==0,"pending_cast");
             else
             {
-                bool interrupt=cast.TerminalReason is "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "external_target_death" or "explicit_interrupt";
+                bool interrupt=cast.TerminalReason is "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "target_out_of_range" or "external_target_death" or "explicit_interrupt";
                 RequireWhole(cast.TerminalReason is "resolved" or "target_dead" or "child_target_rejected"||interrupt,"terminal_reason");
                 RequireWhole(!foundPending&&cast.CompletedMs>=cast.AcceptedMs&&terminal.Select(e=>e.Kind).SequenceEqual(interrupt?new[]{"Interrupted","Completed"}:new[]{"Completed"})&&
                     terminal.All(e=>e.StageSlot==0&&e.StageSkillId==i.SkillId&&e.SkillLevel==i.SkillLevel&&e.HpBefore==(cast.TerminalReason=="external_target_death"?0:hp)&&e.HpAfter==e.HpBefore&&e.TerminalReason==cast.TerminalReason&&e.ServerTimeMs==cast.CompletedMs),"exactly_once_completion");

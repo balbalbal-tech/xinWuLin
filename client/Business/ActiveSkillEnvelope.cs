@@ -61,7 +61,7 @@ internal static class ActiveSkillEnvelope
         if(!Whole(e.CompatibilityPolicy))return e.CompatibilityPolicy==ActiveSkillVisualAdapter.Contract&&e.StageSkillId==35&&e.SkillLevel==1&&e.SourcePresentationId==11069&&e.ImpactId==""&&e.StageSlot==0&&e.TerminalReason=="";
         if(e.SkillLevel is <1 or >7||e.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&e.SkillLevel is not(1 or 2))return false;
         if(e.Kind is "Cast" or "Completed" or "Interrupted")
-            return e.StageSkillId==root&&e.SourcePresentationId==presentation&&e.StageSlot==0&&e.ImpactId==""&&(e.Kind=="Cast"?e.TerminalReason=="":e.TerminalReason is "resolved" or "target_dead" or "child_target_rejected" or "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "external_target_death" or "explicit_interrupt");
+            return e.StageSkillId==root&&e.SourcePresentationId==presentation&&e.StageSlot==0&&e.ImpactId==""&&(e.Kind=="Cast"?e.TerminalReason=="":e.TerminalReason is "resolved" or "target_dead" or "child_target_rejected" or "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "target_out_of_range" or "external_target_death" or "explicit_interrupt");
         if(e.StageSkillId==root ? e.SourcePresentationId!=presentation||e.StageSlot<0||e.StageSlot>(root==36?1:2) : !child||e.SourcePresentationId!=0||e.StageSlot!=3)return false;
         if(e.Kind is "StageDispatched" or "StageRejected")
             return child&&(e.Kind=="StageRejected"?e.TerminalReason=="child_target_rejected":e.TerminalReason=="")&&e.ImpactId==$"{e.CastId}:3";
