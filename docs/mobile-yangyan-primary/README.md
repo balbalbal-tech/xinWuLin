@@ -24,7 +24,13 @@ Original Unity repo `balbalbal-tech/jianxia2`, commit `10997606fbcb870f237624872
 
 YangyanRootCombatArithmetic captures the real item1001 blade snapshot using the shared blade item/attribute projection helper. It does not call any other skill's Resolve. It independently pins2458's exact primary coefficients, damage name, identity and hash. F/X are zero, so it does not consume attack-sampling draws or add weapon damage. With the current explicitly NEW fivebase10 level1/route0 attributes the raw factor is180. The original Level1 probability coefficients give100% factor admission at the current equal level.
 
+Source loading now checks the exact2458 Lua SHA-256 before interpreting its rows; a same-size byte change is rejected as `yangyan_original2458_source_digest`. This enforces the hash already pinned above and does not assign new meaning to the child probability/factor.
+
 The existing finite source-built Type0 settlement is reused with the existing NEW neutral-series target, defense4/percent3/penetration10 and private hit→factor→critical RNG schedule. Real equipment identity/packed attacks/projections, known health policies, player level/route and inventory revision are validated. These are finite current-project rules, not original global-RNG or whole-combat-engine claims. MP1 is original; NEW cooldown1500ms and normalstop1000ms are explicitly selected temporary rules. The single current NPC primary is receipt-authoritative; local animation never emits damage.
+
+## Current client hit feedback addition
+
+The recovered Unity row still has no Ready/Go/Hit effect or skill sound, and this change does not borrow another skill's art. In the current single-root combat client presentation, an admitted 2458/11926 receipt gets a short adjustable gold torus at the target only when the saved primary has a matching positive `Damage` plus `Hurt` event at the 633ms cast point. Misses, stale lives, mismatched operations, and invalid HP deltas do not create it. This is a clearly marked `NEW` compatibility placeholder, not recovered Yangyan art or original timing. Its duration, radii, scale, height and color are constants in `YangyanPrimaryImpactEffect`; no damage, resource, target, or safety decision depends on this node. The original chant, target reaction/death and damage number remain separate receipt-driven paths. Coverage text and result diagnostics preserve the original-versus-temporary distinction.
 
 ## Public integration contract (owned by catalog lane)
 

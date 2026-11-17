@@ -2,6 +2,7 @@
 using GsFoundation.PlayerZeroAttackSource;
 using Jianxia2.BusinessHost.Training;
 using Jianxia2.Shared;
+using System.Security.Cryptography;
 using SourceAttack = GsFoundation.PlayerZeroAttackSource.PlayerZeroAttackSource;
 
 namespace Jianxia2.BusinessHost.ActiveSkills;
@@ -38,8 +39,13 @@ internal static class YangyanRootCombatArithmetic
         RequireBytes(SourceAssetBytes.ReadBounded(Path.Combine(root, "native", "skillfunctions.lua"),65536), 65536, "yangyan_source_functions");
         RequireBytes(SourceAssetBytes.ReadBounded(Path.Combine(root, "native", "skills.txt"),1048576), 1048576, "yangyan_source_skills");
     }
-    internal static void ValidateSourceBytes(byte[] bytes) =>
+    internal static void ValidateSourceBytes(byte[] bytes)
+    {
         RequireBytes(bytes, 262144, "yangyan_original2458_source_size");
+        if (!CryptographicOperations.FixedTimeEquals(
+                Convert.FromHexString(SourceLuaSha256), SHA256.HashData(bytes)))
+            throw new InvalidDataException("yangyan_original2458_source_digest");
+    }
     private static void RequireBytes(byte[] bytes, int maximum, string reason)
     {
         SourceAssetBytes.Require(bytes,maximum,reason);

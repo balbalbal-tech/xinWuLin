@@ -2,6 +2,7 @@ using Godot;
 using Jianxia2.Client.Business;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
+using Jianxia2.Client.SkillVisual.Yangyan;
 
 namespace Jianxia2.Client.SkillVisual;
 
@@ -77,6 +78,12 @@ internal partial class CombatTestVisualAdapter
             catch (Exception error) { why = "yulong_damage_sound_unavailable:" + error.GetType().Name; }
             if (pending.Batch.SkillId is 2360 or 2328) try { impact = ShowWubuHit(pending); why = impact ? "original_hit4_started_NEW_compat" : "no_hit_for_nonpositive_or_unbound_target"; }
             catch (Exception error) { why = "wubu_hit_unavailable:" + error.GetType().Name; }
+            if (pending.Batch.SkillId == 2458) try
+            {
+                impact = ShowYangyanPrimaryImpact(pending);
+                why = impact ? "yangyan_NEW_adjustable_primary_hit_ring;original_hit_fx_empty" : "yangyan_no_new_effect_for_miss_or_unbound_hit";
+            }
+            catch (Exception error) { why = "yangyan_temporary_hit_effect_unavailable:" + error.GetType().Name; }
             try { feedback = _targetFeedback?.Play(pending.Batch, pending.Target, pending.TargetGeneration); }
             catch (Exception error) { why = "zhanmo_target_feedback_failed:" + error.GetType().Name; }
         }
@@ -87,10 +94,29 @@ internal partial class CombatTestVisualAdapter
             ImpactPlayed = impact, TargetReactionPlayed = feedback?.HurtPlayed ?? false, TargetDeathPlayed = feedback?.DeathPlayed ?? false,
             DamageTextShown = feedback?.DamageTextShown ?? false, MissTextShown = feedback?.MissTextShown ?? false,
             TargetFeedbackDiagnostic = feedback?.Diagnostic ?? why, FeedbackDeferred = false,
-            Diagnostic = pending.Batch.SkillId == 2328 ? "yulong_NEW_single_proxy566ms;original_shared_4layerHit_NEW_compat;bwqC_positive_Damage_only;" + why : pending.Batch.SkillId == 2360 ? "wubu_NEW_single_proxy500ms;original_4layerHit_NEW_nullSprite_origin_billboard_stretch_PRNG;" + why : pending.Batch.SkillId == 2440 ? "taying_NEW_single_proxy_effect_Cast966ms;Sector_ReferenceScript213_unrestored" : pending.Batch.SkillId == 2438 ? "yangu_NEW_single_proxy_effect_Channel866ms;original_Cast1732ms_Rect_ReferenceAura_unrestored" : pending.Batch.SkillId == 2429 ? "shiduren_NEW_default_cast_point600ms;partial128of136_no_fx_audio" : pending.Batch.SkillId == 2452 ? "shixue_NEW_default_cast_point366ms;ready_go_hit_missile_empty" : pending.Batch.SkillId == 41 ? "daxumi_NEW_default_cast_point433ms;ready_hit_empty;go_mesh_unbound;" + _zhanmo?.Diagnostic : pending.Batch.SkillId == 25 ? "fengmo_default_cast_point600ms;go_alias_unbound;hit_mesh_unbound;missile_subskill_unimplemented" : pending.Batch.SkillId == 2329 ? "shanbeng_default_cast_point500ms;ready_go_hit_missile_empty" : pending.Batch.SkillId == 2458 ? "yangyan_default_cast_point633ms;ready_go_hit_missile_sound_empty" : pending.Batch.SkillId == 2359 ? "tumo_default_cast_point;ready_go_hit_missile_empty" : pending.Batch.SkillId == 27 ? "ranmu_default_cast_point;go_hit_empty;missile_audio_event_unbound" : "zhanmo_default_cast_point;go_hit_addressable_unbound" };
+            Diagnostic = pending.Batch.SkillId == 2328 ? "yulong_NEW_single_proxy566ms;original_shared_4layerHit_NEW_compat;bwqC_positive_Damage_only;" + why : pending.Batch.SkillId == 2360 ? "wubu_NEW_single_proxy500ms;original_4layerHit_NEW_nullSprite_origin_billboard_stretch_PRNG;" + why : pending.Batch.SkillId == 2440 ? "taying_NEW_single_proxy_effect_Cast966ms;Sector_ReferenceScript213_unrestored" : pending.Batch.SkillId == 2438 ? "yangu_NEW_single_proxy_effect_Channel866ms;original_Cast1732ms_Rect_ReferenceAura_unrestored" : pending.Batch.SkillId == 2429 ? "shiduren_NEW_default_cast_point600ms;partial128of136_no_fx_audio" : pending.Batch.SkillId == 2452 ? "shixue_NEW_default_cast_point366ms;ready_go_hit_missile_empty" : pending.Batch.SkillId == 41 ? "daxumi_NEW_default_cast_point433ms;ready_hit_empty;go_mesh_unbound;" + _zhanmo?.Diagnostic : pending.Batch.SkillId == 25 ? "fengmo_default_cast_point600ms;go_alias_unbound;hit_mesh_unbound;missile_subskill_unimplemented" : pending.Batch.SkillId == 2329 ? "shanbeng_default_cast_point500ms;ready_go_hit_missile_empty" : pending.Batch.SkillId == 2458 ? "yangyan_default_cast_point633ms;original_hit_fx_sound_empty;NEW_primary_hit_ring=" + impact + ";" + why : pending.Batch.SkillId == 2359 ? "tumo_default_cast_point;ready_go_hit_missile_empty" : pending.Batch.SkillId == 27 ? "ranmu_default_cast_point;go_hit_empty;missile_audio_event_unbound" : "zhanmo_default_cast_point;go_hit_addressable_unbound" };
         Diagnostic = result.Diagnostic;
         DeferredPresentationCompleted?.Invoke(result);
         PresentationHoldChanged?.Invoke();
+    }
+    private bool ShowYangyanPrimaryImpact(PendingZhanmo pending)
+    {
+        var damage = pending.Batch.Events.SingleOrDefault(e => e.Kind == "Damage");
+        var hurt = pending.Batch.Events.SingleOrDefault(e => e.Kind == "Hurt");
+        if (pending.Batch.SkillId != 2458 || pending.Batch.SourceClientSkillId != 11926 ||
+            damage is not { Damage: > 0 } || hurt is null ||
+            damage.OperationId != pending.Batch.OperationId || hurt.OperationId != damage.OperationId ||
+            damage.SkillId != 2458 || hurt.SkillId != 2458 ||
+            damage.TargetId != pending.Batch.TargetId || hurt.TargetId != damage.TargetId ||
+            damage.TargetGeneration != pending.TargetGeneration || hurt.TargetGeneration != damage.TargetGeneration ||
+            damage.HpBefore <= damage.HpAfter || damage.HpAfter < 0 ||
+            (long)damage.HpBefore - damage.HpAfter != damage.Damage ||
+            pending.Batch.TargetDied != (damage.HpAfter == 0) ||
+            !Valid(pending.Caster) || pending.Caster.Dead || !Valid(pending.Target) || pending.Target.Dead)
+            return false;
+        var effect = new YangyanPrimaryImpactEffect();
+        if (!effect.Initialize(pending.Target)) { effect.Free(); return false; }
+        return true;
     }
     private void RetiredZhanmo(long owner)
     {
