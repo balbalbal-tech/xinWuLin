@@ -116,6 +116,11 @@ public sealed partial class GameServer
             var target=_monsters.FirstOrDefault(m=>m.Id==request.TargetId);
             if(target==null||target.Hp<=0){Reply(peer,Op.Cast,false,"invalid_target",request.RequestId);return;}
             if(Vec3.Distance(c.Position,target.Position)>skill.Range){Reply(peer,Op.Cast,false,"out_of_range",request.RequestId);return;}
+            if(skill.RequiresLineOfSight)
+            {
+                if(_navigation is null){Reply(peer,Op.Cast,false,"line_of_sight_unavailable",request.RequestId);return;}
+                if(!_navigation.ContainsSegment(c.Position,target.Position)){Reply(peer,Op.Cast,false,"line_of_sight_blocked",request.RequestId);return;}
+            }
             int damage=Math.Max(1,(int)MathF.Round(Attack(c)*skill.DamageMultiplier*(1+.2f*(SkillRank(c,skill.Id)-1))));target.Hp=Math.Max(0,target.Hp-damage);
             if(target.Hp==0)
             {
