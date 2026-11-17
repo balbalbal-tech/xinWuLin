@@ -108,11 +108,11 @@ internal static class WuchangRootReceiptChecks
             "twelve-sealed-legacy-hashes-exact-new-fresh-message-no-migration");
 
         uint missSeed=Enumerable.Range(0,100).Select(x=>(uint)x).First(seed=>!TrainingArithmetic.DrawProbability(seed,95).Passed);
-        var miss=WuchangRootCombatArithmetic.Resolve(snapshot,1440,missSeed,sample.ExternalSeedBefore,health);
+        var miss=WuchangRootCombatArithmetic.Resolve(snapshot,health.MaxHp,missSeed,sample.ExternalSeedBefore,health);
         var old24=ZhanmoRootCombatArithmetic.Resolve(snapshot,impact.Trace.HpBefore,impact.Trace.SeedBefore,sample.ExternalSeedBefore,health);
         bool UnknownSourceRejects()
         {
-            try{ZhanmoRootCombatArithmetic.ResolveSource(26,snapshot,1440,missSeed,sample.ExternalSeedBefore,health);return false;}
+            try{ZhanmoRootCombatArithmetic.ResolveSource(26,snapshot,health.MaxHp,missSeed,sample.ExternalSeedBefore,health);return false;}
             catch(NotSupportedException){return true;}
         }
         Check(miss is{Outcome:"miss",Damage:0,DrawCount:1,RawFactor:null}&&miss.PhysicalAttack is{ExternalDrawCount:0,SampledAttack:null,SampledWeapon:null,EvaluatedRawFactor:null}&&
