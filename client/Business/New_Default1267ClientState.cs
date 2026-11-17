@@ -33,6 +33,7 @@ public sealed class NewDefault1267ClientState
   if(agreement is null||negotiated is null||!NewDefault1267RootScope.Shape(next)||!agreement.Matches(next.Negotiation)||next.Negotiation.CharacterId!=negotiated.CharacterId||next.Negotiation.ConnectionGeneration!=negotiated.ConnectionGeneration||next.Negotiation.MapEpoch<negotiated.MapEpoch)throw new InvalidDataException("default1267_state_owner");
   Expire();
   if(next.RootRevision is long revision)RememberRoot(revision,next.RootSha256!);
+  if(next.State=="ReadOnly"&&scope?.State!="ReadOnly"){reportedNotice="";Notice="1267当前会话为只读；接取、到访结算和提交不可用，不会自动重试。";}
   if(next.Negotiation.MapEpoch!=negotiated.MapEpoch||next.State!="Ready"||scope?.RootRevision!=next.RootRevision||scope?.RootSha256!=next.RootSha256)Close();
   negotiated=next.Negotiation;scope=next;
  }
