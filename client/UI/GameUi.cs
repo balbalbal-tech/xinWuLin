@@ -37,7 +37,7 @@ public partial class GameUi : Control
     {
         _sinceSnapshot+=delta;
         if(_noticeTime>0){_noticeTime-=delta;if(_noticeTime<=0&&(Page is "world" or "adventure")){if(_status!=null&&GodotObject.IsInstanceValid(_status))_status.Text="";if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;}}
-        if(Page=="world")UpdateSkillButtons();
+        if(Page=="world"){UpdateSkillButtons();UpdateNativeBasicCooldownHint();}
     }
     private void Background(float darkness=.18f)
     {
@@ -74,6 +74,13 @@ public partial class GameUi : Control
             _skills[i].Disabled=_self.Dead||left>0||_self.Mp<s.MpCost;
             _skills[i].TooltipText=$"{s.Name} · 距离 {s.Range:0.#} · 内力 {s.MpCost}";
         }
+    }
+    private void UpdateNativeBasicCooldownHint()
+    {
+        if(!UnityRuntimeEnabled||_sourceHud?.Object("$AutoBtn") is not { } button||_self is null||_snapshot is null)return;
+        var basic=_self.Skills.FirstOrDefault(s=>s.Id=="11017");
+        long estimatedServerNow=_snapshot.ServerUnixMs+(long)(_sinceSnapshot*1000);
+        button.TooltipText=NativeBasicCooldownHint.Format(basic,estimatedServerNow);
     }
     public void UpdateWorld(WorldSnapshot snapshot,uint targetId)
     {
