@@ -261,8 +261,8 @@ public partial class GameUi
     {
         TextIn(page, "$SpellName", skill.Name); TextIn(page, "$SpellUseLevel", "已学1级");
         TextIn(page, "$UpdataNeed", "选择快捷槽，只交换本会话排列；关闭面板后施放");
-        panel.SetRichTextWithin(page, "$SpellDesc", "施放仍由服务器判断目标、距离、资源与冷却。");
-        panel.SetRichTextWithin(page, "$SpellDetail", "本次选择不会学习、升级、自动攻击或写入存档。" + MobileCombatResourceDetail(skill.Id));
+        panel.SetRichTextWithin(page, "$SpellDesc", MobileCombatGsSkillReference.Format(skill.Id));
+        panel.SetRichTextWithin(page, "$SpellDetail", "施放仍由服务器判断目标、距离、资源与冷却。本次选择只调整快捷槽，不会学习、升级、自动攻击或写入存档。" + MobileCombatResourceDetail(skill.Id));
         VisibleIn(page, "$SpellSkillTable", false); VisibleIn(page, "$NextDetail", false);
         if (SourcePrefabView.ChildNamed(page, "$infoTable") is { } details)
         {
