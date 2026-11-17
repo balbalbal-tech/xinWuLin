@@ -98,7 +98,7 @@ public partial class Main : Node
         if(!_connection.IsReceiveGeneration(owner.Generation))return;
         _authPending=false;int closed=CloseLocalConnection();if(!_connection.IsReceiveGeneration(closed))return;_token="";_selfId=0;_selectedTarget=0;_pendingSkill=null;_snapshot=null;
         _world.Visible=false;_audio.StopAmbient();_ui.ShowLogin();
-        foreach(var a in _actors.Values)a.QueueFree();_actors.Clear();foreach(var l in _loot.Values)l.QueueFree();_loot.Clear();_hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();
+        ClearNativeCombatNumbers();_nativeCombatEventCursor=0;foreach(var a in _actors.Values)a.QueueFree();_actors.Clear();foreach(var l in _loot.Values)l.QueueFree();_loot.Clear();_hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();
         SourceModelLoader.Clear();
     }
     public override void _Notification(int what)
@@ -273,6 +273,7 @@ public partial class Main : Node
             // binding handles stand/sole relax; saved default walk/die is not idle.
         }
         foreach(var id in _actors.Keys.Where(id=>!alive.Contains(id)).ToList()){_actors[id].QueueFree();_actors.Remove(id);_hp.Remove(id);_castTimes.Remove(id);}
+        ObserveNativeCombatEvents(snapshot,entered);
         if(!NativePresentation)UpdateLoot(snapshot.Loot);
         _ui.UpdateWorld(snapshot,_selectedTarget);
     }
