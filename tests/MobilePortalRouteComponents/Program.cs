@@ -55,6 +55,8 @@ Check(RouteExists(westNavigation, westMap, westPortal), "map8_spawn_to_exit_rout
 
 byte[] westPayload = File.ReadAllBytes(westPath);
 Reject("wrong_map_navigation_is_rejected", () => MetricNavigation.LoadSnapshot(westPayload, compressed: true, eastMap));
+byte[] eastPayload = File.ReadAllBytes(eastPath);
+Reject("wrong_map_navigation_is_rejected_in_reverse", () => MetricNavigation.LoadSnapshot(eastPayload, compressed: true, westMap));
 Reject("malformed_navigation_is_rejected", () => MetricNavigation.LoadSnapshot(new byte[] { 0x1f, 0x8b, 0, 1 }, compressed: true, westMap));
 Check(eastNavigation.Map.MobileMapId == 25 && westNavigation.Map.MobileMapId == 8,
     "failed_load_does_not_mutate_admitted_navigation");
