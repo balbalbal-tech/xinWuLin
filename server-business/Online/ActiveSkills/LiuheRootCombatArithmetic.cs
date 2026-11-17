@@ -84,6 +84,7 @@ internal static class LiuheRootCombatArithmetic
         MobileBladeRootCombatPolicy.RegisteredCostVersion=>a.WorldPolicy==MobileBladeRootCombatContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostHash,
         MobileBladeRootCombatPolicy.RegisteredCostFieldVersion=>a.WorldPolicy==MobileBladeRootFieldContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostFieldHash,
         MobileBladeRootCombatPolicy.RegisteredCostEnduranceVersion=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
+        MobileQiongtuSurvivalProfileContract.WorldVersion=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&a.WorldHash==MobileBladeRootCombatPolicy.QiongtuSurvivalEnduranceHash,
         _=>false
     };
     private static bool KnownEnduranceWorld(LiuheAttributeWitness a)=>a.WorldPolicy==MobileBladeRootEnduranceContract.RuntimeMode&&(a.WorldVersion switch
@@ -91,6 +92,7 @@ internal static class LiuheRootCombatArithmetic
         50=>a.WorldHash==MobileBladeRootCombatPolicy.EnduranceHash,
         53=>a.WorldHash==MobileBladeRootCombatPolicy.V2EnduranceHash,
         MobileBladeRootCombatPolicy.RegisteredCostEnduranceVersion=>a.WorldHash==MobileBladeRootCombatPolicy.RegisteredCostEnduranceHash,
+        MobileQiongtuSurvivalProfileContract.WorldVersion=>a.WorldHash==MobileBladeRootCombatPolicy.QiongtuSurvivalEnduranceHash,
         _=>false
     });
     private static ProjectedPlayerAttack Project(BladePhysicalAttackSnapshot g)=>SourceAttack.Project(

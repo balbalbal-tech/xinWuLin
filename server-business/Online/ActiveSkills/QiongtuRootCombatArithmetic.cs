@@ -60,7 +60,7 @@ internal static class QiongtuRootCombatArithmetic
         RootWeaponLiveCombatAdapter.ValidateSnapshot(116, state, id, snapshot);
     internal static BladeRootCombatTrace Resolve(BladePhysicalAttackSnapshot s, int hp,
         uint probabilitySeed, uint externalSeed, MobileBladeTargetHealthPolicy health,
-        MobileDachengPassiveGrant? grant)
+        MobileDachengPassiveGrant? grant,int primaryDamageCapPercent=0)
     {
         ValidateSource();
         // This shape validation rebuilds the original1009 instance and projected
@@ -81,6 +81,13 @@ internal static class QiongtuRootCombatArithmetic
         factor = TrainingArithmetic.DrawProbability(probability, chance); probability = factor.Value.NextSeed; draws++;
         if (!factor.Value.Passed) return Trace("factor_miss");
         settlement = BladeRootCombatArithmetic.SettleKnownRawFactor(raw, hp, probability);
+        if(primaryDamageCapPercent is <0 or >100)throw new InvalidDataException("qiongtu_primary_cap_percent");
+        if(primaryDamageCapPercent>0&&hp>1)
+        {
+            int cap=Math.Min(hp-1,checked(health.MaxHp*primaryDamageCapPercent/100));
+            int damage=Math.Min(settlement.Damage,cap);
+            settlement=settlement with{Damage=damage,HpAfter=checked(hp-damage)};
+        }
         probability = settlement.CriticalDraw.NextSeed; draws++;
         return Trace("hit");
         BladeRootCombatTrace Trace(string outcome) => new(Contract, 2336, 11802, 1,

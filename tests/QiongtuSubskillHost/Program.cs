@@ -20,7 +20,7 @@ if(Directory.Exists(output))throw new IOException("fresh output required");
 int checks=0;uint character=0,targetUid=28733;
 EventHandler<System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs> observedError=(_,e)=>
 {
- if(e.Exception is InvalidDataException or InvalidOperationException or ProtocolException&&(e.Exception.Message.StartsWith("mobile_",StringComparison.Ordinal)||e.Exception.Message.StartsWith("support_",StringComparison.Ordinal)||e.Exception.Message.StartsWith("root_medicine_",StringComparison.Ordinal)))
+ if(e.Exception is InvalidDataException or InvalidOperationException or ProtocolException)
  {Console.WriteLine("OBSERVED_EXCEPTION "+e.Exception.Message+" "+e.Exception.StackTrace);}
 };
 AppDomain.CurrentDomain.FirstChanceException+=observedError;
@@ -28,9 +28,9 @@ AppDomain.CurrentDomain.FirstChanceException+=observedError;
 
 void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
 string projectionPath=Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"),east=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"),west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath),business=Path.Combine(root,"server-business/ModernLua/data/npc-learning");
-string[] cli=["--mobile-bootstrap-profile",MobileBootstrapLaunch.EquipmentCrossMapProfile,"--mobile-bootstrap-projection",projectionPath,"--business-data",business,"--maps",args[1],"--data-dir",save,"--adventure-navigation",east,"--mobile-navigation",west,"--mobile-bounded-portal-lifetime","true","--mobile-multicorner-path","true","--mobile-blade-root-endurance","true"];
+string[] cli=["--mobile-bootstrap-profile",MobileBootstrapLaunch.EquipmentCrossMapProfile,"--mobile-bootstrap-projection",projectionPath,"--business-data",business,"--maps",args[1],"--data-dir",save,"--adventure-navigation",east,"--mobile-navigation",west,"--mobile-bounded-portal-lifetime","true","--mobile-multicorner-path","true","--mobile-blade-root-endurance","true","--mobile-qiongtu-survival-cap","true"];
 var options=MobileBootstrapLaunch.Parse(cli)??throw new Exception("CLI");
-var projection=options.Projection;MobileBootstrapLaunch.PrepareSaveDirectory(save,options.Audience,25,bladeRootEndurance:true);
+var projection=options.Projection;MobileBootstrapLaunch.PrepareSaveDirectory(save,options.Audience,25,bladeRootEndurance:true,qiongtuSurvivalCap:true);
 string activeSave=save;
 var owners=new Dictionary<uint,(NewMobileRuntimeRegistry Registry,NewMobileRuntimeHandle Handle)>();
 BusinessServer NewHost()
@@ -144,7 +144,7 @@ void Replay(Jianxia2.Shared.Packet request)
  Send(request);Until(()=>Since(begin).Any(p=>!p.Upload&&p.Packet.Opcode==2961),"captured187 replay reply");
  Check(Json(Ledger())==before&&Json(host.Store.State.MobileBladeRootCombats![character])==rng&&Resources().Mp==mp&&!Since(begin).Any(p=>!p.Upload&&PlayerPacket(p.Packet)&&p.Packet.Opcode is 188 or 193 or 194 or 195 or 176 or 197),"real captured replay no extra debit, RNG or public stages");
 }
-StoredMobileTumoCast Cast(int display,int gs,uint weapon,int cost,bool gas,bool cancel=false)
+StoredMobileTumoCast Cast(int display,int gs,uint weapon,int cost,bool gas,bool cancel=false,bool cancelAfterPrimary=false)
 {
  Equip(weapon);Refresh();Until(()=>client.CanCastBladeRootEndurance(Target(),display),"ready current root "+display,15);
  int ordinal=Ledger().Casts.Count,begin=wire!.Observations.Count,mp,creditBefore;lock(Gate()){mp=Resources().Mp;creditBefore=sourceMpCredits.GetValueOrDefault(character);}int gasBefore=Ledger().Gas!.Value;ulong cancelToken=Actual().Queue.LastToken+1;
@@ -159,6 +159,12 @@ StoredMobileTumoCast Cast(int display,int gs,uint weapon,int cost,bool gas,bool 
   }
   var pos=client.RepeatedPath!.Motion.Position;
   Check(client.RequestRepeatedPath(new(pos.X+.35f,0,pos.Z)),"actual47 cancellation "+display);
+ }
+ if(cancelAfterPrimary)
+ {
+  Until(()=>Ledger().Casts.Count==ordinal+1&&Ledger().Casts[^1].RootImpact is not null&&Ledger().Casts[^1].QiongtuSubskill is{Status:"pending"},"actual root hit and durable pending child before movement");
+  lock(Gate()){string path=Path.Combine(output,"pending2336-after-primary");Directory.CreateDirectory(path);foreach(var file in Directory.GetFiles(activeSave,"*.json"))File.Copy(file,Path.Combine(path,Path.GetFileName(file)));}
+  var pos=client.RepeatedPath!.Motion.Position;Check(client.RequestRepeatedPath(new(pos.X+.35f,0,pos.Z)),"actual47 cancellation after root before child");
  }
  Until(()=>Ledger().Casts.Count==ordinal+1&&Ledger().Casts[^1].Status!="pending"&&!client.BladeRootEndurancePending,"current root terminal "+display,15);
  var receipt=Ledger().Casts[^1];Until(()=>Since(begin).Any(p=>!p.Upload&&p.Packet.Opcode==197&&MobileWorldCodec.DecodeSpellStop(new(197,p.Packet.Payload)).SpellSerial==receipt.Serial),"wire197 flushed "+display);var observed=Since(begin);var packets=observed.Where(p=>!p.Upload&&PlayerPacket(p.Packet)).Select(p=>p.Packet).ToArray();
@@ -175,14 +181,14 @@ StoredMobileTumoCast Cast(int display,int gs,uint weapon,int cost,bool gas,bool 
  }
  Check(receipt.SourceSkillId==2336&&receipt.ConfigurationDigest is{Length:64}&&Ledger().QiongtuPolicyId==MobileQiongtuRootContract.PolicyId&&Ledger().QiongtuPolicySha256==MobileQiongtuRootContract.Sha256&&Ledger().QiongtuPolicyFirstSequence==Ledger().Casts.First(c=>c.SourceSkillId==2336).Sequence&&Ledger().PlayerWeaponSkillPolicyId is null&&Ledger().PlayerSkillExtensionPolicyId is null&&Ledger().PlayerSkillBatch2PolicyId is null,"exact2336 activation without prior19/20/21 markers "+display);
  var stop=MobileWorldCodec.DecodeSpellStop(new(197,packets.Single(p=>p.Opcode==197).Payload));
- Check(stop.SpellSerial==receipt.Serial&&stop.InstanceId==response.InstanceId&&stop.IsCanceled==cancel,"real197 exact root terminal "+display);
- if(cancel)
+ Check(stop.SpellSerial==receipt.Serial&&stop.InstanceId==response.InstanceId&&stop.IsCanceled==(cancel||cancelAfterPrimary),"real197 exact root terminal "+display);
+ if(cancel||cancelAfterPrimary)
  {
   Check(receipt.Status=="cancelled"&&receipt.FollowupImpact is null&&MobileBladeRootCombatPolicy.Impacts(receipt).Count()==(receipt.RootImpact is null?0:1),"movement cancellation terminal without invented followup "+display);
   var ordered=observed.Where(p=>p.Upload&&p.Packet.Opcode==47||!p.Upload&&PlayerPacket(p.Packet)&&p.Packet.Opcode is 195 or 176 or 197).OrderBy(p=>p.Timestamp).ToArray();
   int stageCount=ordered.Count(p=>!p.Upload&&p.Packet.Opcode==195),hurtCount=ordered.Count(p=>!p.Upload&&p.Packet.Opcode==176);
   Check(ordered.Count(p=>p.Upload&&p.Packet.Opcode==47)==1&&stageCount==hurtCount&&stageCount==(receipt.RootImpact is null?0:1),"cancellation trace has exactly receipt-backed primary count "+display);
-  Check(gs==2336&&stageCount==0&&hurtCount==0,"nonzero-channel weapon cancellation before primary produces no195 or176");
+  Check(gs==2336&&(cancelAfterPrimary?stageCount==1&&hurtCount==1:stageCount==0&&hurtCount==0),"movement cancellation preserves exactly the already committed primary and blocks child");
   Console.WriteLine("CANCEL_TIMELINE "+Json(new{display,gs,receipt.Serial,timing=stageCount==0?"before_primary":"after_committed_primary",events=ordered.Select(p=>new{p.Upload,p.Packet.Opcode,p.Timestamp}).ToArray(),clockFrequency=Stopwatch.Frequency}));
   Until(()=>Actual().Queue.LastToken>cancelToken&&ActualIdle()&&client.RepeatedPath is{ActiveOperation:null,CanClick:true,Motion.Moving:false}&&client.MovementWritesCompleted,"cancelled47 plus actual49 stop token and full movement completion");
   long observeUntil=Environment.TickCount64+1400;Until(()=>Environment.TickCount64>=observeUntil,"post197 cancellation observation beyond original42 primary/stop schedule");
@@ -250,9 +256,35 @@ try
  Equip(1006);RejectWire(11802,MobileLuohanRootContract.WeaponRequiredError);
  Check(Ledger().QiongtuPolicyId is null,"wrong blade or spear cannot activate2336 marker");
  var hit=Cast(11802,2336,1009,1,false);
- Check(hit.QiongtuSnapshot is{Attributes:{Strength:10,RootBone:10,Dexterity:10,Energy:10,Observe:10}}&&hit.RootImpact!.Trace.RawFactor==215,"actual committed explicit five10 source terms, not injected constant damage");
- File.WriteAllText(Path.Combine(output,"summary.json"),JsonSerializer.Serialize(new{passed=true,checks,sourceSkills=new[]{2336},displaySkills=new[]{11802},primaryOnly=true,secondaryDispatched=false,transport="actual BusinessServer loopback TCP and production client; transparent packet observation",testSubstitutes="none for production state, clock, resource, arithmetic or transport; reflection used only by the inherited driver to inspect live owner/speed and advance client issued-serial bookkeeping for negative requests bypassing local preflight; Host and incoming frames are never substituted",damageOracle="HP conservation and actual committed target/wire agreement; not independent mathematical fidelity proof",actualSourceIdleMpSteps=sourceMpSteps,originalGsExecuted=false},new JsonSerializerOptions{WriteIndented=true}));
- Console.WriteLine($"FINALPASS QIONGTU_TCP {checks} real TCP primary2336 and sealed child eligibility result");
+ Check(hit.QiongtuSnapshot is{Attributes:{Strength:10,RootBone:10,Dexterity:10,Energy:10,Observe:10}}&&hit.RootImpact!.Trace.RawFactor==215&&hit.RootImpact.Trace.Damage==36&&hit.RootImpact.Trace.HpBefore==144&&hit.RootImpact.Trace.HpAfter==108&&hit.QiongtuSubskill is{Status:"resolved"}&&hit.FollowupImpact?.Trace.Damage==7&&hit.FollowupImpact.Trace.HpAfter==101,"opt-in NEW cap keeps exact source raw factor and executes nonlethal child on real source target");
+ var cancelled=Cast(11802,2336,1009,1,false,cancelAfterPrimary:true);
+ Check(cancelled.Status=="cancelled"&&cancelled.RootImpact?.Trace is{Damage:36,HpAfter:65}&&cancelled.QiongtuSubskill is{Status:"terminated"}&&cancelled.FollowupImpact is null,"real movement cancels pending child after preserving durable primary receipt");
+ string coldSave=Path.Combine(output,"pending2336-after-primary");
+ var coldHost=new BusinessServer(new(business,coldSave,args[1],0,AdventureNavigationPath:east,MobileBootstrap:options));
+ try
+ {
+ using var coldClient=new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableNativeClock:true,enableOrdinaryCreature:true,enableEquipmentCrossMap:true,enableMultiCornerPath:true,enableBladeRootEndurance:true);
+  coldHost.StartAsync().GetAwaiter().GetResult();using var coldWire=new BladeRootWireProbe(coldHost.Port);
+  Check(coldClient.ConnectAsync("127.0.0.1",coldWire.Port).GetAwaiter().GetResult(),"cold-copy actual loopback TCP reconnect");
+  string rid=coldClient.SendControl(Op.AuthLogin,new AuthRequest{Username=username,Password=password});AuthResult? login=null;
+  long coldDeadline=Environment.TickCount64+20000,last=Stopwatch.GetTimestamp();
+  while(login is null&&Environment.TickCount64<coldDeadline){long now=Stopwatch.GetTimestamp();coldClient.Pump();coldClient.AdvanceRepeated(Stopwatch.GetElapsedTime(last,now).TotalSeconds);last=now;while(coldClient.ControlReplies.TryDequeue(out var reply))if(reply.RequestId==rid)login=(AuthResult)reply.Value;Thread.Sleep(2);}
+  Check(login is{Success:true},"cold-recovery account login over TCP");
+  rid=coldClient.SendControl(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=character});ActionResult? selected=null;last=Stopwatch.GetTimestamp();
+  while(selected is null&&Environment.TickCount64<coldDeadline){long now=Stopwatch.GetTimestamp();coldClient.Pump();coldClient.AdvanceRepeated(Stopwatch.GetElapsedTime(last,now).TotalSeconds);last=now;while(coldClient.ControlReplies.TryDequeue(out var reply))if(reply.RequestId==rid)selected=(ActionResult)reply.Value;Thread.Sleep(2);}
+  Check(selected is{Success:true},"cold-recovery same character selection over TCP");
+  while(coldClient.Phase!=MobileBootstrapPhase.Loading&&coldClient.Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)&&Environment.TickCount64<coldDeadline){long now=Stopwatch.GetTimestamp();coldClient.Pump();coldClient.AdvanceRepeated(Stopwatch.GetElapsedTime(last,now).TotalSeconds);last=now;Thread.Sleep(2);}
+  Check(coldClient.Phase==MobileBootstrapPhase.Loading&&coldClient.CompleteMapLoad(coldClient.ScopeEpoch),"cold-recovery actual map load start");
+  while(coldClient.Phase!=MobileBootstrapPhase.InMap&&coldClient.Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)&&Environment.TickCount64<coldDeadline){long now=Stopwatch.GetTimestamp();coldClient.Pump();coldClient.AdvanceRepeated(Stopwatch.GetElapsedTime(last,now).TotalSeconds);last=now;Thread.Sleep(2);}
+  Check(coldClient.Phase==MobileBootstrapPhase.InMap,"cold-recovery actual map admission");
+  long terminalDeadline=Environment.TickCount64+10000;
+  while(Environment.TickCount64<terminalDeadline&&coldHost.Store.State.MobileTumoCasts![character].Casts[^1].Status=="pending"){coldClient.Pump();Thread.Sleep(2);}
+  var recovered=coldHost.Store.State.MobileTumoCasts![character].Casts[^1];
+  Check(recovered.Status=="cancelled"&&recovered.RootImpact?.Trace is{Damage:36,HpAfter:65}&&recovered.QiongtuSubskill is{Status:"terminated"}&&recovered.FollowupImpact is null,"cold Host/TCP recovery terminates persisted pending child without replaying either impact");
+ }
+ finally{coldHost.DisposeAsync().AsTask().GetAwaiter().GetResult();}
+ File.WriteAllText(Path.Combine(output,"summary.json"),JsonSerializer.Serialize(new{passed=true,checks,sourceSkills=new[]{2336},displaySkills=new[]{11802},primaryOnly=false,secondaryDispatched=true,transport="actual BusinessServer loopback TCP production client; includes duplicate replay, movement cancellation, and copied-save cold Host/TCP recovery",testSubstitutes="none for production state, clock, resource, arithmetic or transport; reflection used only by the inherited driver to inspect live owner/speed and advance client issued-serial bookkeeping for negative requests bypassing local preflight; Host and incoming frames are never substituted",damageOracle="HP conservation and actual committed target/wire agreement; not independent mathematical fidelity proof",actualSourceIdleMpSteps=sourceMpSteps,originalGsExecuted=false},new JsonSerializerOptions{WriteIndented=true}));
+ Console.WriteLine($"FINALPASS QIONGTU_TCP {checks} real TCP NEW capped primary/child, duplicate, cancel and cold recovery");
 }
 catch(Exception ex)
 {

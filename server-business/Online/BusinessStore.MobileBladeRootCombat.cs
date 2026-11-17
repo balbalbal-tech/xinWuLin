@@ -173,10 +173,13 @@ internal static class MobileBladeRootCombatPolicy
     internal static readonly string RegisteredCostHash=AdventureInitialPolicy.Digest(V2Hash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|type1-source-defense-v3="+SourceTargetDefense.ConfigurationSha256);
     internal static readonly string RegisteredCostFieldHash=AdventureInitialPolicy.Digest(V2FieldHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|type1-source-defense-v3="+SourceTargetDefense.ConfigurationSha256);
     internal static readonly string RegisteredCostEnduranceHash=AdventureInitialPolicy.Digest(V2EnduranceHash+"|registered-cost-domains|"+MobileSkillCostDomains.SourceDigest+"|type1-source-defense-v3="+SourceTargetDefense.ConfigurationSha256+"|source-health="+SourceTargetHealth.ConfigurationSha256);
+    internal static readonly string QiongtuSurvivalEnduranceHash=AdventureInitialPolicy.Digest(RegisteredCostEnduranceHash+"|"+MobileQiongtuSurvivalProfileContract.CanonicalRules);
+    internal static bool QiongtuSurvivalWorldEnabled(OnlineState state)=>state.MobileTumoWorld is{} m&&m.Version==MobileQiongtuSurvivalProfileContract.WorldVersion&&m.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&m.Sha256==QiongtuSurvivalEnduranceHash;
     internal static bool RegisteredCostWorldEnabled(OnlineState state)=>state.MobileTumoWorld is{} m&&(
         m.Version==RegisteredCostVersion&&m.Policy==MobileBladeRootCombatContract.RuntimeMode&&m.Sha256==RegisteredCostHash||
         m.Version==RegisteredCostFieldVersion&&m.Policy==MobileBladeRootFieldContract.RuntimeMode&&m.Sha256==RegisteredCostFieldHash||
-        m.Version==RegisteredCostEnduranceVersion&&m.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&m.Sha256==RegisteredCostEnduranceHash);
+        m.Version==RegisteredCostEnduranceVersion&&m.Policy==MobileBladeRootEnduranceContract.RuntimeMode&&m.Sha256==RegisteredCostEnduranceHash||
+        QiongtuSurvivalWorldEnabled(state));
     internal static int CatalogVersion(OnlineState state)=>RegisteredCostWorldEnabled(state)?46:CostV2WorldEnabled(state)?45:44;
     internal static bool IsLegacyCatalogWorld(OnlineState state)=>state.MobileTumoWorld is{} marker&&(
         marker.Version==3&&marker.Policy==MobileBladeRootCombatContract.RuntimeMode&&marker.Sha256==LegacyHash||
@@ -227,7 +230,7 @@ internal static class MobileBladeRootCombatPolicy
     // Source-defense domains never reinterpret a historical stored snapshot.
     internal static bool SingleWorldEnabled(OnlineState state)=>RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostVersion;
     internal static bool FieldWorldEnabled(OnlineState state)=>RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostFieldVersion;
-    internal static bool EnduranceWorldEnabled(OnlineState state)=>RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version==RegisteredCostEnduranceVersion;
+    internal static bool EnduranceWorldEnabled(OnlineState state)=>RegisteredCostWorldEnabled(state)&&state.MobileTumoWorld!.Version is RegisteredCostEnduranceVersion or MobileQiongtuSurvivalProfileContract.WorldVersion;
     internal static bool WorldEnabled(OnlineState state)=>SingleWorldEnabled(state)||FieldWorldEnabled(state)||EnduranceWorldEnabled(state);
     internal static int LedgerVersion(OnlineState state)=>WorldEnabled(state)?state.MobileTumoWorld!.Version:throw new InvalidDataException("blade_root_world_version");
     internal static MobileBladeTargetHealthPolicy HealthPolicy(OnlineState state)=>RegisteredSkillTargetStore.Enabled(state)?RegisteredSkillTargets.Health:EnduranceWorldEnabled(state)?
@@ -252,18 +255,18 @@ internal static class MobileBladeRootCombatPolicy
     }
     internal static bool IsEpoch(string? value)=>value is{Length:32}&&value.All(char.IsAsciiHexDigit);
 
-    internal static void Open(OnlineState state,bool fileExisted,bool field=false,bool endurance=false)
+    internal static void Open(OnlineState state,bool fileExisted,bool field=false,bool endurance=false,bool qiongtuSurvival=false)
     {
         // Recognize old modes before inspecting their nullable new fields. No
         // account, item, receipt or marker is migrated into combat implicitly.
         if(IsLegacyCatalogWorld(state))throw new InvalidDataException(MobileBladeRootCombatContract.CatalogFreshError);
-        if(field&&endurance)throw new InvalidDataException("blade_root_target_modes_exclusive");
+        if(field&&endurance||qiongtuSurvival&&(!endurance||field))throw new InvalidDataException("blade_root_target_modes_exclusive");
         string error=endurance?EnduranceSeparateFreshError:field?FieldSeparateFreshError:SeparateFreshError;
         if(MobileTumoDemoPolicy.IsLegacyWorld(state)||MobileTumoDemoPolicy.DemoWorldEnabled(state))
             throw new InvalidDataException(error);
         if(fileExisted)
         {
-            if(!(endurance?EnduranceWorldEnabled(state):field?FieldWorldEnabled(state):SingleWorldEnabled(state))||state.MobileBladeRootCombats is null)
+            if(!(qiongtuSurvival?QiongtuSurvivalWorldEnabled(state):endurance?EnduranceWorldEnabled(state)&&!QiongtuSurvivalWorldEnabled(state):field?FieldWorldEnabled(state):SingleWorldEnabled(state))||state.MobileBladeRootCombats is null)
                 throw new InvalidDataException(error);
             return;
         }
@@ -271,9 +274,9 @@ internal static class MobileBladeRootCombatPolicy
            state.MobileFemaleProfile is not null||state.MobileTumoWorld is not null||state.MobileTumoWeapons is not null||
            state.MobileTumoCasts is not null||state.MobileBladeRootCombats is not null||state.MobileDachengPassives is not null)
             throw new InvalidDataException(error);
-        state.MobileTumoWorld=new(){Version=endurance?RegisteredCostEnduranceVersion:field?RegisteredCostFieldVersion:RegisteredCostVersion,
+        state.MobileTumoWorld=new(){Version=qiongtuSurvival?MobileQiongtuSurvivalProfileContract.WorldVersion:endurance?RegisteredCostEnduranceVersion:field?RegisteredCostFieldVersion:RegisteredCostVersion,
             Policy=endurance?MobileBladeRootEnduranceContract.RuntimeMode:field?MobileBladeRootFieldContract.RuntimeMode:MobileBladeRootCombatContract.RuntimeMode,
-            Sha256=endurance?RegisteredCostEnduranceHash:field?RegisteredCostFieldHash:RegisteredCostHash};
+            Sha256=qiongtuSurvival?QiongtuSurvivalEnduranceHash:endurance?RegisteredCostEnduranceHash:field?RegisteredCostFieldHash:RegisteredCostHash};
         state.MobileTumoWeapons=[];state.MobileTumoCasts=[];state.MobileBladeRootCombats=[];state.MobileDachengPassives=[];
     }
 
@@ -283,7 +286,7 @@ internal static class MobileBladeRootCombatPolicy
            !next.AdventurePlayers.TryGetValue(id,out var player)||!next.Gameplay.Actors.ContainsKey(id)||player.CharacterGeneration<1)
             throw new InvalidOperationException("blade_root_fresh_owner_required");
         byte[] seeds=RandomNumberGenerator.GetBytes(8);
-        uint seed=BinaryPrimitives.ReadUInt32LittleEndian(seeds),external=BinaryPrimitives.ReadUInt32LittleEndian(seeds.AsSpan(4));
+        uint seed=QiongtuSurvivalWorldEnabled(next)?1u:BinaryPrimitives.ReadUInt32LittleEndian(seeds),external=BinaryPrimitives.ReadUInt32LittleEndian(seeds.AsSpan(4));
         next.MobileBladeRootCombats.Add(id,new(){Version=LedgerVersion(next),Character=id,Generation=player.CharacterGeneration,
             Revision=1,InitialProbabilitySeed=seed,ProbabilitySeed=seed,DrawCount=0,
             InitialExternalSeed=external,ExternalSeed=external,ExternalDrawCount=0});
@@ -320,7 +323,7 @@ internal static class MobileBladeRootCombatPolicy
         if(cast.RootImpact is null)return false;
         if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))
         {
-            MobileQiongtuRootPolicy.ValidateChild(cast);
+            MobileQiongtuRootPolicy.ValidateChild(cast,MobileBladeRootCombatPolicy.QiongtuSurvivalWorldEnabled(state));
             return cast.RootImpact.Trace.HpAfter==0||cast.QiongtuSubskill is{Status:"not-eligible" or "not-selected"}||
                 cast.QiongtuSubskill is{Status:"resolved"}&&cast.FollowupImpact is not null;
         }
@@ -347,7 +350,7 @@ internal static class MobileBladeRootCombatPolicy
             }
             else
             {
-                MobileQiongtuRootPolicy.ValidateChild(cast);
+                MobileQiongtuRootPolicy.ValidateChild(cast,MobileBladeRootCombatPolicy.QiongtuSurvivalWorldEnabled(state));
                 if(cast.FirstImpactAcceptedCoreFrame is not long initial||initial<1||cast.RootImpact.AcceptedCoreFrame!=initial||
                    cast.FollowupDueAcceptedCoreFrame is not long due||initial>long.MaxValue-MobileQiongtuSubskillContract.DelayAcceptedCoreFrames||
                    due!=initial+MobileQiongtuSubskillContract.DelayAcceptedCoreFrames)
@@ -601,7 +604,7 @@ internal static class MobileBladeRootCombatPolicy
             TargetSessionEpoch=sessionEpoch,MapId=8,TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,
             TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
         var qiongtuChild=!followup&&MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId)?
-            MobileQiongtuRootPolicy.CreateChildReceipt(cast,trace,checked(acceptedCoreFrame+MobileQiongtuSubskillContract.DelayAcceptedCoreFrames)):null;
+            MobileQiongtuRootPolicy.CreateChildReceipt(cast,trace,checked(acceptedCoreFrame+MobileQiongtuSubskillContract.DelayAcceptedCoreFrames),MobileBladeRootCombatPolicy.QiongtuSurvivalWorldEnabled(next)):null;
         var after=jingang?MobileJingangRootPolicy.AppendCleanup(cast,jingangElapsedFromAcceptanceMs!.Value,impact):lieyang?cast with{LieyangTwo=MobileLieyangTwoPolicy.Append(cast,lieyangOrdinal!.Value,lieyangElapsedFromAcceptanceMs!.Value,impact,TargetUidFor(next,cast),health)}:
             triple?cast with{WuyingThree=MobileWuyingThreePolicy.Append(cast,cast.WuyingThree,tripleOrdinal!.Value,tripleElapsedFromFirstMs!.Value,impact,TargetUidFor(next,cast),health)}:
             followup?cast with{FollowupImpact=impact,QiongtuSubskill=cast.QiongtuSubskill is{} child?child with{Status="resolved",Impact=impact}:null}:cast with{RootImpact=impact,QiongtuSubskill=qiongtuChild,
@@ -667,9 +670,13 @@ internal static class MobileBladeRootCombatPolicy
         }
         if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))
         {
-            if(followup||tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("qiongtu_single_primary_only");
-            MobileQiongtuRootPolicy.ValidateAccepted(state,id,cast);
-            return QiongtuRootCombatArithmetic.Resolve(cast.QiongtuSnapshot!.Stick,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
+            if(tripleOrdinal is not null||lieyangOrdinal is not null)throw new InvalidDataException("qiongtu_single_primary_only");
+            if(!followup)
+            {
+                MobileQiongtuRootPolicy.ValidateAccepted(state,id,cast);
+                return QiongtuRootCombatArithmetic.Resolve(cast.QiongtuSnapshot!.Stick,hp,probabilitySeed,externalSeed,health,cast.DachengPassive,
+                    MobileBladeRootCombatPolicy.QiongtuSurvivalWorldEnabled(state)?MobileQiongtuSurvivalProfileContract.PrimaryDamageCapPercent:0);
+            }
         }
         if(MobileJingangRootPolicy.Is(cast))
         {

@@ -139,7 +139,7 @@ internal static class MobileQiongtuRootPolicy
     }
 
     internal static StoredQiongtuSubskillReceipt CreateChildReceipt(StoredMobileTumoCast cast,
-        BladeRootCombatTrace trace,long dueCoreFrame)
+        BladeRootCombatTrace trace,long dueCoreFrame,bool survivalProfile=false)
     {
         if(!Matches(cast))throw new InvalidOperationException("qiongtu_child_parent_required");
         if(trace.SourceSkillId!=2336)throw new InvalidDataException("qiongtu_child_selection_trace");
@@ -150,7 +150,7 @@ internal static class MobileQiongtuRootPolicy
                 TargetUid=cast.TargetUid??MobileBladeRootEnduranceContract.TargetUid,TargetCreation=cast.TargetCreation,
                 TargetSessionEpoch=cast.TargetSessionEpoch??"",Status="not-eligible"};
         if(dueCoreFrame<1||cast.TargetSessionEpoch is null)throw new InvalidDataException("qiongtu_child_due_frame");
-        uint seed=ChildSeed(cast,trace);var draw=TrainingArithmetic.DrawProbability(seed,MobileQiongtuSubskillContract.Probability);
+        uint seed=ChildSeed(cast,trace,survivalProfile);var draw=TrainingArithmetic.DrawProbability(seed,MobileQiongtuSubskillContract.Probability);
         return new(){Version=1,PolicyId=MobileQiongtuSubskillContract.PolicyId,PolicySha256=MobileQiongtuSubskillContract.Sha256,CastSequence=cast.Sequence,
             ParentSkillId=2336,ChildSkillId=MobileQiongtuSubskillContract.ChildSkillId,Probability=MobileQiongtuSubskillContract.Probability,
             SelectionSeedBefore=seed,SelectionSeedAfter=draw.NextSeed,Ordinal=MobileQiongtuSubskillContract.Ordinal,
@@ -158,12 +158,14 @@ internal static class MobileQiongtuRootPolicy
             TargetSessionEpoch=cast.TargetSessionEpoch,Status=draw.Passed?"pending":"not-selected",
             DueAcceptedCoreFrame=draw.Passed?dueCoreFrame:null,SelectionDraw=draw};
     }
-    private static uint ChildSeed(StoredMobileTumoCast cast,BladeRootCombatTrace trace)
+    private static uint ChildSeed(StoredMobileTumoCast cast,BladeRootCombatTrace trace,bool survivalProfile=false)
     {
-        string canonical=FormattableString.Invariant($"{MobileQiongtuSubskillContract.PolicyId}|{cast.Sequence}|{cast.TargetUid??MobileBladeRootEnduranceContract.TargetUid}|{cast.TargetCreation}|{cast.TargetSessionEpoch}|{trace.SeedBefore}|{trace.SeedAfter}");
+        string canonical=survivalProfile?
+            FormattableString.Invariant($"{MobileQiongtuSurvivalProfileContract.PolicyId}|{cast.Sequence}|{cast.TargetUid??MobileBladeRootEnduranceContract.TargetUid}"):
+            FormattableString.Invariant($"{MobileQiongtuSubskillContract.PolicyId}|{cast.Sequence}|{cast.TargetUid??MobileBladeRootEnduranceContract.TargetUid}|{cast.TargetCreation}|{cast.TargetSessionEpoch}|{trace.SeedBefore}|{trace.SeedAfter}");
         return BinaryPrimitives.ReadUInt32LittleEndian(SHA256.HashData(Encoding.UTF8.GetBytes(canonical)));
     }
-    internal static void ValidateChild(StoredMobileTumoCast cast)
+    internal static void ValidateChild(StoredMobileTumoCast cast,bool survivalProfile=false)
     {
         var child=cast.QiongtuSubskill;
         if(!Matches(cast)){if(child is not null)throw new InvalidDataException("qiongtu_child_for_other_skill");return;}
@@ -175,7 +177,7 @@ internal static class MobileQiongtuRootPolicy
         bool eligible=root.Trace.Damage>0&&root.Trace.HpAfter>0;
         if(eligible)
         {
-            uint seed=ChildSeed(cast,root.Trace);var expected=TrainingArithmetic.DrawProbability(seed,MobileQiongtuSubskillContract.Probability);
+            uint seed=ChildSeed(cast,root.Trace,survivalProfile);var expected=TrainingArithmetic.DrawProbability(seed,MobileQiongtuSubskillContract.Probability);
             if(child.SelectionSeedBefore!=seed||child.SelectionSeedAfter!=expected.NextSeed||child.SelectionDraw!=expected)
                 throw new InvalidDataException("qiongtu_child_selection_replay");
         }

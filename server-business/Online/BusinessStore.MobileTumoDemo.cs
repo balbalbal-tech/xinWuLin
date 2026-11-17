@@ -98,15 +98,15 @@ internal static class MobileTumoDemoPolicy
     internal static bool WorldEnabled(OnlineState state)=>DemoWorldEnabled(state)||MobileBladeRootCombatPolicy.WorldEnabled(state);
     internal static int CastVersion(OnlineState state)=>MobileBladeRootCombatPolicy.WorldEnabled(state)?MobileBladeRootCombatPolicy.LedgerVersion(state):Version;
     internal static bool IsLegacyWorld(OnlineState state)=>state.MobileTumoWorld is{Version:1,Policy:MobileTumoDemoContract.RuntimeMode} marker&&marker.Sha256==LegacyHash;
-    internal static void Open(OnlineState state,bool enabled,bool fileExisted,bool rootCombat=false,bool rootField=false,bool rootEndurance=false)
+    internal static void Open(OnlineState state,bool enabled,bool fileExisted,bool rootCombat=false,bool rootField=false,bool rootEndurance=false,bool qiongtuSurvival=false)
     {
-        if(rootField&&rootEndurance)throw new InvalidDataException("blade_root_target_modes_exclusive");
+        if(rootField&&rootEndurance||qiongtuSurvival&&(!rootEndurance||rootField))throw new InvalidDataException("blade_root_target_modes_exclusive");
         if(rootField&&!rootCombat)throw new InvalidDataException("blade_root_field_executor_required");
         if(rootEndurance&&!rootCombat)throw new InvalidDataException("blade_root_endurance_executor_required");
         if(rootCombat)
         {
             if(!enabled)throw new InvalidDataException("blade_root_executor_required");
-            MobileBladeRootCombatPolicy.Open(state,fileExisted,rootField,rootEndurance);return;
+            MobileBladeRootCombatPolicy.Open(state,fileExisted,rootField,rootEndurance,qiongtuSurvival);return;
         }
         if(state.MobileBladeRootCombats is not null||state.MobileDachengPassives is not null)throw new InvalidDataException("blade_root_fresh_separate_world_required");
         // Before v2 field validation, report the recognized old document without
