@@ -37,10 +37,14 @@ public partial class NewConfiguredWorldMain
   admittedDefault1267=intent;
  }
  private readonly NewDefault1267ClientState default1267State=new(()=>System.Environment.TickCount64);
+ private readonly NewDefault1267VerifiedStatus default1267VerifiedStatus=new();
  private NewDefault1267View? default1267View;
+ private NewDefault1267VerifiedStatusView? default1267VerifiedStatusView;
  private NewConfiguredEntityState? default1267Target;
  private void CreateDefault1267View(CanvasLayer canvas)
  {
+  default1267VerifiedStatusView=new(){Name="ConfiguredDefault1267VerifiedStatus"};canvas.AddChild(default1267VerifiedStatusView);
+  default1267VerifiedStatusView.Configure(default1267VerifiedStatus);
   default1267View=new(){Name="ConfiguredDefault1267"};canvas.AddChild(default1267View);
   default1267View.Configure(default1267State,RequestDefault1267,CloseDefault1267);
  }
@@ -50,7 +54,7 @@ public partial class NewConfiguredWorldMain
   if(!LobbyCurrent||lobbyWire?.EnteredWorld!=true||lobbyAdmittedCharacter?.CharacterId!=join.Default1267?.Negotiation.CharacterId)
    throw new InvalidDataException("default1267_completed_lobby_owner");
   // AcceptPosition may ClearWorld; admit AFTER that and the real directory completion.
-  default1267State.Admit(agreement,join.Default1267!);RefreshDefault1267();
+  default1267State.Admit(agreement,join.Default1267!);default1267VerifiedStatus.Admit(agreement,join.Default1267!);RefreshDefault1267();
  }
  private void ObserveDefault1267World(NewConfiguredWorldState worldState)
  {
@@ -61,7 +65,7 @@ public partial class NewConfiguredWorldMain
      root.Negotiation.ConnectionGeneration!=guideServerGeneration||root.Negotiation.MapEpoch!=worldState.Position.MapEpoch)
    throw new InvalidDataException("default1267_world_position_owner");
   // AcceptPosition first retires the prior map. Observe then installs the new Host scope.
-  default1267State.Observe(root);RefreshDefault1267();
+  default1267State.Observe(root);default1267VerifiedStatus.Observe(root);RefreshDefault1267();
  }
  private bool Default1267WorldAllowsAction=>!gracefulExitStarted&&!exiting&&admittedDefault1267 is not null&&
   connection.Connected&&LobbyCurrent&&lobbyWire?.EnteredWorld==true&&ready&&combatJoined&&position is{} p&&
@@ -95,7 +99,11 @@ public partial class NewConfiguredWorldMain
  {
   if(RejectGracefulBusinessEntry())return;
   if(default1267Target is not{} target||!Default1267Contact(target)){CloseDefault1267();return;}
-  if(default1267State.Request(operation) is{} request)_=SendDefault1267(request);
+  if(default1267State.Request(operation) is{} request)
+  {
+   if(operation is "BeginAccept" or "ExecuteAccept" or "ExecuteSubmit")default1267VerifiedStatus.MarkMutationPending();
+   _=SendDefault1267(request);
+  }
   RefreshDefault1267();
  }
  private async Task SendDefault1267(NewDefault1267Request request)
@@ -124,20 +132,30 @@ public partial class NewConfiguredWorldMain
   if(packet.Opcode!=NewDefault1267Protocol.Response){ReceiveLobbyOrOther(captured,packet);return;}
   if(gracefulExitStarted||exiting||!ReferenceEquals(captured.Transport,connection)||captured.LocalGeneration!=generation||!connection.IsReceiveGeneration(captured.ReceiveGeneration))return;
   if(admittedDefault1267 is null||!LobbyCurrent||lobbyWire?.EnteredWorld!=true)throw new InvalidDataException("default1267_reply_not_admitted");
-  if(default1267State.Receive(packet.Payload))manualLevel.RequestRefresh();
+  var previous=default1267State.Display;
+  bool ledgerRefresh=default1267State.Receive(packet.Payload);
+  if(ledgerRefresh)manualLevel.RequestRefresh();
+  if(default1267State.OutcomeUnknown)default1267VerifiedStatus.ObserveUnknownOutcome();
+  else if(!ReferenceEquals(previous,default1267State.Display))
+  {
+   if(default1267State.Display is{} reply)default1267VerifiedStatus.ObserveReply(reply);
+   else default1267VerifiedStatus.InvalidateSnapshot();
+  }
+  else if(ledgerRefresh)default1267VerifiedStatus.InvalidateSnapshot();
   RefreshDefault1267(); // A successful reply does not itself Close or replay an action.
  }
  private void RefreshDefault1267()
  {
   if(gracefulExitStarted)return;
   default1267State.Expire();
+  if(default1267State.OutcomeUnknown)default1267VerifiedStatus.ObserveUnknownOutcome();
   if(default1267State.IsOpen&&default1267Target is{} target&&!Default1267Contact(target))CloseDefault1267();
-  default1267View?.Refresh();if(default1267State.TakeNotice() is{} notice)status.Text=notice;
+  default1267View?.Refresh();default1267VerifiedStatusView?.Refresh();if(default1267State.TakeNotice() is{} notice)status.Text=notice;
  }
  private void CloseDefault1267()
  {if(gracefulExitStarted)return;default1267State.Close();default1267Target=null;default1267View?.Refresh();}
  private void ClearDefault1267World()
- {if(gracefulExitStarted)return;default1267State.ClearWorldScope();default1267Target=null;default1267View?.Refresh();}
+ {if(gracefulExitStarted)return;default1267State.ClearWorldScope();default1267VerifiedStatus.ClearWorldScope();default1267Target=null;default1267View?.Refresh();default1267VerifiedStatusView?.Refresh();}
  private void RetireDefault1267Session()
- {if(gracefulExitStarted)return;default1267State.Retire();admittedDefault1267=null;default1267Target=null;default1267View?.Refresh();}
+ {if(gracefulExitStarted)return;default1267State.Retire();default1267VerifiedStatus.Retire();admittedDefault1267=null;default1267Target=null;default1267View?.Refresh();default1267VerifiedStatusView?.Refresh();}
 }
