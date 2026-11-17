@@ -18,9 +18,10 @@ the test directory and character beneath that path.
 
 ## Coverage
 
-The run performs 36 assertions against real TCP framing, directory
-authentication, selection, gameplay Host join, roster acknowledgements, and
-current source identities. It checks:
+The run performs 106 assertions using three independent fresh schema22
+characters over real loopback TCP. It exercises directory authentication,
+selection, gameplay Host joins, roster acknowledgements, and current source
+identities at each durable task phase across a cold directory/Host reopen:
 
 - level 1 cannot accept 1267 at its publisher and leaves the task root unchanged;
 - normal task 1207 grants the currently configured 70 XP, then the Host's
@@ -31,8 +32,13 @@ current source identities. It checks:
   advances the task without awarding experience;
 - only the verifier can issue the explicit Submit capability; Submit creates one
   receipt, and replay or a second Submit does not change the committed root;
-- after directory/Host cold reopen, the completed task is read-only, a further
-  Submit is rejected, and the persisted root and receipt remain unchanged.
+- Active, Ready, and Completed phases remain readable after cold reopen while
+  their Host scopes are read-only;
+- the pre-reconnect Accept or Submit capability cannot mutate the cold root, a
+  new Submit is rejected, and task phase, progress, XP, and receipt count match
+  the checkpoint; rejected requests leave the post-reconnect root revision/hash
+  unchanged;
+- the Completed phase still has exactly one persisted 1267 receipt after reopen.
 
 The 650 experience behavior is the current deterministic NEW policy
 `NEW-guide1267-deterministic650-once-v1-not-original-chance`. The source packet
@@ -42,4 +48,5 @@ not claim them.
 
 This is a Host/TCP test, not client UI or in-game acceptance. Cold reopen is
 verified only as durable read-only recovery; resuming the task after cold reopen
-is not supported by the current Host session.
+is not supported by the current Host session. The test does not enable or
+implement owner rebinding.

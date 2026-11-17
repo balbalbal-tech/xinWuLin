@@ -10,9 +10,15 @@ using XinWuLin.All31ManualLevel.Persistence;
 static class Program
 {
     static int checks;
-    static long completedRevision;
-    static string completedHash = "";
-    static string completedReceipt = "";
+    static string checkpointPhase = "";
+    static int checkpointProgress;
+    static long checkpointExperience;
+    static string checkpointReceipt = "";
+    static string checkpointOperation = "";
+    static long checkpointEntity;
+    static string checkpointToken = "";
+    static long checkpointRevision;
+    static string checkpointHash = "";
     static long coldRevision;
     static string coldHash = "";
     static void Check(bool ok, string label)
@@ -58,46 +64,61 @@ static class Program
         var travel = new NewConfiguredWorldTravel(catalog, portals, true);
         var factory = new NewDefault1267CharacterWorldRootFactory(catalog, 1, policyFile, registryFile,
             population.IdentitySha256, startup.NpcSource.IdentitySha256, startup, selector);
-        string root = Path.Combine(fresh, "directory");
-        string credential = Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
-        var directory = NewOrdinaryCharacterDirectory.CreateFresh(root, factory, credential);
-        using var suite = new CancellationTokenSource(TimeSpan.FromMinutes(8));
-        await RunWorld(directory, root, credential, factory, catalog, population, travel, startup,
-            policyFile, registry, reviewed, suite.Token, create: true, cold: false);
-        directory.Dispose();
-
-        // Reopen the actual directory/store after the completed Host process exits.
-        using var coldDirectory = NewOrdinaryCharacterDirectory.Open(root, factory);
-        await RunWorld(coldDirectory, root, credential, factory, catalog, population, travel, startup,
-            policyFile, registry, reviewed, suite.Token, create: false, cold: true);
-        var creation = factory.CreatePolicy("1267 TCP Career3", 3);
-        string characterRoot = Directory.GetDirectories(Path.Combine(root, "characters")).Single();
-        using (var coldStore = FreshCombatQuestStore.OpenDefault1267Fresh(Path.Combine(characterRoot, "aggregate"),
-            XinWuLin.NewQuest1201.PinnedPolicy.Load(File.ReadAllBytes(policyFile)), registry,
-            startup.GuideBinding!.Deployment, reviewed.Deployment, creation))
+        using var suite = new CancellationTokenSource(TimeSpan.FromMinutes(20));
+        foreach (string phase in new[] { "Active", "Ready", "Completed" })
         {
+            checkpointPhase = phase;
+            checkpointProgress = phase == "Active" ? 0 : 1;
+            checkpointExperience = phase == "Completed" ? 720 : 70;
+            checkpointReceipt = "";
+            checkpointOperation = "";
+            checkpointEntity = 0;
+            checkpointToken = "";
+            checkpointRevision = 0;
+            checkpointHash = "";
+            coldRevision = 0;
+            coldHash = "";
+
+            string root = Path.Combine(fresh, "directory-" + phase.ToLowerInvariant());
+            string credential = Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
+            var directory = NewOrdinaryCharacterDirectory.CreateFresh(root, factory, credential);
+            await RunWorld(directory, credential, factory, catalog, population, travel, startup,
+                policyFile, registry, reviewed, suite.Token, create: true, cold: false, coldPhase: phase);
+            directory.Dispose();
+
+            // Reopen the actual directory/store at the selected committed task phase.
+            using (var coldDirectory = NewOrdinaryCharacterDirectory.Open(root, factory))
+                await RunWorld(coldDirectory, credential, factory, catalog, population, travel, startup,
+                    policyFile, registry, reviewed, suite.Token, create: false, cold: true, coldPhase: phase);
+
+            var creation = factory.CreatePolicy("1267 TCP Career3", 3);
+            string characterRoot = Directory.GetDirectories(Path.Combine(root, "characters")).Single();
+            using var coldStore = FreshCombatQuestStore.OpenDefault1267Fresh(Path.Combine(characterRoot, "aggregate"),
+                XinWuLin.NewQuest1201.PinnedPolicy.Load(File.ReadAllBytes(policyFile)), registry,
+                startup.GuideBinding!.Deployment, reviewed.Deployment, creation);
             var final = coldStore.Read();
             var state = final.ReviewedGuides1267!.Transactions.Last().Transaction.After;
             var task = state.Quests.Single(x => x.QuestId == 1267);
-            var reward = state.Rewards.Single(x => x.QuestId == 1267);
-            Check(reward.ReceiptId == completedReceipt && final.StoreRevision == coldRevision &&
-                final.AggregateSha256 == coldHash,
-                "cold Store bytes retain the exact post-reconnect read-only root and receipt");
-            Check(task.Phase == XinWuLin.GenericNewQuest.QuestPhase.Completed && state.TotalEarned == 650,
-                "cold Store reopen preserves completed task and NEW deterministic 650 policy result");
-            Check(reward.ReceiptId.Length == 64 && final.TotalExperience == 720,
-                "cold Store reopen preserves one durable reward receipt and total XP");
+            var rewards = state.Rewards.Where(x => x.QuestId == 1267).ToArray();
+            Check(final.StoreRevision == coldRevision && final.AggregateSha256 == coldHash,
+                phase + " cold Store reopen preserves exact root revision and hash");
+            Check(task.Phase.ToString() == phase && task.Progress == checkpointProgress &&
+                state.TotalEarned == (phase == "Completed" ? 650 : 0),
+                phase + " cold Store reopen preserves task progress and quest-earned XP");
+            Check(final.TotalExperience == checkpointExperience && rewards.Length == (phase == "Completed" ? 1 : 0) &&
+                (phase == "Completed" ? rewards[0].ReceiptId == checkpointReceipt : state.Rewards.IsEmpty),
+                phase + " cold Store reopen preserves XP and exact reward receipt count");
         }
         Console.WriteLine($"PASS TOTAL {checks} CURRENT_SOURCE_DEFAULT1267_REAL_HOST_TCP");
         return 0;
     }
 
-    static async Task RunWorld(NewOrdinaryCharacterDirectory directory, string root, string credential,
+    static async Task RunWorld(NewOrdinaryCharacterDirectory directory, string credential,
         NewDefault1267CharacterWorldRootFactory factory, NewConfiguredWorldCatalog catalog,
         NewConfiguredPopulationCatalog population, NewConfiguredWorldTravel travel,
         NewDefaultGenericQuestStartup startup, string policyFile,
         XinWuLin.All31SourceMonsters.All31Registry registry, NewGuide1267SourceBinding reviewed,
-        CancellationToken ct, bool create, bool cold)
+        CancellationToken ct, bool create, bool cold, string coldPhase)
     {
         using var serverStop = new CancellationTokenSource();
         int port = Port();
@@ -112,16 +133,24 @@ static class Program
                 Check(wire.DefaultScope?.State == "ReadOnly", "cold task-bearing Host rejoins read-only");
                 var source = reviewed.Require(1267).Verifier.Identity;
                 var snapshot = await wire.Default("Inspect", source.EntityId, ct);
-                Check(snapshot.Status == "Rejected" && snapshot.Phase == "Completed" &&
-                    snapshot.ReceiptId == completedReceipt,
-                    "cold Host exposes completed receipt only through a rejected read-only result");
+                Check(snapshot.Status == "Rejected" && snapshot.Phase == checkpointPhase &&
+                    snapshot.Progress == checkpointProgress && snapshot.TotalExperience == checkpointExperience &&
+                    snapshot.ReceiptId == checkpointReceipt,
+                    coldPhase + " cold Host exposes persisted task state only through a rejected read-only result");
                 coldRevision = snapshot.RootRevision;
                 coldHash = snapshot.RootSha256;
+                Check(coldRevision >= checkpointRevision && coldHash.Length == 64,
+                    coldPhase + " cold Host exposes a canonical post-reconnect root");
+                var replay = await wire.Default(checkpointOperation, checkpointEntity, ct, token: checkpointToken);
+                Check(replay.Status == "Rejected" && replay.Phase == checkpointPhase &&
+                    replay.RootRevision == coldRevision && replay.RootSha256 == coldHash &&
+                    replay.ReceiptId == checkpointReceipt,
+                    coldPhase + " cold Host rejects the pre-reconnect capability without mutation");
                 var reply = await wire.Default("BeginSubmit", source.EntityId, ct);
-                Check(reply.Status == "Rejected" && reply.Phase == "Completed" &&
+                Check(reply.Status == "Rejected" && reply.Phase == checkpointPhase &&
                     reply.RootRevision == coldRevision && reply.RootSha256 == coldHash &&
-                    reply.ReceiptId == completedReceipt,
-                    "cold Host rejects another Submit without changing committed root");
+                    reply.ReceiptId == checkpointReceipt,
+                    coldPhase + " cold Host refuses a new Submit without changing committed root");
                 return;
             }
 
@@ -202,6 +231,16 @@ static class Program
             Check(replayAccept.Status == "Rejected" && replayAccept.RootRevision == afterActive.RootRevision,
                 "consumed Accept capability replay rejected without a second commit");
 
+            if (coldPhase == "Active")
+            {
+                checkpointRevision = active.RootRevision;
+                checkpointHash = active.RootSha256;
+                checkpointOperation = "ExecuteAccept";
+                checkpointEntity = task.Publisher.Identity.EntityId;
+                checkpointToken = pageReply.CapabilityToken;
+                return;
+            }
+
             var target = task.Quest.Guide!;
             await wire.Move(target.X, target.Z, ct);
             await wire.Move(task.Publisher.X, task.Publisher.Z, ct);
@@ -213,14 +252,26 @@ static class Program
             var submit = await wire.Default("BeginSubmit", task.Verifier.Identity.EntityId, ct);
             Check(submit.Status == "Capability" && submit.Code == "explicit_submit_required",
                 "real verifier contact issues explicit Submit capability");
+            if (coldPhase == "Ready")
+            {
+                checkpointRevision = submit.RootRevision;
+                checkpointHash = submit.RootSha256;
+                checkpointOperation = "ExecuteSubmit";
+                checkpointEntity = task.Verifier.Identity.EntityId;
+                checkpointToken = submit.CapabilityToken;
+                return;
+            }
             var completed = await wire.Default("ExecuteSubmit", task.Verifier.Identity.EntityId, ct,
                 token: submit.CapabilityToken);
             Check(completed.Status == "Committed" && completed.Phase == "Completed" &&
                 completed.Progress == 1 && completed.TotalExperience == 720 && completed.ReceiptId.Length == 64,
                 "Submit commits one completion receipt under current NEW deterministic policy");
-            completedRevision = completed.RootRevision;
-            completedHash = completed.RootSha256;
-            completedReceipt = completed.ReceiptId;
+            checkpointRevision = completed.RootRevision;
+            checkpointHash = completed.RootSha256;
+            checkpointReceipt = completed.ReceiptId;
+            checkpointOperation = "ExecuteSubmit";
+            checkpointEntity = task.Verifier.Identity.EntityId;
+            checkpointToken = submit.CapabilityToken;
             var oldSubmit = await wire.Default("ExecuteSubmit", task.Verifier.Identity.EntityId, ct,
                 token: submit.CapabilityToken);
             Check(oldSubmit.Status == "Rejected" && oldSubmit.ReceiptId == completed.ReceiptId &&
@@ -403,8 +454,8 @@ static class Program
             var scope = DefaultScope!; long id = ++guideId;
             pendingGuideId = id;
             var n = scope.Negotiation;
-            long rootRevision = scope.RootRevision ?? completedRevision;
-            string rootHash = scope.RootSha256 ?? completedHash;
+            long rootRevision = scope.RootRevision ?? checkpointRevision;
+            string rootHash = scope.RootSha256 ?? checkpointHash;
             var request = new NewDefault1267Request(1, n.Mode, 1267, n.ManifestIdentity, n.BindingIdentity,
                 n.CharacterId, n.ConnectionGeneration, n.MapEpoch, id, rootRevision,
                 rootHash, op, entity, token, pageIndex);
