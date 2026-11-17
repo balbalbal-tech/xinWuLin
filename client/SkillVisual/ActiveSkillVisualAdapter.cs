@@ -14,7 +14,7 @@ public sealed record ActiveSkillVisualEvent(SkillVisualFence Fence, string CastI
 
 /// <summary>NEW bounded GS35/Unity11069 and ordinary GS36/Unity11070 compatibility adapter. It never
 /// calculates damage, HP or cast timing. Damage and death require their own server events.
-/// Child Chant is not replayed. Root-effect reuse on a confirmed child hit is a temporary configurable fallback, not an original child binding.</summary>
+/// Child actions have no verified binding. Root action/effect reuse for dispatched/hit child stages is temporary and configurable.</summary>
 public partial class ActiveSkillVisualAdapter : Node
 {
     public const string Contract = "new-gs35-l1-primary-type1-fetter-host-v1";
@@ -56,6 +56,7 @@ public partial class ActiveSkillVisualAdapter : Node
     public int AcceptedEventCount => _events.Count;
     public bool AutomaticAdvance { get; set; } = true;
     public bool ReuseRootImpactForConfirmedChildStage { get; set; } = true;
+    public bool ReplayRootActionForDispatchedChildStage { get; set; } = true;
     public LuohanImpactPlacement ImpactPlacement { get; set; } = LuohanImpactPlacement.Raw;
     public int ActiveVisualCount => (_visual?.ActiveCount ?? 0)+(_jiayeVisual?.ActiveCount ?? 0);
 
@@ -170,7 +171,7 @@ public partial class ActiveSkillVisualAdapter : Node
             cast.LastEvent = message.EventId;
         }
         _events.Add(message.EventId);
-        Diagnostic = message.Phase == ActiveSkillVisualPhase.LogicalStage ? $"{message.StageSkillId} logical stage; child original binding absent, temporary root effect waits for confirmed hit" : message.Phase.ToString();
+        Diagnostic = message.Phase == ActiveSkillVisualPhase.LogicalStage ? $"{message.StageSkillId} logical stage; child original binding absent, optional root motion replayed" : message.Phase.ToString();
         return true;
     }
     private bool ApplyReceipt(Cast cast, ActiveSkillVisualEvent message, bool play)
@@ -195,7 +196,20 @@ public partial class ActiveSkillVisualAdapter : Node
         if (message.Phase == ActiveSkillVisualPhase.LogicalStage)
         {
             if (cast.ChildStage != 0 || cast.AwaitingHurt || cast.LastSlot == 0) return Reject("duplicate_or_out_of_order_child_stage");
-            cast.ChildStage = message.StageSkillId; if (play) LogicalStageCount++; return true;
+            cast.ChildStage = message.StageSkillId;
+            if(play)
+            {
+                LogicalStageCount++;
+                if(OrdinaryChildActionRule.ReplayRootAction(ReplayRootActionForDispatchedChildStage,message.CompatibilityContract,
+                    cast.Start.GsSkillId,message.StageSkillId,cast.ChildStage))
+                {
+                    bool replayed=cast.Start.GsSkillId==36
+                        ?_jiayeVisual!.PlayChant(_fence,cast.LocalOrdinal,message.EventId,cast.Caster)
+                        :_visual!.PlayChant(_fence,cast.LocalOrdinal,message.EventId,cast.Caster);
+                    if(!replayed)return Reject(cast.Start.GsSkillId==36?_jiayeVisual!.Diagnostic:_visual!.Diagnostic);
+                }
+            }
+            return true;
         }
         if (whole && message.StageSkillId != cast.Start.GsSkillId && cast.ChildStage != message.StageSkillId) return Reject("child_event_without_matching_dispatch");
         if (whole && message.StageSkillId == cast.Start.GsSkillId && cast.ChildStage != 0) return Reject("main_event_after_child_dispatch");

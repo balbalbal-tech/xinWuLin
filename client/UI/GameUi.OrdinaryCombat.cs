@@ -117,7 +117,7 @@ public partial class GameUi
                 SpriteIn(row,"$skillIcon",SourceIcons.Get("UI_Skill:luo_han_quan"));
                 if(FirstButton(row)is {} b)
                 {
-                    b.Name="OrdinaryCombatOwned35";b.Disabled=false;b.TooltipText="服务器已学习 GS35 · 原客户端11069 · 原图标30089\nNEW学习适配；临时：177/178确认命中复用主招特效/声音，独立子招特效未绑定";
+                    b.Name="OrdinaryCombatOwned35";b.Disabled=false;b.TooltipText="服务器已学习 GS35 · 原客户端11069 · 原图标30089\n临时：177/178派发时重播主招动作，确认命中复用主招特效/声音；独立子招资源未绑定";
                     if(!b.HasMeta("ordinary_bound")){b.SetMeta("ordinary_bound",true);b.Pressed+=()=>{_ordinaryDetailSkill=35;RenderOrdinarySkillDetail(p,page);};}
                 }
             }
@@ -129,7 +129,7 @@ public partial class GameUi
             var cell=p.GridCell(extraGrid);secondRow.Position=template.Position+new Vector2(0,cell.Y);
             TextIn(secondRow,"$skillName",$"迦叶腿 · {_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1}级");TextIn(secondRow,"$skillInfo","NEW第二课 · 已保存\n点击查看，原技能栏施放");
             SpriteIn(secondRow,"$skillIcon",SourceIcons.Get("UI_Skill:jia_ye_tui"));
-            if(FirstButton(secondRow) is {} button){button.Name="OrdinaryCombatOwned36";button.Disabled=false;button.Pressed+=()=>{_ordinaryDetailSkill=36;RenderOrdinarySkillDetail(p,page);};button.TooltipText="GS36 · 原客户端11070 · 原图标30098\nNEW免费第二课；临时：179/180确认命中复用主招特效/声音，独立子招特效未绑定";}
+            if(FirstButton(secondRow) is {} button){button.Name="OrdinaryCombatOwned36";button.Disabled=false;button.Pressed+=()=>{_ordinaryDetailSkill=36;RenderOrdinarySkillDetail(p,page);};button.TooltipText="GS36 · 原客户端11070 · 原图标30098\nNEW免费第二课；临时：179/180派发时重播主招动作、命中复用主招效果；独立子招资源未绑定";}
         }
         if(_ordinaryDetailSkill==36&&!OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36))_ordinaryDetailSkill=35;
         RenderOrdinarySkillDetail(p,page);
@@ -141,12 +141,12 @@ public partial class GameUi
         {
             TextIn(page,"$SpellName","迦叶腿");TextIn(page,"$SpellUseLevel",$"{_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1}级 · 已学习");
             TextIn(page,"$SpellDesc","NEW免费第二课\n选中目标后，点击迦叶腿图标。");
-            TextIn(page,"$SpellDetail","男性体型1 · 原腿法动作\n36主段：原受击效果与音效\nNEW临时：179/180确认命中复用主段效果/音效\n独立子招特效未绑定；共用怒气和冷却\n每次消耗1，学习不补充怒气");
+            TextIn(page,"$SpellDetail","男性体型1 · 原腿法动作\n36主段：原受击效果与音效\nNEW临时：179/180派发时重播主招动作，确认命中复用主段效果/音效\n独立子招资源未绑定；共用怒气和冷却\n每次消耗1，学习不补充怒气");
             ReflowOrdinarySkillDetails(p,page);return;
         }
         TextIn(page,"$SpellName","罗汉拳");TextIn(page,"$SpellUseLevel",$"{_ordinaryCombatUi?.Upgrade35?.CurrentLevel??1}级 · 已学习");
         TextIn(page,"$SpellDesc","NEW本地教学\n选中目标后，点击技能栏施放。");
-        TextIn(page,"$SpellDetail","男性体型1 · 原动作\n35主段：原动作与受击效果\nNEW临时：177/178确认命中复用主段效果/音效\n独立子技能特效未绑定\nNEW练习怒气：每次消耗1；练习怒气不会自动补充");
+        TextIn(page,"$SpellDetail","男性体型1 · 原动作\n35主段：原动作与受击效果\nNEW临时：177/178派发时重播主招动作，确认命中复用主段效果/音效\n独立子招资源未绑定\nNEW练习怒气：每次消耗1；练习怒气不会自动补充");
         ReflowOrdinarySkillDetails(p,page);
     }
     private static void ReflowOrdinarySkillDetails(SourcePrefabView panel,Control page)
@@ -216,7 +216,7 @@ public partial class GameUi
         string capacity=OrdinaryCastCapacityText(state);
         OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳{state.SkillLevel}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice+"\n"+capacity;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
-        slot.Visible=_ordinarySkillOwned;if(!Current())return;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n临时规则：177/178确认命中复用主招特效/声音；独立子招特效未绑定";if(!Current())return;
+        slot.Visible=_ordinarySkillOwned;if(!Current())return;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n临时规则：177/178派发时重播主招动作，命中复用主招效果；独立子招资源未绑定";if(!Current())return;
         TextIn(slot,"$level",(state?.SkillLevel??1).ToString());if(!Current())return;TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");if(!Current())return;
         var castProgress35=CurrentOrdinaryHudCast(35);
         VisibleIn(slot,"$SpellCD",remaining>0||castProgress35 is not null);if(!Current())return;
@@ -238,7 +238,7 @@ public partial class GameUi
             bool owned=OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36);
             bool available=_ordinaryJiayeCanCast;
             string detail=(state is null?"等待战斗状态同步":$"迦叶腿{_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+jiayeNotice+"\n"+capacity;
-            jiaye.Visible=owned;if(!Current())return;jiaye.TooltipText=detail+"\nNEW第二课 · 选中目标后按2或点击图标\n与罗汉拳共用怒气、施放状态及冷却\n临时规则：179/180确认命中复用主招特效/声音；独立子招特效未绑定";if(!Current())return;
+            jiaye.Visible=owned;if(!Current())return;jiaye.TooltipText=detail+"\nNEW第二课 · 选中目标后按2或点击图标\n与罗汉拳共用怒气、施放状态及冷却\n临时规则：179/180派发时重播主招动作，命中复用主招效果；独立子招资源未绑定";if(!Current())return;
             var castProgress36=CurrentOrdinaryHudCast(36);
             TextIn(jiaye,"$level",(_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1).ToString());if(!Current())return;TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");if(!Current())return;VisibleIn(jiaye,"$SpellCD",remaining>0||castProgress36 is not null);if(!Current())return;
             if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=castProgress36 is{} active?active.Fraction:_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;if(!Current())return;mask.QueueRedraw();if(!Current())return;}
