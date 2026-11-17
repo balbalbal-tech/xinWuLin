@@ -6,7 +6,7 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 internal sealed record NewPreparedStrikeHostFrame(object ConnectionOwner,bool ConnectionActive,bool RosterAcknowledged,bool MovementPending);
 public sealed partial class NewConfiguredManualLevelCombatSession
 {
- private sealed record PreparedStrikePending(NewPreparedStrikeStart Request,NewConfiguredWorldPosition Position,long Due);
+ private sealed record PreparedStrikePending(NewPreparedStrikeStart Request,NewConfiguredWorldPosition Position,long Due,OrdinaryTargetWatch? TargetWatch);
  private Func<NewPreparedStrikeHostFrame>? preparedReadHost;
  private object? preparedConnection;
  private AggregateLease? preparedLease;
@@ -68,12 +68,19 @@ public sealed partial class NewConfiguredManualLevelCombatSession
   }
   finally{preparedObserving=false;}
  }
- private bool PreparedTarget(NewConfiguredAll31Attack request,out string reason)
+ private bool PreparedTarget(NewConfiguredAll31Attack request,OrdinaryTargetWatch? targetWatch,out string reason)
  {
   reason="target";var target=core.Snapshot().Targets.SingleOrDefault(t=>t.Identity.EntityId==request.EntityId);
   if(target is null||target.Hp<=0||target.Generation!=request.Generation||target.Revision!=request.TargetRevision)return false;
   var root=save.Aggregate.Read();
-  if(root.OrdinaryPoses is{} poses&&(request.RuntimePoseRevision is not>0||request.RuntimePoseRevision!=poses.PoseRevision)){reason="target_pose";return false;}
+  if(root.OrdinaryPoses is{} poses)
+  {
+   if(request.RuntimePoseRevision is not>0){reason="target_pose";return false;}
+   if(targetWatch is null)
+   {if(request.RuntimePoseRevision!=poses.PoseRevision){reason="target_pose";return false;}}
+   else if(save.OwnerLease is not{} lease||!save.Aggregate.IsOrdinaryTargetWatchCurrent(targetWatch,lease,TalkFamilyOwnedJournal,root))
+   {reason="target_pose";return false;}
+  }
   return true;
  }
  private NewPreparedStrikeState? PreparedState(long now)
@@ -88,9 +95,9 @@ public sealed partial class NewConfiguredManualLevelCombatSession
  private NewPreparedStrikeReply PreparedReject(string code,long now=0)=>new(false,"Rejected:"+code,PreparedState(now));
  private NewPreparedStrikeState FinishPrepared(string phase,string code,NewConfiguredAll31AttackResult? result=null)
  {
-  var r=preparedPending?.Request??preparedLastRequest??throw new InvalidOperationException("prepared_terminal_without_request");
+  var pending=preparedPending;var r=pending?.Request??preparedLastRequest??throw new InvalidOperationException("prepared_terminal_without_request");
   preparedTerminal=new(1,NewConfiguredPreparedStrikeProtocol.Mode,NewConfiguredPreparedStrikeProtocol.Slot,r.Scope,r.PreparationSequence,r.Attack.RequestSequence,phase,code,0,result);
-  preparedPending=null;return preparedTerminal;
+  preparedPending=null;if(pending?.TargetWatch is{} watch)save.Aggregate.ReleaseOrdinaryTargetWatch(watch);return preparedTerminal;
  }
  internal NewPreparedStrikeReply StartPreparedStrike(NewPreparedStrikeStart request)
  {
@@ -108,9 +115,22 @@ public sealed partial class NewConfiguredManualLevelCombatSession
    if(preparedPending is not null)return PreparedReject("busy",now);
    if(!PreparedOwner(out var p,out var reason))return PreparedReject(reason,now);
    if(request.Attack.WorldRevision!=p.Revision||request.Attack.RequestSequence<=lastRequest)return PreparedReject("attack_scope_or_sequence",now);
-   if(!PreparedTarget(request.Attack,out reason))return PreparedReject(reason,now);
+   if(!PreparedTarget(request.Attack,null,out reason))return PreparedReject(reason,now);
+   long due=checked(now+NewConfiguredPreparedStrikeProtocol.PreparationMilliseconds);
+   OrdinaryTargetWatch? targetWatch=null;
+   var targetRoot=save.Aggregate.Read();
+   if(save.Aggregate.StorageSchemaVersion==14&&targetRoot.OrdinaryPoses is not null)
+   {
+    try
+    {
+     var lease=save.OwnerLease??throw new InvalidOperationException("prepared_strike_watch_owner_required");
+     targetWatch=save.Aggregate.CaptureOrdinaryTargetWatch(lease,TalkFamilyOwnedJournal,targetRoot,request.Attack.EntityId,request.Attack.Generation,
+      request.Attack.TargetRevision,request.Attack.RuntimePoseRevision!.Value);
+    }
+    catch(XinWuLin.NewQuest1201.Persistence.QuestStoreConflictException){return PreparedReject("target_pose",now);}
+   }
    preparedSequence=request.PreparationSequence;preparedLastRequest=request;preparedTerminal=null;
-   preparedPending=new(request,p,checked(now+NewConfiguredPreparedStrikeProtocol.PreparationMilliseconds));
+   preparedPending=new(request,p,due,targetWatch);
    return new(true,"Preparing",PreparedState(now));
   }
  }
@@ -152,7 +172,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession
    if(preparedOutcomeUnknown||IsFaulted){preparedOutcomeUnknown=true;return FinishPrepared("OutcomeUnknown","OutcomeUnknown:owner_fault");}
    if(!PreparedNow(out long now)){RetirePreparedStrike("clock");return preparedTerminal;}
    if(!PreparedOwner(out var p,out var reason)||p!=pending.Position)return FinishPrepared("Cancelled","Cancelled:"+(reason=="owner"&&p!=pending.Position?"position":reason));
-   if(!PreparedTarget(pending.Request.Attack,out reason))return FinishPrepared("Cancelled","Cancelled:"+reason);
+   if(!PreparedTarget(pending.Request.Attack,pending.TargetWatch,out reason))return FinishPrepared("Cancelled","Cancelled:"+reason);
    if(now<pending.Due)return PreparedState(now);
    preparedSettling=true;
     // Private existing owned path, not a global bypass flag. Public Attack stays blocked throughout callbacks.
