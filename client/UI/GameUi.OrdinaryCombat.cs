@@ -21,6 +21,10 @@ public partial class GameUi
     private OrdinaryCombatState? _ordinaryCombatUi;
     private bool _ordinarySkillOwned,_ordinarySkillCanCast,_ordinaryJiayeCanCast;
     private long _ordinaryCooldownSequence,_ordinaryCooldownDuration;
+    private ActiveSkillState? _ordinaryHudCastState;
+    private string _ordinaryHudCastId="";
+    private long _ordinaryHudCastServerBase;
+    private ulong _ordinaryHudCastLocalBase;
     public bool OrdinarySkillsOpen=>_section=="ordinary-skills"&&(WantedEnvelopeProbeOnly||_modal.Visible);
     internal bool OrdinaryCombatCastEnabled=>_ordinarySkillOwned&&_ordinarySkillCanCast;
     internal string OrdinaryCombatText{get;private set;}="";
@@ -199,6 +203,7 @@ public partial class GameUi
             (heldSlot is null||GodotObject.IsInstanceValid(heldSlot)&&!heldSlot.IsQueuedForDeletion())&&(heldJiaye is null||GodotObject.IsInstanceValid(heldJiaye)&&!heldJiaye.IsQueuedForDeletion())&&
             !CombatTestSkillHudOwnsSlots&&(current?.Invoke()??true);
         if(!Current())return;
+        ObserveOrdinaryHudCast(state);
         _ordinarySkillCanCast=canCast&&selected&&_ordinarySkillOwned&&state is not null&&ActiveSkillEnvelope.Owns(state,35);
         _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
@@ -213,7 +218,8 @@ public partial class GameUi
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
         slot.Visible=_ordinarySkillOwned;if(!Current())return;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标或按1\n177/178子特效未恢复";if(!Current())return;
         TextIn(slot,"$level",(state?.SkillLevel??1).ToString());if(!Current())return;TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");if(!Current())return;
-        VisibleIn(slot,"$SpellCD",remaining>0);if(!Current())return;
+        var castProgress35=CurrentOrdinaryHudCast(35);
+        VisibleIn(slot,"$SpellCD",remaining>0||castProgress35 is not null);if(!Current())return;
         if(state is not null)
         {
             if(_ordinaryCooldownSequence!=state.NextCastSequence){_ordinaryCooldownSequence=state.NextCastSequence;_ordinaryCooldownDuration=0;}
@@ -221,7 +227,9 @@ public partial class GameUi
             _ordinaryCooldownDuration=Math.Max(_ordinaryCooldownDuration,Math.Max(remaining,state.CooldownUntilMs-start));
         }
         if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$SpellCD") is {} cd)
-        {cd.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;if(!Current())return;cd.QueueRedraw();if(!Current())return;}
+        {cd.Fill=castProgress35 is{} active?active.Fraction:_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;if(!Current())return;cd.QueueRedraw();if(!Current())return;}
+        if(castProgress35 is{} cast35)
+        {TextIn(slot,"$CDTime",cast35.Label);if(!Current())return;slot.TooltipText+="\n施放进度按服务器时限估算；命中结果以服务器回执为准";}
         foreach(var button in _ordinarySkillButtons.ToArray()){if(!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinarySkillButtons.Contains(button))return;button.Disabled=!_ordinarySkillCanCast;if(!Current()||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinarySkillButtons.Contains(button))return;button.TooltipText=slot.TooltipText;if(!Current())return;}
         if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon") is {} icon)icon.Modulate=_ordinarySkillCanCast?Colors.White:new Color(.45f,.45f,.45f,1);
         if(!Current())return;
@@ -231,10 +239,47 @@ public partial class GameUi
             bool available=_ordinaryJiayeCanCast;
             string detail=(state is null?"等待战斗状态同步":$"迦叶腿{_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+jiayeNotice+"\n"+capacity;
             jiaye.Visible=owned;if(!Current())return;jiaye.TooltipText=detail+"\nNEW第二课 · 选中目标后按2或点击图标\n与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";if(!Current())return;
-            TextIn(jiaye,"$level",(_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1).ToString());if(!Current())return;TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");if(!Current())return;VisibleIn(jiaye,"$SpellCD",remaining>0);if(!Current())return;
-            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;if(!Current())return;mask.QueueRedraw();if(!Current())return;}
+            var castProgress36=CurrentOrdinaryHudCast(36);
+            TextIn(jiaye,"$level",(_ordinaryCombatUi?.Upgrade36?.CurrentLevel??1).ToString());if(!Current())return;TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");if(!Current())return;VisibleIn(jiaye,"$SpellCD",remaining>0||castProgress36 is not null);if(!Current())return;
+            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=castProgress36 is{} active?active.Fraction:_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;if(!Current())return;mask.QueueRedraw();if(!Current())return;}
+            if(castProgress36 is{} cast36)
+            {TextIn(jiaye,"$CDTime",cast36.Label);if(!Current())return;jiaye.TooltipText+="\n施放进度按服务器时限估算；命中结果以服务器回执为准";}
             foreach(var button in _ordinaryJiayeButtons.ToArray()){if(!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinaryJiayeButtons.Contains(button))return;button.Disabled=!available;if(!Current()||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion()||!_ordinaryJiayeButtons.Contains(button))return;button.TooltipText=jiaye.TooltipText;if(!Current())return;}
             if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$Icon") is {} picture)picture.Modulate=available?Colors.White:new Color(.45f,.45f,.45f,1);
+        }
+    }
+    private void ObserveOrdinaryHudCast(ActiveSkillState? state)
+    {
+        if(state is null||state.PendingCastId.Length==0||state.PendingImpactAtMs<=0)
+        {_ordinaryHudCastState=null;_ordinaryHudCastId="";_ordinaryHudCastServerBase=0;_ordinaryHudCastLocalBase=0;return;}
+        ulong local=Time.GetTicksMsec();
+        if(_ordinaryHudCastId!=state.PendingCastId||state.ServerTimeMs<_ordinaryHudCastServerBase)
+        {_ordinaryHudCastId=state.PendingCastId;_ordinaryHudCastServerBase=state.ServerTimeMs;_ordinaryHudCastLocalBase=local;}
+        else if(state.ServerTimeMs>_ordinaryHudCastServerBase)
+        {_ordinaryHudCastServerBase=state.ServerTimeMs;_ordinaryHudCastLocalBase=local;}
+        _ordinaryHudCastState=state;
+    }
+    private SkillCastHudProgress? CurrentOrdinaryHudCast(int skillId)
+    {
+        if(_ordinaryHudCastState is not{} state||_ordinaryHudCastId.Length==0)return null;
+        ulong local=Time.GetTicksMsec();ulong elapsed=local>=_ordinaryHudCastLocalBase?local-_ordinaryHudCastLocalBase:0;
+        long estimated=checked(_ordinaryHudCastServerBase+(long)Math.Min(elapsed,(ulong)long.MaxValue));
+        return SkillCastHudProgress.TryCreate(state,estimated,out var progress)&&progress.SkillId==skillId?progress:null;
+    }
+    private void UpdateOrdinarySkillCastHudProgress()
+    {
+        if(_ordinaryHudCastState is null||!_ordinarySkillOwned)return;
+        var progress35=CurrentOrdinaryHudCast(35);
+        if(progress35 is{} p35&&_ordinarySkillSlot is{} slot&&GodotObject.IsInstanceValid(slot)&&!slot.IsQueuedForDeletion())
+        {
+            TextIn(slot,"$CDTime",p35.Label);
+            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$SpellCD") is{} image){image.Fill=p35.Fraction;image.QueueRedraw();}
+        }
+        var progress36=CurrentOrdinaryHudCast(36);
+        if(progress36 is{} p36&&_ordinaryJiayeSlot is{} jiaye&&GodotObject.IsInstanceValid(jiaye)&&!jiaye.IsQueuedForDeletion())
+        {
+            TextIn(jiaye,"$CDTime",p36.Label);
+            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is{} image){image.Fill=p36.Fraction;image.QueueRedraw();}
         }
     }
     public void ShowOrdinaryCombatLesson(StarterStoryMenu menu,OrdinaryCombatState? state,bool busy,string notice,int lessonSkillId=35)

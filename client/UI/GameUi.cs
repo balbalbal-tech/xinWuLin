@@ -38,6 +38,7 @@ public partial class GameUi : Control
         _sinceSnapshot+=delta;
         if(_noticeTime>0){_noticeTime-=delta;if(_noticeTime<=0&&(Page is "world" or "adventure")){if(_status!=null&&GodotObject.IsInstanceValid(_status))_status.Text="";if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;}}
         if(Page=="world"){UpdateSkillButtons();UpdateNativeBasicCooldownHint();}
+        if(Page=="adventure")UpdateOrdinarySkillCastHudProgress();
     }
     private void Background(float darkness=.18f)
     {
