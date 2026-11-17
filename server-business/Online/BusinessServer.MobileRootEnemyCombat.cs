@@ -34,10 +34,13 @@ public sealed partial class BusinessServer
     {
         ApplyRootEnemyFetter(peer,scope,cast,root,ordinal,hit);
         ApplyRootEnemyControl(peer,scope,cast,root,ordinal,hit);
+        // Wuchang 28 owns a two-hit root. Do not let a new chase mutate the
+        // exact target presentation between its primary and child receipt.
+        if(MobileWuchangKnockbackEnabled&&MobileBladeRootCombatPolicy.WuchangKnockbackWorldEnabled(_store.State)&&root.SourceSkillId==28&&root.FollowupImpact is null)return;
         if(!peer.BladeRootEnemyCombatAccepted||cast.Target.Subject.SourceNpcId!=MobileBladeEnemyCombatContract.NpcUid||hit.Damage<=0||hit.HpAfter<=0||
             MobileBladeRootCombatPolicy.FirstPositiveBefore(root,ordinal)||root.Sequence<=_mobileRootEnemyObservedThrough.GetValueOrDefault(scope.Character))return;
         _mobileRootEnemyObservedThrough[scope.Character]=root.Sequence; // Rejected causes are consumed; never backfill.
-        if(_mobileRootEnemyEngagement is not null||!RootEnemyOwner(peer,out var current)||!ReferenceEquals(current,scope)||
+        if(_mobileWuchangKnockbackOwner is not null||_mobileRootEnemyEngagement is not null||!RootEnemyOwner(peer,out var current)||!ReferenceEquals(current,scope)||
             scope.PlayerConnection is not{} lease||KnownTumoTarget(scope,28732) is not{} actual||!ReferenceEquals(actual,cast.Target))return;
         CancelRootEnemyReturnHome(actual);
         _mobileRootEnemyEngagement=new(peer,scope,lease,actual,root.Sequence,ordinal,_time.GetTimestamp());
@@ -71,6 +74,7 @@ public sealed partial class BusinessServer
     private void CompleteMobileRootEnemyCombat()
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("root_enemy_gate");
+        if(_mobileWuchangKnockbackOwner is not null)return;
         if(_luohanFetterOwner is{} fetter)IsRootEnemyFettered(fetter.Npc);
         if(_rootEnemyControlOwner is{} control)IsRootEnemyControlPaused(control.Npc);
         if(!AllBusinessSaved||_unpublishedRecoveryRequired||_mobileRootEnemyEngagement is not{} held)return;

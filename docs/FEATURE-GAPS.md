@@ -36,7 +36,7 @@
 
 - [飞弹55的表值与接入边界](feature-gaps/wuying42-missile55-boundary-20261111/README.md)：五个技能表行都关联55；原子弹数、9×9范围值、五槽身份历史不能直接等同NEW三个ordinal、实际AOE或成功伤害账本。原玩家施放可达性与完整飞弹消费仍未验。
 
-- [无常刀28击退跟进](combat/wuchang28-knockback-followup.md)：GS只确认 `damage_knockback` 行中的Z=1；单位、方向与执行时点仍未知。当前NEW 0.5米提案仅做导航前置检查，不提交或排队实际位移，也没有持久化去重操作记录或Host/TCP击退验证。
+- [无常刀28击退跟进](combat/wuchang28-knockback-followup.md)：GS只确认 `damage_knockback` 行中的Z=1；单位、方向与执行时点仍未知。NEW schema65 profile 默认关闭，仅新鲜显式启动域用临时0.5米直线远离施法者规则；2026-11-17当前源码Host/TCP夹具157项通过，含实际NPC队列位移、回执去重、致死拒绝及冷恢复不重放。它不证明原版语义或Godot画面/游戏内验收。
 
 - [飞弹55后续追踪（2026-11-17）](feature-gaps/wuying42-missile55-followup-20261117/README.md)：补记42/188/189的原始MissileWaitTime 5/3/3及当前碰撞观察切片；不推导单位、55运行时碰撞开关或空DamageNumLimit默认值。82183项只验证观察式移动辅助函数，不是55/42 Host测试；没有足够闭合证据加入真实碰撞伤害。
 - [C8生产者与独立模板预算](feature-gaps/missile-c8-budget-producer-20261111/README.md)：后续已定位实际skill的selector70返回值写入C8，收窄上项冻结报告当时的C8未知边界；template+58是另一预算来源。原列名13B0FD7与表virtual48仍缺闭合证据，不能把调用参数−1或空DamageNumLimit当作实际结果，也不能据此给42填入C8值。

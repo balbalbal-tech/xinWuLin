@@ -1,4 +1,5 @@
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.MobileMetric;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.ActiveSkills;
 namespace Jianxia2.BusinessHost;
@@ -39,6 +40,7 @@ public sealed partial class BusinessServer
             !TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope))
             throw new InvalidOperationException("blade_root_impact_admission");
         var entry=cast.Target;var snap=entry.Creature.Capture();
+        var knockbackCaster=MobileWuchangKnockbackEnabled&&cast.Definition.SourceSkillId==28&&ordinal==2?scope.Registry.CaptureMetric(scope.Runtime!).State.Position:(MetricPoint?)null;
         var proof=entry.Creature.PrepareCombatHealth(cast.TargetCreation,snap.Revision);
         if(RootHealth(proof)!=MobileBladeRootCombatPolicy.HealthPolicy(_store.State)||
             root.TargetHealth!=(MobileBladeRootEnduranceEnabled?RootHealth(proof):null))
@@ -96,6 +98,7 @@ public sealed partial class BusinessServer
             MobileBladeRootCombatPolicy.StageFollowupImpact(next,scope.Character,
                 checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,
                 PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame);
+            if(knockbackCaster is MetricPoint caster)MobileWuchangKnockbackStorePolicy.StageFinal(next,scope.Character,root.Sequence,new(snap.Position.X,snap.Position.Z),caster,snap.Move.IsMoving,Now,checked(proof.Revision+(impact.Trace.Damage>0?1:0)));
             slowProof=StageOrdinaryLieyangSlow(next,scope.Character,entry,proof,impact,ordinal);
             return impact;
         },Validate);
@@ -121,6 +124,7 @@ public sealed partial class BusinessServer
         var hurt=new MobileUnitHurt(snap.Guid,scope.Hero,witness.AttackResult,witness.Damage,witness.HpAfter,cast.Stage.SpellId);
         SendMobile(peer,MobileWorldCodec.EncodeUnitHurt(hurt));
         PublishMobileBladeObserverImpact(peer,cast,witness,hurt);
+        if(knockbackCaster is not null&&committed.WuchangKnockback is not null)StartMobileWuchangKnockback(peer,scope,cast,committed);
         QueueMobileRootEnemyCombat(peer,scope,cast,committed,ordinal,witness);
     }
 }

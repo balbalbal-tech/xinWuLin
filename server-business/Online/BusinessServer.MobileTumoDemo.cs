@@ -41,6 +41,7 @@ public sealed partial class BusinessServer
     {
         if(o.EnableJingangSubSkillProfile&&(!(o.EnableBladeRootCombat||o.EnableBladeRootField||o.EnableBladeRootEndurance)||o.EnableRegisteredSkillTargets))throw new ArgumentException("sub_skill_profile_root_world_required");
         if(o.EnableTumoDemo)throw new ArgumentException(MobileBladeActionContract.LegacyReplacementError);
+        if(o.EnableWuchangKnockback&&(!o.EnableBladeRootEndurance||o.EnableQiongtuSurvivalCap))throw new ArgumentException("wuchang_knockback_requires_endurance_profile");
         if(new[]{o.EnableBladeActionDemo,o.EnableBladeRootCombat,o.EnableBladeRootField,o.EnableBladeRootEndurance}.Count(x=>x)>1)throw new ArgumentException("mobile_blade_action_profiles_mutually_exclusive");
         if(!o.EnableBladeActionDemo&&!o.EnableBladeRootCombat&&!o.EnableBladeRootField&&!o.EnableBladeRootEndurance)return;
         if(o.Audience!=MobileBootstrapAudience.GodotEquipmentCrossMapAdmission||o.MobileMapId!=25||
@@ -50,7 +51,7 @@ public sealed partial class BusinessServer
         // this independent action-demo capability.
         foreach(var p in typeof(MobileBootstrapOptions).GetProperties())
             if(p.PropertyType==typeof(bool)&&p.Name.StartsWith("Enable",StringComparison.Ordinal)&&
-                p.Name is not(nameof(MobileBootstrapOptions.EnableBladeActionDemo) or nameof(MobileBootstrapOptions.EnableBladeRootCombat) or nameof(MobileBootstrapOptions.EnableBladeRootField) or nameof(MobileBootstrapOptions.EnableBladeRootEndurance) or nameof(MobileBootstrapOptions.EnableQiongtuSurvivalCap) or nameof(MobileBootstrapOptions.EnableMultiCornerPath) or nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer) or nameof(MobileBootstrapOptions.EnableRegisteredSkillTargets) or nameof(MobileBootstrapOptions.EnableJingangSubSkillProfile))&&
+                p.Name is not(nameof(MobileBootstrapOptions.EnableBladeActionDemo) or nameof(MobileBootstrapOptions.EnableBladeRootCombat) or nameof(MobileBootstrapOptions.EnableBladeRootField) or nameof(MobileBootstrapOptions.EnableBladeRootEndurance) or nameof(MobileBootstrapOptions.EnableQiongtuSurvivalCap) or nameof(MobileBootstrapOptions.EnableWuchangKnockback) or nameof(MobileBootstrapOptions.EnableMultiCornerPath) or nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer) or nameof(MobileBootstrapOptions.EnableRegisteredSkillTargets) or nameof(MobileBootstrapOptions.EnableJingangSubSkillProfile))&&
                 p.GetValue(o) is true)throw new ArgumentException("mobile_tumo_demo_other_capability:"+p.Name);
     }
     private void InitializeMobileTumoDemo()

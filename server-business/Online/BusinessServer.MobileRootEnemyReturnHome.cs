@@ -54,6 +54,7 @@ public sealed partial class BusinessServer
     private void CompleteMobileRootEnemyReturnHome()
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("root_enemy_return_home_gate");
+        if(_mobileWuchangKnockbackOwner is not null)return;
         if(_mobileRootEnemyReturnHome is not{} held)return;
         if(!RootEnemyReturnHomeCurrent(held)){_mobileRootEnemyReturnHome=null;return;}
         if(!AllBusinessSaved||_unpublishedRecoveryRequired||_mobileRootEnemyEngagement is not null)
