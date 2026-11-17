@@ -11,7 +11,7 @@
 
 `MobileWuchangKnockbackProposal` introduces a pure proposal gate with an explicitly temporary `NEW` rule: a nonlethal primary Wuchang 28 impact pushes target UID 28732 0.5 m directly away from the caster. It rejects other map/target/skill/ordinal combinations, uncommitted, cancelled, lethal, zero-damage, moving, stale-generation/session/revision, non-finite, out-of-map, and blocked-segment proposals. A proposal can only be consumed against its exact captured target pose. It does not mutate runtime state or claim durable replay protection.
 
-The pure proposal harness covers 22 assertions. The complete BusinessHost project compiles with the new policy included. These checks validate the proposal gate only; they do not validate an actual Host/TCP knockback or client movement.
+The pure proposal harness covers 24 assertions. The complete BusinessHost project compiles with the new policy included. These checks validate the proposal gate only; they do not validate an actual Host/TCP knockback or client movement.
 
 ## Remaining integration boundary
 
