@@ -12,7 +12,7 @@ var rules=baseRules with
     MonsterAggroRange=0,
     MonsterAttackRange=0,
     SpawnSafeRadius=0,
-    Skills=baseRules.Skills.Select(s=>s.Id=="power"?s with{CastTimeMs=450,RequiresLineOfSight=false}:s).ToList(),
+    Skills=baseRules.Skills.Select(s=>s.Id=="power"?s with{CastTimeMs=450,InterruptOnMove=false,RequiresLineOfSight=false}:s).ToList(),
 };
 await using var fixture=new Fixture(rules);
 await fixture.Start();
@@ -68,4 +68,26 @@ Check.Error(fizzlePacket.Json<ActionResult>(),"target_generation_mismatch","serv
 var afterImpactWindow=await caster.Fresh(s=>s.ServerUnixMs>=castStart+1300,timeoutMs:4000);
 Check.Equal((uint)2,afterImpactWindow.Monsters.Single(m=>m.Id==firstLife.Id).Generation,"late cast does not hit a replacement target life");
 Check.Equal(firstLife.MaxHp,afterImpactWindow.Monsters.Single(m=>m.Id==firstLife.Id).Hp,"replacement target remains unharmed by stale pending cast");
+
+var cancelRules=rules with{Skills=rules.Skills.Select(s=>s.Id=="power"?s with{CastTimeMs=800,InterruptOnMove=true}:s).ToList()};
+await using var cancelFixture=new Fixture(cancelRules);
+await cancelFixture.Start();
+await using var canceller=await cancelFixture.Peer();
+await canceller.Register("windup_cancel_"+Guid.NewGuid().ToString("N")[..10]);
+uint cancelCharacter=await canceller.Create("WindupCancel");
+var cancelState=await canceller.Select(cancelCharacter);
+var cancelTarget=cancelState.Monsters.Single();
+long cancelStart=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+string cancelRequestId="windup-cancel-"+Guid.NewGuid().ToString("N");
+await FrameCodec.WriteJsonAsync(canceller.Stream,Op.Cast,new CastRequest{RequestId=cancelRequestId,SkillId="power",TargetId=cancelTarget.Id,TargetGeneration=cancelTarget.Generation});
+var cancelAccepted=await canceller.Wait(p=>p.Opcode==Op.Result&&p.Json<ActionResult>().RequestId==cancelRequestId);
+Check.Success(cancelAccepted.Json<ActionResult>(),"interruptible cast accepted");
+var cancelPending=await canceller.Fresh(s=>s.Players.Single(p=>p.Id==cancelCharacter).Skills.Single(x=>x.Id=="power").ReadyAtUnixMs>s.ServerUnixMs);
+long paidCooldown=cancelPending.Players.Single(p=>p.Id==cancelCharacter).Skills.Single(x=>x.Id=="power").ReadyAtUnixMs;
+Check.Success(await canceller.Action(Op.Move,new MoveRequest{Target=new(1,0,0)}),"valid movement interrupts wind-up and proceeds");
+var interrupted=await canceller.Wait(p=>p.Opcode==Op.Result&&p.Json<ActionResult>().RequestId==cancelRequestId+"-impact",timeoutMs:3000);
+Check.Error(interrupted.Json<ActionResult>(),"cast_interrupted","interruption is reported to the client");
+var cancelledState=await canceller.Fresh(s=>s.ServerUnixMs>=cancelStart+1000,timeoutMs:4000);
+Check.Equal(cancelTarget.Hp,cancelledState.Monsters.Single(m=>m.Id==cancelTarget.Id).Hp,"movement-cancelled power does not deal delayed damage");
+Check.Equal(paidCooldown,cancelledState.Players.Single(p=>p.Id==cancelCharacter).Skills.Single(x=>x.Id=="power").ReadyAtUnixMs,"movement interruption does not refund the cooldown");
 Console.WriteLine($"PASS configurable power wind-up over real TCP ({Check.Assertions} assertions)");

@@ -32,7 +32,7 @@
   "chatCooldownMs": 700,
   "skills": [
     { "id": "strike", "name": "普通攻击", "mpCost": 0, "range": 4, "cooldownMs": 700, "damageMultiplier": 1, "healAmount": 0 },
-    { "id": "power", "name": "破阵", "mpCost": 10, "range": 6, "cooldownMs": 3000, "damageMultiplier": 1.8, "healAmount": 0, "requiresLineOfSight": true, "castTimeMs": 450 },
+    { "id": "power", "name": "破阵", "mpCost": 10, "range": 6, "cooldownMs": 3000, "damageMultiplier": 1.8, "healAmount": 0, "requiresLineOfSight": true, "castTimeMs": 450, "interruptOnMove": true },
     { "id": "heal", "name": "调息", "mpCost": 10, "range": 0, "cooldownMs": 5000, "damageMultiplier": 0, "healAmount": 35 }
   ]
 }

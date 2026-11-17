@@ -89,12 +89,18 @@ public sealed partial class GameServer
     private void Move(Peer peer,RuntimePlayer player,MoveRequest request)
     {
         if(player.Record.Hp<=0){Reply(peer,Op.Move,false,"dead",request.RequestId);return;}
-        if(player.PendingDemoCast is not null){Reply(peer,Op.Move,false,"cast_in_progress",request.RequestId);return;}
         if(!ValidPoint(request.Target)){Reply(peer,Op.Move,false,"invalid_destination",request.RequestId);return;}
         if(_navigation!=null&&!_navigation.Contains(request.Target.X,request.Target.Z)){Reply(peer,Op.Move,false,"not_walkable",request.RequestId);return;}
         var target=request.Target with{Y=ZoneRules.Spawn.Y};
         var path=_navigation?.FindPath(player.Record.Position,target);
         if(_navigation!=null&&path==null){Reply(peer,Op.Move,false,"no_path",request.RequestId);return;}
+        if(player.PendingDemoCast is { } pending)
+        {
+            var pendingRule=ZoneRules.Skills.FirstOrDefault(s=>s.Id==pending.SkillId);
+            if(pendingRule is null||!pendingRule.InterruptOnMove){Reply(peer,Op.Move,false,"cast_in_progress",request.RequestId);return;}
+            player.PendingDemoCast=null;
+            Reply(peer,Op.Cast,false,"cast_interrupted",pending.RequestId+"-impact");
+        }
         player.Destination=target;player.Waypoints=new Queue<Vec3>(path??[target]);Reply(peer,Op.Move,true,"",request.RequestId);
     }
     private void Cast(Peer peer,RuntimePlayer player,CastRequest request,long now)

@@ -5,7 +5,7 @@ public sealed partial class GameServer
     private SkillState SkillInfo(CharacterRecord c,SkillRule s)
     {
         int rank=SkillRank(c,s.Id),cost=(rank+1)*_economy.SkillGoldPerRank,required=2*(rank+1)-1;
-        return new(){Id=s.Id,Name=s.Name,MpCost=s.MpCost,Range=s.Range,CastTimeMs=s.CastTimeMs,ReadyAtUnixMs=c.Cooldowns.GetValueOrDefault(s.Id),Rank=rank,UpgradeGoldCost=rank<_economy.MaxSkillRank?cost:0,RequiredLevelForNextRank=rank<_economy.MaxSkillRank?required:0,CanUpgrade=rank<_economy.MaxSkillRank&&c.Level>=required&&c.Gold>=cost};
+        return new(){Id=s.Id,Name=s.Name,MpCost=s.MpCost,Range=s.Range,CastTimeMs=s.CastTimeMs,InterruptOnMove=s.InterruptOnMove,ReadyAtUnixMs=c.Cooldowns.GetValueOrDefault(s.Id),Rank=rank,UpgradeGoldCost=rank<_economy.MaxSkillRank?cost:0,RequiredLevelForNextRank=rank<_economy.MaxSkillRank?required:0,CanUpgrade=rank<_economy.MaxSkillRank&&c.Level>=required&&c.Gold>=cost};
     }
     private void AwardExperience(CharacterRecord c,int experience)
     {
