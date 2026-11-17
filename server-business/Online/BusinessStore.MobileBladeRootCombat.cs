@@ -293,6 +293,7 @@ internal static class MobileBladeRootCombatPolicy
     // The original table's general Next field never grants arbitrary execution.
     private static MobileBladeFollowupDefinition? FollowupFor(OnlineState state,StoredMobileTumoCast cast)
     {
+        if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))return MobileQiongtuSubskillContract.Followup;
         var definition=MobileTumoDemoPolicy.DefinitionFor(state,cast);
         if(definition.Followup is null)return null;
         if(definition.SourceSkillId==31&&definition.Followup==MobileBladeRootCombatContract.DamoFollowup||
@@ -317,6 +318,12 @@ internal static class MobileBladeRootCombatPolicy
         if(MobileOrdinaryRootCastPolicy.IsOrdinary(cast))return MobileOrdinaryRootCastPolicy.Complete(cast);
         if(MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId))return MobileWuyingThreePolicy.Complete(cast.WuyingThree);
         if(cast.RootImpact is null)return false;
+        if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))
+        {
+            MobileQiongtuRootPolicy.ValidateChild(cast);
+            return cast.RootImpact.Trace.HpAfter==0||cast.QiongtuSubskill is{Status:"not-eligible" or "not-selected"}||
+                cast.QiongtuSubskill is{Status:"resolved"}&&cast.FollowupImpact is not null;
+        }
         if(!HasFollowup(state,cast))return cast.FollowupImpact is null&&cast.FollowupSkipReason is null;
         return cast.RootImpact.Trace.HpAfter==0?
             cast.FollowupImpact is null&&cast.FollowupSkipReason==MobileBladeRootCombatContract.FirstImpactLethalSkip:
@@ -330,6 +337,57 @@ internal static class MobileBladeRootCombatPolicy
         MobileWuyingThreePolicy.Validate(cast,cast.WuyingThree,TargetUidFor(state,cast),TargetHealthFor(state,cast));
         if(MobilePlayerRootBatch2Contract.IsWuyingThree(cast.DefinitionId))return;
         var plan=FollowupFor(state,cast);bool follow=plan is not null;
+        if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))
+        {
+            if(cast.RootImpact is null)
+            {
+                if(cast.QiongtuSubskill is not null||cast.FollowupImpact is not null||cast.FirstImpactAcceptedCoreFrame is not null||
+                   cast.FollowupDueAcceptedCoreFrame is not null||cast.FollowupSkipReason is not null)
+                    throw new InvalidDataException("qiongtu_child_requires_primary");
+            }
+            else
+            {
+                MobileQiongtuRootPolicy.ValidateChild(cast);
+                if(cast.FirstImpactAcceptedCoreFrame is not long initial||initial<1||cast.RootImpact.AcceptedCoreFrame!=initial||
+                   cast.FollowupDueAcceptedCoreFrame is not long due||initial>long.MaxValue-MobileQiongtuSubskillContract.DelayAcceptedCoreFrames||
+                   due!=initial+MobileQiongtuSubskillContract.DelayAcceptedCoreFrames)
+                    throw new InvalidDataException("qiongtu_child_core_frame_anchor");
+                var child=cast.QiongtuSubskill!;
+                if(cast.RootImpact.Trace.HpAfter==0)
+                {
+                    if(cast.FollowupImpact is not null||cast.FollowupSkipReason!=MobileBladeRootCombatContract.FirstImpactLethalSkip||child.Status!="not-eligible")
+                        throw new InvalidDataException("qiongtu_child_lethal_skip");
+                }
+                else if(child.Status is "not-eligible" or "not-selected")
+                {
+                    if(cast.FollowupImpact is not null||cast.FollowupSkipReason!=MobileQiongtuSubskillContract.SkipReason)
+                        throw new InvalidDataException("qiongtu_child_skip_receipt");
+                }
+                else if(child.Status=="pending")
+                {
+                    if(cast.FollowupImpact is not null||cast.FollowupSkipReason is not null||cast.Status!="pending")
+                        throw new InvalidDataException("qiongtu_child_pending_receipt");
+                }
+                else if(child.Status=="resolved")
+                {
+                    if(cast.FollowupImpact is null||cast.FollowupSkipReason is not null)
+                        throw new InvalidDataException("qiongtu_child_resolved_receipt");
+                }
+                else if(child.Status=="terminated")
+                {
+                    if(cast.Status!="cancelled"||cast.FollowupImpact is not null)
+                        throw new InvalidDataException("qiongtu_child_terminated_receipt");
+                }
+                else throw new InvalidDataException("qiongtu_child_plan_state");
+                if(cast.FollowupImpact is{} qsecond&&
+                   (qsecond.AcceptedCoreFrame is not long qframe||qframe<due||qsecond.ResolvedMs<cast.RootImpact.ResolvedMs||
+                    qsecond.Frame<cast.RootImpact.Frame||qsecond.TargetRevision<cast.RootImpact.TargetRevision||
+                    cast.RootImpact.Trace.Damage>0&&qsecond.TargetRevision==cast.RootImpact.TargetRevision))
+                    throw new InvalidDataException("qiongtu_child_timing_or_revision");
+            }
+            if(cast.Status=="resolved"&&!ImpactPlanComplete(state,cast))throw new InvalidDataException("blade_root_resolved_without_complete_plan");
+            return;
+        }
         if(!follow)
         {
             if(cast.FollowupImpact is not null||cast.FirstImpactAcceptedCoreFrame is not null||cast.FollowupDueAcceptedCoreFrame is not null||
@@ -542,11 +600,13 @@ internal static class MobileBladeRootCombatPolicy
         var impact=new StoredMobileBladeRootImpact{OrdinaryCollision=ordinaryCollision,ResolvedMs=now,Frame=frame,AcceptedCoreFrame=planned?acceptedCoreFrame:null,
             TargetSessionEpoch=sessionEpoch,MapId=8,TargetUid=TargetUidFor(next,cast),TargetCreation=targetCreation,
             TargetRevision=targetRevision,MaximumHp=health.MaxHp,TargetHealth=cast.TargetHealth,Trace=trace};
+        var qiongtuChild=!followup&&MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId)?
+            MobileQiongtuRootPolicy.CreateChildReceipt(cast,trace,checked(acceptedCoreFrame+MobileQiongtuSubskillContract.DelayAcceptedCoreFrames)):null;
         var after=jingang?MobileJingangRootPolicy.AppendCleanup(cast,jingangElapsedFromAcceptanceMs!.Value,impact):lieyang?cast with{LieyangTwo=MobileLieyangTwoPolicy.Append(cast,lieyangOrdinal!.Value,lieyangElapsedFromAcceptanceMs!.Value,impact,TargetUidFor(next,cast),health)}:
             triple?cast with{WuyingThree=MobileWuyingThreePolicy.Append(cast,cast.WuyingThree,tripleOrdinal!.Value,tripleElapsedFromFirstMs!.Value,impact,TargetUidFor(next,cast),health)}:
-            followup?cast with{FollowupImpact=impact}:cast with{RootImpact=impact,
+            followup?cast with{FollowupImpact=impact,QiongtuSubskill=cast.QiongtuSubskill is{} child?child with{Status="resolved",Impact=impact}:null}:cast with{RootImpact=impact,QiongtuSubskill=qiongtuChild,
             FirstImpactAcceptedCoreFrame=planned?acceptedCoreFrame:null,FollowupDueAcceptedCoreFrame=planned?checked(acceptedCoreFrame+plan!.DelayAcceptedCoreFrames):null,
-            FollowupSkipReason=planned&&trace.HpAfter==0?MobileBladeRootCombatContract.FirstImpactLethalSkip:null};
+            FollowupSkipReason=MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId)?trace.HpAfter==0?MobileBladeRootCombatContract.FirstImpactLethalSkip:qiongtuChild?.Status is "not-eligible" or "not-selected"?MobileQiongtuSubskillContract.SkipReason:null:planned&&trace.HpAfter==0?MobileBladeRootCombatContract.FirstImpactLethalSkip:null};
         after=MobileAggregatedQiStorePolicy.StagePrimary(next,id,after);
         after=MobileAggregatedQiExtensionStorePolicy.StagePrimary(next,id,after);
         after=MobileAggregatedQiRecoveryStorePolicy.StagePrimary(next,id,after);
@@ -654,6 +714,8 @@ internal static class MobileBladeRootCombatPolicy
         if(followup)
         {
             var plan=FollowupFor(state,cast)??throw new InvalidDataException("blade_followup_definition_required");
+            if(MobileQiongtuRootContract.IsQiongtu(cast.DefinitionId))
+                return QiongtuRootCombatArithmetic.ResolveChild(cast.RootImpact?.Trace??throw new InvalidDataException("qiongtu_child_primary_missing"),hp,probabilitySeed);
             ZhanmoRootCombatArithmetic.ValidateSnapshot(state,id,cast.PhysicalAttack);
             return ZhanmoRootCombatArithmetic.ResolveSource(plan.SourceSkillId,cast.PhysicalAttack!,hp,probabilitySeed,externalSeed,health,cast.DachengPassive);
         }

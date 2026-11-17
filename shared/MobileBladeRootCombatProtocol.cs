@@ -25,16 +25,23 @@ public static class MobileBladeRootCombatContract
     public static readonly MobileBladeFollowupDefinition DamoFollowup=new(172,1,18,"NEW-damo172-after-first-impact-core18-v1");
     public static readonly MobileBladeFollowupDefinition WuchangFollowup=new(1910,1,11,"NEW-wuchang1910-after-first-impact-core11-v1");
     public static int ExpectedImpactCount(MobileBladeActionDefinition? definition)=>
-        !IsDefinitionShapeValid(definition)?0:MobilePlayerRootBatch2Contract.IsWuyingThree(definition!.DefinitionId)?3:MobileAggregatedQiRecoveryContract.IsLieyangFamily(definition!.DefinitionId)?2:definition!.Followup is null?1:2;
+        !IsDefinitionShapeValid(definition)?0:MobilePlayerRootBatch2Contract.IsWuyingThree(definition!.DefinitionId)?3:MobileAggregatedQiRecoveryContract.IsLieyangFamily(definition!.DefinitionId)?2:MobileQiongtuRootContract.IsQiongtu(definition!.DefinitionId)||definition!.Followup is not null?2:1;
     public static bool MatchesImpactOrdinal(MobileBladeActionDefinition? definition,int ordinal)=>
         ordinal>=1&&ordinal<=ExpectedImpactCount(definition);
     public static bool IsImpactPlanComplete(MobileBladeActionDefinition? definition,int consumed,bool firstImpactLethalSkip)
     {
+        if(MobileQiongtuRootContract.IsQiongtu(definition?.DefinitionId))return consumed is 1 or 2;
         int count=ExpectedImpactCount(definition);
         return count>0&&(firstImpactLethalSkip?(count==2&&consumed==1||count==3&&consumed is 1 or 2):consumed==count);
     }
     internal static bool HasImpactOrdinalAndSkip(MobileBladeRootImpactWitness w)
     {
+        if(MobileQiongtuRootContract.IsQiongtu(w.DefinitionId))
+            return (w.Ordinal is 1 or 2)&&
+                (w.Ordinal==2?w.FollowupSkipReason is null:
+                    w.FollowupSkipReason is null&&w.HpAfter>0||
+                    w.FollowupSkipReason==FirstImpactLethalSkip&&w.HpAfter==0||
+                    w.FollowupSkipReason==MobileQiongtuSubskillContract.SkipReason&&w.HpAfter>0);
         if(MobilePlayerRootBatch2Contract.IsWuyingThree(w.DefinitionId))
             return w.Ordinal is >=1 and <=3&&
                 (w.FollowupSkipReason is null||w.Ordinal<3&&w.HpAfter==0&&w.FollowupSkipReason==MobilePlayerRootBatch2Contract.LethalSkip)&&
@@ -52,6 +59,7 @@ public static class MobileBladeRootCombatContract
     }
     public static bool IsLethalPlanSkip(MobileBladeRootImpactWitness witness)=>
         witness.FollowupSkipReason==FirstImpactLethalSkip||
+        MobileQiongtuRootContract.IsQiongtu(witness.DefinitionId)&&witness.FollowupSkipReason==FirstImpactLethalSkip||
         MobileAggregatedQiRecoveryContract.IsLieyangFamily(witness.DefinitionId)&&witness.FollowupSkipReason==MobileAggregatedQiRootContract.LethalSkip||
         MobilePlayerRootBatch2Contract.IsWuyingThree(witness.DefinitionId)&&witness.FollowupSkipReason==MobilePlayerRootBatch2Contract.LethalSkip;
     public const string RulesId="NEW-blade-root-five10-Type0-neutral-Series0-v1";

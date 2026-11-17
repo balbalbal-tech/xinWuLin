@@ -372,7 +372,7 @@ public sealed partial class BusinessServer
                         // Reload the committed record: the first transaction may
                         // have frozen a followup clock or a first-lethal skip.
                         root=_store.State.MobileTumoCasts![scope.Character].Casts.Last();
-                        if(!cancelled&&MobileBladeRootCombatEnabled&&cast.Definition.Followup is not null&&
+                        if(!cancelled&&MobileBladeRootCombatEnabled&&MobileBladeRootCombatPolicy.HasFollowup(_store.State,root)&&
                             root.RootImpact is not null&&root.FollowupImpact is null&&root.FollowupSkipReason is null)
                         {
                             // An outside death/removal is cancellation, never a

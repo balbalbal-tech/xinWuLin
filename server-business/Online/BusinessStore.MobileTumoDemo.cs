@@ -463,7 +463,8 @@ internal static class MobileTumoDemoPolicy
             throw new InvalidOperationException("ordinary_root_normal_stop_too_early");
         if(MobileOrdinaryRootCastPolicy.IsOrdinary(root)&&now<(root.OrdinaryMissile?.RetiredMs??root.RootImpact?.ResolvedMs??root.OrdinaryMissile?.ActivatedMs??root.AcceptedMs))
             throw new InvalidOperationException("ordinary_root_end_before_lifecycle");
-        var ended=root with{Status=cancelled?"cancelled":"resolved",EndedMs=now,Reason=reason};
+        var qiongtuChild=MobileQiongtuRootPolicy.EndPendingOnCancel(root.QiongtuSubskill,cancelled);
+        var ended=root with{Status=cancelled?"cancelled":"resolved",EndedMs=now,Reason=reason,QiongtuSubskill=qiongtuChild};
         next.MobileTumoCasts![id]=ledger with{Revision=checked(ledger.Revision+1),Casts=[..ledger.Casts.Take(ledger.Casts.Count-1),ended]};
         var metric=next.MobileMetricRecords[id];next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1)};
         next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);

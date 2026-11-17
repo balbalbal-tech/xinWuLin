@@ -59,7 +59,7 @@ internal static class MobileBladeRootAdmissionShapes
 
     internal static bool ContainsDefinitionId(string? id)=>MobileSkillCostDomains.IsConfigured(id)||MobileBladeManaV2Contract.IsV2(id)||MobileAggregatedQiRecoveryContract.IsResourceDefinition(id)||MobileAggregatedQiExtensionContract.IsResourceDefinition(id)||MobileAggregatedQiRootContract.IsResourceDefinition(id)||Rows.Any(row=>row.Id==id)||(MobilePlayerRootExtensionContract.Find(id)??MobilePlayerRootBatch2Contract.Find(id)??MobilePlayerRootWeaponContract.Find(id)??MobileMeihuaRootContract.Find(id)??MobileQiongtuRootContract.Find(id)??MobileGunsaoRootContract.Find(id)??MobileBawangRootContract.Find(id)??MobileMingjingRootContract.Find(id)??MobileLiuheRootContract.Find(id)) is not null;
 
-    internal static bool HasFollowup(string? id)=>Rows.Any(row=>row.Id==(MobileSkillCostDomains.LegacyDefinitionId(id)??MobileBladeManaV2Contract.LegacyDefinitionIdForV2(id)??id)&&row.Followup is not null);
+    internal static bool HasFollowup(string? id)=>MobileQiongtuRootContract.IsQiongtu(id)||Rows.Any(row=>row.Id==(MobileSkillCostDomains.LegacyDefinitionId(id)??MobileBladeManaV2Contract.LegacyDefinitionIdForV2(id)??id)&&row.Followup is not null);
 
     internal static MobileBladeCooldownPolicy? CooldownFor(string? id)
     {

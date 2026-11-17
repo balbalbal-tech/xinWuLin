@@ -91,4 +91,20 @@ internal static class QiongtuRootCombatArithmetic
             PhysicalAttack = new(s, externalSeed, externalSeed, 0, null, null, null, null, null, null, raw)
         };
     }
+
+    // Explicit NEW child arithmetic. The source identifies probability 30 and
+    // factor 20, but does not establish the child's runtime effect formula.
+    // This adjustable rule applies 20% of the committed primary damage and
+    // clamps it to the same target life. It has no independent RNG draws.
+    internal static BladeRootCombatTrace ResolveChild(BladeRootCombatTrace parent,int hp,uint seed)
+    {
+        if(parent.SourceSkillId!=2336||parent.Damage<1||hp<1)throw new InvalidDataException("qiongtu_child_parent_receipt");
+        int requested=checked((int)((long)parent.Damage*MobileQiongtuSubskillContract.FactorPercent/100));
+        int damage=Math.Min(hp,requested);int after=checked(hp-damage);
+        var sentinel=new ProbabilityDraw(seed,-1,false);
+        var settlement=new BladeRootCombatSettlement(requested,0,0,0,requested,100,0,sentinel,0,1000,damage,hp,after);
+        return new(MobileQiongtuSubskillContract.PolicyId,MobileQiongtuSubskillContract.ChildSkillId,11802,MobileQiongtuSubskillContract.ChildLevel,parent.ActualPlayerLevel,parent.ActualPlayerRoute,
+            parent.Attributes,requested,0,100,seed,seed,0,new ProbabilityDraw(seed,-1,true),null,settlement,hp,after,damage,"hit")
+        {DachengPassive=parent.DachengPassive};
+    }
 }
