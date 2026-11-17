@@ -52,6 +52,9 @@ public partial class OrdinaryCombatUiChecks:Node
             ui.UpdateOrdinaryCombatCast(combat with{Gas=9},1900,true,false,"冷却中");button.EmitSignal(Button.SignalName.Pressed);
             Check(casts==1&&!ui.OrdinaryCombatCastEnabled,"cooldown does not queue or repeat cast");
             Check(Nodes(slot).OfType<Label>().Any(l=>l.IsVisibleInTree()&&l.Text=="1.9"),"source cooldown text shows authoritative projection");await Capture("03-cooldown-slot");
+            var bound=combat with{ServerTimeMs=10000,Target=combat.Target! with{FetterCount=1,StateFlags=2,FetterDeadlineMs=12000}};
+            ui.UpdateOrdinaryCombatCast(bound,0,true,false,"定身已确认");
+            Check(ui.OrdinaryCombatText.Contains("定身剩余")&&ui.OrdinaryCombatText.Contains("NEW计时"),"confirmed fetter target shows labeled deadline countdown");
             ui.ObserveOrdinaryCombat(owned with{Saved=false});Check(!slot.IsVisibleInTree(),"unsaved authority hides actionable slot");
             ui.ObserveOrdinaryCombat(owned with{Learned=[new(3,1,1)]});Check(!slot.IsVisibleInTree(),"life ID cannot display combat slot");
             ui.ObserveOrdinaryCombat(owned);ui.ShowOrdinarySkills();ui.CloseModal();ui.ShowOrdinarySkills();

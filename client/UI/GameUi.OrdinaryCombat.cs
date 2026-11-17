@@ -21,6 +21,7 @@ public partial class GameUi
     private OrdinaryCombatState? _ordinaryCombatUi;
     private bool _ordinarySkillOwned,_ordinarySkillCanCast,_ordinaryJiayeCanCast;
     private long _ordinaryCooldownSequence,_ordinaryCooldownDuration;
+    private readonly ActiveSkillTargetStatusClock _ordinaryFetterClock=new(()=>checked((long)Time.GetTicksMsec()));
     private ActiveSkillState? _ordinaryHudCastState;
     private string _ordinaryHudCastId="";
     private long _ordinaryHudCastServerBase;
@@ -211,8 +212,15 @@ public partial class GameUi
         string targetName=target?.PracticeTarget is{} practice?$"技能练功目标 #{practice.LocalId} · 第{practice.RoundGeneration}轮":
             target?.RabbitTarget is not null?"小白兔":"练习目标";
         string targetText=target is null?"当前目标不可用":$"{(selected?"已选中":"未选中")} · {targetName} {target.Hp}/{target.MaxHp}";
-        // Confirmed selected-target snapshot only; no inferred duration or event replay.
-        if(selected&&target is {Lifecycle:"alive",Hp:>0,FetterCount:>0})targetText+=" · 束缚（上次确认）";
+        // Confirmed selected-target snapshot only. Countdown is a NEW client
+        // projection of the Host deadline, not the source game's timer owner.
+        long fetterRemaining=0;
+        if(state is{} status&&target is{} statusTarget&&selected&&statusTarget is {Lifecycle:"alive",Hp:>0,FetterCount:>0,StateFlags:2})
+            fetterRemaining=_ordinaryFetterClock.Observe(status.CharacterId,status.Generation,statusTarget.EntityId,statusTarget.Generation,
+                statusTarget.FetterCount,statusTarget.FetterDeadlineMs,status.ServerTimeMs);
+        else _ordinaryFetterClock.Reset();
+        if(selected&&target is {Lifecycle:"alive",Hp:>0,FetterCount:>0,StateFlags:2})
+            targetText+=fetterRemaining>0?$" · 定身剩余 {Math.Ceiling(fetterRemaining/100d)/10d:0.0} 秒（NEW计时）":" · 定身状态待服务器更新";
         string capacity=OrdinaryCastCapacityText(state);
         OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳{state.SkillLevel}级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice+"\n"+capacity;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
