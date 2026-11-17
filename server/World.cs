@@ -36,7 +36,7 @@ public sealed partial class GameServer
                     {
                         if(monster.Hp<=0)
                         {
-                            if(_contextZone.Dungeon==null&&now>=monster.RespawnAt){monster.Hp=monster.MaxHp;monster.Position=monster.Spawn;monster.AttackReadyAt=now+ZoneRules.MonsterAttackCooldownMs;monster.RespawnAt=0;}
+                            if(_contextZone.Dungeon==null&&now>=monster.RespawnAt){monster.Generation=checked(monster.Generation+1);monster.Hp=monster.MaxHp;monster.Position=monster.Spawn;monster.AttackReadyAt=now+ZoneRules.MonsterAttackCooldownMs;monster.RespawnAt=0;}
                             continue;
                         }
                         var target=_players.Values.Where(p=>InCurrentZone(p)&&p.Record.Hp>0&&!InSafeZone(p.Record.Position)&&p.ProtectedUntil<=now).OrderBy(p=>Vec3.Distance(monster.Position,p.Record.Position)).FirstOrDefault();
@@ -82,7 +82,7 @@ public sealed partial class GameServer
             Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Tick=_tick,ServerUnixMs=Now,SelfId=self,MapId=ZoneRules.MapId,Rules=ZoneRules,ZoneId=_contextZone.Id,MapName=_contextZone.Summary.Name,MapAssetPath=_contextZone.Summary.AssetPath,
             Players=visible.Select(p=>PlayerInfo(p,p.Record.Id==self)).ToList(),OnlinePlayerCount=present.Count,VisibilityLimited=visible.Count<present.Count,
             NativeCombat=_options.UnityCombat?NativeCombatDiagnostics():null,NativeCombatEvents=_options.UnityCombat?NativeEventsForZone(Now):[],
-            Monsters=_options.UnityCombat?NativeMonsterSnapshot(Now):_monsters.Select(m=>new MonsterState{Id=m.Id,Name=m.Name,Position=m.Position,Hp=m.Hp,MaxHp=m.MaxHp,Level=m.Level,Elite=m.Elite,Boss=m.Boss,ModelPath=m.ModelPath,Dead=m.Hp<=0,RespawnAtUnixMs=m.RespawnAt}).ToList(),
+            Monsters=_options.UnityCombat?NativeMonsterSnapshot(Now):_monsters.Select(m=>new MonsterState{Id=m.Id,Generation=m.Generation,Name=m.Name,Position=m.Position,Hp=m.Hp,MaxHp=m.MaxHp,Level=m.Level,Elite=m.Elite,Boss=m.Boss,ModelPath=m.ModelPath,Dead=m.Hp<=0,RespawnAtUnixMs=m.RespawnAt}).ToList(),
             Loot=_loot.Values.OrderBy(l=>Vec3.Distance(l.Position,own.Record.Position)).ThenBy(l=>l.Id).Take(32).ToList(),Chat=_chat.ToList(),Npcs=ZoneNpcs(),Dungeon=DungeonInfo(self)
         };
         // Bound optional history before serialization; a configured long chat history must

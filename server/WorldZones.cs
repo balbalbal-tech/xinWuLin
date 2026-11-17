@@ -81,7 +81,7 @@ public sealed partial class GameServer
         {
             bool boss=config?.AddBoss==true&&i==spawns.Count-1;bool elite=config!=null&&!boss&&i==Math.Max(0,spawns.Count-2);
             int hp=ZoneRules.MonsterHp*(boss?5:elite?2:1);int attack=ZoneRules.MonsterAttack*(boss?2:1);
-            zone.Monsters.Add(new(){Id=_nextMonster++,Spawn=SafeSpawn(spawns[i]),Position=SafeSpawn(spawns[i]),Hp=hp,MaxHp=hp,Attack=attack,Level=config?.MonsterLevel??1,Boss=boss,Elite=elite,Experience=ZoneRules.KillExperience*(boss?5:elite?2:1),Gold=ZoneRules.LootGold*(boss?5:elite?2:1),Name=boss?config!.BossName:elite?"精英·"+config!.MonsterName:config?.MonsterName??"山野劫匪",ModelPath=boss?config!.BossModelPath:config?.MonsterModelPath??""});
+            zone.Monsters.Add(new(){Id=_nextMonster++,Generation=1,Spawn=SafeSpawn(spawns[i]),Position=SafeSpawn(spawns[i]),Hp=hp,MaxHp=hp,Attack=attack,Level=config?.MonsterLevel??1,Boss=boss,Elite=elite,Experience=ZoneRules.KillExperience*(boss?5:elite?2:1),Gold=ZoneRules.LootGold*(boss?5:elite?2:1),Name=boss?config!.BossName:elite?"精英·"+config!.MonsterName:config?.MonsterName??"山野劫匪",ModelPath=boss?config!.BossModelPath:config?.MonsterModelPath??""});
         }
     }
     private void MapList(Peer peer,string requestId)=>Send(peer,Op.MapListResult,new MapListResult{RequestId=requestId,CurrentMapId=peer.CharacterId is uint id?_store.State.Characters[id].MapId:Rules.MapId,Maps=_worldZones.Values.OrderBy(z=>z.Summary.RecommendedLevel).ThenBy(z=>z.Summary.MapId).Select(z=>z.Summary with{OnlinePlayers=_players.Values.Count(p=>ZoneOf(p.Record).Id==z.Id)}).ToList()});

@@ -218,7 +218,7 @@ public sealed partial class GameServer : IAsyncDisposable
     private static long Now=>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     private sealed record Ticket(string Account,long ExpiresAt);
     private sealed class RuntimePlayer {public UnityTalkChallenge? NativeTalk;public NativePendingCast? NativeCast;public long NativeActionUntil;public required CharacterRecord Record;public Vec3 Destination;public Queue<Vec3> Waypoints=new();public long PeerId;public long LastChat;public long LastPotion;public long ProtectedUntil;public long LastTravel;public string LastAction="";public long LastActionSequence;public string ZoneId=>Record.ZoneId.Length>0?Record.ZoneId:"world:"+Record.MapId;}
-    private sealed class RuntimeMonster {public uint Id;public Vec3 Spawn,Position;public int Hp,MaxHp,Attack,Experience,Gold,Level=1;public bool Elite,Boss;public string Name="山野劫匪",ModelPath="";public long RespawnAt,AttackReadyAt;}
+    private sealed class RuntimeMonster {public uint Id,Generation=1;public Vec3 Spawn,Position;public int Hp,MaxHp,Attack,Experience,Gold,Level=1;public bool Elite,Boss;public string Name="山野劫匪",ModelPath="";public long RespawnAt,AttackReadyAt;}
     private sealed class Peer
     {
         public readonly long Id;public readonly TcpClient Client;public readonly NetworkStream Stream;public readonly CancellationTokenSource Closed=new();

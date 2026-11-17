@@ -115,6 +115,7 @@ public sealed partial class GameServer
             if(InSafeZone(c.Position)){Reply(peer,Op.Cast,false,"safe_zone",request.RequestId);return;}
             var target=_monsters.FirstOrDefault(m=>m.Id==request.TargetId);
             if(target==null||target.Hp<=0){Reply(peer,Op.Cast,false,"invalid_target",request.RequestId);return;}
+            if(request.TargetGeneration!=0&&request.TargetGeneration!=target.Generation){Reply(peer,Op.Cast,false,"target_generation_mismatch",request.RequestId);return;}
             if(Vec3.Distance(c.Position,target.Position)>skill.Range){Reply(peer,Op.Cast,false,"out_of_range",request.RequestId);return;}
             if(skill.RequiresLineOfSight)
             {
