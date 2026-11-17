@@ -532,6 +532,8 @@ KTab数字列空值默认/转换已有第104–107节证据，沿用现有章节
 
 [阳炎刀2458专属冷却追踪](feature-gaps/cooldown-yangyan2458-20261117/README.md)已核GS 2458表行/脚本与原客户端198/199及储能结构；当前仍不能将其绑定具体Type/Key、恢复周期或充能值。现有1500ms属于显式NEW策略，本次不据此新增生产规则。
 
+[无常刀28/11041冷却来源补记](feature-gaps/cooldown-wuchang28-20261117.md)：GS表有 `skill_cast_interval=144`，但表副本未给单位，GS 28脚本没有冷却字段；移动端脚本明确给L1 `cdTime=8000`，当前NEW生产规则也为8000ms且已有Host/TCP冷却账本。尚无144到8000ms或Type/Group到198/199 Type/Key的映射证明，保留现规则，不宣称原版语义已恢复。
+
 本批 [施法/冷却静态证据](feature-gaps/cast-cooldown-boundaries-20261108.json) 核验3份来源blob、187/189布局、储能修正字段、空快速入口及ClearAll范围，并核对当前有限消费者与NEW声明。未施法、中断、操纵时钟、编译或执行GS/GUI。
 
 ## 第十五批：Buff身份、时钟与移动限制
