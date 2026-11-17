@@ -24,3 +24,12 @@
 ## 后续差距
 
 恢复原版充能需要固定真实技能/等级配置、对应原协议与实际服务器更新/消耗语义，并设计权威保存和重复回包处理；再验证多次充能、部分恢复、百分比/固定修正、时间边界、断线重进等。原生倒计时显示与真实联机仍在后续集中验收范围。本文没有新增此功能，也没有把源码审查计作运行测试。
+
+## 2026-11-17 具体类别追踪：GS35 罗汉拳
+
+选择客户端充能映射中“技能自身”这一候选类别追踪 GS 技能35，而不把静态映射误当作服务器已使用证明。
+
+- **GS 表可证事实：** 固定 GS `5988037fa7f800370581c30c23d3b12a37655a9c` 的 `settings/skill/skills.txt` 导出行35对应罗汉拳，七级上限。当前仓库的 byte-pinned `config/runtime-skill-sources/native/skills.txt` 也是该技能表（SHA-256 `6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5`）。行35默认属性是 `cost_gas_point=1`、`skill_cast_effect_time=3`、`skill_interrupt_rate=-55`；该行没有 `skill_cast_interval` 字段，也不含 `RecoveryTime`、`StorageMax`、初始 `MoreCount` 或冷却类别字段。由此可证成本、效果时间和打断率，不可把这些值解释成充能周期或次数。
+- **原客户端可证路径：** 固定原客户端 `28a9d045635b830e32b03ef55364de13c1c4f6d8` 的 `CoolDownMgr.GetCoolDownSpell(35)` 会查 `m_cooldownMap[0][35]` 并 `Flush`；`SpellCooldownInfo` 的结构支持恢复周期、存量、当前计数和两种修正。它证明客户端存在“技能ID作为Key的Type 0充能记录”读取路径。它没有证明 GS35 会创建/发送该记录、Type 0 是服务端同名类别、施法消耗何时扣次数，或恢复状态是否跨重登保存。`AddCoolDownFast` 为空也不能补足这些语义。
+- **当前行为边界：** 当前代码保留两种不同的 NEW 单截止时间合同：隔离 QA `ActiveSkillService` 的 GS35 L1 路径标明 `1400ms`，而独立 Luohan whole-ledger 记录标明 `2000ms`。其回归各自验证对应 NEW 合同；它们都没有 `StorageMax/MoreCount` 充能计数，不能合并成原版数字，也不是原版充能恢复。不得把 GS 表 `skill_cast_effect_time=3`、客户端 Type 0 的查表路径或 NEW 截止时间组合推成原版冷却。
+- **未闭合证据 / 下一步：** 缺与 GS35 对应的原版198/199回包捕获或可信服务端处理源码，能将技能35映射到上述 Type 0 记录的证据，以及从接受施法到扣存量、周期恢复和冷重登的权威语义。现有来源只能完成静态对照；没有可支持的最小生产实现或新增运行断言，因此本次不改冷却代码、不运行原版/GS，不编译，也不提交实现。
