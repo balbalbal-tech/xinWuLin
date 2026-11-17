@@ -15,7 +15,7 @@
 
 当前NEW已有匹配Confirm、root递增、新receipt和物品守恒校验后的领取/装备/卸下成功反馈，不是缺少成功提示。显式返回另经CanReturn门，按CloseTrainingEquipment→OpenInventory触发新的只读请求；View.Open重置本地筛选及页码。此返回策略不等于原PopForm的页面恢复，后续背包读取失败也不能反推已确认装备未保存。Unknown仍锁定，不为模仿原关页时机提前解锁。
 
-已发[组合测试](../tests/qa/inventory-equipment-combinations-20261111/README.md)保留13场景/202断言与14场景/147断言各自的历史范围，397 Golden不相加；页分片检查不是真实显示页返回验收，新发布配方尚未完成端到端执行。下一闭环观察应在真实Main同一owner下区分“动作已确认”“手动返回”“背包新读取成功或失败”三种反馈，并保持旧回调/未知结果隔离。本次只补源码差异，不宣称发现需立即改代码的缺陷。
+已发[组合测试](../tests/qa/inventory-equipment-combinations-20261111/README.md)保留13场景/202断言与14场景/147断言各自的历史范围，397 Golden不相加；页分片检查不是真实显示页返回验收，新发布配方尚未完成端到端执行。后续新增的[当前源码Host/TCP夹具](../tests/TrainingEquipmentReturnHostTcpCurrent/README.md)以20项检查覆盖真实确认后的同owner库存重读及完整Store/inventory摘要一致，并验证超前revision被拒绝且不显示快照；它不实例化Godot Main或手动返回回调，超前revision拒绝也不代表正常会话读取失败。下一闭环仍需在真实Main同一owner下观察“动作已确认”“手动返回”“背包新读取成功或失败”三种反馈，并保持旧回调/未知结果隔离。本次只补源码差异，不宣称发现需立即改代码的缺陷。
 
 
 ## 少林Route4真实角色接续（2026-11-11，核至1e366703）
