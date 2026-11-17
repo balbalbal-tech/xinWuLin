@@ -206,6 +206,8 @@ internal partial class TumoDemoReceiptPresentation : Node
                 _damageTargetExit = ClearDamageSound; target.TreeExiting += _damageTargetExit;
             }
             _damageTargetCurrent = targetCurrent;
+            if (MobilePlayerRootBatch2Contract.IsWuyingThree(held.Definition.DefinitionId))
+                PlayWuyingThreeImpactCue(target, impactOrdinal);
             if(held.Definition!.DisplaySkillId is 11926 or 11931 or 11806 or 11065 or 11049)return true; // Source Hit/sound is empty, never borrow another skill sound.
             // Original HealthComponent invokes the damage sound for each nonzero176.
             // Keep all confirmed ordinal tails; no impact cuts the previous one.
@@ -215,12 +217,16 @@ internal partial class TumoDemoReceiptPresentation : Node
         }
         catch (Exception error)
         {
-            ClearDamageSound(); GD.PushWarning("blade_actual176_sound_unavailable_once:" + error.GetType().Name);
+            ClearDamageSound();
+            if (MobilePlayerRootBatch2Contract.IsWuyingThree(held.Definition!.DefinitionId))
+                PlayWuyingThreeImpactCue(target, impactOrdinal); // Optional audio failure never suppresses NEW confirmed-hit feedback.
+            GD.PushWarning("blade_actual176_sound_unavailable_once:" + error.GetType().Name);
             return bladeImpact; // A missing OGG never blocks the original Hit, numbers, hurt, or Death.
         }
     }
     private void ClearDamageSound()
     {
+        ClearWuyingThreeImpactCues();
         if (_damageTargetExit is { } exit && _damageTarget is not null && GodotObject.IsInstanceValid(_damageTarget))
             _damageTarget.TreeExiting -= exit;
         _damageTargetExit = null; _damageTarget = null; _damageTargetCurrent = null;
@@ -233,6 +239,7 @@ internal partial class TumoDemoReceiptPresentation : Node
     internal void Advance(double delta)
     {
         _sounds.RemoveAll(n => !GodotObject.IsInstanceValid(n) || n.IsQueuedForDeletion());
+        _wuyingImpactCues.RemoveAll(n => !GodotObject.IsInstanceValid(n) || n.IsQueuedForDeletion());
         if (_damageTargetCurrent is { } current && (!Valid(_damageTarget) || !current())) ClearDamageSound();
         if (_caster is null) return;
         if (!CurrentCaster) { Clear(); return; }

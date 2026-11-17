@@ -44,6 +44,7 @@ public partial class WuyingThreePresentationProbe : Node3D
             Check(MobileBladeRootCombatContract.IsDefinitionShapeValid(definition)&&MobileBladeRootCombatContract.ExpectedImpactCount(definition)==3&&
                 definition.Requirement is{WeaponType:1005,CostKind:"gas",Amount:3},"actual_v2_definition_three_ordinals_Gas3_once");
             var visual=new TumoDemoReceiptPresentation{AutomaticAdvance=false};AddChild(visual);
+            int CueCount()=>Nodes(target).OfType<WuyingThreeImpactCue>().Count(n=>Live(n)&&n.RingForInspection is not null);
             TumoDemoVisualIdentity Root(long owner)
             {
                 visual.Retire();var id=new TumoDemoVisualIdentity(new object(),new object(),new object(),(uint)owner,(ulong)(1000+owner),definition,true);
@@ -53,26 +54,32 @@ public partial class WuyingThreePresentationProbe : Node3D
             var first=Root(1);var sampler=Nodes(actor).OfType<ZhanmoSourceAnimation>().Single(n=>!n.Finished);
             Check(visual.ActionCount==1&&visual.ChannelSoundCount==1&&visual.DamageSoundCount==0&&sampler.BoundTrackCount==123,"193_action194_wyjA_once_195_no_damage_prediction");
             Check(!visual.ObserveConfirmedDamage(1,first,4,2,23,target,()=>true,2)&&visual.DamageSoundCount==0,"ordinal2_before1_rejected");
-            Check(visual.ObserveConfirmedDamage(1,first,4,2,23,target,()=>true,1)&&visual.DamageSoundCount==1,"ordinal1_positive176_audio_once");
-            Check(!visual.ObserveConfirmedDamage(1,first,5,2,23,target,()=>true,1)&&visual.DamageSoundCount==1,"duplicate1_cannot_replay");
+            Check(visual.ObserveConfirmedDamage(1,first,4,2,23,target,()=>true,1)&&visual.DamageSoundCount==1&&CueCount()==1,"ordinal1_positive176_audio_and_temporary_cue_once");
+            Check(!visual.ObserveConfirmedDamage(1,first,5,2,23,target,()=>true,1)&&visual.DamageSoundCount==1&&CueCount()==1,"duplicate1_cannot_replay_cue");
             visual.Advance(.3);
             Check(visual.DamageSoundCount==1,"source300ms_clock_does_not_predict_damage");
-            Check(visual.ObserveConfirmedDamage(1,first,5,2,23,target,()=>true,2)&&visual.DamageSoundCount==2,"ordinal2_positive176_audio_independent");
+            Check(visual.ObserveConfirmedDamage(1,first,5,2,23,target,()=>true,2)&&visual.DamageSoundCount==2&&CueCount()==2,"ordinal2_positive176_audio_and_cue_independent");
             Check(!visual.ObserveConfirmedDamage(1,first,6,2,23,target,()=>true,2),"duplicate2_cannot_replay");
             visual.Advance(.3);
             Check(visual.Active&&visual.ActionCount==1&&visual.ChannelSoundCount==1&&!sampler.Finished,"third600ms_survives_cast566_without_action_replay");
-            Check(visual.ObserveConfirmedDamage(1,first,6,2,45,target,()=>true,3)&&visual.DamageSoundCount==3&&AudioCount(visual,WuyingPresentationProfile.DamageSoundPath)==3,"ordinal3_positive176_third_original_wyjB_tail_retained");
+            Check(visual.ObserveConfirmedDamage(1,first,6,2,45,target,()=>true,3)&&visual.DamageSoundCount==3&&CueCount()==3&&AudioCount(visual,WuyingPresentationProfile.DamageSoundPath)==3,"ordinal3_positive176_third_original_wyjB_tail_and_temporary_cue_retained");
             Check(!visual.ObserveConfirmedDamage(1,first,7,2,45,target,()=>true,3)&&!visual.ObserveConfirmedDamage(1,first,7,2,45,target,()=>true,4),"duplicate3_and_fourth_ordinal_rejected");
             Check(!Nodes(visual).OfType<MeshInstance3D>().Any()&&visual.ReadyStartCount==0,"emptyReady_Hit_and_unresolvedGo_not_faked_for_three_hits");
+            Check(Nodes(target).OfType<WuyingThreeImpactCue>().Count(n=>Live(n))==3,"only_three_server_confirmed_positive_ordinals_have_NEW_cues");
+            var cues=Nodes(target).OfType<WuyingThreeImpactCue>().Where(n=>Live(n)).ToArray();foreach(var cue in cues)cue.Advance(WuyingThreeImpactCue.DurationSeconds);
+            Check(cues.All(c=>c.Retired)&&CueCount()==0,"temporary_cues_expire_after_short_pulse");
             visual.Advance(.4);
             Check(sampler.Completed&&actor.CurrentClip=="idle"&&visual.Active,"action_tail_not_synthetic_root_completion");
             Check(visual.Observe(1,first,7,197)&&!visual.Active&&AudioCount(visual,WuyingPresentationProfile.DamageSoundPath)==3,"normal197_preserves_all_three_confirmed_tails");
             var partial=Root(2);int before=visual.DamageSoundCount;
             Check(!visual.ObserveConfirmedDamage(2,partial,4,1,0,target,()=>true,1)&&visual.DamageSoundCount==before,"miss1_consumes_ordinal_silently");
             Check(!visual.ObserveConfirmedDamage(2,partial,5,2,0,target,()=>true,2)&&visual.DamageSoundCount==before,"zero2_consumes_ordinal_silently");
-            Check(visual.ObserveConfirmedDamage(2,partial,6,2,45,target,()=>true,3)&&visual.DamageSoundCount==before+1,"positive3_allowed_after_miss_and_zero_not_reused_hit");
+            Check(visual.ObserveConfirmedDamage(2,partial,6,2,45,target,()=>true,3)&&visual.DamageSoundCount==before+1&&CueCount()==1,"positive3_allowed_after_miss_and_zero_not_reused_hit");
+            var disabled=Root(6);ProjectSettings.SetSetting(WuyingThreeImpactCue.EnabledSetting,false);int disabledBefore=visual.DamageSoundCount;
+            Check(visual.ObserveConfirmedDamage(6,disabled,4,2,30,target,()=>true,1)&&visual.DamageSoundCount==disabledBefore+1&&CueCount()==0,"project_setting_disables_only_temporary_hit_visual");
+            ProjectSettings.SetSetting(WuyingThreeImpactCue.EnabledSetting,true);
             var cancel=Root(3);visual.ObserveConfirmedDamage(3,cancel,4,2,23,target,()=>true,1);visual.ObserveConfirmedDamage(3,cancel,5,2,23,target,()=>true,2);
-            Check(visual.Observe(3,cancel,6,197,isCanceled:true)&&AudioCount(visual,WuyingPresentationProfile.DamageSoundPath)==0&&actor.CurrentClip=="idle","cancel_after_second_clears_all_owned_audio_action");
+            Check(visual.Observe(3,cancel,6,197,isCanceled:true)&&AudioCount(visual,WuyingPresentationProfile.DamageSoundPath)==0&&CueCount()==0&&actor.CurrentClip=="idle","cancel_after_second_clears_owned_cues_audio_action");
             Check(!visual.ObserveConfirmedDamage(3,cancel,7,2,45,target,()=>true,3),"delayed_third_after_cancel_rejected");
             var changed=Root(4);visual.ObserveConfirmedDamage(4,changed,4,2,23,target,()=>true,1);
             Check(!visual.ObserveConfirmedDamage(4,changed with{TargetCreation=new object()},5,2,23,target,()=>true,2),"new_creation_cannot_receive_delayed_second");

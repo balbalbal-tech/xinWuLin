@@ -1,10 +1,28 @@
 using Godot;
+using Jianxia2.Client.World;
+using Jianxia2.Client.SkillVisual.Wuying;
 
 namespace Jianxia2.Client.SkillVisual.Tumo;
 
 internal partial class TumoDemoReceiptPresentation
 {
     private static int _wuyingGoReported;
+    private readonly List<WuyingThreeImpactCue> _wuyingImpactCues = new(3);
+
+    private void PlayWuyingThreeImpactCue(ActorView target, int ordinal)
+    {
+        if (!WuyingThreeImpactCue.Enabled) return;
+        var cue = new WuyingThreeImpactCue();
+        if (cue.Initialize(target, ordinal)) _wuyingImpactCues.Add(cue);
+    }
+
+    private void ClearWuyingThreeImpactCues()
+    {
+        foreach (var cue in _wuyingImpactCues)
+            if (GodotObject.IsInstanceValid(cue)) cue.Retire();
+        _wuyingImpactCues.Clear();
+    }
+
     // Call only from the already admitted actual195. This is a diagnostic for
     // verified original holes, never a factory or substitute geometric effect.
     private static void ReportWuyingGoGap()
