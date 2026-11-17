@@ -4,6 +4,8 @@
 
 [固定b9385d的窄对照](feature-gaps/default-map25-entry-assets-20261112/README.md)：原44按服务器InstGUID/位置选择MapInfo→scene资源；当前fresh默认25及最大导航面中心是明确NEW选择，不能用sidecar的旧camp spawn替代。默认25四核心原字节已核，可直接复用；887纹理目标中125份字节可从既有Map8素材池复用，余762目标/748唯一摘要仅在该明确池未找到。先完成25资源差集及独立预算，再验实际默认入口，不重下大map.json、不借Map8运行窗口、不把组件结果算作完整All31玩家闭环。
 
+**当前main资源复核补记**：[2026-11-16核查](feature-gaps/map25-textures-current-main-20261116.md)已确认Map25 887/887目标PNG均存在、被Git跟踪且SHA-256与IHDR尺寸匹配；旧762/748数字仅表示“不在特定Map8素材池”，不代表当前仓库缺失。当前仍未闭合的是fresh角色出生地图/坐标的原版服务器选择语义及完整Main/Host玩家入口；该资源核查没有改变NEW默认出生点。
+
 
 ### FG-EQUIP-FEEDBACK-003：原装备关页、刷新与失败提示不是同一结果凭据
 
