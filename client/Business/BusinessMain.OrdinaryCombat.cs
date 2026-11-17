@@ -282,12 +282,14 @@ public partial class BusinessMain
         bool canCast=CanSendActiveSkill(ActiveSkillOp.Cast);
         string feedback=OrdinaryCombatCastFeedback(35,s,target,remaining,canCast);
         string jiayeFeedback=OrdinaryCombatCastFeedback(36,s,target,remaining,canCast);
-        feedback+="\n"+Jianxia2.Client.UI.GameUi.OrdinarySkillRangeText(CurrentOrdinaryRootRange(s,target,35));
-        jiayeFeedback+="\n"+Jianxia2.Client.UI.GameUi.OrdinarySkillRangeText(CurrentOrdinaryRootRange(s,target,36));
+        var range35=CurrentOrdinaryRootRange(s,target,35);
+        var range36=CurrentOrdinaryRootRange(s,target,36);
+        feedback+="\n"+Jianxia2.Client.UI.GameUi.OrdinarySkillRangeText(range35);
+        jiayeFeedback+="\n"+Jianxia2.Client.UI.GameUi.OrdinarySkillRangeText(range36);
         if(notice.Length>0&&notice!=feedback)feedback+="\n"+notice;
         if(notice.Length>0&&notice!=jiayeFeedback)jiayeFeedback+="\n"+notice;
         if(!CurrentRender())return;
-        _ui.UpdateOrdinaryCombatCastFeedback(s,remaining,_ordinaryTargetSelected,canCast,feedback,jiayeFeedback,target,CurrentRender);
+        _ui.UpdateOrdinaryCombatCastFeedback(s,remaining,_ordinaryTargetSelected,canCast,feedback,jiayeFeedback,target,CurrentRender,range35,range36);
     }
     private void CancelOrdinaryTargetGesture()
     {_ordinaryTargetPressed=false;_ordinaryPressedRabbit=null;_ordinaryPressedPractice=null;_ordinaryPressedWasSelected=false;_ordinaryTargetClick.Cancel();}

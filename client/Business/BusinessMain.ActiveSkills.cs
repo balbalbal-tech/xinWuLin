@@ -53,6 +53,12 @@ public partial class BusinessMain
         CancelOrdinarySkillPreinput("新的手动施放取代预输入");
         if (_combatTestMode) return; // Retired ordinary HUD listeners cannot issue a test-world cast.
         if(!CanSendActiveSkill(ActiveSkillOp.Cast)||_activeSkillState is not{} s||!ActiveSkillEnvelope.Owns(s,skillId)||CurrentActiveSkillTarget(s) is not{} t)return;
+        if(_ordinaryActiveSkill&&!OrdinarySkillRangeHintGate.CanAttempt(skillId,CurrentOrdinaryRootRange(s,t,skillId)))
+        {
+            _ui.SetAdventureNotice("目标超出该技能上次确认的接取距离，请先走近目标");
+            RefreshOrdinaryCombatCast();
+            return;
+        }
         _activeRequestedSkill=skillId;
         Send(ActiveSkillOp.Cast,new ActiveSkillCastRequest{RabbitTarget=t.RabbitTarget,PracticeTarget=t.PracticeTarget,MovementSession=_ordinaryActiveSkill?s.MovementSession:null,PositionRevision=_ordinaryActiveSkill?s.PositionRevision:0,CastSequence=s.NextCastSequence,ExpectedRevision=s.Revision,CasterGeneration=s.Generation,TargetId=t.EntityId,TargetGeneration=t.Generation,TargetRevision=t.Revision,SkillId=skillId,SkillLevel=skillId==36?s.LearnedSkills!.Single(x=>x.Id==36).EffectiveLevel:s.SkillLevel});
     }

@@ -194,7 +194,7 @@ public partial class GameUi
     // This production controller entry preserves its exact selected target;
     // a retired rabbit cannot silently display the unrelated training target.
     private long _ordinaryFeedbackRender;
-    public void UpdateOrdinaryCombatCastFeedback(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,string jiayeNotice,ActiveSkillTarget? target,Func<bool>? current=null)
+    public void UpdateOrdinaryCombatCastFeedback(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,string jiayeNotice,ActiveSkillTarget? target,Func<bool>? current=null,ActiveSkillRootRangeHint? range35=null,ActiveSkillRootRangeHint? range36=null)
     {
         long render=++_ordinaryFeedbackRender;
         var shown=_ordinaryCombatUi;var heldSlot=_ordinarySkillSlot;var heldJiaye=_ordinaryJiayeSlot;
@@ -204,8 +204,8 @@ public partial class GameUi
             !CombatTestSkillHudOwnsSlots&&(current?.Invoke()??true);
         if(!Current())return;
         ObserveOrdinaryHudCast(state);
-        _ordinarySkillCanCast=canCast&&selected&&_ordinarySkillOwned&&state is not null&&ActiveSkillEnvelope.Owns(state,35);
-        _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
+        _ordinarySkillCanCast=canCast&&OrdinarySkillRangeHintGate.CanAttempt(35,range35)&&selected&&_ordinarySkillOwned&&state is not null&&ActiveSkillEnvelope.Owns(state,35);
+        _ordinaryJiayeCanCast=canCast&&OrdinarySkillRangeHintGate.CanAttempt(36,range36)&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
         // NEW identity from the exact admitted target; never infer a next target or round.
         string targetName=target?.PracticeTarget is{} practice?$"技能练功目标 #{practice.LocalId} · 第{practice.RoundGeneration}轮":
