@@ -162,7 +162,7 @@ public partial class BusinessMain
                     {
                         ActiveSkillEventObservedForQa?.Invoke(e);
                         if(_ordinaryActiveSkill&&e.Kind is "Damage" or "Miss" or "Interrupted" or "Death")
-                            _ui.SetAdventureNotice(e.Kind switch{"Damage"=>$"{ActiveSkillEnvelope.SkillName(e.RootSkillId)}命中 · 伤害 {e.Damage} · 目标气血 {e.HpAfter}","Miss"=>$"{ActiveSkillEnvelope.SkillName(e.RootSkillId)}未命中 · 服务端确认","Interrupted"=>"施放已中断 · 服务端确认",_=>e.RabbitTarget is not null?"小白兔已击倒 · 点击倒地小白兔查看拾取":"练习目标已击倒 · 无掉落"});
+                            _ui.SetAdventureNotice(e.Kind switch{"Damage"=>$"{ActiveSkillEnvelope.SkillName(e.RootSkillId)}命中 · 伤害 {e.Damage} · 目标气血 {e.HpAfter}","Miss"=>$"{ActiveSkillEnvelope.SkillName(e.RootSkillId)}未命中 · 服务端确认","Interrupted"=>$"{OrdinaryCastInterruptNotice.ForReason(e.TerminalReason)} · 服务端确认",_=>e.RabbitTarget is not null?"小白兔已击倒 · 点击倒地小白兔查看拾取":"练习目标已击倒 · 无掉落"});
                     }
                 }
                 _activeSkillCursor=e.EventId;
