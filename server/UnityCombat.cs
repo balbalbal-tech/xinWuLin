@@ -7,6 +7,7 @@ namespace Jianxia2.Server;
 public sealed record NativeCombatRules
 {
     public int Version {get;init;}=1;public string Provenance {get;init;}="NEW_RECONSTRUCTION";public string Ruleset {get;init;}="native-basic-host-v1";
+    public int NewPlayerBasicCooldownMs {get;init;}=1000;
     public int PlayerMaxHp {get;init;}=120;public int PlayerDefense {get;init;}public int PlayerBaseAttack {get;init;}public int UnarmedAttack {get;init;}=10;
     public int MonsterMaxHp {get;init;}=90;public int MonsterAttack {get;init;}=3;public int MonsterDefense {get;init;}
     public int PlayerHitPercent {get;init;}=100;public int MonsterHitPercent {get;init;}=100;
@@ -37,7 +38,7 @@ public sealed partial class GameServer
         _nativeCombatRules=WireJson.Decode<NativeCombatRules>(File.ReadAllBytes(path));var r=_nativeCombatRules;
         if(r.Version!=1||r.Provenance!="NEW_RECONSTRUCTION"||r.Ruleset.Length is <1 or >64||r.PlayerMaxHp is <1 or >1000000||r.MonsterMaxHp is <1 or >1000000||
             r.PlayerDefense is <0 or >1000000||r.MonsterDefense is <0 or >1000000||r.PlayerBaseAttack is <0 or >1000000||r.UnarmedAttack is <0 or >1000000||r.MonsterAttack is <0 or >1000000||
-            r.PlayerHitPercent is <0 or >100||r.MonsterHitPercent is <0 or >100||r.RetaliationImpactMs is <1 or >10000||r.RetaliationCooldownMs<r.RetaliationLockMs||r.RetaliationCooldownMs>30000||r.RetaliationLockMs<r.RetaliationImpactMs||r.RetaliationLockMs is <1000 or >10000||r.HurtLockMs is <1000 or >10000||r.DeathLockMs is <1000 or >10000||
+            r.PlayerHitPercent is <0 or >100||r.MonsterHitPercent is <0 or >100||r.RetaliationImpactMs is <1 or >10000||r.RetaliationCooldownMs<r.RetaliationLockMs||r.RetaliationCooldownMs>30000||r.RetaliationLockMs<r.RetaliationImpactMs||r.RetaliationLockMs is <1000 or >10000||r.HurtLockMs is <1000 or >10000||r.DeathLockMs is <1000 or >10000||r.NewPlayerBasicCooldownMs is <0 or >30000||
             r.DamageFormula!="flat-defense"||r.WeaponDamageSelection!="source-midpoint"||r.AiPolicy!="retaliate-only-no-aggro-no-chase"||r.CorpseRespawnPolicy!="respawn-replaces-corpse"||r.ActionPriority!="death-hurt-cast-idle"||r.RevivePolicy!="birth-after-death-lock")
             throw new InvalidDataException("invalid_new_native_combat_rules");
     }
@@ -118,10 +119,11 @@ public sealed partial class GameServer
         var c=player.Record;
         if(c.Hp<=0){Reply(peer,Op.Cast,false,"dead",request.RequestId);return;}
         if(c.NativeRoleId!=1011||request.SkillId!="11017"){Reply(peer,Op.Cast,false,"native_skill_not_enabled",request.RequestId);return;}
-        if(c.Cooldowns.GetValueOrDefault("11017")>now||player.NativeActionUntil>now){Reply(peer,Op.Cast,false,"action_locked",request.RequestId);return;}
+        if(player.NativeActionUntil>now){Reply(peer,Op.Cast,false,"action_locked",request.RequestId);return;}
+        if(c.Cooldowns.GetValueOrDefault("11017")>now){Reply(peer,Op.Cast,false,"cooldown",request.RequestId);return;}
         if(!NativeWeaponAllowed(c)){Reply(peer,Op.Cast,false,"weapon_required",request.RequestId);return;}
         string error=ValidateNativeTarget(player,request.TargetId,request.TargetGeneration);if(error.Length>0){Reply(peer,Op.Cast,false,error,request.RequestId);return;}
-        long prior=c.Cooldowns.GetValueOrDefault("11017");bool had=c.Cooldowns.ContainsKey("11017");c.Cooldowns["11017"]=now+_nativeLockMs;
+        long prior=c.Cooldowns.GetValueOrDefault("11017");bool had=c.Cooldowns.ContainsKey("11017");c.Cooldowns["11017"]=now+_nativeCombatRules.NewPlayerBasicCooldownMs;
         try{SavePersistentState();}catch(Exception ex)when(ex is IOException or UnauthorizedAccessException){if(had)c.Cooldowns["11017"]=prior;else c.Cooldowns.Remove("11017");Reply(peer,Op.Cast,false,"storage_failed",request.RequestId);return;}
         player.NativeCast=new(request.TargetId,request.TargetGeneration,c.NativeGeneration,now+_nativeImpactMs,now+_nativeLockMs);player.NativeActionUntil=now+_nativeLockMs;player.Destination=c.Position;player.Waypoints.Clear();
         var e=NewNativeEvent("cast","player",c.Id,c.NativeGeneration,"monster",request.TargetId,request.TargetGeneration,now,now+_nativeImpactMs,now+_nativeLockMs,_nativeAttackAnimation,spell:11017);

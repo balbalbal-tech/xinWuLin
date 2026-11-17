@@ -5,7 +5,7 @@ using Jianxia2.Server;
 using Jianxia2.Shared;
 
 string root=Path.GetFullPath(args.FirstOrDefault()??".");
-var tests=new (string Name,Func<Task> Run)[]{("source11017 real timing, native1087 population, authority and reaction priority",()=>NativeCombatTests.TimingAndAuthority(root)),("native1087 deaths, original respawn, generations and durable1202 claim",()=>NativeCombatTests.QuestKillsAndRestart(root)),("source navigation wall, same-map and player ownership",()=>NativeCombatTests.NavigationAndOwnership(root)),("native player death lock, relogin, revive generation and corpse lifetime",()=>NativeCombatTests.DeathAndCorpse(root)),("NEW configurable hit and defense rules",()=>NativeCombatTests.ConfiguredHitDefense(root)),("concurrent native killing impacts credit only one owner",()=>NativeCombatTests.ConcurrentKills(root))};
+var tests=new (string Name,Func<Task> Run)[]{("source11017 real timing, native1087 population, authority and reaction priority",()=>NativeCombatTests.TimingAndAuthority(root)),("native1087 deaths, original respawn, generations and durable1202 claim",()=>NativeCombatTests.QuestKillsAndRestart(root)),("source navigation wall, same-map and player ownership",()=>NativeCombatTests.NavigationAndOwnership(root)),("native player death lock, relogin, revive generation and corpse lifetime",()=>NativeCombatTests.DeathAndCorpse(root)),("NEW configurable hit and defense rules",()=>NativeCombatTests.ConfiguredHitDefense(root)),("NEW independently configurable basic-skill cooldown",()=>NativeCombatTests.ConfigurableBasicCooldown(root)),("concurrent native killing impacts credit only one owner",()=>NativeCombatTests.ConcurrentKills(root))};
 if(args.Length>1)tests=tests.Where(t=>t.Name.Contains(args[1],StringComparison.OrdinalIgnoreCase)).ToArray();
 int failed=0;foreach(var t in tests){try{await t.Run();Console.WriteLine("PASS "+t.Name);}catch(Exception ex){failed++;Console.WriteLine("FAIL "+t.Name+": "+ex);}}
 Console.WriteLine($"RESULT {tests.Length-failed}/{tests.Length} scenarios, {Check.Assertions} assertions");return failed==0?0:1;
@@ -188,6 +188,45 @@ static class NativeCombatTests
             await f.Start();await using var p=await f.Peer();await Create(p,"native_defense","DefenseConfig");await Equip(p);var m=await WalkMonster(p,13155);Check.Success(await p.Action(Op.Cast,Cast(m)),"NEW flat-defense config cast");var hit=await p.Fresh(s=>s.Monsters.Single(x=>x.Id==m.Id).Hp==67);Check.Equal(23,hit.NativeCombatEvents.Single(e=>e.Kind=="hit"&&e.ActorKind=="player").Damage,"NEW30 minus7 defense");
         }
         await using(var f=Fixture(root,r=>r with{HurtLockMs=999})){await Check.Throws<InvalidDataException>(()=>f.Start(),"config cannot truncate original1s hurt clip");}
+    }
+    public static async Task ConfigurableBasicCooldown(string root)
+    {
+        await using(var f=Fixture(root,r=>r with{NewPlayerBasicCooldownMs=1600}))
+        {
+            await f.Start();uint id;long readyAt;MonsterState target;
+            await using(var p=await f.Peer())
+            {
+                id=await Create(p,"native_basic_cooldown","BasicCooldown");await Equip(p);target=await WalkMonster(p,13155);
+                Check.Success(await p.Action(Op.Cast,Cast(target)),"custom1600ms NEW cooldown permits initial cast");
+                var started=await p.Fresh(s=>s.NativeCombatEvents.Any(e=>e.Kind=="cast"&&e.ActorKind=="player"&&e.ActorId==id));
+                var cast=started.NativeCombatEvents.Last(e=>e.Kind=="cast"&&e.ActorKind=="player"&&e.ActorId==id);
+                readyAt=Own(started).CastReadyAtUnixMs;
+                Check.Equal(cast.AtUnixMs+1600,readyAt,"player snapshot exposes configured NEW deadline");
+                Check.Equal(cast.AtUnixMs+1000,Own(started).ActionUntilUnixMs,"source-length action lock remains independent");
+                Check.Error(await p.Action(Op.Cast,Cast(target)),"action_locked","action lock wins while source cast action is playing");
+                await p.Fresh(s=>s.ServerUnixMs>=Own(s).ActionUntilUnixMs);
+                Check.Error(await p.Action(Op.Cast,Cast(target)),"cooldown","cooldown remains after the action lock ends");
+            }
+            await f.Restart();await using(var p=await f.Peer())
+            {
+                await Login(p,"native_basic_cooldown",id);var state=await p.Fresh();
+                Check.Equal(readyAt,Own(state).CastReadyAtUnixMs,"configured cooldown deadline survives cold restart");
+                if(state.ServerUnixMs<readyAt)Check.Error(await p.Action(Op.Cast,Cast(target)),"cooldown","relogin preserves remaining configured cooldown");
+                await p.Fresh(s=>s.ServerUnixMs>=Own(s).CastReadyAtUnixMs&&s.ServerUnixMs>=Own(s).ActionUntilUnixMs,5000);
+                Check.Success(await p.Action(Op.Cast,Cast(target)),"cast resumes when both independent gates expire");
+            }
+        }
+        await using(var f=Fixture(root,r=>r with{NewPlayerBasicCooldownMs=500}))
+        {
+            await f.Start();await using var p=await f.Peer();await Create(p,"native_short_cooldown","ShortCooldown");await Equip(p);var target=await WalkMonster(p,13155);
+            Check.Success(await p.Action(Op.Cast,Cast(target)),"custom500ms NEW cooldown permits initial cast");
+            await p.Fresh(s=>Own(s).CastReadyAtUnixMs<=s.ServerUnixMs&&Own(s).ActionUntilUnixMs>s.ServerUnixMs,3000);
+            Check.Error(await p.Action(Op.Cast,Cast(target)),"action_locked","short cooldown cannot bypass the source-length action lock");
+            await p.Fresh(s=>s.ServerUnixMs>=Own(s).ActionUntilUnixMs,3000);
+            Check.Success(await p.Action(Op.Cast,Cast(target)),"cast resumes at the later independent action-lock deadline");
+        }
+        await using(var f=Fixture(root,r=>r with{NewPlayerBasicCooldownMs=30001}))
+            await Check.Throws<InvalidDataException>(()=>f.Start(),"NEW basic cooldown is bounded at startup");
     }
     public static async Task ConcurrentKills(string root)
     {
