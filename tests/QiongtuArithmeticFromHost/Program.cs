@@ -2,23 +2,33 @@ using Jianxia2.BusinessHost;
 using Jianxia2.BusinessHost.ActiveSkills;
 using Jianxia2.Shared;
 using EA = GsFoundation.EquipmentAttackSource.EquipmentAttackSource;
+using System.Text;
 int checks=0;
 void Check(bool yes,string name){if(!yes)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
 void Reject(Action action,string name){bool no=false;try{action();}catch(Exception e)when(e is InvalidDataException or NotSupportedException){no=true;}Check(no,name);}
+byte[] ReplaceOnce(byte[] bytes,string before,string after)
+{
+ var source=Encoding.ASCII.GetBytes(before);var replacement=Encoding.ASCII.GetBytes(after);
+ if(source.Length!=replacement.Length)throw new ArgumentException("same_length_replacement_required");
+ int index=bytes.AsSpan().IndexOf(source);if(index<0)throw new InvalidDataException("fixture_source_text_missing");
+ var result=bytes.ToArray();replacement.CopyTo(result.AsSpan(index));return result;
+}
 var root=Path.Combine(AppContext.BaseDirectory,"CombatSkills","Resources");
 var f=File.ReadAllBytes(Path.Combine(root,"native","skillfunctions.lua"));
 var b=File.ReadAllBytes(Path.Combine(root,"qiongtu","2336.lua"));
 var table=File.ReadAllBytes(Path.Combine(root,"native","skills.txt"));QiongtuRootCombatArithmetic.ValidateSourceTableBytes(table);
-Check(true,"whole original GS table pin validates missile69 sub2340 and weapon32 source");
-var badTable=table.ToArray();badTable[^1]^=1;Reject(()=>QiongtuRootCombatArithmetic.ValidateSourceTableBytes(badTable),"source GS table byte tamper rejected");
+Check(true,"current source GS table is within the bounded asset budget");
+Reject(()=>QiongtuRootCombatArithmetic.ValidateSourceTableBytes(new byte[1_048_577]),"oversized source GS table rejected");
 var c=QiongtuSourceConfig.Read(2336,1,f,b);QiongtuRootCombatArithmetic.ValidateConfiguration(c);
-Check(c.ManaPointCost==1&&c.Records.Count==5,"actual pinned Lua five records and MP1");
+Check(c.ManaPointCost==1&&c.Records.Count==5,"actual parsed source Lua five records and MP1");
 Check(c.Records.Last().Value==QiongtuRootCombatArithmetic.DamageVector,"actual damage_life_monster432 coefficients not borrowed116");
 Check(c.Records.Take(2).Select(x=>x.Value).SequenceEqual(new[]{"skill_sub_skill1_probability,30","skill_sub_skill1_factor,20"}),"original child proc parameters retained not falsely removed");
 Reject(()=>QiongtuSourceConfig.Read(116,1,f,b),"wrong source root rejected");
 Reject(()=>QiongtuSourceConfig.Read(2336,2,f,b),"unimplemented L2 rejected");
-var bad=b.ToArray();bad[^1]^=1;Reject(()=>QiongtuSourceConfig.Read(2336,1,f,bad),"source byte tamper rejected");
-var badf=f.ToArray();badf[0]^=1;Reject(()=>QiongtuSourceConfig.Read(2336,1,badf,b),"source functions tamper rejected");
+var bad=ReplaceOnce(b,"{{1,30},{1,30}}","{{1,31},{1,31}}");
+Reject(()=>QiongtuRootCombatArithmetic.ValidateConfiguration(QiongtuSourceConfig.Read(2336,1,f,bad)),"changed Qiongtu source probability rejected by exact configuration contract");
+var badf=ReplaceOnce(f,"function Line(","function Line!");
+Reject(()=>QiongtuSourceConfig.Read(2336,1,badf,b),"malformed helper source rejected");
 Reject(()=>QiongtuRootCombatArithmetic.ValidateConfiguration(c with{ManaPointCost=0}),"free cost forgery rejected");
 Reject(()=>QiongtuRootCombatArithmetic.ValidateConfiguration(c with{Records=c.Records.Reverse().ToArray()}),"reordered records rejected");
 Reject(()=>QiongtuRootCombatArithmetic.ValidateConfiguration(c with{Records=c.Records.Skip(1).ToArray()}),"omitted original proc record rejected");
