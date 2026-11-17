@@ -104,7 +104,7 @@ Reject(()=>Add(first,2,299,h2),"second_299_is_early");Reject(()=>Add(prefixes[2]
 var lateSecond=Add(first,2,999,h2);Reject(()=>Add(lateSecond,3,600,Hit(chain[2],3)),"elapsed_nondecreasing_after_late_second");
 Check(Add(lateSecond,3,999,Hit(chain[2],3)).Impacts.Count==3,"late_tick_can_commit_one_next_ordinal_per_call");
 foreach(var (bad,name) in new[]{(h2 with{TargetCreation=10},"respawn"),(h2 with{TargetUid=uid+1},"UID"),(h2 with{TargetSessionEpoch=new string('c',32)},"epoch"),(h2 with{MapId=25},"map"),
- (h2 with{MaximumHp=144},"maximumHP"),(h2 with{TargetHealth=null},"healthPolicy"),(h2 with{TargetRevision=1},"revision_after_positive"),
+ (h2 with{MaximumHp=checked(health.MaxHp+1)},"maximumHP"),(h2 with{TargetHealth=null},"healthPolicy"),(h2 with{TargetRevision=1},"revision_after_positive"),
  (h2 with{ResolvedMs=10_099},"UTC_backwards"),(h2 with{Frame=1},"frame_backwards"),(h2 with{AcceptedCoreFrame=300},"invented_nativeframe"),
  (h2 with{Trace=chain[1] with{Damage=chain[1].Damage+1}},"tampered_damage"),(h2 with{Trace=chain[0]},"root_trace_as_child"),
  (h2 with{Trace=chain[1] with{HpBefore=0}},"dead_HP"),(h2 with{Trace=chain[1] with{SeedAfter=chain[1].SeedAfter+1}},"tampered_rng")})
@@ -144,8 +144,17 @@ foreach(string name in new[]{"v1-resolved-owner.json","v1-cancelled-owner.json"}
   Check(def.DefinitionId==MobilePlayerRootExtensionContract.WuyingDefinitionId&&MobileBladeRootCombatContract.ExpectedImpactCount(def)==1&&old.FollowupImpact is null,"real_v1_seq"+old.Sequence+"_old_definition_remains_single");
   if(old.RootImpact is{} hit)
   {
-   var t=hit.Trace;var again=WuyingRootCombatArithmetic.Resolve(old.MagicAttack!,t.HpBefore,t.SeedBefore,t.MagicAttack!.ExternalSeedBefore,oldHealth,old.DachengPassive);
-   Check(t==again,"real_v1_seq"+old.Sequence+"_old_single_X30_trace_replays_unchanged");
+   var t=hit.Trace;
+   if(MobileBladeRootEnduranceContract.IsKnownHealthPolicy(oldHealth))
+   {
+    var again=WuyingRootCombatArithmetic.Resolve(old.MagicAttack!,t.HpBefore,t.SeedBefore,t.MagicAttack!.ExternalSeedBefore,oldHealth,old.DachengPassive);
+    Check(t==again,"real_v1_seq"+old.Sequence+"_old_single_X30_trace_replays_unchanged");
+   }
+   else
+   {
+    Reject(()=>WuyingRootCombatArithmetic.Resolve(old.MagicAttack!,t.HpBefore,t.SeedBefore,t.MagicAttack!.ExternalSeedBefore,oldHealth,old.DachengPassive),
+      "real_v1_seq"+old.Sequence+"_historical_health_not_replayed_under_current_policy");
+   }
   }
  }
  Check(before==JsonSerializer.Serialize(owner,BusinessStore.Json),"real_"+name+"_cold_validation_preserves_exact_typed_receipts");
