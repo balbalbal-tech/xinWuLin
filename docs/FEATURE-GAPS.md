@@ -528,6 +528,8 @@ KTab数字列空值默认/转换已有第104–107节证据，沿用现有章节
 
 当前 [练习冷却说明](mobile-combat-cooldown/README.md) 明确是NEW共享冷却，未恢复原198/199、加速或储能；[七技能来源边界](mobile-blade-cooldown/SOURCE_BOUNDARY.md) 与 [Host政策](mobile-blade-cooldown/HOST.md) 明确1500–8000毫秒是NEW测试分档，原CastInterval时间单位未由该证据确定，取消保留截止时间、MP消耗与冷重启UTC政策也有独立定义。不能把原客户端毫秒计算套到GS CastInterval作未经证明的转换，也不能因修好HUD倒计时就宣称原储能机制完成。
 
+[阳炎刀2458专属冷却追踪](feature-gaps/cooldown-yangyan2458-20261117/README.md)已核GS 2458表行/脚本与原客户端198/199及储能结构；当前仍不能将其绑定具体Type/Key、恢复周期或充能值。现有1500ms属于显式NEW策略，本次不据此新增生产规则。
+
 本批 [施法/冷却静态证据](feature-gaps/cast-cooldown-boundaries-20261108.json) 核验3份来源blob、187/189布局、储能修正字段、空快速入口及ClearAll范围，并核对当前有限消费者与NEW声明。未施法、中断、操纵时钟、编译或执行GS/GUI。
 
 ## 第十五批：Buff身份、时钟与移动限制
