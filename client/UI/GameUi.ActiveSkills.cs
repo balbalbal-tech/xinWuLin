@@ -46,14 +46,14 @@ public partial class GameUi
         }
         bool whole=state?.CompatibilityPolicy==Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.WholeContract;
         _activeSkillTitle!.Text=whole?$"罗汉拳 · {state!.SkillLevel}级整次施放验证":"罗汉拳 · 一级首段验证";
-        _activeSkillScope!.Text=whole?"男性成熟隔离角色 · 原角色动作与原怪物\n35 → 177或178 · 新增整次施放规则\n177/178仅逻辑阶段；原视觉未绑定\n完整原版主动技能：0 · 普通学习未接入":"男性成熟隔离角色 · 原角色动作与原怪物\nGS35 → Unity11069 为新增兼容映射\n普通学习、177/178后续段尚未开放\n完整原版主动技能：0";
+        _activeSkillScope!.Text=whole?"男性成熟隔离角色 · 原角色动作与原怪物\n35 → 177或178 · 新增整次施放规则\nNEW临时：确认子段命中复用主段效果；无独立子招绑定\n完整原版主动技能：0 · 普通学习未接入":"男性成熟隔离角色 · 原角色动作与原怪物\nGS35 → Unity11069 为新增兼容映射\n普通学习、177/178后续段尚未开放\n完整原版主动技能：0";
         _activeSkillScope.Text+=ProjectSettings.GetSetting(Jianxia2.Client.SkillVisual.LuohanImpactPlacement.Setting,Jianxia2.Client.SkillVisual.LuohanImpactPlacement.RawId).AsString()==Jianxia2.Client.SkillVisual.LuohanImpactPlacement.FixedId?"\n特效位置：NEW固定补偿":"\n特效位置：原始源坐标";
         _activeSkillNotice!.Text=notice;
         _activeSkillText!.Text=state is null?"尚未收到服务器状态":state.Enabled?$"怒气 {state.Gas} / {state.MaxGas}\n目标气血 {state.Target?.Hp} / {state.Target?.MaxHp}\n{(state.Target?.Lifecycle=="despawned"?"目标已离场":state.Target?.Lifecycle=="dead"?"目标已击倒":state.PendingCastId.Length>0?"施法中…":"目标存活")} · {(state.Target?.FetterCount>0?"定身":"无定身")}\n服务器事件 {state.LastEventId}\n{(state.Saved?"已保存":"尚未保存 · 等待恢复")}":"验证角色未准备\n"+state.Code;
         if(compact&&state is{Enabled:true})
         {
             string placement=ProjectSettings.GetSetting(Jianxia2.Client.SkillVisual.LuohanImpactPlacement.Setting,Jianxia2.Client.SkillVisual.LuohanImpactPlacement.RawId).AsString()==Jianxia2.Client.SkillVisual.LuohanImpactPlacement.FixedId?"NEW固定补偿":"原始源坐标";
-            _activeSkillScope.Text=(whole?"新增时间规则 · 177/178仅逻辑段，原特效待绑定":"NEW首段兼容映射 · 177/178未开放")+"\n"+placement+" · 完整原版主动技能：0";
+            _activeSkillScope.Text=(whole?"NEW临时子段命中复用主段特效；独立子招原特效未绑定":"NEW首段兼容映射 · 177/178未开放")+"\n"+placement+" · 完整原版主动技能：0";
             _activeSkillText.Text=$"怒气 {state.Gas}/{state.MaxGas} · 目标气血 {state.Target?.Hp}/{state.Target?.MaxHp} · "+(state.Target?.Lifecycle=="dead"?"已击倒":state.Target?.Lifecycle=="despawned"?"已离场":state.PendingCastId.Length>0?"施法中":"待施放")+(state.Saved?"":" · 尚未保存");
             _activeSkillNotice.Visible=false;
         }

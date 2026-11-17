@@ -1,0 +1,7 @@
+# Temporary visual fallback for ordinary child skill hits
+
+The selected ordinary-skills source table is pinned to GS commit `5988037fa7f800370581c30c23d3b12a37655a9c` in `docs/active-skill/gs35-source/original/settings/skill/skills.txt`. It records GS35 `NextSkillID=177`, child 177 `SubSkill1ID=178`, and `MissleID=45` on root 35 and children 177/178. GS36 points to child 179, child 179 points to 180, and the table records `MissleID=75` on root 36 and children 179/180. The separately recovered Unity presentation bindings cover root 35/11069 and root 36/11070; there is no verified independent Unity visual binding here for the four child IDs.
+
+As an adjustable NEW presentation fallback, the client can reuse the root skill's already recovered impact effect and sound after a matching child `Damage`/`Hurt` pair is admitted, and only after that child has been dispatched for the same cast. It does not create damage, play on a logical dispatch alone, or claim that the reused root effect is the original child effect. `ActiveSkillVisualAdapter.ReuseRootImpactForConfirmedChildStage` can disable the fallback. Root-specific hit reactions remain driven by the existing authoritative events.
+
+`tests/OrdinaryChildImpactRule` covers all four family mappings, contract scope, dispatched-stage matching, and the opt-out. The live HUD and original child-specific visual match remain unverified. Existing frozen live-capture inputs were left unchanged and are not evidence for this new fallback.

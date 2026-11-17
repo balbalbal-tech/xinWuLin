@@ -14,7 +14,7 @@ public sealed record ActiveSkillVisualEvent(SkillVisualFence Fence, string CastI
 
 /// <summary>NEW bounded GS35/Unity11069 and ordinary GS36/Unity11070 compatibility adapter. It never
 /// calculates damage, HP or cast timing. Damage and death require their own server events.
-/// The original source Chant is not replayed for GS177/178/179/180 child stages.</summary>
+/// Child Chant is not replayed. Root-effect reuse on a confirmed child hit is a temporary configurable fallback, not an original child binding.</summary>
 public partial class ActiveSkillVisualAdapter : Node
 {
     public const string Contract = "new-gs35-l1-primary-type1-fetter-host-v1";
@@ -55,6 +55,7 @@ public partial class ActiveSkillVisualAdapter : Node
     public int CompletedCount { get; private set; }
     public int AcceptedEventCount => _events.Count;
     public bool AutomaticAdvance { get; set; } = true;
+    public bool ReuseRootImpactForConfirmedChildStage { get; set; } = true;
     public LuohanImpactPlacement ImpactPlacement { get; set; } = LuohanImpactPlacement.Raw;
     public int ActiveVisualCount => (_visual?.ActiveCount ?? 0)+(_jiayeVisual?.ActiveCount ?? 0);
 
@@ -169,7 +170,7 @@ public partial class ActiveSkillVisualAdapter : Node
             cast.LastEvent = message.EventId;
         }
         _events.Add(message.EventId);
-        Diagnostic = message.Phase == ActiveSkillVisualPhase.LogicalStage ? $"{message.StageSkillId} logical stage; original visual unbound" : message.Phase.ToString();
+        Diagnostic = message.Phase == ActiveSkillVisualPhase.LogicalStage ? $"{message.StageSkillId} logical stage; child original binding absent, temporary root effect waits for confirmed hit" : message.Phase.ToString();
         return true;
     }
     private bool ApplyReceipt(Cast cast, ActiveSkillVisualEvent message, bool play)
@@ -219,8 +220,13 @@ public partial class ActiveSkillVisualAdapter : Node
                 return Reject("hurt_without_matching_damage_event");
             if (play)
             {
-                // Only the verified root owns its Unity presentation. Children reuse no root effect or sound.
-                if (message.StageSkillId == cast.Start.GsSkillId)
+                // Only an admitted Damage/Hurt pair may trigger an impact. Exact
+                // child Unity mappings are unavailable, so a configurable whole-
+                // contract fallback may reuse the verified root presentation.
+                bool playRootPresentation=message.StageSkillId==cast.Start.GsSkillId||
+                    OrdinaryChildImpactRule.ReuseRootImpact(ReuseRootImpactForConfirmedChildStage,message.CompatibilityContract,
+                        cast.Start.GsSkillId,message.StageSkillId,cast.ChildStage);
+                if (playRootPresentation)
                 {
                     if(message.GsSkillId==36){if(!_jiayeVisual!.PlayImpact(_fence,cast.LocalOrdinal,message.EventId,cast.Caster,cast.Target))return Reject(_jiayeVisual.Diagnostic);}
                     else
