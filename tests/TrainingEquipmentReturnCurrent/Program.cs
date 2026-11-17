@@ -70,6 +70,8 @@ static class Program
         state.Receive(EquipmentReply(prepare, "prepared", Equipment(context), prompt), context);
         Check(state.CanConfirm(context) && !state.CanReturnToInventory(context), "prepared_cap_blocks_return");
         var confirm = state.Confirm(context, state.ViewGeneration)!;
+        Check(state.Confirm(context, state.ViewGeneration) is null && state.ConfirmPending,
+            "duplicate_confirm_is_rejected_while_first_confirm_is_pending");
         Check(!state.CanReturnToInventory(context), "pending_confirm_blocks_return");
         Check(state.TransportFailed(confirm.RequestId), "confirm_transport_failure_observed");
         Check(state.OutcomeUnknown && !state.CanReturnToInventory(context), "unknown_confirm_locks_return");
