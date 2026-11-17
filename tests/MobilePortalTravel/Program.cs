@@ -39,7 +39,7 @@ foreach(bool fault in new[]{false,true})
    var portal=MobileWalkPortal.ForMap(from);var nav=NavigationMesh.Load(from==8?west:east);
    var origin=registry!.CaptureMetric(handle!).State.Position;
    var destination=nav.Closest(new((float)portal.X,0,(float)portal.Z));
-   Check(MetricPoint.Distance(new(destination.X,destination.Z),new(portal.X,portal.Z))<2,"portal reachable nav point");
+   Check(MetricPoint.Distance(new(destination.X,destination.Z),new(portal.X,portal.Z))<MobileWalkPortal.ActivationRadius,"portal reachable nav point");
    var route=nav.FindPath(new((float)origin.X,0,(float)origin.Z),destination);Check(route is not null,"actual nav route");
    var oldRegistry=registry;var oldHandle=handle;int old43=client.ObservedOpcodes.Count(x=>x==43);
    foreach(var point in route!)
