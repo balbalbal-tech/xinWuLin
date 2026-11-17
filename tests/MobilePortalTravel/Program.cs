@@ -22,7 +22,7 @@ foreach(bool fault in new[]{false,true})
  using var client=new MobileBootstrapClient(requireGodotPresentation:true,enableRepeatedPath:true,enableOrdinaryCreature:true,enableCrossMap:true,monotonicMilliseconds:()=>0);
  NewMobileRuntimeRegistry? registry=null;NewMobileRuntimeHandle? handle=null;uint epoch=0;
  host.BeforeMobilePlayerPublishForTest=(r,h)=>{epoch++;if(fault&&epoch==2)throw new InvalidOperationException("target_publish_injected");registry=r;handle=h;};
- void Until(Func<bool> done,string label){long end=Environment.TickCount64+8000;while(true){client.Pump();if(done())return;if(Environment.TickCount64>end)throw new TimeoutException(label+":"+client.Phase+":"+client.Failure);Thread.Yield();}}
+ void Until(Func<bool> done,string label){long end=Environment.TickCount64+8000;while(true){host.PollMobileBootstrapOnce();client.Pump();if(done())return;if(Environment.TickCount64>end)throw new TimeoutException(label+":"+client.Phase+":"+client.Failure);Thread.Yield();}}
  T Call<T>(ushort op,Versioned req)where T:Versioned {string id=client.SendControl(op,req);T? result=null;Until(()=>{while(client.ControlReplies.TryDequeue(out var reply))if(reply.RequestId==id)result=(T)reply.Value;return result is not null;},"control"+op);return result!;}
  void Fence(){int n=client.ObservedOpcodes.Count(x=>x==Op.Pong);client.Connection.SendAsync(Op.Ping,new EmptyRequest{RequestId=Guid.NewGuid().ToString("N")}).GetAwaiter().GetResult();Until(()=>client.ObservedOpcodes.Count(x=>x==Op.Pong)>n,"fence");}
  void Ready(){Check(client.CompleteMapLoad(client.ScopeEpoch),"45");Until(()=>client.Phase==MobileBootstrapPhase.InMap&&client.RepeatedPath is not null,"42/Hero");Fence();}
@@ -33,7 +33,7 @@ foreach(bool fault in new[]{false,true})
   Check(Call<AuthResult>(Op.AuthRegister,new AuthRequest{Username=username,Password=password}).Success,"auth");
   var created=Call<AdventureCreateResult>(AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="跨图测试",AppearanceId=1011,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version});
   Check(created.Accepted&&created.Saved,"creation:"+created.Code);id=created.CharacterId;
-  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=id}).Success,"selection");Until(()=>client.Phase==MobileBootstrapPhase.Loading,"initial44");Ready();
+  Check(Call<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=id}).Success,"selection:"+host.MobileAdmissionDiagnostics.LastFailure);Until(()=>client.Phase==MobileBootstrapPhase.Loading,"initial44");Ready();
   foreach(uint from in fault?new uint[]{8}:new uint[]{8,25})
   {
    var portal=MobileWalkPortal.ForMap(from);var nav=NavigationMesh.Load(from==8?west:east);
