@@ -11,7 +11,7 @@ using Jianxia2.MobileMetric;
 if(args.Length is not (3 or 4))throw new ArgumentException("source maps fresh-output [before-commit|before-publish]");
 string? faultMode=args.Length==4?args[3]:null;
 if(faultMode is not (null or "before-commit" or "before-publish"))throw new ArgumentException("fault mode");
-bool faultArmed=false;uint faultCharacter=0;bool idleRefusalObserved=false;
+bool faultArmed=false;uint faultCharacter=0;bool boundedWaitObserved=false;
 (NewMobileRuntimeRegistry Registry,NewMobileRuntimeHandle Handle)? failedTarget=null;
 string root=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[2]);
 if(Directory.Exists(output))throw new IOException("fresh output required");
@@ -40,6 +40,18 @@ MobileBootstrapLaunch.PrepareSaveDirectory(output,MobileBootstrapAudience.GodotE
 var clock=new TestClock();
 var host=new BusinessServer(new(Path.Combine(root,"server-business/ModernLua/data/npc-learning"),output,args[1],0,AdventureNavigationPath:navigation,
     MobileBootstrap:parsedOptions),clock);
+bool HasPendingBoundedPortal(NewMobileRuntimeHandle runtime)
+{
+ var field=typeof(BusinessServer).GetField("_mobilePendingPortals",BindingFlags.NonPublic|BindingFlags.Instance)
+  ??throw new MissingFieldException(typeof(BusinessServer).FullName,"_mobilePendingPortals");
+ var pending=(System.Collections.IDictionary)(field.GetValue(host)??throw new InvalidOperationException("portal queue missing"));
+ foreach(System.Collections.DictionaryEntry item in pending)
+ {
+  if(item.Value is not{} value)continue;
+  if(ReferenceEquals(value.GetType().GetProperty("Runtime")?.GetValue(value),runtime))return true;
+ }
+ return false;
+}
 var clients=new List<MobileBootstrapClient>();int checks=0;
 void Check(bool value,string name){if(!value)throw new Exception("ASSERT:"+name);checks++;}
 Check(!new MobileBootstrapOptions(projection).EnableBoundedPortalLifetimeTransfer,"experimental default remains disabled");
@@ -94,9 +106,10 @@ void Travel(MobileBootstrapClient c,uint id)
  {
   if(!h.Registry.IsLive(h.Handle))break;SendPoint(c,id,new(point.X,0,point.Z));
   for(int i=0;i<2000;i++){Step();
-   if(h.Registry.IsLive(h.Handle)&&host.MobileAdmissionDiagnostics.LastFailure?.Contains("Idle transfer requires actual known idle action")==true)
+   if(!boundedWaitObserved&&h.Registry.IsLive(h.Handle)&&HasPendingBoundedPortal(h.Handle)&&!h.Registry.IsMetricSpatialTransferReady(h.Handle))
    {
-    Check(!host.UnpublishedRecoveryRequired&&c.Phase==MobileBootstrapPhase.InMap,"moving-source idle refusal preserves source scope");idleRefusalObserved=true;
+    Check(!host.UnpublishedRecoveryRequired&&c.Phase==MobileBootstrapPhase.InMap,
+     "moving arrival remains on its source scope while bounded transfer awaits actual idle");boundedWaitObserved=true;
    }
    if(!h.Registry.IsLive(h.Handle))break;var current=h.Registry.CaptureMetric(h.Handle).State.Position;if(MetricPoint.Distance(current,new(point.X,point.Z))<.001)break;if(i==1999)throw new TimeoutException("route step");}
  }
@@ -154,7 +167,7 @@ try
  Check(host.MobilePlayerLinkCount==2,"two current leases retained");
  Check(identities[ia].Backing.PlayerPoolIndex!=identities[ib].Backing.PlayerPoolIndex&&identities[ia].Backing.NpcPoolIndex!=identities[ib].Backing.NpcPoolIndex,"two unique global P/NPC slots");
  Check(!host.UnpublishedRecoveryRequired,"no transfer recovery latch");
- Check(idleRefusalObserved,"real moving arrival refused safely before natural idle completion");
+ Check(boundedWaitObserved,"real moving arrival waits for actual idle before bounded map replacement");
  Verified: ;
 }
 finally
