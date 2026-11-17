@@ -52,7 +52,8 @@ public sealed partial class GameServer
                         if(distance>ZoneRules.MonsterAttackRange)monster.Position=MonsterStep(monster.Position,target.Record.Position,ZoneRules.MonsterMoveSpeed*dt);
                         else if(now>=monster.AttackReadyAt)
                         {
-                            target.Record.Hp=Math.Max(0,target.Record.Hp-(monster.Attack<=0?0:Math.Max(1,monster.Attack-Defense(target.Record))));monster.AttackReadyAt=now+ZoneRules.MonsterAttackCooldownMs;
+                            int previousHp=target.Record.Hp;target.Record.Hp=Math.Max(0,target.Record.Hp-(monster.Attack<=0?0:Math.Max(1,monster.Attack-Defense(target.Record))));monster.AttackReadyAt=now+ZoneRules.MonsterAttackCooldownMs;
+                            if(target.Record.Hp<previousHp&&target.PendingDemoCast is { } pending&&ZoneRules.Skills.FirstOrDefault(s=>s.Id==pending.SkillId)?.InterruptOnDamage==true)InterruptDemoCast(target,"cast_interrupted_damage");
                             if(target.Record.Hp==0){target.Destination=target.Record.Position;target.Waypoints.Clear();target.Record.Mounted=false;}
                         }
                     }

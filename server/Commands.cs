@@ -98,8 +98,7 @@ public sealed partial class GameServer
         {
             var pendingRule=ZoneRules.Skills.FirstOrDefault(s=>s.Id==pending.SkillId);
             if(pendingRule is null||!pendingRule.InterruptOnMove){Reply(peer,Op.Move,false,"cast_in_progress",request.RequestId);return;}
-            player.PendingDemoCast=null;
-            Reply(peer,Op.Cast,false,"cast_interrupted",pending.RequestId+"-impact");
+            InterruptDemoCast(player,"cast_interrupted");
         }
         player.Destination=target;player.Waypoints=new Queue<Vec3>(path??[target]);Reply(peer,Op.Move,true,"",request.RequestId);
     }
@@ -157,6 +156,12 @@ public sealed partial class GameServer
             uint lootId=_store.State.NextLootId++;_loot[lootId]=new(){Id=lootId,Position=target.Position,Name="战利品",Gold=target.Gold,ExpiresAtUnixMs=now+60000,Items=MonsterDrops(target)};
             while(_loot.Count>256)_loot.Remove(_loot.Keys.Min());AdvanceDungeonIfCleared();
         }
+    }
+    private void InterruptDemoCast(RuntimePlayer player,string reason)
+    {
+        if(player.PendingDemoCast is not { } pending)return;
+        player.PendingDemoCast=null;
+        if(_peers.TryGetValue(pending.PeerId,out var peer))Reply(peer,Op.Cast,false,reason,pending.RequestId+"-impact");
     }
     private void TickDemoSkillCasts(long now)
     {

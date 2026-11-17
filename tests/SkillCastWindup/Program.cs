@@ -90,4 +90,29 @@ Check.Error(interrupted.Json<ActionResult>(),"cast_interrupted","interruption is
 var cancelledState=await canceller.Fresh(s=>s.ServerUnixMs>=cancelStart+1000,timeoutMs:4000);
 Check.Equal(cancelTarget.Hp,cancelledState.Monsters.Single(m=>m.Id==cancelTarget.Id).Hp,"movement-cancelled power does not deal delayed damage");
 Check.Equal(paidCooldown,cancelledState.Players.Single(p=>p.Id==cancelCharacter).Skills.Single(x=>x.Id=="power").ReadyAtUnixMs,"movement interruption does not refund the cooldown");
+
+var damageRules=rules with
+{
+    MonsterAttack=2,
+    MonsterAttackRange=2.5f,
+    MonsterAggroRange=10,
+    MonsterAttackCooldownMs=100,
+    Skills=rules.Skills.Select(s=>s.Id=="power"?s with{CastTimeMs=1000,InterruptOnMove=false,InterruptOnDamage=true}:s).ToList(),
+};
+await using var damageFixture=new Fixture(damageRules);
+await damageFixture.Start();
+await using var damaged=await damageFixture.Peer();
+await damaged.Register("windup_hit_"+Guid.NewGuid().ToString("N")[..10]);
+uint damageCharacter=await damaged.Create("WindupDamage");
+var damageInitial=await damaged.Select(damageCharacter);
+var protectedTarget=damageInitial.Monsters.Single();
+string damageRequestId="windup-hit-"+Guid.NewGuid().ToString("N");
+await FrameCodec.WriteJsonAsync(damaged.Stream,Op.Cast,new CastRequest{RequestId=damageRequestId,SkillId="power",TargetId=protectedTarget.Id,TargetGeneration=protectedTarget.Generation});
+var damageCastAccepted=await damaged.Wait(p=>p.Opcode==Op.Result&&p.Json<ActionResult>().RequestId==damageRequestId);
+Check.Success(damageCastAccepted.Json<ActionResult>(),"damage-interruptible cast accepted");
+var damageInterrupted=await damaged.Wait(p=>p.Opcode==Op.Result&&p.Json<ActionResult>().RequestId==damageRequestId+"-impact",timeoutMs:4000);
+Check.Error(damageInterrupted.Json<ActionResult>(),"cast_interrupted_damage","positive monster damage interrupts power wind-up");
+var damagedState=await damaged.Fresh(s=>s.Players.Single(p=>p.Id==damageCharacter).Hp<damageInitial.Players.Single(p=>p.Id==damageCharacter).Hp,timeoutMs:3000);
+Check.Equal(protectedTarget.Hp,damagedState.Monsters.Single(m=>m.Id==protectedTarget.Id).Hp,"incoming damage interruption cancels outgoing delayed skill hit");
+Check.True(damagedState.Players.Single(p=>p.Id==damageCharacter).Skills.Single(x=>x.Id=="power").ReadyAtUnixMs>damagedState.ServerUnixMs,"incoming damage interruption retains cooldown");
 Console.WriteLine($"PASS configurable power wind-up over real TCP ({Check.Assertions} assertions)");

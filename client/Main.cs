@@ -477,6 +477,7 @@ public partial class Main : Node
         "target_generation_mismatch"=>"目标已刷新，请重新选择",
         "cast_in_progress"=>"技能蓄力中，请稍候",
         "cast_interrupted"=>"移动已取消蓄力，内力与冷却不退还",
+        "cast_interrupted_damage"=>"受击打断蓄力，内力与冷却不退还",
         "invalid_target"=>"目标已失效，请重新选择",
         "out_of_range"=>"距离太远，请先靠近", "line_of_sight_blocked"=>"技能目标被地形遮挡", "line_of_sight_unavailable"=>"服务器缺少视线地形，技能未施放", "insufficient_mp"=>"内力不足", "not_walkable"=>"此处不可通行", "out_of_bounds"=>"已到地图边界",
         "dead"=>"角色已倒下，请先复活", "safe_zone"=>"请离开营地安全区后战斗", "no_path"=>"道路不连通，请选择另一处目的地", "item_not_usable"=>"现在无法使用此物品", "quest_incomplete"=>"历练尚未完成", "chat_rate_limited"=>"发言太快，请稍候", "already_online"=>"此角色已经在线",
